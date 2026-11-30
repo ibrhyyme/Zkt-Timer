@@ -1,5 +1,3 @@
-Atajos que se te escaparon, con Pro. Si la mezcla esconde una cruz o una XCross muy corta, el timer te lo dice al terminar y te muestra los movimientos. También dice la frase en voz alta, y puedes quitar la voz en los ajustes.
+Watch Timer, con Pro. Elige Watch Timer como tipo de timer y se abre solo en tu Apple Watch. Mezcla, apoya la mano en la mesa y espera a que el reloj se ponga verde. Al levantar la mano empieza el tiempo; al dejar el cubo en la mesa se detiene y la resolución se guarda en tu teléfono.
 
-Mando del aire en las salas, con Pro. El Pro que gana la ronda se lleva el mando y enfría o calienta la sala como quiera.
-
-Modo calentamiento. Las resoluciones de calentamiento no cuentan en tus estadísticas ni en tus medias.
+En Ajustes Rápidos puedes elegir cuánto tarda el reloj en ponerse verde.

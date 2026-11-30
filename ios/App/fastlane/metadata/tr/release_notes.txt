@@ -1,5 +1,3 @@
-Kaçırdığın kısa yollar, Pro ile. Karıştırmada çok kısa bir cross ya da XCross varsa çözüm bitince timer haber verir ve hamleleri gösterir. Lafını sesli de söyler, sesi ayarlardan kapatabilirsin.
+Watch Timer, Pro ile. Timer türünde Watch Timer'ı seçince Apple Watch'ta kendiliğinden açılır. Karıştırıp elini masaya koyarsın, saat yeşile dönünce hazırsın. Elini kaldırınca süre başlar, küpü masaya bırakınca durur ve çözüm telefona kaydedilir.
 
-Odada klima kumandası, Pro ile. Turu kazanan Pro kumandayı alır ve odayı istediği gibi soğutur ya da ısıtır.
-
-Isınma modu. Isınma çözümleri istatistiklerine ve ortalamalarına karışmaz.
+Saatin kaç saniyede yeşile döneceğini Hızlı Ayarlar'dan seçebilirsin.

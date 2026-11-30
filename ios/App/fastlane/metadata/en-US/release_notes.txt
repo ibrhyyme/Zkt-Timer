@@ -1,5 +1,3 @@
-Missed shortcuts, with Pro. When a scramble hides a very short cross or XCross, the timer tells you after the solve and shows the moves. It says the line out loud too, and you can turn the voice off in settings.
+Watch Timer, with Pro. Choose Watch Timer as your timer type and it opens on your Apple Watch by itself. Scramble, rest your hand on the table and wait for the watch to turn green. Lifting your hand starts the time; putting the cube down stops it, and the solve is saved on your phone.
 
-AC remote in rooms, with Pro. The Pro who wins the round takes the remote and cools or heats the room however they like.
-
-Warm-up mode. Warm-up solves stay out of your stats and averages.
+You can set how long the watch waits before turning green in Quick Settings.
