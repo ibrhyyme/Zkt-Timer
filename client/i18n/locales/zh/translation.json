@@ -2006,6 +2006,7 @@
     "cube_type_name": "魔方类型名称",
     "cube_type_create": "创建魔方类型",
     "input_magnet": "Magnet Timer",
+    "input_watch": "Watch Timer",
     "input_stackmat": "StackMat"
   },
   "data_settings": {
@@ -4238,6 +4239,10 @@
         "title": "Magnet Timer",
         "desc": "把魔方放在手机后置摄像头旁边。拿起时开始计时，放回桌上时停止。只需要一个磁力魔方和手机应用。"
       },
+      "watch_timer": {
+        "title": "Watch Timer",
+        "desc": "戴上 Apple Watch，把手放在桌上。抬手开始计时，放回桌上停止。手机像 StackMat 屏幕一样显示时间。"
+      },
       "room_climate": {
         "title": "房间空调遥控器",
         "desc": "房间里有一台空调，遥控器只有一个。赢得本轮的 Pro 拿到遥控器，想冷就冷，想热就热。房间结冰时会下雪，着火时成绩会融化流下屏幕，本轮最慢的人还会摔倒。这些只是视觉效果，成绩和结果保持不变。"
@@ -4838,6 +4843,10 @@
         "title": "Magnet Timer",
         "desc": "把魔方放在手机后置摄像头旁边，拿起时开始计时。和 StackMat 一样，不用碰屏幕。"
       },
+      "watch_timer": {
+        "title": "Watch Timer",
+        "desc": "由 Apple Watch 计时：抬手开始，放回桌上停止。不需要计时器，也不用碰屏幕。"
+      },
       "room_climate": {
         "title": "房间空调遥控器",
         "desc": "赢下这一轮，遥控器就归你，房间的天气由你决定。"
@@ -4878,6 +4887,9 @@
       "magnet_lift": "拿起魔方的那一刻计时开始",
       "magnet_drop": "放回桌上计时就停止",
       "magnet_setup": "只需要一个磁力魔方和手机应用",
+      "watch_lift": "抬手的瞬间开始计时",
+      "watch_stop": "手放回桌上即停止",
+      "watch_alone": "即使手机不在身边，手表也能计时",
       "climate_remote": "赢得本轮的 Pro 拿到遥控器",
       "climate_effects": "雪、冰、热浪和火焰",
       "climate_readable": "成绩和打乱始终清晰可读"
@@ -6073,7 +6085,8 @@
       "gantimer": "GAN 的计时器，通过蓝牙连接。",
       "qiyitimer": "奇艺的计时器，通过蓝牙连接。",
       "qiyiwired": "奇艺的有线计时器。和 StackMat 一样从耳机口连接。",
-      "magnet": "拿起魔方开始计时，放回桌上停止计时，不用碰屏幕。需要磁力魔方和 iOS 或 Android 应用。Pro 功能，目前为测试版。"
+      "magnet": "拿起魔方开始计时，放回桌上停止计时，不用碰屏幕。需要磁力魔方和 iOS 或 Android 应用。Pro 功能，目前为测试版。",
+      "watch": "戴上 Apple Watch，把手放在桌上。抬手开始计时，放回桌上停止；手机像 StackMat 屏幕一样显示时间。需要 Apple Watch 和 iPhone 应用。Pro 功能，目前为测试版。"
     },
     "sections": {
       "getting-started": {
@@ -6433,6 +6446,22 @@
     "clock_pin_up": "抬起的针",
     "reset_group": "恢复默认",
     "reset_all": "重置所有颜色"
+  },
+  "watch_timer": {
+    "not_paired": "这台 iPhone 没有配对的 Apple Watch。",
+    "install": "在手表上安装 ZKT Timer：iPhone 上的 Watch 应用 > 可用 App。",
+    "open_app": "在手表上打开 ZKT Timer。",
+    "connecting": "正在连接手表。",
+    "away": "手表未连接。成绩会保存在手表上，重新连接后发送到这里。",
+    "scramble": "打乱后把手放在桌上。",
+    "armed": "手保持放在桌上。",
+    "ready": "就绪。抬手开始计时。",
+    "flick_tip": "请在手表的 设置 > 手势 中关闭 Wrist Flick。开启时，向内转动手腕会关闭应用。",
+    "flick_tip_ok": "知道了",
+    "ready_hold": "就绪等待时间",
+    "ready_hold_value": "{{value}} 秒",
+    "ready_hold_desc": "手在桌上静止多久后手表进入就绪。",
+    "imported_other": "已从手表添加 {{count}} 次复原。"
   },
   "camera_timer": {
     "intro": "摄像头会跟踪你的双手。手离开桌面开始计时，双手放回桌面停止计时。",

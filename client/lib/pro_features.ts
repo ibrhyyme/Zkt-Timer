@@ -18,6 +18,7 @@ import {
 	Thermometer,
 	Trophy,
 	Users,
+	Watch,
 } from 'phosphor-react';
 
 /**
@@ -92,6 +93,11 @@ export const PRO_FEATURES: readonly ProFeature[] = [
 	// useMagnetStart (arming the detector) and useMagnetReversed (turning the screen), and
 	// ExtrasTab `magnetProGated` (upsell row).
 	feature('magnet_start', Magnet, 'practice'),
+	// Gate: client lib/watch-timer-access.ts canUseWatchTimer, read by useWatchTimerOwnsInput
+	// (KeyWatcher, TimeDisplay), the pickers (TimerTypeGrid / TimerTypePicker Pro badge ->
+	// openProOnlyModal('watch_timer')) and the context sent to the watch, which refuses to start
+	// without it.
+	feature('watch_timer', Watch, 'practice'),
 	// Gate: client FriendlyRoom music button -> openProOnlyModal('room_music'),
 	// server YouTubeSearch.resolver.ts @Authorized([Role.PRO]).
 	feature('room_music', MusicNote, 'fun'),

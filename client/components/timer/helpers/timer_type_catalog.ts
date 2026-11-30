@@ -12,7 +12,7 @@ import type { DeviceProfile } from '../../../util/device-profile';
  */
 
 /** Stored `timer_type` values. Kept in step with AllSettings['timer_type']. */
-export type StoredTimerType = 'keyboard' | 'smart' | 'stackmat' | 'gantimer' | 'qiyitimer' | 'virtual' | 'magnet' | 'camera';
+export type StoredTimerType = 'keyboard' | 'smart' | 'stackmat' | 'gantimer' | 'qiyitimer' | 'virtual' | 'magnet' | 'camera' | 'watch';
 
 /**
  * What a picker shows. Two choices map onto something that is not a timer_type:
@@ -30,7 +30,8 @@ export type TimerChoice =
 	| 'qiyitimer'
 	| 'stackmat'
 	| 'qiyiwired'
-	| 'camera';
+	| 'camera'
+	| 'watch';
 
 export type WiredBrand = 'stackmat' | 'qiyi';
 
@@ -44,6 +45,14 @@ export function wiredOffered(device: DeviceProfile): boolean {
 
 /** The magnetometer stream exists only in the app. Whether the binary ships it is the probe's call. */
 export function magnetOfferedOnDevice(device: DeviceProfile): boolean {
+	return device.native;
+}
+
+/**
+ * The Watch Timer: an Apple Watch times the solve, so only the app. Whether this is an iPhone
+ * whose binary ships the WatchTimer plugin is the probe's call (watch-timer/plugin.ts).
+ */
+export function watchOfferedOnDevice(device: DeviceProfile): boolean {
 	return device.native;
 }
 
@@ -62,6 +71,8 @@ export interface ChoiceListInput {
 	magnetAvailable: boolean;
 	/** Allowed for this user and the brain manifest loaded (false while it loads). */
 	cameraAvailable?: boolean;
+	/** The WatchTimer plugin answered (iPhone app with the watch build; false while it runs). */
+	watchAvailable?: boolean;
 	/** Friendly rooms run their own timer overlay, which has no magnet path. */
 	inRoom: boolean;
 	layout: 'dropdown' | 'grid';
@@ -81,6 +92,11 @@ export function timerChoices(input: ChoiceListInput): TimerChoice[] {
 	const list: TimerChoice[] = ['keyboard', 'smart', 'manual'];
 	if (magnetOfferedOnDevice(input.device) && input.magnetAvailable && !input.inRoom) {
 		list.push('magnet');
+	}
+	// Only the iPhone app with the plugin, so it never pushes a desktop cell out. A ninth cell
+	// takes the full last row (EdgeDrawer.scss :last-child:nth-child(odd)).
+	if (watchOfferedOnDevice(input.device) && input.watchAvailable && !input.inRoom) {
+		list.push('watch');
 	}
 	list.push('virtual', 'gantimer', 'qiyitimer');
 	if (wiredOffered(input.device)) {
@@ -107,6 +123,7 @@ export function effectiveTimerType<T extends string>(stored: T, device: DevicePr
 	if (stored === 'stackmat' && !wiredOffered(device)) return 'keyboard';
 	if (stored === 'magnet' && !magnetOfferedOnDevice(device)) return 'keyboard';
 	if (stored === 'camera' && !cameraOfferedOnDevice(device)) return 'keyboard';
+	if (stored === 'watch' && !watchOfferedOnDevice(device)) return 'keyboard';
 	return stored;
 }
 
@@ -125,6 +142,8 @@ export interface ActiveChoiceInput {
 	magnetUsable: boolean;
 	/** Allowed (admin) and the brain manifest has not failed to load. */
 	cameraUsable?: boolean;
+	/** Pro (or admin) and the WatchTimer probe has not failed. */
+	watchUsable?: boolean;
 	inRoom: boolean;
 	/** The list on screen, so a brand that has no row of its own lands on the row that exists. */
 	offered: TimerChoice[];
@@ -141,6 +160,8 @@ export function activeChoice(i: ActiveChoiceInput): TimerChoice {
 	} else if (i.timerType === 'magnet' && (!i.magnetUsable || i.inRoom)) {
 		choice = 'keyboard';
 	} else if (i.timerType === 'camera' && (!i.cameraUsable || i.inRoom)) {
+		choice = 'keyboard';
+	} else if (i.timerType === 'watch' && (!i.watchUsable || i.inRoom)) {
 		choice = 'keyboard';
 	} else {
 		choice = i.timerType as TimerChoice;
@@ -185,4 +206,24 @@ export interface CameraTimerInput {
  */
 export function cameraTimerOwnsInput(i: CameraTimerInput): boolean {
 	return i.timerType === 'camera' && !i.manualEntry && i.allowed && i.manifest !== null;
+}
+
+export interface WatchTimerInput {
+	timerType: string;
+	manualEntry: boolean;
+	/** canUseWatchTimer(me). */
+	allowed: boolean;
+	/** The WatchTimer probe: undefined while it runs, null without the plugin. */
+	link: unknown | null | undefined;
+}
+
+/**
+ * The Watch Timer owns the start and stop: the watch sees the hand leave the table and hit it
+ * again, and the phone neither starts nor stops on touch or Space (it would run a clock the
+ * watch knows nothing about). A Watch selection without Pro or without the plugin falls back to
+ * the touch timer. A probe still in flight counts as available, so the first tap after opening
+ * the app is not taken as a touch start.
+ */
+export function watchTimerOwnsInput(i: WatchTimerInput): boolean {
+	return i.timerType === 'watch' && !i.manualEntry && i.allowed && i.link !== null;
 }

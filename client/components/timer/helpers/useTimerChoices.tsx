@@ -11,6 +11,7 @@ import {
 	Monitor,
 	PencilSimple,
 	VideoCamera,
+	Watch,
 } from 'phosphor-react';
 import AudioJackIcon from '../../common/audio_jack_icon/AudioJackIcon';
 import { setSetting, setSettings } from '../../../db/settings/update';
@@ -22,6 +23,8 @@ import { getDeviceProfile } from '../../../util/device-profile';
 import { isPro } from '../../../lib/pro';
 import { canUseMagnetStart } from '../../../lib/magnet-start-access';
 import { canUseCameraTimer } from '../../../lib/camera-timer-access';
+import { canUseWatchTimer } from '../../../lib/watch-timer-access';
+import { useWatchTimerAvailability } from '../../../util/watch-timer/availability';
 import { useCameraTimerAvailability } from '../../../util/camera-timer/availability';
 import { useMagnetAvailability } from '../../../util/magnet-start/availability';
 import { isSlamDetectorAvailable } from '../../../util/slam-stop/plugin';
@@ -36,6 +39,7 @@ import {
 	choiceEngineType,
 	magnetOfferedOnDevice,
 	TimerChoice,
+	watchOfferedOnDevice,
 	timerChoices,
 	WiredBrand,
 } from './timer_type_catalog';
@@ -105,13 +109,25 @@ export function useTimerChoices({ layout, allowedTimerTypes: rawAllowed, require
 	// manifest is asked for by nobody else).
 	const cameraAllowed = canUseCameraTimer(me);
 	const cameraManifest = useCameraTimerAvailability(cameraAllowed && cameraOfferedOnDevice(device) && !inRoom);
-	const offered = timerChoices({ device, magnetAvailable, cameraAvailable: !!cameraManifest, inRoom, layout });
+	// Watch Timer: the iPhone app built with the watch (the probe answers only there). Probed for
+	// everyone, so a Basic member sees the tile with the Pro badge.
+	const watchAllowed = canUseWatchTimer(me);
+	const watchLink = useWatchTimerAvailability(watchOfferedOnDevice(device) && !inRoom, watchAllowed);
+	const offered = timerChoices({
+		device,
+		magnetAvailable,
+		cameraAvailable: !!cameraManifest,
+		watchAvailable: !!watchLink,
+		inRoom,
+		layout,
+	});
 	const active = activeChoice({
 		timerType,
 		manualEntry: !!manualEntry,
 		wiredBrand,
 		magnetUsable: magnetAllowed && magnetCaps !== null,
 		cameraUsable: cameraAllowed && cameraManifest !== null,
+		watchUsable: watchAllowed && watchLink !== null,
 		inRoom,
 		offered,
 	});
@@ -130,6 +146,8 @@ export function useTimerChoices({ layout, allowedTimerTypes: rawAllowed, require
 		stackmat: layout === 'grid' ? t('quick_controls.wired_timer') : 'StackMat',
 		qiyiwired: t('quick_controls.qiyi_wired'),
 		camera: t('quick_controls.camera_timer'),
+		// A product name, like the Bluetooth timers.
+		watch: 'Watch Timer',
 	};
 
 	const ICONS: Record<TimerChoice, (size: number, weight?: IconWeight) => React.ReactNode> = {
@@ -145,12 +163,15 @@ export function useTimerChoices({ layout, allowedTimerTypes: rawAllowed, require
 		// Read through the audio input like StackMat, so it carries the same jack.
 		qiyiwired: (s, w = 'bold') => <AudioJackIcon weight={w} size={s} />,
 		camera: (s, w = 'bold') => <VideoCamera weight={w} size={s} />,
+		watch: (s, w = 'bold') => <Watch weight={w} size={s} />,
 	};
 
 	const options: TimerChoiceOption[] = offered.map((key) => {
 		const engine = choiceEngineType(key);
 		const proGated =
-			(key === 'magnet' && !magnetAllowed) || (roomProGated && PRO_GATED_TIMER_TYPES.has(engine));
+			(key === 'magnet' && !magnetAllowed) ||
+			(key === 'watch' && !watchAllowed) ||
+			(roomProGated && PRO_GATED_TIMER_TYPES.has(engine));
 		const notAllowed =
 			!!allowedTimerTypes && allowedTimerTypes.length > 0 && !allowedTimerTypes.includes(engine);
 		// 'manual' is a mode, not a timer_type, so it is never puzzle-restricted.
@@ -158,9 +179,9 @@ export function useTimerChoices({ layout, allowedTimerTypes: rawAllowed, require
 			engine === 'manual'
 				? null
 				: timerTypeUnsupportedReason(engine as AllSettings['timer_type'], cubeType, scrambleSubset);
-		// A Pro lock in a room disables the row as before; the Magnet Pro lock stays tappable
-		// so the tap can open the Pro dialog.
-		const disabled = notAllowed || !!unsupportedReason || (proGated && key !== 'magnet');
+		// A Pro lock in a room disables the row as before; the Magnet and Watch Pro locks stay
+		// tappable so the tap can open the Pro dialog.
+		const disabled = notAllowed || !!unsupportedReason || (proGated && key !== 'magnet' && key !== 'watch');
 		return {
 			key,
 			label: NAMES[key],
@@ -170,7 +191,7 @@ export function useTimerChoices({ layout, allowedTimerTypes: rawAllowed, require
 			proGated,
 			notAllowed,
 			unsupportedReason,
-			beta: key === 'magnet' || key === 'camera',
+			beta: key === 'magnet' || key === 'camera' || key === 'watch',
 		};
 	});
 
@@ -192,6 +213,10 @@ export function useTimerChoices({ layout, allowedTimerTypes: rawAllowed, require
 		if (!opt) return false;
 		if (key === 'magnet' && opt.proGated) {
 			openProOnlyModal(dispatch, t, 'magnet_start');
+			return false;
+		}
+		if (key === 'watch' && opt.proGated) {
+			openProOnlyModal(dispatch, t, 'watch_timer');
 			return false;
 		}
 		if (opt.disabled) return false;

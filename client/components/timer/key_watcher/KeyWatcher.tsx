@@ -33,6 +33,7 @@ import { useSlamToStop } from '../../../util/slam-stop/useSlamToStop';
 import { useMagnetStart } from '../../../util/magnet-start/useMagnetStart';
 import { useMagnetTimerOwnsInput } from '../../../util/magnet-start/useMagnetTimer';
 import { useCameraTimerOwnsInput } from '../../../util/camera-timer/useCameraTimerOwnsInput';
+import { useWatchTimerOwnsInput } from '../../../util/watch-timer/useWatchTimerOwnsInput';
 import { magnetService } from '../../../util/magnet-start/service';
 import { useLegacyMagnetNotice } from '../time_display/magnet/LegacyMagnetNotice';
 import { magnetDebugLog } from '../../../util/magnet-start/debug_log';
@@ -133,6 +134,10 @@ export default function KeyWatcher(props: Props) {
 	// The Kamera Timer starts from the hands leaving the pads; Space only stops a running solve
 	// (the way out when the camera misses the stop).
 	const cameraOwnsInput = useCameraTimerOwnsInput();
+	// The Watch Timer starts from the watch; touch and Space only stop a running solve (the way
+	// out of a solve the watch does not end, like the Kamera Timer's). WatchTimer.tsx then drops
+	// the watch's own copy of that solve.
+	const watchOwnsInput = useWatchTimerOwnsInput();
 	// Members who had the old lift-to-start switch on get told once where it went.
 	useLegacyMagnetNotice(!inModal && !context.matchMode);
 
@@ -665,7 +670,7 @@ export default function KeyWatcher(props: Props) {
 		if (magnetOwnsInput || ganTimerOn || stackMatOn || solveOpen || !startEnabled || timerDisabled || disabled || editScramble || virtualCubeSelected(context) || (smartCubeSelected(context) && !useSpaceWithSmartCube)) {
 			return;
 		}
-		if (cameraOwnsInput && !getTimerStore('timeStartedAt')) return;
+		if ((cameraOwnsInput || watchOwnsInput) && !getTimerStore('timeStartedAt')) return;
 
 		// Don't trigger if user is typing in an input
 		const target = e.target as HTMLElement;
@@ -832,7 +837,7 @@ export default function KeyWatcher(props: Props) {
 
 		// Modes where this handler can never start a solve: a hold left over from before
 		// the mode changed has to be cleared, not left glowing.
-		if (magnetOwnsInput || cameraOwnsInput || ganTimerOn || stackMatOn || manualEntry || virtualCubeSelected(context)) {
+		if (magnetOwnsInput || cameraOwnsInput || watchOwnsInput || ganTimerOn || stackMatOn || manualEntry || virtualCubeSelected(context)) {
 			disarmPriming();
 			return;
 		}

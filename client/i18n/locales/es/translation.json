@@ -2031,6 +2031,7 @@
     "cube_type_name": "Nombre del tipo de cubo",
     "cube_type_create": "Crear tipo de cubo",
     "input_magnet": "Magnet Timer",
+    "input_watch": "Watch Timer",
     "input_stackmat": "StackMat"
   },
   "data_settings": {
@@ -4271,6 +4272,10 @@
         "title": "Magnet Timer",
         "desc": "Pon el cubo junto a la cámara trasera del teléfono. El tiempo empieza cuando lo levantas y se detiene cuando lo dejas sobre la mesa. Solo necesitas un cubo magnético y la app móvil."
       },
+      "watch_timer": {
+        "title": "Watch Timer",
+        "desc": "Ponte el Apple Watch y apoya la mano en la mesa. El tiempo empieza al levantar la mano y se detiene al volver a apoyarla. El teléfono muestra el tiempo como la pantalla de un StackMat."
+      },
       "room_climate": {
         "title": "Mando del aire en las salas",
         "desc": "Las salas tienen un aire acondicionado y un solo mando. El Pro que gana la ronda se lo lleva y enfría o calienta la sala como quiera. Si la sala se congela, nieva; si arde, los tiempos se derriten pantalla abajo y el más lento de la ronda se cae. Es solo visual: los tiempos y los resultados no cambian."
@@ -4871,6 +4876,10 @@
         "title": "Magnet Timer",
         "desc": "Pon el cubo junto a la cámara trasera del teléfono y el tiempo empieza cuando lo levantas. Como en un StackMat, sin tocar la pantalla."
       },
+      "watch_timer": {
+        "title": "Watch Timer",
+        "desc": "Tu Apple Watch toma el tiempo: empieza al levantar la mano y se detiene al volver a apoyarla en la mesa. Sin timer y sin tocar la pantalla."
+      },
       "room_climate": {
         "title": "Mando del aire en las salas",
         "desc": "Gana la ronda y el mando es tuyo. El clima de la sala lo decides tú."
@@ -4911,6 +4920,9 @@
       "magnet_lift": "El cronómetro arranca en cuanto levantas el cubo",
       "magnet_drop": "Se para al dejar el cubo sobre la mesa",
       "magnet_setup": "Solo necesitas un cubo magnético y la app móvil",
+      "watch_lift": "El tiempo empieza en cuanto levantas la mano",
+      "watch_stop": "Se detiene al volver a apoyar la mano en la mesa",
+      "watch_alone": "El reloj sigue cronometrando aunque el teléfono no esté cerca",
       "climate_remote": "El Pro que gana la ronda se lleva el mando",
       "climate_effects": "Nieve, hielo, ola de calor y llamas",
       "climate_readable": "Tiempos y mezclas siempre legibles"
@@ -6109,7 +6121,8 @@
       "gantimer": "El cronómetro de GAN, conectado por Bluetooth.",
       "qiyitimer": "El cronómetro de QiYi, conectado por Bluetooth.",
       "qiyiwired": "El cronómetro con cable de QiYi. Se conecta por el jack de auriculares, como un StackMat.",
-      "magnet": "El cronómetro arranca al levantar el cubo y se para al dejarlo sobre la mesa, sin tocar la pantalla. Necesita un cubo magnético y la app para iOS o Android. Pro, ahora en beta."
+      "magnet": "El cronómetro arranca al levantar el cubo y se para al dejarlo sobre la mesa, sin tocar la pantalla. Necesita un cubo magnético y la app para iOS o Android. Pro, ahora en beta.",
+      "watch": "Ponte el Apple Watch y apoya la mano en la mesa. El tiempo empieza al levantar la mano y se detiene al volver a apoyarla; el teléfono lo muestra como la pantalla de un StackMat. Necesita un Apple Watch y la app para iPhone. Pro, ahora en beta."
     },
     "sections": {
       "getting-started": {
@@ -6469,6 +6482,23 @@
     "clock_pin_up": "Pin levantado",
     "reset_group": "Restablecer",
     "reset_all": "Restablecer todos los colores"
+  },
+  "watch_timer": {
+    "not_paired": "No hay ningún Apple Watch enlazado con este iPhone.",
+    "install": "Instala ZKT Timer en el reloj: app Watch del iPhone > Apps disponibles.",
+    "open_app": "Abre ZKT Timer en el reloj.",
+    "connecting": "Conectando con el reloj.",
+    "away": "Reloj sin conexión. Los tiempos se guardan en el reloj y llegan aquí al reconectar.",
+    "scramble": "Mezcla y luego apoya la mano en la mesa.",
+    "armed": "Mantén la mano en la mesa.",
+    "ready": "Listo. Levanta la mano para empezar.",
+    "flick_tip": "En el reloj, desactiva el gesto Wrist Flick en Ajustes > Gestos. Si está activado, girar la muñeca hacia dentro cierra la app.",
+    "flick_tip_ok": "Entendido",
+    "ready_hold": "Tiempo para estar listo",
+    "ready_hold_value": "{{value}} s",
+    "ready_hold_desc": "Cuánto tiempo debe quedarse quieta la mano en la mesa antes de que el reloj esté listo.",
+    "imported_one": "{{count}} resolución añadida desde el reloj.",
+    "imported_other": "{{count}} resoluciones añadidas desde el reloj."
   },
   "camera_timer": {
     "intro": "La cámara sigue tus manos. Levanta una mano de la mesa para empezar y vuelve a apoyar las dos para parar.",

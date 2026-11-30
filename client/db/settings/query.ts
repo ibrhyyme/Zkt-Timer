@@ -53,7 +53,7 @@ export interface AllSettings {
 	haptic_feedback: boolean;
 	// 'magnet' is the Magnet Timer (native app only). What a stored value means on the current
 	// device is decided on read by timer_type_catalog.ts effectiveTimerType.
-	timer_type: 'keyboard' | 'smart' | 'stackmat' | 'gantimer' | 'qiyitimer' | 'virtual' | 'magnet' | 'camera';
+	timer_type: 'keyboard' | 'smart' | 'stackmat' | 'gantimer' | 'qiyitimer' | 'virtual' | 'magnet' | 'camera' | 'watch';
 	/**
 	 * Which wired timer the desktop dropdown shows as checked. Both run on the StackMat engine
 	 * (timer_type 'stackmat'); the brand only picks the label. A platform setting (prefs blob),
@@ -228,6 +228,12 @@ export interface AllSettings {
 	 * change. See components/timer/helpers/smart_time_offset.ts.
 	 */
 	smart_cube_time_offset: number;
+	/**
+	 * Watch Timer: seconds the hand rests still on the table before the watch turns ready
+	 * (1.0 to 3.0, the watch's own default 1.5). Sent to the watch in its application context.
+	 * A platform setting (prefs blob), so no schema change.
+	 */
+	watch_ready_hold: number;
 
 	// Streamer Mode: mirror only the time display (scaleX(-1)) so a streamer's
 	// front camera flips it back to readable. Gated to admin + one streamer in UI.
@@ -371,6 +377,7 @@ const defaultSettings: AllSettings = {
 	smart_cube_move_order_fix: false,
 	smart_cube_overturn_penalty: true,
 	smart_cube_time_offset: 0,
+	watch_ready_hold: 1.5,
 	streamer_mode: false,
 
 	timer_scramble_size_user_default: null,

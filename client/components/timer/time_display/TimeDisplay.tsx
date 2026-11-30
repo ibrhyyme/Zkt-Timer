@@ -29,6 +29,9 @@ import MagnetLiveBar from './magnet/MagnetLiveBar';
 import TimerCubeLabel from './cube_label/TimerCubeLabel';
 import HoldStopProgress from './magnet/HoldStopProgress';
 import CameraTimer from './camera/CameraTimer';
+import WatchTimer from './watch/WatchTimer';
+import { useWatchTimerOwnsInput } from '../../../util/watch-timer/useWatchTimerOwnsInput';
+import { useWatchTimerStatus, watchGreen as watchIsGreen, watchOrange as watchIsOrange } from '../../../util/watch-timer/status_store';
 import { useMagnetStatus } from '../../../util/magnet-start/status_store';
 import { getCameraPendingStop, useCameraTimerStatus } from '../../../util/camera-timer/status_store';
 import { useCameraTimerOwnsInput } from '../../../util/camera-timer/useCameraTimerOwnsInput';
@@ -148,6 +151,12 @@ export default function TimeDisplay() {
 	const cameraStatus = useCameraTimerStatus();
 	const cameraOwns = cameraOwnsInput && !context.inModal && !matchMode;
 	const cameraGreen = cameraOwns && cameraStatus.green && !timeStartedAt;
+	// Watch Timer: the watch's ready / settling states, kept outside canStart like the others.
+	const watchOwnsInput = useWatchTimerOwnsInput();
+	const watchStatus = useWatchTimerStatus();
+	const watchOwns = watchOwnsInput && !context.inModal && !matchMode;
+	const watchGreen = watchOwns && watchIsGreen(watchStatus) && !timeStartedAt;
+	const watchOrange = watchOwns && watchIsOrange(watchStatus) && !timeStartedAt;
 
 	// True from a stop until the next start: the reduced-motion stop cue (TimeDisplay.scss)
 	// plays once when the class appears. Derived during render, so the class lands in the
@@ -335,6 +344,8 @@ export default function TimeDisplay() {
 		bottomInfo = <StackMat />;
 	} else if (cameraOwns) {
 		bottomInfo = <CameraTimer />;
+	} else if (watchOwns) {
+		bottomInfo = <WatchTimer />;
 	} else if (ganTimerOn) {
 		bottomInfo = (
 			<>
@@ -384,8 +395,8 @@ export default function TimeDisplay() {
 					}}
 					className={b({
 						gray: inInspection,
-						green: canStart || magnetGreen || cameraGreen,
-						orange: !!spaceTimerStarted || magnetOrange,
+						green: canStart || magnetGreen || cameraGreen || watchGreen,
+						orange: !!spaceTimerStarted || magnetOrange || watchOrange,
 						disabled,
 						// Digits grow/shrink only on this edge (armed/inspecting stay at
 						// scale 1 — colour classes above already cover those states).

@@ -268,7 +268,7 @@ function FriendlyRoomContent() {
     // not KeyWatcher), so they read as the touch/keyboard timer here. Read only: the user's
     // choice is kept for the timer page instead of being rewritten by the allow-list effect below.
     const storedTimerType = useSettings('timer_type');
-    const timerType = storedTimerType === 'magnet' || storedTimerType === 'camera' ? 'keyboard' : storedTimerType;
+    const timerType = storedTimerType === 'magnet' || storedTimerType === 'camera' || storedTimerType === 'watch' ? 'keyboard' : storedTimerType;
     const inspection = useSettings('inspection');
     const inspectionDelay = useSettings('inspection_delay');
     const timerDecimalPoints = useSettings('timer_decimal_points');

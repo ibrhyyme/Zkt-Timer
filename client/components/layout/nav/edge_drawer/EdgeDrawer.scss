@@ -282,6 +282,12 @@ $edge-drawer-cell-h-left: 72px;
 		min-height: $edge-drawer-cell-h-left;
 	}
 
+	// Five rows on the left too (the Watch Timer's ninth cell): the right menu's cell height, so the
+	// two menus stand equally tall. At 72px the left one rose 30px above the right.
+	&__drawer--left .#{$namespace}-edge-drawer__grid:has(> .#{$namespace}-edge-drawer__item:nth-child(9)) .#{$namespace}-edge-drawer__item {
+		min-height: $edge-drawer-cell-h;
+	}
+
 	&__item-icon {
 		position: relative;
 		display: flex;

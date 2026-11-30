@@ -11,6 +11,8 @@ export const TIMER_INPUT_TYPE_KEYS = {
 	smart: 'timer_settings.input_smart',
 	// Native app only, Pro (timer_type 'magnet').
 	magnet: 'timer_settings.input_magnet',
+	// iPhone app with an Apple Watch, Pro (timer_type 'watch').
+	watch: 'timer_settings.input_watch',
 	virtual: 'timer_settings.input_virtual',
 	gantimer: 'timer_settings.input_gantimer',
 	qiyitimer: 'timer_settings.input_qiyitimer',

@@ -19,6 +19,8 @@ import { canUseStreamerMode } from '../../../lib/streamer-mode';
 import { isSlamDetectorAvailable } from '../../../util/slam-stop/plugin';
 import SlamSensitivitySlider from './SlamSensitivitySlider';
 import MagnetPanel from './MagnetPanel';
+import WatchReadyHoldSlider from './WatchReadyHoldSlider';
+import { useWatchTimerOwnsInput } from '../../../util/watch-timer/useWatchTimerOwnsInput';
 import CubeSelectRow from '../cube_select/CubeSelectRow';
 import { useMagnetStartSettings } from '../../../util/magnet-start/settings';
 import { useMagnetTimerOwnsInput } from '../../../util/magnet-start/useMagnetTimer';
@@ -234,6 +236,8 @@ export default function ExtrasTab({
 	// selection that fails one of them runs as the touch timer and gets the touch options.
 	const magnetOwnsInput = useMagnetTimerOwnsInput();
 	const magnetOptionsVisible = magnetOwnsInput && !hideSlamStop;
+	// The Watch Timer's one option, how long a resting hand waits for ready. Not in rooms.
+	const watchOptionsVisible = useWatchTimerOwnsInput() && !hideSlamStop;
 	const touchType = timerType === 'keyboard' || (timerType === 'magnet' && !magnetOwnsInput);
 	const dispatch = useDispatch();
 
@@ -395,6 +399,8 @@ export default function ExtrasTab({
 					{me?.admin && <MagnetPanel />}
 				</>
 			)}
+
+			{watchOptionsVisible && <WatchReadyHoldSlider />}
 
 			<ExtrasNumberInput
 				label={t('quick_controls.freeze_time')}

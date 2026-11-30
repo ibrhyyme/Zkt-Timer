@@ -2031,6 +2031,7 @@
     "cube_type_name": "Cube type name",
     "cube_type_create": "Create cube type",
     "input_magnet": "Magnet Timer",
+    "input_watch": "Watch Timer",
     "input_stackmat": "StackMat"
   },
   "data_settings": {
@@ -4271,6 +4272,10 @@
         "title": "Magnet Timer",
         "desc": "Put the cube next to the phone's rear camera. The time starts when you lift it and stops when you put it back on the table. All you need is a magnetic cube and the mobile app."
       },
+      "watch_timer": {
+        "title": "Watch Timer",
+        "desc": "Wear your Apple Watch and rest your hand on the table. The time starts when you lift your hand and stops when you put it back. The phone shows the time like a StackMat display."
+      },
       "room_climate": {
         "title": "AC remote in rooms",
         "desc": "Rooms have an AC and a single remote. The Pro who wins the round takes it and cools or heats the room however they like. When the room freezes, snow falls; when it burns, times melt down the screen and the round's slowest player falls. It's only visual: times and results stay as they are."
@@ -4871,6 +4876,10 @@
         "title": "Magnet Timer",
         "desc": "Put the cube next to the phone's rear camera and the time starts when you lift it. Like a StackMat, no need to touch the screen."
       },
+      "watch_timer": {
+        "title": "Watch Timer",
+        "desc": "Your Apple Watch keeps the time: it starts when you lift your hand and stops when you put it back on the table. No timer, no touching the screen."
+      },
       "room_climate": {
         "title": "AC remote in rooms",
         "desc": "Win the round and the remote is yours. You decide the room's weather."
@@ -4911,6 +4920,9 @@
       "magnet_lift": "The timer starts the moment you lift the cube",
       "magnet_drop": "It stops when you put the cube down on the table",
       "magnet_setup": "All you need is a magnetic cube and the mobile app",
+      "watch_lift": "The time starts the moment you lift your hand",
+      "watch_stop": "It stops when you put your hand back on the table",
+      "watch_alone": "The watch keeps timing even without your phone nearby",
       "climate_remote": "The Pro who wins the round takes the remote",
       "climate_effects": "Snow, ice, heat haze and flames",
       "climate_readable": "Times and scrambles always stay readable"
@@ -6108,7 +6120,8 @@
       "gantimer": "GAN's timer, connected over Bluetooth.",
       "qiyitimer": "QiYi's timer, connected over Bluetooth.",
       "qiyiwired": "QiYi's wired timer. Connects through the headphone jack like a StackMat.",
-      "magnet": "The timer starts when you lift the cube and stops when you put it down on the table, without touching the screen. Needs a magnetic cube and the iOS or Android app. Pro, currently in beta."
+      "magnet": "The timer starts when you lift the cube and stops when you put it down on the table, without touching the screen. Needs a magnetic cube and the iOS or Android app. Pro, currently in beta.",
+      "watch": "Wear your Apple Watch and rest your hand on the table. The time starts when you lift your hand and stops when you put it back; the phone shows it like a StackMat display. Needs an Apple Watch and the iPhone app. Pro, currently in beta."
     },
     "sections": {
       "getting-started": {
@@ -6468,6 +6481,23 @@
     "clock_pin_up": "Raised pin",
     "reset_group": "Reset to default",
     "reset_all": "Reset all colors"
+  },
+  "watch_timer": {
+    "not_paired": "No Apple Watch is paired with this iPhone.",
+    "install": "Install ZKT Timer on your watch: Watch app on your iPhone > Available Apps.",
+    "open_app": "Open ZKT Timer on your watch.",
+    "connecting": "Connecting to your watch.",
+    "away": "Watch not connected. Times stay on the watch and arrive here once it reconnects.",
+    "scramble": "Scramble, then rest your hand on the table.",
+    "armed": "Keep your hand on the table.",
+    "ready": "Ready. Lift your hand to start.",
+    "flick_tip": "On your watch, turn off Settings > Gestures > Wrist Flick. While it is on, turning your wrist inward closes the app.",
+    "flick_tip_ok": "OK",
+    "ready_hold": "Ready delay",
+    "ready_hold_value": "{{value}} s",
+    "ready_hold_desc": "How long your hand rests still on the table before the watch is ready.",
+    "imported_one": "{{count}} solve added from your watch.",
+    "imported_other": "{{count}} solves added from your watch."
   },
   "camera_timer": {
     "intro": "The camera watches your hands. Lift a hand off the table to start, put both hands back to stop.",

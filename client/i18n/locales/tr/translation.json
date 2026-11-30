@@ -2017,6 +2017,7 @@
     "cube_type_name": "Küp türü adı",
     "cube_type_create": "Küp türü oluştur",
     "input_magnet": "Magnet Timer",
+    "input_watch": "Watch Timer",
     "input_stackmat": "StackMat"
   },
   "data_settings": {
@@ -4253,6 +4254,10 @@
         "title": "Magnet Timer",
         "desc": "Küpü telefonun arka kamerasının yanına koy. Kaldırınca süre başlar, masaya koyunca durur. Mıknatıslı bir küp ve mobil uygulama yeterli."
       },
+      "watch_timer": {
+        "title": "Watch Timer",
+        "desc": "Apple Watch'ı tak, elini masaya koy. Elini kaldırınca süre başlar, masaya geri koyunca durur. Telefon süreyi StackMat ekranı gibi gösterir."
+      },
       "room_climate": {
         "title": "Odada klima kumandası",
         "desc": "Odada bir klima ve tek bir kumanda var. Turu kazanan Pro kumandayı alır, odayı istediği gibi soğutur ya da ısıtır. Oda buz kesince kar yağar, yanınca süreler eriyip ekrandan akar, turun en yavaşı da düşer. Bunlar sadece görüntü, süreler ve sonuçlar olduğu gibi kalır."
@@ -4851,6 +4856,10 @@
         "title": "Magnet Timer",
         "desc": "Küpü telefonun arka kamerasının yanına koy, kaldırınca süre başlar. StackMat gibi, ekrana dokunman gerekmez."
       },
+      "watch_timer": {
+        "title": "Watch Timer",
+        "desc": "Süreyi Apple Watch tutar: elini kaldırınca başlar, masaya geri koyunca durur. Timer'a da ekrana da dokunman gerekmez."
+      },
       "room_climate": {
         "title": "Odada klima kumandası",
         "desc": "Turu kazanırsan kumanda senin, odanın havasını sen belirlersin."
@@ -4891,6 +4900,9 @@
       "magnet_lift": "Küpü kaldırdığın anda süre başlar",
       "magnet_drop": "Masaya bıraktığında süre durur",
       "magnet_setup": "Mıknatıslı bir küp ve mobil uygulama yeterli",
+      "watch_lift": "Elini kaldırdığın anda süre başlar",
+      "watch_stop": "Elini masaya geri koyunca süre durur",
+      "watch_alone": "Telefon yanında olmasa da saat süreyi tutar",
       "climate_remote": "Turu kazanan Pro kumandayı alır",
       "climate_effects": "Kar, buz, sıcak dalgası ve alev",
       "climate_readable": "Süreler ve karıştırma her zaman okunur"
@@ -6088,7 +6100,8 @@
       "gantimer": "GAN'ın Bluetooth ile bağlanan timer'ı.",
       "qiyitimer": "QiYi'nin Bluetooth ile bağlanan timer'ı.",
       "qiyiwired": "QiYi'nin kablolu timer'ı. StackMat gibi kulaklık girişinden bağlanır.",
-      "magnet": "Küpü kaldırınca süre başlar, masaya bırakınca durur, ekrana dokunman gerekmez. Mıknatıslı bir küp ve iOS ya da Android uygulaması gerekir. Pro üyelere açık, şu an beta aşamasında."
+      "magnet": "Küpü kaldırınca süre başlar, masaya bırakınca durur, ekrana dokunman gerekmez. Mıknatıslı bir küp ve iOS ya da Android uygulaması gerekir. Pro üyelere açık, şu an beta aşamasında.",
+      "watch": "Apple Watch'ı tak, elini masaya koy. Elini kaldırınca süre başlar, masaya geri koyunca durur; telefon süreyi StackMat ekranı gibi gösterir. Apple Watch ve iPhone uygulaması gerekir. Pro üyelere açık, şu an beta aşamasında."
     },
     "sections": {
       "getting-started": {
@@ -6448,6 +6461,23 @@
     "clock_pin_up": "Kalkık pim",
     "reset_group": "Varsayılana dön",
     "reset_all": "Tüm renkleri sıfırla"
+  },
+  "watch_timer": {
+    "not_paired": "Bu iPhone'a eşli bir Apple Watch yok.",
+    "install": "Saatine ZKT Timer'ı kur: iPhone'da Watch uygulaması > Mevcut Uygulamalar.",
+    "open_app": "Saatte ZKT Timer'ı aç.",
+    "connecting": "Saate bağlanılıyor.",
+    "away": "Saat bağlı değil. Süreler saatte tutulur, bağlanınca buraya gelir.",
+    "scramble": "Karıştır, sonra elini masaya koy.",
+    "armed": "Elini masada tut.",
+    "ready": "Hazır. Elini kaldırınca süre başlar.",
+    "flick_tip": "Saatte Ayarlar > Hareketler > Bilek Hareketi'ni kapat. Açıkken bileğini içe çevirmek uygulamayı kapatır.",
+    "flick_tip_ok": "Tamam",
+    "ready_hold": "Hazır olma süresi",
+    "ready_hold_value": "{{value}} sn",
+    "ready_hold_desc": "Elin masada bu kadar sabit kalınca saat hazır olur.",
+    "imported_one": "Saatten {{count}} çözüm eklendi.",
+    "imported_other": "Saatten {{count}} çözüm eklendi."
   },
   "camera_timer": {
     "intro": "Kamera ellerini izler. Elini masadan kaldırınca süre başlar, iki elini masaya koyunca durur.",

@@ -6,6 +6,7 @@ import {
 	magnetTimerOwnsInput,
 	timerChoices,
 	TimerChoice,
+	watchTimerOwnsInput,
 } from '../timer_type_catalog';
 import type { DeviceProfile } from '../../../../util/device-profile';
 
@@ -176,5 +177,43 @@ describe('Kamera Timer', () => {
 		expect(cameraTimerOwnsInput({ ...base, allowed: false })).toBe(false);
 		expect(cameraTimerOwnsInput({ ...base, manualEntry: true })).toBe(false);
 		expect(cameraTimerOwnsInput({ ...base, timerType: 'keyboard' })).toBe(false);
+	});
+});
+
+describe('Watch Timer', () => {
+	it('sits right after the Magnet Timer in the app grid, only when the plugin answered', () => {
+		const list = timerChoices({ device: APP, magnetAvailable: true, watchAvailable: true, inRoom: false, layout: 'grid' });
+		expect(list).toEqual(['keyboard', 'smart', 'manual', 'magnet', 'watch', 'virtual', 'gantimer', 'qiyitimer']);
+		expect(timerChoices({ device: APP, magnetAvailable: true, watchAvailable: false, inRoom: false, layout: 'grid' })).not.toContain('watch');
+	});
+
+	it('is never offered in rooms or outside the app', () => {
+		expect(timerChoices({ device: APP, magnetAvailable: false, watchAvailable: true, inRoom: true, layout: 'grid' })).not.toContain('watch');
+		expect(timerChoices({ device: PHONE_WEB, magnetAvailable: false, watchAvailable: true, inRoom: false, layout: 'grid' })).not.toContain('watch');
+		expect(timerChoices({ device: DESKTOP_WEB, magnetAvailable: false, watchAvailable: true, inRoom: false, layout: 'dropdown' })).not.toContain('watch');
+	});
+
+	it('reads as the touch timer on the web, where a synced Watch selection cannot run', () => {
+		expect(effectiveTimerType('watch', PHONE_WEB)).toBe('keyboard');
+		expect(effectiveTimerType('watch', DESKTOP_WEB)).toBe('keyboard');
+		expect(effectiveTimerType('watch', APP)).toBe('watch');
+	});
+
+	it('checks the touch cell when the selection cannot run', () => {
+		const offered: TimerChoice[] = ['keyboard', 'smart', 'manual', 'watch', 'virtual'];
+		const base = { timerType: 'watch', manualEntry: false, wiredBrand: null, magnetUsable: false, inRoom: false, offered };
+		expect(activeChoice({ ...base, watchUsable: true })).toBe('watch');
+		expect(activeChoice({ ...base, watchUsable: false })).toBe('keyboard');
+		expect(activeChoice({ ...base, watchUsable: true, inRoom: true })).toBe('keyboard');
+	});
+
+	it('owns the input only for a Pro user with the plugin, a probe in flight counting as available', () => {
+		const base = { timerType: 'watch', manualEntry: false, allowed: true, link: { supported: true } };
+		expect(watchTimerOwnsInput(base)).toBe(true);
+		expect(watchTimerOwnsInput({ ...base, link: undefined })).toBe(true);
+		expect(watchTimerOwnsInput({ ...base, link: null })).toBe(false);
+		expect(watchTimerOwnsInput({ ...base, allowed: false })).toBe(false);
+		expect(watchTimerOwnsInput({ ...base, manualEntry: true })).toBe(false);
+		expect(watchTimerOwnsInput({ ...base, timerType: 'magnet' })).toBe(false);
 	});
 });

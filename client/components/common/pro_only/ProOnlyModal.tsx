@@ -35,6 +35,7 @@ const FEATURE_HIGHLIGHTS: Record<string, readonly string[]> = {
 	record_alerts: ['watch_records', 'watch_scope', 'watch_push'],
 	slam_to_stop: ['slam_drop', 'slam_calibrate', 'slam_stackmat'],
 	magnet_start: ['magnet_lift', 'magnet_drop', 'magnet_setup'],
+	watch_timer: ['watch_lift', 'watch_stop', 'watch_alone'],
 };
 
 interface Props {
