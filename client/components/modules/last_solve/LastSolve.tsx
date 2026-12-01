@@ -87,7 +87,7 @@ function LastSolve(props: Props) {
 					<Button gray text="DNF" onClick={dnfAction} danger={dnf} disabled={editLocked} />
 				</div>
 				<div>
-					<Button danger flat title="Delete solve" text="Delete" onClick={deleteAction} disabled={editLocked} />
+					<Button danger flat title={t('timer_modules.delete_solve')} text={t('solve_info.delete')} onClick={deleteAction} disabled={editLocked} />
 				</div>
 			</div>
 		</div>

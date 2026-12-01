@@ -78,6 +78,12 @@ export function initLogger() {
 		format: winston.format.combine(...defaultFormats),
 		transports,
 	});
+
+	// winston re-emits every transport 'error' on the logger itself. Without a listener
+	// Node throws it as an uncaught exception and the whole server restarts, so a log
+	// line Elasticsearch rejects took the site down. The transport listener above
+	// already reports the failure; this only keeps the process alive.
+	logger.on('error', () => {});
 }
 
 export {logger};
