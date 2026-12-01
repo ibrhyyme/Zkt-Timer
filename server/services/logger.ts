@@ -58,6 +58,12 @@ export function initLogger() {
 				meta.error = {value: String(err)};
 			}
 		}
+		// 'code' is mostly a string (NOT_FOUND, P2002) but some errors carry a number.
+		// Each daily index types the field from its first document, so one numeric code
+		// made every string code of that day a rejected document (logs-2026.12.01).
+		if (meta && meta.code != null && typeof meta.code !== 'string') {
+			meta.code = String(meta.code);
+		}
 		return info;
 	});
 
