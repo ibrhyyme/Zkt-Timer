@@ -15,6 +15,11 @@ interface Props {
 
 // The scenes drift slowly, so 30 frames a second looks the same as 60 for half the work.
 const FRAME_MS = 1000 / 30;
+// Each frame is asked for only when it will be drawn: a timer waits out most of the gap and
+// the next vsync finishes it, so a 60, 90 or 120 Hz screen all land on ~30 fps. A frame
+// request on every vsync (120 a second on a 120 Hz phone) keeps the WebView's main thread
+// busy even on the frames that draw nothing, which weak phones pay for in Play ANRs.
+const VSYNC_SLACK_MS = 8;
 // Soft scenes survive a lower internal resolution; this caps the GPU work on big screens.
 const MAX_PIXELS_PHONE = 900_000;
 const MAX_PIXELS_DESKTOP = 1_600_000;
@@ -49,8 +54,8 @@ export default function PresetBackground({ preset, moving, paused, className }: 
 		let visible = isAppVisible();
 		let palette = readThemePalette();
 		let raf = 0;
+		let timer = 0;
 		let lastTick = 0;
-		let lastFrame = 0;
 		let elapsed = 0;
 
 		const running = () => propsRef.current.moving && !propsRef.current.paused && visible && !reduced;
@@ -71,20 +76,27 @@ export default function PresetBackground({ preset, moving, paused, className }: 
 			// Only time spent moving counts, so a pause resumes from the same frame.
 			if (lastTick) elapsed += Math.min(now - lastTick, 100);
 			lastTick = now;
-			if (now - lastFrame >= FRAME_MS - 2) {
-				lastFrame = now;
-				draw();
-			}
-			raf = requestAnimationFrame(tick);
+			draw();
+			const wait = Math.max(0, FRAME_MS - VSYNC_SLACK_MS - (performance.now() - now));
+			timer = window.setTimeout(() => {
+				timer = 0;
+				raf = requestAnimationFrame(tick);
+			}, wait);
+		}
+
+		function stopLoop() {
+			if (raf) cancelAnimationFrame(raf);
+			if (timer) clearTimeout(timer);
+			raf = 0;
+			timer = 0;
 		}
 
 		function update() {
 			if (running()) {
-				if (!raf) raf = requestAnimationFrame(tick);
+				if (!raf && !timer) raf = requestAnimationFrame(tick);
 				return;
 			}
-			if (raf) cancelAnimationFrame(raf);
-			raf = 0;
+			stopLoop();
 			lastTick = 0;
 			draw();
 		}
@@ -125,8 +137,7 @@ export default function PresetBackground({ preset, moving, paused, className }: 
 
 		const onLost = (e: Event) => {
 			e.preventDefault();
-			if (raf) cancelAnimationFrame(raf);
-			raf = 0;
+			stopLoop();
 			setGeneration((g) => g + 1);
 		};
 		canvas.addEventListener('webglcontextlost', onLost);
@@ -135,7 +146,7 @@ export default function PresetBackground({ preset, moving, paused, className }: 
 		update();
 
 		return () => {
-			if (raf) cancelAnimationFrame(raf);
+			stopLoop();
 			updateRef.current = () => {};
 			resizeObserver?.disconnect();
 			if (!resizeObserver) window.removeEventListener('resize', resize);

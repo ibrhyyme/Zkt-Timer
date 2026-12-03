@@ -30,7 +30,7 @@ import { Capacitor } from '@capacitor/core';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { App as CapApp } from '@capacitor/app';
 import { initPushNotifications } from '../../util/push-notifications';
-import { initStatusBar, lockTextZoom, initCrashlytics } from '../../util/native-plugins';
+import { initStatusBar } from '../../util/native-plugins';
 import { initViewportLock } from '../../util/viewport-lock';
 import { setBackButtonHandle, releaseNativeBackButton } from '../../util/native-back';
 import { openInAppBrowser } from '../../util/external-link';
@@ -47,7 +47,6 @@ import {saveCachedMe, getCachedMe, clearCachedMe} from '../../util/auth/cached-m
 import {clearSessionToken} from '../../util/auth/session-token';
 import {isNetworkError} from '../../util/network-error';
 import {isLocalShell} from '../../util/api-base';
-import {initDeepLinkHandler} from '../../util/deep-link';
 import {initNativeShellBoot} from '../../util/native-shell-boot';
 
 interface Props {
@@ -194,17 +193,10 @@ export default function App(props: Props = {}) {
 		if (Capacitor.isNativePlatform()) {
 			SplashScreen.hide();
 			initStatusBar();
-			lockTextZoom();
-			initCrashlytics(); // Native crash reporting (our own Firebase project)
 			initRevenueCat(); // Prepare RevenueCat IAP SDK
-			initDeepLinkHandler(); // zkttimer:// OAuth relay + migrate bridge (local shell)
-			initNativeShellBoot(); // Capgo notifyAppReady + one-time migration checks
-
-			// Block iOS WKWebView pinch-to-zoom
-			if (Capacitor.getPlatform() === 'ios') {
-				document.addEventListener('gesturestart', (e) => e.preventDefault());
-				document.addEventListener('gesturechange', (e) => e.preventDefault());
-			}
+			initNativeShellBoot(); // Store update check + one-time migration checks
+			// Crash reporting, text zoom, deep links and the iOS zoom lock run from the client
+			// entry (components/App.tsx), so signed-out pages outside this layout get them too.
 
 			let lastBackPress = 0;
 

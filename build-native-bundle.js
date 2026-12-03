@@ -71,6 +71,16 @@ function copyDir(src, dest, excludes) {
 // theme pre-paint script, viewport, app css/js with cache-busting, cubing icons,
 // empty __STORE__ (client boots from local DB + cached identity) and
 // __ASSET_VERSION__ for the worker managers. Google Fonts degrade gracefully offline.
+//
+// The native splash is hidden from the first lines of the body, not when the app has
+// booted. While the splash plugin holds it, the activity window never draws, so it has
+// no input focus: a tap during a slow boot (weak phones take seconds to parse the bundle)
+// ends in a Play "Input dispatching timed out (No focused window)" ANR. #boot-cover is
+// LoadingCover's markup, so the hand-off is invisible; the client entry
+// (client/components/App.tsx) removes it after the first render. It sits outside #app,
+// which must stay empty for createRoot. Before this, the splash was hidden only by the
+// App layout, so on /welcome (every signed-out start) it stayed up for the whole
+// launchShowDuration.
 const INDEX_HTML = `<!DOCTYPE html>
 <html lang="tr">
 	<head>
@@ -85,6 +95,8 @@ const INDEX_HTML = `<!DOCTYPE html>
 		<style>body{margin:0;background:#12141C}#app{min-height:100vh}</style>
 	</head>
 	<body>
+		<div id="boot-cover" class="zt-loading-cover" aria-hidden="true"><span class="zt-logo spin" style="width:8rem;height:8rem"><img class="zt-logo__img zt-logo__img--dark" src="/public/images/zkt-logo.png" alt=""><img class="zt-logo__img zt-logo__img--light" src="/public/images/zkt-logo-white.png" alt=""></span></div>
+		<script>try{window.Capacitor.nativePromise('SplashScreen','hide',{}).catch(function(){})}catch(e){}</script>
 		<div id="app"></div>
 	</body>
 	<script type="text/javascript">

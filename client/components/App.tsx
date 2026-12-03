@@ -3,6 +3,10 @@ import React from 'react';
 import 'seedrandom';
 import thunk from 'redux-thunk';
 import { createRoot, hydrateRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
+import { Capacitor } from '@capacitor/core';
+import { initCrashlytics, lockTextZoom } from '../util/native-plugins';
+import { initDeepLinkHandler } from '../util/deep-link';
 import promise from 'redux-promise-middleware';
 import { applyMiddleware, createStore } from 'redux';
 import { Provider } from 'react-redux';
@@ -58,6 +62,32 @@ const container = document.getElementById('app');
 if (container.hasChildNodes()) {
 	hydrateRoot(container, tree);
 } else {
-	createRoot(container).render(tree);
+	const root = createRoot(container);
+	flushSync(() => root.render(tree));
+	// The shell's static boot cover (build-native-bundle.js) stands in until the first page is
+	// on screen. Removed here rather than in a layout, because routes outside the App shell
+	// (/welcome for every signed-out user) never mount LoadingCover.
+	document.getElementById('boot-cover')?.remove();
+	// Capgo: the bundle booted. Sent here for the same reason: from the App layout alone, a
+	// session that stayed on /welcome past appReadyTimeout had its fresh OTA rolled back.
+	if (Capacitor.isPluginAvailable('CapacitorUpdater')) {
+		import('@capgo/capacitor-updater')
+			.then(({ CapacitorUpdater }) => CapacitorUpdater.notifyAppReady())
+			.catch(() => {});
+	}
+}
+
+// Native setup that needs no account or app state. It used to sit in the App layout's boot,
+// which signed-out pages (/welcome) never run: crashes there went unreported, system font
+// scaling broke their layout and a cold-start zkttimer:// link was dropped.
+if (Capacitor.isNativePlatform()) {
+	initCrashlytics(); // Native crash reporting (our own Firebase project)
+	lockTextZoom();
+	initDeepLinkHandler(); // zkttimer:// OAuth relay + migrate bridge (local shell)
+	// Block iOS WKWebView pinch-to-zoom
+	if (Capacitor.getPlatform() === 'ios') {
+		document.addEventListener('gesturestart', (e) => e.preventDefault());
+		document.addEventListener('gesturechange', (e) => e.preventDefault());
+	}
 }
 /* eslint-enable */

@@ -55,9 +55,8 @@ export function initNativeShellBoot(): void {
 			.catch(() => {});
 	}
 
-	// Capgo: confirm this bundle boots successfully. If this call never arrives within
-	// appReadyTimeout after an OTA update, the plugin rolls back to the previous bundle
-	// (the guard against shipping a broken update).
+	// Capgo's notifyAppReady is sent by the client entry (components/App.tsx) right after
+	// the first render, so routes outside the App layout (/welcome) confirm the bundle too.
 	//
 	// Delivery itself is the plugin's own autoUpdate (atBackground): it downloads on
 	// foreground and swaps the bundle when the app goes to the background, never in front
@@ -66,10 +65,7 @@ export function initNativeShellBoot(): void {
 	// line that reload landed while a new user was filling in the login form and threw
 	// them back to /welcome (measured on a device, 2026-11-29).
 	if (Capacitor.isPluginAvailable('CapacitorUpdater')) {
-		import('@capgo/capacitor-updater')
-			.then(({CapacitorUpdater}) => CapacitorUpdater.notifyAppReady())
-			.catch(() => {})
-			.then(() => import('./app-update'))
+		import('./app-update')
 			.then(({checkAppUpdate}) => checkAppUpdate())
 			.catch(() => {});
 	}
