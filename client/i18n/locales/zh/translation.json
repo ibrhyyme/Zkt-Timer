@@ -456,6 +456,31 @@
     "create_button": "创建房间"
   },
   "trainer": {
+    "csp_trace": {
+      "title": "CSP Trace",
+      "tile": "奇偶追踪练习",
+      "hold": "握法",
+      "how": "数字是计数顺序：每层从切线的上端开始，顺时针数。",
+      "even": "偶",
+      "odd": "奇",
+      "score": "答对 {{correct}} / {{total}}",
+      "groups": {
+        "corner_colors": "角块颜色排列",
+        "edge_colors": "棱块颜色排列",
+        "top_corners": "顶色角块",
+        "bottom_corners": "底色角块",
+        "top_edges": "顶色棱块",
+        "bottom_edges": "底色棱块"
+      },
+      "algorithm": "使用的公式（{{parity}}）",
+      "no_algorithm": "我们的公式集没有此形状的{{parity}}公式。",
+      "cube_shape": "已经是方形，没有奇偶。",
+      "next": "下一个打乱",
+      "own_scramble": "自己的打乱",
+      "show": "显示",
+      "invalid": "无法读取此打乱。",
+      "load_error": "公式加载失败。请检查网络后刷新页面。"
+    },
     "catalog": {
       "pick_group": "选择要练习的子组，对应的情况会显示在这里。",
       "large": "大型类别",

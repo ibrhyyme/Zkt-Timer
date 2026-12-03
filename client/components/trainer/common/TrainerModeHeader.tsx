@@ -12,7 +12,7 @@
  * buttons, `__btn`; filled `__cta` / `__ble` for the one primary action).
  */
 import React, {ReactNode} from 'react';
-import {Timer, Lightning, Eye, Target, CaretLeft, CaretRight, Stack} from 'phosphor-react';
+import {Timer, Lightning, Eye, Target, CaretLeft, CaretRight, Stack, Path} from 'phosphor-react';
 import type {TFunction} from 'i18next';
 import {useTranslation} from 'react-i18next';
 import block from '../../../styles/bem';
@@ -33,6 +33,7 @@ const KIND_META: Record<TrainerHeaderKind, {Icon: typeof Timer; color: AccentCol
 	efficiency: {Icon: Lightning, color: 'green', titleKey: 'trainer.landing_efficiency_title'},
 	recognition: {Icon: Eye, color: 'orange', titleKey: 'trainer.landing_recognition_title'},
 	ollcp: {Icon: Target, color: 'red', titleKey: 'trainer.landing_ollcp_title'},
+	'csp-trace': {Icon: Path, color: 'blue', titleKey: 'trainer.csp_trace.title'},
 	sets: {Icon: Stack, color: 'purple', titleKey: 'trainer.hub.sets_title'},
 };
 

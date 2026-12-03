@@ -2,102 +2,14 @@
  * Square-1 custom 2D canvas renderer.
  * Port of cstimer image_sq1 + scramble_sq1_new.js.
  *
- * State: SquareOneState class — 24 slices (12 top + 12 bottom), each with 4-bit piece id
+ * State: Sq1State (util/sq1/sq1_state.ts) — 24 slices (12 top + 12 bottom), each with 4-bit piece id
  * Render: HTML Canvas 2D, two circles side-by-side + middle layer
  */
 
 import React, { useEffect, useRef } from 'react';
 import { useCubePalette } from '../../../util/cube_colors/useCubePalette';
 import { SQ1_FACES } from '../../../util/cube_colors/palette';
-
-// ==================== SquareOneState (cstimer sq1.SqCubie port) ====================
-
-class SquareOneState {
-	ul: number; // Top-left 6 slice (24 bit = 6 x 4 bit piece id)
-	ur: number; // Top-right 6 slice
-	dl: number; // Bottom-left 6 slice
-	dr: number; // Bottom-right 6 slice
-	ml: number; // Middle layer flipped (0 or 1)
-
-	constructor() {
-		// Solved state piece sequence:
-		// 0 UB, 1 UBL, 2 UL, 3 UFL, 4 UF, 5 UFR, 6 UR, 7 UBR
-		// 8 DF, 9 DFR, a DR, b DBR, c DB, d DBL, e DL, f DFL
-		this.ul = 0x011233;
-		this.ur = 0x455677;
-		this.dl = 0x998bba;
-		this.dr = 0xddcffe;
-		this.ml = 0;
-	}
-
-	pieceAt(idx: number): number {
-		let ret: number;
-		if (idx < 6) {
-			ret = this.ul >> ((5 - idx) << 2);
-		} else if (idx < 12) {
-			ret = this.ur >> ((11 - idx) << 2);
-		} else if (idx < 18) {
-			ret = this.dl >> ((17 - idx) << 2);
-		} else {
-			ret = this.dr >> ((23 - idx) << 2);
-		}
-		return ret & 0xf;
-	}
-
-	doMove(move: number): void {
-		let temp: number;
-		move <<= 2;
-		if (move > 24) {
-			move = 48 - move;
-			temp = this.ul;
-			this.ul = ((this.ul >>> move) | (this.ur << (24 - move))) & 0xffffff;
-			this.ur = ((this.ur >>> move) | (temp << (24 - move))) & 0xffffff;
-		} else if (move > 0) {
-			temp = this.ul;
-			this.ul = ((this.ul << move) | (this.ur >>> (24 - move))) & 0xffffff;
-			this.ur = ((this.ur << move) | (temp >>> (24 - move))) & 0xffffff;
-		} else if (move === 0) {
-			temp = this.ur;
-			this.ur = this.dl;
-			this.dl = temp;
-			this.ml = 1 - this.ml;
-		} else if (move >= -24) {
-			move = -move;
-			temp = this.dl;
-			this.dl = ((this.dl << move) | (this.dr >>> (24 - move))) & 0xffffff;
-			this.dr = ((this.dr << move) | (temp >>> (24 - move))) & 0xffffff;
-		} else {
-			move = 48 + move;
-			temp = this.dl;
-			this.dl = ((this.dl >>> move) | (this.dr << (24 - move))) & 0xffffff;
-			this.dr = ((this.dr >>> move) | (temp << (24 - move))) & 0xffffff;
-		}
-	}
-}
-
-// ==================== Scramble parser ====================
-
-const MOVE_RE = /^\s*\(\s*(-?\d+),\s*(-?\d+)\s*\)\s*$/;
-
-function parseAndApply(scramble: string, sc: SquareOneState): void {
-	const cleaned = scramble.replace(/`/g, ''); // Clean backticks (generator adds them sometimes)
-	const moves = cleaned.split('/');
-	for (let i = 0; i < moves.length; i++) {
-		const mv = moves[i];
-		if (/^\s*$/.test(mv)) {
-			// Empty move, but slash present — apply only slash (except last iteration)
-			if (i < moves.length - 1) sc.doMove(0);
-			continue;
-		}
-		const m = MOVE_RE.exec(mv);
-		if (!m) continue;
-		const top = ((~~Number(m[1])) + 12) % 12;
-		const bot = ((~~Number(m[2])) + 12) % 12;
-		if (top !== 0) sc.doMove(top);
-		if (bot !== 0) sc.doMove(-bot);
-		if (i < moves.length - 1) sc.doMove(0); // Apply slash if not last
-	}
-}
+import { Sq1State, sq1StateFromScramble, sq1PieceFaces } from '../../../util/sq1/sq1_state';
 
 // ==================== Geometry constants ====================
 
@@ -170,21 +82,15 @@ function drawPoly(
 	ctx.stroke();
 }
 
-// ==================== Color tables (from cstimer image.js) ====================
-// The values themselves now live in util/cube_colors/palette.ts, where the settings screen
-// can reach them; this file only indexes into whatever the user chose.
-
-const UDCOL = 'UD';
-// Edge colors (pieces 0, 2, 4, 6 and 8, 10, 12, 14 side color)
-const ECOL = 'R-B-L-F-F-L-B-R-';
-// Corner colors (pieces 1, 3, 5, 7 and 9, 11, 13, 15 two colors: left + right)
-const CCOL = 'RBBLLFFRRFFLLBBR';
+// ==================== Colours ====================
+// The values live in util/cube_colors/palette.ts, where the settings screen can reach them;
+// sq1PieceFaces names a piece's faces, this file only looks them up in what the user chose.
 
 // ==================== Draw entire state ====================
 
 function drawState(
 	ctx: CanvasRenderingContext2D,
-	sc: SquareOneState,
+	sc: Sq1State,
 	width: number,
 	COLORS: Record<string, string>,
 	outline: string
@@ -195,19 +101,20 @@ function drawState(
 			? [width, SQB, SQB]
 			: [width, SQB * 3, SQB];
 		const val = sc.pieceAt(i);
-		const colorUD = COLORS[UDCOL[val >= 8 ? 1 : 0]];
+		const faces = sq1PieceFaces(val);
+		const colorUD = COLORS[faces[0]];
 		const cRot = -(i < 12 ? (i - 1) : (i - 6)) * Math.PI / 6;
 		const eRot = -(i < 12 ? i : (i - 5)) * Math.PI / 6;
 
 		if (val % 2 === 1) {
 			// Corner — covers 2 slices
-			drawPoly(ctx, COLORS[CCOL[val - 1]], rotatePoly(CPR, cRot), trans, outline);
-			drawPoly(ctx, COLORS[CCOL[val]], rotatePoly(CPL, cRot), trans, outline);
+			drawPoly(ctx, COLORS[faces[1]], rotatePoly(CPR, cRot), trans, outline);
+			drawPoly(ctx, COLORS[faces[2]], rotatePoly(CPL, cRot), trans, outline);
 			drawPoly(ctx, colorUD, rotatePoly(CPS, cRot), trans, outline);
 			i++; // corner covers 2 slices, skip next
 		} else {
 			// Edge — 1 slice
-			drawPoly(ctx, COLORS[ECOL[val]], rotatePoly(EP, eRot), trans, outline);
+			drawPoly(ctx, COLORS[faces[1]], rotatePoly(EP, eRot), trans, outline);
 			drawPoly(ctx, colorUD, rotatePoly(EPS, eRot), trans, outline);
 		}
 	}
@@ -228,15 +135,93 @@ function drawState(
 	}
 }
 
+// ==================== Trace overlay (CSP trace) ====================
+
+/** Unit direction of a slot's centre, as drawState places it (y grows downwards). */
+function slotDirection(slot: number): [number, number] {
+	const angle = (slot < 12 ? slot : slot - 5) * Math.PI / 6;
+	return [-Math.sin(angle), -Math.cos(angle)];
+}
+
+/**
+ * The slice line on both layers and a numbered badge on each labelled piece. The badge
+ * sits on the piece's top-colour area, at the middle of the slots the piece fills.
+ */
+function drawTraceOverlay(
+	ctx: CanvasRenderingContext2D,
+	sc: Sq1State,
+	width: number,
+	labels: Record<number, string>,
+	sliceColor: string,
+	badgeFill: string,
+	badgeText: string
+): void {
+	const centres: [number, number][] = [[SQB, SQB], [SQB * 3, SQB]];
+	// Slice: top layer between slots 11|0 and 5|6, bottom between 17|18 and 23|12.
+	for (let layer = 0; layer < 2; layer++) {
+		const [cx, cy] = centres[layer];
+		const [ax, ay] = slotDirection(layer * 12 + (layer ? 5.5 : -0.5));
+		ctx.beginPath();
+		ctx.moveTo((cx + ax * SQB) * width, (cy + ay * SQB) * width);
+		ctx.lineTo((cx - ax * SQB) * width, (cy - ay * SQB) * width);
+		ctx.strokeStyle = sliceColor;
+		ctx.lineWidth = 0.09 * width;
+		ctx.stroke();
+	}
+	ctx.textAlign = 'center';
+	ctx.textBaseline = 'middle';
+	ctx.font = `700 ${0.42 * width}px sans-serif`;
+	for (const [key, label] of Object.entries(labels)) {
+		const slot = Number(key);
+		const base = slot < 12 ? 0 : 12;
+		const piece = sc.pieceAt(slot);
+		const slots = [slot];
+		for (const other of [base + ((slot - base + 1) % 12), base + ((slot - base + 11) % 12)]) {
+			if (sc.pieceAt(other) === piece) slots.push(other);
+		}
+		// A corner's two halves can sit on either side of slot 0: average the directions.
+		let dx = 0;
+		let dy = 0;
+		for (const s of slots) {
+			const [x, y] = slotDirection(s);
+			dx += x;
+			dy += y;
+		}
+		const norm = Math.hypot(dx, dy) || 1;
+		const radius = piece % 2 ? 1.25 : 1.0;
+		const [cx, cy] = centres[base ? 1 : 0];
+		const x = (cx + (dx / norm) * radius) * width;
+		const y = (cy + (dy / norm) * radius) * width;
+		ctx.beginPath();
+		ctx.arc(x, y, 0.3 * width, 0, Math.PI * 2);
+		ctx.fillStyle = badgeFill;
+		ctx.fill();
+		ctx.fillStyle = badgeText;
+		ctx.fillText(label, x, y + 0.02 * width);
+	}
+}
+
+/** Black or white, whichever reads on a #rrggbb fill. */
+function readableOn(hex: string): string {
+	const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(hex);
+	if (!m) return '#ffffff';
+	const [r, g, b] = m.slice(1).map((v) => parseInt(v, 16));
+	return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#000000' : '#ffffff';
+}
+
 // ==================== React component ====================
 
 interface Props {
 	scramble: string;
 	className?: string;
 	baseWidth?: number;
+	/** Draw this state instead of the scramble's. */
+	state?: Sq1State;
+	/** CSP trace: slice line plus a badge per slot (any slot of the piece) with its count number. */
+	traceLabels?: Record<number, string>;
 }
 
-const Sq1Renderer: React.FC<Props> = ({ scramble, className, baseWidth: baseWidthProp }) => {
+const Sq1Renderer: React.FC<Props> = ({ scramble, className, baseWidth: baseWidthProp, state, traceLabels }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const palette = useCubePalette();
 
@@ -266,19 +251,18 @@ const Sq1Renderer: React.FC<Props> = ({ scramble, className, baseWidth: baseWidt
 		// Clear
 		ctx.clearRect(0, 0, w, h);
 
-		// Create state and apply scramble
-		const sc = new SquareOneState();
-		try {
-			parseAndApply(scramble || '', sc);
-		} catch {
-			// Parse error — solved state will be drawn
-		}
+		const sc = state || sq1StateFromScramble(scramble || '');
 
 		const colors: Record<string, string> = {};
 		SQ1_FACES.forEach((face, i) => { colors[face] = palette.sq1[i]; });
 
 		drawState(ctx, sc, baseWidth, colors, palette.outline);
-	}, [scramble, baseWidthProp, palette]);
+		if (traceLabels) {
+			const primary = getComputedStyle(canvas).getPropertyValue('--primary-color').trim();
+			const sliceColor = primary ? `rgb(${primary})` : palette.outline;
+			drawTraceOverlay(ctx, sc, baseWidth, traceLabels, sliceColor, palette.outline, readableOn(palette.outline));
+		}
+	}, [scramble, baseWidthProp, palette, state, traceLabels]);
 
 	return (
 		<canvas

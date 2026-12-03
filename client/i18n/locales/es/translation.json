@@ -460,6 +460,31 @@
     "create_button": "Crear sala"
   },
   "trainer": {
+    "csp_trace": {
+      "title": "CSP Trace",
+      "tile": "Práctica de rastreo de paridad",
+      "hold": "Agarre",
+      "how": "Los números son el orden de conteo: cada capa empieza en el extremo superior del corte y sigue en sentido horario.",
+      "even": "Par",
+      "odd": "Impar",
+      "score": "{{correct}} / {{total}} correctas",
+      "groups": {
+        "corner_colors": "Patrón de color de esquinas",
+        "edge_colors": "Patrón de color de aristas",
+        "top_corners": "Esquinas del color superior",
+        "bottom_corners": "Esquinas del color inferior",
+        "top_edges": "Aristas del color superior",
+        "bottom_edges": "Aristas del color inferior"
+      },
+      "algorithm": "Algoritmo a usar ({{parity}})",
+      "no_algorithm": "Nuestro set no tiene algoritmo {{parity}} para esta forma.",
+      "cube_shape": "Ya tiene forma de cubo, sin paridad.",
+      "next": "Siguiente mezcla",
+      "own_scramble": "Tu propia mezcla",
+      "show": "Mostrar",
+      "invalid": "No se pudo leer esta mezcla.",
+      "load_error": "No se pudieron cargar los algoritmos. Revisa tu conexión y recarga la página."
+    },
     "catalog": {
       "pick_group": "Elige los subgrupos que quieras estudiar y sus casos aparecerán aquí.",
       "large": "Categorías grandes",

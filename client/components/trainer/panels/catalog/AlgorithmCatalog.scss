@@ -152,6 +152,17 @@
 			width: 60px;
 			height: 60px;
 		}
+
+		// A Square-1 drawing with both layers: wider than tall, centred in the square.
+		&--wide {
+			display: flex;
+			align-items: center;
+			width: 84px;
+
+			@include bp-down($bp-sm) {
+				width: 70px;
+			}
+		}
 	}
 
 	// Learned / total on the picture's corner, on the page colour so it reads over any sticker.

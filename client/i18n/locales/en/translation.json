@@ -460,6 +460,31 @@
     "create_button": "Create Room"
   },
   "trainer": {
+    "csp_trace": {
+      "title": "CSP Trace",
+      "tile": "Parity tracing practice",
+      "hold": "Hold",
+      "how": "The numbers are the counting order: each layer starts at the top end of the slice and goes clockwise.",
+      "even": "Even",
+      "odd": "Odd",
+      "score": "{{correct}} / {{total}} correct",
+      "groups": {
+        "corner_colors": "Corner colour pattern",
+        "edge_colors": "Edge colour pattern",
+        "top_corners": "Top-colour corners",
+        "bottom_corners": "Bottom-colour corners",
+        "top_edges": "Top-colour edges",
+        "bottom_edges": "Bottom-colour edges"
+      },
+      "algorithm": "Algorithm to use ({{parity}})",
+      "no_algorithm": "Our set has no {{parity}} algorithm for this shape.",
+      "cube_shape": "Already a cube shape, no parity.",
+      "next": "Next scramble",
+      "own_scramble": "Your own scramble",
+      "show": "Show",
+      "invalid": "This scramble could not be read.",
+      "load_error": "The algorithms could not be loaded. Check your connection and reload the page."
+    },
     "catalog": {
       "pick_group": "Pick the subgroups you want to study and their cases appear here.",
       "large": "Large categories",

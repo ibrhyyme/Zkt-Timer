@@ -18,6 +18,7 @@ import {useMe} from '../../util/hooks/useMe';
 import RecognitionRoot from './recognition/RecognitionRoot';
 import EfficiencyRoot from './efficiency/EfficiencyRoot';
 import OllcpRoot from './ollcp/OllcpRoot';
+import CspTraceRoot from './csp_trace/CspTraceRoot';
 import {ensureCubingReady} from '../../util/trainer/algorithm_engine';
 import {ensureKPuzzleReady} from '../../util/trainer/pattern_utils';
 import {loadLLPatterns} from '../../util/trainer/ll_patterns';
@@ -45,6 +46,11 @@ function TrainerContent() {
 
 	if (state.view === 'landing' || state.view === 'modes') {
 		return <TrainerLanding />;
+	}
+
+	// Square-1 CSP trace saves nothing, so visitors use it too (owner decision 2026-12-03).
+	if (state.mode === 'csp-trace') {
+		return <CspTraceRoot />;
 	}
 
 	const otherTrainer = state.mode === 'recognition' || state.mode === 'efficiency' || state.mode === 'ollcp';

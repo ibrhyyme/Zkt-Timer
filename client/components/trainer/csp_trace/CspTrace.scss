@@ -1,0 +1,245 @@
+@import '../../../styles/config';
+
+// Square-1 CSP trace practice. A tool page: one centred column under the trainer header,
+// scrolling inside the shell like the other trainers.
+.#{$namespace}-trainer-csp {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior-y: contain;
+	padding: $zt-space-4;
+	color: rgb(var(--text-color));
+
+	&__column {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-5;
+		max-width: 720px;
+		margin: 0 auto;
+	}
+
+	&__loading {
+		display: flex;
+		justify-content: center;
+		padding: $zt-space-7 0;
+		font-size: 1.5rem;
+		color: $zt-text-muted;
+	}
+
+	&__puzzle,
+	&__result {
+		@include zt-card($zt-space-4);
+
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-3;
+	}
+
+	&__scramble {
+		margin: 0;
+		font-family: $zt-font-mono;
+		font-size: 1rem;
+		line-height: 1.6;
+		word-break: break-word;
+	}
+
+	&__hold {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: $zt-space-2;
+	}
+
+	&__eyebrow {
+		@include zt-eyebrow;
+	}
+
+	&__tag {
+		padding: 2px $zt-space-2;
+		border-radius: $zt-radius-sm;
+		background: $zt-control-bg;
+		font-family: $zt-font-mono;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+
+	&__shape {
+		font-weight: 600;
+	}
+
+	&__figure {
+		max-width: 520px;
+		width: 100%;
+		margin: 0 auto;
+	}
+
+	&__note {
+		margin: 0;
+		font-size: 0.875rem;
+		line-height: 1.5;
+		color: $zt-text-muted;
+	}
+
+	&__question {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: $zt-space-2;
+	}
+
+	&__answers {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: $zt-space-2;
+		width: 100%;
+		max-width: 420px;
+	}
+
+	&__answer {
+		@include zt-control;
+
+		height: $zt-control-h-lg;
+		font-family: inherit;
+		font-size: 1rem;
+		font-weight: 700;
+		cursor: pointer;
+
+		&:disabled {
+			cursor: default;
+		}
+
+		// The right answer takes the success fill, a wrong pick the error fill; the text is the
+		// page colour on both, never the fill's hue.
+		&--right,
+		&--right:disabled {
+			background: rgb(var(--success-color));
+			color: rgb(var(--theme-background));
+		}
+
+		&--wrong,
+		&--wrong:disabled {
+			background: rgb(var(--error-color));
+			color: rgb(var(--theme-background));
+		}
+	}
+
+	&__score {
+		font-family: $zt-font-mono;
+		font-size: 0.875rem;
+		color: $zt-text-muted;
+	}
+
+	&__groups {
+		width: 100%;
+		border-collapse: collapse;
+
+		th,
+		td {
+			padding: $zt-space-2 0;
+			border-bottom: 1px solid $zt-card-border;
+			vertical-align: middle;
+		}
+
+		th {
+			padding-right: $zt-space-3;
+			font-weight: 500;
+			text-align: left;
+		}
+	}
+
+	&__total th,
+	&__total td {
+		border-bottom: 0;
+		font-weight: 700;
+	}
+
+	&__chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-1;
+	}
+
+	// A piece: its top or bottom colour, or its side colour(s); a corner shows both halves.
+	&__chip {
+		display: inline-flex;
+		width: 18px;
+		height: 18px;
+		overflow: hidden;
+		border: 1px solid $zt-control-border;
+		border-radius: $zt-radius-sm;
+
+		&--corner {
+			width: 28px;
+		}
+	}
+
+	&__chip-part {
+		flex: 1;
+	}
+
+	&__parity {
+		padding-left: $zt-space-3;
+		font-family: $zt-font-mono;
+		font-weight: 600;
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	&__algorithm {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-1;
+	}
+
+	&__alg {
+		font-family: $zt-font-mono;
+		font-size: 1rem;
+		font-weight: 600;
+		word-break: break-word;
+	}
+
+	&__actions {
+		display: flex;
+		justify-content: center;
+	}
+
+	&__own {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-2;
+	}
+
+	&__own-row {
+		display: flex;
+		gap: $zt-space-2;
+	}
+
+	&__input {
+		flex: 1;
+		min-width: 0;
+		height: $zt-control-h-md;
+		padding: 0 $zt-space-3;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-md;
+		background: $zt-card-bg;
+		color: rgb(var(--text-color));
+		font-family: $zt-font-mono;
+		font-size: 0.9375rem;
+
+		&:focus {
+			border-color: rgb(var(--primary-color));
+			outline: none;
+		}
+
+		&--invalid {
+			border-color: rgb(var(--error-color));
+		}
+	}
+
+	&__error {
+		margin: 0;
+		font-size: 0.875rem;
+		color: rgb(var(--error-color));
+	}
+}

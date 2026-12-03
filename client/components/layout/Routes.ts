@@ -291,6 +291,8 @@ export const routes: (PageContext | RedirectPath)[] = [
 	trainerRoute('/trainer/ollcp/train'),
 	trainerRoute('/trainer/ollcp/detail'),
 	trainerRoute('/trainer/ollcp'),
+	// Square-1 CSP trace, opened from the Square-1 tab of the algorithm catalog.
+	trainerRoute('/trainer/csp-trace'),
 	// Trainer landing (mode selection) is public for SEO — anon visitors see the cards,
 	// but selecting a mode requires login (handled in TrainerLanding + restricted sub-routes).
 	trainerRoute('/trainer', false),

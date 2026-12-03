@@ -31,10 +31,10 @@ import type {RecognitionView} from '../../../components/trainer/recognition/type
 import type {EfficiencyView} from '../../../components/trainer/efficiency/types';
 import {idFromSlugWithId, slugWithId} from '../../../../shared/url_slug';
 
-export type TrainerEntry = 'modes' | 'algorithms' | 'sets' | 'community' | 'recognition' | 'efficiency' | 'ollcp';
+export type TrainerEntry = 'modes' | 'algorithms' | 'sets' | 'community' | 'recognition' | 'efficiency' | 'ollcp' | 'csp-trace';
 
 /** Entries that are their own TrainerMode (each manages its sub-views). */
-const MODE_ENTRIES: readonly TrainerMode[] = ['recognition', 'efficiency', 'ollcp'];
+const MODE_ENTRIES: readonly TrainerMode[] = ['recognition', 'efficiency', 'ollcp', 'csp-trace'];
 const LEGACY_STUDY_ENTRIES: readonly StudyMode[] = ['standard', 'smart'];
 
 export const HUB_PATH = '/trainer';

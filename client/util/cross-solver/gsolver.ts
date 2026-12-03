@@ -560,7 +560,10 @@ export function solveSQ1(scramble: string): SolverResult[] {
 	// Parse SQ1 scramble
 	const curScramble: number[] = [];
 	const movere = /^\s*\(\s*(-?\d+),\s*(-?\d+)\s*\)\s*$/;
-	const moveseq = scramble.split('/');
+	// The random-state generator marks its phase boundary as `/`; cstimer strips the
+	// backticks before a tool sees the scramble, and without that the two segments around
+	// the mark fail the regex and drop out of the state.
+	const moveseq = scramble.replace(/`/g, '').split('/');
 	for (const seg of moveseq) {
 		if (/^\s*$/.exec(seg)) {
 			curScramble.push(0);

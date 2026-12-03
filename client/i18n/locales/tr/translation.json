@@ -460,6 +460,31 @@
     "create_button": "Oda Oluştur"
   },
   "trainer": {
+    "csp_trace": {
+      "title": "CSP Trace",
+      "tile": "Parite izleme antrenmanı",
+      "hold": "Tutuş",
+      "how": "Rakamlar sayma sırası: her katman kesme çizgisinin üst ucundan başlar, saat yönünde gider.",
+      "even": "Çift",
+      "odd": "Tek",
+      "score": "{{correct}} / {{total}} doğru",
+      "groups": {
+        "corner_colors": "Köşe renk dizilimi",
+        "edge_colors": "Kenar renk dizilimi",
+        "top_corners": "Üst renk köşeleri",
+        "bottom_corners": "Alt renk köşeleri",
+        "top_edges": "Üst renk kenarları",
+        "bottom_edges": "Alt renk kenarları"
+      },
+      "algorithm": "Kullanılacak algoritma ({{parity}})",
+      "no_algorithm": "Setimizde bu şeklin {{parity}} algoritması yok.",
+      "cube_shape": "Şekil zaten küp, parite yok.",
+      "next": "Sonraki karıştırma",
+      "own_scramble": "Kendi karıştırman",
+      "show": "Göster",
+      "invalid": "Bu karıştırma okunamadı.",
+      "load_error": "Algoritmalar yüklenemedi. Bağlantını kontrol edip sayfayı yenile."
+    },
     "catalog": {
       "pick_group": "Çalışmak istediğin alt grupları seç, vakaları burada listelenir.",
       "large": "Büyük kategoriler",

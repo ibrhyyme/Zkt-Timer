@@ -26,7 +26,7 @@ export interface CheckedAlgorithm {
 	subset: string;
 }
 
-export type TrainerMode = 'standard' | 'smart' | 'recognition' | 'efficiency' | 'ollcp';
+export type TrainerMode = 'standard' | 'smart' | 'recognition' | 'efficiency' | 'ollcp' | 'csp-trace';
 /** The two ways to study in the Algorithm Trainer. Same values as TrainerMode, so every `mode === 'smart'` check keeps working. */
 export type StudyMode = Extract<TrainerMode, 'standard' | 'smart'>;
 export type TimerState = 'IDLE' | 'READY' | 'RUNNING' | 'STOPPED';

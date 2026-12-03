@@ -9,6 +9,7 @@
  */
 import React, {useCallback, useMemo, useState} from 'react';
 import {useTranslation} from 'react-i18next';
+import {useHistory} from 'react-router-dom';
 import block from '../../../../styles/bem';
 import {useTrainerContext} from '../../TrainerContext';
 import {useAlgorithmData, getLearnedStatus} from '../../hooks/useAlgorithmData';
@@ -30,10 +31,15 @@ import {
 import {CUBE_TYPE_PUZZLE, cubeTypeOfCategory} from '../../../../../shared/trainer/alg_sets';
 import type {TrainerCubeType} from '../../../../../shared/trainer/alg_sets';
 import CasePattern from '../../common/CasePattern';
+import Sq1Renderer from '../../../modules/scramble/Sq1Renderer';
 import LoadingIcon from '../../../common/LoadingIcon';
 import './AlgorithmCatalog.scss';
 
 const b = block('trainer-catalog');
+
+const CSP_TRACE_PATH = '/trainer/csp-trace';
+// Any scrambled Square-1 will do for the tile's picture (this one is back in cube shape).
+const CSP_TILE_SCRAMBLE = '(1,0)/ (-1,-1)/ (3,0)/ (-2,-5)/ (0,-3)/ (-1,0)';
 
 interface Tile {
 	category: string;
@@ -46,6 +52,7 @@ interface Tile {
 export default function AlgorithmCatalog() {
 	const {t} = useTranslation();
 	const {state, dispatch} = useTrainerContext();
+	const history = useHistory();
 	const {categories, getSubsets, getAlgorithmsWithSubset} = useAlgorithmData();
 	useLLPatternsReady(); // Re-render tiles when patterns are loaded
 	usePuzzlePatternsReady();
@@ -135,6 +142,27 @@ export default function AlgorithmCatalog() {
 		);
 	};
 
+	// Square-1 also has the CSP trace practice, a tool rather than a category.
+	const cspTile =
+		puzzle === 'Square-1' ? (
+			<a
+				key="csp-trace"
+				className={b('tile')}
+				href={CSP_TRACE_PATH}
+				onClick={(e) => {
+					if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+					e.preventDefault();
+					history.push(CSP_TRACE_PATH);
+				}}
+			>
+				<span className={b('figure', {wide: true})}>
+					<Sq1Renderer scramble={CSP_TILE_SCRAMBLE} baseWidth={18} />
+				</span>
+				<span className={b('name')}>{t('trainer.csp_trace.title')}</span>
+				<span className={b('long-name')}>{t('trainer.csp_trace.tile')}</span>
+			</a>
+		) : null;
+
 	return (
 		<div className={b()}>
 			{puzzles.length > 1 ? (
@@ -159,7 +187,12 @@ export default function AlgorithmCatalog() {
 			{/* Smart Cube mode hides the other puzzles' tabs: say where they went. */}
 			{state.mode === 'smart' ? <p className={b('note')}>{t('trainer.catalog.smart_only')}</p> : null}
 
-			{sections.regular.length > 0 ? <div className={b('grid')}>{sections.regular.map(renderTile)}</div> : null}
+			{sections.regular.length > 0 || cspTile ? (
+				<div className={b('grid')}>
+					{sections.regular.map(renderTile)}
+					{cspTile}
+				</div>
+			) : null}
 
 			{sections.large.length > 0 ? (
 				<section className={b('section')}>

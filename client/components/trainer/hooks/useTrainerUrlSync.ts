@@ -218,7 +218,7 @@ export function useTrainerUrlSync() {
 			return;
 		}
 		const s = state;
-		if (s.mode === 'recognition' || s.mode === 'efficiency' || s.mode === 'ollcp') return;
+		if (s.mode === 'recognition' || s.mode === 'efficiency' || s.mode === 'ollcp' || s.mode === 'csp-trace') return;
 
 		const loc = locRef.current;
 		const mode: StudyMode | null = isStudyModeState(s.mode) ? s.mode : null;
