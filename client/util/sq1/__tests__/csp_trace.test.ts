@@ -83,6 +83,25 @@ describe('CSP trace', () => {
 		expect(missing).toBeLessThan(30);
 	});
 
+	it('moves the count start without changing the algorithm', () => {
+		for (let i = 0; i < 100; i++) {
+			const scramble = generateScramble('sqrs');
+			const base = traceCsp(scramble, holds);
+			const moved = traceCsp(scramble, holds, {top: 1 + (i % 3), bottom: -(i % 2)});
+			if (!base || !moved) throw new Error('no trace');
+			expect(base.odd).toBe(base.setOdd);
+			expect(moved.setOdd).toBe(base.setOdd);
+			expect(moved.algorithm).toBe(base.algorithm);
+			expect(moved.groups.reduce((odd, g) => odd !== g.odd, false)).toBe(moved.odd);
+			// A whole turn of the start is no move at all.
+			const top = base.topOrder.length;
+			const bottom = base.bottomOrder.length;
+			expect(traceCsp(scramble, holds, {top, bottom: -bottom})).toEqual(base);
+			// The start moves along the same pieces: the reading is the set's, turned.
+			expect(moved.topOrder[0]).toBe(base.topOrder[(1 + (i % 3)) % top]);
+		}
+	});
+
 	it('tells a pasted sequence from other text', () => {
 		expect(isSq1Sequence('(1,0)/ (-1,-1)/ (3,0)/')).toBe(true);
 		expect(isSq1Sequence('/ -1,-2 / -3,0 /')).toBe(true);

@@ -81,6 +81,101 @@
 		color: $zt-text-muted;
 	}
 
+	// Count start and face colours: the user's own method, under the drawing they change.
+	&__controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-3 $zt-space-5;
+		padding-top: $zt-space-3;
+		border-top: 1px solid $zt-card-border;
+	}
+
+	&__control {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-2;
+	}
+
+	&__steppers,
+	&__presets {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: $zt-space-2;
+	}
+
+	&__stepper {
+		display: inline-flex;
+		align-items: center;
+		gap: $zt-space-1;
+	}
+
+	&__stepper-label {
+		margin-right: $zt-space-1;
+		font-size: 0.875rem;
+		font-weight: 500;
+	}
+
+	&__step {
+		@include zt-control;
+
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: $zt-control-h-sm;
+		height: $zt-control-h-sm;
+		padding: 0;
+		cursor: pointer;
+	}
+
+	&__step-value {
+		min-width: 2.5ch;
+		font-family: $zt-font-mono;
+		font-weight: 600;
+		text-align: center;
+	}
+
+	&__reset {
+		@include zt-control;
+
+		height: $zt-control-h-sm;
+		padding: 0 $zt-space-3;
+		font-family: inherit;
+		font-size: 0.875rem;
+		cursor: pointer;
+	}
+
+	// A top / bottom colour pair: the two faces side by side; the picked one carries the accent edge.
+	&__preset {
+		display: inline-flex;
+		width: 40px;
+		height: $zt-control-h-sm;
+		padding: 2px;
+		overflow: hidden;
+		border: 2px solid $zt-control-border;
+		border-radius: $zt-radius-md;
+		background: transparent;
+		cursor: pointer;
+
+		@include zt-focus-ring;
+
+		&--active {
+			border-color: rgb(var(--primary-color));
+		}
+	}
+
+	&__preset-half {
+		flex: 1;
+
+		&:first-child {
+			border-radius: $zt-radius-sm 0 0 $zt-radius-sm;
+		}
+
+		&:last-child {
+			border-radius: 0 $zt-radius-sm $zt-radius-sm 0;
+		}
+	}
+
 	&__question {
 		display: flex;
 		flex-direction: column;

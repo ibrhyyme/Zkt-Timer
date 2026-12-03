@@ -60,11 +60,14 @@ export interface CspTrace {
 	twist: [number, number];
 	/** The scrambled puzzle turned into the hold. */
 	held: Sq1State;
+	/** The answer in the user's count: the set's start moved on by the counting offset. */
 	odd: boolean;
+	/** The answer in the set's own count, which names the algorithm. */
+	setOdd: boolean;
 	groups: CspGroup[];
-	/** The set's algorithm for this hold and answer; missing when the set lacks it. */
+	/** The set's algorithm for this hold and the set's answer; missing when the set lacks it. */
 	algorithm?: string;
-	/** Already a cube shape: with an even answer there is nothing to do. */
+	/** Already a cube shape: with an even set answer there is nothing to do. */
 	cubeShape: boolean;
 	/** A slot of each piece in counting order, per layer (renderer slot numbers). */
 	topOrder: number[];
@@ -105,7 +108,11 @@ function readLayer(state: Sq1State, layer: LayerReading): {piece: number; slot: 
 	return out;
 }
 
-const rotate = <T>(list: T[], by: number): T[] => list.map((_, i) => list[(i + by) % list.length]);
+const rotate = <T>(list: T[], by: number): T[] => {
+	const n = list.length;
+	const start = ((by % n) + n) % n;
+	return list.map((_, i) => list[(i + start) % n]);
+};
 
 function inversionsOdd(values: number[]): boolean {
 	let odd = false;
@@ -219,6 +226,14 @@ const CUBE_KEYS = (() => {
 const signedTwist = (n: number) => (n > 6 ? n - 12 : n);
 const twistCost = (n: number) => Math.min(n, 12 - n);
 
+/** Pieces the user moves the count start on from the set's start, per layer (may be negative). */
+export interface CspOffset {
+	top: number;
+	bottom: number;
+}
+
+const NO_OFFSET: CspOffset = {top: 0, bottom: 0};
+
 const TWISTS: [number, number][] = [];
 for (let u = 0; u < 12; u++) for (let d = 0; d < 12; d++) TWISTS.push([u, d]);
 TWISTS.sort((a, b) => twistCost(a[0]) + twistCost(a[1]) - (twistCost(b[0]) + twistCost(b[1])));
@@ -228,7 +243,7 @@ TWISTS.sort((a, b) => twistCost(a[0]) + twistCost(a[1]) - (twistCost(b[0]) + twi
  * z2 comes first, then the smallest twist, preferring one for which the set has the
  * algorithm the answer asks for.
  */
-export function traceCsp(scramble: string, holds: Map<string, CspHold>): CspTrace | null {
+export function traceCsp(scramble: string, holds: Map<string, CspHold>, offset: CspOffset = NO_OFFSET): CspTrace | null {
 	const start = applyLegalSq1Moves(new Sq1State(), parseSq1Moves(scramble));
 	if (!start) return null;
 	const turned = start.clone();
@@ -240,15 +255,17 @@ export function traceCsp(scramble: string, holds: Map<string, CspHold>): CspTrac
 		if (d) held.doMove(-d);
 		const hold = holds.get(sq1ShapeKey(held));
 		if (!hold) continue;
-		const count = countIn(held, hold.topShift, hold.bottomShift);
+		const setOdd = countIn(held, hold.topShift, hold.bottomShift).odd;
+		const count = countIn(held, hold.topShift + offset.top, hold.bottomShift + offset.bottom);
 		const trace: CspTrace = {
 			shape: hold.shape,
 			flipped,
 			twist: [signedTwist(u), signedTwist(d)],
 			held,
 			odd: count.odd,
+			setOdd,
 			groups: count.groups,
-			algorithm: count.odd ? hold.odd : hold.even,
+			algorithm: setOdd ? hold.odd : hold.even,
 			cubeShape: CUBE_KEYS.has(sq1ShapeKey(held)),
 			topOrder: count.topOrder,
 			bottomOrder: count.bottomOrder,
