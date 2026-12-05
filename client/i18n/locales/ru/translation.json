@@ -1966,7 +1966,10 @@
     "preset_bg_galaxy": "Галактика",
     "preset_bg_horizon": "Неоновый горизонт",
     "preset_bg_topo": "Топография",
-    "preset_bg_bokeh": "Боке"
+    "preset_bg_bokeh": "Боке",
+    "preset_bg_mosaic": "Мозаика",
+    "preset_bg_waves": "Волны",
+    "preset_bg_mesh": "Градиент"
   },
   "timer_settings": {
     "decimal_points": "Десятичные знаки таймера",
@@ -6622,10 +6625,8 @@
   "feature_tips": {
     "new": "Новое",
     "look": "Посмотреть",
-    "warmup_mode_title": "Режим разминки",
-    "warmup_mode": "Нажмите кнопку с пламенем, и сборки на разминке не будут сохраняться.",
-    "preset_backgrounds_title": "Готовые фоны",
-    "preset_backgrounds": "Поставьте живую сцену за таймером. Она берёт цвета вашей темы."
+    "new_looks_title": "Новые темы и фоны",
+    "new_looks": "В настройках внешнего вида появились 4 новые темы и 3 новых готовых фона."
   },
   "admin_competition_gift": {
     "title": "Подарок за соревнование",

@@ -25,7 +25,7 @@ const THUMB_H = 180;
 
 /**
  * The ready-made backgrounds as tiles, each drawn as its still frame in the current theme.
- * One hidden WebGL canvas draws all six and copies them into the tiles, so the page holds a
+ * One hidden WebGL canvas draws them all and copies them into the tiles, so the page holds a
  * single GPU context. The tiles follow a theme change, a colour being dragged included.
  */
 export default function PresetBackgroundPicker() {
@@ -41,9 +41,9 @@ export default function PresetBackgroundPicker() {
 	const upload = resolveTimerBackground(me?.timer_background, mobileMode ? 'mobile' : 'desktop');
 	const uploadUrl = upload ? getStorageURL(upload.storage_path) : '';
 
-	// Reaching the backgrounds is what the feature tip was for.
+	// Reaching the new themes and backgrounds is what the feature tip was for.
 	useEffect(() => {
-		markFeatureTipSeen('preset_backgrounds');
+		markFeatureTipSeen('new_looks');
 	}, []);
 
 	useEffect(() => {

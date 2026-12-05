@@ -18,7 +18,6 @@ import {
 	readFeatureTipPreview,
 	readFeatureTipState,
 } from '../../../lib/feature_tips/store';
-import { useWarmup } from '../../../lib/warmup/store';
 import PresetBackground from '../timer_background/presets/PresetBackground';
 import { PRESET_BACKGROUND_IDS } from '../timer_background/presets/preset_shaders';
 
@@ -36,14 +35,17 @@ interface Props {
 	blocked: boolean;
 }
 
+// Newest first: the list grows at its end, and a card about new backgrounds opens on them.
+const PREVIEW_ORDER = [...PRESET_BACKGROUND_IDS].reverse();
+
 /** The ready-made backgrounds, one after another, live in the user's theme. */
 function PresetBackgroundsVisual() {
 	const [index, setIndex] = useState(0);
 	useEffect(() => {
-		const timer = setInterval(() => setIndex((i) => (i + 1) % PRESET_BACKGROUND_IDS.length), PREVIEW_STEP_MS);
+		const timer = setInterval(() => setIndex((i) => (i + 1) % PREVIEW_ORDER.length), PREVIEW_STEP_MS);
 		return () => clearInterval(timer);
 	}, []);
-	return <PresetBackground preset={PRESET_BACKGROUND_IDS[index]} moving paused={false} className={b('canvas')} />;
+	return <PresetBackground preset={PREVIEW_ORDER[index]} moving paused={false} className={b('canvas')} />;
 }
 
 /**
@@ -55,7 +57,6 @@ export default function FeatureTip({ blocked }: Props) {
 	const history = useHistory();
 	const modals = useGeneral('modals');
 	const [tip, setTip] = useState<FeatureTipDef | null>(null);
-	const warmupActive = useWarmup().active;
 
 	const blockedRef = useRef(blocked);
 	blockedRef.current = blocked;
@@ -95,11 +96,6 @@ export default function FeatureTip({ blocked }: Props) {
 	useEffect(() => {
 		if (blocked) setTip(null);
 	}, [blocked]);
-
-	// The warm-up card has done its job the moment the flame button is pressed.
-	useEffect(() => {
-		if (warmupActive && tip?.id === 'warmup_mode') setTip(null);
-	}, [warmupActive, tip]);
 
 	if (!tip) return null;
 

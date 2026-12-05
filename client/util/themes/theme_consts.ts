@@ -20,6 +20,10 @@ export const Preset = [
 	'sky',
 	'rose',
 	'lavender',
+	'sand',
+	'citrus',
+	'frost',
+	'gold',
 ] as const;
 export type PresetKey = typeof Preset[number];
 
@@ -286,6 +290,54 @@ export const APP_THEME_PRESETS: PresetThemeValues = {
 			primary_color: '109, 40, 217',
 			secondary_color: '4, 120, 87',
 			text_color: '33, 22, 64',
+		},
+	},
+	sand: {
+		name: 'Sand',
+		proOnly: true,
+		values: {
+			background_color: '239, 229, 211',
+			button_color: '219, 203, 176',
+			module_color: '231, 219, 197',
+			primary_color: '166, 61, 30',
+			secondary_color: '21, 94, 117',
+			text_color: '51, 36, 20',
+		},
+	},
+	citrus: {
+		name: 'Citrus',
+		proOnly: true,
+		values: {
+			background_color: '250, 250, 232',
+			button_color: '226, 230, 186',
+			module_color: '242, 244, 214',
+			primary_color: '77, 124, 15',
+			secondary_color: '194, 65, 12',
+			text_color: '33, 38, 12',
+		},
+	},
+	frost: {
+		name: 'Frost',
+		proOnly: true,
+		values: {
+			background_color: '241, 243, 246',
+			button_color: '208, 213, 220',
+			module_color: '229, 232, 237',
+			primary_color: '17, 24, 39',
+			secondary_color: '100, 116, 139',
+			text_color: '3, 7, 18',
+		},
+	},
+	gold: {
+		name: 'Gold',
+		proOnly: true,
+		values: {
+			background_color: '17, 15, 11',
+			button_color: '40, 35, 25',
+			module_color: '10, 9, 6',
+			primary_color: '214, 173, 60',
+			secondary_color: '165, 180, 252',
+			text_color: '247, 240, 222',
 		},
 	},
 };

@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Fire } from 'phosphor-react';
 import { getSetting } from '../../../db/settings/query';
-import { markFeatureTipSeen } from '../../../lib/feature_tips/store';
 import { getWarmupThreshold } from '../../../lib/warmup/auto_save';
 import { getTimeString } from '../../../util/time';
 import { isWarmupActive, useWarmup } from '../../../lib/warmup/store';
@@ -43,7 +42,6 @@ export default function WarmupToggle(props: Props) {
 
 	function handleClick() {
 		if (toggleWarmup() && isWarmupActive()) {
-			markFeatureTipSeen('warmup_mode');
 			displayTimerAlert({ text: warmupOnNotice(), backgroundColor: 'orange' });
 		}
 	}

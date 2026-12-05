@@ -5,7 +5,17 @@
 //
 // Kept free of DOM and React so the list and the sources can be tested in node.
 
-export const PRESET_BACKGROUND_IDS = ['aurora', 'liquid', 'galaxy', 'horizon', 'topo', 'bokeh'] as const;
+export const PRESET_BACKGROUND_IDS = [
+	'aurora',
+	'liquid',
+	'galaxy',
+	'horizon',
+	'topo',
+	'bokeh',
+	'mosaic',
+	'waves',
+	'mesh',
+] as const;
 
 export type PresetBackgroundId = (typeof PRESET_BACKGROUND_IDS)[number];
 
@@ -218,6 +228,66 @@ vec3 scene(vec2 fc) {
 		col = blendc(col, bc, disc * mix(0.28, 0.55, depth));
 	}
 	return col;
+}`,
+	mosaic: `
+vec3 scene(vec2 fc) {
+	float cell = max(u_res.x, u_res.y) / 14.0;
+	vec2 g = (fc - 0.5 * u_res) / cell + 0.5;
+	vec2 id = floor(g);
+	vec2 f = fract(g) - 0.5;
+	// A rounded sticker with a gap around it, its edge smoothed over one pixel.
+	vec2 q = abs(f) - 0.36;
+	float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.06;
+	float px = 1.0 / cell;
+	float sticker = smoothstep(px, -px, d);
+	float h = hash(id);
+	// Stickers light up one by one, in random order with a slow diagonal drift. A sticker takes a new
+	// colour only at the bottom of its wave, while it is unlit, so no colour ever jumps.
+	float phase = dot(id, vec2(0.35, 0.22)) - u_time * 0.24 + h * 6.2832;
+	float lit = smoothstep(0.7, 1.0, 0.5 + 0.5 * sin(phase));
+	float cycle = floor((phase + 1.5708) / 6.2832);
+	float pick = hash(id + vec2(cycle * 1.37, cycle * 0.71));
+	vec3 c = pick < 0.55 ? u_pri : u_sec;
+	// The band with the scramble and the time stays dim. Measured at the sticker's centre,
+	// so a sticker is never half bright.
+	float dy = abs(id.y * cell) / u_res.y;
+	float calm = mix(0.3, 1.0, smoothstep(0.1, 0.35, dy));
+	vec3 col = blendc(mix(u_bg, u_mod, 0.6 * sticker), u_txt, sticker * 0.03);
+	return blendc(col, c, sticker * lit * 0.28 * calm);
+}`,
+	waves: `
+vec3 scene(vec2 fc) {
+	vec2 p = (fc - 0.5 * u_res) / u_res.y;
+	float t = u_time * 0.08;
+	float w = sin(p.x * 2.1 + t) * 0.08 + sin(p.x * 4.3 - t * 1.3 + p.y * 1.5) * 0.035 + sin(p.x * 1.1 + t * 0.6 + 2.0) * 0.06;
+	float v = (p.y + w) * 22.0;
+	float fw = fwidth(v);
+	float line = 1.0 - smoothstep(0.0, fw * 1.2, abs(fract(v + 0.5) - 0.5));
+	vec3 c = mix(u_pri, u_sec, 0.5 + 0.5 * sin(v * 0.12 + t));
+	vec3 col = mix(u_bg, u_mod, 0.5 - 0.5 * p.y);
+	col = blendc(col, u_pri, exp(-(p.y + 0.5) * 4.0) * 0.18);
+	// Fainter across the middle, where the time sits.
+	return blendc(col, c, line * mix(0.3, 0.75, smoothstep(0.05, 0.45, abs(p.y))));
+}`,
+	mesh: `
+vec3 scene(vec2 fc) {
+	vec2 uv = fc / u_res;
+	float asp = u_res.x / u_res.y;
+	vec2 p = vec2(uv.x * asp, uv.y);
+	float t = u_time * 0.06;
+	// Three soft colour patches drifting near the corners, away from the time.
+	vec2 c1 = vec2((0.2 + 0.15 * sin(t * 1.1)) * asp, 0.82 + 0.1 * cos(t * 0.9));
+	vec2 c2 = vec2((0.85 + 0.1 * cos(t * 0.8)) * asp, 0.22 + 0.15 * sin(t * 1.3));
+	vec2 c3 = vec2((0.65 + 0.2 * sin(t * 0.7 + 2.0)) * asp, 0.95 + 0.08 * sin(t * 1.2));
+	vec2 d1 = p - c1;
+	vec2 d2 = p - c2;
+	vec2 d3 = p - c3;
+	vec3 col = mix(u_bg, u_mod, 0.3);
+	col = blendc(col, u_pri, exp(-dot(d1, d1) * 3.0) * 0.55);
+	col = blendc(col, u_sec, exp(-dot(d2, d2) * 3.0) * 0.5);
+	col = blendc(col, mix(u_pri, u_sec, 0.5), exp(-dot(d3, d3) * 4.0) * 0.4);
+	// A grain under one colour step, or a wide soft gradient shows 8-bit bands.
+	return col + (hash(fc) - 0.5) / 255.0;
 }`,
 };
 

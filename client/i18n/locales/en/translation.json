@@ -1916,7 +1916,10 @@
     "preset_bg_galaxy": "Galaxy",
     "preset_bg_horizon": "Neon Horizon",
     "preset_bg_topo": "Topography",
-    "preset_bg_bokeh": "Bokeh"
+    "preset_bg_bokeh": "Bokeh",
+    "preset_bg_mosaic": "Mosaic",
+    "preset_bg_waves": "Waves",
+    "preset_bg_mesh": "Mesh"
   },
   "timer_settings": {
     "decimal_points": "Timer decimal points",
@@ -6565,10 +6568,8 @@
   "feature_tips": {
     "new": "New",
     "look": "Take a look",
-    "warmup_mode_title": "Warm-up mode",
-    "warmup_mode": "Press the flame button and your warm-up solves won't be saved.",
-    "preset_backgrounds_title": "Ready-made backgrounds",
-    "preset_backgrounds": "Put a live scene behind your timer. It takes your theme colours."
+    "new_looks_title": "New themes and backgrounds",
+    "new_looks": "Appearance settings have 4 new themes and 3 new ready-made backgrounds."
   },
   "admin_competition_gift": {
     "title": "Competition gift",

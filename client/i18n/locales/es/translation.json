@@ -1916,7 +1916,10 @@
     "preset_bg_galaxy": "Galaxia",
     "preset_bg_horizon": "Horizonte neón",
     "preset_bg_topo": "Topografía",
-    "preset_bg_bokeh": "Bokeh"
+    "preset_bg_bokeh": "Bokeh",
+    "preset_bg_mosaic": "Mosaico",
+    "preset_bg_waves": "Olas",
+    "preset_bg_mesh": "Degradado"
   },
   "timer_settings": {
     "decimal_points": "Puntos decimales del timer",
@@ -6566,10 +6569,8 @@
   "feature_tips": {
     "new": "Nuevo",
     "look": "Echar un vistazo",
-    "warmup_mode_title": "Modo calentamiento",
-    "warmup_mode": "Pulsa el botón de la llama y tus resuelves de calentamiento no se guardarán.",
-    "preset_backgrounds_title": "Fondos listos",
-    "preset_backgrounds": "Pon una escena animada detrás de tu timer. Toma los colores de tu tema."
+    "new_looks_title": "Nuevos temas y fondos",
+    "new_looks": "En Apariencia hay 4 temas nuevos y 3 fondos listos nuevos."
   },
   "admin_competition_gift": {
     "title": "Regalo de competición",

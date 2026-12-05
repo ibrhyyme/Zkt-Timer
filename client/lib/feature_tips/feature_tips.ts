@@ -33,16 +33,10 @@ export interface FeatureTip {
 
 export const FEATURE_TIPS: FeatureTip[] = [
 	{
-		id: 'warmup_mode',
-		releasedAt: '2026-11-06',
-		titleKey: 'feature_tips.warmup_mode_title',
-		textKey: 'feature_tips.warmup_mode',
-	},
-	{
-		id: 'preset_backgrounds',
-		releasedAt: '2026-11-03',
-		titleKey: 'feature_tips.preset_backgrounds_title',
-		textKey: 'feature_tips.preset_backgrounds',
+		id: 'new_looks',
+		releasedAt: '2026-12-06',
+		titleKey: 'feature_tips.new_looks_title',
+		textKey: 'feature_tips.new_looks',
 		to: '/settings/appearance',
 		visual: 'preset_backgrounds',
 	},

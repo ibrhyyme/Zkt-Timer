@@ -1891,7 +1891,10 @@
     "preset_bg_galaxy": "星系",
     "preset_bg_horizon": "霓虹地平线",
     "preset_bg_topo": "等高线",
-    "preset_bg_bokeh": "散景"
+    "preset_bg_bokeh": "散景",
+    "preset_bg_mosaic": "马赛克",
+    "preset_bg_waves": "波浪",
+    "preset_bg_mesh": "渐变"
   },
   "timer_settings": {
     "decimal_points": "计时器小数位数",
@@ -6529,10 +6532,8 @@
   "feature_tips": {
     "new": "新",
     "look": "看看",
-    "warmup_mode_title": "热身模式",
-    "warmup_mode": "点一下火焰按钮，热身时的还原就不会被保存。",
-    "preset_backgrounds_title": "预设背景",
-    "preset_backgrounds": "给计时器换上动态背景，颜色跟随你的主题。"
+    "new_looks_title": "新主题和背景",
+    "new_looks": "外观设置新增了 4 个主题和 3 个预设背景。"
   },
   "admin_competition_gift": {
     "title": "比赛赠礼",

@@ -1,24 +1,15 @@
 // "Is this user not using the feature yet?" per tip. Kept apart from feature_tips.ts, which
 // stays pure, because these read the device's settings and solves.
 
-import { getSetting } from '../../db/settings/query';
 import { getSolveDb } from '../../db/solves/init';
-import { isPresetBackgroundId } from '../../components/timer/timer_background/presets/preset_shaders';
-import { isWarmupActive } from '../warmup/store';
 import { FeatureTip } from './feature_tips';
 
+// No live tip has an "already using it" state today, so every one is shown. A tip whose
+// feature has one adds a case here (feature-tip skill).
 export function isFeatureTipRelevant(tip: FeatureTip): boolean {
-	try {
-		switch (tip.id) {
-			case 'preset_backgrounds':
-				return !isPresetBackgroundId(getSetting('timer_bg_preset'));
-			case 'warmup_mode':
-				return !isWarmupActive();
-			default:
-				return true;
-		}
-	} catch {
-		return false;
+	switch (tip.id) {
+		default:
+			return true;
 	}
 }
 

@@ -1902,7 +1902,10 @@
     "preset_bg_galaxy": "Galaksi",
     "preset_bg_horizon": "Neon Ufuk",
     "preset_bg_topo": "Topografya",
-    "preset_bg_bokeh": "Bokeh"
+    "preset_bg_bokeh": "Bokeh",
+    "preset_bg_mosaic": "Mozaik",
+    "preset_bg_waves": "Dalgalar",
+    "preset_bg_mesh": "Renk Geçişi"
   },
   "timer_settings": {
     "decimal_points": "Timer ondalık basamakları",
@@ -6545,10 +6548,8 @@
   "feature_tips": {
     "new": "Yeni",
     "look": "Göz at",
-    "warmup_mode_title": "Isınma modu",
-    "warmup_mode": "Alev düğmesine bas, ısınırken yaptığın çözümler kaydedilmesin.",
-    "preset_backgrounds_title": "Hazır arka planlar",
-    "preset_backgrounds": "Timer'ının arkasına canlı bir sahne koy. Temanın renklerini alır."
+    "new_looks_title": "Yeni temalar ve arka planlar",
+    "new_looks": "Görünüm ayarlarına 4 yeni tema ve 3 yeni hazır arka plan geldi."
   },
   "admin_competition_gift": {
     "title": "Yarışma hediyesi",
