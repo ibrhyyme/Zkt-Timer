@@ -13,7 +13,6 @@ import SolveListColors from './solve_list_colors/SolveListColors';
 import { APP_THEME_PRESETS } from '../../../util/themes/theme_consts';
 import { canUseStreamerMode } from '../../../lib/streamer-mode';
 import { useMe } from '../../../util/hooks/useMe';
-import { isPro } from '../../../lib/pro';
 import { AllSettings } from '../../../db/settings/query';
 import { useGeneral } from '../../../util/hooks/useGeneral';
 import {
@@ -74,7 +73,7 @@ export default function Appearance() {
 				/>
 				{/* Desktop and mobile each have an upload slot, stored on the account so every
 				    device of a kind shows the same one. The phone follows the desktop slot until
-				    "use the same on mobile" is switched off. Pro. */}
+				    "use the same on mobile" is switched off. Pictures for every account, video Pro. */}
 				<TimerSettingsAction
 					label={t('appearance.timer_background')}
 					description={t('appearance.timer_background_desc')}
@@ -85,14 +84,14 @@ export default function Appearance() {
 				<TimerSettingsToggle
 					label={t('appearance.timer_background_mobile_same')}
 					description={t('appearance.timer_background_mobile_same_desc')}
-					hidden={!isPro(me)}
+					hidden={!me}
 					isActive={backgroundMobileSame}
 					onClick={toggleBackgroundMobileSame}
 				/>
 				<TimerSettingsAction
 					label={t('appearance.timer_background_mobile')}
 					description={t('appearance.timer_background_mobile_desc')}
-					hidden={!isPro(me) || backgroundMobileSame}
+					hidden={!me || backgroundMobileSame}
 					stackOnMobile
 				>
 					<TimerBackground target="mobile" />

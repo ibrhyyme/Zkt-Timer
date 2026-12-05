@@ -84,7 +84,8 @@ export const PRO_FEATURES: readonly ProFeature[] = [
 	// Gate: client ThemeOption `locked`, driven by `proOnly: true` on six themes in
 	// util/themes/theme_consts.ts.
 	feature('themes', PaintBrush, 'personal'),
-	// Gate: client TimerBackground `userIsPro`.
+	// Gate: video only (pictures are free since 2026-12-05). Server api/timer_background.js
+	// assertCanUploadVideo, client TimerBackground `canUploadVideo` (MP4 left out of the picker).
 	feature('timer_background', FrameCorners, 'personal'),
 	// Gate: client ExtrasTab `slamProGated` (upsell) and useSlamToStop `proAllowed`
 	// (checked at arm time, so an expired subscription stops arming the detector).

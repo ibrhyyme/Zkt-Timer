@@ -5,6 +5,7 @@ import {
 	setTimerBackgroundMobileSame,
 	setTimerBackgroundSlot,
 	storeTimerBackgroundFile,
+	isVideoBackgroundFile,
 	MAX_BACKGROUND_VIDEO_MB,
 } from '../models/timer_background';
 import {parseTimerBackgroundTarget} from '../../shared/timer_background';
@@ -20,16 +21,18 @@ export const gqlMutation = `
 	setTimerBackgroundMobileSame(same: Boolean!): TimerBackground!
 `;
 
-function assertCanUseBackground(user) {
-	checkLoggedIn(user);
+// A picture is open to every signed-in user, a video is Pro (owner, 2026-12-05). Removing
+// a background and the mobile switch stay open to all, so a lapsed Pro can still manage a
+// video uploaded while subscribed.
+function assertCanUploadVideo(user) {
 	if (isProEnabled() && !isPro(user)) {
-		throw new GraphQLError(ErrorCode.FORBIDDEN, 'Pro feature');
+		throw new GraphQLError(ErrorCode.FORBIDDEN, 'Video backgrounds are a Pro feature');
 	}
 }
 
 export const mutateActions = {
 	deleteTimerBackground: async (_, {target}, {user}) => {
-		assertCanUseBackground(user);
+		checkLoggedIn(user);
 
 		const background = await clearTimerBackgroundSlot(user, parseTimerBackgroundTarget(target));
 		if (!background) {
@@ -38,17 +41,20 @@ export const mutateActions = {
 		return background;
 	},
 	setTimerBackgroundMobileSame: async (_, {same}, {user}) => {
-		assertCanUseBackground(user);
+		checkLoggedIn(user);
 		return setTimerBackgroundMobileSame(user, !!same);
 	},
 	uploadTimerBackground: async (_, {file, target}, {user}) => {
-		assertCanUseBackground(user);
+		checkLoggedIn(user);
 
 		if (!file) {
 			throw new GraphQLError(400, 'File must be specified');
 		}
 
 		const {createReadStream, filename} = await file;
+		if (isVideoBackgroundFile(filename)) {
+			assertCanUploadVideo(user);
+		}
 
 		let stored;
 		try {

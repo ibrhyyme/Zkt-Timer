@@ -1873,6 +1873,9 @@
     "timer_background": "Fondo de escritorio",
     "timer_background_desc": "La imagen o el video detrás del timer.",
     "timer_background_hint": "Sube un PNG, JPG o MP4. El vídeo tiene un límite de {{size}} MB y se pausa mientras el cronómetro corre.",
+    "timer_background_hint_basic": "Sube un PNG o JPG.",
+    "timer_background_video_pro": "Los fondos de vídeo son de Pro",
+    "timer_background_login": "Inicia sesión para subir tu propio fondo.",
     "timer_background_mobile_same": "Usar el mismo en el móvil",
     "timer_background_mobile_same_desc": "Desactívalo para elegir otra imagen o vídeo para el teléfono.",
     "timer_background_mobile": "Fondo del móvil",
@@ -4168,7 +4171,7 @@
   "pro_page": {
     "hero_title": "Elige tu plan",
     "intro_title": "Qué incluye Pro",
-    "intro_lede": "Pro tiene {{count}} funciones: análisis de cubo inteligente, práctica de algoritmos con cubo inteligente, Magnet Timer, Soltar para detener, seguimiento de competidores, alertas de récords, temas y fondos personalizados.",
+    "intro_lede": "Pro tiene {{count}} funciones: análisis de cubo inteligente, práctica de algoritmos con cubo inteligente, Magnet Timer, Soltar para detener, seguimiento de competidores, alertas de récords, temas personalizados y fondos de vídeo.",
     "basic_included": "Todo lo de Basic incluido",
     "groups": {
       "analysis": "Análisis y datos",
@@ -4267,8 +4270,8 @@
         "desc": "Publica tu mejor single o ao5 en la tabla de líderes. Tus PBs aparecen en tu perfil."
       },
       "timer_background": {
-        "title": "Fondo personalizado",
-        "desc": "Pon tu propia foto o vídeo detrás del cronómetro. Cámbialo o quítalo cuando quieras."
+        "title": "Fondo de vídeo",
+        "desc": "Pon tu propio vídeo detrás del cronómetro. Se pausa mientras el cronómetro corre. Los fondos con foto son para todos."
       },
       "room_music": {
         "title": "Música en las salas",
@@ -4775,7 +4778,8 @@
       "scrambles": "Una mezcla para cada prueba WCA, con vista previa 3D",
       "solvers": "Pasos de Cross, XCross, EOCross, Roux, Petrus y ZZ resueltos para la mezcla actual",
       "layout": "Módulos que arrastras, redimensionas y cambias en el ordenador",
-      "background": "Tu propia foto o vídeo detrás del cronómetro",
+      "background": "Tu propia foto detrás del cronómetro",
+      "background_video": "Tu propio vídeo detrás del cronómetro",
       "drop": "Soltar para Detener en las apps del móvil"
     },
     "smart": {
@@ -6290,7 +6294,7 @@
           "Cambia el tamaño de las columnas y de los módulos flotantes arrastrando sus bordes."
         ],
         "notes": [
-          "Poner tu propia imagen o vídeo de fondo en el cronómetro requiere Pro.",
+          "Con iniciar sesión ya puedes poner una imagen de fondo en el cronómetro. El fondo de vídeo requiere Pro.",
           "Para devolver los módulos a su sitio inicial, usa el botón Restablecer diseño en Ajustes > Apariencia. Mientras corre el tiempo los módulos no se pueden mover.",
           "En el móvil los módulos están en dos huecos bajo el cronómetro; eliges cuáles se ven en Ajustes Rápidos."
         ]

@@ -1,8 +1,6 @@
 @import '../../../../styles/config';
 
 .#{$namespace}-timer-background {
-	$self: &;
-
 	> input {
 		display: none;
 	}
@@ -37,40 +35,26 @@
 		color: rgb(var(--text-color));
 	}
 
-	// Locked for non-Pro users: the box wears the Pro card's gold frame.
-	&__locked {
+	// Basic accounts upload pictures; this line points at Pro for video, in Pro's gold.
+	&__video-pro {
 		@include zt-pro-accent;
 
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		margin: 0 0 8px;
+		font-size: 12px;
+		font-weight: 600;
+		color: rgb(var(--primary-color));
 		text-decoration: none;
 
-		#{$self}__image {
-			border-color: $zt-pro-frame;
+		svg {
+			width: 14px;
+			height: 14px;
 		}
-	}
 
-	&__pro-overlay {
-		position: absolute;
-		inset: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: 4px;
-	}
-
-	// The Pro page's mark: a gold crown over gold mono capitals, no tinted fill.
-	&__pro-crown {
-		color: rgb(var(--primary-color));
-		width: 22px;
-		height: 22px;
-	}
-
-	&__pro-label {
-		font-family: 'Roboto Mono', ui-monospace, monospace;
-		font-size: 11px;
-		font-weight: 600;
-		letter-spacing: 0.14em;
-		color: rgb(var(--primary-color));
+		&:hover {
+			text-decoration: underline;
+		}
 	}
 }

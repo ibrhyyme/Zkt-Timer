@@ -19,7 +19,7 @@ PB, ao5, ao12 ve toplam çözüm sayısı herkese açık. Pro ile tüm istatisti
 Pro ile ayrıca
 Magnet Timer: mıknatıslı küpü telefonun arka kamerasının yanından kaldırınca süre başlar, masaya koyunca durur.
 Bırakınca durdur: çözüm bitince küpü ya da ellerini masaya bırakınca süre durur.
-6 özel tema ve kendi arka plan resmin.
+6 özel tema ve kendi video arka planın.
 Odalarda müzik, smart küp ve GAN Timer.
 En iyi süreni sıralamada yayınlama.
 Aylık, yıllık ve ömür boyu seçenekleri var.

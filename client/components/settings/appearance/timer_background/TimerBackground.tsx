@@ -12,7 +12,7 @@ import {getStorageURL} from '../../../../util/storage';
 import Button from '../../../common/button/Button';
 import block from '../../../../styles/bem';
 import {TimerBackground as TimerBackgroundSchema} from '../../../../@types/generated/graphql';
-import {isPro} from '../../../../lib/pro';
+import {isPro, isProEnabled} from '../../../../lib/pro';
 import {Crown} from 'phosphor-react';
 import {
 	TimerBackgroundTarget,
@@ -34,7 +34,8 @@ export default function TimerBackground({target}: Props) {
 	const {t} = useTranslation();
 	const dispatch = useDispatch();
 	const me = useMe();
-	const userIsPro = isPro(me);
+	// Pictures are open to every account, videos are Pro (server: api/timer_background.js).
+	const canUploadVideo = !isProEnabled() || isPro(me);
 
 	const slot = getTimerBackgroundSlot(me?.timer_background, target);
 	const slotPath = slot?.storage_path || '';
@@ -102,23 +103,19 @@ export default function TimerBackground({target}: Props) {
 		}
 	}
 
-	if (!userIsPro) {
-		return (
-			<a href="/pro" className={b('locked')}>
-				<div className={b('image')}>
-					<div className={b('pro-overlay')}>
-						<Crown weight="fill" className={b('pro-crown')} />
-						<span className={b('pro-label')}>PRO</span>
-					</div>
-				</div>
-			</a>
-		);
+	// The file lives on the account, so a visitor has nowhere to keep it.
+	if (!me) {
+		return <p className={b('hint')}>{t('appearance.timer_background_login')}</p>;
 	}
 
 	return (
 		<div className={b()}>
 			<div className={b('image')}>
-				<UploadCover upload={uploadTimerBackground} allowVideo maxFileSizeMb={MAX_BACKGROUND_VIDEO_MB} />
+				<UploadCover
+					upload={uploadTimerBackground}
+					allowVideo={canUploadVideo}
+					maxFileSizeMb={canUploadVideo ? MAX_BACKGROUND_VIDEO_MB : undefined}
+				/>
 				{image ? (
 					isVideo ? (
 						// The timer's own player, not a bare <video autoPlay muted>: React 17 leaves
@@ -131,7 +128,17 @@ export default function TimerBackground({target}: Props) {
 					)
 				) : null}
 			</div>
-			<p className={b('hint')}>{t('appearance.timer_background_hint', {size: MAX_BACKGROUND_VIDEO_MB})}</p>
+			{canUploadVideo ? (
+				<p className={b('hint')}>{t('appearance.timer_background_hint', {size: MAX_BACKGROUND_VIDEO_MB})}</p>
+			) : (
+				<>
+					<p className={b('hint')}>{t('appearance.timer_background_hint_basic')}</p>
+					<a href="/pro" className={b('video-pro')}>
+						<Crown weight="fill" />
+						{t('appearance.timer_background_video_pro')}
+					</a>
+				</>
+			)}
 			{image ? (
 				<Button
 					flat

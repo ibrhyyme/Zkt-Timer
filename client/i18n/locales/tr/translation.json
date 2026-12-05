@@ -1859,6 +1859,9 @@
     "timer_background": "Masaüstü arka planı",
     "timer_background_desc": "Timer'ın arkasında görünen resim veya video.",
     "timer_background_hint": "PNG, JPG ya da MP4 yükleyebilirsin. Video en fazla {{size}} MB olmalı, süre işlerken durur.",
+    "timer_background_hint_basic": "PNG ya da JPG yükleyebilirsin.",
+    "timer_background_video_pro": "Video arka plan Pro'da",
+    "timer_background_login": "Kendi arka planını yüklemek için giriş yap.",
     "timer_background_mobile_same": "Mobilde de aynısını kullan",
     "timer_background_mobile_same_desc": "Kapatırsan telefon için ayrı bir resim ya da video seçebilirsin.",
     "timer_background_mobile": "Mobil arka plan",
@@ -4150,7 +4153,7 @@
   "pro_page": {
     "hero_title": "Planını seç",
     "intro_title": "Pro üyelikte neler var",
-    "intro_lede": "Pro'da {{count}} özellik var: smart küp analizi, smart küple algoritma çalışma, Magnet Timer, Bırakınca durdur, yarışmacı takibi, rekor bildirimleri, özel temalar ve arka planlar.",
+    "intro_lede": "Pro'da {{count}} özellik var: smart küp analizi, smart küple algoritma çalışma, Magnet Timer, Bırakınca durdur, yarışmacı takibi, rekor bildirimleri, özel temalar ve video arka plan.",
     "basic_included": "Basic'teki her şey dahil",
     "groups": {
       "analysis": "Analiz ve veri",
@@ -4249,8 +4252,8 @@
         "desc": "En iyi tek çözümünü ya da ao5 ortalamanı liderlik tablosunda yayınlayabilirsin. PB'lerin profilinde görünür."
       },
       "timer_background": {
-        "title": "Özel arka plan",
-        "desc": "Timer'ın arkasına kendi fotoğrafını ya da videonu koyabilirsin. İstediğin zaman değiştirir ya da kaldırırsın."
+        "title": "Video arka plan",
+        "desc": "Timer'ın arkasına kendi videonu koyabilirsin, süre işlerken video durur. Fotoğraf koymak herkese açık."
       },
       "room_music": {
         "title": "Odalarda müzik dinle",
@@ -4755,7 +4758,8 @@
       "scrambles": "Her WCA branşı için karıştırma, 3B önizlemeyle",
       "solvers": "Mevcut karıştırma için Cross, XCross, EOCross, Roux, Petrus ve ZZ adımları",
       "layout": "Masaüstünde sürükleyip boyutlandırdığın, değiştirdiğin modüller",
-      "background": "Timer'ın arkasında kendi fotoğrafın ya da videon",
+      "background": "Timer'ın arkasında kendi fotoğrafın",
+      "background_video": "Timer'ın arkasında kendi videon",
       "drop": "Telefon uygulamalarında Bırakınca Durdur"
     },
     "smart": {
@@ -6269,7 +6273,7 @@
           "Sütunların ve serbest duran modüllerin boyutunu kenarlarından çekerek değiştir."
         ],
         "notes": [
-          "Timer arka planına kendi resmini ya da videonu koymak Pro üyelik gerektirir.",
+          "Timer arka planına resim koymak için giriş yapman yeterli. Video arka plan Pro üyelik gerektirir.",
           "Modülleri başladıkları yere geri koymak için Ayarlar > Görünüm'deki Düzeni sıfırla düğmesini kullan. Süre işlerken modüller taşınamaz.",
           "Mobilde modüller timer'ın altındaki iki yuvadadır, hangilerinin görüneceğini Hızlı Ayarlar'dan seçersin."
         ]

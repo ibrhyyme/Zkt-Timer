@@ -1848,6 +1848,9 @@
     "timer_background": "桌面端背景",
     "timer_background_desc": "计时器后面显示的图片或视频。",
     "timer_background_hint": "可上传 PNG、JPG 或 MP4。视频最大 {{size}} MB，计时进行时会暂停。",
+    "timer_background_hint_basic": "可上传 PNG 或 JPG。",
+    "timer_background_video_pro": "视频背景为 Pro 功能",
+    "timer_background_login": "登录后即可上传自己的背景。",
     "timer_background_mobile_same": "手机端使用相同背景",
     "timer_background_mobile_same_desc": "关闭后可以为手机单独选择图片或视频。",
     "timer_background_mobile": "手机端背景",
@@ -4135,7 +4138,7 @@
   "pro_page": {
     "hero_title": "选择你的套餐",
     "intro_title": "Pro 包含什么",
-    "intro_lede": "Pro 有 {{count}} 项功能：智能魔方分析、用智能魔方练习公式、Magnet Timer、放下停止、关注选手、破纪录提醒、自定义主题和背景。",
+    "intro_lede": "Pro 有 {{count}} 项功能：智能魔方分析、用智能魔方练习公式、Magnet Timer、放下停止、关注选手、破纪录提醒、自定义主题和视频背景。",
     "basic_included": "包含 Basic 的全部功能",
     "groups": {
       "analysis": "分析与数据",
@@ -4234,8 +4237,8 @@
         "desc": "把你的最佳单次或 ao5 发布到排行榜。你的 PB 会显示在个人资料中。"
       },
       "timer_background": {
-        "title": "自定义背景",
-        "desc": "把自己的照片或视频放在计时器后面，随时可以更换或移除。"
+        "title": "视频背景",
+        "desc": "把自己的视频放在计时器后面，计时进行时会暂停。图片背景对所有人开放。"
       },
       "room_music": {
         "title": "在房间里听音乐",
@@ -4742,7 +4745,8 @@
       "scrambles": "所有 WCA 项目的打乱，带 3D 预览",
       "solvers": "针对当前打乱求解 Cross、XCross、EOCross、Roux、Petrus 和 ZZ 步骤",
       "layout": "电脑上可拖动、调整大小和替换的模块",
-      "background": "在计时器后面放上你自己的照片或视频",
+      "background": "在计时器后面放上你自己的照片",
+      "background_video": "在计时器后面放上你自己的视频",
       "drop": "手机应用中的「放下停止」"
     },
     "smart": {
@@ -6254,7 +6258,7 @@
           "拖动边缘可以调整栏和浮动模块的大小。"
         ],
         "notes": [
-          "用自己的图片或视频作为计时器背景需要 Pro。",
+          "登录后即可用自己的图片作为计时器背景，视频背景需要 Pro。",
           "想把模块放回初始位置，点「设置」>「外观」里的「重置布局」。计时进行中不能移动模块。",
           "手机上模块在计时器下方的两个位置里，显示哪些在快捷设置里选择。"
         ]

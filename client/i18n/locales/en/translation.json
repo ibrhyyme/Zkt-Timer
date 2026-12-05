@@ -1873,6 +1873,9 @@
     "timer_background": "Desktop background",
     "timer_background_desc": "The image or video behind the timer.",
     "timer_background_hint": "Upload a PNG, JPG or MP4. Video is capped at {{size}} MB and pauses while the timer runs.",
+    "timer_background_hint_basic": "Upload a PNG or JPG.",
+    "timer_background_video_pro": "Video backgrounds come with Pro",
+    "timer_background_login": "Sign in to upload your own background.",
     "timer_background_mobile_same": "Use the same on mobile",
     "timer_background_mobile_same_desc": "Turn this off to pick a separate image or video for your phone.",
     "timer_background_mobile": "Mobile background",
@@ -4168,7 +4171,7 @@
   "pro_page": {
     "hero_title": "Pick your plan",
     "intro_title": "What's in Pro",
-    "intro_lede": "Pro has {{count}} features: smart cube analysis, algorithm practice on a smart cube, Magnet Timer, Drop to stop, competitor follow, record alerts, custom themes and backgrounds.",
+    "intro_lede": "Pro has {{count}} features: smart cube analysis, algorithm practice on a smart cube, Magnet Timer, Drop to stop, competitor follow, record alerts, custom themes and video backgrounds.",
     "basic_included": "Everything in Basic included",
     "groups": {
       "analysis": "Analysis and data",
@@ -4267,8 +4270,8 @@
         "desc": "Publish your best single or ao5 on the leaderboard. Your PBs show on your profile."
       },
       "timer_background": {
-        "title": "Custom background",
-        "desc": "Put your own photo or video behind the timer. Change or remove it whenever you like."
+        "title": "Video background",
+        "desc": "Put your own video behind the timer. It pauses while the timer runs. Photo backgrounds are open to everyone."
       },
       "room_music": {
         "title": "Listen to music in rooms",
@@ -4775,7 +4778,8 @@
       "scrambles": "A scramble for every WCA event, with a 3D preview",
       "solvers": "Cross, XCross, EOCross, Roux, Petrus and ZZ steps solved for the current scramble",
       "layout": "Modules you drag, resize and swap on desktop",
-      "background": "Your own photo or video behind the timer",
+      "background": "Your own photo behind the timer",
+      "background_video": "Your own video behind the timer",
       "drop": "Drop to Stop in the phone apps"
     },
     "smart": {
@@ -6289,7 +6293,7 @@
           "Resize columns and floating modules by dragging their edges."
         ],
         "notes": [
-          "Putting your own image or video behind the timer needs Pro.",
+          "Any signed-in account can put an image behind the timer. A video background needs Pro.",
           "To put the modules back where they started, use the Reset layout button in Settings > Appearance. Modules cannot be moved while the timer is running.",
           "On mobile the modules sit in two slots under the timer; you choose which ones show in Quick Settings."
         ]

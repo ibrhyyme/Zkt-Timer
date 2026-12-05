@@ -175,7 +175,7 @@ export default function Timer(props: TimerProps) {
 		};
 	}, [reversed]);
 
-	// Desktop-only immersive background: when the user has a Pro timer background image,
+	// Desktop-only immersive background: when the user has an uploaded timer background,
 	// let it bleed up behind the global HeaderNav (which lives OUTSIDE this component's
 	// subtree, so only a body-level class can reach it) — makes the whole screen feel
 	// covered instead of the image starting below the nav bar. Mobile is handled
