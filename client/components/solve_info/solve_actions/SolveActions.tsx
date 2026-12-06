@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LinkSimple, PaperPlaneRight, ShareNetwork, Trash } from 'phosphor-react';
+import { ImageSquare, LinkSimple, PaperPlaneRight, ShareNetwork, Trash } from 'phosphor-react';
+import { useDispatch } from 'react-redux';
 import Button from '../../common/button/Button';
 import IconButton from '../../common/icon_button/IconButton';
 import CopyIconButton from '../solve_card/CopyIconButton';
 import SendSolveModal from '../send_solve/SendSolveModal';
+import PbShareSheet from '../../timer/pb_share/PbShareSheet';
+import { openModal } from '../../../actions/general';
 import block from '../../../styles/bem';
 import { getApiBase } from '../../../util/api-base';
 import { shareContent } from '../../../util/native-plugins';
@@ -38,6 +41,7 @@ export default function SolveActions(props: Props) {
 	const { solve, canShareLink, disabled, editMode, editable, shareTitle, toggleEditMode, deleteSolve } = props;
 	const { t } = useTranslation();
 	const me = useMe();
+	const dispatch = useDispatch();
 	const [sendOpen, setSendOpen] = useState(false);
 
 	const solveUrl = getApiBase() + '/solve/' + solve.share_code;
@@ -56,6 +60,15 @@ export default function SolveActions(props: Props) {
 	// Only your own solve, because the server refuses to attach anyone else's.
 	const sendShown = !!me && solve?.user_id === me.id;
 
+	function openImageShare() {
+		dispatch(
+			openModal(<PbShareSheet sources={[{ kind: 'single', solves: [solve], time: solve.time, pb: false }]} />, {
+				title: t('pb_share.as_image'),
+				width: 760,
+			})
+		);
+	}
+
 	return (
 		<div className={b('actions')}>
 			{linkShown && (
@@ -68,6 +81,15 @@ export default function SolveActions(props: Props) {
 					/>
 					<IconButton variant="ghost" label={t('solve_info.share')} icon={<ShareNetwork weight="bold" />} onClick={handleShare} />
 				</>
+			)}
+			{/* Your own solve only: the card carries your name and picture. */}
+			{!disabled && (
+				<IconButton
+					variant="ghost"
+					label={t('pb_share.as_image')}
+					icon={<ImageSquare weight="bold" />}
+					onClick={openImageShare}
+				/>
 			)}
 			{sendShown && (
 				<IconButton

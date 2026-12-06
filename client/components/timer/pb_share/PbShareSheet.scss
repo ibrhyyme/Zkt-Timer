@@ -1,0 +1,209 @@
+@import '../../../styles/config';
+
+// The PB share panel: the story card's preview beside its controls on a computer, above them
+// on a phone (where the modal rises as a sheet). The panel keeps one size whatever is picked:
+// the controls scroll inside it.
+.#{$namespace}-pb-share {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: $zt-space-4;
+
+	@include bp-up($bp-md) {
+		grid-template-columns: 300px minmax(0, 1fr);
+		grid-template-areas:
+			'preview controls'
+			'preview footer';
+	}
+
+	&__preview {
+		display: flex;
+		justify-content: center;
+
+		@include bp-up($bp-md) {
+			grid-area: preview;
+			align-items: flex-start;
+		}
+	}
+
+	&__canvas {
+		display: block;
+		height: min(42vh, 380px);
+		width: auto;
+		aspect-ratio: 9 / 16;
+		border: 1px solid $zt-divider;
+
+		@include bp-up($bp-md) {
+			width: 300px;
+			height: auto;
+		}
+	}
+
+	&__controls {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-4;
+		min-width: 0;
+
+		@include bp-up($bp-md) {
+			grid-area: controls;
+			height: 445px;
+			overflow-y: auto;
+			scrollbar-gutter: stable;
+			padding-right: $zt-space-1;
+		}
+	}
+
+	&__group {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-2;
+	}
+
+	&__label {
+		@include zt-eyebrow;
+	}
+
+	&__swatches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-2;
+	}
+
+	&__theme-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: $zt-space-2;
+		height: $zt-control-h-sm;
+		padding: 0 $zt-space-3;
+		border: none;
+		border-radius: $zt-radius-sm;
+		background: $zt-control-bg;
+		color: rgb(var(--text-color));
+		font: inherit;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		cursor: pointer;
+
+		&:hover {
+			background: $zt-control-bg-hover;
+		}
+
+		&--selected,
+		&--selected:hover {
+			background: rgb(var(--primary-color));
+			color: rgb(var(--theme-primary-opposite));
+		}
+
+		@include zt-focus-ring;
+	}
+
+	&__theme-dot {
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		border: 1px solid $zt-control-border;
+	}
+
+	&__swatch {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: $zt-control-h-sm;
+		height: $zt-control-h-sm;
+		padding: 0;
+		border: 1px solid $zt-control-border;
+		border-radius: $zt-radius-sm;
+		cursor: pointer;
+		font-size: 1rem;
+
+		&--selected {
+			border-color: rgb(var(--primary-color));
+		}
+
+		&--custom {
+			border-style: dashed;
+			color: rgb(var(--text-color));
+
+			// The browser's own colour picker, laid over the tile so a tap anywhere opens it.
+			input {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				opacity: 0;
+				cursor: pointer;
+				border: none;
+				padding: 0;
+			}
+		}
+
+		&--custom#{&}--selected {
+			border-style: solid;
+		}
+
+		@include zt-focus-ring;
+	}
+
+	&__toggles {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__toggle {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: $zt-space-3;
+		min-height: $zt-control-h-md;
+		border-bottom: 1px solid $zt-divider;
+		font-size: 0.875rem;
+		cursor: pointer;
+
+		&:last-child {
+			border-bottom: none;
+		}
+	}
+
+	&__footer {
+		@include bp-up($bp-md) {
+			grid-area: footer;
+		}
+
+		// On a phone the sheet scrolls through the controls: the button stays pinned to its foot
+		// so it can be reached from anywhere. The negative offset covers the sheet's bottom
+		// padding (Modal.scss), which sticky positioning counts from.
+		@include bp-down($bp-md) {
+			position: sticky;
+			bottom: calc(-24px - env(safe-area-inset-bottom, 0px));
+			z-index: 1;
+			margin-bottom: calc(-24px - env(safe-area-inset-bottom, 0px));
+			padding: $zt-space-3 0 calc(24px + env(safe-area-inset-bottom, 0px));
+			border-top: 1px solid $zt-divider;
+			background: rgb(var(--module-color));
+		}
+	}
+
+	&__editor-actions {
+		display: flex;
+		justify-content: flex-end;
+		flex-wrap: wrap;
+		gap: $zt-space-2;
+
+		// Delete sits apart from Cancel and Save, at the far end.
+		> :first-child:not(:last-child):not(:nth-last-child(2)) {
+			margin-right: auto;
+		}
+	}
+
+	&__hint {
+		margin-top: $zt-space-2;
+		color: $zt-text-muted;
+		font-size: 0.8125rem;
+	}
+
+	&__empty {
+		padding: $zt-space-5 0;
+		color: $zt-text-muted;
+	}
+}

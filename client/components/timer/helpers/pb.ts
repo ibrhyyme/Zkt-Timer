@@ -45,6 +45,8 @@ export function listenForPbEvents(context: ITimerContext) {
 
 		getSinglePB(pbFilter);
 		getAveragePB(pbFilter, 5);
+		// The share card offers an Ao12 PB too (db/solves/stats/solves/pb.ts).
+		getAveragePB(pbFilter, 12);
 	}
 
 	function getPbDisplayName(cubeType: string, scrambleSubset: string | null): string {

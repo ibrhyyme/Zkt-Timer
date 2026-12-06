@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import './HistoryModal.scss';
-import { Copy, ShareNetwork, PencilSimple, CheckCircle } from 'phosphor-react';
+import { Copy, ShareNetwork, PencilSimple, CheckCircle, ImageSquare } from 'phosphor-react';
 import block from '../../../../styles/bem';
 import { getTimeString } from '../../../../util/time';
 import SolvesText from '../../solves_text/SolvesText';
@@ -25,6 +25,9 @@ import { copyText } from '../../../common/copy_text/CopyText';
 import { generateAverageText } from '../../../../util/average_text';
 import { toastSuccess } from '../../../../util/toast';
 import { shareContent } from '../../../../util/native-plugins';
+import { useMe } from '../../../../util/hooks/useMe';
+import PbShareSheet from '../../../timer/pb_share/PbShareSheet';
+import { SHARE_CARD_AVERAGES } from '../../../../lib/pb_share/source';
 
 interface Props {
 	solves?: Solve[];
@@ -76,6 +79,7 @@ export default function HistoryModal(props: Props) {
 
 	const dispatch = useDispatch();
 	const mobileMode = useGeneral('mobile_mode');
+	const me = useMe();
 
 	const [editingAo, setEditingAo] = useState(false);
 	const [aoEditValue, setAoEditValue] = useState('');
@@ -121,6 +125,34 @@ export default function HistoryModal(props: Props) {
 	const trimmedIds = useMemo(
 		() => getTrimmedSolveIds(solves, blockWindowIsTrimmed(localStatOptions)),
 		[solves, localStatOptions]
+	);
+
+	// An Ao5 or Ao12 of your own can go out as a picture (owner, 2026-12-06); the card carries
+	// your name and picture, so not someone else's average from their profile.
+	const imageShown =
+		SHARE_CARD_AVERAGES.includes(solves.length) &&
+		blockWindowIsTrimmed(localStatOptions) &&
+		typeof effectiveTime === 'number' &&
+		solves.every((s) => !s.user_id || s.user_id === me?.id);
+
+	function handleImageShare() {
+		dispatch(
+			openModal(<PbShareSheet sources={[{ kind: 'average', solves, time: effectiveTime, pb: false }]} />, {
+				title: t('pb_share.as_image'),
+				width: 760,
+			})
+		);
+	}
+
+	const imageButton = imageShown && (
+		<Button
+			large
+			fullWidth
+			iconFirst
+			icon={<ImageSquare weight="bold" />}
+			text={t('pb_share.image')}
+			onClick={handleImageShare}
+		/>
 	);
 
 	const lastSolve = solves[solves.length - 1];
@@ -257,6 +289,7 @@ export default function HistoryModal(props: Props) {
 						text={t('solve_info.share')}
 						onClick={handleShare}
 					/>
+					{imageButton}
 				</div>
 
 				<div className={b('mobile-section-title')}>{t('solve_info.times')}</div>
@@ -360,6 +393,7 @@ export default function HistoryModal(props: Props) {
 					text={t('solve_info.share')}
 					onClick={handleShare}
 				/>
+				{imageButton}
 			</div>
 
 			<div className={b('card-section-title')}>{t('solve_info.times')}</div>

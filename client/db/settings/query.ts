@@ -185,6 +185,12 @@ export interface AllSettings {
 	/** Whether the ready-made background moves. Off, it is drawn once as a still picture. */
 	timer_bg_motion: boolean;
 	/**
+	 * The share card's saved templates and the one last picked (lib/pb_share/card_style.ts, read
+	 * through normalizePbCardTemplates). Null: none saved, the built-in default (follows the
+	 * timer) is used. A platform setting (prefs blob), so no schema change.
+	 */
+	pb_card_templates: Record<string, unknown> | null;
+	/**
 	 * Klima Kavgası in friendly rooms: the frost / heat effects and the AC beep on this
 	 * screen. Platform settings (prefs blob): a phone and a computer each keep their own.
 	 */
@@ -357,6 +363,7 @@ const defaultSettings: AllSettings = {
 	highlight_pbs: 'color',
 	timer_bg_preset: null,
 	timer_bg_motion: true,
+	pb_card_templates: null,
 	room_climate_effects: true,
 	room_climate_sound: true,
 	solve_time_color: null,

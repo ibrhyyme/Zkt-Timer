@@ -53,6 +53,55 @@ export async function saveFile(data: Blob | string, fileName: string, mimeType: 
 	toastError(i18n.t('save_file.open_failed'));
 }
 
+/** Whether shareImage opens a share sheet here (a phone or the native app) or downloads. */
+export function canShareImage(): boolean {
+	if (isNative()) return true;
+	return (
+		typeof navigator !== 'undefined' &&
+		/iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '') &&
+		typeof navigator.share === 'function' &&
+		typeof (navigator as any).canShare === 'function'
+	);
+}
+
+/**
+ * Hands a picture to the share sheet so it can go to a story, a chat or the gallery. A
+ * computer downloads it instead (its share dialogs rarely reach Instagram). A cancelled sheet
+ * is not an error.
+ */
+export async function shareImage(blob: Blob, fileName: string): Promise<void> {
+	if (isNative()) {
+		try {
+			const {Filesystem, Directory} = await import('@capacitor/filesystem');
+			const written = await Filesystem.writeFile({
+				path: sanitiseFileName(fileName),
+				data: await blobToBase64(blob),
+				directory: Directory.Cache,
+			});
+			const {Share} = await import('@capacitor/share');
+			await Share.share({files: [written.uri]});
+		} catch (e) {
+			// Cancelling the sheet rejects too; only a failed write is worth a word.
+			console.warn('[SaveFile] image share failed:', e);
+		}
+		return;
+	}
+
+	if (canShareImage()) {
+		const file = new File([blob], fileName, {type: blob.type || 'image/png'});
+		if ((navigator as any).canShare({files: [file]})) {
+			try {
+				await navigator.share({files: [file]});
+			} catch (e) {
+				if ((e as any)?.name !== 'AbortError') fileDownload(blob, fileName, blob.type || 'image/png');
+			}
+			return;
+		}
+	}
+
+	fileDownload(blob, fileName, blob.type || 'image/png');
+}
+
 /**
  * Opens the file in the system document viewer.
  *

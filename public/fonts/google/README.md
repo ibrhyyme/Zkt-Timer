@@ -10,6 +10,8 @@ are generated into `client/styles/fonts-google.scss`.
 | JetBrains Mono | ZKT sign-in screens, trainer | SIL Open Font License 1.1 |
 | Space Mono | competition schedule | SIL Open Font License 1.1 |
 | Inter Tight | ZKT sign-in screens | SIL Open Font License 1.1 |
+| Source Serif 4 (700) | PB share card, Serif face (added 2026-12-06) | SIL Open Font License 1.1 |
+| Nunito (800) | PB share card, Rounded face (added 2026-12-06) | SIL Open Font License 1.1 |
 
 Fira Sans, Fira Mono, Kiwi Maru, Montserrat and Poppins were removed on 2026-11-04 with
 the timer font picker, the only thing in the app that used them. Poppins 600/700 (latin,

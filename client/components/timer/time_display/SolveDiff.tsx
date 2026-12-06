@@ -7,6 +7,8 @@ import { TimerContext } from '../Timer';
 import { smartCubeSelected } from '../helpers/util';
 import { useWarmup } from '../../../lib/warmup/store';
 import WarmupStatus from './WarmupStatus';
+import { useLastPb } from '../../../lib/pb_share/store';
+import PbShareChip from '../pb_share/PbShareChip';
 import block from '../../../styles/bem';
 import './SolveDiff.scss';
 
@@ -20,6 +22,7 @@ function SolveDiff() {
     const inspectionLeft = useSelector((state: any) => state.timer.inspectionTimer > 0);
     const sessionId = useActiveSessionId();
     const warmupActive = useWarmup().active;
+    const lastPb = useLastPb();
 
     // Subscribe to DB updates
     useSolveDb();
@@ -37,6 +40,11 @@ function SolveDiff() {
     }
 
     const solves = fetchSolves({ session_id: sessionId }, { limit: 20 });
+
+    // A PB offers to share itself until the next solve takes its place at the top.
+    if (lastPb && solves?.length && solves[0].id === lastPb.solveId) {
+        return <PbShareChip record={lastPb} />;
+    }
 
     const placeholder = <div className={b()} style={{ visibility: 'hidden' }}>&nbsp;</div>;
 

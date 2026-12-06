@@ -1,0 +1,55 @@
+@import '../../../styles/config';
+
+// The PB chip in the diff's slot under the digits: the warm-up chip's surface and height, so the
+// row reads the same. It lets a press through to the timer; only the Share button takes one.
+.#{$namespace}-pb-share-chip {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: stretch;
+	height: $zt-control-h-md;
+	margin-top: $zt-space-1;
+	overflow: hidden;
+	box-sizing: border-box;
+	background: var(--zt-surface);
+	border: 1px solid var(--zt-surface-border);
+	border-radius: $zt-radius-md;
+	color: rgb(var(--text-color));
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+	pointer-events: none;
+
+	&__info {
+		display: inline-flex;
+		align-items: center;
+		gap: $zt-space-1;
+		padding: 0 $zt-space-3;
+		font-family: $zt-font-mono;
+		font-weight: 700;
+	}
+
+	&__icon {
+		color: rgb(var(--primary-color));
+	}
+
+	&__share {
+		display: inline-flex;
+		align-items: center;
+		gap: $zt-space-1;
+		padding: 0 $zt-space-3;
+		border: none;
+		background: rgb(var(--primary-color));
+		color: rgb(var(--theme-primary-opposite));
+		font: inherit;
+		cursor: pointer;
+		pointer-events: auto;
+
+		@include zt-focus-ring;
+
+		// The chip clips anything drawn outside it.
+		&:focus-visible {
+			outline-offset: -2px;
+		}
+	}
+}
