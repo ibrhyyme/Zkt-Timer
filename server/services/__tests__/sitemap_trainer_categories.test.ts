@@ -18,6 +18,7 @@ jest.mock('../../../client/components/layout/Routes', () => ({
 		{path: '/judge/approve'},
 		{path: '/native-migrate'},
 		{path: '/links'},
+		{path: '/solves'},
 		{path: '/help'},
 	],
 }));
@@ -48,10 +49,11 @@ describe('site sitemap trainer categories', () => {
 		expect(tr?.alternates).toHaveLength(6);
 	});
 
-	it('leaves out the judge tool, the native data bridge and the link-in-bio page', () => {
+	it('leaves out the judge tool, the native data bridge, the link-in-bio page and the solve history', () => {
 		const paths = englishPaths();
 		expect(paths).not.toContain('/judge/approve');
 		expect(paths).not.toContain('/native-migrate');
 		expect(paths).not.toContain('/links');
+		expect(paths).not.toContain('/solves');
 	});
 });

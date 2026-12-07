@@ -178,7 +178,7 @@ function getChangeFrequency(path: string): SiteMapUrl['changeFrequency'] {
 		'/rooms',
 		'/ranks',
 	];
-	const weeklyPaths = ['/pro', '/solves', '/stats', '/battle'];
+	const weeklyPaths = ['/pro', '/stats', '/battle'];
 	const yearlyPaths = ['/terms', '/privacy', '/delete-account', '/credits'];
 
 	if (hourlyPaths.includes(path)) return 'hourly';
@@ -200,7 +200,6 @@ function getPriorityForPath(path: string): number | null {
 		'/signup': 0.8,
 		'/login': 0.7,
 		'/battle': 0.7,
-		'/solves': 0.6,
 		'/stats': 0.6,
 		// Ranks above the legal pages: it is a real search entry point ("how to
 		// connect gan cube", "csTimer import"), not boilerplate.
@@ -243,6 +242,8 @@ export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlug
 		'/admin',
 		// Private conversations
 		'/messages',
+		// The device's own solve history: empty for a crawler (Soft 404), noindex in Header
+		'/solves',
 		// ZKT competitions are private — never expose to Google in any form
 		'/zkt-competitions',
 		// Trainer sets: My Sets and the study screen are per user; single set pages are

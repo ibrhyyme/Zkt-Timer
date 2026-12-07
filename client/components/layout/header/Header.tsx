@@ -326,6 +326,9 @@ const NO_INDEX_PATHS = [
 	'/verify-email', '/wca-signup', '/zkt-signup',
 	// Private conversations — never a search result.
 	'/messages',
+	// Solve history lists the device's own solves, so a crawler always gets the empty
+	// state: Search Console reported it as Soft 404 (2026-12-05).
+	'/solves',
 	// Link-in-bio page: reached from a social profile, never from search.
 	'/links',
 	// Judge approval tool for competition helpers; nothing for a searcher.

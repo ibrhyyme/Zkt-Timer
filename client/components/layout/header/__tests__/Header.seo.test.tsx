@@ -79,9 +79,10 @@ describe('Header trainer category pages', () => {
 		expect(head('/trainer/algorithms/pll', 'en').title).toContain(i18n.t('seo.trainer_algorithms_title'));
 	});
 
-	it('marks the study screen, the judge tool and the native data bridge noindex', () => {
+	it('marks the study screen, the judge tool, the native data bridge and the solve history noindex', () => {
 		expect(head('/trainer/algorithms/train', 'en').meta).toContain('content="noindex, nofollow"');
 		expect(head('/judge/approve', 'en').meta).toContain('content="noindex, nofollow"');
 		expect(head('/native-migrate', 'en').meta).toContain('content="noindex, nofollow"');
+		expect(head('/solves', 'en').meta).toContain('content="noindex, nofollow"');
 	});
 });
