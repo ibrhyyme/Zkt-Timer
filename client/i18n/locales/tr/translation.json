@@ -4045,7 +4045,8 @@
     "enter_code_error": "Doğrulama kodunu gir",
     "verify_button": "Doğrula",
     "resend_code": "Kodu tekrar gönder",
-    "code_resent": "Kod tekrar gönderildi!"
+    "code_resent": "Kod tekrar gönderildi!",
+    "resend_limit": "Bu adrese yeterince kod gönderdik, hepsinde aynı kod var. Gelen kutuna ve spam klasörüne bak. E-posta kutun doluysa mail ulaşmaz. Biraz yer açıp bir saat sonra yeniden dene."
   },
   "wca_signup": {
     "title": "Kullanıcı adı belirle",

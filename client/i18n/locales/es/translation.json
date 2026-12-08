@@ -4063,7 +4063,8 @@
     "enter_code_error": "Escribe el código de verificación",
     "verify_button": "Verificar",
     "resend_code": "Reenviar código",
-    "code_resent": "¡Código reenviado!"
+    "code_resent": "¡Código reenviado!",
+    "resend_limit": "Ya te enviamos este código varias veces y es el mismo en todos los correos. Revisa tu bandeja de entrada y la carpeta de spam. Si tu buzón está lleno, el correo no puede llegar. Libera espacio y vuelve a intentarlo en una hora."
   },
   "wca_signup": {
     "title": "Elige un nombre de usuario",

@@ -39,16 +39,19 @@ export const mutateActions = {
 		const ip = extractIp(req);
 		const emailKey = (email || '').toLowerCase();
 
-		const perEmail = await checkRateLimit(`resend_ev:email:${emailKey}`, 5, 3600);
+		// Every resend re-mails the same live code, so 2 per hour (3 mails with the
+		// signup one) is enough for a real user. A full inbox bounces each one, and
+		// the bounces count against the sender reputation and the daily mail quota.
+		const perEmail = await checkRateLimit(`resend_ev:email:${emailKey}`, 2, 3600);
 		if (!perEmail.allowed) {
 			logger.warn('Resend EV rate limit (email)', {email: emailKey, count: perEmail.count});
-			throw new GraphQLError(ErrorCode.BAD_INPUT, 'Cok fazla dogrulama kodu istegi. Lutfen bir sure sonra tekrar deneyin.');
+			throw new GraphQLError(ErrorCode.RATE_LIMITED, 'Cok fazla dogrulama kodu istegi. Lutfen bir sure sonra tekrar deneyin.');
 		}
 		if (ip) {
 			const perIp = await checkRateLimit(`resend_ev:ip:${ip}`, 10, 3600);
 			if (!perIp.allowed) {
 				logger.warn('Resend EV rate limit (ip)', {ip, count: perIp.count});
-				throw new GraphQLError(ErrorCode.BAD_INPUT, 'Cok fazla dogrulama kodu istegi. Lutfen bir sure sonra tekrar deneyin.');
+				throw new GraphQLError(ErrorCode.RATE_LIMITED, 'Cok fazla dogrulama kodu istegi. Lutfen bir sure sonra tekrar deneyin.');
 			}
 		}
 

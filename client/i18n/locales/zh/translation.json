@@ -4030,7 +4030,8 @@
     "enter_code_error": "请输入验证码",
     "verify_button": "验证",
     "resend_code": "重新发送验证码",
-    "code_resent": "验证码已重发！"
+    "code_resent": "验证码已重发！",
+    "resend_limit": "验证码已发送多次，每封邮件里的验证码都相同。请查看收件箱和垃圾邮件文件夹。如果你的邮箱已满，邮件将无法送达。请清理空间后一小时再试。"
   },
   "wca_signup": {
     "title": "设置用户名",

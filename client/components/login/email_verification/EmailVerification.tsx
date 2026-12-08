@@ -11,6 +11,9 @@ const z = block('zkt-auth');
 const n = block('neon-auth');
 
 const OTP_LENGTH = 6;
+// Most resend taps came 30-60 s after the first mail, which had already arrived
+// within seconds. Waiting a minute spares the daily mail quota.
+const RESEND_COOLDOWN_S = 60;
 
 const VERIFY_EMAIL_CODE_MUTATION = gql`
 	mutation Mutate($email: String!, $code: String!, $language: String) {
@@ -37,8 +40,9 @@ export default function EmailVerification() {
 	const [status, setStatus] = useState<OtpStatus>('idle');
 	const [focusKey, setFocusKey] = useState(0);
 	const [error, setError] = useState('');
-	const [resend, setResend] = useState(30);
+	const [resend, setResend] = useState(RESEND_COOLDOWN_S);
 	const [resent, setResent] = useState(false);
+	const [resendLimited, setResendLimited] = useState(false);
 	const resendingRef = useRef(false);
 
 	// guard async setState after the animation delays if the user leaves the page
@@ -106,7 +110,7 @@ export default function EmailVerification() {
 		resendingRef.current = true;
 		try {
 			await resendCode({variables: {email, language: i18n.language}});
-			setResend(30);
+			setResend(RESEND_COOLDOWN_S);
 			setCode('');
 			setStatus('idle');
 			setError('');
@@ -114,7 +118,11 @@ export default function EmailVerification() {
 			setResent(true);
 			setTimeout(() => setResent(false), 4000);
 		} catch (e) {
-			setError(e.message);
+			if (e?.graphQLErrors?.[0]?.extensions?.code === 'RATE_LIMITED') {
+				setResendLimited(true);
+			} else {
+				setError(e.message);
+			}
 		} finally {
 			resendingRef.current = false;
 		}
@@ -159,7 +167,9 @@ export default function EmailVerification() {
 				)}
 				{status === 'error' && <span className={n('err').toString()}>{error || t('otp.error_retry')}</span>}
 				{status === 'idle' &&
-					(resent ? (
+					(resendLimited ? (
+						<span className={n('err').toString()}>{t('email_verification.resend_limit')}</span>
+					) : resent ? (
 						<span className={n('resent').toString()}>{t('email_verification.code_resent')}</span>
 					) : (
 						<span className={n('resend').toString()}>
