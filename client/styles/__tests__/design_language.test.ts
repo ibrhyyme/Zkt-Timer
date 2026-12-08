@@ -17,7 +17,8 @@ const BASELINE = {
 	// 157: the competitions pages lost their loading-bar, search and skeleton gradients (2026-11-11).
 	// 138: the same auth scene pass (2026-11-26). 139: one back on purpose, the black contact
 	// shadow under the auth cube (owner-approved the same day; a shadow, not a halo).
-	scssGradient: 139,
+	// 138: the messages list lost its gradient row divider (2026-12-08).
+	scssGradient: 138,
 	tsxBackdropBlur: 9,
 	tsxBgGradient: 3,
 	tsxInlineEffect: 6,
@@ -31,14 +32,17 @@ const BASELINE = {
 	// 443: the whole competitions section (list, competition, live, schedule) and the
 	// calendar button went onto tokens (2026-11-11).
 	// 425: the auth scene went onto the corner tokens (2026-11-26).
-	scssHandRadius: 425,
+	// 401: the messages page went onto the corner tokens (2026-12-08).
+	scssHandRadius: 401,
 	// 116: the WCA loading bar's glow went (2026-11-11).
 	// 103: the auth scene's glows went (2026-11-26).
-	scssDropShadow: 103,
+	// 102: the messages page's thread menu took zt-menu-panel (2026-12-08).
+	scssDropShadow: 102,
 	tsxFixedTailwindColor: 67,
 	// 116: the competition list row's hover lost --button-color (2026-11-09).
 	// 103: the competitions section's rows and the calendar button left --button-color (2026-11-11).
-	scssButtonColor: 103,
+	// 90: the messages page's surfaces left --button-color (2026-12-08).
+	scssButtonColor: 90,
 	tsxButtonColor: 25,
 	tsxRoundedXl: 66,
 };

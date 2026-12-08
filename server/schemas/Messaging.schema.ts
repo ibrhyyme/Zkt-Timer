@@ -180,6 +180,15 @@ export class MessageList {
 	/** The viewer can read but not write (ConversationParticipant.reply_locked). */
 	@Field({nullable: true})
 	reply_locked?: boolean;
+
+	/**
+	 * When the other person last read this thread, so "Seen" survives a reload instead
+	 * of waiting for the next live event. Null unless both sides share read receipts,
+	 * the same rule the socket path applies, and null in a thread with more than one
+	 * other person, where a single time would not say who read it.
+	 */
+	@Field({nullable: true})
+	other_read_at?: Date;
 }
 
 @ObjectType()

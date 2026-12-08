@@ -2698,6 +2698,7 @@ type MessageList {
   awaiting_accept: Boolean
   muted: Boolean
   reply_locked: Boolean
+  other_read_at: DateTime
 }
 
 type InboxSummary {

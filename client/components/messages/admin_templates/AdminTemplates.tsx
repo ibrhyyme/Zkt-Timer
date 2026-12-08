@@ -4,17 +4,20 @@ import {Lightning, X} from 'phosphor-react';
 import block from '../../../styles/bem';
 import Button from '../../common/button/Button';
 import {useMe} from '../../../util/hooks/useMe';
+import {isPro} from '../../../lib/pro';
 import './AdminTemplates.scss';
 
 const b = block('admin-templates');
 
 /** Keys under admin_templates.items in the translation files, in menu order. */
-const TEMPLATE_KEYS = ['thanks', 'feedback', 'fixed', 'new_feature', 'review', 'record'] as const;
+const TEMPLATE_KEYS = ['thanks', 'feedback', 'fixed', 'new_feature', 'review', 'record', 'pro_gift'] as const;
 const LANGUAGES = ['tr', 'en', 'es', 'ru', 'zh'] as const;
 
 interface Props {
 	/** Fills {{username}} in the template. */
 	username: string;
+	/** The person being written to. The Pro gift offer is left out when they already have Pro. */
+	recipient?: any;
 	/** Puts the chosen text into the composer; the admin still reads it and presses send. */
 	onPick: (text: string) => void;
 	/** The floating bubble window: a smaller trigger and panel. */
@@ -26,7 +29,7 @@ interface Props {
  * nothing rendered. The language row lets the admin answer a member in that member's
  * language without switching the whole app.
  */
-export default function AdminTemplates({username, onPick, compact}: Props) {
+export default function AdminTemplates({username, recipient, onPick, compact}: Props) {
 	const {t, i18n} = useTranslation();
 	const me = useMe();
 	const [open, setOpen] = useState(false);
@@ -37,6 +40,8 @@ export default function AdminTemplates({username, onPick, compact}: Props) {
 	if (!me?.admin) return null;
 
 	const tl = i18n.getFixedT(lang);
+	// The offer says "you are not Pro yet", so it would be wrong to anyone who is.
+	const keys = TEMPLATE_KEYS.filter((key) => key !== 'pro_gift' || !isPro(recipient));
 
 	return (
 		<>
@@ -86,7 +91,7 @@ export default function AdminTemplates({username, onPick, compact}: Props) {
 						))}
 					</div>
 					<div className={b('list')}>
-						{TEMPLATE_KEYS.map((key) => {
+						{keys.map((key) => {
 							const text = tl(`admin_templates.items.${key}.text`, {username}) as string;
 							return (
 								<button

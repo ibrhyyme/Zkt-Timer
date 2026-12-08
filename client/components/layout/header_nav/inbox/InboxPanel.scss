@@ -30,18 +30,21 @@
 		top: -1px;
 		right: -3px;
 		z-index: 2;
-		min-width: 16px;
-		height: 16px;
+		min-width: 18px;
+		height: 18px;
 		padding: 0 4px;
 		box-sizing: border-box;
-		border-radius: 8px;
+		border-radius: 9px;
 		border: 2px solid rgb(var(--background-color));
-		background-color: rgb(var(--primary-color));
-		color: rgb(var(--theme-primary-opposite));
-		font-size: 10px;
-		font-weight: 600;
+		// The notification red, not the theme accent: on accent-coloured themes the count
+		// sat in the same colour as the rest of the header and people missed it. White is
+		// the one fixed text colour that reads on the error red in every theme.
+		background-color: rgb(var(--error-color));
+		color: #fff;
+		font-size: 11px;
+		font-weight: 700;
 		font-variant-numeric: tabular-nums;
-		line-height: 12px;
+		line-height: 14px;
 		text-align: center;
 		pointer-events: none;
 	}

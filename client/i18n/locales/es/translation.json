@@ -5825,7 +5825,15 @@
     "unmute": "Activar sonido",
     "reply": "Responder",
     "reply_to_self": "Tú mismo",
-    "quote_removed": "Mensaje eliminado"
+    "quote_removed": "Mensaje eliminado",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "you_prefix": "Tú: {{text}}",
+    "empty_title": "Tus mensajes",
+    "send_failed": "No se envió.",
+    "send_retry": "Reintentar",
+    "send_discard": "Eliminar",
+    "new_below": "Mensaje nuevo"
   },
   "admin_templates": {
     "button": "Respuestas rápidas",
@@ -5854,6 +5862,10 @@
       "record": {
         "label": "Felicitar récord",
         "text": "¡Hola {{username}}! Vi tu nuevo récord, ¡enhorabuena! Sigue así."
+      },
+      "pro_gift": {
+        "label": "Regalar Pro",
+        "text": "¡Hola {{username}}! Veo que pasas mucho tiempo en ZKT Timer. Todavía no tienes Pro; si te parece bien, me gustaría regalarte una suscripción Pro para que aproveches ZKT Timer todavía más."
       }
     }
   },

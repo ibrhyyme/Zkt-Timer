@@ -5789,7 +5789,15 @@
     "unmute": "取消静音",
     "reply": "回复",
     "reply_to_self": "你自己",
-    "quote_removed": "消息已删除"
+    "quote_removed": "消息已删除",
+    "today": "今天",
+    "yesterday": "昨天",
+    "you_prefix": "你：{{text}}",
+    "empty_title": "你的消息",
+    "send_failed": "发送失败。",
+    "send_retry": "重试",
+    "send_discard": "删除",
+    "new_below": "新消息"
   },
   "admin_templates": {
     "button": "快捷回复",
@@ -5818,6 +5826,10 @@
       "record": {
         "label": "祝贺纪录",
         "text": "你好 {{username}}，看到你的新纪录了，恭喜！继续加油。"
+      },
+      "pro_gift": {
+        "label": "赠送 Pro",
+        "text": "你好 {{username}}，我看到你在 ZKT Timer 上花了很多时间。你还不是 Pro 用户；如果你愿意，我想送你一份 Pro 订阅，让你更好地体验 ZKT Timer。"
       }
     }
   },

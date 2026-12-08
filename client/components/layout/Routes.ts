@@ -187,6 +187,17 @@ function trainerRoute(
 	return r;
 }
 
+/**
+ * The inbox and an open thread are one screen. Without a shared mount group, opening a
+ * conversation remounted the whole page: the list was thrown away, refetched and drawn
+ * again under a spinner on every click.
+ */
+function messagesRoute(path: string): PageContext {
+	const r = route(path, null, App, Messages);
+	r.groupKey = 'messages-shell';
+	return r;
+}
+
 // Order by importance (at least the public routes)
 export const routes: (PageContext | RedirectPath)[] = [
 	// Main tabs
@@ -207,8 +218,8 @@ export const routes: (PageContext | RedirectPath)[] = [
 	// account-required panel. Bouncing to /login instead told the visitor nothing
 	// about what they were reaching for.
 	route('/stats', null, App, Stats, false),
-	route('/messages', null, App, Messages),
-	route('/messages/:conversationId', null, App, Messages),
+	messagesRoute('/messages'),
+	messagesRoute('/messages/:conversationId'),
 	route('/force-log-out', null, App, ForceSignOut, false, true, false, true),
 
 	// Settings. `/settings` is the section index: on mobile the layout shows only the

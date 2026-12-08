@@ -123,6 +123,14 @@
 			height: $bubbleAvatarSize !important;
 		}
 
+		// The photo is part of the handle, not a picture to save or drag out: on iOS a
+		// long press opened the image menu and on desktop the browser dragged the file.
+		img {
+			-webkit-user-drag: none;
+			-webkit-touch-callout: none;
+			pointer-events: none;
+		}
+
 		&:hover {
 			transform: scale(1.06);
 		}

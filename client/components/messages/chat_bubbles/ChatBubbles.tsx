@@ -188,6 +188,8 @@ export default function ChatBubbles() {
 	// Where the stack physically was at the instant the finger left it. Kept so the
 	// snap can be played back as travel from that spot instead of a teleport.
 	const releaseRect = useRef<{left: number; top: number} | null>(null);
+	// The conversation the open window is waiting for.
+	const loadingFor = useRef<string | null>(null);
 
 	// Starts at a desktop-ish value rather than 0 so the first paint does not clamp the
 	// window to its minimum before the real height is known.
@@ -381,6 +383,7 @@ export default function ChatBubbles() {
 				void loadThread(conversationId);
 			} else {
 				// Nothing to fetch yet, but the window must not sit on a spinner.
+				loadingFor.current = null;
 				setLoading(false);
 				setThreadAccepted(true);
 			}
@@ -406,22 +409,28 @@ export default function ChatBubbles() {
 	);
 
 	async function loadThread(conversationId: string) {
+		loadingFor.current = conversationId;
 		setLoading(true);
 		setThreadAccepted(false);
 		setReplyLocked(false);
 		try {
 			const res = await gqlQueryTyped(DmMessagesDocument, {conversationId}, {fetchPolicy: 'no-cache'});
+			// Another bubble was opened while this one loaded: its answer is not wanted.
+			if (loadingFor.current !== conversationId) return;
 			const rows = (res?.data?.messages?.messages || []) as DmMessage[];
 			// The query returns newest-first; the window reads oldest at the top.
 			setMessages([...rows].reverse());
 			setThreadAccepted(Boolean(res?.data?.messages?.accepted));
 			setReplyLocked(Boolean(res?.data?.messages?.reply_locked));
-			await gqlMutateTyped(MarkConversationReadDocument, {conversationId}).catch(() => {});
-			void refreshInbox();
+			// Not awaited: the messages are already here, and waiting for the read mark
+			// kept the window on "Loading" for a second round trip.
+			void gqlMutateTyped(MarkConversationReadDocument, {conversationId})
+				.catch(() => {})
+				.then(() => refreshInbox());
 		} catch (e) {
 			toastError(e as Error);
 		} finally {
-			setLoading(false);
+			if (loadingFor.current === conversationId) setLoading(false);
 		}
 	}
 
@@ -440,6 +449,7 @@ export default function ChatBubbles() {
 		if (bubble.conversationId) {
 			void loadThread(bubble.conversationId);
 		} else {
+			loadingFor.current = null;
 			setLoading(false);
 			setThreadAccepted(true);
 		}
@@ -473,6 +483,11 @@ export default function ChatBubbles() {
 		setDragPoint({x: e.clientX, y: e.clientY});
 	}
 
+	/**
+	 * Ends the gesture. Also wired to pointercancel: the browser cancels a pointer when it
+	 * takes the gesture over itself, and the drag used to stay half alive after that. The
+	 * stack then chased the mouse on plain hover and a later tap could not open it.
+	 */
 	function handlePointerUp(e: React.PointerEvent) {
 		const drag = dragState.current;
 		dragState.current = null;
@@ -483,6 +498,7 @@ export default function ChatBubbles() {
 		}
 
 		if (!drag?.moved) {
+			setDragPoint(null);
 			return;
 		}
 
@@ -736,7 +752,7 @@ export default function ChatBubbles() {
 					</div>
 
 					<div className={b('window-composer')}>
-						<AdminTemplates compact username={openBubble.username} onPick={setDraft} />
+						<AdminTemplates compact username={openBubble.username} recipient={openBubble.user} onPick={setDraft} />
 						<textarea
 							className={b('window-input')}
 							value={draft}
@@ -773,6 +789,11 @@ export default function ChatBubbles() {
 							onPointerDown={(e) => handlePointerDown(e, bubble)}
 							onPointerMove={handlePointerMove}
 							onPointerUp={handlePointerUp}
+							onPointerCancel={handlePointerUp}
+							// A profile photo is an <img>, which the browser drags as a file
+							// by default: the photo left the page and the bubble stayed put.
+							// Bubbles without a photo (initials) never had the problem.
+							onDragStart={(e) => e.preventDefault()}
 							onClick={() => handleClick(bubble)}
 						>
 							<AvatarImage small user={bubble.user} profile={bubble.user?.profile} />

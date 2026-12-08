@@ -159,7 +159,13 @@ export default function MessageBubble({mine, reactions, myUserId, onReply, onRea
 			)}
 
 			{/* The arrow that appears from under the bubble as it is pulled across. */}
-			<span className={b('reply-hint', {armed: offset >= REPLY_THRESHOLD})} aria-hidden="true">
+			<span
+				className={b('reply-hint', {armed: offset >= REPLY_THRESHOLD})}
+				// Hidden at rest: it is the gesture's feedback, and drawn under every bubble
+				// all the time it read as a stray button beside each message.
+				style={{opacity: offset > 0 ? Math.min(1, offset / REPLY_THRESHOLD) : 0}}
+				aria-hidden="true"
+			>
 				<ArrowUUpLeft weight="bold" />
 			</span>
 

@@ -1,18 +1,17 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {useHistory, useRouteMatch, Link} from 'react-router-dom';
+import {useHistory, useLocation, useRouteMatch, Link} from 'react-router-dom';
 import {
 	PaperPlaneRight,
 	Prohibit,
-	ArrowLeft,
 	PencilSimpleLine,
 	MagnifyingGlass,
 	Cube,
-	X,
 	DotsThreeVertical,
 	Trash,
 	Flag,
 	ArrowUUpLeft,
+	ArrowDown,
 	PencilSimple,
 	BellSimple,
 	BellSimpleSlash,
@@ -20,7 +19,6 @@ import {
 } from 'phosphor-react';
 import Header from '../layout/header/Header';
 import MobileNav from '../layout/nav/mobile_nav/MobileNav';
-import Avatar from '../common/avatar/Avatar';
 import AvatarImage from '../common/avatar/avatar_image/AvatarImage';
 import PresenceDot from './presence_dot/PresenceDot';
 import SwipeRow, {SwipeAction} from './swipe_row/SwipeRow';
@@ -30,6 +28,7 @@ import MessageBubble from './message_bubble/MessageBubble';
 import Loading from '../common/loading/Loading';
 import Empty from '../common/empty/Empty';
 import Button from '../common/button/Button';
+import IconButton, {BackButton, CloseButton} from '../common/icon_button/IconButton';
 import FeatureGuard from '../common/page_disabled/FeatureGuard';
 import {gqlMutateTyped, gqlQueryTyped} from '../api';
 import {
@@ -54,8 +53,9 @@ import {
 import {useDmEditListener, useDmMessageListener, useDmReactionListener, useDmPresence, useDmUnsendListener, useTypingIndicator, useReadReceipt, refreshInbox, decrementInbox, useInbox} from '../../util/hooks/useInbox';
 import {useKeyboardInset} from '../../util/hooks/useKeyboardInset';
 import {useMe} from '../../util/hooks/useMe';
+import {socketClient} from '../../util/socket/socketio';
 import {useBackdropClose} from '../../util/hooks/useBackdropClose';
-import {getDateFromNow, getFullFormattedDate} from '../../util/dates';
+import {getDateFromNow, getFullFormattedDate, getLongDate, getRelativeDayKey, getTimeOfDay, isSameCalendarDay} from '../../util/dates';
 import {getTimeString} from '../../util/time';
 import {getCubeTypeBucketLabel} from '../../util/cubes/util';
 import {toastError} from '../../util/toast';
@@ -72,7 +72,22 @@ import './Messages.scss';
 const b = block('messages');
 
 type Conversation = ConversationsQuery['conversations']['conversations'][number];
-type DmMessage = DmMessagesQuery['messages']['messages'][number];
+type ServerMessage = DmMessagesQuery['messages']['messages'][number];
+/**
+ * A message as the thread holds it. One written here shows at once with a local id and
+ * a delivery state, and becomes the server's copy when the send answers: the reply
+ * appears on the tap, the way every messenger does it, not after the round trip.
+ */
+type DmMessage = ServerMessage & {local_status?: 'sending' | 'failed'};
+type ThreadEntry = {
+	messages: DmMessage[];
+	accepted: boolean;
+	awaitingAccept: boolean;
+	replyLocked: boolean;
+	muted: boolean;
+	hasOlder: boolean;
+	otherReadAt: Date | null;
+};
 type RecipientHit = MessageRecipientSearchQuery['messageRecipientSearch'][number];
 
 // /messages/new is the compose screen; the segment can never collide with a uuid.
@@ -90,6 +105,59 @@ const EDIT_WINDOW_MS = 15 * 60 * 1000;
 const RECENT_PEOPLE_LIMIT = 6;
 
 type ListFilter = 'all' | 'unread' | 'requests';
+
+// Within this distance of the end the thread counts as read to the bottom.
+const STICK_PX = 80;
+
+// The composer grows to about five lines, then scrolls inside.
+const COMPOSER_MAX_PX = 120;
+
+// Messages from one person closer together than this read as one run: their bubbles
+// stack tight and share a single avatar.
+const RUN_GAP_MS = 5 * 60 * 1000;
+
+// A pause longer than this, or a new day, starts a block with its own time label, the
+// way Instagram stamps a conversation instead of every bubble.
+const BLOCK_GAP_MS = 60 * 60 * 1000;
+
+function timeOf(m: {created_at?: any}): number {
+	return new Date(m.created_at).getTime();
+}
+
+function startsNewBlock(prev: {created_at?: any} | undefined, m: {created_at?: any}): boolean {
+	if (!prev) return true;
+	return !isSameCalendarDay(prev.created_at, m.created_at) || timeOf(m) - timeOf(prev) > BLOCK_GAP_MS;
+}
+
+function sameRun(a: {sender_id?: string; created_at?: any}, b: {sender_id?: string; created_at?: any}): boolean {
+	return a.sender_id === b.sender_id && Math.abs(timeOf(b) - timeOf(a)) < RUN_GAP_MS;
+}
+
+// Scrolling this close to the top of a thread asks for the page before it.
+const LOAD_OLDER_PX = 200;
+
+/**
+ * Lays a fresh newest page over what the thread already holds.
+ *
+ * Inside the fresh page's time range the server is the truth, so something withdrawn
+ * while we were away disappears. Older pages scrolled in earlier stay, and messages
+ * still on their way out stay at the end, because the server has not seen them yet.
+ */
+function mergeFresh(prev: DmMessage[], fresh: DmMessage[]): DmMessage[] {
+	const local = prev.filter((m) => m.local_status);
+	if (!fresh.length) return local;
+	const from = timeOf(fresh[0]);
+	const older = prev.filter((m) => !m.local_status && timeOf(m) < from);
+	return [...older, ...fresh, ...local];
+}
+
+function blockLabel(date: any, t: (key: string) => string): string {
+	const day = getRelativeDayKey(date);
+	const time = getTimeOfDay(date);
+	if (day === 'today') return `${t('messages.today')} ${time}`;
+	if (day === 'yesterday') return `${t('messages.yesterday')} ${time}`;
+	return `${getLongDate(date)} ${time}`;
+}
 
 function SolveCard({solve}: {solve: any}) {
 	const {t} = useTranslation();
@@ -134,25 +202,52 @@ function MessagesPage() {
 	const requestCount = inbox.request_count;
 	const unreadTotal = inbox.unread_total;
 	const history = useHistory();
+	const location = useLocation();
 	const match = useRouteMatch<{conversationId?: string}>();
 	const routeId = match.params.conversationId;
 	const composing = routeId === COMPOSE_ROUTE;
 	const activeId = composing ? undefined : routeId;
 
-	const [conversations, setConversations] = useState<Conversation[]>([]);
 	// "unread" narrows what is already loaded; "requests" is a different server query,
-	// because the request box is a separate list rather than a subset of the inbox.
+	// because the request box is a separate list rather than a subset of the inbox. Both
+	// lists are kept, so switching chips shows the other one at once instead of blanking
+	// the column and asking the server again. Null means "never loaded yet".
+	const [lists, setLists] = useState<{all: Conversation[] | null; requests: Conversation[] | null}>({
+		all: null,
+		requests: null,
+	});
 	const [filter, setFilter] = useState<ListFilter>(() => {
 		if (typeof window === 'undefined') return 'all';
 		return new URLSearchParams(window.location.search).get('requests') === '1' ? 'requests' : 'all';
 	});
 	const [search, setSearch] = useState('');
-	const [listLoading, setListLoading] = useState(true);
 
 	const showRequests = filter === 'requests';
+	const shownList = showRequests ? lists.requests : lists.all;
+	const listLoading = shownList === null;
+	const conversations = shownList || [];
+	// Every thread we know about, whichever chip is selected: an open request must still
+	// find its row (header name, avatar) while the "all" list is on screen.
+	const knownConversations = [...(lists.all || []), ...(lists.requests || [])];
+
+	/**
+	 * Patches rows in both lists. A conversation lives in exactly one of them, so the
+	 * same map or filter is harmless on the other.
+	 */
+	const setConversations = useCallback((update: (prev: Conversation[]) => Conversation[]) => {
+		setLists((prev) => ({
+			all: prev.all && update(prev.all),
+			requests: prev.requests && update(prev.requests),
+		}));
+	}, []);
 
 	const [messages, setMessages] = useState<DmMessage[]>([]);
 	const [threadLoading, setThreadLoading] = useState(false);
+	// Whether the server holds messages before the oldest one on screen.
+	const [hasOlder, setHasOlder] = useState(false);
+	// When the other person last read the thread, as the server knew it on load. The
+	// socket only reports reads that happen while the page is open.
+	const [loadedReadAt, setLoadedReadAt] = useState<Date | null>(null);
 	// Starts false so a thread that has not loaded yet is treated as untrusted: links
 	// are rendered as plain text until the server says this conversation was accepted.
 	const [threadAccepted, setThreadAccepted] = useState(false);
@@ -198,7 +293,9 @@ function MessagesPage() {
 	const reportSentBackdrop = useBackdropClose(() => setReportSent(false));
 
 	const otherTyping = useTypingIndicator(activeId);
-	const otherReadAt = useReadReceipt(activeId);
+	const liveReadAt = useReadReceipt(activeId);
+	const otherReadAt =
+		liveReadAt && (!loadedReadAt || liveReadAt.getTime() > loadedReadAt.getTime()) ? liveReadAt : loadedReadAt;
 	// On a phone this screen is the whole viewport, and the keyboard covers the bottom
 	// of it without resizing the WebView. Without subtracting its height the composer,
 	// and the newest messages with it, sit behind the keyboard while you type.
@@ -214,7 +311,35 @@ function MessagesPage() {
 		mounted.current = false;
 	}, []);
 
-	const active = conversations.find((c) => c.id === activeId);
+	const active = knownConversations.find((c) => c.id === activeId);
+
+	// Mirror for event handlers that must read the lists as they are now, not as they
+	// were when the handler was created.
+	const listsRef = useRef(lists);
+	listsRef.current = lists;
+
+	/**
+	 * Threads already read in this visit, so going back to one draws it at once. The
+	 * server is still asked every time; its answer replaces the copy when it lands.
+	 */
+	const threadCache = useRef(new Map<string, ThreadEntry>());
+	// The thread the screen is showing. A slow answer for a thread the user already
+	// left must not land on top of the one they opened after it.
+	const shownThread = useRef<string | undefined>(undefined);
+
+	/**
+	 * Changes one thread's messages whether or not it is the one on screen. A send
+	 * answers after its own round trip, by which time the user may have opened another
+	 * thread, and its message must land in the thread it was written in.
+	 */
+	const patchThread = useCallback((conversationId: string, update: (prev: DmMessage[]) => DmMessage[]) => {
+		if (shownThread.current === conversationId) {
+			setMessages(update);
+			return;
+		}
+		const cached = threadCache.current.get(conversationId);
+		if (cached) threadCache.current.set(conversationId, {...cached, messages: update(cached.messages)});
+	}, []);
 
 	/**
 	 * The person on the other side of the open thread.
@@ -229,73 +354,210 @@ function MessagesPage() {
 
 	// Everyone in the list, plus whoever is open. The server decides what comes back.
 	const onlineIds = useDmPresence(
-		conversations.map((c) => (c.other_user as any)?.id).filter(Boolean)
+		knownConversations.map((c) => (c.other_user as any)?.id).filter(Boolean)
 	);
 
 	/**
 	 * People already in the loaded inbox, newest first. Derived from state that is
 	 * already here, so offering the list costs no extra request.
 	 */
-	const recentPeople = conversations
+	const recentPeople = (lists.all || [])
 		.map((c) => c.other_user as any)
 		.filter((u) => u?.id)
 		.slice(0, RECENT_PEOPLE_LIMIT);
 
 	const loadConversations = useCallback(async (requests: boolean) => {
-		setListLoading(true);
-		try {
-			const res = await gqlQueryTyped(ConversationsDocument, {page: 1, requests}, {fetchPolicy: 'no-cache'});
-			if (!mounted.current) return;
-			setConversations((res?.data?.conversations?.conversations || []) as Conversation[]);
-		} finally {
-			if (mounted.current) setListLoading(false);
-		}
+		const res = await gqlQueryTyped(ConversationsDocument, {page: 1, requests}, {fetchPolicy: 'no-cache'});
+		if (!mounted.current) return;
+		const rows = (res?.data?.conversations?.conversations || []) as Conversation[];
+		setLists((prev) => (requests ? {...prev, requests: rows} : {...prev, all: rows}));
 	}, []);
 
+	// Both lists up front, side by side, so the first chip switch is already instant.
 	useEffect(() => {
-		void loadConversations(showRequests);
-	}, [showRequests, loadConversations]);
+		void loadConversations(false);
+		void loadConversations(true);
+	}, [loadConversations]);
 
-	const loadThread = useCallback(async (conversationId: string) => {
-		setThreadLoading(true);
-		// Cleared up front so switching threads cannot carry the previous one's trust
-		// across while the new one is still in flight.
-		setThreadAccepted(false);
-		setAwaitingAccept(false);
-		setThreadMuted(false);
-		setReplyTo(null);
-		try {
-			const res = await gqlQueryTyped(
-				DmMessagesDocument,
-				{conversationId},
-				{fetchPolicy: 'no-cache'}
-			);
+	const fetchThread = useCallback(async (conversationId: string) => {
+		const res = await gqlQueryTyped(DmMessagesDocument, {conversationId}, {fetchPolicy: 'no-cache'});
+		const data = res?.data?.messages;
+		const entry: ThreadEntry = {
 			// The API returns newest-first for cursor paging; the thread reads oldest-first.
-			if (!mounted.current) return;
-			const rows = (res?.data?.messages?.messages || []) as DmMessage[];
-			setMessages([...rows].reverse());
-			setThreadAccepted(Boolean(res?.data?.messages?.accepted));
-			setAwaitingAccept(Boolean(res?.data?.messages?.awaiting_accept));
-			setReplyLocked(Boolean(res?.data?.messages?.reply_locked));
-			setThreadMuted(Boolean(res?.data?.messages?.muted));
-		} finally {
-			if (mounted.current) setThreadLoading(false);
-		}
+			messages: [...((data?.messages || []) as DmMessage[])].reverse(),
+			accepted: Boolean(data?.accepted),
+			awaitingAccept: Boolean(data?.awaiting_accept),
+			replyLocked: Boolean(data?.reply_locked),
+			muted: Boolean(data?.muted),
+			hasOlder: Boolean(data?.more_results),
+			otherReadAt: data?.other_read_at ? new Date(data.other_read_at) : null,
+		};
+		threadCache.current.set(conversationId, entry);
+		return entry;
 	}, []);
+
+	/**
+	 * Warms the cache when the pointer reaches a row, so the click that follows opens a
+	 * thread that is already here. Costs one request per row actually pointed at.
+	 */
+	const prefetchThread = useCallback(
+		(conversationId: string) => {
+			if (threadCache.current.has(conversationId)) return;
+			void fetchThread(conversationId).catch(() => {});
+		},
+		[fetchThread]
+	);
+
+	const loadThread = useCallback(
+		async (conversationId: string) => {
+			shownThread.current = conversationId;
+			const cached = threadCache.current.get(conversationId);
+			// Drawn from the cache at once when we have it. Otherwise everything is cleared
+			// up front, so the previous thread's messages and trust cannot sit under the new
+			// one's header while it loads.
+			setMessages(cached?.messages || []);
+			setThreadAccepted(cached?.accepted || false);
+			setAwaitingAccept(cached?.awaitingAccept || false);
+			setReplyLocked(cached?.replyLocked || false);
+			setThreadMuted(cached?.muted || false);
+			setHasOlder(cached?.hasOlder || false);
+			setLoadedReadAt(cached?.otherReadAt || null);
+			setThreadLoading(!cached);
+			try {
+				const entry = await fetchThread(conversationId);
+				if (!mounted.current || shownThread.current !== conversationId) return;
+				setMessages((prev) => mergeFresh(prev, entry.messages));
+				setThreadAccepted(entry.accepted);
+				setAwaitingAccept(entry.awaitingAccept);
+				setReplyLocked(entry.replyLocked);
+				setThreadMuted(entry.muted);
+				setHasOlder(entry.hasOlder);
+				setLoadedReadAt(entry.otherReadAt);
+			} finally {
+				if (mounted.current && shownThread.current === conversationId) setThreadLoading(false);
+			}
+		},
+		[fetchThread]
+	);
+
+	// Whatever happens in the open thread (a reply, an edit, a reaction) is what the cache
+	// should show next time, so it follows the screen rather than the last fetch.
+	useEffect(() => {
+		// shownThread lags activeId by one effect on a switch: in that commit `messages`
+		// still holds the previous thread and must not be filed under the new one.
+		if (!activeId || threadLoading || shownThread.current !== activeId) return;
+		const cached = threadCache.current.get(activeId);
+		if (cached) {
+			threadCache.current.set(activeId, {
+				...cached,
+				messages,
+				accepted: threadAccepted,
+				replyLocked,
+				muted: threadMuted,
+				awaitingAccept,
+				hasOlder,
+			});
+		}
+	}, [activeId, threadLoading, messages, threadAccepted, replyLocked, threadMuted, awaitingAccept, hasOlder]);
+
+	/**
+	 * Catches up after the socket comes back.
+	 *
+	 * Every event sent while the connection was down is gone for good: a phone that slept
+	 * through a reply showed the thread as it was when the screen went dark. Tinode and
+	 * Matrix clients ask for what they missed on reconnect; this asks for the newest page
+	 * and both lists, which covers the same gap for a thread this size.
+	 *
+	 * Keyed on a disconnect seen here followed by a connect, not on the manager's
+	 * "reconnect": a page sent to the background is disconnected and reconnected by hand
+	 * (socketio.ts), which is the commonest gap of all and never fires that event.
+	 */
+	useEffect(() => {
+		const socket = socketClient();
+		if (!socket) return;
+
+		let dropped = false;
+		const onDisconnect = () => {
+			dropped = true;
+		};
+		const onReconnect = () => {
+			if (!dropped) return;
+			dropped = false;
+			void loadConversations(false);
+			void loadConversations(true);
+			const conversationId = shownThread.current;
+			if (!conversationId) return;
+			void fetchThread(conversationId)
+				.then((entry) => {
+					if (!mounted.current || shownThread.current !== conversationId) return;
+					setMessages((prev) => mergeFresh(prev, entry.messages));
+					setReplyLocked(entry.replyLocked);
+					setLoadedReadAt(entry.otherReadAt);
+					// Whatever arrived while away was read the moment it appeared here.
+					void gqlMutateTyped(MarkConversationReadDocument, {conversationId}).catch(() => {});
+				})
+				.catch(() => {});
+		};
+
+		socket.on('disconnect', onDisconnect);
+		socket.on('connect', onReconnect);
+		return () => {
+			socket.off('disconnect', onDisconnect);
+			socket.off('connect', onReconnect);
+		};
+	}, [loadConversations, fetchThread]);
+
+	/**
+	 * Half-written messages, one per thread, for this visit. Opening another thread used
+	 * to throw away whatever was typed; now it is waiting when you come back.
+	 */
+	const drafts = useRef(new Map<string, string>());
+	useEffect(() => {
+		if (activeId) drafts.current.set(activeId, draft);
+	}, [draft]);
+
+	// The page stays mounted between threads now, so per-thread UI has to be put away by
+	// hand when another one opens: a half-written message belongs to the thread it was
+	// written in, and an open menu or picker to the screen it was opened on.
+	useEffect(() => {
+		setDraft((activeId && drafts.current.get(activeId)) || '');
+		setReplyTo(null);
+		setEditingId(null);
+		setSelectedMessage(null);
+		setMenuOpen(false);
+		setPickerOpen(false);
+		setGifOpen(false);
+	}, [routeId]);
+
+	// Links into the page while it is already open (a profile's "Send message", the
+	// request badge) only change the address; the mount-time reads above never see them.
+	useEffect(() => {
+		const params = new URLSearchParams(location.search);
+		const to = params.get('to');
+		if (to) {
+			setPicked(null);
+			setRecipientQuery(to);
+		}
+		if (params.get('requests') === '1') setFilter('requests');
+	}, [location.search]);
 
 	useEffect(() => {
 		if (!activeId) {
+			shownThread.current = undefined;
 			setMessages([]);
 			setThreadAccepted(false);
 			setAwaitingAccept(false);
 			setReplyLocked(false);
+			setHasOlder(false);
+			setLoadedReadAt(null);
+			setThreadLoading(false);
 			return;
 		}
 
 		void loadThread(activeId);
 
 		// Opening a thread is what clears its unread count, locally and on the server.
-		const unread = conversations.find((c) => c.id === activeId)?.unread_count || 0;
+		const unread = knownConversations.find((c) => c.id === activeId)?.unread_count || 0;
 		void gqlMutateTyped(MarkConversationReadDocument, {conversationId: activeId})
 			.then(() => {
 				if (unread > 0) decrementInbox(unread);
@@ -355,6 +617,18 @@ function MessagesPage() {
 		}
 	}
 
+	// The thread the list was last scrolled for. Opening another one jumps to its newest
+	// message at once; only a message arriving in the same thread glides.
+	const scrolledFor = useRef<string | undefined>(undefined);
+	// Whether the reader is at the newest message. Late-loading media only pulls the
+	// thread down for someone who was already there, never for someone reading back.
+	const atBottom = useRef(true);
+	// Someone wrote while the reader was scrolled back through older messages.
+	const [newBelow, setNewBelow] = useState(false);
+	const keepAtBottom = useCallback(() => {
+		const list = bottomRef.current?.parentElement;
+		if (list && atBottom.current) list.scrollTop = list.scrollHeight;
+	}, []);
 	useEffect(() => {
 		// scrollIntoView walks up every scrollable ancestor, including the document, so
 		// it dragged the whole page down and parked the thread header (back arrow and
@@ -362,11 +636,69 @@ function MessagesPage() {
 		// The bubble list is its own scroll container, so move only that one.
 		const list = bottomRef.current?.parentElement;
 		if (list) {
-			list.scrollTo({top: list.scrollHeight, behavior: 'smooth'});
+			const switched = scrolledFor.current !== activeId;
+			// Counted from the first render that has messages in it, so a thread that loads
+			// after opening also lands at the bottom instead of scrolling down to it.
+			if (messages.length > 0) scrolledFor.current = activeId;
+			// Reading back through older pages is not interrupted by someone else's reply:
+			// it is announced instead, the way Instagram and WhatsApp do. Your own message
+			// still takes you down, since you just wrote it at the bottom.
+			const last = messages[messages.length - 1];
+			if (!switched && !atBottom.current && last && last.sender_id !== me?.id) {
+				setNewBelow(true);
+				return;
+			}
+			setNewBelow(false);
+			atBottom.current = true;
+			list.scrollTo({top: list.scrollHeight, behavior: switched ? 'auto' : 'smooth'});
 		}
 		// The keyboard shortens the list as well as moving the composer: without this the
 		// last message is the one that disappears behind it the moment you tap to reply.
-	}, [messages.length, keyboardInset]);
+	}, [messages[messages.length - 1]?.id, activeId, keyboardInset]);
+
+	// A failed send adds its notice under the bubble after the jump to the bottom, so the
+	// reader who was there is kept there.
+	const failedCount = messages.filter((m) => m.local_status === 'failed').length;
+	useEffect(() => {
+		if (failedCount > 0) keepAtBottom();
+	}, [failedCount, keepAtBottom]);
+
+	// Distance from the bottom before an older page lands, put back right after it does so
+	// the line being read stays under the reader's eye instead of jumping.
+	const olderAnchor = useRef<number | null>(null);
+	const loadingOlder = useRef(false);
+	useLayoutEffect(() => {
+		const list = bottomRef.current?.parentElement;
+		if (olderAnchor.current === null || !list) return;
+		list.scrollTop = list.scrollHeight - olderAnchor.current;
+		olderAnchor.current = null;
+	}, [messages]);
+
+	async function loadOlder() {
+		const conversationId = activeId;
+		const oldest = messages.find((m) => !m.local_status);
+		if (!conversationId || !hasOlder || !oldest || loadingOlder.current) return;
+
+		loadingOlder.current = true;
+		try {
+			const res = await gqlQueryTyped(
+				DmMessagesDocument,
+				{conversationId, before: oldest.created_at},
+				{fetchPolicy: 'no-cache'}
+			);
+			if (!mounted.current || shownThread.current !== conversationId) return;
+			const data = res?.data?.messages;
+			const older = [...((data?.messages || []) as DmMessage[])].reverse();
+			const list = bottomRef.current?.parentElement;
+			if (list) olderAnchor.current = list.scrollHeight - list.scrollTop;
+			setMessages((prev) => [...older.filter((o) => !prev.some((p) => p.id === o.id)), ...prev]);
+			setHasOlder(Boolean(data?.more_results));
+		} catch {
+			// Scrolling up again asks again; nothing here is worth an error toast.
+		} finally {
+			loadingOlder.current = false;
+		}
+	}
 
 	// The sender withdrew a message: drop it from the open thread and refresh the list
 	// preview, which may have been showing the text that no longer exists.
@@ -414,37 +746,52 @@ function MessagesPage() {
 
 				const reading = incoming.conversation_id === activeId;
 				if (reading) {
-					setMessages((prev) => (prev.some((m) => m.id === incoming.id) ? prev : [...prev, incoming]));
+					setMessages((prev) => {
+						if (prev.some((m) => m.id === incoming.id)) return prev;
+						// The socket can beat the send's own answer. The local copy it stands
+						// for is replaced in place rather than shown twice for a moment.
+						const local =
+							incoming.sender_id === me?.id
+								? prev.findIndex((m) => m.local_status === 'sending' && m.body === incoming.body)
+								: -1;
+						if (local < 0) return [...prev, incoming];
+						const next = [...prev];
+						next[local] = incoming;
+						return next;
+					});
 					if (reopensThread(incoming as any)) setReplyLocked(false);
 					void gqlMutateTyped(MarkConversationReadDocument, {conversationId: activeId}).catch(() => {});
 				}
 
-				let known = false;
+				// Read from the mirror, not from inside the updater: React may run an updater
+				// later than this line, so a flag set in there was still false here and every
+				// message refetched the whole list.
+				const {all, requests} = listsRef.current;
+				const known = [...(all || []), ...(requests || [])].some((c) => c.id === incoming.conversation_id);
+				if (!known) {
+					void loadConversations(Boolean((incoming as any).request));
+					return;
+				}
+
 				setConversations((prev) => {
-					const next = prev.map((c) => {
-						if (c.id !== incoming.conversation_id) return c;
-						known = true;
-
-						const mine = incoming.sender_id === me?.id;
-						return {
-							...c,
-							last_message: incoming as any,
-							last_message_at: incoming.created_at,
-							// Reading the thread right now means it never became unread.
-							unread_count: mine || reading ? c.unread_count : c.unread_count + 1,
-						};
-					});
-
-					return known
-						? [...next].sort(
-								(x, y) => new Date(y.last_message_at).getTime() - new Date(x.last_message_at).getTime()
-						  )
-						: prev;
+					if (!prev.some((c) => c.id === incoming.conversation_id)) return prev;
+					const mine = incoming.sender_id === me?.id;
+					return prev
+						.map((c) =>
+							c.id === incoming.conversation_id
+								? {
+										...c,
+										last_message: incoming as any,
+										last_message_at: incoming.created_at,
+										// Reading the thread right now means it never became unread.
+										unread_count: mine || reading ? c.unread_count : c.unread_count + 1,
+								  }
+								: c
+						)
+						.sort((x, y) => new Date(y.last_message_at).getTime() - new Date(x.last_message_at).getTime());
 				});
-
-				if (!known) void loadConversations(showRequests);
 			},
-			[activeId, me?.id, loadConversations, showRequests]
+			[activeId, me?.id, loadConversations, setConversations]
 		)
 	);
 
@@ -454,17 +801,18 @@ function MessagesPage() {
 	async function sendSolve(solveId: string) {
 		if (sending || !activeId) return;
 
+		const conversationId = activeId;
 		setPickerOpen(false);
 		setSending(true);
 		try {
 			const res = await gqlMutateTyped(SendMessageDocument, {
 				body: draft.trim(),
-				conversationId: activeId,
+				conversationId,
 				solveId,
 			});
 			const sent = res?.data?.sendMessage as DmMessage;
 			if (sent) {
-				setMessages((prev) => (prev.some((m) => m.id === sent.id) ? prev : [...prev, sent]));
+				patchThread(conversationId, (prev) => (prev.some((m) => m.id === sent.id) ? prev : [...prev, sent]));
 			}
 			setDraft('');
 			void loadConversations(showRequests);
@@ -481,19 +829,20 @@ function MessagesPage() {
 	async function sendGif(item: GifItem) {
 		if (sending || !activeId) return;
 
+		const conversationId = activeId;
 		setGifOpen(false);
 		setSending(true);
 		try {
 			const res = await gqlMutateTyped(SendMessageDocument, {
 				body: '',
-				conversationId: activeId,
+				conversationId,
 				replyToId: replyTo?.id,
 				gifProvider: GIF_PROVIDER_KLIPY,
 				gifId: item.slug,
 			});
 			const sent = res?.data?.sendMessage as DmMessage;
 			if (sent) {
-				setMessages((prev) => (prev.some((m) => m.id === sent.id) ? prev : [...prev, sent]));
+				patchThread(conversationId, (prev) => (prev.some((m) => m.id === sent.id) ? prev : [...prev, sent]));
 			}
 			setReplyTo(null);
 			void loadConversations(showRequests);
@@ -511,30 +860,95 @@ function MessagesPage() {
 		}
 	}
 
-	async function handleSend() {
-		const body = draft.trim();
-		if (!body || sending || !activeId) return;
+	// Sends leave one at a time, in the order they were written: two quick messages
+	// must not swap places because the second one's request happened to land first.
+	const sendQueue = useRef<Promise<void>>(Promise.resolve());
+	const localSeq = useRef(0);
+	// What each local message was sent with, so "try again" sends exactly the same thing.
+	const localVars = useRef(new Map<string, {body: string; conversationId: string; replyToId?: string}>());
 
-		setSending(true);
-		try {
-			const res = await gqlMutateTyped(SendMessageDocument, {
-				body,
-				conversationId: activeId,
-				replyToId: replyTo?.id,
-			});
-			const sent = res?.data?.sendMessage as DmMessage;
-			if (sent) {
-				setMessages((prev) => (prev.some((m) => m.id === sent.id) ? prev : [...prev, sent]));
+	function deliver(localId: string) {
+		const vars = localVars.current.get(localId);
+		if (!vars) return;
+
+		sendQueue.current = sendQueue.current.then(async () => {
+			try {
+				const res = await gqlMutateTyped(SendMessageDocument, vars);
+				const sent = res?.data?.sendMessage as DmMessage;
+				localVars.current.delete(localId);
+				if (sent) {
+					patchThread(vars.conversationId, (prev) => {
+						// The socket echo may already have put the real one in.
+						if (prev.some((m) => m.id === sent.id)) return prev.filter((m) => m.id !== localId);
+						if (!prev.some((m) => m.id === localId)) return [...prev, sent].sort((x, y) => timeOf(x) - timeOf(y));
+						return prev.map((m) => (m.id === localId ? sent : m));
+					});
+				}
+				void loadConversations(showRequests);
+				void refreshInbox();
+			} catch (e) {
+				// Kept on screen, marked, with a way to try again: the text is never lost.
+				patchThread(vars.conversationId, (prev) =>
+					prev.map((m) => (m.id === localId ? {...m, local_status: 'failed'} : m))
+				);
+				toastError(e as Error);
 			}
-			setDraft('');
-			setReplyTo(null);
-			void loadConversations(showRequests);
-			void refreshInbox();
-		} catch (e) {
-			toastError(e as Error);
-		} finally {
-			setSending(false);
-		}
+		});
+	}
+
+	function handleSend() {
+		const body = draft.trim();
+		if (!body || !activeId || !me) return;
+
+		const localId = `local-${++localSeq.current}`;
+		const quote = replyTo
+			? {
+					id: replyTo.id,
+					sender_id: replyTo.sender_id,
+					body: replyTo.body,
+					deleted_at: null,
+					solve_id: (replyTo.solve as any)?.id ?? null,
+					gif_id: replyTo.gif_id ?? null,
+					sender: {username: (replyTo.sender as any)?.username ?? null},
+			  }
+			: null;
+		const local = {
+			id: localId,
+			conversation_id: activeId,
+			sender_id: me.id,
+			body,
+			gif_provider: null,
+			gif_id: null,
+			kind: null,
+			created_at: new Date().toISOString(),
+			edited_at: null,
+			reactions: [],
+			reply_to: quote,
+			sender: me,
+			solve: null,
+			local_status: 'sending',
+		} as unknown as DmMessage;
+
+		localVars.current.set(localId, {body, conversationId: activeId, replyToId: replyTo?.id});
+		setMessages((prev) => [...prev, local]);
+		setDraft('');
+		setReplyTo(null);
+		deliver(localId);
+	}
+
+	function retrySend(localId: string) {
+		const vars = localVars.current.get(localId);
+		if (!vars) return;
+		patchThread(vars.conversationId, (prev) =>
+			prev.map((m) => (m.id === localId ? {...m, local_status: 'sending'} : m))
+		);
+		deliver(localId);
+	}
+
+	function discardSend(localId: string) {
+		const vars = localVars.current.get(localId);
+		localVars.current.delete(localId);
+		if (vars) patchThread(vars.conversationId, (prev) => prev.filter((m) => m.id !== localId));
 	}
 
 	/**
@@ -552,7 +966,9 @@ function MessagesPage() {
 			setThreadAccepted(true);
 			setFilter('all');
 			void refreshInbox();
+			// The thread moves from one list to the other.
 			void loadConversations(false);
+			void loadConversations(true);
 		} catch (e) {
 			toastError(e as Error);
 		} finally {
@@ -848,19 +1264,32 @@ function MessagesPage() {
 		if (!last) {
 			return '';
 		}
+		let text = '';
 		if (last.body) {
-			return last.body;
-		}
-		if (last.gif_id) {
-			return 'GIF';
-		}
-		if (last.solve) {
-			return t('messages.solve_preview', {
+			text = last.body;
+		} else if (last.gif_id) {
+			text = 'GIF';
+		} else if (last.solve) {
+			text = t('messages.solve_preview', {
 				time: last.solve.dnf ? 'DNF' : getTimeString(last.solve.time),
 			});
 		}
-		return '';
+		// Your own last line says so, or a list of previews reads as if the other person
+		// wrote all of them.
+		return text && (last as any).sender_id === me?.id ? t('messages.you_prefix', {text}) : text;
 	}
+
+	// The composer grows with what is typed, up to a few lines, then scrolls. A fixed
+	// two-line box was the tallest thing on a phone's screen before anything was written.
+	const composerRef = useRef<HTMLTextAreaElement>(null);
+	useEffect(() => {
+		const el = composerRef.current;
+		if (!el) return;
+		el.style.height = 'auto';
+		el.style.height = `${Math.min(el.scrollHeight, COMPOSER_MAX_PX)}px`;
+		// A taller box makes the thread shorter: keep the newest message in sight.
+		keepAtBottom();
+	}, [draft, routeId, keepAtBottom]);
 
 	let listBody = null;
 	if (listLoading && conversations.length === 0) {
@@ -875,7 +1304,7 @@ function MessagesPage() {
 			: t('inbox.no_messages');
 		listBody = <Empty text={emptyText} />;
 	} else {
-		// A button, not a Link: Avatar renders its own anchor, and an <a> inside an <a>
+		// A div, not a Link: Avatar renders its own anchor, and an <a> inside an <a>
 		// is invalid HTML that browsers resolve inconsistently.
 		listBody = visibleConversations.map((c) => (
 			<SwipeRow
@@ -885,27 +1314,31 @@ function MessagesPage() {
 				onOpen={() => history.push(`/messages/${c.id}`)}
 				actions={rowActions(c)}
 			>
-			<div
-				className={b('row', {active: c.id === activeId, unread: c.unread_count > 0})}
-			>
-				<span className={b('row-avatar')}>
-					<AvatarImage user={c.other_user as any} profile={(c.other_user as any)?.profile} />
-					<PresenceDot online={onlineIds.has((c.other_user as any)?.id)} />
-				</span>
-				<div className={b('row-main')}>
-					<div className={b('row-top')}>
-						<span className={b('row-name')}>{c.other_user?.username}</span>
+				<div
+					className={b('row', {active: c.id === activeId, unread: c.unread_count > 0})}
+					onPointerEnter={() => prefetchThread(c.id)}
+				>
+					<span className={b('row-avatar')}>
+						<AvatarImage user={c.other_user as any} profile={(c.other_user as any)?.profile} />
+						<PresenceDot online={onlineIds.has((c.other_user as any)?.id)} />
+					</span>
+					<div className={b('row-main')}>
+						<div className={b('row-top')}>
+							<span className={b('row-name')}>{c.other_user?.username}</span>
 							{c.muted && <BellSimpleSlash className={b('row-muted')} weight="bold" />}
-						<span className={b('row-date')}>{getDateFromNow(c.last_message_at, true)}</span>
+						</div>
+						<div className={b('row-bottom')}>
+							<span className={b('row-preview')}>{previewOf(c)}</span>
+							<span className={b('row-date')}>
+								{previewOf(c) ? ' · ' : ''}
+								{getDateFromNow(c.last_message_at, true)}
+							</span>
+						</div>
 					</div>
-					<div className={b('row-bottom')}>
-						<span className={b('row-preview')}>{previewOf(c)}</span>
-						{c.unread_count > 0 && (
-							<span className={b('row-badge')}>{c.unread_count > 99 ? '99+' : c.unread_count}</span>
-						)}
-					</div>
+					{c.unread_count > 0 && (
+						<span className={b('row-badge')}>{c.unread_count > 99 ? '99+' : c.unread_count}</span>
+					)}
 				</div>
-			</div>
 			</SwipeRow>
 		));
 	}
@@ -913,30 +1346,115 @@ function MessagesPage() {
 	// Newest message I sent, so the read mark has exactly one place to live.
 	const lastMineId = [...messages].reverse().find((m) => m.sender_id === me?.id)?.id;
 
+	/**
+	 * The text box and its tools, shared by an open thread and the compose screen.
+	 *
+	 * Instagram's arrangement: one framed field with the tools inside it, and the
+	 * attachments make way for a written "Send" the moment there is something to send.
+	 */
+	function renderComposer(opts: {
+		disabled: boolean;
+		placeholder: string;
+		onSend: () => void;
+		sendDisabled: boolean;
+		attachments: boolean;
+		recipient: any;
+		username: string;
+		onType?: () => void;
+	}) {
+		const hasText = Boolean(draft.trim());
+
+		return (
+			<div className={b('composer')}>
+				{pickerOpen && <SolvePicker onPick={sendSolve} onClose={() => setPickerOpen(false)} />}
+				{gifOpen && <GifPicker onPick={(item) => void sendGif(item)} onClose={() => setGifOpen(false)} />}
+				<div className={b('composer-box', {disabled: opts.disabled})}>
+					<AdminTemplates compact username={opts.username} recipient={opts.recipient} onPick={setDraft} />
+					<textarea
+						ref={composerRef}
+						rows={1}
+						className={b('composer-input')}
+						value={draft}
+						disabled={opts.disabled}
+						placeholder={opts.placeholder}
+						onChange={(e) => {
+							setDraft(e.target.value);
+							opts.onType?.();
+						}}
+						onKeyDown={(e) => {
+							// Enter sends, Shift+Enter makes a new line: the convention every
+							// chat app trained these users on.
+							if (e.key === 'Enter' && !e.shiftKey) {
+								e.preventDefault();
+								opts.onSend();
+							}
+						}}
+					/>
+					{hasText || !opts.attachments ? (
+						<button
+							type="button"
+							className={b('composer-send')}
+							disabled={opts.sendDisabled}
+							onClick={opts.onSend}
+						>
+							{t('chat_bubbles.send')}
+						</button>
+					) : (
+						<>
+							<button
+								type="button"
+								className={b('composer-icon')}
+								title={t('messages.attach_solve')}
+								aria-label={t('messages.attach_solve')}
+								disabled={sending || replyLocked}
+								onClick={() => {
+									setGifOpen(false);
+									setPickerOpen(!pickerOpen);
+								}}
+							>
+								<Cube weight="regular" />
+							</button>
+							{gifAvailable && (
+								<button
+									type="button"
+									className={b('composer-icon')}
+									title={t('gif.button')}
+									aria-label={t('gif.button')}
+									disabled={sending || awaitingAccept || replyLocked}
+									onClick={() => {
+										setPickerOpen(false);
+										setGifOpen(!gifOpen);
+									}}
+								>
+									<Gif weight="regular" />
+								</button>
+							)}
+						</>
+					)}
+				</div>
+			</div>
+		);
+	}
+
 	let threadBody = null;
 	if (composing) {
 		threadBody = (
 			<div className={b('compose')}>
 				<div className={b('thread-head')}>
-					<Link className={b('back')} to="/messages">
-						<ArrowLeft weight="bold" />
-					</Link>
+					<BackButton className={b('back')} to="/messages" />
 					<span className={b('compose-title')}>{t('messages.new_message')}</span>
 				</div>
 
-				{/* Pick the person first, then write — the order every messaging app uses. */}
+				{/* Pick the person first, then write: the order every messaging app uses. */}
 				{picked ? (
 					<div className={b('compose-picked')}>
 						<AvatarImage small user={picked as any} profile={(picked as any)?.profile} />
 						<span className={b('compose-picked-name')}>{picked.username}</span>
-						<button
-							type="button"
-							className={b('compose-clear')}
+						<CloseButton
+							size="sm"
+							label={t('messages.change_recipient')}
 							onClick={() => setPicked(null)}
-							aria-label={t('messages.change_recipient')}
-						>
-							<X weight="bold" />
-						</button>
+						/>
 					</div>
 				) : (
 					<>
@@ -960,8 +1478,9 @@ function MessagesPage() {
 							    This screen is the only compose surface a phone can reach, and it
 							    was the one still demanding a name be typed out in full while the
 							    desktop panel and the solve-share sheet both offered the list. */}
-							{!searching && recipientQuery.trim().length < 2 && (
-								recentPeople.length > 0 ? (
+							{!searching &&
+								recipientQuery.trim().length < 2 &&
+								(recentPeople.length > 0 ? (
 									<>
 										<div className={b('compose-section')}>{t('inbox.recent_people')}</div>
 										{recentPeople.map((user) => (
@@ -978,8 +1497,7 @@ function MessagesPage() {
 									</>
 								) : (
 									<p className={b('compose-hint')}>{t('messages.recipient_hint')}</p>
-								)
-							)}
+								))}
 
 							{recipientQuery.trim().length >= 2 &&
 								recipients.map((user) => (
@@ -999,56 +1517,61 @@ function MessagesPage() {
 
 				{picked && <div className={b('compose-spacer')} />}
 
-				<div className={b('composer')}>
-					{picked && <AdminTemplates username={picked.username || ''} onPick={setDraft} />}
-					<textarea
-						className={b('composer-input')}
-						value={draft}
-						disabled={!picked}
-						placeholder={picked ? t('messages.placeholder') : t('messages.pick_recipient_first')}
-						onChange={(e) => setDraft(e.target.value)}
-						onKeyDown={(e) => {
-							if (e.key === 'Enter' && !e.shiftKey) {
-								e.preventDefault();
-								if (picked) void startConversation(picked.id);
-							}
-						}}
-					/>
-					<Button
-						primary
-						disabled={sending || !picked || !draft.trim()}
-						icon={<PaperPlaneRight weight="bold" />}
-						onClick={() => picked && startConversation(picked.id)}
-					/>
-				</div>
+				{renderComposer({
+					disabled: !picked,
+					placeholder: picked ? t('messages.placeholder') : t('messages.pick_recipient_first'),
+					onSend: () => {
+						if (picked) void startConversation(picked.id);
+					},
+					sendDisabled: sending || !picked || !draft.trim(),
+					attachments: false,
+					recipient: picked,
+					username: picked?.username || '',
+				})}
 			</div>
 		);
 	} else if (!activeId) {
-		threadBody = <Empty text={t('messages.pick_a_conversation')} />;
-	} else if (threadLoading && messages.length === 0) {
-		threadBody = <Loading />;
+		threadBody = (
+			<div className={b('empty-thread')}>
+				<span className={b('empty-icon')} aria-hidden="true">
+					<PaperPlaneRight weight="light" />
+				</span>
+				<h2 className={b('empty-title')}>{t('messages.empty_title')}</h2>
+				<p className={b('empty-text')}>{t('messages.pick_a_conversation')}</p>
+				<Button primary text={t('messages.new_message')} onClick={() => history.push('/messages/new')} />
+			</div>
+		);
 	} else {
+		const otherOnline = onlineIds.has(threadOther?.id);
+
 		threadBody = (
 			<>
+				{/* Drawn straight away from the list row, so opening a thread changes the
+				    screen on the click instead of after the messages arrive. */}
 				<div className={b('thread-head')}>
-					<Link className={b('back')} to="/messages">
-						<ArrowLeft weight="bold" />
-					</Link>
-					<span className={b('thread-avatar')}>
-						<Avatar small user={threadOther} profile={threadOther?.profile} hideBadges />
-						<PresenceDot online={onlineIds.has(threadOther?.id)} />
-					</span>
+					<BackButton className={b('back')} to="/messages" />
+					{threadOther && (
+						<Link className={b('who')} to={`/user/${threadOther.username}`}>
+							<span className={b('thread-avatar')}>
+								<AvatarImage small user={threadOther} profile={threadOther?.profile} />
+								<PresenceDot small online={otherOnline} />
+							</span>
+							<span className={b('who-text')}>
+								<span className={b('who-name')}>{threadOther.username}</span>
+								{otherOnline && <span className={b('who-status')}>{t('social.online')}</span>}
+							</span>
+						</Link>
+					)}
 					{/* Three actions do not fit side by side on a phone, so they live in one
 					    menu. Report sits first: it is the one you reach for in a hurry. */}
 					<div className={b('thread-menu')}>
-						<button
-							type="button"
-							className={b('thread-menu-handle')}
-							aria-label={t('messages.more_actions')}
+						<IconButton
+							variant="ghost"
+							size="sm"
+							label={t('messages.more_actions')}
+							icon={<DotsThreeVertical weight="bold" />}
 							onClick={() => setMenuOpen(!menuOpen)}
-						>
-							<DotsThreeVertical weight="bold" />
-						</button>
+						/>
 						{menuOpen && (
 							<div className={b('thread-menu-panel')}>
 								<button type="button" onClick={() => {setMenuOpen(false); setReportOpen(true);}}>
@@ -1071,120 +1594,199 @@ function MessagesPage() {
 						)}
 					</div>
 				</div>
-				<div className={b('bubbles')}>
-					{messages.map((m) => {
+				<div
+					className={b('bubbles')}
+					onScroll={(e) => {
+						const el = e.currentTarget;
+						atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < STICK_PX;
+						if (atBottom.current && newBelow) setNewBelow(false);
+						if (el.scrollTop < LOAD_OLDER_PX) void loadOlder();
+					}}
+					// A GIF or picture gets its height only once it loads, after the jump to the
+					// newest message: the thread stopped short of the end by that much. Load and
+					// media events do not bubble, so they are caught on the way down.
+					onLoadCapture={keepAtBottom}
+					onLoadedDataCapture={keepAtBottom}
+				>
+					{threadLoading && messages.length === 0 && <Loading />}
+					{messages.map((m, i) => {
 						const mine = m.sender_id === me?.id;
+						const prev = messages[i - 1];
+						const next = messages[i + 1];
+						const separator = startsNewBlock(prev, m);
+						const joinsPrev = !separator && Boolean(prev) && sameRun(prev, m);
+						const joinsNext = Boolean(next) && !startsNewBlock(m, next) && sameRun(m, next);
+						const place = joinsPrev && joinsNext ? 'middle' : joinsPrev ? 'last' : joinsNext ? 'first' : 'single';
+						// Not on the server yet: nothing to reply to, react to or withdraw.
+						const local = m.local_status;
+
 						return (
 							<React.Fragment key={m.id}>
-							<MessageBubble
-								mine={mine}
-								myUserId={me?.id}
-								reactions={(m as any).reactions || []}
-								onReply={() => setReplyTo(m)}
-								onReact={(emoji) => void handleReact(m.id, emoji)}
-								onSelect={() => {
-									if (mine) setSelectedMessage(selectedMessage === m.id ? null : m.id);
-								}}
-							>
-								<div className={b('bubble-inner', {mine, clickable: mine})}>
-									{/* The quoted line, above the reply's own text. */}
-									{(m as any).reply_to && <QuotedMessage quote={(m as any).reply_to} mine={mine} />}
-									{editingId === m.id ? (
-										<div className={b('bubble-edit')} onClick={(e) => e.stopPropagation()}>
-											<textarea
-												className={b('bubble-edit-input')}
-												value={editDraft}
-												autoFocus
-												onChange={(e) => setEditDraft(e.target.value)}
-												onKeyDown={(e) => {
-													if (e.key === 'Escape') cancelEdit();
-													if (e.key === 'Enter' && !e.shiftKey) {
-														e.preventDefault();
-														void saveEdit(m.id);
-													}
-												}}
-											/>
-											<div className={b('bubble-edit-actions')}>
-												<button type="button" onClick={cancelEdit}>
-													{t('messages.edit_cancel')}
+								{separator && <div className={b('separator')}>{blockLabel(m.created_at, t)}</div>}
+								<div className={b('line', {mine, joined: joinsPrev})}>
+									{/* Instagram's rule: the face sits beside the last message of
+									    their run, an empty slot keeps the rest of the run aligned. */}
+									{!mine && (
+										<span className={b('line-avatar')}>
+											{!joinsNext && (
+												<AvatarImage tiny user={threadOther} profile={threadOther?.profile} />
+											)}
+										</span>
+									)}
+									<MessageBubble
+										mine={mine}
+										myUserId={me?.id}
+										reactions={(m as any).reactions || []}
+										onReply={() => {
+											if (!local) setReplyTo(m);
+										}}
+										onReact={(emoji) => {
+											if (!local) void handleReact(m.id, emoji);
+										}}
+										onSelect={() => {
+											if (mine && !local) setSelectedMessage(selectedMessage === m.id ? null : m.id);
+										}}
+									>
+										<div
+											className={b('bubble-inner', {
+												mine,
+												clickable: mine && !local,
+												[place]: true,
+												media: !m.body && !(m as any).reply_to,
+												pending: local === 'sending',
+												failed: local === 'failed',
+											})}
+											title={getFullFormattedDate(m.created_at)}
+										>
+											{/* The quoted line, above the reply's own text. */}
+											{(m as any).reply_to && <QuotedMessage quote={(m as any).reply_to} mine={mine} />}
+											{editingId === m.id ? (
+												<div className={b('bubble-edit')} onClick={(e) => e.stopPropagation()}>
+													<textarea
+														className={b('bubble-edit-input')}
+														value={editDraft}
+														autoFocus
+														onChange={(e) => setEditDraft(e.target.value)}
+														onKeyDown={(e) => {
+															if (e.key === 'Escape') cancelEdit();
+															if (e.key === 'Enter' && !e.shiftKey) {
+																e.preventDefault();
+																void saveEdit(m.id);
+															}
+														}}
+													/>
+													<div className={b('bubble-edit-actions')}>
+														<Button small gray text={t('messages.edit_cancel')} onClick={cancelEdit} />
+														<Button
+															small
+															primary
+															disabled={savingEdit || !editDraft.trim()}
+															text={t('messages.edit_save')}
+															onClick={() => void saveEdit(m.id)}
+														/>
+													</div>
+												</div>
+											) : (
+												m.body && (
+													<div className={b('bubble-body')}>
+														<MessageBody body={m.body} trusted={threadAccepted} />
+													</div>
+												)
+											)}
+											{m.solve && <SolveCard solve={m.solve} />}
+											{m.gif_id && (
+												<GifMedia className={b('bubble-gif')} provider={m.gif_provider} gifId={m.gif_id} />
+											)}
+											{/* Both sides see this. A silent edit would let someone change
+											    what the other person already read without them knowing. */}
+											{m.edited_at && <span className={b('bubble-edited')}>{t('messages.edited')}</span>}
+										</div>
+										{/* Only on the newest message of mine: a tick under every bubble
+										    is noise, and the last one already answers "did they see it". */}
+										{local === 'failed' && (
+											<span className={b('send-failed')}>
+												{t('messages.send_failed')}
+												<button type="button" onClick={() => retrySend(m.id)}>
+													{t('messages.send_retry')}
 												</button>
+												<button type="button" onClick={() => discardSend(m.id)}>
+													{t('messages.send_discard')}
+												</button>
+											</span>
+										)}
+										{mine &&
+											otherReadAt &&
+											m.id === lastMineId &&
+											new Date(m.created_at).getTime() <= otherReadAt.getTime() && (
+												<span className={b('read-mark')}>{t('messages.seen')}</span>
+											)}
+										{mine && selectedMessage === m.id && editingId !== m.id && (
+											<div className={b('bubble-actions')}>
+												<span className={b('bubble-stamp')}>{getTimeOfDay(m.created_at)}</span>
+												{/* Only offered while the window is open. Showing a dead button
+												    on an old message and refusing on click would be worse. */}
+												{canEdit(m) && (
+													<button type="button" className={b('bubble-action')} onClick={() => startEdit(m)}>
+														<PencilSimple weight="bold" />
+														{t('messages.edit')}
+													</button>
+												)}
 												<button
 													type="button"
-													className={b('bubble-edit-save')}
-													disabled={savingEdit || !editDraft.trim()}
-													onClick={() => void saveEdit(m.id)}
+													className={b('bubble-action')}
+													onClick={() => void handleUnsend(m.id)}
 												>
-													{t('messages.edit_save')}
+													<ArrowUUpLeft weight="bold" />
+													{t('messages.unsend')}
 												</button>
 											</div>
-										</div>
-									) : (
-										m.body && (
-											<div className={b('bubble-body')}>
-												<MessageBody body={m.body} trusted={threadAccepted} />
-											</div>
-										)
-									)}
-									{m.solve && <SolveCard solve={m.solve} />}
-									{m.gif_id && (
-										<GifMedia className={b('bubble-gif')} provider={m.gif_provider} gifId={m.gif_id} />
-									)}
-									<div className={b('bubble-time')} title={getFullFormattedDate(m.created_at)}>
-										{getDateFromNow(m.created_at, true)}
-										{/* Both sides see this. A silent edit would let someone change
-										    what the other person already read without them knowing. */}
-										{m.edited_at && <span className={b('bubble-edited')}>{t('messages.edited')}</span>}
-									</div>
-								</div>
-								{/* Only on the newest message of mine: a tick under every bubble
-								    is noise, and the last one already answers "did they see it". */}
-								{mine &&
-									otherReadAt &&
-									m.id === lastMineId &&
-									new Date(m.created_at).getTime() <= otherReadAt.getTime() && (
-										<span className={b('read-mark')}>{t('messages.seen')}</span>
-									)}
-								{mine && selectedMessage === m.id && editingId !== m.id && (
-									<div className={b('bubble-actions')}>
-										{/* Only offered while the window is open. Showing a dead button
-										    on an old message and refusing on click would be worse. */}
-										{canEdit(m) && (
-											<button type="button" className={b('bubble-action')} onClick={() => startEdit(m)}>
-												<PencilSimple weight="bold" />
-												{t('messages.edit')}
-											</button>
 										)}
-										<button
-											type="button"
-											className={b('bubble-action')}
-											onClick={() => void handleUnsend(m.id)}
-										>
-											<ArrowUUpLeft weight="bold" />
-											{t('messages.unsend')}
-										</button>
-									</div>
+									</MessageBubble>
+								</div>
+								{m.kind === WELCOME_MESSAGE_KIND && !mine && (
+									<WelcomeSurvey
+										messageId={m.id}
+										onAnswered={(sent) => {
+											setMessages((prev) => insertByTime(prev, sent));
+											setReplyLocked(true);
+										}}
+									/>
 								)}
-							</MessageBubble>
-							{m.kind === WELCOME_MESSAGE_KIND && !mine && (
-								<WelcomeSurvey
-									messageId={m.id}
-									onAnswered={(sent) => {
-										setMessages((prev) => insertByTime(prev, sent));
-										setReplyLocked(true);
-									}}
-								/>
-							)}
 							</React.Fragment>
 						);
 					})}
 					{/* Sits inside the scroll area so it is pinned to the newest message
 					    rather than floating over the composer. */}
 					{otherTyping && (
-						<div className={b('typing')}>
-							{t('messages.typing', {name: threadOther?.username || ''})}
+						<div className={b('line')}>
+							<span className={b('line-avatar')}>
+								<AvatarImage tiny user={threadOther} profile={threadOther?.profile} />
+							</span>
+							<div
+								className={b('typing')}
+								role="status"
+								aria-label={t('messages.typing', {name: threadOther?.username || ''})}
+							>
+								<span />
+								<span />
+								<span />
+							</div>
 						</div>
 					)}
 					<div ref={bottomRef} />
+					{newBelow && (
+						<button
+							type="button"
+							className={b('new-below')}
+							onClick={() => {
+								const list = bottomRef.current?.parentElement;
+								list?.scrollTo({top: list.scrollHeight, behavior: 'smooth'});
+							}}
+						>
+							<ArrowDown weight="bold" />
+							{t('messages.new_below')}
+						</button>
+					)}
 				</div>
 				{/* A request the reader has not accepted. Instagram's shape: the decision is
 				    an explicit bar, not something you stumble into by replying. */}
@@ -1194,20 +1796,14 @@ function MessagesPage() {
 							{t('messages.request_intro', {name: threadOther?.username || ''})}
 						</span>
 						<div className={b('request-bar-actions')}>
-							<button
-								type="button"
-								className={b('request-bar-btn', {primary: true})}
+							<Button
+								primary
 								disabled={accepting}
+								text={t('messages.request_accept')}
 								onClick={() => void handleAcceptRequest()}
-							>
-								{t('messages.request_accept')}
-							</button>
-							<button type="button" className={b('request-bar-btn')} onClick={() => void handleClearConversation()}>
-								{t('messages.request_delete')}
-							</button>
-							<button type="button" className={b('request-bar-btn')} onClick={() => void handleBlock()}>
-								{t('messages.block')}
-							</button>
+							/>
+							<Button gray text={t('messages.request_delete')} onClick={() => void handleClearConversation()} />
+							<Button gray text={t('messages.block')} onClick={() => void handleBlock()} />
 						</div>
 					</div>
 				)}
@@ -1224,77 +1820,24 @@ function MessagesPage() {
 								{replyTo.body || (replyTo.gif_id ? 'GIF' : replyTo.solve ? t('inbox.sent_a_solve') : '')}
 							</span>
 						</div>
-						<button
-							type="button"
-							className={b('reply-bar-close')}
-							title={t('messages.edit_cancel')}
-							aria-label={t('messages.edit_cancel')}
-							onClick={() => setReplyTo(null)}
-						>
-							<X weight="bold" />
-						</button>
+						<CloseButton size="sm" label={t('messages.edit_cancel')} onClick={() => setReplyTo(null)} />
 					</div>
 				)}
 
-				<div className={b('composer')}>
-					{pickerOpen && (
-						<SolvePicker onPick={sendSolve} onClose={() => setPickerOpen(false)} />
-					)}
-					{gifOpen && <GifPicker onPick={(item) => void sendGif(item)} onClose={() => setGifOpen(false)} />}
-					<Button
-						gray
-						title={t('messages.attach_solve')}
-						disabled={sending || replyLocked}
-						icon={<Cube weight="bold" />}
-						onClick={() => {
-							setGifOpen(false);
-							setPickerOpen(!pickerOpen);
-						}}
-					/>
-					{gifAvailable && (
-						<Button
-							gray
-							title={t('gif.button')}
-							disabled={sending || awaitingAccept || replyLocked}
-							icon={<Gif weight="bold" />}
-							onClick={() => {
-								setPickerOpen(false);
-								setGifOpen(!gifOpen);
-							}}
-						/>
-					)}
-					<AdminTemplates username={threadOther?.username || ''} onPick={setDraft} />
-					<textarea
-						className={b('composer-input')}
-						value={draft}
-						disabled={awaitingAccept || replyLocked}
-						placeholder={
-							replyLocked
-								? t('messages.reply_locked')
-								: awaitingAccept
-								? t('messages.awaiting_accept')
-								: t('messages.placeholder')
-						}
-						onChange={(e) => {
-							setDraft(e.target.value);
-							notifyTyping();
-						}}
-						onKeyDown={(e) => {
-							// Enter sends, Shift+Enter makes a new line — the convention every
-							// chat app trained these users on.
-							if (e.key === 'Enter' && !e.shiftKey) {
-								e.preventDefault();
-								void handleSend();
-							}
-						}}
-					/>
-					<Button
-						primary
-						disabled={sending || awaitingAccept || replyLocked || !draft.trim()}
-						icon={<PaperPlaneRight weight="bold" />}
-						onClick={handleSend}
-					/>
-				</div>
+				{renderComposer({
+					disabled: awaitingAccept || replyLocked,
+					placeholder: replyLocked
+						? t('messages.reply_locked')
+						: awaitingAccept
+						? t('messages.awaiting_accept')
+						: t('messages.placeholder'),
+					onSend: handleSend,
+					sendDisabled: awaitingAccept || replyLocked || !draft.trim(),
+					attachments: true,
+					recipient: threadOther,
+					username: threadOther?.username || '',
+					onType: notifyTyping,
+				})}
 			</>
 		);
 	}
@@ -1313,15 +1856,12 @@ function MessagesPage() {
 			<div className={b('list')}>
 				<div className={b('list-head')}>
 					<h1>{t('messages.page_title')}</h1>
-					<button
-						type="button"
-						className={b('new')}
-						title={t('messages.new_message')}
-						aria-label={t('messages.new_message')}
-						onClick={() => history.push('/messages/new')}
-					>
-						<PencilSimpleLine weight="regular" />
-					</button>
+					<IconButton
+						variant="ghost"
+						label={t('messages.new_message')}
+						icon={<PencilSimpleLine weight="regular" />}
+						to="/messages/new"
+					/>
 				</div>
 
 				<label className={b('search')}>
@@ -1332,14 +1872,7 @@ function MessagesPage() {
 						onChange={(e) => setSearch(e.target.value)}
 					/>
 					{search && (
-						<button
-							type="button"
-							className={b('search-clear')}
-							aria-label={t('messages.clear_search')}
-							onClick={() => setSearch('')}
-						>
-							<X weight="bold" />
-						</button>
+						<CloseButton size="sm" label={t('messages.clear_search')} onClick={() => setSearch('')} />
 					)}
 				</label>
 

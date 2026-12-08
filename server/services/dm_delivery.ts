@@ -19,7 +19,7 @@ export const DM_READ_EVENT = 'dm:read';
  * publish your own. Both sides are checked here rather than in the UI, so turning the
  * setting off actually stops the data leaving the server instead of just hiding it.
  */
-async function bothSharing(
+export async function bothSharing(
 	actorId: string,
 	otherId: string,
 	field: 'read_receipts' | 'typing_indicator'

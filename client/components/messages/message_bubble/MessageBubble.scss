@@ -33,13 +33,12 @@
 		display: flex;
 		font-size: 15px;
 		color: rgb(var(--text-color));
-		opacity: 0.45;
+		opacity: 0;
 		pointer-events: none;
 		transition: opacity 0.14s ease, transform 0.14s ease;
 
 		// Past the threshold, so the gesture says "let go now" before you do.
 		&--armed {
-			opacity: 1;
 			transform: translateY(-50%) scale(1.15);
 			color: rgb(var(--primary-color));
 		}

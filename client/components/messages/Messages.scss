@@ -1,19 +1,23 @@
 @import '../../styles/config';
 
-// Same language as the inbox panel: one quiet surface, hairline dividers, light
-// type, and colour used only where it carries meaning (your own bubbles, unread).
+// Instagram's arrangement on the app's own material: a list of people on the left, the
+// conversation on the right, one framed field to type into. Flat surfaces and hairlines,
+// the user's accent only on their own bubbles, the selected chip and the unread count.
 .#{$namespace}-messages {
-	$row-inset: 54px;
+	$list-w: 340px;
+	$row-avatar: 52px;
+	$line-avatar: 28px;
 
 	display: grid;
-	grid-template-columns: 300px 1fr;
+	grid-template-columns: $list-w 1fr;
 	width: 100%;
-	max-width: 1000px;
+	max-width: 1100px;
 	margin: 0 auto;
 	height: calc(100vh - var(--nav-h) - 90px);
 	min-height: 460px;
 	box-sizing: border-box;
-	border-radius: 13px;
+	border: 1px solid $zt-card-border;
+	border-radius: $zt-radius-lg;
 	overflow: hidden;
 	background-color: rgb(var(--module-color));
 
@@ -22,60 +26,52 @@
 		flex-direction: column;
 		min-height: 0;
 		// A grid item defaults to min-width: auto, so it refuses to shrink below the
-		// widest thing inside it. The filter chips are wider than a phone in Turkish
-		// ("Tumu / Okunmamis / Istekler"), which stretched this column past the screen
-		// and clipped every row's timestamp. Without this the chips' own overflow-x
-		// never gets a chance to scroll.
+		// widest thing inside it. The filter chips are wider than a phone in Turkish,
+		// which stretched this column past the screen and clipped every row.
 		min-width: 0;
-		box-shadow: inset -1px 0 0 rgba(var(--text-color), 0.08);
+		border-right: 1px solid $zt-card-border;
 	}
 
 	&__thread {
 		display: flex;
 		flex-direction: column;
 		min-height: 0;
+		min-width: 0;
 	}
+
+	// ---------------------------------------------------------------- list
 
 	&__list-head {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 8px;
-		padding: 16px 10px 4px 16px;
+		gap: $zt-space-2;
+		padding: $zt-space-4 $zt-space-3 $zt-space-1 $zt-space-5;
 
 		h1 {
 			margin: 0;
-			// Large enough to anchor the screen on its own, the way every messenger
-			// titles its inbox. The old 15px read as a section label, not a page.
-			font-size: 21px;
+			font-size: 1.5rem;
 			font-weight: 700;
 			color: rgb(var(--text-color));
 		}
 	}
 
-	&__head-actions {
-		display: flex;
-		align-items: center;
-		gap: 2px;
-	}
-
-	// Search and filters sit between the title and the list, the arrangement every
-	// messenger uses. Filtering an already-loaded list beats a request per keystroke.
 	&__search {
 		display: flex;
 		align-items: center;
-		gap: 8px;
-		margin: 10px 16px 0;
-		padding: 0 12px;
-		height: 36px;
-		border-radius: 18px;
-		background-color: rgb(var(--button-color));
-		color: rgb(var(--text-color));
-		font-size: 14px;
+		gap: $zt-space-2;
+		height: $zt-control-h-md;
+		margin: $zt-space-3 $zt-space-5 0;
+		padding: 0 $zt-space-1 0 $zt-space-3;
+		border-radius: $zt-radius-md;
+		background-color: $zt-control-bg;
+		color: $zt-text-muted;
+		font-size: 15px;
 
 		input {
 			flex: 1;
 			min-width: 0;
+			height: 100%;
 			border: none;
 			background: none;
 			color: rgb(var(--text-color));
@@ -86,27 +82,16 @@
 				outline: none;
 			}
 		}
-	}
 
-	&__search-clear {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 20px;
-		height: 20px;
-		padding: 0;
-		border: none;
-		border-radius: 50%;
-		background: rgba(var(--text-color), 0.15);
-		color: rgb(var(--text-color));
-		font-size: 10px;
-		cursor: pointer;
+		&:focus-within {
+			box-shadow: inset 0 0 0 1px $zt-control-border-hover;
+		}
 	}
 
 	&__filters {
 		display: flex;
-		gap: 8px;
-		padding: 12px 16px;
+		gap: $zt-space-2;
+		padding: $zt-space-3 $zt-space-5;
 		overflow-x: auto;
 		// The chip row scrolls sideways on narrow screens rather than wrapping to a
 		// second line, which would push the list down every time a count appears.
@@ -122,117 +107,82 @@
 		align-items: center;
 		gap: 6px;
 		flex-shrink: 0;
-		padding: 6px 14px;
-		border: 1px solid rgba(var(--text-color), 0.12);
-		border-radius: 16px;
-		background: none;
+		height: $zt-control-h-sm;
+		padding: 0 $zt-space-3;
+		border: none;
+		border-radius: $zt-radius-sm;
+		background: $zt-control-bg;
 		color: rgb(var(--text-color));
 		font-family: inherit;
 		font-size: 13px;
-		font-weight: 500;
+		font-weight: 600;
 		cursor: pointer;
+		@include zt-focus-ring;
 
 		&:hover {
-			background-color: rgb(var(--button-color));
+			background: $zt-control-bg-hover;
 		}
 
-		&--active {
+		&--active,
+		&--active:hover {
 			background-color: rgb(var(--primary-color));
-			border-color: transparent;
 			color: rgb(var(--theme-primary-opposite));
-			font-weight: 600;
 		}
 	}
 
 	&__chip-count {
 		min-width: 18px;
 		padding: 0 5px;
-		border-radius: 9px;
-		background-color: rgba(var(--text-color), 0.12);
+		border-radius: $zt-radius-sm;
+		background-color: rgb(var(--error-color));
+		color: #fff;
+		font-family: $zt-font-mono;
 		font-size: 11px;
 		font-weight: 700;
-		font-variant-numeric: tabular-nums;
 		line-height: 18px;
 		text-align: center;
 
 		.#{$namespace}-messages__chip--active & {
-			// Tinted with whatever reads on the primary colour, so the count stays a
-			// darker patch on a light primary and a lighter one on a dark primary.
-			background-color: rgba(var(--theme-primary-opposite), 0.25);
-			color: rgb(var(--theme-primary-opposite));
-		}
-	}
-
-	&__new {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 30px;
-		height: 30px;
-		border: none;
-		border-radius: 7px;
-		background: none;
-		color: rgb(var(--text-color));
-		font-size: 17px;
-		cursor: pointer;
-
-		&:hover {
-			background-color: rgb(var(--button-color));
+			background-color: rgb(var(--theme-primary-opposite));
+			color: rgb(var(--primary-color));
 		}
 	}
 
 	&__list-body {
 		flex: 1;
+		min-height: 0;
 		overflow-y: auto;
 	}
 
 	&__row {
-		// The row is a <button>, so two UA defaults have to be undone: it shrinks to
-		// its content inside a block parent (leaving ~130px of the row looking tappable
-		// but doing nothing on a phone), and it centres its text, which floated the
-		// name and preview into the middle of the row instead of aligning them left.
-		width: 100%;
-		text-align: left;
 		display: flex;
 		align-items: center;
-		gap: 12px;
-		padding: 10px 16px;
-		border: none;
-		background: none;
+		gap: $zt-space-3;
+		padding: $zt-space-2 $zt-space-5;
 		cursor: pointer;
-		text-decoration: none;
+		transition: background $zt-transition;
 
-		& + & {
-			background-image: linear-gradient(rgba(var(--text-color), 0.08), rgba(var(--text-color), 0.08));
-			background-size: calc(100% - #{$row-inset}) 1px;
-			background-position: $row-inset 0;
-			background-repeat: no-repeat;
+		&:hover {
+			background-color: $zt-control-bg;
 		}
 
-		&:hover,
-		&--active {
-			background-color: rgb(var(--button-color));
-			background-image: none;
+		&--active,
+		&--active:hover {
+			background-color: $zt-control-bg-active;
 		}
 
-		// Unread rows carry their weight in the name and the badge, not in a tinted
-		// background, so a long list still reads as one surface.
+		// Unread carries its weight in the text and the count, never in a tinted row.
 		&--unread {
 			.#{$namespace}-messages__row-name {
 				font-weight: 700;
 			}
 
 			.#{$namespace}-messages__row-preview {
+				color: rgb(var(--text-color));
 				font-weight: 600;
 			}
 		}
 	}
-
-	&__row .#{$namespace}-avatar-image {
-		flex-shrink: 0;
-		margin: 0;
-	}
-
 
 	// Anchors for the presence dot, which is absolutely positioned inside them.
 	&__row-avatar,
@@ -242,23 +192,29 @@
 		flex-shrink: 0;
 	}
 
+	// The list's faces are its main content, as in every messenger: larger than the 40px
+	// the rest of the app uses in lists. Sized here so no other screen changes.
+	&__row-avatar .#{$namespace}-avatar-image__body {
+		width: calc(#{$row-avatar} - 2 * var(--zt-avi-ring, 0px)) !important;
+		height: calc(#{$row-avatar} - 2 * var(--zt-avi-ring, 0px)) !important;
+	}
+
 	&__row-main {
 		flex: 1;
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 3px;
+		gap: 2px;
 	}
 
 	&__row-top,
 	&__row-bottom {
 		display: flex;
 		align-items: center;
-		gap: 8px;
+		min-width: 0;
 	}
 
 	&__row-name {
-		flex: 1;
 		min-width: 0;
 		font-size: 15px;
 		font-weight: 500;
@@ -268,64 +224,113 @@
 		white-space: nowrap;
 	}
 
-
 	// Small bell beside the name. Deliberately quiet: muting is a private preference,
 	// not a status worth announcing on the row.
 	&__row-muted {
 		flex-shrink: 0;
-		margin-left: 4px;
-		font-size: 14px;
-		// Full strength, same as the name beside it. A dimmed icon is unreadable on a
-		// light theme and easy to miss on a dark one.
-		color: rgb(var(--text-color));
-	}
-
-	&__row-date {
-		flex-shrink: 0;
-		font-size: 12px;
-		font-weight: 400;
-		font-variant-numeric: tabular-nums;
-		white-space: nowrap;
-		color: rgb(var(--text-color));
+		margin-left: 6px;
+		font-size: 13px;
+		color: $zt-text-muted;
 	}
 
 	&__row-preview {
-		flex: 1;
 		min-width: 0;
 		font-size: 13px;
 		font-weight: 400;
-		color: rgb(var(--text-color));
+		color: $zt-text-muted;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	// Rides at the end of the preview, the way Instagram writes "hi · 2h".
+	&__row-date {
+		flex-shrink: 0;
+		font-size: 13px;
+		font-weight: 400;
+		white-space: pre;
+		color: $zt-text-muted;
 	}
 
 	&__row-badge {
 		flex-shrink: 0;
 		min-width: 20px;
 		padding: 0 6px;
-		border-radius: 10px;
+		border-radius: $zt-radius-sm;
 		background-color: rgb(var(--primary-color));
 		color: rgb(var(--theme-primary-opposite));
+		font-family: $zt-font-mono;
 		font-size: 11px;
 		font-weight: 700;
-		font-variant-numeric: tabular-nums;
 		line-height: 20px;
 		text-align: center;
 	}
 
+	&__privacy-note {
+		margin: 0;
+		padding: $zt-space-3 $zt-space-5 $zt-space-4;
+		font-size: 11px;
+		font-weight: 400;
+		line-height: 1.45;
+		color: $zt-text-muted;
+	}
+
+	&__requests-note {
+		margin: 0;
+		padding: 0 $zt-space-5 $zt-space-3;
+		font-size: 12px;
+		font-weight: 400;
+		line-height: 1.45;
+		color: $zt-text-muted;
+	}
+
+	// ---------------------------------------------------------------- thread
+
 	&__thread-head {
 		display: flex;
 		align-items: center;
-		gap: 10px;
-		padding: 10px 16px;
-		box-shadow: inset 0 -1px 0 rgba(var(--text-color), 0.08);
+		gap: $zt-space-2;
+		min-height: 64px;
+		padding: $zt-space-2 $zt-space-3 $zt-space-2 $zt-space-4;
+		box-sizing: border-box;
+		border-bottom: 1px solid $zt-card-border;
+	}
 
-		// Only the action button gets pushed to the far edge. A blanket last-child
-		// rule would also fling the compose screen's title over there.
-		.#{$namespace}-common__button__wrapper {
-			margin-left: auto;
-		}
+	// Phones only: on a computer the list is beside the thread.
+	&__back {
+		display: none !important;
+	}
+
+	// The person: face, name and whether they are here now. One link to their profile,
+	// as tapping the header does in Instagram.
+	&__who {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-3;
+		min-width: 0;
+		color: rgb(var(--text-color));
+		text-decoration: none;
+	}
+
+	&__who-text {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	&__who-name {
+		font-size: 16px;
+		font-weight: 700;
+		line-height: 1.2;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__who-status {
+		font-size: 12px;
+		font-weight: 400;
+		color: $zt-text-muted;
 	}
 
 	&__thread-menu {
@@ -333,107 +338,719 @@
 		margin-left: auto;
 	}
 
-	&__thread-menu-handle {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 32px;
-		height: 32px;
-		border: none;
-		border-radius: 8px;
-		background: transparent;
-		color: rgb(var(--text-color));
-		font-size: 18px;
-		cursor: pointer;
-
-		&:hover {
-			background: rgba(var(--text-color), 0.08);
-		}
-	}
-
 	&__thread-menu-panel {
+		@include zt-menu-panel;
+
 		position: absolute;
-		top: calc(100% + 6px);
+		top: calc(100% + #{$zt-menu-offset});
 		right: 0;
 		z-index: 20;
 		display: flex;
 		flex-direction: column;
-		min-width: 180px;
-		padding: 6px;
-		border-radius: 12px;
-		background: rgb(var(--module-color));
-		border: 1px solid rgba(var(--text-color), 0.12);
-		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+		min-width: 190px;
 
 		button {
-			display: flex;
-			align-items: center;
-			gap: 10px;
-			padding: 9px 10px;
-			border: none;
-			border-radius: 8px;
-			background: transparent;
-			color: rgb(var(--text-color));
-			font-size: 13px;
-			font-weight: 500;
-			text-align: left;
-			cursor: pointer;
+			@include zt-menu-row;
+
+			svg {
+				@include zt-menu-icon;
+			}
 
 			&:hover {
-				background: rgba(var(--text-color), 0.08);
+				@include zt-menu-row-hover;
 			}
 		}
 	}
 
-	&__typing {
-		align-self: flex-start;
-		padding: 6px 12px;
+	&__bubbles {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+		padding: $zt-space-4 $zt-space-4 $zt-space-2;
+		overflow-y: auto;
+
+		// Messages sit at the bottom, against the composer, and grow upward. A short
+		// conversation used to hang from the top with the whole screen empty under it.
+		> :first-child {
+			margin-top: auto;
+		}
+	}
+
+	// The time a block of messages starts, centred between them. Replaces a stamp in
+	// every bubble, which made each one taller and the thread noisy.
+	&__separator {
+		align-self: center;
+		margin: $zt-space-4 0 $zt-space-2;
 		font-size: 12px;
 		font-weight: 500;
-		font-style: italic;
+		color: $zt-text-muted;
+	}
+
+	&__line {
+		display: flex;
+		align-items: flex-end;
+		gap: $zt-space-2;
+		margin-top: $zt-space-2;
+
+		&--mine {
+			justify-content: flex-end;
+		}
+
+		// Inside a run the bubbles stack tight and read as one turn of speech.
+		&--joined {
+			margin-top: 2px;
+		}
+
+		.#{$namespace}-msg-bubble {
+			max-width: min(78%, 520px);
+		}
+	}
+
+	&__line-avatar {
+		display: inline-flex;
+		flex-shrink: 0;
+		width: $line-avatar;
+
+		.#{$namespace}-avatar-image__body {
+			width: calc(#{$line-avatar} - 2 * var(--zt-avi-ring, 0px)) !important;
+			height: calc(#{$line-avatar} - 2 * var(--zt-avi-ring, 0px)) !important;
+		}
+	}
+
+	// The bubble's looks live on the inner box: the outer element is MessageBubble,
+	// which owns the drag gesture, the reaction bar and the chips underneath.
+	//
+	// Corners follow the run: the side facing the sender tightens where it meets the
+	// next bubble, so a run reads as one block with a clear first and last line.
+	&__bubble-inner {
+		padding: 9px 13px;
+		border-radius: $zt-radius-lg;
+		background-color: $zt-control-bg-active;
 		color: rgb(var(--text-color));
+
+		&--clickable {
+			cursor: pointer;
+		}
+
+		&--first {
+			border-bottom-left-radius: $zt-radius-sm;
+		}
+
+		&--middle {
+			border-top-left-radius: $zt-radius-sm;
+			border-bottom-left-radius: $zt-radius-sm;
+		}
+
+		&--last {
+			border-top-left-radius: $zt-radius-sm;
+		}
+
+		&--mine {
+			background-color: rgb(var(--primary-color));
+			color: rgb(var(--theme-primary-opposite));
+
+			&.#{$namespace}-messages__bubble-inner--first {
+				border-bottom-left-radius: $zt-radius-lg;
+				border-bottom-right-radius: $zt-radius-sm;
+			}
+
+			&.#{$namespace}-messages__bubble-inner--middle {
+				border-top-left-radius: $zt-radius-lg;
+				border-bottom-left-radius: $zt-radius-lg;
+				border-top-right-radius: $zt-radius-sm;
+				border-bottom-right-radius: $zt-radius-sm;
+			}
+
+			&.#{$namespace}-messages__bubble-inner--last {
+				border-top-left-radius: $zt-radius-lg;
+				border-top-right-radius: $zt-radius-sm;
+			}
+
+			.#{$namespace}-messages__bubble-body,
+			.#{$namespace}-messages__bubble-edited {
+				color: rgb(var(--theme-primary-opposite));
+			}
+		}
+
+		// A GIF or a shared solve on its own is the message: no coloured box around it.
+		&--media,
+		&--mine.#{$namespace}-messages__bubble-inner--media {
+			padding: 0;
+			background: none;
+			color: rgb(var(--text-color));
+		}
+
+		// On its way out. Dimmed only once it has taken a noticeable moment, so an ordinary
+		// send never flickers; the delivered copy replaces this element at full strength.
+		&--pending {
+			animation: messagesPending 0s linear 400ms forwards;
+		}
+
+		&--failed {
+			opacity: 0.6;
+		}
+	}
+
+	// Pinned to the bottom of the scrolling list, so it stays in view however far back
+	// the reader is.
+	&__new-below {
+		@include zt-float;
+		position: sticky;
+		bottom: 0;
+		align-self: center;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: $zt-space-2 $zt-space-4;
+		font-size: 13px;
+		font-weight: 600;
+		color: rgb(var(--text-color));
+		cursor: pointer;
+
+		@include zt-focus-ring;
+	}
+
+	&__send-failed {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: $zt-space-2;
+		margin-top: 3px;
+		font-size: 11px;
+		font-weight: 500;
+		color: rgb(var(--error-color));
+
+		button {
+			padding: 0;
+			border: 0;
+			background: none;
+			font: inherit;
+			font-weight: 700;
+			color: inherit;
+			text-decoration: underline;
+			cursor: pointer;
+
+			@include zt-focus-ring;
+		}
+	}
+
+	&__bubble-body {
+		font-size: 14px;
+		font-weight: 400;
+		line-height: 1.4;
+		color: rgb(var(--text-color));
+		white-space: pre-wrap;
+		word-break: break-word;
+	}
+
+	&__bubble-gif {
+		display: block;
+		border-radius: $zt-radius-lg;
+		overflow: hidden;
+	}
+
+	.#{$namespace}-messages__bubble-inner--mine .#{$namespace}-gif-media--state-missing {
+		color: rgb(var(--theme-primary-opposite));
+	}
+
+	// Rides at the end of the text rather than taking a line, so a corrected message is
+	// not louder than a fresh one.
+	&__bubble-edited {
+		display: block;
+		margin-top: 2px;
+		font-size: 11px;
+		font-style: italic;
+		color: $zt-text-muted;
 	}
 
 	&__read-mark {
 		align-self: flex-end;
-		margin-top: 2px;
-		font-size: 10px;
-		font-weight: 600;
-		color: rgb(var(--text-color));
+		margin-top: 3px;
+		font-size: 11px;
+		font-weight: 500;
+		color: $zt-text-muted;
+	}
+
+	&__bubble-actions {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 6px;
+		flex-wrap: wrap;
+		margin-top: $zt-space-1;
+	}
+
+	&__bubble-stamp {
+		font-family: $zt-font-mono;
+		font-size: 11px;
+		color: $zt-text-muted;
 	}
 
 	&__bubble-action {
-		align-self: flex-end;
 		display: flex;
 		align-items: center;
 		gap: 6px;
-		margin-top: 4px;
-		padding: 5px 10px;
-		border: 1px solid rgba(var(--text-color), 0.15);
-		border-radius: 8px;
-		background: rgb(var(--module-color));
+		height: 28px;
+		padding: 0 10px;
+		border: none;
+		border-radius: $zt-radius-md;
+		background: $zt-control-bg;
 		color: rgb(var(--text-color));
 		font-size: 12px;
 		font-weight: 600;
 		cursor: pointer;
 
 		&:hover {
-			background: rgba(var(--text-color), 0.08);
+			background: $zt-control-bg-hover;
 		}
 	}
 
-	&__privacy-note {
-		margin: 0;
-		padding: 10px 16px 14px;
-		font-size: 11px;
-		font-weight: 400;
-		line-height: 1.45;
-		color: rgb(var(--text-color));
-		// A rule further up dims paragraphs in this panel. This one is a promise about
-		// privacy, so it is stated at full strength; the size already ranks it below
-		// the conversation list.
-		opacity: 1;
+	&__bubble-edit {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		min-width: 220px;
 	}
+
+	&__bubble-edit-input {
+		width: 100%;
+		min-height: 60px;
+		padding: $zt-space-2 10px;
+		box-sizing: border-box;
+		border-radius: $zt-radius-md;
+		border: 1px solid $zt-control-border;
+		background: rgb(var(--background-color));
+		color: rgb(var(--text-color));
+		font-family: inherit;
+		font-size: 14px;
+		line-height: 1.4;
+		resize: vertical;
+	}
+
+	&__bubble-edit-actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: $zt-space-2;
+	}
+
+	&__solve-card {
+		display: block;
+		min-width: 140px;
+		padding: 10px $zt-space-3;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-lg;
+		background-color: $zt-card-bg;
+		text-decoration: none;
+
+		.#{$namespace}-messages__bubble-body + & {
+			margin-top: 6px;
+		}
+	}
+
+	&__solve-time {
+		font-family: $zt-font-mono;
+		font-size: 20px;
+		font-weight: 600;
+		color: rgb(var(--text-color));
+		line-height: 1;
+	}
+
+	&__solve-meta {
+		display: flex;
+		gap: $zt-space-2;
+		margin-top: $zt-space-1;
+		font-size: 11px;
+		font-weight: 500;
+		color: $zt-text-muted;
+	}
+
+	// Quoted line inside a reply bubble.
+	&__quote {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		margin-bottom: 5px;
+		padding: 4px $zt-space-2;
+		border-left: 3px solid rgb(var(--primary-color));
+		border-radius: $zt-radius-sm;
+		background: $zt-control-bg;
+		color: rgb(var(--text-color));
+
+		// Inside a sent bubble the ground is the accent, so the quote sits straight on
+		// it: a translucent panel would lift the ground toward the text and lose contrast.
+		&--mine {
+			border-left-color: rgb(var(--theme-primary-opposite));
+			background: none;
+			color: rgb(var(--theme-primary-opposite));
+		}
+	}
+
+	&__quote-name {
+		font-size: 12px;
+		font-weight: 700;
+	}
+
+	&__quote-text {
+		max-width: 220px;
+		font-size: 12px;
+		line-height: 1.35;
+		// One line: a quote is a pointer, not a second copy of the message.
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	// Three dots in a grey bubble on the other person's side, where their reply will land.
+	&__typing {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		height: 36px;
+		padding: 0 14px;
+		border-radius: $zt-radius-lg;
+		background: $zt-control-bg-active;
+
+		span {
+			width: 6px;
+			height: 6px;
+			border-radius: 50%;
+			background: $zt-text-muted;
+			animation: messagesTyping 1.2s $ease-standard infinite;
+
+			&:nth-child(2) {
+				animation-delay: 0.15s;
+			}
+
+			&:nth-child(3) {
+				animation-delay: 0.3s;
+			}
+		}
+	}
+
+	// Sits between the thread and the composer, so the decision is the last thing you
+	// see before the place you would have typed a reply.
+	&__request-bar {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-3;
+		padding: $zt-space-4;
+		border-top: 1px solid $zt-card-border;
+	}
+
+	&__request-bar-text {
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.4;
+		color: rgb(var(--text-color));
+	}
+
+	&__request-bar-actions {
+		display: flex;
+		gap: $zt-space-2;
+		flex-wrap: wrap;
+
+		> * {
+			flex: 1;
+			min-width: 96px;
+		}
+	}
+
+	// The strip above the composer while a reply is being written.
+	&__reply-bar {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: $zt-space-2 $zt-space-3 0 $zt-space-4;
+	}
+
+	&__reply-bar-body {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		flex: 1;
+		min-width: 0;
+		padding-left: 9px;
+		border-left: 3px solid rgb(var(--primary-color));
+	}
+
+	&__reply-bar-name {
+		font-size: 12px;
+		font-weight: 700;
+		color: rgb(var(--text-color));
+	}
+
+	&__reply-bar-text {
+		font-size: 13px;
+		color: $zt-text-muted;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__composer {
+		position: relative;
+		padding: $zt-space-3 $zt-space-4 $zt-space-4;
+	}
+
+	// One framed field holding the tools, the text and the send. The old row of three
+	// separate boxes and a two-line text block was the heaviest thing on the screen.
+	&__composer-box {
+		display: flex;
+		align-items: flex-end;
+		gap: 2px;
+		min-height: 44px;
+		padding: 3px 4px 3px 6px;
+		box-sizing: border-box;
+		border: 1px solid $zt-control-border;
+		border-radius: $zt-radius-lg;
+		transition: border-color $zt-transition;
+
+		&:focus-within {
+			border-color: $zt-control-border-hover;
+		}
+
+		&--disabled {
+			border-style: dashed;
+		}
+
+		// The quick replies trigger is one more tool in the field, not a filled box.
+		.#{$namespace}-admin-templates__trigger {
+			width: 36px;
+			height: 36px;
+			background: none;
+			font-size: 20px;
+
+			&:hover {
+				background: $zt-control-bg;
+			}
+		}
+	}
+
+	&__composer-input {
+		flex: 1;
+		min-width: 0;
+		height: 36px;
+		max-height: 120px;
+		padding: 8px 6px;
+		box-sizing: border-box;
+		border: none;
+		background: none;
+		color: rgb(var(--text-color));
+		font-family: inherit;
+		font-size: 15px;
+		line-height: 20px;
+		resize: none;
+		overflow-y: auto;
+
+		&:focus {
+			outline: none;
+		}
+
+		&::placeholder {
+			color: $zt-text-muted;
+		}
+
+		&:disabled {
+			cursor: not-allowed;
+		}
+	}
+
+	&__composer-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		border: none;
+		border-radius: $zt-radius-md;
+		background: none;
+		color: rgb(var(--text-color));
+		font-size: 22px;
+		cursor: pointer;
+		@include zt-focus-ring;
+
+		&:hover:not(:disabled) {
+			background: $zt-control-bg;
+		}
+
+		&:disabled {
+			color: $zt-text-muted;
+			cursor: not-allowed;
+		}
+	}
+
+	// Instagram's written "Send" in the accent, in place of the attachments.
+	&__composer-send {
+		flex-shrink: 0;
+		height: 36px;
+		padding: 0 10px;
+		border: none;
+		border-radius: $zt-radius-md;
+		background: none;
+		color: rgb(var(--primary-color));
+		font-family: inherit;
+		font-size: 15px;
+		font-weight: 700;
+		cursor: pointer;
+		@include zt-focus-ring;
+
+		&:hover:not(:disabled) {
+			background: $zt-control-bg;
+		}
+
+		&:disabled {
+			color: $zt-text-muted;
+			cursor: default;
+		}
+	}
+
+	// Nothing open yet, on a computer: what this screen is and the one thing to do.
+	&__empty-thread {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: $zt-space-2;
+		padding: $zt-space-6;
+		text-align: center;
+	}
+
+	&__empty-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 88px;
+		height: 88px;
+		margin-bottom: $zt-space-2;
+		border: 2px solid rgb(var(--text-color));
+		border-radius: 50%;
+		color: rgb(var(--text-color));
+		font-size: 40px;
+	}
+
+	&__empty-title {
+		margin: 0;
+		font-size: 1.25rem;
+		font-weight: 600;
+		color: rgb(var(--text-color));
+	}
+
+	&__empty-text {
+		margin: 0 0 $zt-space-3;
+		font-size: 14px;
+		color: $zt-text-muted;
+	}
+
+	// ---------------------------------------------------------------- compose
+
+	// Search-only recipient lookup, never a browsable member list.
+	&__compose {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		min-height: 0;
+	}
+
+	&__compose-title {
+		font-size: 16px;
+		font-weight: 700;
+		color: rgb(var(--text-color));
+	}
+
+	&__compose-search {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+		height: $zt-control-h-md;
+		margin: $zt-space-3 $zt-space-4 $zt-space-1;
+		padding: 0 $zt-space-3;
+		border-radius: $zt-radius-md;
+		background-color: $zt-control-bg;
+		color: $zt-text-muted;
+		font-size: 15px;
+
+		input {
+			flex: 1;
+			height: 100%;
+			border: none;
+			background: none;
+			color: rgb(var(--text-color));
+			font-family: inherit;
+			font-size: 14px;
+
+			&:focus {
+				outline: none;
+			}
+		}
+	}
+
+	&__compose-results {
+		flex: 1;
+		min-height: 0;
+		padding: $zt-space-1 $zt-space-2;
+		overflow-y: auto;
+	}
+
+	&__compose-hint {
+		margin: $zt-space-2;
+		font-size: 13px;
+		font-weight: 400;
+		color: $zt-text-muted;
+	}
+
+	&__compose-section {
+		@include zt-eyebrow;
+
+		padding: $zt-space-2 $zt-space-2 $zt-space-1;
+	}
+
+	&__compose-hit {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		padding: $zt-space-2;
+		border: none;
+		border-radius: $zt-radius-md;
+		background: none;
+		color: rgb(var(--text-color));
+		font-size: 14px;
+		font-weight: 500;
+		text-align: left;
+		cursor: pointer;
+
+		&:hover:not(:disabled) {
+			background-color: $zt-control-bg;
+		}
+	}
+
+	// Selected recipient replaces the search box once someone is picked.
+	&__compose-picked {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: $zt-space-3 $zt-space-4 0;
+		padding: 6px 6px 6px 10px;
+		border-radius: $zt-radius-md;
+		background-color: $zt-control-bg;
+	}
+
+	&__compose-picked-name {
+		flex: 1;
+		font-size: 14px;
+		font-weight: 600;
+		color: rgb(var(--text-color));
+	}
+
+	&__compose-spacer {
+		flex: 1;
+	}
+
+	// ---------------------------------------------------------------- report
 
 	&__report-backdrop {
 		position: fixed;
@@ -443,19 +1060,19 @@
 		align-items: center;
 		justify-content: center;
 		padding: 20px;
-		background: rgba(0, 0, 0, 0.55);
+		background: $zt-overlay;
 	}
 
 	&__report {
+		@include zt-float;
+
 		width: 100%;
 		max-width: 420px;
 		padding: 20px;
-		border-radius: 16px;
-		background: rgb(var(--module-color));
-		border: 1px solid rgba(var(--text-color), 0.12);
+		box-sizing: border-box;
 
 		h2 {
-			margin: 0 0 8px;
+			margin: 0 0 $zt-space-2;
 			font-size: 17px;
 			font-weight: 700;
 			color: rgb(var(--text-color));
@@ -473,10 +1090,10 @@
 	&__report-input {
 		width: 100%;
 		min-height: 96px;
-		padding: 10px 12px;
+		padding: 10px $zt-space-3;
 		box-sizing: border-box;
-		border-radius: 10px;
-		border: 1px solid rgba(var(--text-color), 0.15);
+		border-radius: $zt-radius-md;
+		border: 1px solid $zt-control-border;
 		background: rgb(var(--background-color));
 		color: rgb(var(--text-color));
 		font-family: inherit;
@@ -488,473 +1105,67 @@
 	&__report-actions {
 		display: flex;
 		justify-content: flex-end;
-		gap: 8px;
+		gap: $zt-space-2;
 		margin-top: 14px;
 	}
 
-	&__back {
-		display: none;
-		align-items: center;
-		font-size: 19px;
-		color: rgb(var(--text-color));
-	}
+	// ---------------------------------------------------------------- phones
 
-	&__bubbles {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-		padding: 16px;
-		overflow-y: auto;
-	}
-
-	// The bubble's looks live on the inner box now: the outer element is MessageBubble,
-	// which owns the drag gesture, the reaction bar and the chips underneath. Keeping
-	// the background out here would paint behind those too.
-	&__bubble-inner {
-		padding: 8px 12px;
-		border-radius: 15px;
-		background-color: rgb(var(--button-color));
-
-		&--clickable {
-			cursor: pointer;
-		}
-
-		&--mine {
-			background-color: rgb(var(--primary-color));
-
-			// Whatever reads on the primary colour in the active theme, rather than an
-			// assumption that primary is always dark.
-			.#{$namespace}-messages__bubble-body,
-			.#{$namespace}-messages__bubble-time,
-			.#{$namespace}-messages__bubble-edited {
-				color: rgb(var(--theme-primary-opposite));
-			}
-		}
-	}
-
-	&__bubble-body {
-		font-size: 14px;
-		font-weight: 400;
-		line-height: 1.4;
-		color: rgb(var(--text-color));
-		white-space: pre-wrap;
-		word-break: break-word;
-	}
-
-	// The picture sits inside the bubble's padding with the time under it, the way a
-	// photo does in any messenger.
-	&__bubble-gif {
-		margin: 2px 0 4px;
-	}
-
-	.#{$namespace}-messages__bubble-inner--mine .#{$namespace}-gif-media--state-missing {
-		color: rgb(var(--theme-primary-opposite));
-	}
-
-
-	// The "edited" marker rides along with the timestamp rather than taking its own
-	// line, so a corrected message does not become visually louder than a fresh one.
-	&__bubble-edited {
-		margin-left: 6px;
-		font-style: italic;
-	}
-
-	&__bubble-actions {
-		display: flex;
-		gap: 6px;
-		flex-wrap: wrap;
-	}
-
-	&__bubble-edit {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-		min-width: 220px;
-	}
-
-	&__bubble-edit-input {
-		width: 100%;
-		min-height: 60px;
-		padding: 8px 10px;
-		box-sizing: border-box;
-		border-radius: 10px;
-		border: 1px solid rgba(var(--text-color), 0.25);
-		background: rgb(var(--background-color));
-		color: rgb(var(--text-color));
-		font-family: inherit;
-		font-size: 14px;
-		line-height: 1.4;
-		resize: vertical;
-	}
-
-	&__bubble-edit-actions {
-		display: flex;
-		justify-content: flex-end;
-		gap: 8px;
-
-		button {
-			padding: 5px 12px;
-			border: none;
-			border-radius: 8px;
-			background: rgb(var(--button-color));
-			color: rgb(var(--text-color));
-			font-size: 13px;
-			font-weight: 600;
-			cursor: pointer;
-		}
-	}
-
-	&__bubble-edit-save {
-		background: rgb(var(--primary-color)) !important;
-		color: rgb(var(--theme-primary-opposite)) !important;
-
-		&:disabled {
-			opacity: 1;
-			background: rgb(var(--button-color)) !important;
-			color: rgb(var(--text-color)) !important;
-			cursor: default;
-		}
-	}
-
-	&__bubble-time {
-		margin-top: 3px;
-		font-size: 10px;
-		font-weight: 400;
-		font-variant-numeric: tabular-nums;
-		color: rgb(var(--text-color));
-	}
-
-	&__solve-card {
-		display: block;
-		margin-top: 6px;
-		padding: 9px 11px;
-		border-radius: 10px;
-		background-color: rgb(var(--module-color));
-		text-decoration: none;
-	}
-
-	&__solve-time {
-		font-size: 19px;
-		font-weight: 600;
-		font-variant-numeric: tabular-nums;
-		color: rgb(var(--text-color));
-		line-height: 1;
-	}
-
-	&__solve-meta {
-		display: flex;
-		gap: 8px;
-		margin-top: 3px;
-		font-size: 11px;
-		font-weight: 500;
-		color: rgb(var(--text-color));
-	}
-
-
-	// Sits between the thread and the composer, so the decision is the last thing you
-	// see before the place you would have typed a reply.
-	&__request-bar {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-		padding: 14px 16px;
-		box-shadow: inset 0 1px 0 rgba(var(--text-color), 0.1);
-		background: rgb(var(--module-color));
-	}
-
-	&__request-bar-text {
-		font-size: 14px;
-		font-weight: 500;
-		line-height: 1.4;
-		color: rgb(var(--text-color));
-	}
-
-	&__request-bar-actions {
-		display: flex;
-		gap: 8px;
-		flex-wrap: wrap;
-	}
-
-	&__request-bar-btn {
-		flex: 1;
-		min-width: 96px;
-		padding: 9px 14px;
-		border: none;
-		border-radius: 10px;
-		background: rgb(var(--button-color));
-		color: rgb(var(--text-color));
-		font-size: 14px;
-		font-weight: 600;
-		cursor: pointer;
-		transition: filter 0.14s ease;
-
-		&:hover {
-			filter: brightness(1.15);
-		}
-
-		&--primary {
-			background: rgb(var(--primary-color));
-			color: rgb(var(--theme-primary-opposite));
-		}
-
-		&:disabled {
-			cursor: default;
-			filter: none;
-		}
-	}
-
-
-	// Quoted line inside a reply bubble.
-	&__quote {
-		display: flex;
-		flex-direction: column;
-		gap: 1px;
-		margin-bottom: 5px;
-		padding: 5px 9px;
-		border-left: 3px solid rgb(var(--primary-color));
-		border-radius: 6px;
-		// Both stated explicitly. Inheriting the colour left the quote picking up
-		// whatever an ancestor happened to set, which measured 1.8:1 on the dark theme:
-		// text that is technically present and practically unreadable.
-		background: rgba(var(--text-color), 0.1);
-		color: rgb(var(--text-color));
-
-		// Inside a sent bubble the background is the primary colour, so everything here
-		// has to read against THAT, not against the page.
-		//
-		// No fill: a translucent panel over the primary colour lifts the background
-		// towards the text and drops contrast to 3.5:1. Letting the quote sit directly
-		// on the bubble keeps it at whatever the bubble's own text already achieves,
-		// and the accent bar is enough to mark it as a quote.
-		&--mine {
-			border-left-color: rgb(var(--theme-primary-opposite));
-			background: none;
-			color: rgb(var(--theme-primary-opposite));
-		}
-	}
-
-	&__quote-name {
-		font-size: 12px;
-		font-weight: 700;
-	}
-
-	&__quote-text {
-		font-size: 12px;
-		line-height: 1.35;
-		// One line: a quote is a pointer, not a second copy of the message.
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		max-width: 220px;
-	}
-
-	// The strip above the composer while a reply is being written.
-	&__reply-bar {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		padding: 8px 16px;
-		box-shadow: inset 0 1px 0 rgba(var(--text-color), 0.08);
-		background: rgb(var(--module-color));
-	}
-
-	&__reply-bar-body {
-		display: flex;
-		flex-direction: column;
-		gap: 1px;
-		flex: 1;
-		min-width: 0;
-		padding-left: 9px;
-		border-left: 3px solid rgb(var(--primary-color));
-	}
-
-	&__reply-bar-name {
-		font-size: 12px;
-		font-weight: 700;
-		color: rgb(var(--primary-color));
-	}
-
-	&__reply-bar-text {
-		font-size: 13px;
-		color: rgb(var(--text-color));
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	&__reply-bar-close {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-shrink: 0;
-		width: 28px;
-		height: 28px;
-		padding: 0;
-		border: none;
-		border-radius: 8px;
-		background: none;
-		color: rgb(var(--text-color));
-		font-size: 15px;
-		cursor: pointer;
-
-		&:hover {
-			background: rgb(var(--button-color));
-		}
-	}
-
-	&__composer {
-		position: relative;
-		display: flex;
-		align-items: flex-end;
-		gap: 8px;
-		padding: 10px 12px;
-		box-shadow: inset 0 1px 0 rgba(var(--text-color), 0.08);
-	}
-
-	&__composer-input {
-		flex: 1;
-		min-height: 36px;
-		max-height: 120px;
-		padding: 8px 12px;
-		border: none;
-		border-radius: 9px;
-		background-color: rgb(var(--button-color));
-		color: rgb(var(--text-color));
-		font-family: inherit;
-		font-size: 14px;
-		line-height: 1.4;
-		resize: none;
-
-		&:focus {
-			outline: 1px solid rgb(var(--primary-color));
-		}
-	}
-
-	// Compose: search-only recipient lookup, never a browsable member list.
-	&__compose {
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-		min-height: 0;
-	}
-
-	&__compose-title {
-		font-size: 15px;
-		font-weight: 600;
-		color: rgb(var(--text-color));
-	}
-
-	&__compose-search {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		margin: 12px 16px 4px;
-		padding: 8px 11px;
-		border-radius: 9px;
-		background-color: rgb(var(--button-color));
-		color: rgb(var(--text-color));
-		font-size: 15px;
-
-		input {
-			flex: 1;
-			border: none;
-			background: none;
-			color: rgb(var(--text-color));
-			font-family: inherit;
-			font-size: 14px;
-
-			&:focus {
-				outline: none;
-			}
-		}
-	}
-
-	&__compose-results {
-		flex: 1;
-		min-height: 0;
-		padding: 4px 8px;
-		overflow-y: auto;
-	}
-
-	&__compose-hint {
-		margin: 8px;
-		font-size: 13px;
-		font-weight: 400;
-		color: rgb(var(--text-color));
-	}
-
-
-	// Same quiet label the inbox panel uses above its recent list.
-	&__compose-section {
-		padding: 6px 4px 4px;
-		font-size: 11px;
-		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: rgb(var(--text-color));
-	}
-
-	&__compose-hit {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		width: 100%;
-		padding: 8px 8px;
-		border: none;
-		border-radius: 9px;
-		background: none;
-		color: rgb(var(--text-color));
-		font-size: 14px;
-		font-weight: 500;
-		text-align: left;
-		cursor: pointer;
-
-		&:hover:not(:disabled) {
-			background-color: rgb(var(--button-color));
-		}
-
-		&:disabled {
-			cursor: not-allowed;
-		}
-	}
-
-	// Mobile: one pane at a time. The list is the default; opening a thread swaps it
-	// out and the back arrow returns.
-	@media (max-width: 800px) {
+	// One pane at a time. The list is the default; opening a thread swaps it out and
+	// the back arrow returns.
+	@include bp-down($bp-md) {
 		grid-template-columns: 1fr;
 
-		// Edge to edge. The old height subtracted a header that does not exist in mobile
-		// mode (HeaderNav returns null there), which left ~105px of dead space under the
-		// composer, and the wrapper's own padding boxed the panel in on every side. A
-		// conversation should be the screen here, not a card sitting on one.
+		// Edge to edge: a conversation is the screen here, not a card sitting on one.
 		position: fixed;
 		inset: 0;
 		width: 100%;
 		max-width: none;
 		// The keyboard covers the bottom of the viewport without shrinking it: the native
 		// build runs KeyboardResize.None + interactive-widget=overlays-content, and iOS
-		// Safari never moves the layout viewport for a keyboard either. So `100dvh` stays
-		// full height while the keyboard is up and the composer ends up behind it, which is
-		// what iOS users reported. --keyboard-h is written by useKeyboardInset.
+		// Safari never moves the layout viewport for a keyboard either. --keyboard-h is
+		// written by useKeyboardInset.
 		height: calc(100vh - var(--keyboard-h, 0px));
 		// dvh so the composer does not slide under the browser's address bar.
 		height: calc(100dvh - var(--keyboard-h, 0px));
 		min-height: 0;
 		margin: 0;
+		border: none;
 		border-radius: 0;
 		padding-top: var(--safe-area-inset-top);
 		padding-bottom: var(--safe-area-inset-bottom);
-		box-sizing: border-box;
 
-		// The keyboard sits over the home indicator, and its reported height already covers
-		// that strip, so keeping the inset would leave a dead gap under the composer.
+		// The keyboard sits over the home indicator, and its reported height already
+		// covers that strip, so keeping the inset would leave a dead gap.
 		&--keyboard {
 			padding-bottom: 0;
 		}
 
 		&__list {
-			box-shadow: none;
+			border-right: none;
+		}
+
+		&__list-head,
+		&__search,
+		&__filters {
+			padding-left: $zt-space-4;
+			padding-right: $zt-space-4;
+		}
+
+		&__search {
+			margin-left: $zt-space-4;
+			margin-right: $zt-space-4;
+			padding-right: $zt-space-1;
+		}
+
+		&__row {
+			padding: $zt-space-2 $zt-space-4;
+		}
+
+		&__privacy-note,
+		&__requests-note {
+			padding-left: $zt-space-4;
+			padding-right: $zt-space-4;
 		}
 
 		&__thread {
@@ -971,62 +1182,45 @@
 			}
 		}
 
+		&__thread-head {
+			min-height: 56px;
+			padding-left: $zt-space-1;
+		}
+
 		&__back {
-			display: flex;
+			display: inline-flex !important;
+		}
+
+		&__bubbles {
+			padding: $zt-space-3 $zt-space-3 $zt-space-2;
+		}
+
+		&__composer {
+			padding: $zt-space-2 $zt-space-3 $zt-space-3;
 		}
 	}
 }
 
-// Selected recipient replaces the search box once someone is picked.
-.#{$namespace}-messages {
-	&__compose-picked {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		margin: 12px 16px 0;
-		padding: 8px 10px;
-		border-radius: 9px;
-		background-color: rgb(var(--button-color));
+@keyframes messagesTyping {
+	0%,
+	60%,
+	100% {
+		transform: translateY(0);
 	}
-
-	&__compose-picked-name {
-		flex: 1;
-		font-size: 14px;
-		font-weight: 600;
-		color: rgb(var(--text-color));
-	}
-
-	&__compose-clear {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 26px;
-		height: 26px;
-		border: none;
-		border-radius: 7px;
-		background: none;
-		color: rgb(var(--text-color));
-		font-size: 14px;
-		cursor: pointer;
-
-		&:hover {
-			background-color: rgb(var(--module-color));
-		}
-	}
-
-	&__compose-spacer {
-		flex: 1;
+	30% {
+		transform: translateY(-3px);
 	}
 }
 
-.#{$namespace}-messages {
-	&__requests-note {
-		margin: 0;
-		padding: 10px 16px;
-		box-shadow: inset 0 -1px 0 rgba(var(--text-color), 0.08);
-		font-size: 12px;
-		font-weight: 400;
-		line-height: 1.45;
-		color: rgb(var(--text-color));
+@include reduced-motion {
+	// The dots stay as the signal; only the bounce goes.
+	.#{$namespace}-messages__typing span {
+		animation: none;
+	}
+}
+
+@keyframes messagesPending {
+	to {
+		opacity: 0.6;
 	}
 }

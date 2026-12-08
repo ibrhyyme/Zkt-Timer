@@ -122,7 +122,13 @@ export default function SwipeRow({actions, onOpen, onSwipeOpen, open, children}:
 
 	return (
 		<div className={b()}>
-			<div className={b('actions')} style={{width}} aria-hidden={!open}>
+			{/* Hidden while the row covers it: its red edge showed through as a hairline
+			    above and below rows at fractional heights on phones. */}
+			<div
+				className={b('actions')}
+				style={{width, visibility: offset < 0 ? 'visible' : 'hidden'}}
+				aria-hidden={!open}
+			>
 				{actions.map((action) => (
 					<button
 						key={action.key}

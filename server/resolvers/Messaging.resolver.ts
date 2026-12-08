@@ -7,7 +7,7 @@ import {PublicUserAccount} from '../schemas/UserAccount.schema';
 import {DmPolicy} from '@prisma/client';
 import {getSiteConfig} from '../models/site_config';
 import {checkRateLimit} from '../services/rate_limit';
-import {broadcastEdit, broadcastReaction, broadcastRead, broadcastTyping, broadcastUnsend, deliverMessage} from '../services/dm_delivery';
+import {bothSharing, broadcastEdit, broadcastReaction, broadcastRead, broadcastTyping, broadcastUnsend, deliverMessage} from '../services/dm_delivery';
 import {broadcastPresence, forcePresenceOff, visibleOnlineUsers} from '../services/dm_presence';
 import GraphQLError from '../util/graphql_error';
 import {ErrorCode} from '../constants/errors';
@@ -208,6 +208,20 @@ export class MessagingResolver {
 		// rather than in the query: the other participant still sees everything.
 		const rows = await listMessages(conversationId, before, participant.cleared_at);
 
+		// Only the first page needs it: an older page is a scroll back, not a fresh view.
+		let otherReadAt: Date | null = null;
+		if (!before) {
+			const others = await getPrisma().conversationParticipant.findMany({
+				where: {conversation_id: conversationId, user_id: {not: context.user.id}},
+				select: {user_id: true, last_read_at: true},
+			});
+			if (others.length === 1 && others[0].last_read_at) {
+				if (await bothSharing(others[0].user_id, context.user.id, 'read_receipts')) {
+					otherReadAt = others[0].last_read_at;
+				}
+			}
+		}
+
 		return {
 			messages: rows as unknown as Message[],
 			more_results: rows.length === MESSAGE_PAGE_SIZE,
@@ -215,6 +229,7 @@ export class MessagingResolver {
 			awaiting_accept: await requestQuotaUsed(conversationId, context.user.id),
 			muted: Boolean(participant.muted),
 			reply_locked: Boolean(participant.reply_locked),
+			other_read_at: otherReadAt,
 		};
 	}
 

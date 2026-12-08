@@ -5804,7 +5804,15 @@
     "unmute": "Sesi aç",
     "reply": "Yanıtla",
     "reply_to_self": "Kendine",
-    "quote_removed": "Mesaj kaldırıldı"
+    "quote_removed": "Mesaj kaldırıldı",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "you_prefix": "Sen: {{text}}",
+    "empty_title": "Mesajların",
+    "send_failed": "Gönderilemedi.",
+    "send_retry": "Tekrar dene",
+    "send_discard": "Sil",
+    "new_below": "Yeni mesaj"
   },
   "admin_templates": {
     "button": "Hazır mesajlar",
@@ -5833,6 +5841,10 @@
       "record": {
         "label": "Rekor tebriği",
         "text": "Merhaba {{username}}, yeni rekorunu gördüm, tebrikler! Böyle devam."
+      },
+      "pro_gift": {
+        "label": "Pro hediyesi",
+        "text": "Merhaba {{username}}, ZKT Timer'da çok zaman geçirdiğini görüyorum. Henüz Pro abone değilsin; izin verirsen sana Pro abonelik hediye etmek isterim. Böylece ZKT Timer'ı çok daha iyi deneyimleyebilirsin."
       }
     }
   },

@@ -5824,7 +5824,15 @@
     "unmute": "Unmute",
     "reply": "Reply",
     "reply_to_self": "Yourself",
-    "quote_removed": "Message removed"
+    "quote_removed": "Message removed",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "you_prefix": "You: {{text}}",
+    "empty_title": "Your messages",
+    "send_failed": "Not sent.",
+    "send_retry": "Try again",
+    "send_discard": "Delete",
+    "new_below": "New message"
   },
   "admin_templates": {
     "button": "Quick replies",
@@ -5853,6 +5861,10 @@
       "record": {
         "label": "Record congrats",
         "text": "Hi {{username}}, I saw your new record, congratulations! Keep it up."
+      },
+      "pro_gift": {
+        "label": "Gift Pro",
+        "text": "Hi {{username}}, I can see you spend a lot of time on ZKT Timer. You're not a Pro subscriber yet; if you're okay with it, I'd like to gift you a Pro subscription so you can get even more out of ZKT Timer."
       }
     }
   },
