@@ -3212,6 +3212,7 @@
     "ban_button": "封禁用户",
     "user_banned": "{{username}} 已被封禁 {{duration}}",
     "manage_user": {
+      "tier_until": "有效期至 {{date}}",
       "user_not_found": "未找到用户",
       "daily_activity_title": "今日活动",
       "no_activity_today": "今天没有活动",
@@ -5856,6 +5857,7 @@
     "policy_nobody": "没有人",
     "policy_nobody_hint": "不能发起新会话；现有会话仍可使用",
     "policy_admin_note": "无论此设置如何，ZKT Timer 管理员都可以给你发消息。如果你屏蔽了某位管理员，他也无法给你发消息。",
+    "admin_sees_shared": "作为管理员，即使关闭这些设置，你也能看到愿意分享的成员的已读、输入和在线状态。关闭分享的成员你也看不到；你自己的状态仍遵循这些设置。",
     "visibility": "可见性",
     "searchable": "在消息搜索中显示我",
     "notifications": "通知",

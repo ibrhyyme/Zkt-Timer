@@ -5,7 +5,7 @@ import {logger} from './logger';
 // socket.ts -> dm_presence.ts -> socket.ts resolves lazily at call time.
 import {getSocketIO} from './socket';
 import {userRoom} from './socket_util';
-import {getSocialPreference} from '../models/messaging';
+import {adminsAmong, getSocialPreference} from '../models/messaging';
 import {getSiteConfig} from '../models/site_config';
 
 /**
@@ -118,8 +118,10 @@ export async function visibleOnlineUsers(viewerId: string, userIds: string[]): P
 	const candidates = [...new Set(userIds)].filter((id) => id && id !== viewerId);
 	if (candidates.length === 0) return [];
 
+	// An admin with their own dot off still sees members who share theirs (owner,
+	// 2026-12-09); see sharedWithViewer in dm_delivery.ts for the rule.
 	const viewer = await getSocialPreference(viewerId);
-	if (!viewer.online_status) return [];
+	if (!viewer.online_status && !(await adminsAmong([viewerId])).has(viewerId)) return [];
 
 	const partners = await acceptedPartners(viewerId, candidates);
 	if (partners.size === 0) return [];
@@ -179,14 +181,16 @@ async function notifyPartners(userId: string, online: boolean): Promise<void> {
 		const partnerIds = [...new Set(rows.map((r) => r.user_id))];
 		if (partnerIds.length === 0) return;
 
-		const [blocked, watching] = await Promise.all([
+		const [blocked, watching, admins] = await Promise.all([
 			blockedEitherWay(userId, partnerIds),
 			sharingPresence(partnerIds),
+			adminsAmong(partnerIds),
 		]);
 
 		for (const partnerId of partnerIds) {
-			// A partner who hides their own dot does not receive anyone else's.
-			if (blocked.has(partnerId) || !watching.has(partnerId)) continue;
+			// A partner who hides their own dot does not receive anyone else's, unless
+			// the partner is an admin.
+			if (blocked.has(partnerId) || (!watching.has(partnerId) && !admins.has(partnerId))) continue;
 			io.to(userRoom(partnerId)).emit(DM_PRESENCE_EVENT, {user_id: userId, online});
 		}
 	} catch (e) {

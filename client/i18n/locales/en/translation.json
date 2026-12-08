@@ -3244,6 +3244,7 @@
     "ban_button": "Ban User",
     "user_banned": "{{username}} has been banned for {{duration}}",
     "manage_user": {
+      "tier_until": "until {{date}}",
       "user_not_found": "User not found",
       "daily_activity_title": "Today's Activity",
       "no_activity_today": "No activity today",
@@ -5891,6 +5892,7 @@
     "policy_nobody": "Nobody",
     "policy_nobody_hint": "No new conversations; existing ones keep working",
     "policy_admin_note": "ZKT Timer admins can message you regardless of this setting. If you block an admin, they can't write to you either.",
+    "admin_sees_shared": "As an admin you see the read, typing and online state of members who share it, even with these off. A member who turned theirs off stays hidden from you too; yours follows these switches.",
     "visibility": "Visibility",
     "searchable": "Show me in message search",
     "notifications": "Notifications",

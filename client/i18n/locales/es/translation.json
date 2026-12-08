@@ -3244,6 +3244,7 @@
     "ban_button": "Prohibir usuario",
     "user_banned": "{{username}} ha sido prohibido por {{duration}}",
     "manage_user": {
+      "tier_until": "hasta el {{date}}",
       "user_not_found": "Usuario no encontrado",
       "daily_activity_title": "Actividad de hoy",
       "no_activity_today": "Sin actividad hoy",
@@ -5892,6 +5893,7 @@
     "policy_nobody": "Nadie",
     "policy_nobody_hint": "Sin conversaciones nuevas; las actuales siguen funcionando",
     "policy_admin_note": "Los administradores de ZKT Timer pueden escribirte sin importar este ajuste. Si bloqueas a un administrador, tampoco podrá escribirte.",
+    "admin_sees_shared": "Como administrador ves el estado de lectura, escritura y conexión de los miembros que lo comparten, aunque tengas esto desactivado. Si un miembro lo desactiva, tampoco lo ves; el tuyo sigue estos ajustes.",
     "visibility": "Visibilidad",
     "searchable": "Aparecer en la búsqueda de mensajes",
     "notifications": "Notificaciones",

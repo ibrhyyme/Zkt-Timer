@@ -8,6 +8,7 @@ import SettingsCard from '../common/settings_card/SettingsCard';
 import SettingsRow from '../common/settings_row/SettingsRow';
 import Button from '../../common/button/Button';
 import AvatarImage from '../../common/avatar/avatar_image/AvatarImage';
+import {useMe} from '../../../util/hooks/useMe';
 import {gqlMutateTyped, gqlQueryTyped} from '../../api';
 import {
 	SocialPreferenceDocument,
@@ -29,6 +30,7 @@ type Blocked = BlockedUsersQuery['blockedUsers'][number];
 
 export default function SocialSettings() {
 	const {t} = useTranslation();
+	const me = useMe();
 	const [prefs, setPrefs] = useState<Prefs | null>(null);
 	const [blocked, setBlocked] = useState<Blocked[]>([]);
 	const [loading, setLoading] = useState(true);
@@ -149,6 +151,9 @@ export default function SocialSettings() {
 						<Switch on={!!prefs.online_status} onChange={(on) => update({online_status: on})} />
 					}
 				/>
+				{/* The server lets an admin see what members share even with these off
+				    (sharedWithViewer), so for an admin "you will not see theirs" is untrue. */}
+				{me?.admin && <p className={b('policy-note')}>{t('social.admin_sees_shared')}</p>}
 			</SettingsCard>
 
 			<SettingsCard title={t('social.notifications')} icon={<BellRinging weight="fill" />}>

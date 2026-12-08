@@ -6,6 +6,8 @@
 	// Kept in one place because ChatBubbles.tsx works the window's height budget out
 	// from the same number (BUBBLE_SIZE_PX). They have to agree.
 	$bubbleAvatarSize: 45px;
+	// ADMIN_BUBBLE_SIZE_PX in ChatBubbles.tsx.
+	$adminBubbleSize: 60px;
 
 	position: fixed;
 	// Either `top` or `bottom` comes from the component, never both: the stack hangs
@@ -123,6 +125,11 @@
 			height: $bubbleAvatarSize !important;
 		}
 
+		&--admin .#{$namespace}-avatar-image__body {
+			width: $adminBubbleSize !important;
+			height: $adminBubbleSize !important;
+		}
+
 		// The photo is part of the handle, not a picture to save or drag out: on iOS a
 		// long press opened the image menu and on desktop the browser dragged the file.
 		img {
@@ -221,9 +228,16 @@
 
 	&__window-name {
 		flex: 1;
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
 		font-size: 13px;
 		font-weight: 700;
 		color: rgb(var(--text-color));
+	}
+
+	&__window-name-text {
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;

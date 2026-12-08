@@ -120,6 +120,21 @@ export async function isBlockedBetween(userA: string, userB: string): Promise<bo
 	return Boolean(block);
 }
 
+/**
+ * Admins among `userIds`. The team reads every member's read, typing and online state
+ * that the member shares, whatever the admin's own switches say (owner, 2026-12-09):
+ * reciprocity protects members from each other, not from the support side. The member's
+ * own switch is never bypassed.
+ */
+export async function adminsAmong(userIds: string[]): Promise<Set<string>> {
+	if (userIds.length === 0) return new Set();
+	const rows = await getPrisma().userAccount.findMany({
+		where: {id: {in: userIds}, admin: true},
+		select: {id: true},
+	});
+	return new Set(rows.map((r) => r.id));
+}
+
 export async function getSocialPreference(userId: string) {
 	const existing = await getPrisma().socialPreference.findUnique({where: {user_id: userId}});
 	if (existing) {

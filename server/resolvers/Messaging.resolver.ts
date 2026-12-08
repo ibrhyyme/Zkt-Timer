@@ -7,7 +7,7 @@ import {PublicUserAccount} from '../schemas/UserAccount.schema';
 import {DmPolicy} from '@prisma/client';
 import {getSiteConfig} from '../models/site_config';
 import {checkRateLimit} from '../services/rate_limit';
-import {bothSharing, broadcastEdit, broadcastReaction, broadcastRead, broadcastTyping, broadcastUnsend, deliverMessage} from '../services/dm_delivery';
+import {sharedWithViewer, broadcastEdit, broadcastReaction, broadcastRead, broadcastTyping, broadcastUnsend, deliverMessage} from '../services/dm_delivery';
 import {broadcastPresence, forcePresenceOff, visibleOnlineUsers} from '../services/dm_presence';
 import GraphQLError from '../util/graphql_error';
 import {ErrorCode} from '../constants/errors';
@@ -216,7 +216,7 @@ export class MessagingResolver {
 				select: {user_id: true, last_read_at: true},
 			});
 			if (others.length === 1 && others[0].last_read_at) {
-				if (await bothSharing(others[0].user_id, context.user.id, 'read_receipts')) {
+				if (await sharedWithViewer(others[0].user_id, context.user.id, 'read_receipts')) {
 					otherReadAt = others[0].last_read_at;
 				}
 			}

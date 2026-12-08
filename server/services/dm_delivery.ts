@@ -1,7 +1,7 @@
 import {getSocketIO} from './socket';
 import {getClientIdsInRoom, userRoom} from './socket_util';
 import {sendPushToUser} from './push';
-import {getSocialPreference} from '../models/messaging';
+import {adminsAmong, getSocialPreference} from '../models/messaging';
 import {getPrisma} from '../database';
 import {createRedisKey, RedisNamespace, getValueFromRedis, setKeyInRedis} from './redis';
 import {logger} from './logger';
@@ -15,17 +15,24 @@ export const DM_TYPING_EVENT = 'dm:typing';
 export const DM_READ_EVENT = 'dm:read';
 
 /**
- * Typing and read state are reciprocal: you only get to see someone else's if you
- * publish your own. Both sides are checked here rather than in the UI, so turning the
- * setting off actually stops the data leaving the server instead of just hiding it.
+ * Whether `viewerId` may see `actorId`'s typing or read state.
+ *
+ * Reciprocal: you only get to see someone else's if you publish your own. Checked here
+ * rather than in the UI, so turning the setting off actually stops the data leaving the
+ * server instead of just hiding it. One exception, on the viewer's side only: an admin
+ * sees what a member shares even with their own switch off (owner, 2026-12-09). The
+ * actor's switch is never bypassed, so a member who turned theirs off stays hidden from
+ * the admin too, and the admin's own state still follows the admin's switch.
  */
-export async function bothSharing(
+export async function sharedWithViewer(
 	actorId: string,
-	otherId: string,
+	viewerId: string,
 	field: 'read_receipts' | 'typing_indicator'
 ): Promise<boolean> {
-	const [actor, other] = await Promise.all([getSocialPreference(actorId), getSocialPreference(otherId)]);
-	return Boolean((actor as any)[field]) && Boolean((other as any)[field]);
+	const [actor, viewer] = await Promise.all([getSocialPreference(actorId), getSocialPreference(viewerId)]);
+	if (!(actor as any)[field]) return false;
+	if ((viewer as any)[field]) return true;
+	return (await adminsAmong([viewerId])).has(viewerId);
 }
 
 /** Ephemeral: never stored, only forwarded to people already in the conversation. */
@@ -42,7 +49,7 @@ export async function broadcastTyping(params: {
 		if (!io) return;
 
 		for (const recipientId of recipientIds) {
-			if (!(await bothSharing(actorId, recipientId, 'typing_indicator'))) {
+			if (!(await sharedWithViewer(actorId, recipientId, 'typing_indicator'))) {
 				continue;
 			}
 			io.to(userRoom(recipientId)).emit(DM_TYPING_EVENT, {
@@ -69,7 +76,7 @@ export async function broadcastRead(params: {
 		if (!io) return;
 
 		for (const recipientId of recipientIds) {
-			if (!(await bothSharing(actorId, recipientId, 'read_receipts'))) {
+			if (!(await sharedWithViewer(actorId, recipientId, 'read_receipts'))) {
 				continue;
 			}
 			io.to(userRoom(recipientId)).emit(DM_READ_EVENT, {

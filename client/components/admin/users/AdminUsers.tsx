@@ -11,6 +11,7 @@ import {useDispatch} from 'react-redux';
 import {openModal} from '../../../actions/general';
 import ManageUser from '../manage_user/ManageUser';
 import {useTranslation} from 'react-i18next';
+import {countryName} from '../../../util/country-name';
 import SendFilteredEmailModal from './SendFilteredEmailModal';
 import {ArrowDown, ArrowsDownUp, ArrowUp, EnvelopeSimple} from 'phosphor-react';
 
@@ -83,7 +84,7 @@ const ADMIN_USER_SEARCH_QUERY = gql`
 
 function UserTableRow({user, onUpdated}: {user: UserAccountData; onUpdated: () => void}) {
 	const dispatch = useDispatch();
-	const {t} = useTranslation();
+	const {t, i18n} = useTranslation();
 
 	const badges = [];
 	if (user.admin) badges.push({label: 'Admin', color: 'red'});
@@ -136,7 +137,9 @@ function UserTableRow({user, onUpdated}: {user: UserAccountData; onUpdated: () =
 					<span className="zt-admin-users__no-data">{t('admin_users.never_seen')}</span>
 				)}
 			</td>
-			<td className="zt-admin-users__cell zt-admin-users__cell--country">{user.join_country || '-'}</td>
+			<td className="zt-admin-users__cell zt-admin-users__cell--country" title={user.join_country || undefined}>
+				{user.join_country ? countryName(user.join_country, i18n.language) : '-'}
+			</td>
 			<td className="zt-admin-users__cell zt-admin-users__cell--ip">{user.join_ip || '-'}</td>
 			<td className="zt-admin-users__cell zt-admin-users__cell--badges">
 				<div className="zt-admin-users__badges">

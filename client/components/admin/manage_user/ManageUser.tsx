@@ -6,7 +6,8 @@ import Loading from '../../common/loading/Loading';
 import Avatar from '../../common/avatar/Avatar';
 import UserActions from './user_actions/UserActions';
 import Empty from '../../common/empty/Empty';
-import {getDateFromNow} from '../../../util/dates';
+import {getDateFromNow, getLongDate} from '../../../util/dates';
+import {countryName} from '../../../util/country-name';
 import block from '../../../styles/bem';
 import UserSummary from './user_summary/UserSummary';
 import UserDailyActivity from './user_daily_activity/UserDailyActivity';
@@ -26,7 +27,9 @@ const GET_USER_FOR_ADMIN = gql`
 			created_at
 			banned_forever
 			is_pro
+			pro_expires_at
 			is_premium
+			premium_expires_at
 			banned_until
 			admin
 			mod
@@ -120,7 +123,7 @@ interface Props {
 
 export default function ManageUser(props: Props) {
 	const {userId, onUserUpdated} = props;
-	const {t} = useTranslation('translation', {keyPrefix: 'admin_users.manage_user'});
+	const {t, i18n} = useTranslation('translation', {keyPrefix: 'admin_users.manage_user'});
 
 	const {data, loading, refetch} = useQuery<{getUserAccountForAdmin: UserAccountForAdmin}>(GET_USER_FOR_ADMIN, {
 		variables: {userId},
@@ -154,7 +157,7 @@ export default function ManageUser(props: Props) {
 		const rows = [
 			{label: 'Email', value: userData.email},
 			{label: t('email_verified'), value: userData.email_verified ? '✓' : '✗'},
-			{label: t('join_country'), value: userData.join_country || '—'},
+			{label: t('join_country'), value: userData.join_country ? countryName(userData.join_country, i18n.language) : '—'},
 			{label: t('join_ip'), value: userData.join_ip || '—'},
 		];
 
@@ -257,6 +260,25 @@ export default function ManageUser(props: Props) {
 			<div className={b('col', {side: true})}>
 				<div className={b('header')}>
 					<Avatar target="_blank" user={userData} showEmail profile={userData.profile} />
+					{/* Whether this person pays is the first thing to know before writing to
+					    them or offering a gift (owner, 2026-12-09), so the tier is always shown,
+					    Basic included: a missing tag is easy to overlook. Premium includes Pro. */}
+					<div className={b('tier')}>
+						<span className={b('tier-tag', {basic: !userData.is_premium && !userData.is_pro})}>
+							{userData.is_premium ? 'Premium' : userData.is_pro ? 'Pro' : 'Basic'}
+						</span>
+						{/* A Basic account may still carry an old, lapsed expiry date: never shown. */}
+						{(userData.is_premium || userData.is_pro) &&
+							(userData.is_premium ? userData.premium_expires_at : userData.pro_expires_at) && (
+								<span className={b('tier-until')}>
+									{t('tier_until', {
+										date: getLongDate(
+											userData.is_premium ? userData.premium_expires_at : userData.pro_expires_at
+										),
+									})}
+								</span>
+							)}
+					</div>
 				</div>
 				{getInfoCards()}
 				<div className={b('actions')}>

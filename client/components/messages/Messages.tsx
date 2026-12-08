@@ -25,6 +25,7 @@ import SwipeRow, {SwipeAction} from './swipe_row/SwipeRow';
 import WelcomeSurvey from './welcome_survey/WelcomeSurvey';
 import AdminTemplates from './admin_templates/AdminTemplates';
 import MessageBubble from './message_bubble/MessageBubble';
+import AdminTag from './admin_tag/AdminTag';
 import Loading from '../common/loading/Loading';
 import Empty from '../common/empty/Empty';
 import Button from '../common/button/Button';
@@ -1557,7 +1558,10 @@ function MessagesPage() {
 								<PresenceDot small online={otherOnline} />
 							</span>
 							<span className={b('who-text')}>
-								<span className={b('who-name')}>{threadOther.username}</span>
+								<span className={b('who-line')}>
+									<span className={b('who-name')}>{threadOther.username}</span>
+									<AdminTag user={threadOther} />
+								</span>
 								{otherOnline && <span className={b('who-status')}>{t('social.online')}</span>}
 							</span>
 						</Link>

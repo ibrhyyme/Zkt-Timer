@@ -3227,6 +3227,7 @@
     "ban_button": "Kullanıcıyı Yasakla",
     "user_banned": "{{username}} kullanıcı {{duration}} süresiyle yasaklandı",
     "manage_user": {
+      "tier_until": "{{date}} tarihine kadar",
       "user_not_found": "Kullanıcı bulunamadı",
       "daily_activity_title": "Bugünkü Aktivite",
       "no_activity_today": "Bugün aktivite yok",
@@ -5871,6 +5872,7 @@
     "policy_nobody": "Kimse",
     "policy_nobody_hint": "Yeni sohbet açılamaz, mevcut sohbetler çalışmaya devam eder",
     "policy_admin_note": "ZKT Timer yöneticileri bu ayardan bağımsız olarak sana mesaj gönderebilir. Bir yöneticiyi engellersen o da yazamaz.",
+    "admin_sees_shared": "Yönetici olarak bu ayarlar kapalı olsa da, paylaşan üyelerin okuma, yazıyor ve çevrimiçi bilgisini görürsün. Kapatan üyeninkini sen de göremezsin; seninki ise bu ayarlara uyar.",
     "visibility": "Görünürlük",
     "searchable": "Mesaj aramasında görüneyim",
     "notifications": "Bildirimler",

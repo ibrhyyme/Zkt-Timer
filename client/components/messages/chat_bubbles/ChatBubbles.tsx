@@ -18,6 +18,7 @@ import AvatarImage from '../../common/avatar/avatar_image/AvatarImage';
 import MessageBody from '../message_body/MessageBody';
 import WelcomeSurvey from '../welcome_survey/WelcomeSurvey';
 import AdminTemplates from '../admin_templates/AdminTemplates';
+import AdminTag from '../admin_tag/AdminTag';
 import {WELCOME_MESSAGE_KIND, insertByTime, reopensThread} from '../../../../shared/welcome';
 import GifMedia from '../../common/gif/GifMedia';
 import PresenceDot from '../presence_dot/PresenceDot';
@@ -84,6 +85,9 @@ const POSITION_KEY = 'zkt_chat_bubbles_pos';
 // avatar bubble ($bubbleAvatarSize), the flex gap between stack items, and the
 // breathing room kept between the window and the edge of the screen.
 const BUBBLE_SIZE_PX = 45;
+// An admin's head is drawn larger ($adminBubbleSize) so a message from the team stands
+// out from a friend's at a glance (owner, 2026-12-09).
+const ADMIN_BUBBLE_SIZE_PX = 60;
 const STACK_GAP_PX = 10;
 const VIEWPORT_GUTTER_PX = 16;
 // Below this the window is not worth showing as a conversation, so it stops shrinking
@@ -290,7 +294,21 @@ export default function ChatBubbles() {
 				// point of it. On a phone the window would take the whole screen, so there it
 				// stays a head with its unread badge (owner, 2026-11-19). Never over a running
 				// solve either way (the render guard below hides everything).
-				if (incoming.kind === WELCOME_MESSAGE_KIND && incoming.conversation_id !== openId && bubblesAvailable()) {
+				//
+				// A message from an admin opens its window the same way (owner, 2026-12-09):
+				// the team writing to you is not something to find later in a corner. It waits
+				// as a head instead when the member is mid-solve, is already reading another
+				// window, or is on the messages page, where the thread is in the list anyway.
+				const adminOpens =
+					Boolean(incoming.sender?.admin) &&
+					!openId &&
+					!solving &&
+					!location.pathname.startsWith('/messages');
+				if (
+					(incoming.kind === WELCOME_MESSAGE_KIND || adminOpens) &&
+					incoming.conversation_id !== openId &&
+					bubblesAvailable()
+				) {
 					openChatBubble({
 						conversationId: incoming.conversation_id,
 						userId: incoming.sender_id,
@@ -339,7 +357,7 @@ export default function ChatBubbles() {
 					return [...prev, next].slice(-maxBubbles);
 				});
 			},
-			[me?.id, openId, maxBubbles]
+			[me?.id, openId, maxBubbles, solving, location.pathname]
 		)
 	);
 
@@ -633,7 +651,9 @@ export default function ChatBubbles() {
 	 * position because it lives in an inline style, so the room is measured here.
 	 */
 	const room = opensDown ? viewportHeight * (1 - position.y / 100) : viewportHeight * (position.y / 100);
-	const stackHeight = bubbles.length * BUBBLE_SIZE_PX + (bubbles.length - 1) * STACK_GAP_PX;
+	const stackHeight =
+		bubbles.reduce((sum, x) => sum + (x.user?.admin ? ADMIN_BUBBLE_SIZE_PX : BUBBLE_SIZE_PX), 0) +
+		(bubbles.length - 1) * STACK_GAP_PX;
 	const maxWindowHeight = Math.max(
 		MIN_WINDOW_HEIGHT_PX,
 		Math.round(room - stackHeight - STACK_GAP_PX - VIEWPORT_GUTTER_PX)
@@ -668,7 +688,10 @@ export default function ChatBubbles() {
 							<AvatarImage small user={openBubble.user} profile={openBubble.user?.profile} />
 							<PresenceDot online={onlineIds.has(openBubble.userId)} />
 						</span>
-						<span className={b('window-name')}>{openBubble.username}</span>
+						<span className={b('window-name')}>
+							<span className={b('window-name-text')}>{openBubble.username}</span>
+							<AdminTag user={openBubble.user} />
+						</span>
 						<button
 							type="button"
 							className={b('window-action')}
@@ -784,7 +807,7 @@ export default function ChatBubbles() {
 					<div key={bubbleKey(bubble)} className={b('bubble')}>
 						<button
 							type="button"
-							className={b('bubble-handle', {active: openId === bubbleKey(bubble)})}
+							className={b('bubble-handle', {active: openId === bubbleKey(bubble), admin: Boolean(bubble.user?.admin)})}
 							title={bubble.username}
 							onPointerDown={(e) => handlePointerDown(e, bubble)}
 							onPointerMove={handlePointerMove}

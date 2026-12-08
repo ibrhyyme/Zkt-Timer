@@ -318,6 +318,13 @@
 		min-width: 0;
 	}
 
+	&__who-line {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+		min-width: 0;
+	}
+
 	&__who-name {
 		font-size: 16px;
 		font-weight: 700;

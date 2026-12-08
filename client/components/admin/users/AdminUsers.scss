@@ -130,6 +130,8 @@
 
 		&--country {
 			min-width: 80px;
+			// Full names now ("Amerika Birleşik Devletleri"): wrap instead of widening the table.
+			max-width: 160px;
 			font-weight: 500;
 			color: rgb(var(--text-color));
 		}

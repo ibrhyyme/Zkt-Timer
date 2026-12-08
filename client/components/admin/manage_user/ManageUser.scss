@@ -50,6 +50,30 @@
 		border-bottom: 1px solid rgba(var(--text-color), 0.08);
 	}
 
+	&__tier {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+		margin-top: $zt-space-3;
+	}
+
+	// The app-wide gold Pro tag, the same one the users table and profiles show.
+	&__tier-tag {
+		@include zt-pro-tag;
+		padding: 2px 8px;
+		font-size: 12px;
+
+		&--basic {
+			background: $zt-control-bg-active;
+			color: rgb(var(--text-color));
+		}
+	}
+
+	&__tier-until {
+		font-size: 12px;
+		color: $zt-text-muted;
+	}
+
 	&__list {
 		display: flex;
 		flex-direction: column;
