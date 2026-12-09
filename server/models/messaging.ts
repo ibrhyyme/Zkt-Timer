@@ -307,7 +307,7 @@ export async function insertMessage(params: {
 export async function requestQuotaUsed(conversationId: string, senderId: string): Promise<boolean> {
 	const others = await getPrisma().conversationParticipant.findMany({
 		where: {conversation_id: conversationId, user_id: {not: senderId}},
-		select: {accepted_at: true},
+		select: {user_id: true, accepted_at: true, cleared_at: true},
 	});
 
 	// Everyone on the other side has accepted, so this is an ordinary conversation.
@@ -315,10 +315,22 @@ export async function requestQuotaUsed(conversationId: string, senderId: string)
 		return false;
 	}
 
+	// An admin's delete reopens the request (clearConversation), so only lines written
+	// after it count. A member's delete does not: a stranger whose request was deleted
+	// stays silent, as before.
+	const pending = others.filter((o) => !o.accepted_at);
+	const admins = await adminsAmong(pending.map((o) => o.user_id));
+	let since: Date | null = null;
+	for (const o of pending) {
+		if (admins.has(o.user_id) && o.cleared_at && (!since || o.cleared_at > since)) {
+			since = o.cleared_at;
+		}
+	}
+
 	// Unsent messages do not restore the quota: withdrawing the first line and writing
 	// another one would be an unlimited channel with extra steps.
 	const alreadySent = await getPrisma().message.count({
-		where: {conversation_id: conversationId, sender_id: senderId},
+		where: {conversation_id: conversationId, sender_id: senderId, ...(since ? {created_at: {gt: since}} : {})},
 	});
 
 	return alreadySent > 0;
@@ -407,10 +419,17 @@ export async function editMessage(messageId: string, userId: string, body: strin
  * "Delete chat", one-sided. Hides everything up to now from this participant only and
  * drops the thread out of their inbox; the other person keeps their full copy.
  */
-export async function clearConversation(conversationId: string, userId: string) {
+export async function clearConversation(conversationId: string, userId: string, opts: {backToRequests?: boolean} = {}) {
 	const result = await getPrisma().conversationParticipant.updateMany({
 		where: {conversation_id: conversationId, user_id: userId},
-		data: {cleared_at: new Date(), archived: true, unread_count: 0},
+		data: {
+			cleared_at: new Date(),
+			archived: true,
+			unread_count: 0,
+			// An admin who deletes a chat closes it (owner, 2026-12-09): the member's next
+			// line lands in the admin's request box, one message, until the admin replies.
+			...(opts.backToRequests ? {accepted_at: null} : {}),
+		},
 	});
 
 	return result.count > 0;

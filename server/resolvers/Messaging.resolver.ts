@@ -712,7 +712,7 @@ export class MessagingResolver {
 			throw new GraphQLError(ErrorCode.BAD_INPUT, 'Conversation not found');
 		}
 
-		await clearConversation(conversationId, context.user.id);
+		await clearConversation(conversationId, context.user.id, {backToRequests: Boolean(context.user.admin)});
 		return true;
 	}
 
