@@ -1175,17 +1175,38 @@
 			padding-right: $zt-space-4;
 		}
 
+		// Both panes share the one cell. The thread is pushed in from the right over the
+		// list and slides back out on the way back, the way every phone messenger moves
+		// between the inbox and a conversation. visibility follows the slide (delayed on
+		// the way out) so the covered pane leaves the tab order and the screen reader.
+		&__list,
 		&__thread {
-			display: none;
+			grid-area: 1 / 1;
+		}
+
+		&__list {
+			transition: transform $motion-page $ease-out-snap, visibility 0s;
+		}
+
+		&__thread {
+			z-index: 1;
+			background-color: rgb(var(--module-color));
+			transform: translateX(100%);
+			visibility: hidden;
+			transition: transform $motion-page $ease-out-snap, visibility 0s $motion-page;
 		}
 
 		&--thread-open {
 			.#{$namespace}-messages__list {
-				display: none;
+				transform: translateX(-25%);
+				visibility: hidden;
+				transition: transform $motion-page $ease-out-snap, visibility 0s $motion-page;
 			}
 
 			.#{$namespace}-messages__thread {
-				display: flex;
+				transform: none;
+				visibility: visible;
+				transition: transform $motion-page $ease-out-snap, visibility 0s;
 			}
 		}
 
@@ -1223,6 +1244,25 @@
 	// The dots stay as the signal; only the bounce goes.
 	.#{$namespace}-messages__typing span {
 		animation: none;
+	}
+
+	// The pane swap stays visible as a fade; only the slide goes.
+	@include bp-down($bp-md) {
+		.#{$namespace}-messages__list,
+		.#{$namespace}-messages--thread-open .#{$namespace}-messages__list {
+			transform: none;
+		}
+
+		.#{$namespace}-messages__thread {
+			transform: none;
+			opacity: 0;
+			transition: opacity $motion-fast ease-out, visibility 0s $motion-fast;
+		}
+
+		.#{$namespace}-messages--thread-open .#{$namespace}-messages__thread {
+			opacity: 1;
+			transition: opacity $motion-fast ease-out, visibility 0s;
+		}
 	}
 }
 

@@ -8,6 +8,9 @@
 	$bubbleAvatarSize: 45px;
 	// ADMIN_BUBBLE_SIZE_PX in ChatBubbles.tsx.
 	$adminBubbleSize: 60px;
+	$windowHeight: 380px;
+	// The composer with a one-line draft, plus the gap above it.
+	$composerHeight: 64px;
 
 	position: fixed;
 	// Either `top` or `bottom` comes from the component, never both: the stack hangs
@@ -205,12 +208,12 @@
 		flex-direction: column;
 		width: 320px;
 		max-width: calc(100vw - 32px);
-		height: 380px;
+		height: $windowHeight;
 		// The component measures the room between the bubble and the edge the window
 		// grows towards and publishes it as --chat-window-max-h. A fixed viewport cap
 		// is not enough on its own: with a full stack of bubbles on a short screen
 		// there is less room above them than the viewport suggests.
-		max-height: min(var(--chat-window-max-h, 380px), calc(100vh - 32px));
+		max-height: min(var(--chat-window-max-h, #{$windowHeight}), calc(100vh - 32px));
 		border-radius: 14px;
 		overflow: hidden;
 		background: rgb(var(--module-color));
@@ -358,6 +361,16 @@
 		gap: 8px;
 		padding: 10px 12px;
 		box-shadow: inset 0 1px 0 rgba(var(--text-color), 0.08);
+
+		// The ready-made messages open upward over the conversation. With a few heads in
+		// the stack the window shrinks towards 280px, shorter than the panel's own cap,
+		// and the window's overflow: hidden cut off the panel's title and language row.
+		.#{$namespace}-admin-templates {
+			max-height: min(
+				280px,
+				calc(min(#{$windowHeight}, var(--chat-window-max-h, #{$windowHeight}), 100vh - 32px) - #{$composerHeight})
+			);
+		}
 	}
 
 	&__window-input {

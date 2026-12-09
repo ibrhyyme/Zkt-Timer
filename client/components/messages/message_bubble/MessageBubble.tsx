@@ -29,8 +29,8 @@ interface Props {
 /**
  * One message, with the two gestures every messenger has trained people to expect.
  *
- * Drag right to reply, the same direction WhatsApp uses. Double click does the same on
- * a desktop, where dragging a bubble is not something anyone thinks to try. The
+ * Drag right to reply on a touch screen, the same direction WhatsApp uses. Double
+ * click does the same on a desktop, where a mouse drag selects text instead. The
  * reaction bar appears on hover or on a long press, because a phone has no hover and a
  * mouse has no long press.
  */
@@ -63,7 +63,10 @@ export default function MessageBubble({mine, reactions, myUserId, onReply, onRea
 	}
 
 	function onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
-		if (e.button !== 0) return;
+		// A mouse drag across a bubble is text selection, and a desktop replies by double
+		// click or the hover bar. Tracking it also left the drag armed whenever the button
+		// came up outside the bubble, so the bubble then followed a mouse nobody held.
+		if (e.button !== 0 || e.pointerType === 'mouse') return;
 		start.current = {x: e.clientX, y: e.clientY};
 		moved.current = false;
 		axis.current = null;
@@ -183,6 +186,8 @@ export default function MessageBubble({mine, reactions, myUserId, onReply, onRea
 						e.stopPropagation();
 						return;
 					}
+					// The click that ends a text selection is not a request for the menu.
+					if (window.getSelection()?.toString()) return;
 					onSelect();
 				}}
 			>

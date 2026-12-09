@@ -134,6 +134,7 @@ $motion-instant: 100ms; // scramble text fade-in
 $motion-fast: 150ms; // newest history row entrance
 $motion-shrink: 220ms; // timer digits: leaving running
 $motion-grow: 300ms; // timer digits: entering running
+$motion-page: 300ms; // a screen pushed in from the side (phone messages thread)
 
 // The curve TimerScramble.scss already used for its move transform/colour
 // transitions, named here so other components share it instead of redefining the

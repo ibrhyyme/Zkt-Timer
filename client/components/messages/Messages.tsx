@@ -53,6 +53,7 @@ import {
 } from '../../@types/generated/graphql';
 import {useDmEditListener, useDmMessageListener, useDmReactionListener, useDmPresence, useDmUnsendListener, useTypingIndicator, useReadReceipt, refreshInbox, decrementInbox, useInbox} from '../../util/hooks/useInbox';
 import {useKeyboardInset} from '../../util/hooks/useKeyboardInset';
+import {useIsMobile} from '../../util/hooks/useIsMobile';
 import {useMe} from '../../util/hooks/useMe';
 import {socketClient} from '../../util/socket/socketio';
 import {useBackdropClose} from '../../util/hooks/useBackdropClose';
@@ -301,6 +302,11 @@ function MessagesPage() {
 	// of it without resizing the WebView. Without subtracting its height the composer,
 	// and the newest messages with it, sit behind the keyboard while you type.
 	const keyboardInset = useKeyboardInset();
+	// On a phone the thread pane slides out after the route has already left it, so it
+	// keeps drawing the conversation it held instead of switching to the empty state
+	// mid-slide.
+	const isMobile = useIsMobile();
+	const lastThreadBody = useRef<React.ReactNode>(null);
 	// Throttle: one "typing" per interval instead of one per keystroke, plus a single
 	// "stopped" once the person pauses.
 	const typingSentAt = useRef(0);
@@ -1846,6 +1852,9 @@ function MessagesPage() {
 		);
 	}
 
+	if (activeId || composing) lastThreadBody.current = threadBody;
+	const threadPane = !activeId && !composing && isMobile ? lastThreadBody.current : threadBody;
+
 	return (
 		<div
 			className={b({'thread-open': Boolean(activeId) || composing, keyboard: keyboardInset > 0})}
@@ -1907,7 +1916,7 @@ function MessagesPage() {
 				    what the rule is before they type, not after. */}
 				<p className={b('privacy-note')}>{t('messages.privacy_note')}</p>
 			</div>
-			<div className={b('thread')}>{threadBody}</div>
+			<div className={b('thread')}>{threadPane}</div>
 
 			{reportOpen && (
 				<div className={b('report-backdrop')} {...reportBackdrop}>
