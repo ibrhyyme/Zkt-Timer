@@ -23,13 +23,36 @@ export function openChatBubble(detail: OpenChatBubbleDetail) {
 }
 
 /**
- * Whether floating bubbles are usable at all right now.
- *
- * On a phone the stack gives way to the full screen messages page, so callers there
- * should navigate instead of opening a window the user would have to fight with.
+ * Whether a floating window fits this screen. On a phone the stack gives way to the
+ * full screen messages page.
+ */
+export function bubblesFitScreen(): boolean {
+	return typeof window !== 'undefined' && window.innerWidth > 768;
+}
+
+// The member's "chat bubbles on screen" switch (Settings > Social, stored on the
+// server). On until the preference has loaded, which is the server default too.
+let bubblesEnabled = true;
+export const CHAT_BUBBLES_PREF_EVENT = 'zkt:chat-bubbles-pref';
+
+export function chatBubblesEnabled(): boolean {
+	return bubblesEnabled;
+}
+
+export function setChatBubblesEnabled(on: boolean) {
+	bubblesEnabled = on;
+	if (typeof window === 'undefined') return;
+	window.dispatchEvent(new CustomEvent(CHAT_BUBBLES_PREF_EVENT, {detail: on}));
+}
+
+/**
+ * Whether opening a conversation should use a floating window rather than navigate:
+ * the screen has room for one and the member has not switched bubbles off. A message
+ * from an admin raises its window regardless (ChatBubbles), this is for the member's
+ * own clicks.
  */
 export function bubblesAvailable(): boolean {
-	return typeof window !== 'undefined' && window.innerWidth > 768;
+	return bubblesFitScreen() && bubblesEnabled;
 }
 
 /**

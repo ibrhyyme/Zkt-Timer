@@ -843,6 +843,7 @@ query socialPreference {
 		online_status
 		searchable
 		dm_push
+		chat_bubbles
 	}
 }
 

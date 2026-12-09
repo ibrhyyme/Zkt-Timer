@@ -277,6 +277,7 @@ mutation updateSocialPreference($input: UpdateSocialPreferenceInput!) {
 		dm_policy
 		searchable
 		dm_push
+		chat_bubbles
 		read_receipts
 		typing_indicator
 		online_status

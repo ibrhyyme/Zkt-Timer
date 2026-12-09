@@ -2716,6 +2716,7 @@ type SocialPreference {
   dm_policy: DmPolicy
   searchable: Boolean
   dm_push: Boolean
+  chat_bubbles: Boolean
   read_receipts: Boolean
   typing_indicator: Boolean
   online_status: Boolean
@@ -3480,6 +3481,7 @@ input UpdateSocialPreferenceInput {
   dm_policy: DmPolicy
   searchable: Boolean
   dm_push: Boolean
+  chat_bubbles: Boolean
   read_receipts: Boolean
   typing_indicator: Boolean
   online_status: Boolean

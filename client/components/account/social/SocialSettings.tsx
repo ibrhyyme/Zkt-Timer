@@ -20,6 +20,7 @@ import {
 	DmPolicy,
 } from '../../../@types/generated/graphql';
 import {toastError} from '../../../util/toast';
+import {setChatBubblesEnabled} from '../../../util/chat-bubbles';
 import block from '../../../styles/bem';
 import './SocialSettings.scss';
 
@@ -64,6 +65,10 @@ export default function SocialSettings() {
 			const res = await gqlMutateTyped(UpdateSocialPreferenceDocument, {input: patch});
 			if (res?.data?.updateSocialPreference) {
 				setPrefs(res.data.updateSocialPreference);
+				// The bubbles on this tab follow at once, not on the next reload.
+				if (patch.chat_bubbles !== undefined) {
+					setChatBubblesEnabled(res.data.updateSocialPreference.chat_bubbles);
+				}
 			}
 		} catch (e) {
 			setPrefs(previous);
@@ -160,6 +165,13 @@ export default function SocialSettings() {
 				<SettingsRow
 					label={t('social.dm_push')}
 					control={<Switch on={!!prefs.dm_push} onChange={(on) => update({dm_push: on})} />}
+				/>
+				<SettingsRow
+					label={t('social.chat_bubbles')}
+					description={t('social.chat_bubbles_desc')}
+					control={
+						<Switch on={!!prefs.chat_bubbles} onChange={(on) => update({chat_bubbles: on})} />
+					}
 				/>
 			</SettingsCard>
 

@@ -5891,6 +5891,8 @@
     "searchable": "在消息搜索中显示我",
     "notifications": "通知",
     "dm_push": "新消息时通知我",
+    "chat_bubbles": "以聊天气泡显示消息",
+    "chat_bubbles_desc": "收到新消息时，发送者的头像会出现在屏幕角落。关闭后，管理员的消息仍会以气泡显示。",
     "blocked": "已屏蔽的人",
     "no_blocked": "你还没有屏蔽任何人",
     "unblock": "移除",

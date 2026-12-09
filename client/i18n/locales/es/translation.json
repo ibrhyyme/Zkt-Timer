@@ -5927,6 +5927,8 @@
     "searchable": "Aparecer en la búsqueda de mensajes",
     "notifications": "Notificaciones",
     "dm_push": "Avisarme de mensajes nuevos",
+    "chat_bubbles": "Mostrar los mensajes como burbujas",
+    "chat_bubbles_desc": "Un mensaje nuevo pone la foto de quien escribe en una esquina de la pantalla. Si lo desactivas, los mensajes de los administradores siguen llegando como burbujas.",
     "blocked": "Bloqueados",
     "no_blocked": "No has bloqueado a nadie",
     "unblock": "Quitar",

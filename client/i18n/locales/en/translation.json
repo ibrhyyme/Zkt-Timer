@@ -5926,6 +5926,8 @@
     "searchable": "Show me in message search",
     "notifications": "Notifications",
     "dm_push": "Notify me about new messages",
+    "chat_bubbles": "Show messages as chat bubbles",
+    "chat_bubbles_desc": "A new message puts the sender's picture in the corner of the screen. With this off, messages from admins still arrive as bubbles.",
     "blocked": "Blocked people",
     "no_blocked": "You have not blocked anyone",
     "unblock": "Remove",

@@ -2151,6 +2151,8 @@ model SocialPreference {
   // Opt out of the user search so nobody can look you up by name.
   searchable Boolean  @default(true)
   dm_push    Boolean  @default(true)
+  // Chat heads on screen for incoming messages. An admin's message raises one anyway.
+  chat_bubbles Boolean @default(true)
   /// All three of these are RECIPROCAL, the way WhatsApp treats read receipts: turning
   /// one off hides your state from others AND hides theirs from you. Making it
   /// one-sided would turn a privacy control into a surveillance advantage for whoever

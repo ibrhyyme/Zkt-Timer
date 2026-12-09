@@ -5906,6 +5906,8 @@
     "searchable": "Mesaj aramasında görüneyim",
     "notifications": "Bildirimler",
     "dm_push": "Yeni mesaj bildirimi al",
+    "chat_bubbles": "Mesajları ekranda balon olarak göster",
+    "chat_bubbles_desc": "Yeni mesaj gelince gönderenin resmi ekranın köşesinde belirir. Kapalıyken yöneticilerden gelen mesajlar yine balonla gelir.",
     "blocked": "Engellediklerim",
     "no_blocked": "Kimseyi engellemedin",
     "unblock": "Kaldır",

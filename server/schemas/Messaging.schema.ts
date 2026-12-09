@@ -212,6 +212,9 @@ export class SocialPreference {
 	dm_push: boolean;
 
 	@Field()
+	chat_bubbles: boolean;
+
+	@Field()
 	read_receipts: boolean;
 
 	@Field()
@@ -231,6 +234,9 @@ export class UpdateSocialPreferenceInput {
 
 	@Field({nullable: true})
 	dm_push?: boolean;
+
+	@Field({nullable: true})
+	chat_bubbles?: boolean;
 
 	@Field({nullable: true})
 	read_receipts?: boolean;

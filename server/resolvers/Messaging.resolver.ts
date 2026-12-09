@@ -883,6 +883,7 @@ export class MessagingResolver {
 				...(input.dm_policy !== undefined ? {dm_policy: input.dm_policy as any} : {}),
 				...(input.searchable !== undefined ? {searchable: input.searchable} : {}),
 				...(input.dm_push !== undefined ? {dm_push: input.dm_push} : {}),
+				...(input.chat_bubbles !== undefined ? {chat_bubbles: input.chat_bubbles} : {}),
 				...(input.read_receipts !== undefined ? {read_receipts: input.read_receipts} : {}),
 				...(input.typing_indicator !== undefined ? {typing_indicator: input.typing_indicator} : {}),
 				...(input.online_status !== undefined ? {online_status: input.online_status} : {}),

@@ -22,13 +22,22 @@ import AdminTag from '../admin_tag/AdminTag';
 import {WELCOME_MESSAGE_KIND, insertByTime, reopensThread} from '../../../../shared/welcome';
 import GifMedia from '../../common/gif/GifMedia';
 import PresenceDot from '../presence_dot/PresenceDot';
-import {OPEN_CHAT_BUBBLE_EVENT, OpenChatBubbleDetail, bubblesAvailable, openChatBubble} from '../../../util/chat-bubbles';
+import {
+	CHAT_BUBBLES_PREF_EVENT,
+	OPEN_CHAT_BUBBLE_EVENT,
+	OpenChatBubbleDetail,
+	bubblesFitScreen,
+	chatBubblesEnabled,
+	openChatBubble,
+	setChatBubblesEnabled,
+} from '../../../util/chat-bubbles';
 import {gqlMutateTyped, gqlQueryTyped} from '../../api';
 import {
 	DmMessagesDocument,
 	DmMessagesQuery,
 	SendMessageDocument,
 	MarkConversationReadDocument,
+	SocialPreferenceDocument,
 } from '../../../@types/generated/graphql';
 import {useDmEditListener, useDmMessageListener, useDmPresence, useDmUnsendListener, refreshInbox} from '../../../util/hooks/useInbox';
 import {useKeyboardInset} from '../../../util/hooks/useKeyboardInset';
@@ -164,6 +173,8 @@ export default function ChatBubbles() {
 
 	const [bubbles, setBubbles] = useState<Bubble[]>([]);
 	const [openId, setOpenId] = useState<string | null>(null);
+	// Settings > Social "chat bubbles on screen". Off keeps only an admin's head.
+	const [bubblesOn, setBubblesOn] = useState(chatBubblesEnabled);
 	const [messages, setMessages] = useState<DmMessage[]>([]);
 	const [draft, setDraft] = useState('');
 	const [sending, setSending] = useState(false);
@@ -201,7 +212,7 @@ export default function ChatBubbles() {
 
 	// Hydrate after mount: localStorage does not exist during SSR.
 	useEffect(() => {
-		setBubbles(readStored());
+		setBubbles(chatBubblesEnabled() ? readStored() : readStored().filter((x) => x.user?.admin));
 		setPosition(readPosition());
 		setViewportHeight(window.innerHeight);
 	}, []);
@@ -265,6 +276,55 @@ export default function ChatBubbles() {
 		el.style.transform = '';
 	}, [position]);
 
+	useEffect(() => {
+		if (!me?.id) return;
+		gqlQueryTyped(SocialPreferenceDocument, {}, {fetchPolicy: 'no-cache'})
+			.then((res) => {
+				const pref = res?.data?.socialPreference;
+				if (pref) setChatBubblesEnabled(pref.chat_bubbles !== false);
+			})
+			.catch(() => {});
+	}, [me?.id]);
+
+	// The settings page flips the switch through the same module, so this follows it
+	// without a reload.
+	useEffect(() => {
+		const onPref = (e: Event) => setBubblesOn(Boolean((e as CustomEvent<boolean>).detail));
+		window.addEventListener(CHAT_BUBBLES_PREF_EVENT, onPref);
+		return () => window.removeEventListener(CHAT_BUBBLES_PREF_EVENT, onPref);
+	}, []);
+
+	// Switched off: the heads already on screen go too, except an admin's.
+	useEffect(() => {
+		if (bubblesOn) return;
+		setBubbles((prev) => prev.filter((x) => x.user?.admin));
+		setOpenId((key) => {
+			const open = bubblesRef.current.find((x) => bubbleKey(x) === key);
+			return open?.user?.admin ? key : null;
+		});
+	}, [bubblesOn]);
+
+	/*
+	 * A head is a conversation waiting for an answer. Once the member has answered it,
+	 * there is nothing left to wait for, so the head goes: when the answer was sent from
+	 * somewhere else (the messages page, another device), or when the window it was
+	 * written in closes. `answered` describes the thread as of the previous commit; the
+	 * effect reading it is declared first, so it still sees the thread that just closed.
+	 */
+	const answered = useRef<{key: string | null; mine: boolean}>({key: null, mine: false});
+	const previousOpenId = useRef<string | null>(null);
+	useEffect(() => {
+		const closed = previousOpenId.current;
+		previousOpenId.current = openId;
+		if (closed && closed !== openId && answered.current.key === closed && answered.current.mine) {
+			setBubbles((prev) => prev.filter((x) => bubbleKey(x) !== closed));
+		}
+	}, [openId]);
+	useEffect(() => {
+		const last = messages[messages.length - 1];
+		answered.current = {key: openId, mine: Boolean(last && me?.id && last.sender_id === me.id)};
+	}, [messages, openId, me?.id]);
+
 	const openBubble = bubbles.find((x) => bubbleKey(x) === openId) || null;
 
 	// Only the people whose bubbles are actually on screen.
@@ -282,7 +342,17 @@ export default function ChatBubbles() {
 	useDmMessageListener(
 		useCallback(
 			(incoming: any) => {
-				if (!incoming || !me || incoming.sender_id === me.id) return;
+				if (!incoming || !me) return;
+
+				// The member's own line, echoed from the messages page or another device:
+				// that conversation is answered, so its head goes. The window it was typed
+				// in stays until it is closed.
+				if (incoming.sender_id === me.id) {
+					setBubbles((prev) =>
+						prev.filter((x) => x.conversationId !== incoming.conversation_id || bubbleKey(x) === openId)
+					);
+					return;
+				}
 
 				// Someone whose request has not been accepted does not get to put their
 				// face on the timer screen. The message is still delivered and still
@@ -307,7 +377,7 @@ export default function ChatBubbles() {
 				if (
 					(incoming.kind === WELCOME_MESSAGE_KIND || adminOpens) &&
 					incoming.conversation_id !== openId &&
-					bubblesAvailable()
+					bubblesFitScreen()
 				) {
 					openChatBubble({
 						conversationId: incoming.conversation_id,
@@ -327,6 +397,10 @@ export default function ChatBubbles() {
 					);
 					return;
 				}
+
+				// Bubbles switched off in Settings > Social. An admin still gets through
+				// (owner, 2026-12-09): the team writing to you is never left in a corner.
+				if (!bubblesOn && !incoming.sender?.admin) return;
 
 				setBubbles((prev) => {
 					const existing = prev.find((x) => x.conversationId === incoming.conversation_id);
@@ -357,7 +431,7 @@ export default function ChatBubbles() {
 					return [...prev, next].slice(-maxBubbles);
 				});
 			},
-			[me?.id, openId, maxBubbles, solving, location.pathname]
+			[me?.id, openId, maxBubbles, solving, location.pathname, bubblesOn]
 		)
 	);
 
