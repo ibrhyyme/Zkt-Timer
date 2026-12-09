@@ -231,6 +231,8 @@ describe('private user types stay behind me and admin roots', () => {
 		'PaginatedUserAccountsForAdmin.items',
 		// Only returned by Query.adminProUsers (ADMIN), the Pro list's classified rows.
 		'AdminProUserRow.user',
+		// Only returned by Query.adminRegularSolvers (ADMIN); its select reads no email, IP or IAP id.
+		'AdminRegularSolverRow.user',
 		'Mutation.unbanUserAccount',
 		'Mutation.setVerifiedStatus',
 		'Mutation.setModStatus',

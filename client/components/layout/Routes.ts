@@ -57,6 +57,7 @@ import DefaultTimer from '../timer/DefaultTimer';
 import AdminUsers from '../admin/users/AdminUsers';
 import AdminProUsers from '../admin/pro_users/AdminProUsers';
 import AdminProGrants from '../admin/pro_users/AdminProGrants';
+import AdminRegularSolvers from '../admin/regular_solvers/AdminRegularSolvers';
 import UnsubEmails from '../unsub/UnsubEmails';
 
 import RoomsList from '../rooms/RoomsList';
@@ -373,6 +374,7 @@ export const routes: (PageContext | RedirectPath)[] = [
 	route('/admin/users', App, Admin, AdminUsers, true, false, true),
 	route('/admin/pro-users', App, Admin, AdminProUsers, true, false, true),
 	route('/admin/pro-grants', App, Admin, AdminProGrants, true, false, true),
+	route('/admin/regular-solvers', App, Admin, AdminRegularSolvers, true, false, true),
 	route('/admin/announcements', App, Admin, AdminAnnouncements, true, false, true),
 	route('/admin/email', App, Admin, AdminEmail, true, false, true),
 	route('/admin/algorithms', App, Admin, AdminAlgorithms, true, false, true),

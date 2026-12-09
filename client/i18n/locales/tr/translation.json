@@ -3007,6 +3007,20 @@
     "detail": "Hata ayrıntısı",
     "environment": "Ortam"
   },
+  "admin_regular_solvers": {
+    "hint": "Son {{days}} günde en çok gün çözüm yapan üyeler, adminler hariç",
+    "hide_pro": "Pro olanları gizle",
+    "count": "{{count}} üye",
+    "col_user": "Üye",
+    "col_country": "Ülke",
+    "col_tier": "Üyelik",
+    "col_days": "Çözüm günü",
+    "col_solves": "Çözüm",
+    "col_last": "Son çözüm",
+    "loading": "Yükleniyor...",
+    "failed": "Liste yüklenemedi",
+    "empty": "Bu aralıkta çözüm yapan üye yok"
+  },
   "admin_nav": {
     "qr_test": "QR Okuyucu Testi",
     "other_pages": "Diğer Sayfalar",
@@ -3015,6 +3029,7 @@
     "users": "Kullanıcılar",
     "pro_users": "Ücretli Pro",
     "pro_grants": "Promo ve Admin Pro",
+    "regular_solvers": "Düzenli Çözenler",
     "announcements": "Duyurular",
     "email": "Mail",
     "algorithms": "Algoritmalar",

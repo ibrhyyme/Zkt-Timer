@@ -3024,6 +3024,20 @@
     "detail": "Error detail",
     "environment": "Environment"
   },
+  "admin_regular_solvers": {
+    "hint": "Members with the most solving days in the last {{days}} days, admins excluded",
+    "hide_pro": "Hide Pro members",
+    "count": "Members: {{count}}",
+    "col_user": "Member",
+    "col_country": "Country",
+    "col_tier": "Tier",
+    "col_days": "Solving days",
+    "col_solves": "Solves",
+    "col_last": "Last solve",
+    "loading": "Loading...",
+    "failed": "Could not load the list",
+    "empty": "No member solved in this period"
+  },
   "admin_nav": {
     "qr_test": "QR Scanner Test",
     "other_pages": "Other Pages",
@@ -3032,6 +3046,7 @@
     "users": "Users",
     "pro_users": "Paid Pro",
     "pro_grants": "Promo & Admin Pro",
+    "regular_solvers": "Regular Solvers",
     "announcements": "Announcements",
     "email": "Mail",
     "algorithms": "Algorithms",

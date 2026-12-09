@@ -3024,6 +3024,20 @@
     "detail": "Detalle del error",
     "environment": "Entorno"
   },
+  "admin_regular_solvers": {
+    "hint": "Miembros con más días de resolución en los últimos {{days}} días, sin contar admins",
+    "hide_pro": "Ocultar miembros Pro",
+    "count": "Miembros: {{count}}",
+    "col_user": "Miembro",
+    "col_country": "País",
+    "col_tier": "Nivel",
+    "col_days": "Días con resoluciones",
+    "col_solves": "Resoluciones",
+    "col_last": "Última resolución",
+    "loading": "Cargando...",
+    "failed": "No se pudo cargar la lista",
+    "empty": "Ningún miembro resolvió en este periodo"
+  },
   "admin_nav": {
     "qr_test": "Prueba del lector QR",
     "other_pages": "Otras páginas",
@@ -3032,6 +3046,7 @@
     "users": "Usuarios",
     "pro_users": "Pro de pago",
     "pro_grants": "Pro por promo y admin",
+    "regular_solvers": "Resolutores habituales",
     "announcements": "Anuncios",
     "email": "Correo",
     "algorithms": "Algoritmos",

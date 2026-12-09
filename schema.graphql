@@ -380,6 +380,7 @@ type Query {
   adminFlaggedBattleMatches(page: Int = 0): AdminBattleMatchPage
   adminGrowthReport(includeMonths: Boolean = true, month: Int, year: Int, metric: String): AdminGrowthReport
   adminProUsers: [AdminProUserRow]
+  adminRegularSolvers(hidePro: Boolean = true): [AdminRegularSolverRow]
   zktJudgeMe(jti: String, competitionId: String): JSON
   zktJudgeBoard(roundId: String, competitionId: String): JSON
   zktJudgeHelpers(competitionId: String): JSON
@@ -3158,6 +3159,13 @@ type AdminProUserRow {
   expires_at: DateTime
   last_event_at: DateTime
   promo_code: String
+}
+
+type AdminRegularSolverRow {
+  user: UserAccountForAdmin
+  active_days: Int
+  solve_count: Int
+  last_solve_at: DateTime
 }
 
 type Notification {

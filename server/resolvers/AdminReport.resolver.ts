@@ -4,7 +4,13 @@ import {Role} from '../middlewares/auth';
 import {getPrisma} from '../database';
 import GraphQLError from '../util/graphql_error';
 import {ErrorCode} from '../constants/errors';
-import {AdminGrowthReport, AdminProUserRow, GrowthBucket, GrowthCountry} from '../schemas/AdminReport.schema';
+import {
+	AdminGrowthReport,
+	AdminProUserRow,
+	AdminRegularSolverRow,
+	GrowthBucket,
+	GrowthCountry,
+} from '../schemas/AdminReport.schema';
 import {classifyMembership} from '../util/pro_membership';
 
 type GrowthMetric = 'signups' | 'solves';
@@ -19,6 +25,10 @@ const SOLVE_LOCAL = Prisma.sql`((s.created_at AT TIME ZONE 'UTC') AT TIME ZONE '
 const TIMER_SOLVE = Prisma.sql`(s.trainer_name IS NULL OR s.trainer_name = '')`;
 
 const COUNTRY_LIMIT = 15;
+
+/** The regular solvers list: today and the 29 Istanbul days before it, at most this many rows. */
+export const REGULAR_SOLVER_DAYS = 30;
+const REGULAR_SOLVER_LIMIT = 300;
 
 interface RawBucket {
 	key: string;
@@ -202,5 +212,75 @@ export class AdminReportResolver {
 				promo_code: info.promo_code ?? undefined,
 			};
 		});
+	}
+
+	/**
+	 * Members who solve nearly every day: the days of the last 30 with a timer solve,
+	 * most first, then the solve count. A day is when the solve was done (ended_at,
+	 * Istanbul calendar), so an import of old solves adds no days; created_at only
+	 * narrows the scan to rows written inside the window (its index). Admins are left
+	 * out, and with hidePro so is anyone holding Pro or Premium.
+	 */
+	@Authorized([Role.ADMIN])
+	@Query(() => [AdminRegularSolverRow])
+	async adminRegularSolvers(
+		@Arg('hidePro', {nullable: true, defaultValue: true}) hidePro?: boolean,
+	): Promise<AdminRegularSolverRow[]> {
+		const tierFilter = hidePro === false ? Prisma.empty : Prisma.sql`AND NOT (u.is_pro OR u.is_premium)`;
+		const rows = await getPrisma().$queryRaw<
+			Array<{user_id: string; active_days: number; solve_count: number; last_solve_at: Date}>
+		>`
+			WITH bounds AS (
+				SELECT (date_trunc('day', now() AT TIME ZONE 'Europe/Istanbul')
+					- make_interval(days => ${REGULAR_SOLVER_DAYS - 1}::int)) AT TIME ZONE 'Europe/Istanbul' AS since
+			),
+			per_user AS (
+				SELECT s.user_id,
+					COUNT(DISTINCT (t.at AT TIME ZONE 'Europe/Istanbul')::date)::int AS active_days,
+					COUNT(*)::int AS solve_count,
+					MAX(t.at) AS last_solve_at
+				FROM solve s
+				CROSS JOIN bounds b
+				CROSS JOIN LATERAL (
+					SELECT COALESCE(to_timestamp(s.ended_at / 1000.0), s.created_at AT TIME ZONE 'UTC') AS at
+				) t
+				WHERE ${TIMER_SOLVE}
+					AND s.created_at >= (b.since AT TIME ZONE 'UTC')
+					AND t.at >= b.since
+					AND t.at < now() + interval '1 hour'
+				GROUP BY s.user_id
+			)
+			SELECT p.user_id, p.active_days, p.solve_count, p.last_solve_at
+			FROM per_user p
+			JOIN user_account u ON u.id = p.user_id
+			WHERE NOT u.admin ${tierFilter}
+			ORDER BY p.active_days DESC, p.solve_count DESC
+			LIMIT ${REGULAR_SOLVER_LIMIT}::int
+		`;
+		if (rows.length === 0) return [];
+
+		const users = await getPrisma().userAccount.findMany({
+			where: {id: {in: rows.map((r) => r.user_id)}},
+			select: {
+				id: true,
+				username: true,
+				created_at: true,
+				join_country: true,
+				is_pro: true,
+				is_premium: true,
+				pro_expires_at: true,
+				premium_expires_at: true,
+				profile: {include: {pfp_image: true}},
+			},
+		});
+		const byId = new Map(users.map((u) => [u.id, u]));
+		return rows
+			.filter((r) => byId.has(r.user_id))
+			.map((r) => ({
+				user: byId.get(r.user_id) as any,
+				active_days: Number(r.active_days),
+				solve_count: Number(r.solve_count),
+				last_solve_at: r.last_solve_at,
+			}));
 	}
 }

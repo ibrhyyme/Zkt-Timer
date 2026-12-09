@@ -274,6 +274,14 @@ export type AdminProUserRow = {
   user?: Maybe<UserAccountForAdmin>;
 };
 
+export type AdminRegularSolverRow = {
+  __typename?: 'AdminRegularSolverRow';
+  active_days?: Maybe<Scalars['Int']>;
+  last_solve_at?: Maybe<Scalars['DateTime']>;
+  solve_count?: Maybe<Scalars['Int']>;
+  user?: Maybe<UserAccountForAdmin>;
+};
+
 export type AdminSendPushResult = {
   __typename?: 'AdminSendPushResult';
   success?: Maybe<Scalars['Boolean']>;
@@ -2833,6 +2841,7 @@ export type Query = {
   adminGrowthReport?: Maybe<AdminGrowthReport>;
   adminMyPushTokens?: Maybe<Array<Maybe<PushTokenInfo>>>;
   adminProUsers?: Maybe<Array<Maybe<AdminProUserRow>>>;
+  adminRegularSolvers?: Maybe<Array<Maybe<AdminRegularSolverRow>>>;
   adminTrainerAlternatives?: Maybe<PaginatedTrainerAlternatives>;
   adminUserDailyActivity?: Maybe<UserDailyActivityResult>;
   adminUserSearch?: Maybe<PaginatedUserAccountsForAdmin>;
@@ -2992,6 +3001,11 @@ export type QueryAdminGrowthReportArgs = {
   metric?: InputMaybe<Scalars['String']>;
   month?: InputMaybe<Scalars['Int']>;
   year?: InputMaybe<Scalars['Int']>;
+};
+
+
+export type QueryAdminRegularSolversArgs = {
+  hidePro?: InputMaybe<Scalars['Boolean']>;
 };
 
 

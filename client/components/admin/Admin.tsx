@@ -16,6 +16,7 @@ const SECONDARY_TABS = [
 	{id: 'users', link: '/admin/users', labelKey: 'admin_nav.users'},
 	{id: 'pro-users', link: '/admin/pro-users', labelKey: 'admin_nav.pro_users'},
 	{id: 'pro-grants', link: '/admin/pro-grants', labelKey: 'admin_nav.pro_grants'},
+	{id: 'regular-solvers', link: '/admin/regular-solvers', labelKey: 'admin_nav.regular_solvers'},
 	{id: 'announcements', link: '/admin/announcements', labelKey: 'admin_nav.announcements'},
 	{id: 'email', link: '/admin/email', labelKey: 'admin_nav.email'},
 	{id: 'algorithms', link: '/admin/algorithms', labelKey: 'admin_nav.algorithms'},

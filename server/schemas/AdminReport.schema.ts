@@ -78,3 +78,20 @@ export class AdminProUserRow {
 	@Field({nullable: true})
 	promo_code?: string;
 }
+
+/** A member who solved on many days of the last 30 (owner, 2026-12-09: the people to write to). */
+@ObjectType()
+export class AdminRegularSolverRow {
+	@Field(() => UserAccountForAdmin)
+	user: UserAccountForAdmin;
+
+	/** Istanbul calendar days of the window with at least one timer solve. */
+	@Field(() => Int)
+	active_days: number;
+
+	@Field(() => Int)
+	solve_count: number;
+
+	@Field(() => Date)
+	last_solve_at: Date;
+}

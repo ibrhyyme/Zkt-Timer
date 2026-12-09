@@ -2995,6 +2995,20 @@
     "detail": "错误详情",
     "environment": "环境"
   },
+  "admin_regular_solvers": {
+    "hint": "最近 {{days}} 天里复原天数最多的成员，不含管理员",
+    "hide_pro": "隐藏 Pro 成员",
+    "count": "{{count}} 名成员",
+    "col_user": "成员",
+    "col_country": "国家",
+    "col_tier": "会员",
+    "col_days": "复原天数",
+    "col_solves": "复原次数",
+    "col_last": "最近复原",
+    "loading": "加载中...",
+    "failed": "列表加载失败",
+    "empty": "这段时间没有成员复原"
+  },
   "admin_nav": {
     "qr_test": "二维码扫描测试",
     "other_pages": "其他页面",
@@ -3003,6 +3017,7 @@
     "users": "用户",
     "pro_users": "付费 Pro",
     "pro_grants": "促销码与管理员 Pro",
+    "regular_solvers": "常练用户",
     "announcements": "公告",
     "email": "邮件",
     "algorithms": "算法",
