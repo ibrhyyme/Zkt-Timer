@@ -127,9 +127,10 @@ export default function CuberCardCanvas({user, integration, records, zktProfile}
 	const showMedals = isZkt
 		? zktProfile?.zkt_show_medals !== false
 		: integration?.wca_show_medals !== false;
-	const showRecords = isZkt
-		? zktProfile?.zkt_show_pbs !== false
-		: integration?.wca_show_records !== false;
+	// WCA personal bests are already filtered by the per-event publish switch
+	// (`wcaRecords` returns published rows only). `wca_show_records` governs the
+	// NR/CR/WR counts, which this card never shows, so it must not hide the PBs.
+	const showRecords = isZkt ? zktProfile?.zkt_show_pbs !== false : true;
 	// ZKT results carry no world/country ranking yet, so the rank line is a
 	// WCA-only detail rather than something hidden by a switch.
 	const showRank = !isZkt && integration?.wca_show_rank !== false;

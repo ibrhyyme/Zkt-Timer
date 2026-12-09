@@ -16,6 +16,8 @@ import {
 	v1RoundToWcaLiveResults,
 	v1RoundsWithResults,
 	v1LinkedRoundsToWcaLiveResults,
+	v1RoundsForDisplay,
+	wcifCompetitionEnded,
 } from '../WcaV1LiveAdapter';
 
 const COMP = 'NewAgeTurkey2026';
@@ -279,8 +281,9 @@ test('v1RegistrationToCompetitorResults', () => {
 		roundName: 'First round',
 		ranking: 1,
 		averageRecordTag: 'PR',
+		// WCA's questionable flag only says "inside the cut-off"; advancing is certain.
 		advancing: true,
-		advancingQuestionable: true,
+		advancingQuestionable: false,
 		format: {numberOfAttempts: 5, sortBy: 'average'},
 	});
 	expect(out.results[2]).toMatchObject({roundName: 'Final', singleRecordTag: 'NR'});
@@ -370,5 +373,51 @@ describe('v1LinkedRoundsToWcaLiveResults', () => {
 	test('competitor results use WCA ranking, the linked pair together', () => {
 		const reg = {name: 'Isaac', results: [{round_wcif_id: '333-r1', local_pos: 1, global_pos: 3, best: 717, average: 853, attempts: []}]};
 		expect(v1RegistrationToCompetitorResults(reg, rounds).results[0].ranking).toBe(3);
+	});
+});
+
+describe('v1RoundsForDisplay', () => {
+	const wcif = {schedule: {startDate: '2026-11-01', numberOfDays: 2}};
+
+	it('keeps open rounds open while the competition runs and on the tolerance day', () => {
+		expect(v1RoundsForDisplay(rounds, wcif, new Date(2026, 10, 2, 18))).toBe(rounds);
+		expect(v1RoundsForDisplay(rounds, wcif, new Date(2026, 10, 3, 23))).toBe(rounds);
+	});
+
+	it('shows a round left open as locked once the competition has ended', () => {
+		const out = v1RoundsForDisplay(rounds, wcif, new Date(2026, 11, 9));
+		expect(out.find((r: any) => r.id === '333-r1').state).toBe('locked');
+		// Rounds that never started stay as they are.
+		expect(out.find((r: any) => r.id === '333-r3').state).toBe('pending');
+		expect(rounds.find((r: any) => r.id === '333-r1')!.state).toBe('open');
+	});
+
+	it('changes nothing without a usable schedule', () => {
+		expect(wcifCompetitionEnded(null, new Date(2026, 11, 9))).toBe(false);
+		expect(v1RoundsForDisplay(rounds, {schedule: {}}, new Date(2026, 11, 9))).toBe(rounds);
+	});
+});
+
+describe('advancement flags from WCA live results', () => {
+	const round = (state: string) => ({id: 'clock-r1', format: 'a', state});
+	const payload = {
+		id: 'clock-r1',
+		format: 'a',
+		competitors: [1, 2, 3].map((id) => ({id, name: `P${id}`})),
+		results: [
+			{registration_id: 1, global_pos: 1, best: 500, average: 600, advancing: true, advancing_questionable: true, attempts: []},
+			{registration_id: 2, global_pos: 2, best: 510, average: 610, advancing: false, advancing_questionable: true, attempts: []},
+			{registration_id: 3, global_pos: 3, best: 520, average: 620, advancing: false, advancing_questionable: false, attempts: []},
+		],
+	};
+	const flags = (state: string) =>
+		v1RoundToWcaLiveResults(COMP, payload, round(state), false).results.map((r: any) => [r.advancing, r.advancingQuestionable]);
+
+	it('open round: certain qualifiers are plain advancing, cut-off rows may advance', () => {
+		expect(flags('open')).toEqual([[true, false], [true, true], [false, false]]);
+	});
+
+	it('locked round: only the certain qualifiers advance, nothing is uncertain', () => {
+		expect(flags('locked')).toEqual([[true, false], [false, false], [false, false]]);
 	});
 });

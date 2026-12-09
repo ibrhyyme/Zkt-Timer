@@ -87,6 +87,36 @@ export function parseRoundCode(code: string): {eventId: string; number: number} 
 // closed. pending / ready / blocked are all rounds that have not started.
 const isOpenState = (s: string | undefined): boolean => s === 'open' || s === 'locked';
 
+/**
+ * Has the competition in this WCIF ended? Same rule as the archive's
+ * isCompetitionFinished: the last day plus one day of timezone tolerance.
+ */
+export function wcifCompetitionEnded(wcif: any, now: Date = new Date()): boolean {
+	const start = wcif?.schedule?.startDate;
+	const days = wcif?.schedule?.numberOfDays;
+	if (typeof start !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(start) || typeof days !== 'number' || days < 1) {
+		return false;
+	}
+	const [y, m, d] = start.split('-').map(Number);
+	const end = new Date(y, m - 1, d + days - 1 + 1, 23, 59, 59, 999);
+	const today = new Date(now);
+	today.setHours(0, 0, 0, 0);
+	return today > end;
+}
+
+/**
+ * A delegate who never locks a round leaves it "open" on WCA for good, and the
+ * results screen badged it live a month after the competition (its podium never
+ * showed either, podiums wait for "locked"). Once the competition has ended an
+ * open round is shown as locked. Only the screens use this: notifications,
+ * archives and follows read the raw state, or a late "round finished" push
+ * would go out.
+ */
+export function v1RoundsForDisplay(rounds: any[], wcif: any, now: Date = new Date()): any[] {
+	if (!rounds?.length || !wcifCompetitionEnded(wcif, now)) return rounds;
+	return rounds.map((r: any) => (r?.state === 'open' ? {...r, state: 'locked'} : r));
+}
+
 /** Highest round number per event: what makes a round the final. */
 export function v1LastRoundByEvent(rounds: any[]): Map<string, number> {
 	const out = new Map<string, number>();
@@ -254,7 +284,8 @@ export function v1RoundToWcaLiveResults(competitionId: string, payload: any, rou
 	const people = competitorsById(payload);
 	const state: string | undefined = roundInfo?.state;
 
-	const results = (payload?.results || []).map((res: any) => resultRow(competitionId, res, people));
+	const locked = state === 'locked';
+	const results = (payload?.results || []).map((res: any) => resultRow(competitionId, res, people, locked));
 
 	return {
 		roundActivityCode: v1RoundId(competitionId, payload?.id || roundInfo?.id || ''),
@@ -267,12 +298,27 @@ export function v1RoundToWcaLiveResults(competitionId: string, payload: any, rou
 	};
 }
 
+/**
+ * The two advancement flags as the client reads them (classic WCA Live: advancing,
+ * and "advancing but not certain yet"). WCA's own system means something else:
+ * `advancing` is set only once the person is certain to go through (counted on
+ * the worst outcome of what is still to be entered), `advancing_questionable` only
+ * says the ranking is inside the advancement cut-off (Live::Advancing). Passing
+ * them through painted every certain qualifier as uncertain and sent "you may
+ * advance" when a round ended. In a locked round nothing is uncertain any more.
+ */
+function advancementOf(res: any, locked: boolean): {advancing: boolean; advancingQuestionable: boolean} {
+	const certain = !!res?.advancing;
+	const possible = !locked && !certain && !!res?.advancing_questionable;
+	return {advancing: certain || possible, advancingQuestionable: possible};
+}
+
 const attemptsOfRow = (res: any): {result: number}[] =>
 	[...(res?.attempts || [])]
 		.sort((a: any, b: any) => (a.attempt_number ?? 0) - (b.attempt_number ?? 0))
 		.map((a: any) => ({result: a.value ?? 0}));
 
-function resultRow(competitionId: string, res: any, people: Map<number, any>): any {
+function resultRow(competitionId: string, res: any, people: Map<number, any>, locked: boolean): any {
 	const person = people.get(res.registration_id);
 	return {
 		ranking: rankingOf(res),
@@ -285,8 +331,7 @@ function resultRow(competitionId: string, res: any, people: Map<number, any>): a
 		personLiveId: v1PersonId(competitionId, res.registration_id),
 		singleRecordTag: normalizeRecordTag(res.single_record_tag),
 		averageRecordTag: normalizeRecordTag(res.average_record_tag),
-		advancing: !!res.advancing,
-		advancingQuestionable: !!res.advancing_questionable,
+		...advancementOf(res, locked),
 	};
 }
 
@@ -341,12 +386,16 @@ export function v1LinkedRoundsToWcaLiveResults(
 	const results = [...rowsByPerson.values()].map((rows) => {
 		const counting = rows.reduce((a, b) => (better(a.res, b.res) ? a : b));
 		const bestSingle = rows.reduce((a, b) => (valueKey(a.res.best) <= valueKey(b.res.best) ? a : b));
-		const row = resultRow(competitionId, counting.res, people);
+		const locked = roundInfo?.state === 'locked';
+		const row = resultRow(competitionId, counting.res, people, locked);
+		const flags = rows.map((r) => advancementOf(r.res, locked));
+		const certain = rows.some((r) => !!r.res.advancing);
 		return {
 			...row,
 			best: bestSingle.res.best ?? 0,
 			singleRecordTag: normalizeRecordTag(bestSingle.res.single_record_tag),
-			advancing: rows.some((r) => !!r.res.advancing),
+			advancing: flags.some((f) => f.advancing),
+			advancingQuestionable: !certain && flags.some((f) => f.advancingQuestionable),
 			chances: ordered.map((p) => {
 				const n = parseRoundCode(p.id)!.number;
 				const own = rows.find((r) => r.roundNumber === n);
@@ -448,6 +497,7 @@ export function v1RegistrationToCompetitorResults(registration: any, rounds: any
 	if (!registration) return null;
 	const lastRound = v1LastRoundByEvent(rounds);
 	const formatOf = new Map((rounds || []).map((r: any) => [r.id, r.format]));
+	const stateOf = new Map((rounds || []).map((r: any) => [r.id, r.state]));
 
 	const results = (registration.results || [])
 		.map((res: any) => {
@@ -467,8 +517,7 @@ export function v1RegistrationToCompetitorResults(registration: any, rounds: any
 					.map((a: any) => ({result: a.value ?? 0})),
 				singleRecordTag: normalizeRecordTag(res.single_record_tag),
 				averageRecordTag: normalizeRecordTag(res.average_record_tag),
-				advancing: !!res.advancing,
-				advancingQuestionable: !!res.advancing_questionable,
+				...advancementOf(res, stateOf.get(res.round_wcif_id) === 'locked'),
 				format: {numberOfAttempts: attemptsOf(format), sortBy: sortByOf(format)},
 			};
 		})

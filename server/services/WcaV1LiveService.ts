@@ -24,6 +24,7 @@ import {
 	v1RegistrationToCompetitorResults,
 	v1RoundMap,
 	v1RoundToWcaLiveResults,
+	v1RoundsForDisplay,
 	v1RoundsWithResults,
 	v1Schedule,
 } from './WcaV1LiveAdapter';
@@ -153,11 +154,13 @@ export async function fetchV1RoundResults(liveRoundId: string): Promise<WcaLiveR
 export async function fetchV1RoundView(liveRoundId: string): Promise<any | null> {
 	const id = parseV1RoundId(liveRoundId);
 	if (!id) return null;
-	const [rounds, payload] = await Promise.all([
+	const [rawRounds, payload, wcif] = await Promise.all([
 		getRounds(id.competitionId),
 		fetchRoundPayload(id.competitionId, id.roundWcifId),
+		getWcif(id.competitionId).catch(() => null),
 	]);
 	if (!payload) return null;
+	const rounds = v1RoundsForDisplay(rawRounds || [], wcif);
 	const info = (rounds || []).find((r: any) => r.id === id.roundWcifId);
 	const code = parseRoundCode(id.roundWcifId)!;
 	const isFinal = v1LastRoundByEvent(rounds || []).get(code.eventId) === code.number;
@@ -182,13 +185,14 @@ export async function fetchV1Overview(liveCompId: string): Promise<any | null> {
 		getWcif(competitionId).catch(() => null),
 		getRoundPayloads(competitionId, rounds),
 	]);
+	const shown = v1RoundsForDisplay(rounds, wcif);
 	return {
 		compId: liveCompId,
 		name: wcif?.name || competitionId,
-		events: v1OverviewEvents(competitionId, rounds, wcif),
+		events: v1OverviewEvents(competitionId, shown, wcif),
 		schedule: v1Schedule(wcif),
 		records: v1RecordsFromRounds(payloads),
-		podiums: v1Podiums(rounds, payloads),
+		podiums: v1Podiums(shown, payloads),
 	};
 }
 
