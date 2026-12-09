@@ -22,6 +22,11 @@
 			cursor: not-allowed;
 			pointer-events: none;
 		}
+
+		// Still locked, but a tap shows the reason (TimerTypeGrid explainsOnTap).
+		&--explain.#{$namespace}-edge-drawer__item {
+			pointer-events: auto;
+		}
 	}
 
 	&__badge {
@@ -46,7 +51,7 @@
 		}
 	}
 
-	// Magnet Timer is still in beta (K-1). Top-left corner, so it never sits on the Pro
+	// Kamera Timer is still in beta. Top-left corner, so it never sits on the Pro
 	// crown (top-right). currentColor keeps it readable on the active cell too.
 	&__beta {
 		position: absolute;

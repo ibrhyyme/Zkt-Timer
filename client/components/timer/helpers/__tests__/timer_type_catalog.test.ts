@@ -42,6 +42,13 @@ describe('timerChoices', () => {
 		expect(timerChoices({ device: PHONE_WEB, magnetAvailable: true, inRoom: false, layout: 'grid' })).not.toContain('magnet');
 	});
 
+	it('keeps the Magnet Timer cell on a phone without the sensor, never in rooms or on the web', () => {
+		const list = timerChoices({ device: APP, magnetAvailable: false, magnetUnsupported: true, inRoom: false, layout: 'grid' });
+		expect(list).toEqual(['keyboard', 'smart', 'manual', 'magnet', 'virtual', 'gantimer', 'qiyitimer']);
+		expect(timerChoices({ device: APP, magnetAvailable: false, magnetUnsupported: true, inRoom: true, layout: 'grid' })).not.toContain('magnet');
+		expect(timerChoices({ device: PHONE_WEB, magnetAvailable: false, magnetUnsupported: true, inRoom: false, layout: 'grid' })).not.toContain('magnet');
+	});
+
 	it('offers no wired timer on phones and tablets, even in the dropdown layout', () => {
 		const tablet = timerChoices({ device: PHONE_WEB, magnetAvailable: false, inRoom: false, layout: 'dropdown' });
 		expect(tablet).not.toContain('stackmat');

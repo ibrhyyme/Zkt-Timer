@@ -26,7 +26,7 @@ import { canUseCameraTimer } from '../../../lib/camera-timer-access';
 import { canUseWatchTimer } from '../../../lib/watch-timer-access';
 import { useWatchTimerAvailability } from '../../../util/watch-timer/availability';
 import { useCameraTimerAvailability } from '../../../util/camera-timer/availability';
-import { useMagnetAvailability } from '../../../util/magnet-start/availability';
+import { magnetSensorMissing, useMagnetProbe } from '../../../util/magnet-start/availability';
 import { isSlamDetectorAvailable } from '../../../util/slam-stop/plugin';
 import { openProOnlyModal } from '../../common/pro_only/openProOnlyModal';
 import StackMatPicker, { getAudioPickerModalProps } from '../../settings/stackmat_picker/StackMatPicker';
@@ -98,7 +98,11 @@ export function useTimerChoices({ layout, allowedTimerTypes: rawAllowed, require
 	const device = getDeviceProfile();
 	// The probe only asks whether the sensor exists (no stream starts) and is cached per
 	// session; it is what hides the Magnet Timer on binaries that do not ship the plugin.
-	const magnetCaps = useMagnetAvailability(magnetOfferedOnDevice(device) && !inRoom);
+	const magnetProbe = useMagnetProbe(magnetOfferedOnDevice(device) && !inRoom);
+	// A phone without the sensor keeps the tile, locked with the reason: hidden, a Pro member
+	// could not tell a missing feature from a missing sensor (support ticket 2026-12-09).
+	const magnetUnsupported = magnetSensorMissing(magnetProbe);
+	const magnetCaps = magnetUnsupported ? null : magnetProbe;
 	const magnetAllowed = canUseMagnetStart(me);
 	const roomProGated = !!requireProForSmart && !isPro(me);
 
@@ -116,6 +120,7 @@ export function useTimerChoices({ layout, allowedTimerTypes: rawAllowed, require
 	const offered = timerChoices({
 		device,
 		magnetAvailable,
+		magnetUnsupported,
 		cameraAvailable: !!cameraManifest,
 		watchAvailable: !!watchLink,
 		inRoom,
@@ -168,15 +173,18 @@ export function useTimerChoices({ layout, allowedTimerTypes: rawAllowed, require
 
 	const options: TimerChoiceOption[] = offered.map((key) => {
 		const engine = choiceEngineType(key);
+		const magnetNoSensor = key === 'magnet' && magnetUnsupported;
+		// No Pro dialog for a feature this phone cannot run.
 		const proGated =
-			(key === 'magnet' && !magnetAllowed) ||
+			(key === 'magnet' && !magnetAllowed && !magnetNoSensor) ||
 			(key === 'watch' && !watchAllowed) ||
 			(roomProGated && PRO_GATED_TIMER_TYPES.has(engine));
 		const notAllowed =
 			!!allowedTimerTypes && allowedTimerTypes.length > 0 && !allowedTimerTypes.includes(engine);
 		// 'manual' is a mode, not a timer_type, so it is never puzzle-restricted.
-		const unsupportedReason =
-			engine === 'manual'
+		const unsupportedReason = magnetNoSensor
+			? 'quick_controls.magnet_no_sensor'
+			: engine === 'manual'
 				? null
 				: timerTypeUnsupportedReason(engine as AllSettings['timer_type'], cubeType, scrambleSubset);
 		// A Pro lock in a room disables the row as before; the Magnet and Watch Pro locks stay
@@ -191,7 +199,7 @@ export function useTimerChoices({ layout, allowedTimerTypes: rawAllowed, require
 			proGated,
 			notAllowed,
 			unsupportedReason,
-			beta: key === 'magnet' || key === 'camera' || key === 'watch',
+			beta: key === 'camera',
 		};
 	});
 

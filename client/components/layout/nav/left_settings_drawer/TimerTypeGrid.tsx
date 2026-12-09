@@ -20,6 +20,7 @@ import {TimerChoice} from '../../../timer/helpers/timer_type_catalog';
 import {useSmartCubeStore} from '../../../../util/hooks/useSmartCubeStore';
 import {useTimerLinkConnected} from '../../../../util/timer_link_state';
 import {hapticImpact} from '../../../../util/native-plugins';
+import {toastInfo} from '../../../../util/toast';
 import block from '../../../../styles/bem';
 import './TimerTypeGrid.scss';
 
@@ -90,8 +91,18 @@ export default function TimerTypeGrid({
 		qiyitimer: qiyiConnected,
 	};
 
+	// A cell the puzzle or the phone rules out stays tappable to say why: a touch screen
+	// never shows the lock's title tooltip.
+	function explainsOnTap(opt: TimerChoiceOption): boolean {
+		return opt.disabled && !!opt.unsupportedReason && !opt.notAllowed;
+	}
+
 	function handleSelect(opt: TimerChoiceOption) {
 		hapticImpact('light');
+		if (explainsOnTap(opt)) {
+			toastInfo(t(opt.unsupportedReason));
+			return;
+		}
 		// A Pro-locked Magnet Timer is tappable: choose() opens the Pro dialog and the drawer
 		// stays where it is underneath it.
 		const applied = choose(opt.key);
@@ -160,10 +171,11 @@ export default function TimerTypeGrid({
 					type="button"
 					className={[
 						itemBlock('item', {active: opt.isActive}),
-						b('card', {disabled: opt.disabled}),
+						b('card', {disabled: opt.disabled, explain: explainsOnTap(opt)}),
 					].join(' ')}
 					onClick={() => handleSelect(opt)}
-					disabled={opt.disabled}
+					disabled={opt.disabled && !explainsOnTap(opt)}
+					aria-disabled={opt.disabled}
 				>
 					<div className={itemBlock('item-icon')}>
 						{opt.icon(ICON_SIZE, 'regular')}

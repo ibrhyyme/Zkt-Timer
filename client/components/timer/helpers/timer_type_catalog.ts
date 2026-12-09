@@ -69,6 +69,8 @@ export interface ChoiceListInput {
 	device: DeviceProfile;
 	/** The MagnetDetector probe succeeded (false while it runs, and on old binaries). */
 	magnetAvailable: boolean;
+	/** The plugin answered but the phone lacks the sensor: the tile stays, locked with the reason. */
+	magnetUnsupported?: boolean;
 	/** Allowed for this user and the brain manifest loaded (false while it loads). */
 	cameraAvailable?: boolean;
 	/** The WatchTimer plugin answered (iPhone app with the watch build; false while it runs). */
@@ -90,7 +92,7 @@ export interface ChoiceListInput {
  */
 export function timerChoices(input: ChoiceListInput): TimerChoice[] {
 	const list: TimerChoice[] = ['keyboard', 'smart', 'manual'];
-	if (magnetOfferedOnDevice(input.device) && input.magnetAvailable && !input.inRoom) {
+	if (magnetOfferedOnDevice(input.device) && (input.magnetAvailable || input.magnetUnsupported) && !input.inRoom) {
 		list.push('magnet');
 	}
 	// Only the iPhone app with the plugin, so it never pushes a desktop cell out. A ninth cell
