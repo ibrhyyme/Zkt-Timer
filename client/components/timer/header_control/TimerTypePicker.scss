@@ -9,7 +9,7 @@
 }
 
 .#{$namespace}-timer-type-picker {
-	// Magnet Timer is still in beta: a quiet outline, not a second Pro badge.
+	// Kamera Timer is still in beta: a quiet outline, not a second Pro badge.
 	&__beta {
 		@include zt-menu-tag;
 	}

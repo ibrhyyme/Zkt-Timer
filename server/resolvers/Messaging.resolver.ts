@@ -270,9 +270,13 @@ export class MessagingResolver {
 			throw new GraphQLError(ErrorCode.BAD_INPUT, 'Message is too long');
 		}
 
-		const rate = await checkRateLimit(`dm:send:${senderId}`, MESSAGE_RATE_MAX, MESSAGE_RATE_WINDOW);
-		if (!rate.allowed) {
-			throw new GraphQLError(ErrorCode.BAD_INPUT, 'Too many messages, slow down');
+		// The send cap guards members against spam; an admin sending the one-click offers
+		// down the regular solvers list goes past 20 a minute and must not be refused.
+		if (!isAdmin) {
+			const rate = await checkRateLimit(`dm:send:${senderId}`, MESSAGE_RATE_MAX, MESSAGE_RATE_WINDOW);
+			if (!rate.allowed) {
+				throw new GraphQLError(ErrorCode.BAD_INPUT, 'Too many messages, slow down');
+			}
 		}
 
 		// The same escalating cooldown as room chat: one counter per person, so moving a

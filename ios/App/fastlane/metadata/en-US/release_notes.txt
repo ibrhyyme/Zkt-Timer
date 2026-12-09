@@ -1,3 +1,1 @@
-Watch Timer, with Pro. Choose Watch Timer as your timer type and it opens on your Apple Watch by itself. Scramble, rest your hand on the table and wait for the watch to turn green. Lifting your hand starts the time; putting the cube down stops it, and the solve is saved on your phone.
-
-You can set how long the watch waits before turning green in Quick Settings.
+Fixed a bug where opening the app quickly could put the top bar under the clock and push the boxes at the bottom to the edge of the screen.

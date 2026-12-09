@@ -16,7 +16,11 @@ import {
 	BellSimple,
 	BellSimpleSlash,
 	Gif,
+	UserCircle,
 } from 'phosphor-react';
+import {useDispatch} from 'react-redux';
+import {openModal} from '../../actions/general';
+import ManageUser from '../admin/manage_user/ManageUser';
 import Header from '../layout/header/Header';
 import MobileNav from '../layout/nav/mobile_nav/MobileNav';
 import AvatarImage from '../common/avatar/avatar_image/AvatarImage';
@@ -201,6 +205,7 @@ function QuotedMessage({quote, mine}: {quote: any; mine: boolean}) {
 function MessagesPage() {
 	const {t} = useTranslation();
 	const me = useMe();
+	const dispatch = useDispatch();
 	const inbox = useInbox();
 	const requestCount = inbox.request_count;
 	const unreadTotal = inbox.unread_total;
@@ -1590,21 +1595,39 @@ function MessagesPage() {
 				    screen on the click instead of after the messages arrive. */}
 				<div className={b('thread-head')}>
 					<BackButton className={b('back')} to="/messages" />
-					{threadOther && (
-						<Link className={b('who')} to={`/user/${threadOther.username}`}>
-							<span className={b('thread-avatar')}>
-								<AvatarImage small user={threadOther} profile={threadOther?.profile} />
-								<PresenceDot small online={otherOnline} />
-							</span>
-							<span className={b('who-text')}>
-								<span className={b('who-line')}>
-									<span className={b('who-name')}>{threadOther.username}</span>
-									<AdminTag user={threadOther} />
+					{threadOther && (() => {
+						const who = (
+							<>
+								<span className={b('thread-avatar')}>
+									<AvatarImage small user={threadOther} profile={threadOther?.profile} />
+									<PresenceDot small online={otherOnline} />
 								</span>
-								{otherOnline && <span className={b('who-status')}>{t('social.online')}</span>}
-							</span>
-						</Link>
-					)}
+								<span className={b('who-text')}>
+									<span className={b('who-line')}>
+										<span className={b('who-name')}>{threadOther.username}</span>
+										<AdminTag user={threadOther} />
+									</span>
+									{otherOnline && <span className={b('who-status')}>{t('social.online')}</span>}
+								</span>
+							</>
+						);
+						// An admin answering the Easter egg replies grants Pro from here (owner,
+						// 2026-12-09), so the header opens user management; the profile moves
+						// into the menu.
+						return me?.admin ? (
+							<button
+								type="button"
+								className={b('who', {button: true})}
+								onClick={() => dispatch(openModal(<ManageUser userId={threadOther.id} />, {width: 1100}))}
+							>
+								{who}
+							</button>
+						) : (
+							<Link className={b('who')} to={`/user/${threadOther.username}`}>
+								{who}
+							</Link>
+						);
+					})()}
 					{/* Three actions do not fit side by side on a phone, so they live in one
 					    menu. Report sits first: it is the one you reach for in a hurry. */}
 					<div className={b('thread-menu')}>
@@ -1617,6 +1640,12 @@ function MessagesPage() {
 						/>
 						{menuOpen && (
 							<div className={b('thread-menu-panel')}>
+								{me?.admin && threadOther && (
+									<button type="button" onClick={() => {setMenuOpen(false); history.push(`/user/${threadOther.username}`);}}>
+										<UserCircle weight="bold" />
+										{t('common.view_profile')}
+									</button>
+								)}
 								<button type="button" onClick={() => {setMenuOpen(false); setReportOpen(true);}}>
 									<Flag weight="bold" />
 									{t('messages.report')}

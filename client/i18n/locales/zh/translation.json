@@ -3823,6 +3823,7 @@
     "wired_timer": "有线计时器",
     "virtual_phase_tracking": "自动阶段跟踪",
     "magnet_timer": "Magnet Timer",
+    "magnet_no_sensor": "此手机没有 Magnet Timer 可用的磁力传感器",
     "camera_timer": "摄像头计时器",
     "qiyi_wired": "QiYi 有线",
     "beta": "Beta",
@@ -4173,7 +4174,7 @@
     "magnet_inspection_waiting": "准备好后把魔方放回原位",
     "magnet_hold_stop_hint": "如果计时没有停止，请按住屏幕一秒",
     "magnet_moved_title": "抬起开始现在是 Magnet Timer",
-    "magnet_moved_body": "抬起魔方开始计时现在是一种独立的计时方式。需要 Pro，目前为测试版。",
+    "magnet_moved_body": "抬起魔方开始计时现在是一种独立的计时方式。需要 Pro。",
     "magnet_moved_where_drawer": "要使用它，请从左侧的凸起打开计时方式，选择 Magnet Timer。",
     "magnet_moved_where_list": "要使用它，请在计时方式列表中选择 Magnet Timer。",
     "magnet_unsupported": "此设备的传感器速度太慢",
@@ -5859,7 +5860,7 @@
       },
       "pro_granted": {
         "label": "Pro 已开通",
-        "text": "好了，你已获得 3 个月的 Pro，有效期至 {{date}}。期待你的反馈，好的坏的都可以，随时在这里告诉我。感谢你使用这个应用！"
+        "text": "好了，你已获得 3 个月的 Pro，有效期至 {{date}}。如果你能给这个应用写条评论、打个星，我会非常开心。感谢你使用这个应用！"
       }
     }
   },
@@ -6227,8 +6228,8 @@
       "gantimer": "GAN 的计时器，通过蓝牙连接。",
       "qiyitimer": "奇艺的计时器，通过蓝牙连接。",
       "qiyiwired": "奇艺的有线计时器。和 StackMat 一样从耳机口连接。",
-      "magnet": "拿起魔方开始计时，放回桌上停止计时，不用碰屏幕。需要磁力魔方和 iOS 或 Android 应用。Pro 功能，目前为测试版。",
-      "watch": "戴上 Apple Watch，把手放在桌上。抬手开始计时，放回桌上停止；手机像 StackMat 屏幕一样显示时间。需要 Apple Watch 和 iPhone 应用。Pro 功能，目前为测试版。"
+      "magnet": "拿起魔方开始计时，放回桌上停止计时，不用碰屏幕。需要磁力魔方和 iOS 或 Android 应用。Pro 功能。",
+      "watch": "戴上 Apple Watch，把手放在桌上。抬手开始计时，放回桌上停止；手机像 StackMat 屏幕一样显示时间。需要 Apple Watch 和 iPhone 应用。Pro 功能。"
     },
     "sections": {
       "getting-started": {
@@ -6328,7 +6329,7 @@
           "拿起魔方，计时立即开始。还原完把魔方放回桌上，计时停止。"
         ],
         "notes": [
-          "Magnet Timer 需要 Pro，目前仍是测试版。",
+          "Magnet Timer 需要 Pro。",
           "打开观察时间时，第一次拿起会开始观察。把魔方放回原处，准备好后再拿起，这时开始计时。+2 和 DNF 规则照常适用。",
           "还原结束后，从原处拿起魔方不会开始新的计时，魔方要先离开几秒钟。这样拿起魔方去打乱就不会误触计时。屏幕上显示「拿起魔方打乱，然后放回」时，照做即可。",
           "使用 Magnet Timer 时，碰屏幕既不会开始也不会停止计时，所以放魔方或拿魔方时手碰到屏幕也没关系。想放弃观察，在屏幕上向上滑动。如果放下魔方后计时没有停止，请按住屏幕一秒；时间停在你按下的那一刻。",

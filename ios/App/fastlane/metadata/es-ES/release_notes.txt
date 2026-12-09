@@ -1,3 +1,1 @@
-Watch Timer, con Pro. Elige Watch Timer como tipo de timer y se abre solo en tu Apple Watch. Mezcla, apoya la mano en la mesa y espera a que el reloj se ponga verde. Al levantar la mano empieza el tiempo; al dejar el cubo en la mesa se detiene y la resolución se guarda en tu teléfono.
-
-En Ajustes Rápidos puedes elegir cuánto tarda el reloj en ponerse verde.
+Corregido un error por el que, al abrir la app rápido, la barra superior podía quedar debajo de la hora y los recuadros de abajo pegados al borde de la pantalla.

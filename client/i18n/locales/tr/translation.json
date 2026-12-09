@@ -3838,6 +3838,7 @@
     "wired_timer": "Kablolu Timer",
     "virtual_phase_tracking": "Otomatik faz takibi",
     "magnet_timer": "Magnet Timer",
+    "magnet_no_sensor": "Bu telefonda Magnet Timer için uygun manyetik sensör yok",
     "camera_timer": "Kamera Timer",
     "qiyi_wired": "QiYi Kablolu",
     "beta": "Beta",
@@ -4188,7 +4189,7 @@
     "magnet_inspection_waiting": "Hazır olunca küpü yerine koy",
     "magnet_hold_stop_hint": "Süre durmazsa ekrana bir saniye basılı tut",
     "magnet_moved_title": "Kaldırınca Başlat artık Magnet Timer",
-    "magnet_moved_body": "Küpü kaldırarak süre başlatma artık ayrı bir timer türü. Pro üyelik gerekir ve şu an beta aşamasında.",
+    "magnet_moved_body": "Küpü kaldırarak süre başlatma artık ayrı bir timer türü. Pro üyelik gerekir.",
     "magnet_moved_where_drawer": "Kullanmak için soldaki çentikten timer türlerini aç ve Magnet Timer'ı seç.",
     "magnet_moved_where_list": "Kullanmak için timer türü listesinden Magnet Timer'ı seç.",
     "magnet_unsupported": "Bu cihazın sensörü yeterince hızlı değil",
@@ -5874,7 +5875,7 @@
       },
       "pro_granted": {
         "label": "Pro verildi",
-        "text": "Tamamdır, {{date}} tarihine kadar 3 aylık Pro'n tanımlandı. İyi ya da kötü, geri dönüşlerini bekliyorum, buradan istediğin zaman yazabilirsin. Uygulamayı kullandığın için teşekkürler!"
+        "text": "Tamamdır, {{date}} tarihine kadar 3 aylık Pro'n tanımlandı. Bu uygulamaya yorum yapıp yıldız atarsan çok sevinirim. Uygulamayı kullandığın için teşekkürler!"
       }
     }
   },
@@ -6242,8 +6243,8 @@
       "gantimer": "GAN'ın Bluetooth ile bağlanan timer'ı.",
       "qiyitimer": "QiYi'nin Bluetooth ile bağlanan timer'ı.",
       "qiyiwired": "QiYi'nin kablolu timer'ı. StackMat gibi kulaklık girişinden bağlanır.",
-      "magnet": "Küpü kaldırınca süre başlar, masaya bırakınca durur, ekrana dokunman gerekmez. Mıknatıslı bir küp ve iOS ya da Android uygulaması gerekir. Pro üyelere açık, şu an beta aşamasında.",
-      "watch": "Apple Watch'ı tak, elini masaya koy. Elini kaldırınca süre başlar, masaya geri koyunca durur; telefon süreyi StackMat ekranı gibi gösterir. Apple Watch ve iPhone uygulaması gerekir. Pro üyelere açık, şu an beta aşamasında."
+      "magnet": "Küpü kaldırınca süre başlar, masaya bırakınca durur, ekrana dokunman gerekmez. Mıknatıslı bir küp ve iOS ya da Android uygulaması gerekir. Pro üyelere açık.",
+      "watch": "Apple Watch'ı tak, elini masaya koy. Elini kaldırınca süre başlar, masaya geri koyunca durur; telefon süreyi StackMat ekranı gibi gösterir. Apple Watch ve iPhone uygulaması gerekir. Pro üyelere açık."
     },
     "sections": {
       "getting-started": {
@@ -6343,7 +6344,7 @@
           "Küpü kaldır, süre o anda başlar. Bitirince küpü masaya bırak, süre durur."
         ],
         "notes": [
-          "Magnet Timer Pro üyelik gerektirir ve hâlâ beta aşamasındadır.",
+          "Magnet Timer Pro üyelik gerektirir.",
           "Inspection açıksa ilk kaldırış inspection'ı başlatır. Küpü yerine koy ve hazır olunca yeniden kaldır, süre o anda başlar. +2 ve DNF kuralları her zamanki gibi uygulanır.",
           "Çözüm bittikten sonra küpü yerinden kaldırmak yeni bir süre başlatmaz, küp önce birkaç saniye uzakta kalmalı. Böylece küpü karıştırmak için aldığında süre yanlışlıkla başlamaz. Ekranda \"Küpü al, karıştır, sonra tekrar koy\" yazıyorsa küpü karıştırıp yeniden yerine koy.",
           "Magnet Timer'da ekrana dokunmak süreyi başlatmaz ve durdurmaz, küpü koyarken ya da alırken elinin ekrana değmesi sorun olmaz. Inspection'dan vazgeçmek için ekranda parmağını yukarı kaydır. Küpü bıraktığın halde süre durmazsa ekrana bir saniye basılı tut, süre bastığın anda durur.",

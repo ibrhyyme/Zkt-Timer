@@ -310,6 +310,16 @@
 		min-width: 0;
 		color: rgb(var(--text-color));
 		text-decoration: none;
+
+		// The admin's header is a button (opens user management), drawn like the link.
+		&--button {
+			padding: 0;
+			border: 0;
+			background: none;
+			font: inherit;
+			text-align: left;
+			cursor: pointer;
+		}
 	}
 
 	&__who-text {

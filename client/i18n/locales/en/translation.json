@@ -3856,6 +3856,7 @@
     "wired_timer": "Wired Timer",
     "virtual_phase_tracking": "Automatic phase tracking",
     "magnet_timer": "Magnet Timer",
+    "magnet_no_sensor": "This phone has no magnetic sensor Magnet Timer can use",
     "camera_timer": "Camera Timer",
     "qiyi_wired": "QiYi Wired",
     "beta": "Beta",
@@ -4206,7 +4207,7 @@
     "magnet_inspection_waiting": "Put the cube back when you're ready",
     "magnet_hold_stop_hint": "If the timer doesn't stop, press and hold the screen for a second",
     "magnet_moved_title": "Lift to start is now Magnet Timer",
-    "magnet_moved_body": "Starting the timer by lifting the cube is now its own timer type. It needs Pro and is in beta.",
+    "magnet_moved_body": "Starting the timer by lifting the cube is now its own timer type. It needs Pro.",
     "magnet_moved_where_drawer": "To use it, open the timer types from the left notch and choose Magnet Timer.",
     "magnet_moved_where_list": "To use it, choose Magnet Timer in the timer type list.",
     "magnet_unsupported": "This device's sensor is too slow",
@@ -5894,7 +5895,7 @@
       },
       "pro_granted": {
         "label": "Pro granted",
-        "text": "Done, you have Pro for 3 months, until {{date}}. I'm looking forward to your feedback, good or bad, so tell me here anytime. Thanks for using the app!"
+        "text": "Done, you have Pro for 3 months, until {{date}}. I'd be really happy if you left the app a review and a star rating. Thanks for using the app!"
       }
     }
   },
@@ -6262,8 +6263,8 @@
       "gantimer": "GAN's timer, connected over Bluetooth.",
       "qiyitimer": "QiYi's timer, connected over Bluetooth.",
       "qiyiwired": "QiYi's wired timer. Connects through the headphone jack like a StackMat.",
-      "magnet": "The timer starts when you lift the cube and stops when you put it down on the table, without touching the screen. Needs a magnetic cube and the iOS or Android app. Pro, currently in beta.",
-      "watch": "Wear your Apple Watch and rest your hand on the table. The time starts when you lift your hand and stops when you put it back; the phone shows it like a StackMat display. Needs an Apple Watch and the iPhone app. Pro, currently in beta."
+      "magnet": "The timer starts when you lift the cube and stops when you put it down on the table, without touching the screen. Needs a magnetic cube and the iOS or Android app. Pro.",
+      "watch": "Wear your Apple Watch and rest your hand on the table. The time starts when you lift your hand and stops when you put it back; the phone shows it like a StackMat display. Needs an Apple Watch and the iPhone app. Pro."
     },
     "sections": {
       "getting-started": {
@@ -6363,7 +6364,7 @@
           "Lift the cube and the timer starts at that moment. When you finish, put the cube down on the table and the timer stops."
         ],
         "notes": [
-          "Magnet Timer needs Pro and is still in beta.",
+          "Magnet Timer needs Pro.",
           "With inspection on, the first lift starts inspection. Put the cube back and lift it again when you are ready; the timer starts at that moment. +2 and DNF apply as usual.",
           "After a solve, lifting the cube from its spot does not start a new one; the cube has to be away for a few seconds first. That way picking the cube up to scramble it never starts the timer by accident. If the screen says \"Pick up the cube, scramble it, then put it back\", do exactly that.",
           "With Magnet Timer, touching the screen neither starts nor stops the timer, so it is fine if your hand brushes the screen while you place or grab the cube. To abandon an inspection, swipe up on the screen. If the timer does not stop when you put the cube down, press and hold the screen for a second; the time stops at the moment you pressed.",

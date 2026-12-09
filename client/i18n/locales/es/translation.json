@@ -3856,6 +3856,7 @@
     "wired_timer": "Temporizador con cable",
     "virtual_phase_tracking": "Seguimiento automático de fases",
     "magnet_timer": "Magnet Timer",
+    "magnet_no_sensor": "Este teléfono no tiene un sensor magnético compatible con Magnet Timer",
     "camera_timer": "Temporizador con cámara",
     "qiyi_wired": "QiYi con cable",
     "beta": "Beta",
@@ -4206,7 +4207,7 @@
     "magnet_inspection_waiting": "Vuelve a poner el cubo cuando estés listo",
     "magnet_hold_stop_hint": "Si el tiempo no se detiene, mantén pulsada la pantalla un segundo",
     "magnet_moved_title": "Levantar para iniciar ahora es Magnet Timer",
-    "magnet_moved_body": "Iniciar el tiempo al levantar el cubo ahora es un tipo de cronómetro propio. Requiere Pro y está en beta.",
+    "magnet_moved_body": "Iniciar el tiempo al levantar el cubo ahora es un tipo de cronómetro propio. Requiere Pro.",
     "magnet_moved_where_drawer": "Para usarlo, abre los tipos de cronómetro desde la muesca izquierda y elige Magnet Timer.",
     "magnet_moved_where_list": "Para usarlo, elige Magnet Timer en la lista de tipos de cronómetro.",
     "magnet_unsupported": "El sensor de este dispositivo es demasiado lento",
@@ -5895,7 +5896,7 @@
       },
       "pro_granted": {
         "label": "Pro activado",
-        "text": "Listo, tienes Pro durante 3 meses, hasta el {{date}}. Espero tus comentarios, buenos o malos, así que escríbeme aquí cuando quieras. ¡Gracias por usar la app!"
+        "text": "Listo, tienes Pro durante 3 meses, hasta el {{date}}. Me alegraría mucho que dejaras una reseña y una valoración con estrellas a la app. ¡Gracias por usar la app!"
       }
     }
   },
@@ -6263,8 +6264,8 @@
       "gantimer": "El cronómetro de GAN, conectado por Bluetooth.",
       "qiyitimer": "El cronómetro de QiYi, conectado por Bluetooth.",
       "qiyiwired": "El cronómetro con cable de QiYi. Se conecta por el jack de auriculares, como un StackMat.",
-      "magnet": "El cronómetro arranca al levantar el cubo y se para al dejarlo sobre la mesa, sin tocar la pantalla. Necesita un cubo magnético y la app para iOS o Android. Pro, ahora en beta.",
-      "watch": "Ponte el Apple Watch y apoya la mano en la mesa. El tiempo empieza al levantar la mano y se detiene al volver a apoyarla; el teléfono lo muestra como la pantalla de un StackMat. Necesita un Apple Watch y la app para iPhone. Pro, ahora en beta."
+      "magnet": "El cronómetro arranca al levantar el cubo y se para al dejarlo sobre la mesa, sin tocar la pantalla. Necesita un cubo magnético y la app para iOS o Android. Pro.",
+      "watch": "Ponte el Apple Watch y apoya la mano en la mesa. El tiempo empieza al levantar la mano y se detiene al volver a apoyarla; el teléfono lo muestra como la pantalla de un StackMat. Necesita un Apple Watch y la app para iPhone. Pro."
     },
     "sections": {
       "getting-started": {
@@ -6364,7 +6365,7 @@
           "Levanta el cubo y el cronómetro arranca en ese momento. Al terminar, deja el cubo sobre la mesa y el cronómetro se para."
         ],
         "notes": [
-          "Magnet Timer requiere Pro y todavía está en beta.",
+          "Magnet Timer requiere Pro.",
           "Con la inspección activada, el primer levantamiento inicia la inspección. Vuelve a poner el cubo en su sitio y levántalo de nuevo cuando estés listo; el tiempo empieza en ese momento. El +2 y el DNF se aplican como siempre.",
           "Después de un resuelve, levantar el cubo de su sitio no inicia uno nuevo; antes el cubo tiene que estar lejos unos segundos. Así, coger el cubo para mezclarlo nunca arranca el cronómetro por error. Si la pantalla dice \"Toma el cubo, mézclalo y vuelve a ponerlo\", haz justo eso.",
           "Con Magnet Timer, tocar la pantalla no inicia ni para el cronómetro, así que no pasa nada si rozas la pantalla al colocar o coger el cubo. Para abandonar una inspección, desliza el dedo hacia arriba en la pantalla. Si el cronómetro no se detiene al dejar el cubo, mantén pulsada la pantalla un segundo; el tiempo se detiene en el momento en que pulsaste.",

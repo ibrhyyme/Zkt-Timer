@@ -1,3 +1,1 @@
-Watch Timer, Pro ile. Timer türünde Watch Timer'ı seçince Apple Watch'ta kendiliğinden açılır. Karıştırıp elini masaya koyarsın, saat yeşile dönünce hazırsın. Elini kaldırınca süre başlar, küpü masaya bırakınca durur ve çözüm telefona kaydedilir.
-
-Saatin kaç saniyede yeşile döneceğini Hızlı Ayarlar'dan seçebilirsin.
+Uygulama hızlı açıldığında üst barın saatin altına girdiği, alttaki kutuların da ekranın dibine kaydığı hata düzeltildi.
