@@ -10,8 +10,11 @@ import './AdminTemplates.scss';
 const b = block('admin-templates');
 
 /** Keys under admin_templates.items in the translation files, in menu order. */
-const TEMPLATE_KEYS = ['thanks', 'feedback', 'fixed', 'new_feature', 'review', 'record', 'pro_gift'] as const;
+const TEMPLATE_KEYS = ['thanks', 'feedback', 'fixed', 'new_feature', 'review', 'record', 'pro_gift', 'pro_granted'] as const;
 const LANGUAGES = ['tr', 'en', 'es', 'ru', 'zh'] as const;
+const DATE_LOCALES: Record<string, string> = {tr: 'tr-TR', en: 'en-GB', es: 'es-ES', ru: 'ru-RU', zh: 'zh-CN'};
+/** The owner hands out Pro gifts for 3 months; pro_granted states the end date. */
+const PRO_GIFT_MONTHS = 3;
 
 interface Props {
 	/** Fills {{username}} in the template. */
@@ -42,6 +45,9 @@ export default function AdminTemplates({username, recipient, onPick, compact}: P
 	const tl = i18n.getFixedT(lang);
 	// The offer says "you are not Pro yet", so it would be wrong to anyone who is.
 	const keys = TEMPLATE_KEYS.filter((key) => key !== 'pro_gift' || !isPro(recipient));
+	const giftEnd = new Date();
+	giftEnd.setMonth(giftEnd.getMonth() + PRO_GIFT_MONTHS);
+	const date = giftEnd.toLocaleDateString(DATE_LOCALES[lang], {day: 'numeric', month: 'long', year: 'numeric'});
 
 	return (
 		<>
@@ -92,7 +98,7 @@ export default function AdminTemplates({username, recipient, onPick, compact}: P
 					</div>
 					<div className={b('list')}>
 						{keys.map((key) => {
-							const text = tl(`admin_templates.items.${key}.text`, {username}) as string;
+							const text = tl(`admin_templates.items.${key}.text`, {username, date}) as string;
 							return (
 								<button
 									key={key}

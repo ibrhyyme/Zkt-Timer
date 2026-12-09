@@ -22,6 +22,13 @@ const PAD_TOP = 140;
 const PAD_BOTTOM = 120;
 const CONTENT_W = PB_CARD_WIDTH - PAD_X * 2;
 const MONO = PB_CARD_FONT_FAMILY.mono;
+/** The scramble picture's largest box; it shrinks to the room left, and below the least it goes. */
+const PICTURE_MAX_W = 600;
+const PICTURE_MAX_H = 420;
+const PICTURE_MIN_H = 200;
+const PICTURE_GAP = 36;
+const BRAND = 'ZKT TIMER';
+const LOGO_SIZE = 64;
 
 export interface PbCardData {
 	kind: 'single' | 'average';
@@ -66,6 +73,10 @@ export interface PbCardLook {
 	/** The scene, photo or video frame; null draws the plain colour. */
 	backgroundImage: CanvasImageSource | null;
 	avatar: CanvasImageSource | null;
+	/** A single's scramble as a picture (2D net or 3D cube); null: none. */
+	scrambleImage: CanvasImageSource | null;
+	/** The ZKT logo beside the name in the corner; null draws the name alone. */
+	logo: CanvasImageSource | null;
 }
 
 function sourceSize(source: CanvasImageSource): [number, number] {
@@ -174,7 +185,9 @@ export function drawPbCard(ctx: CanvasRenderingContext2D, data: PbCardData, look
 	const ruleGap = 48;
 	const LABEL_H = 24;
 	const parts = data.kind === 'average' ? data.parts || [] : [];
-	const showSingleScramble = data.kind === 'single' && look.showScramble && !!data.scramble;
+	const showSingleText = data.kind === 'single' && look.showScramble && !!data.scramble;
+	const picture = data.kind === 'single' ? look.scrambleImage : null;
+	const showSingle = showSingleText || !!picture;
 	const showList = parts.length > 0 && look.showScramble && parts.some((p) => p.scramble);
 	const showRows = parts.length > 0 && !showList;
 
@@ -185,20 +198,39 @@ export function drawPbCard(ctx: CanvasRenderingContext2D, data: PbCardData, look
 		let truncated = false;
 		let drawDetail: (top: number) => void = () => {};
 
-		if (showSingleScramble) {
-			const scramble = data.scramble.replace(/\s+/g, ' ').trim();
+		if (showSingle) {
 			let lines: string[] = [];
 			let size = 34;
-			for (size of [34, 28, 22]) {
-				ctx.font = `500 ${size}px ${MONO}`;
-				lines = wrapWords((t) => ctx.measureText(t).width, scramble, CONTENT_W);
-				if (lines.length <= 7) break;
+			if (showSingleText) {
+				const scramble = data.scramble.replace(/\s+/g, ' ').trim();
+				for (size of [34, 28, 22]) {
+					ctx.font = `500 ${size}px ${MONO}`;
+					lines = wrapWords((t) => ctx.measureText(t).width, scramble, CONTENT_W);
+					if (lines.length <= 7) break;
+				}
+				if (lines.length > 9) {
+					lines = lines.slice(0, 9);
+					lines[8] = `${lines[8]} …`;
+				}
 			}
-			if (lines.length > 9) {
-				lines = lines.slice(0, 9);
-				lines[8] = `${lines[8]} …`;
+			const textEnd = LABEL_H + 14 + lines.length * size * 1.5;
+			// The picture under the text, as large as its box and the room allow; with too little
+			// room the phases give way first (truncated), then the picture.
+			let picW = 0;
+			let picH = 0;
+			const picGap = lines.length ? PICTURE_GAP : 10;
+			if (picture) {
+				const [pw, ph] = sourceSize(picture);
+				if (pw && ph) {
+					picH = Math.min(PICTURE_MAX_H, (PICTURE_MAX_W * ph) / pw, detailRoom - textEnd - picGap);
+					if (picH < PICTURE_MIN_H) {
+						truncated = true;
+						picH = 0;
+					}
+					picW = (picH * pw) / ph;
+				}
 			}
-			detailH = LABEL_H + 14 + lines.length * size * 1.5;
+			detailH = textEnd + (picH ? picGap + picH : 0);
 			drawDetail = (top) => {
 				let y = top + LABEL_H + 14;
 				ctx.fillStyle = hexToRgba(text, 0.86);
@@ -206,6 +238,10 @@ export function drawPbCard(ctx: CanvasRenderingContext2D, data: PbCardData, look
 				for (const line of lines) {
 					y += size * 1.5;
 					ctx.fillText(line, PAD_X, y - size * 0.4);
+				}
+				if (picH) {
+					ctx.imageSmoothingQuality = 'high';
+					ctx.drawImage(picture, PAD_X, top + textEnd + picGap, picW, picH);
 				}
 			};
 		} else if (showList) {
@@ -378,7 +414,7 @@ export function drawPbCard(ctx: CanvasRenderingContext2D, data: PbCardData, look
 		ctx.fillStyle = muted;
 		ctx.font = `600 24px ${MONO}`;
 		setSpacing(ctx, 0.12, 24);
-		ctx.fillText(showSingleScramble ? data.labels.scramble : data.labels.solves, PAD_X, y + 20);
+		ctx.fillText(showSingle ? data.labels.scramble : data.labels.solves, PAD_X, y + 20);
 		setSpacing(ctx, 0, 0);
 		detail.draw(y);
 	}
@@ -409,10 +445,13 @@ export function drawPbCard(ctx: CanvasRenderingContext2D, data: PbCardData, look
 		x += 88 + 24;
 	}
 
-	const brandFont = `700 34px ${MONO}`;
+	// The corner: the logo and the name (owner, 2026-12-09), in the card's own face.
+	const brandFont = `${bold} 34px ${family}`;
 	ctx.font = brandFont;
-	const brand = 'zktimer.app';
-	const brandW = ctx.measureText(brand).width;
+	setSpacing(ctx, 0.08, 34);
+	const brandTextW = ctx.measureText(BRAND).width;
+	setSpacing(ctx, 0, 0);
+	const brandW = brandTextW + (look.logo ? LOGO_SIZE + 16 : 0);
 	const nameMaxW = PB_CARD_WIDTH - PAD_X - brandW - 32 - x;
 
 	const showName = look.showName && !!data.username;
@@ -433,10 +472,16 @@ export function drawPbCard(ctx: CanvasRenderingContext2D, data: PbCardData, look
 		ctx.fillText(data.date, x, rowMid + 11);
 	}
 
-	ctx.fillStyle = hexToRgba(text, 0.86);
+	ctx.fillStyle = hexToRgba(text, 0.92);
 	ctx.font = brandFont;
+	setSpacing(ctx, 0.08, 34);
 	ctx.textAlign = 'right';
-	ctx.fillText(brand, PB_CARD_WIDTH - PAD_X, rowMid + 12);
+	ctx.fillText(BRAND, PB_CARD_WIDTH - PAD_X, rowMid + 12);
+	setSpacing(ctx, 0, 0);
+	if (look.logo) {
+		ctx.imageSmoothingQuality = 'high';
+		ctx.drawImage(look.logo, PB_CARD_WIDTH - PAD_X - brandW, rowMid - LOGO_SIZE / 2, LOGO_SIZE, LOGO_SIZE);
+	}
 
 	ctx.restore();
 }

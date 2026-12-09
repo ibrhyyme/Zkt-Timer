@@ -22,6 +22,7 @@ describe('normalizePbCardStyle', () => {
 				bgColor: '#000000',
 				showScramble: false,
 				showName: true,
+				scrambleView: '3d',
 			})
 		).toEqual({
 			background: 'preset',
@@ -32,6 +33,7 @@ describe('normalizePbCardStyle', () => {
 			bgColor: '#000000',
 			showScramble: false,
 			showName: true,
+			scrambleView: '3d',
 		});
 	});
 
@@ -44,6 +46,7 @@ describe('normalizePbCardStyle', () => {
 				textColor: 'red',
 				accentColor: '#12345',
 				showDate: 'yes',
+				scrambleView: '4d',
 			})
 		).toEqual({});
 		expect(normalizePbCardStyle(null)).toEqual({});

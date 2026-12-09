@@ -301,7 +301,10 @@ export default function CuberCardCanvas({user, integration, records, zktProfile}
 				</div>
 			)}
 
-			<div className={b('watermark')}>zktimer.app</div>
+			<div className={b('watermark')}>
+				<img src={resourceUri('/images/zkt-logo.png')} alt="" className={b('watermark-logo')} />
+				ZKT TIMER
+			</div>
 		</div>
 	);
 }

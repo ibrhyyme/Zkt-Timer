@@ -2198,6 +2198,10 @@
     "show_stats": "步数和 TPS",
     "show_phases": "阶段",
     "show_phase_details": "各阶段步数和情况",
+    "scramble_view": "打乱图",
+    "scramble_view_none": "无",
+    "scramble_view_2d": "2D",
+    "scramble_view_3d": "3D",
     "card_record": "新 PB",
     "card_scramble": "打乱",
     "card_solves": "还原",
@@ -5831,7 +5835,11 @@
       },
       "pro_gift": {
         "label": "赠送 Pro",
-        "text": "你好 {{username}}，我看到你在 ZKT Timer 上花了很多时间。你还不是 Pro 用户；如果你愿意，我想送你一份 Pro 订阅，让你更好地体验 ZKT Timer。"
+        "text": "你好 {{username}}，我注意到你几乎每天都在 ZKT Timer 上练习。作为感谢，如果你愿意，我想送你 3 个月的 Pro。"
+      },
+      "pro_granted": {
+        "label": "Pro 已开通",
+        "text": "好了，你已获得 3 个月的 Pro，有效期至 {{date}}。期待你的反馈，好的坏的都可以，随时在这里告诉我。感谢你使用这个应用！"
       }
     }
   },

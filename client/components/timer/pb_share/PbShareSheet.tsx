@@ -40,14 +40,25 @@ import {
 	PB_CARD_TEXT_SWATCHES,
 	PbCardBackground,
 	PbCardFont,
+	PbCardScrambleView,
 	PbCardStyle,
 	PbCardTemplates,
+	PB_CARD_SCRAMBLE_VIEWS,
 	resolveCardBackground,
 	resolveCardPreset,
 	rgbToHex,
 } from '../../../lib/pb_share/card_style';
 import { drawPbCard, PB_CARD_HEIGHT, PB_CARD_WIDTH, PbCardData } from '../../../lib/pb_share/render_card';
-import { loadCardFonts, loadCardImage, loadVideoFrame, renderPresetForCard } from '../../../lib/pb_share/card_assets';
+import {
+	loadCardFonts,
+	loadCardImage,
+	loadVideoFrame,
+	renderPresetForCard,
+	renderScramblePicture,
+} from '../../../lib/pb_share/card_assets';
+import { nxnSizeOfCubeType } from '../../modules/scramble/ScrambleVisual';
+import type { PuzzleSize } from '../smart_cube/cube_view/render/cube_model';
+import { useCubePalette } from '../../../util/cube_colors/useCubePalette';
 import './PbShareSheet.scss';
 
 const b = block('pb-share');
@@ -203,12 +214,24 @@ export default function PbShareSheet({ sources }: Props) {
 	const showPhases = style.showPhases !== false && facts.phases.length > 0;
 	const showPhaseDetails = showPhases && style.showPhaseDetails === true;
 
+	const firstSolve = source?.solves?.[0];
+	const displayId = firstSolve
+		? firstSolve.cube_type === 'wca' && firstSolve.scramble_subset
+			? firstSolve.scramble_subset
+			: firstSolve.cube_type
+		: '';
+
+	// A single's scramble as a picture: 2x2 to 7x7, the ones drawn both flat and in 3D.
+	const pictureScramble = source?.kind === 'single' ? firstSolve?.scramble || '' : '';
+	const pictureSize = pictureScramble ? nxnSizeOfCubeType(displayId) : 0;
+	const scrambleView: PbCardScrambleView = style.scrambleView || '2d';
+	const cubePalette = useCubePalette();
+
 	const data: PbCardData | null = useMemo(() => {
 		const solves = source?.solves;
 		if (!solves?.length) return null;
 		const lang = i18n.language;
 		const first = solves[0];
-		const displayId = first.cube_type === 'wca' && first.scramble_subset ? first.scramble_subset : first.cube_type;
 		const puzzle = getCubeTypeInfoById(displayId)?.name || displayId;
 		const endedAt = Math.max(...solves.map((s) => Number(s.ended_at) || 0));
 		const date = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric' }).format(
@@ -270,7 +293,7 @@ export default function PbShareSheet({ sources }: Props) {
 			time: first.dnf ? 'DNF' : getTimeString(first.time) + (first.plus_two ? '+' : ''),
 			scramble: first.scramble || undefined,
 		};
-	}, [source, facts, showCube, showStats, showPhases, showPhaseDetails, me?.username, i18n.language]);
+	}, [source, displayId, facts, showCube, showStats, showPhases, showPhaseDetails, me?.username, i18n.language]);
 
 	// Pictures behind the card, loaded when the choice needs them.
 	useEffect(() => {
@@ -300,6 +323,26 @@ export default function PbShareSheet({ sources }: Props) {
 		};
 	}, [avatarPath]);
 
+	// Kept with what it shows, so a picture still drawing never stands in for another choice.
+	const pictureKey = pictureSize && scrambleView !== 'none' ? `${scrambleView}|${pictureSize}|${pictureScramble}|${cubePalette.nxn.join(',')}|${cubePalette.outline}` : '';
+	const [scramblePicture, setScramblePicture] = useState<{ key: string; image: CanvasImageSource | null }>({ key: '', image: null });
+	useEffect(() => {
+		if (!pictureKey) return undefined;
+		let cancelled = false;
+		renderScramblePicture(
+			scrambleView as '2d' | '3d',
+			pictureSize as PuzzleSize,
+			pictureScramble,
+			cubePalette.nxn,
+			cubePalette.outline
+		).then((image) => {
+			if (!cancelled) setScramblePicture({ key: pictureKey, image });
+		});
+		return () => {
+			cancelled = true;
+		};
+	}, [pictureKey]);
+
 	useEffect(() => {
 		let cancelled = false;
 		loadCardFonts(font).then(() => {
@@ -325,6 +368,21 @@ export default function PbShareSheet({ sources }: Props) {
 	const showName = style.showName !== false;
 	const showDate = style.showDate !== false;
 
+	// The logo the site shows on a ground of that lightness: the bright one under light text.
+	const logoPath = isLightRgb(hexToRgbTriplet(textColor)) ? '/public/images/zkt-logo.png' : '/public/images/zkt-logo-white.png';
+	const [logo, setLogo] = useState<{ path: string; image: CanvasImageSource | null }>({ path: '', image: null });
+	useEffect(() => {
+		let cancelled = false;
+		loadCardImage(logoPath).then((image) => {
+			if (!cancelled) setLogo({ path: logoPath, image });
+		});
+		return () => {
+			cancelled = true;
+		};
+	}, [logoPath]);
+	const logoImage = logo.path === logoPath ? logo.image : null;
+	const scrambleImage = pictureKey && scramblePicture.key === pictureKey ? scramblePicture.image : null;
+
 	useEffect(() => {
 		const canvas = canvasRef.current;
 		const ctx = canvas?.getContext('2d');
@@ -340,8 +398,10 @@ export default function PbShareSheet({ sources }: Props) {
 			background,
 			backgroundImage: assets.background,
 			avatar: assets.avatar,
+			scrambleImage,
+			logo: logoImage,
 		});
-	}, [data, font, bgColor, textColor, accentColor, showScramble, showName, showDate, background, assets, fontsReady]);
+	}, [data, font, bgColor, textColor, accentColor, showScramble, showName, showDate, background, assets, fontsReady, scrambleImage, logoImage]);
 
 	function update(patch: Partial<PbCardStyle>) {
 		setDraft((prev) => {
@@ -523,6 +583,18 @@ export default function PbShareSheet({ sources }: Props) {
 						swatches={PB_CARD_ACCENT_SWATCHES}
 						onChange={(hex) => update({ accentColor: hex })}
 					/>
+
+					{pictureSize > 0 && (
+						<div className={b('group')}>
+							<div className={b('label')}>{t('pb_share.scramble_view')}</div>
+							<ChoiceGroup<PbCardScrambleView>
+								label={t('pb_share.scramble_view')}
+								value={scrambleView}
+								onChange={(value) => update({ scrambleView: value })}
+								options={PB_CARD_SCRAMBLE_VIEWS.map((id) => ({ value: id, label: t(`pb_share.scramble_view_${id}`) }))}
+							/>
+						</div>
+					)}
 
 					<div className={b('group')}>
 						<div className={b('label')}>{t('pb_share.show')}</div>

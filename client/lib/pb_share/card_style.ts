@@ -12,6 +12,7 @@ import { getTrimCount } from '../../db/solves/stats/solves/average/window_math';
 
 export type PbCardBackground = 'theme' | 'preset' | 'photo';
 export type PbCardFont = 'archivo' | 'mono' | 'serif' | 'round';
+export type PbCardScrambleView = 'none' | '2d' | '3d';
 
 export interface PbCardStyle {
 	/** Unset: what the timer shows (a ready-made scene, else the upload, else the theme). */
@@ -27,6 +28,11 @@ export interface PbCardStyle {
 	font?: PbCardFont;
 	/** A single's scramble. Unset: shown. */
 	showScramble?: boolean;
+	/**
+	 * A single's scramble as a picture, a 2D net or the 3D cube, for 2x2 to 7x7 (owner,
+	 * 2026-12-09: the user picks, 2D by default). Unset: 2D.
+	 */
+	scrambleView?: PbCardScrambleView;
 	/** Each solve's scramble under an average (owner, 2026-12-06: for those who want them). Unset: hidden. */
 	showAvgScrambles?: boolean;
 	showName?: boolean;
@@ -42,6 +48,7 @@ export interface PbCardStyle {
 }
 
 export const PB_CARD_FONTS: PbCardFont[] = ['archivo', 'mono', 'serif', 'round'];
+export const PB_CARD_SCRAMBLE_VIEWS: PbCardScrambleView[] = ['none', '2d', '3d'];
 
 /** Canvas font-family stacks; the files are self-hosted (styles/fonts.scss, fonts-google.scss). */
 export const PB_CARD_FONT_FAMILY: Record<PbCardFont, string> = {
@@ -81,6 +88,7 @@ export function normalizePbCardStyle(raw: unknown): PbCardStyle {
 	if (r.background === 'theme' || r.background === 'preset' || r.background === 'photo') style.background = r.background;
 	if (isPresetBackgroundId(r.preset)) style.preset = r.preset;
 	if (PB_CARD_FONTS.includes(r.font as PbCardFont)) style.font = r.font as PbCardFont;
+	if (PB_CARD_SCRAMBLE_VIEWS.includes(r.scrambleView as PbCardScrambleView)) style.scrambleView = r.scrambleView as PbCardScrambleView;
 	const bgColor = hexOrUndefined(r.bgColor);
 	const textColor = hexOrUndefined(r.textColor);
 	const accentColor = hexOrUndefined(r.accentColor);

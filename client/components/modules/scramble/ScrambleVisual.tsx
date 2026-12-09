@@ -62,6 +62,12 @@ const ALWAYS_2D_PUZZLES = new Set(['clock']);
 const TOGGLE_PUZZLES = new Set([...NXN_PUZZLE_IDS, 'pyraminx', 'megaminx', 'skewb']);
 const VALID_TWISTY_PUZZLES = new Set([...NXN_PUZZLE_IDS, 'clock', 'megaminx', 'pyraminx', 'square1', 'skewb']);
 
+/** 2 to 7 for a cube type previewed as an NxN cube ('333oh', '444bl'...), else 0. */
+export function nxnSizeOfCubeType(cubeType: string): number {
+	const puzzleId = PUZZLE_MAPPING[cubeType] || cubeType;
+	return NXN_PUZZLE_IDS.has(puzzleId) ? parseInt(puzzleId[0], 10) : 0;
+}
+
 interface Props {
 	cubeType: string;
 	scramble: string;
@@ -93,7 +99,7 @@ function ScrambleVisual(props: Props) {
 
 	// '3x3x3' -> 3. Only NxN ids reach here, and only they have a net renderer; everything
 	// else keeps cubing.js for its 2D view.
-	const nxnSize = NXN_PUZZLE_IDS.has(puzzleId) ? parseInt(puzzleId[0], 10) : 0;
+	const nxnSize = nxnSizeOfCubeType(cubeType);
 	const visualizationVal = ALWAYS_2D_PUZZLES.has(puzzleId)
 		? '2D'
 		: TOGGLE_PUZZLES.has(puzzleId)

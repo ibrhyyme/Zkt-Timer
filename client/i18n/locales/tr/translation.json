@@ -2209,6 +2209,10 @@
     "show_stats": "Hamle ve TPS",
     "show_phases": "Evreler",
     "show_phase_details": "Evre hamleleri ve vakalar",
+    "scramble_view": "Karıştırma görseli",
+    "scramble_view_none": "Yok",
+    "scramble_view_2d": "2D",
+    "scramble_view_3d": "3D",
     "card_record": "Yeni rekor",
     "card_scramble": "Karıştırma",
     "card_solves": "Çözümler",
@@ -5846,7 +5850,11 @@
       },
       "pro_gift": {
         "label": "Pro hediyesi",
-        "text": "Merhaba {{username}}, ZKT Timer'da çok zaman geçirdiğini görüyorum. Henüz Pro abone değilsin; izin verirsen sana Pro abonelik hediye etmek isterim. Böylece ZKT Timer'ı çok daha iyi deneyimleyebilirsin."
+        "text": "Merhaba {{username}}, ZKT Timer'da neredeyse her gün çözüm yaptığını gördüm. Teşekkür olarak sana 3 aylık Pro hediye etmek isterim, ister misin?"
+      },
+      "pro_granted": {
+        "label": "Pro verildi",
+        "text": "Tamamdır, {{date}} tarihine kadar 3 aylık Pro'n tanımlandı. İyi ya da kötü, geri dönüşlerini bekliyorum, buradan istediğin zaman yazabilirsin. Uygulamayı kullandığın için teşekkürler!"
       }
     }
   },

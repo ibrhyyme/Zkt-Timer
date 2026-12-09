@@ -321,14 +321,24 @@
 		}
 	}
 
+	// The corner: the logo and the name (owner, 2026-12-09), as on the result share card.
 	&__watermark {
 		position: absolute;
-		bottom: 28px;
+		bottom: 24px;
 		right: 50px;
-		font-size: 20px;
-		font-weight: 700;
-		color: rgba(255, 255, 255, 0.45);
-		letter-spacing: 0.05em;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 22px;
+		font-weight: 800;
+		color: rgba(255, 255, 255, 0.7);
+		letter-spacing: 0.08em;
 		z-index: 1;
+	}
+
+	&__watermark-logo {
+		width: 36px;
+		height: 36px;
+		object-fit: contain;
 	}
 }

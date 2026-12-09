@@ -2223,6 +2223,10 @@
     "show_stats": "Moves and TPS",
     "show_phases": "Phases",
     "show_phase_details": "Phase moves and cases",
+    "scramble_view": "Scramble image",
+    "scramble_view_none": "None",
+    "scramble_view_2d": "2D",
+    "scramble_view_3d": "3D",
     "card_record": "New PB",
     "card_scramble": "Scramble",
     "card_solves": "Solves",
@@ -5866,7 +5870,11 @@
       },
       "pro_gift": {
         "label": "Gift Pro",
-        "text": "Hi {{username}}, I can see you spend a lot of time on ZKT Timer. You're not a Pro subscriber yet; if you're okay with it, I'd like to gift you a Pro subscription so you can get even more out of ZKT Timer."
+        "text": "Hi {{username}}, I noticed you've been solving on ZKT Timer almost every day. I'd like to give you 3 months of Pro as a thank-you, if you want it."
+      },
+      "pro_granted": {
+        "label": "Pro granted",
+        "text": "Done, you have Pro for 3 months, until {{date}}. I'm looking forward to your feedback, good or bad, so tell me here anytime. Thanks for using the app!"
       }
     }
   },
