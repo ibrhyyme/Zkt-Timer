@@ -12,6 +12,8 @@ import EdgeDrawer from '../edge_drawer/EdgeDrawer';
 import {NAV_LINKS, visibleNavLinks} from '../nav_links';
 import {useBattleLaunch} from '../../../battle/useBattleLaunch';
 import {useInbox} from '../../../../util/hooks/useInbox';
+import {useMe} from '../../../../util/hooks/useMe';
+import {prefetchConversations} from '../../../messages/conversation_cache';
 import {hapticImpact} from '../../../../util/native-plugins';
 import block from '../../../../styles/bem';
 
@@ -25,6 +27,7 @@ export default function BottomSheetNav() {
 	const match = useRouteMatch();
 	const {t} = useTranslation();
 	const inbox = useInbox();
+	const me = useMe();
 	// Sıralama joins the grid only once Online Battle is public (nav_links launchOnly).
 	const links = visibleNavLinks(NAV_LINKS, useBattleLaunch()?.launched);
 
@@ -39,6 +42,9 @@ export default function BottomSheetNav() {
 			notchHintText={t('nav.notch_swipe')}
 			notchHintSubText={t('nav.notch_hold')}
 			notchBadge={unread > 0}
+			// The messages link is one tap away: its lists load while the finger travels,
+			// so the page draws its rows on arrival instead of filling in after.
+			onOpen={() => prefetchConversations(me?.id)}
 		>
 			{links.map((link) => {
 				const isActive = link.match.test(match.path);

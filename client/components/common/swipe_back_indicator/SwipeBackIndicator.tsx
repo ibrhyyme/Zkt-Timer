@@ -4,6 +4,7 @@ import {CaretLeft} from 'phosphor-react';
 import './SwipeBackIndicator.scss';
 import {useSwipeBack} from '../../../util/hooks/useSwipeBack';
 import {useGeneral} from '../../../util/hooks/useGeneral';
+import {useIsMobile} from '../../../util/hooks/useIsMobile';
 import {isAndroidNative} from '../../../util/platform';
 import block from '../../../styles/bem';
 
@@ -14,13 +15,18 @@ export default function SwipeBackIndicator() {
 	const location = useLocation();
 	const mobileMode = useGeneral('mobile_mode');
 	const modals = useGeneral('modals');
+	const isMobile = useIsMobile();
 	const indicatorRef = useRef<HTMLDivElement>(null);
 
 	const isTimerPage = location.pathname === '/timer';
 	const hasOpenModal = modals.length > 0;
 	const isRootPage = location.pathname === '/' || location.pathname === '/timer';
 
-	const disabled = !mobileMode || isTimerPage || hasOpenModal || isRootPage || isAndroidNative();
+	// An open phone thread has its own swipe back that moves the thread with the finger
+	// (messages/useThreadSwipeBack.ts); two gestures on one edge would go back twice.
+	const isPhoneThread = isMobile && /^\/messages\/[^/]+/.test(location.pathname);
+
+	const disabled = !mobileMode || isTimerPage || hasOpenModal || isRootPage || isPhoneThread || isAndroidNative();
 
 	const {progress, phase} = useSwipeBack({
 		containerRef: indicatorRef,

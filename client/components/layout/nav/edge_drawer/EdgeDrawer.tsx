@@ -52,6 +52,8 @@ interface Props {
 	// Centige "iceride yeni bir sey var" noktasi koyar. Centik 8px genisliginde,
 	// oraya rakam sigmaz; sayi cekmece acildiginda ilgili oge uzerinde gosterilir.
 	notchBadge?: boolean;
+	/** Told each time the drawer opens, e.g. to warm data behind one of its links. */
+	onOpen?: () => void;
 	children: React.ReactNode;
 }
 
@@ -212,6 +214,7 @@ export default function EdgeDrawer(props: Props) {
 	useEffect(() => {
 		if (open) {
 			wasOpened.current = true;
+			props.onOpen?.();
 		} else if (wasOpened.current) {
 			window.dispatchEvent(new CustomEvent('edgeDrawerClosed', {detail: {side}}));
 		}

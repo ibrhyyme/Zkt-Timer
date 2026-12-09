@@ -1148,6 +1148,12 @@
 			padding-bottom: 0;
 		}
 
+		// Arrived from another page: the screen comes in from the right rather than
+		// replacing the previous one in a single frame.
+		&--entering {
+			animation: messagesPageIn $motion-page $ease-out-snap;
+		}
+
 		&__list {
 			border-right: none;
 		}
@@ -1229,6 +1235,19 @@
 	}
 }
 
+@keyframes messagesPageIn {
+	from {
+		opacity: 0;
+		transform: translateX(30%);
+	}
+}
+
+@keyframes messagesPageFade {
+	from {
+		opacity: 0;
+	}
+}
+
 @keyframes messagesTyping {
 	0%,
 	60%,
@@ -1248,6 +1267,10 @@
 
 	// The pane swap stays visible as a fade; only the slide goes.
 	@include bp-down($bp-md) {
+		.#{$namespace}-messages--entering {
+			animation-name: messagesPageFade;
+		}
+
 		.#{$namespace}-messages__list,
 		.#{$namespace}-messages--thread-open .#{$namespace}-messages__list {
 			transform: none;

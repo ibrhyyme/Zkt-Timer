@@ -33,7 +33,6 @@ import IconButton, {BackButton, CloseButton} from '../common/icon_button/IconBut
 import FeatureGuard from '../common/page_disabled/FeatureGuard';
 import {gqlMutateTyped, gqlQueryTyped} from '../api';
 import {
-	ConversationsDocument,
 	ConversationsQuery,
 	DmMessagesDocument,
 	DmMessagesQuery,
@@ -54,6 +53,8 @@ import {
 import {useDmEditListener, useDmMessageListener, useDmReactionListener, useDmPresence, useDmUnsendListener, useTypingIndicator, useReadReceipt, refreshInbox, decrementInbox, useInbox} from '../../util/hooks/useInbox';
 import {useKeyboardInset} from '../../util/hooks/useKeyboardInset';
 import {useIsMobile} from '../../util/hooks/useIsMobile';
+import {fetchConversations, readConversationLists, writeConversationLists} from './conversation_cache';
+import {useThreadSwipeBack} from './useThreadSwipeBack';
 import {useMe} from '../../util/hooks/useMe';
 import {socketClient} from '../../util/socket/socketio';
 import {useBackdropClose} from '../../util/hooks/useBackdropClose';
@@ -214,10 +215,11 @@ function MessagesPage() {
 	// because the request box is a separate list rather than a subset of the inbox. Both
 	// lists are kept, so switching chips shows the other one at once instead of blanking
 	// the column and asking the server again. Null means "never loaded yet".
-	const [lists, setLists] = useState<{all: Conversation[] | null; requests: Conversation[] | null}>({
-		all: null,
-		requests: null,
-	});
+	// Seeded from the tab's last copy (or the nav drawer's prefetch), so the rows are on
+	// the first frame; the server's answer replaces them on mount.
+	const [lists, setLists] = useState<{all: Conversation[] | null; requests: Conversation[] | null}>(() =>
+		readConversationLists(me?.id)
+	);
 	const [filter, setFilter] = useState<ListFilter>(() => {
 		if (typeof window === 'undefined') return 'all';
 		return new URLSearchParams(window.location.search).get('requests') === '1' ? 'requests' : 'all';
@@ -307,6 +309,34 @@ function MessagesPage() {
 	// mid-slide.
 	const isMobile = useIsMobile();
 	const lastThreadBody = useRef<React.ReactNode>(null);
+	// Came in from another page (the nav drawer, a link) rather than a reload: the screen
+	// then slides in instead of replacing the last one in a single frame. False on the
+	// hydrating render, where the history action is POP, so SSR markup still matches.
+	const [entering] = useState(() => history.action === 'PUSH');
+
+	const listRef = useRef<HTMLDivElement>(null);
+	const threadRef = useRef<HTMLDivElement>(null);
+	// Whether the entry behind the open thread is the list. Swiping back then pops it;
+	// a thread opened straight from a link or a notification replaces itself with the
+	// list instead, or the swipe would leave the messages page altogether.
+	const previousRoute = useRef(routeId);
+	const cameFromList = useRef(false);
+	useEffect(() => {
+		cameFromList.current = previousRoute.current === undefined && routeId !== undefined && history.action === 'PUSH';
+		previousRoute.current = routeId;
+	}, [routeId]);
+	const reducedMotion =
+		typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+	useThreadSwipeBack({
+		enabled: isMobile && !reducedMotion,
+		open: Boolean(activeId) || composing,
+		listRef,
+		threadRef,
+		onBack: () => {
+			if (cameFromList.current) history.goBack();
+			else history.replace('/messages');
+		},
+	});
 	// Throttle: one "typing" per interval instead of one per keystroke, plus a single
 	// "stopped" once the person pauses.
 	const typingSentAt = useRef(0);
@@ -374,11 +404,14 @@ function MessagesPage() {
 		.slice(0, RECENT_PEOPLE_LIMIT);
 
 	const loadConversations = useCallback(async (requests: boolean) => {
-		const res = await gqlQueryTyped(ConversationsDocument, {page: 1, requests}, {fetchPolicy: 'no-cache'});
+		const rows = await fetchConversations(requests);
 		if (!mounted.current) return;
-		const rows = (res?.data?.conversations?.conversations || []) as Conversation[];
 		setLists((prev) => (requests ? {...prev, requests: rows} : {...prev, all: rows}));
 	}, []);
+
+	useEffect(() => {
+		writeConversationLists(me?.id, lists);
+	}, [lists, me?.id]);
 
 	// Both lists up front, side by side, so the first chip switch is already instant.
 	useEffect(() => {
@@ -1857,7 +1890,7 @@ function MessagesPage() {
 
 	return (
 		<div
-			className={b({'thread-open': Boolean(activeId) || composing, keyboard: keyboardInset > 0})}
+			className={b({'thread-open': Boolean(activeId) || composing, keyboard: keyboardInset > 0, entering})}
 			style={{'--keyboard-h': `${keyboardInset}px`} as React.CSSProperties}
 		>
 			<Header path="/messages" title={t('messages.page_title')} />
@@ -1866,7 +1899,7 @@ function MessagesPage() {
 			    never renders and a phone user has no way back out of the inbox.
 			    MobileNav hides itself on desktop and on the timer route. */}
 			<MobileNav />
-			<div className={b('list')}>
+			<div ref={listRef} className={b('list')}>
 				<div className={b('list-head')}>
 					<h1>{t('messages.page_title')}</h1>
 					<IconButton
@@ -1916,7 +1949,7 @@ function MessagesPage() {
 				    what the rule is before they type, not after. */}
 				<p className={b('privacy-note')}>{t('messages.privacy_note')}</p>
 			</div>
-			<div className={b('thread')}>{threadPane}</div>
+			<div ref={threadRef} className={b('thread')}>{threadPane}</div>
 
 			{reportOpen && (
 				<div className={b('report-backdrop')} {...reportBackdrop}>
