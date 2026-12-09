@@ -6361,6 +6361,7 @@
           "After a solve, lifting the cube from its spot does not start a new one; the cube has to be away for a few seconds first. That way picking the cube up to scramble it never starts the timer by accident. If the screen says \"Pick up the cube, scramble it, then put it back\", do exactly that.",
           "With Magnet Timer, touching the screen neither starts nor stops the timer, so it is fine if your hand brushes the screen while you place or grab the cube. To abandon an inspection, swipe up on the screen. If the timer does not stop when you put the cube down, press and hold the screen for a second; the time stops at the moment you pressed.",
           "If the screen says \"Move the cube away from the phone\", do that. If the message stays, press Reset baseline while the phone is still; the phone then learns its surroundings without the cube again.",
+          "If the timer starts late or not at all, calibrate the cube again: in Settings > My Cubes, tap your cube and press Calibrate again on the Magnet calibration card.",
           "With Phone upside down in Quick Settings you can turn the phone around and put the cube between you and the phone. The timer screen and the side menus turn 180 degrees.",
           "Without a magnetic cube you can use Drop to Stop with the Touch timer: when you finish, put the cube or your hands down on the table, and the phone feels the impact and stops the timer. Turn it on at the top of Quick Settings and set its sensitivity to suit your table there. It needs Pro."
         ]

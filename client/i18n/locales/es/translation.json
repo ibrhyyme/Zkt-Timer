@@ -6362,6 +6362,7 @@
           "Después de un resuelve, levantar el cubo de su sitio no inicia uno nuevo; antes el cubo tiene que estar lejos unos segundos. Así, coger el cubo para mezclarlo nunca arranca el cronómetro por error. Si la pantalla dice \"Toma el cubo, mézclalo y vuelve a ponerlo\", haz justo eso.",
           "Con Magnet Timer, tocar la pantalla no inicia ni para el cronómetro, así que no pasa nada si rozas la pantalla al colocar o coger el cubo. Para abandonar una inspección, desliza el dedo hacia arriba en la pantalla. Si el cronómetro no se detiene al dejar el cubo, mantén pulsada la pantalla un segundo; el tiempo se detiene en el momento en que pulsaste.",
           "Si la pantalla dice \"Aleja el cubo del teléfono\", hazlo. Si el mensaje no desaparece, pulsa Restablecer base con el teléfono quieto; así el teléfono vuelve a aprender su entorno sin el cubo.",
+          "Si el tiempo empieza tarde o no empieza, vuelve a calibrar el cubo: en Configuración > Mis cubos, toca tu cubo y pulsa Calibrar de nuevo en la tarjeta Calibración del imán.",
           "Con Teléfono al revés en Ajustes Rápidos puedes girar el teléfono y poner el cubo entre tú y el teléfono. La pantalla del cronómetro y los menús laterales giran 180 grados.",
           "Si no tienes un cubo magnético, puedes usar Soltar para Detener con el cronómetro Táctil: al terminar, deja el cubo o las manos sobre la mesa y el teléfono nota el golpe y para el cronómetro. Se activa arriba del todo en Ajustes Rápidos, donde también ajustas su sensibilidad a tu mesa. Requiere Pro."
         ]

@@ -6341,6 +6341,7 @@
           "Çözüm bittikten sonra küpü yerinden kaldırmak yeni bir süre başlatmaz, küp önce birkaç saniye uzakta kalmalı. Böylece küpü karıştırmak için aldığında süre yanlışlıkla başlamaz. Ekranda \"Küpü al, karıştır, sonra tekrar koy\" yazıyorsa küpü karıştırıp yeniden yerine koy.",
           "Magnet Timer'da ekrana dokunmak süreyi başlatmaz ve durdurmaz, küpü koyarken ya da alırken elinin ekrana değmesi sorun olmaz. Inspection'dan vazgeçmek için ekranda parmağını yukarı kaydır. Küpü bıraktığın halde süre durmazsa ekrana bir saniye basılı tut, süre bastığın anda durur.",
           "Ekranda \"Küpü telefondan uzaklaştır\" yazarsa küpü uzaklaştır. Uyarı gitmezse telefon sabitken Tabanı yenile'ye bas, telefon küpsüz ortamı yeniden öğrenir.",
+          "Süre geç başlıyor ya da hiç başlamıyorsa küpü yeniden ayarla: Ayarlar > Küplerim'de küpüne dokun, Mıknatıs ayarı kartında Yeniden ayarla'ya bas.",
           "Hızlı Ayarlar'daki Telefonu ters koyuyorum seçeneğiyle telefonu ters çevirip küpü telefonla senin arana koyabilirsin. Timer ekranı ve kenar menüleri 180 derece döner.",
           "Mıknatıslı küpün yoksa Dokunmatik timer'da Bırakınca Durdur'u kullanabilirsin: çözümü bitirince küpü ya da ellerini masaya bırakırsın, telefon sarsıntıyı algılayıp süreyi durdurur. Hızlı Ayarlar'ın en üstünden açılır, hassasiyeti de oradan masana göre ayarlarsın. Pro üyelik gerektirir."
         ]
