@@ -495,7 +495,7 @@ export default function PbShareSheet({ sources }: Props) {
 	if (upload) backgroundOptions.push({ value: 'photo', label: t('pb_share.bg_photo') });
 
 	return (
-		<div className={b()}>
+		<div className={b({ editing: !!draft })}>
 			<div className={b('preview')}>
 				<canvas
 					ref={canvasRef}

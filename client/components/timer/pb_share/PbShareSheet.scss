@@ -38,6 +38,23 @@
 		}
 	}
 
+	// Editing on a phone: the controls run long, so the preview shrinks and stays pinned under
+	// the sheet's handle (36px, Modal.scss) while they scroll beneath it, and every change shows
+	// at once. It runs past the sheet's 20px side padding so nothing peeks out at its edges.
+	.#{$namespace}-modal--sheet &--editing &__preview {
+		position: sticky;
+		top: 36px;
+		z-index: 1;
+		margin: 0 -20px;
+		padding: 0 20px $zt-space-3;
+		border-bottom: 1px solid $zt-divider;
+		background: rgb(var(--module-color));
+	}
+
+	.#{$namespace}-modal--sheet &--editing &__canvas {
+		height: min(30vh, 260px);
+	}
+
 	&__controls {
 		display: flex;
 		flex-direction: column;

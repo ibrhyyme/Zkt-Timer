@@ -77,6 +77,9 @@
 	&__center {
 		@include zt-float;
 
+		// Nothing above the modal sets a text colour, so text without its own falls back to
+		// the browser default: white in desktop Chrome on a dark OS, black in the iOS WebView.
+		color: rgb(var(--text-color));
 		width: 90%;
 		max-width: 700px;
 		max-height: 90vh;
