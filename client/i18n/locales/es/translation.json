@@ -3025,7 +3025,7 @@
     "environment": "Entorno"
   },
   "admin_regular_solvers": {
-    "hint": "Miembros con más días de resolución en los últimos {{days}} días, sin contar admins",
+    "hint": "Miembros que resolvieron en al menos {{min}} de los últimos {{days}} días, sin contar admins",
     "hide_pro": "Ocultar miembros Pro",
     "count": "Miembros: {{count}}",
     "col_user": "Miembro",
@@ -3036,7 +3036,7 @@
     "col_last": "Última resolución",
     "loading": "Cargando...",
     "failed": "No se pudo cargar la lista",
-    "empty": "Ningún miembro resolvió en este periodo"
+    "empty": "Ningún miembro resolvió {{min}} días en este periodo"
   },
   "admin_nav": {
     "qr_test": "Prueba del lector QR",

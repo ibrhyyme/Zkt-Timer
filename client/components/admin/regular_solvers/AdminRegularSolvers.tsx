@@ -45,6 +45,8 @@ const ADMIN_REGULAR_SOLVERS_QUERY = gql`
 
 /** The server's window (REGULAR_SOLVER_DAYS): today and the 29 days before it. */
 const WINDOW_DAYS = 30;
+/** The server's REGULAR_SOLVER_MIN_DAYS: the bar for the Pro gift (owner, 2026-12-09). */
+const MIN_DAYS = 15;
 const PAGE_SIZE = 50;
 
 interface Row {
@@ -109,7 +111,7 @@ export default function AdminRegularSolvers() {
 		body = (
 			<tr>
 				<td colSpan={colCount} className="zt-admin-pro-users__state">
-					{t(`admin_regular_solvers.${key}`)}
+					{t(`admin_regular_solvers.${key}`, {min: MIN_DAYS})}
 				</td>
 			</tr>
 		);
@@ -166,7 +168,7 @@ export default function AdminRegularSolvers() {
 		<div className="zt-admin-users zt-admin-pro-users">
 			<div className="zt-admin-users__container">
 				<div className="zt-admin-pro-users__toolbar">
-					<div className="zt-admin-pro-users__total">{t('admin_regular_solvers.hint', {days: WINDOW_DAYS})}</div>
+					<div className="zt-admin-pro-users__total">{t('admin_regular_solvers.hint', {days: WINDOW_DAYS, min: MIN_DAYS})}</div>
 					<label className="zt-admin-pro-users__filter">
 						<span>{t('admin_regular_solvers.hide_pro')}</span>
 						<Switch on={hidePro} onChange={setHidePro} />

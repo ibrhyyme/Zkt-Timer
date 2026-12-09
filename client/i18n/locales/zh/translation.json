@@ -2996,7 +2996,7 @@
     "environment": "环境"
   },
   "admin_regular_solvers": {
-    "hint": "最近 {{days}} 天里复原天数最多的成员，不含管理员",
+    "hint": "最近 {{days}} 天里至少有 {{min}} 天复原的成员，不含管理员",
     "hide_pro": "隐藏 Pro 成员",
     "count": "{{count}} 名成员",
     "col_user": "成员",
@@ -3007,7 +3007,7 @@
     "col_last": "最近复原",
     "loading": "加载中...",
     "failed": "列表加载失败",
-    "empty": "这段时间没有成员复原"
+    "empty": "这段时间没有成员复原满 {{min}} 天"
   },
   "admin_nav": {
     "qr_test": "二维码扫描测试",

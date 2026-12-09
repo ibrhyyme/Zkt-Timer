@@ -3008,7 +3008,7 @@
     "environment": "Ortam"
   },
   "admin_regular_solvers": {
-    "hint": "Son {{days}} günde en çok gün çözüm yapan üyeler, adminler hariç",
+    "hint": "Son {{days}} günün en az {{min}} gününde çözüm yapan üyeler, adminler hariç",
     "hide_pro": "Pro olanları gizle",
     "count": "{{count}} üye",
     "col_user": "Üye",
@@ -3019,7 +3019,7 @@
     "col_last": "Son çözüm",
     "loading": "Yükleniyor...",
     "failed": "Liste yüklenemedi",
-    "empty": "Bu aralıkta çözüm yapan üye yok"
+    "empty": "Bu aralıkta {{min}} gün çözüm yapan üye yok"
   },
   "admin_nav": {
     "qr_test": "QR Okuyucu Testi",

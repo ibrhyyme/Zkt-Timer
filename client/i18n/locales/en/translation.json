@@ -3025,7 +3025,7 @@
     "environment": "Environment"
   },
   "admin_regular_solvers": {
-    "hint": "Members with the most solving days in the last {{days}} days, admins excluded",
+    "hint": "Members who solved on at least {{min}} of the last {{days}} days, admins excluded",
     "hide_pro": "Hide Pro members",
     "count": "Members: {{count}}",
     "col_user": "Member",
@@ -3036,7 +3036,7 @@
     "col_last": "Last solve",
     "loading": "Loading...",
     "failed": "Could not load the list",
-    "empty": "No member solved in this period"
+    "empty": "No member solved on {{min}} days in this period"
   },
   "admin_nav": {
     "qr_test": "QR Scanner Test",

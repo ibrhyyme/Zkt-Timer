@@ -28,6 +28,8 @@ const COUNTRY_LIMIT = 15;
 
 /** The regular solvers list: today and the 29 Istanbul days before it, at most this many rows. */
 export const REGULAR_SOLVER_DAYS = 30;
+/** The bar for the Pro gift (owner, 2026-12-09: "30'da 15"): fewer solving days are not listed. */
+export const REGULAR_SOLVER_MIN_DAYS = 15;
 const REGULAR_SOLVER_LIMIT = 300;
 
 interface RawBucket {
@@ -218,8 +220,9 @@ export class AdminReportResolver {
 	 * Members who solve nearly every day: the days of the last 30 with a timer solve,
 	 * most first, then the solve count. A day is when the solve was done (ended_at,
 	 * Istanbul calendar), so an import of old solves adds no days; created_at only
-	 * narrows the scan to rows written inside the window (its index). Admins are left
-	 * out, and with hidePro so is anyone holding Pro or Premium.
+	 * narrows the scan to rows written inside the window (its index). Only members with
+	 * at least REGULAR_SOLVER_MIN_DAYS solving days are listed. Admins are left out, and
+	 * with hidePro so is anyone holding Pro or Premium.
 	 */
 	@Authorized([Role.ADMIN])
 	@Query(() => [AdminRegularSolverRow])
@@ -249,6 +252,7 @@ export class AdminReportResolver {
 					AND t.at >= b.since
 					AND t.at < now() + interval '1 hour'
 				GROUP BY s.user_id
+				HAVING COUNT(DISTINCT (t.at AT TIME ZONE 'Europe/Istanbul')::date) >= ${REGULAR_SOLVER_MIN_DAYS}::int
 			)
 			SELECT p.user_id, p.active_days, p.solve_count, p.last_solve_at
 			FROM per_user p
