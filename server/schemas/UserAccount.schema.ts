@@ -212,6 +212,10 @@ class IUserAccountForAdmin extends IUserAccount {
 
 	@Field({nullable: true})
 	revenuecat_user_id?: string;
+
+	/** When the Pro gift offer went out from the regular solvers list; read only there. */
+	@Field(() => Date, {nullable: true})
+	pro_gift_offered_at?: Date;
 }
 
 @InterfaceType({ implements: IUserAccountForAdmin })

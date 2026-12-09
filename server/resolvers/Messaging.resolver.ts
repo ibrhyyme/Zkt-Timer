@@ -13,6 +13,7 @@ import GraphQLError from '../util/graphql_error';
 import {ErrorCode} from '../constants/errors';
 import {isValidGifRef} from '../../shared/gif';
 import {checkGifSend} from '../services/gif_spam';
+import {createI18nInstance} from '../i18n_server';
 import {
 	MAX_MESSAGE_LENGTH,
 	CONVERSATION_PAGE_SIZE,
@@ -414,6 +415,46 @@ export class MessagingResolver {
 		});
 
 		return message as unknown as Message;
+	}
+
+	/**
+	 * One press on the regular solvers list sends the Pro gift offer (owner, 2026-12-09: "I
+	 * don't want to go into messages for it"). The text is the quick reply admin_templates
+	 * pro_gift in the member's own language, and it goes out through sendMessage like one
+	 * the admin typed, so delivery and the request box behave the same. Once per person:
+	 * pro_gift_offered_at is the claim, given back if the send fails.
+	 */
+	@Authorized([Role.ADMIN])
+	@Mutation(() => Message)
+	async adminSendProGiftOffer(@Ctx() context: GraphQLContext, @Arg('userId') userId: string): Promise<Message> {
+		const user = await getPrisma().userAccount.findUnique({
+			where: {id: userId},
+			select: {username: true, is_pro: true, is_premium: true, settings: {select: {locale: true}}},
+		});
+		if (!user) {
+			throw new GraphQLError(ErrorCode.BAD_INPUT, 'User not found');
+		}
+		// The offer says "you are not Pro yet".
+		if (user.is_pro || user.is_premium) {
+			throw new GraphQLError(ErrorCode.BAD_INPUT, 'Already Pro');
+		}
+
+		const claimed = await getPrisma().userAccount.updateMany({
+			where: {id: userId, pro_gift_offered_at: null},
+			data: {pro_gift_offered_at: new Date()},
+		});
+		if (claimed.count === 0) {
+			throw new GraphQLError(ErrorCode.BAD_INPUT, 'Offer already sent');
+		}
+
+		const i18n = createI18nInstance(user.settings?.locale || 'en');
+		const body = i18n.t('admin_templates.items.pro_gift.text', {username: user.username || ''}) as string;
+		try {
+			return await this.sendMessage(context, body, userId);
+		} catch (e) {
+			await getPrisma().userAccount.update({where: {id: userId}, data: {pro_gift_offered_at: null}});
+			throw e;
+		}
 	}
 
 	@Authorized([Role.LOGGED_IN])

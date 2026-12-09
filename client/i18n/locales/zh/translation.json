@@ -3005,6 +3005,11 @@
     "col_days": "复原天数",
     "col_solves": "复原次数",
     "col_last": "最近复原",
+    "col_gift": "礼物",
+    "send_gift": "发送彩蛋",
+    "gift_sent": "已发送",
+    "gift_sent_toast": "已向 {{username}} 发送礼物消息",
+    "gift_failed": "消息发送失败",
     "loading": "加载中...",
     "failed": "列表加载失败",
     "empty": "这段时间没有成员复原满 {{min}} 天"
@@ -5850,7 +5855,7 @@
       },
       "pro_gift": {
         "label": "赠送 Pro",
-        "text": "你好 {{username}}，我注意到你几乎每天都在 ZKT Timer 上练习。作为感谢，如果你愿意，我想送你 3 个月的 Pro。"
+        "text": "恭喜 {{username}}，你发现了一个彩蛋！最近 30 天里至少有 15 天在 ZKT Timer 复原的用户，都会获得 3 个月的 Pro 作为礼物，你就在名单上。回复这条消息即可领取，我会马上为你的账户开通。"
       },
       "pro_granted": {
         "label": "Pro 已开通",

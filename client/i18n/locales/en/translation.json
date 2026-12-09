@@ -3034,6 +3034,11 @@
     "col_days": "Solving days",
     "col_solves": "Solves",
     "col_last": "Last solve",
+    "col_gift": "Gift",
+    "send_gift": "Send Easter egg",
+    "gift_sent": "Sent",
+    "gift_sent_toast": "Gift message sent to {{username}}",
+    "gift_failed": "Could not send the message",
     "loading": "Loading...",
     "failed": "Could not load the list",
     "empty": "No member solved on {{min}} days in this period"
@@ -5885,7 +5890,7 @@
       },
       "pro_gift": {
         "label": "Gift Pro",
-        "text": "Hi {{username}}, I noticed you've been solving on ZKT Timer almost every day. I'd like to give you 3 months of Pro as a thank-you, if you want it."
+        "text": "Congrats {{username}}, you found an Easter egg! Everyone who solves on at least 15 of the last 30 days in ZKT Timer gets 3 months of Pro as a gift, and you made the list. Just reply to this message to claim it and I'll add it to your account."
       },
       "pro_granted": {
         "label": "Pro granted",

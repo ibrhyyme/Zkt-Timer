@@ -1005,6 +1005,7 @@ export type IInternalUserAccount = {
   pending_email?: Maybe<Scalars['String']>;
   premium_expires_at?: Maybe<Scalars['DateTime']>;
   pro_expires_at?: Maybe<Scalars['DateTime']>;
+  pro_gift_offered_at?: Maybe<Scalars['DateTime']>;
   profile?: Maybe<Profile>;
   pushTokens?: Maybe<Array<PushTokenInfo>>;
   reports_for?: Maybe<Array<Maybe<Report>>>;
@@ -1106,6 +1107,7 @@ export type IUserAccountForAdmin = {
   pending_email?: Maybe<Scalars['String']>;
   premium_expires_at?: Maybe<Scalars['DateTime']>;
   pro_expires_at?: Maybe<Scalars['DateTime']>;
+  pro_gift_offered_at?: Maybe<Scalars['DateTime']>;
   profile?: Maybe<Profile>;
   pushTokens?: Maybe<Array<PushTokenInfo>>;
   reports_for?: Maybe<Array<Maybe<Report>>>;
@@ -1228,6 +1230,7 @@ export type InternalUserAccount = IInternalUserAccount & IPublicUserAccount & IU
   pending_email?: Maybe<Scalars['String']>;
   premium_expires_at?: Maybe<Scalars['DateTime']>;
   pro_expires_at?: Maybe<Scalars['DateTime']>;
+  pro_gift_offered_at?: Maybe<Scalars['DateTime']>;
   profile?: Maybe<Profile>;
   pushTokens?: Maybe<Array<PushTokenInfo>>;
   reports_for?: Maybe<Array<Maybe<Report>>>;
@@ -1429,6 +1432,7 @@ export type Mutation = {
   addWarmupSolves?: Maybe<Scalars['Boolean']>;
   adminDeleteTrainerAlternative?: Maybe<TrainerAlternative>;
   adminDeleteUserAccount?: Maybe<UserAccount>;
+  adminSendProGiftOffer?: Maybe<Message>;
   adminSendPushToUser?: Maybe<AdminSendPushResult>;
   adminSetAlgSetHidden?: Maybe<AlgSet>;
   adminVoidBattleMatch?: Maybe<VoidBattleMatchResult>;
@@ -1648,6 +1652,11 @@ export type MutationAdminDeleteTrainerAlternativeArgs = {
 
 
 export type MutationAdminDeleteUserAccountArgs = {
+  userId?: InputMaybe<Scalars['String']>;
+};
+
+
+export type MutationAdminSendProGiftOfferArgs = {
   userId?: InputMaybe<Scalars['String']>;
 };
 
@@ -4249,6 +4258,7 @@ export type UserAccountForAdmin = IPublicUserAccount & IUserAccount & IUserAccou
   pending_email?: Maybe<Scalars['String']>;
   premium_expires_at?: Maybe<Scalars['DateTime']>;
   pro_expires_at?: Maybe<Scalars['DateTime']>;
+  pro_gift_offered_at?: Maybe<Scalars['DateTime']>;
   profile?: Maybe<Profile>;
   pushTokens?: Maybe<Array<PushTokenInfo>>;
   reports_for?: Maybe<Array<Maybe<Report>>>;

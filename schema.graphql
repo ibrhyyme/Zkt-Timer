@@ -525,6 +525,7 @@ type Mutation {
   deleteRecordWatch(id: String): Boolean
   recordActivityHeartbeat(path: String): ActivityHeartbeatResult
   sendMessage(gifId: String, gifProvider: String, replyToId: String, solveId: String, conversationId: String, recipientId: String, body: String): Message
+  adminSendProGiftOffer(userId: String): Message
   markConversationRead(conversationId: String): Boolean
   setTyping(typing: Boolean, conversationId: String): Boolean
   acceptConversationRequest(conversationId: String): Boolean
@@ -1157,6 +1158,7 @@ type UserAccountForAdmin implements IPublicUserAccount & IUserAccount & IUserAcc
   iap_paused_until: DateTime
   iap_latest_event_at: DateTime
   revenuecat_user_id: String
+  pro_gift_offered_at: DateTime
 }
 
 interface IUserAccountForAdmin implements IUserAccount & IPublicUserAccount {
@@ -1203,6 +1205,7 @@ interface IUserAccountForAdmin implements IUserAccount & IPublicUserAccount {
   iap_paused_until: DateTime
   iap_latest_event_at: DateTime
   revenuecat_user_id: String
+  pro_gift_offered_at: DateTime
 }
 
 type PushTokenInfo {
@@ -1253,6 +1256,7 @@ type InternalUserAccount implements IPublicUserAccount & IUserAccount & IUserAcc
   iap_paused_until: DateTime
   iap_latest_event_at: DateTime
   revenuecat_user_id: String
+  pro_gift_offered_at: DateTime
 }
 
 interface IInternalUserAccount implements IUserAccountForAdmin & IUserAccount & IPublicUserAccount {
@@ -1299,6 +1303,7 @@ interface IInternalUserAccount implements IUserAccountForAdmin & IUserAccount & 
   iap_paused_until: DateTime
   iap_latest_event_at: DateTime
   revenuecat_user_id: String
+  pro_gift_offered_at: DateTime
 }
 
 type PaginatedUserAccounts {

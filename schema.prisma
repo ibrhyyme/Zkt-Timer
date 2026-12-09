@@ -59,6 +59,9 @@ model UserAccount {
   /// The answer to "where did you hear about Zkt-Timer?" under that welcome message, one of
   /// ACQUISITION_SOURCES in shared/welcome.ts. Null until answered; answered once.
   acquisition_source         String?
+  /// When an admin sent the Pro gift offer from the regular solvers list
+  /// (Messaging.resolver adminSendProGiftOffer). Once per person; doubles as the claim.
+  pro_gift_offered_at        DateTime?
   action_log                 ActionLog[]
 
   algorithm_override            AlgorithmOverride[]

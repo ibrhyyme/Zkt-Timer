@@ -5,8 +5,8 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import {useDispatch} from 'react-redux';
 import {useHistory} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
-import {ChatCircleText} from 'phosphor-react';
-import {gqlQuery} from '../../api';
+import {ChatCircleText, Gift} from 'phosphor-react';
+import {gqlMutate, gqlQuery} from '../../api';
 import Button from '../../common/button/Button';
 import Switch from '../../common/switch/Switch';
 import IconButton from '../../common/icon_button/IconButton';
@@ -14,6 +14,7 @@ import AvatarImage from '../../common/avatar/avatar_image/AvatarImage';
 import {openModal} from '../../../actions/general';
 import {openDirectMessage} from '../../../util/chat-bubbles';
 import {countryName} from '../../../util/country-name';
+import {toastError, toastSuccess} from '../../../util/toast';
 import ManageUser from '../manage_user/ManageUser';
 import '../users/AdminUsers.scss';
 import '../pro_users/AdminProUsers.scss';
@@ -32,6 +33,7 @@ const ADMIN_REGULAR_SOLVERS_QUERY = gql`
 				join_country
 				is_pro
 				is_premium
+				pro_gift_offered_at
 				profile {
 					pfp_image {
 						id
@@ -39,6 +41,14 @@ const ADMIN_REGULAR_SOLVERS_QUERY = gql`
 					}
 				}
 			}
+		}
+	}
+`;
+
+const SEND_PRO_GIFT_OFFER_MUTATION = gql`
+	mutation AdminSendProGiftOffer($userId: String!) {
+		adminSendProGiftOffer(userId: $userId) {
+			id
 		}
 	}
 `;
@@ -59,6 +69,7 @@ interface Row {
 		join_country: string;
 		is_pro: boolean;
 		is_premium: boolean;
+		pro_gift_offered_at?: string | null;
 		profile?: any;
 	};
 }
@@ -76,6 +87,9 @@ export default function AdminRegularSolvers() {
 	const [rows, setRows] = React.useState<Row[] | null>(null);
 	const [failed, setFailed] = React.useState(false);
 	const [page, setPage] = React.useState(0);
+	// Offers sent from this page, so a row shows it without a refetch.
+	const [offered, setOffered] = React.useState<Record<string, string>>({});
+	const [sending, setSending] = React.useState<string | null>(null);
 
 	React.useEffect(() => {
 		let cancelled = false;
@@ -95,6 +109,22 @@ export default function AdminRegularSolvers() {
 		};
 	}, [hidePro]);
 
+	// One press sends the Pro gift offer in the member's language (owner, 2026-12-09).
+	async function sendGiftOffer(user: Row['user']) {
+		if (sending) return;
+		setSending(user.id);
+		try {
+			await gqlMutate(SEND_PRO_GIFT_OFFER_MUTATION, {userId: user.id});
+			setOffered((prev) => ({...prev, [user.id]: new Date().toISOString()}));
+			toastSuccess(t('admin_regular_solvers.gift_sent_toast', {username: user.username}));
+		} catch (err: any) {
+			console.error('pro gift offer failed:', err);
+			toastError(err?.message || t('admin_regular_solvers.gift_failed'));
+		} finally {
+			setSending(null);
+		}
+	}
+
 	function openManageUser(userId: string) {
 		dispatch(openModal(<ManageUser userId={userId} />, {width: 1100}));
 	}
@@ -103,7 +133,7 @@ export default function AdminRegularSolvers() {
 	const pageCount = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
 	const safePage = Math.min(page, pageCount - 1);
 	const pageRows = all.slice(safePage * PAGE_SIZE, (safePage + 1) * PAGE_SIZE);
-	const colCount = 7;
+	const colCount = 8;
 
 	let body: React.ReactNode;
 	if (failed || !rows || pageRows.length === 0) {
@@ -119,6 +149,7 @@ export default function AdminRegularSolvers() {
 		body = pageRows.map((row) => {
 			const {user} = row;
 			const tier = user.is_premium ? 'Premium' : user.is_pro ? 'Pro' : 'Basic';
+			const offeredAt = offered[user.id] || user.pro_gift_offered_at;
 			return (
 				<tr key={user.id} className="zt-admin-users__row" onClick={() => openManageUser(user.id)}>
 					<td className="zt-admin-users__cell zt-admin-users__cell--user">
@@ -146,6 +177,26 @@ export default function AdminRegularSolvers() {
 					<td className="zt-admin-users__cell zt-admin-users__cell--date">
 						<div className="zt-admin-users__date-main">{dayjs(row.last_solve_at).format('DD MMM YYYY')}</div>
 						<div className="zt-admin-users__date-sub">{dayjs(row.last_solve_at).fromNow()}</div>
+					</td>
+					<td className="zt-admin-users__cell" onClick={(e) => e.stopPropagation()}>
+						{offeredAt ? (
+							<>
+								<div className="zt-admin-users__date-main">{t('admin_regular_solvers.gift_sent')}</div>
+								<div className="zt-admin-users__date-sub">{dayjs(offeredAt).fromNow()}</div>
+							</>
+						) : user.is_pro || user.is_premium ? (
+							<span className="zt-admin-pro-users__muted">-</span>
+						) : (
+							<Button
+								small
+								primary
+								icon={<Gift weight="bold" />}
+								text={t('admin_regular_solvers.send_gift')}
+								loading={sending === user.id}
+								disabled={!!sending && sending !== user.id}
+								onClick={() => sendGiftOffer(user)}
+							/>
+						)}
 					</td>
 					<td className="zt-admin-users__cell">
 						<IconButton
@@ -186,6 +237,7 @@ export default function AdminRegularSolvers() {
 								<th className="zt-admin-users__header-cell">{t('admin_regular_solvers.col_days')}</th>
 								<th className="zt-admin-users__header-cell">{t('admin_regular_solvers.col_solves')}</th>
 								<th className="zt-admin-users__header-cell">{t('admin_regular_solvers.col_last')}</th>
+								<th className="zt-admin-users__header-cell">{t('admin_regular_solvers.col_gift')}</th>
 								<th className="zt-admin-users__header-cell" />
 							</tr>
 						</thead>

@@ -3034,6 +3034,11 @@
     "col_days": "Días con resoluciones",
     "col_solves": "Resoluciones",
     "col_last": "Última resolución",
+    "col_gift": "Regalo",
+    "send_gift": "Enviar Easter egg",
+    "gift_sent": "Enviado",
+    "gift_sent_toast": "Mensaje de regalo enviado a {{username}}",
+    "gift_failed": "No se pudo enviar el mensaje",
     "loading": "Cargando...",
     "failed": "No se pudo cargar la lista",
     "empty": "Ningún miembro resolvió {{min}} días en este periodo"
@@ -5886,7 +5891,7 @@
       },
       "pro_gift": {
         "label": "Regalar Pro",
-        "text": "¡Hola {{username}}! He visto que resuelves en ZKT Timer casi todos los días. Como agradecimiento, me gustaría regalarte 3 meses de Pro, si te apetece."
+        "text": "¡Enhorabuena, {{username}}, encontraste un Easter egg! Quienes resuelven en ZKT Timer al menos 15 de los últimos 30 días reciben 3 meses de Pro de regalo, y tú estás en la lista. Para recibirlo, solo responde a este mensaje y lo activo en tu cuenta."
       },
       "pro_granted": {
         "label": "Pro activado",

@@ -274,6 +274,7 @@ export class AdminReportResolver {
 				is_premium: true,
 				pro_expires_at: true,
 				premium_expires_at: true,
+				pro_gift_offered_at: true,
 				profile: {include: {pfp_image: true}},
 			},
 		});

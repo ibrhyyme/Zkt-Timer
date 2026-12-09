@@ -3017,6 +3017,11 @@
     "col_days": "Çözüm günü",
     "col_solves": "Çözüm",
     "col_last": "Son çözüm",
+    "col_gift": "Hediye",
+    "send_gift": "Easter egg gönder",
+    "gift_sent": "Gönderildi",
+    "gift_sent_toast": "{{username}} adlı üyeye hediye mesajı gönderildi",
+    "gift_failed": "Mesaj gönderilemedi",
     "loading": "Yükleniyor...",
     "failed": "Liste yüklenemedi",
     "empty": "Bu aralıkta {{min}} gün çözüm yapan üye yok"
@@ -5865,7 +5870,7 @@
       },
       "pro_gift": {
         "label": "Pro hediyesi",
-        "text": "Merhaba {{username}}, ZKT Timer'da neredeyse her gün çözüm yaptığını gördüm. Teşekkür olarak sana 3 aylık Pro hediye etmek isterim, ister misin?"
+        "text": "Tebrikler {{username}}, bir Easter egg yakaladın! Son 30 günün en az 15'inde ZKT Timer'da çözüm yapanlara 3 aylık Pro hediye ediyoruz ve sen de bu listedesin. Pro'nu almak için bu mesaja bir cevap yazman yeterli, hesabına hemen tanımlayayım."
       },
       "pro_granted": {
         "label": "Pro verildi",
