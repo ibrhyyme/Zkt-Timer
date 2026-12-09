@@ -178,7 +178,7 @@
 		overflow-x: hidden;
 		overscroll-behavior: contain;
 		-webkit-overflow-scrolling: touch;
-		padding-bottom: env(safe-area-inset-bottom, 0px);
+		padding-bottom: var(--safe-area-inset-bottom, 0px);
 	}
 
 	// A screen that owns its layout and scrolling (the algorithm picker with its bottom bar).

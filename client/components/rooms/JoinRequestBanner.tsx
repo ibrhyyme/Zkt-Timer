@@ -21,7 +21,7 @@ export default function JoinRequestBanner({requests, onRespond}: Props) {
 	if (!requests.length) return null;
 
 	return (
-		<div className="fixed left-1/2 top-[calc(env(safe-area-inset-top)+4.5rem)] z-[150] flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 flex-col gap-2 md:top-[calc(var(--nav-h)+4.5rem)]">
+		<div className="fixed left-1/2 top-[calc(var(--safe-area-inset-top)+4.5rem)] z-[150] flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 flex-col gap-2 md:top-[calc(var(--nav-h)+4.5rem)]">
 			{requests.map((request) => (
 				<div
 					key={request.user_id}

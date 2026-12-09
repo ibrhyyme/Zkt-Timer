@@ -629,7 +629,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.35rem;
-		padding: $zt-space-2 $zt-space-3 calc(#{$zt-space-2} + env(safe-area-inset-bottom, 0px));
+		padding: $zt-space-2 $zt-space-3 calc(#{$zt-space-2} + var(--safe-area-inset-bottom, 0px));
 		border-top: $zt-sheet-rule;
 		background: rgb(var(--background-color));
 		box-shadow: inset 0 0 0 999px $zt-sheet-lift;

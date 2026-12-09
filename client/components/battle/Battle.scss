@@ -135,11 +135,11 @@ $bottom-corner-clearance: 210px;
 		// the block first child, so the halves are actually the second and the fourth. The notch
 		// has been eating the top card edge for as long as the rules have been here.
 		&--top {
-			margin-top: calc(6px + env(safe-area-inset-top, 0px));
+			margin-top: calc(6px + var(--safe-area-inset-top, 0px));
 		}
 
 		&--bottom {
-			margin-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+			margin-bottom: calc(6px + var(--safe-area-inset-bottom, 0px));
 		}
 
 		// touch-action is NOT inherited, so a child of a display-only block does not pick up that
@@ -717,7 +717,7 @@ $bottom-corner-clearance: 210px;
 		-webkit-overflow-scrolling: touch;
 		// Puts back what the block turns off, or the menu cannot be scrolled at all.
 		touch-action: auto;
-		padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px));
+		padding: calc(20px + var(--safe-area-inset-top, 0px)) 20px calc(20px + var(--safe-area-inset-bottom, 0px));
 	}
 
 	&__overlay-header {

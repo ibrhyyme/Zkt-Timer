@@ -196,7 +196,7 @@
 			max-height: 90vh;
 			max-height: 90dvh;
 			padding: 0 20px 24px;
-			padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+			padding-bottom: calc(24px + var(--safe-area-inset-bottom, 0px));
 			border: none;
 			// !important: --compact sets its corner that way, and a compact modal is a sheet here too.
 			border-radius: $zt-radius-bottom-sheet $zt-radius-bottom-sheet 0 0 !important;

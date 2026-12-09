@@ -36,7 +36,7 @@
 		overflow-x: hidden;
 		max-width: 100%;
 		padding: 0.75rem;
-		padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+		padding-bottom: calc(1.5rem + var(--safe-area-inset-bottom, 0px));
 	}
 
 	&__training-layout {

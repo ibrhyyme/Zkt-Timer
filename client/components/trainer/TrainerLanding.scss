@@ -23,7 +23,7 @@
 
 		// Phone card stack: the stack sets its own width.
 		&--stack {
-			padding: 16px 16px calc(32px + env(safe-area-inset-bottom, 0px));
+			padding: 16px 16px calc(32px + var(--safe-area-inset-bottom, 0px));
 		}
 
 		// Hub: two cards, a narrower column so they do not stretch across a wide screen.

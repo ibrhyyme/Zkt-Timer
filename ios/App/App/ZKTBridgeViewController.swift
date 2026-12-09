@@ -8,14 +8,17 @@ class ZKTBridgeViewController: CAPBridgeViewController {
     // reachability-driven loading machinery (NWPathMonitor, offline page, first-launch
     // retries, isLoading KVO) is gone — a local load cannot fail for network reasons.
     // Offline behavior lives entirely in the web layer now; freshness comes from the
-    // Capgo updater. This controller only registers custom plugins and manages the
-    // back-gesture policy.
+    // Capgo updater. This controller only registers custom plugins, manages the
+    // back-gesture policy and forwards safe-area changes to SafeAreaPlugin.
+
+    private let safeAreaPlugin = SafeAreaPlugin()
 
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(NativeAudioPlugin())
         bridge?.registerPluginInstance(SlamDetectorPlugin())
         bridge?.registerPluginInstance(MagnetDetectorPlugin())
         bridge?.registerPluginInstance(NativeCalendarPlugin())
+        bridge?.registerPluginInstance(safeAreaPlugin)
 
         // The page itself never rubber-bands (feedback 2.0). The web layer asks for the
         // same with `overscroll-behavior: none` on html/body, but WebKit only honours that
@@ -35,6 +38,13 @@ class ZKTBridgeViewController: CAPBridgeViewController {
             name: .capacitorDecidePolicyForNavigationAction,
             object: nil
         )
+    }
+
+    // WebKit can leave env(safe-area-inset-*) at 0 for the whole session; the web
+    // layer takes UIKit's value from SafeAreaPlugin instead (see that file).
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        safeAreaPlugin.insetsDidChange()
     }
 
     deinit {

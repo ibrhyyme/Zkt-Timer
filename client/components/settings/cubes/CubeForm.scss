@@ -168,7 +168,7 @@
 	max-height: 92dvh;
 	overflow-y: auto;
 	padding: 14px 20px 24px;
-	padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px) + var(--cube-form-keyboard, 0px));
+	padding-bottom: calc(24px + var(--safe-area-inset-bottom, 0px) + var(--cube-form-keyboard, 0px));
 	border-radius: 28px 28px 0 0;
 	background: rgb(var(--module-color));
 

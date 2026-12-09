@@ -82,9 +82,9 @@ describe('safe-area insets follow reversed use', () => {
 		expect(scss).toMatch(/sa\((top|bottom)/);
 	});
 
-	it('Timer.scss keeps only the desktop root inset raw (mobile overrides that padding)', () => {
+	it('Timer.scss keeps only the desktop root inset unswapped (mobile overrides that padding)', () => {
 		const scss = fs.readFileSync(path.join(root, 'components/timer/Timer.scss'), 'utf8');
-		const raw = scss.match(/env\(safe-area-inset-[a-z]+[^)]*\)/g) || [];
-		expect(raw).toEqual(['env(safe-area-inset-bottom)']);
+		const raw = scss.match(/var\(--safe-area-inset-[a-z]+[^)]*\)/g) || [];
+		expect(raw).toEqual(['var(--safe-area-inset-bottom)']);
 	});
 });

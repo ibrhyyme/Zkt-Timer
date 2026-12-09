@@ -12,8 +12,8 @@
 	&__toggle {
 		all: unset;
 		position: fixed;
-		top: calc(16px + env(safe-area-inset-top));
-		right: calc(16px + env(safe-area-inset-right));
+		top: calc(16px + var(--safe-area-inset-top));
+		right: calc(16px + var(--safe-area-inset-right));
 		z-index: 1000;
 		box-sizing: border-box;
 		display: inline-flex;
@@ -54,8 +54,8 @@
 	// theme and over a custom timer background image.
 	&__history {
 		position: fixed;
-		left: calc(16px + env(safe-area-inset-left));
-		bottom: calc(16px + env(safe-area-inset-bottom));
+		left: calc(16px + var(--safe-area-inset-left));
+		bottom: calc(16px + var(--safe-area-inset-bottom));
 		z-index: 1000;
 		width: 300px;
 		max-width: calc(100vw - 32px);

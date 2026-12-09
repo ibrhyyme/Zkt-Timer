@@ -7,6 +7,7 @@ import { flushSync } from 'react-dom';
 import { Capacitor } from '@capacitor/core';
 import { initCrashlytics, lockTextZoom } from '../util/native-plugins';
 import { initDeepLinkHandler } from '../util/deep-link';
+import { initIosSafeArea } from '../util/ios-safe-area';
 import promise from 'redux-promise-middleware';
 import { applyMiddleware, createStore } from 'redux';
 import { Provider } from 'react-redux';
@@ -81,6 +82,7 @@ if (container.hasChildNodes()) {
 // which signed-out pages (/welcome) never run: crashes there went unreported, system font
 // scaling broke their layout and a cold-start zkttimer:// link was dropped.
 if (Capacitor.isNativePlatform()) {
+	initIosSafeArea(); // UIKit insets into --safe-area-inset-* (WebKit can leave env() at 0)
 	initCrashlytics(); // Native crash reporting (our own Firebase project)
 	lockTextZoom();
 	initDeepLinkHandler(); // zkttimer:// OAuth relay + migrate bridge (local shell)

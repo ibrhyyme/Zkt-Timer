@@ -113,7 +113,7 @@
 
 	// Phone and small tablet: there is no top nav; the timer's own header strip is there.
 	@include bp-down($bp-lg) {
-		top: calc(env(safe-area-inset-top, 0px) + 72px);
+		top: calc(var(--safe-area-inset-top, 0px) + 72px);
 		gap: $zt-space-3;
 		width: calc(100vw - #{$zt-space-5});
 

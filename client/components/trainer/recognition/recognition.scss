@@ -718,7 +718,7 @@
 
 	// ────────── SessionSetup ──────────
 	&__setup {
-		padding: 24px 16px calc(24px + env(safe-area-inset-bottom, 0px)); // CTA home-indicator altında kalmasın
+		padding: 24px 16px calc(24px + var(--safe-area-inset-bottom, 0px)); // CTA home-indicator altında kalmasın
 		display: flex;
 		flex-direction: column;
 		gap: 20px;

@@ -8,12 +8,12 @@
 // maps each box onto itself and nothing moves.
 
 // Safe areas are physical: the notch is now at the reader's bottom and the home indicator
-// at their top. sa() (styles/config.scss) reads these; without the class it is plain env().
+// at their top. sa() (styles/config.scss) reads these; without the class it is --safe-area-inset-*.
 body.#{$namespace}-reversed {
-	--zt-sa-top: env(safe-area-inset-bottom, 0px);
-	--zt-sa-bottom: env(safe-area-inset-top, 0px);
-	--zt-sa-left: env(safe-area-inset-right, 0px);
-	--zt-sa-right: env(safe-area-inset-left, 0px);
+	--zt-sa-top: var(--safe-area-inset-bottom, 0px);
+	--zt-sa-bottom: var(--safe-area-inset-top, 0px);
+	--zt-sa-left: var(--safe-area-inset-right, 0px);
+	--zt-sa-right: var(--safe-area-inset-left, 0px);
 }
 
 // The mobile root is sized by --stable-vh, which only ever grows. Rotation pivots on the

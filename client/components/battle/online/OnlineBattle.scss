@@ -20,7 +20,7 @@
 	overscroll-behavior: none;
 	background: rgb(var(--background-color));
 	color: rgb(var(--text-color));
-	padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+	padding: var(--safe-area-inset-top, 0px) 0 var(--safe-area-inset-bottom, 0px);
 	-webkit-tap-highlight-color: transparent;
 
 	&--match {

@@ -14,7 +14,7 @@
 		width: 100%;
 		max-width: 1200px;
 		margin: 0 auto;
-		padding: 1rem 1rem calc(2rem + env(safe-area-inset-bottom, 0px));
+		padding: 1rem 1rem calc(2rem + var(--safe-area-inset-bottom, 0px));
 		box-sizing: border-box;
 		color: rgb(var(--text-color));
 
@@ -658,7 +658,7 @@
 		justify-content: space-between;
 		gap: 0.5rem;
 		margin-top: 0.75rem;
-		padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+		padding: 0.6rem 0.75rem calc(0.6rem + var(--safe-area-inset-bottom, 0px));
 		border-radius: $zt-radius-md;
 		// Opaque: the rows scroll beneath it.
 		background: rgb(var(--background-color));

@@ -32,7 +32,7 @@ $layout-max: 1120px;
 		// MobileNav portals its notch to <body>, so the avatar is the only child here.
 		justify-content: flex-end;
 		align-items: center;
-		padding: calc(#{$zt-space-2} + env(safe-area-inset-top, 0px)) $zt-space-4 $zt-space-2;
+		padding: calc(#{$zt-space-2} + var(--safe-area-inset-top, 0px)) $zt-space-4 $zt-space-2;
 		background: rgb(var(--background-color));
 
 		@include md {

@@ -144,7 +144,7 @@
 
         @include bp-down($bp-xs) {
             position: absolute;
-            bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+            bottom: calc(1.5rem + var(--safe-area-inset-bottom, 0px));
             left: 0;
             right: 0;
             padding: 0 1.5rem;

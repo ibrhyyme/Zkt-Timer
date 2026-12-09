@@ -1837,7 +1837,7 @@ function FriendlyRoomContent() {
     const mySolves = myParticipant?.solves || [];
 
     return (
-        <div className="fixed inset-0 z-[100] md:fixed md:inset-0 md:top-[var(--nav-h)] md:h-[calc(100vh-var(--nav-h))] flex flex-col bg-background text-text overflow-hidden font-sans pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+        <div className="fixed inset-0 z-[100] md:fixed md:inset-0 md:top-[var(--nav-h)] md:h-[calc(100vh-var(--nav-h))] flex flex-col bg-background text-text overflow-hidden font-sans pt-[var(--safe-area-inset-top)] pb-[var(--safe-area-inset-bottom)]">
             {/* Klima Kavgası effects: the edges never cover the scramble, times or results; the
                 round-end drama moves only copies of them, the real values stay put */}
             {isActive && climateEffectsOn && (
