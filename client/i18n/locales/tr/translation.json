@@ -5826,6 +5826,7 @@
     "request_delete": "Sil",
     "awaiting_accept": "İsteğin kabul edilmesini bekliyorsun",
     "reply_locked": "Bu sohbete cevap yazılamıyor",
+    "closed_by_admin": "Admin bu sohbeti kapattı. Bir sorunun varsa Hesap Ayarları > Destek bölümünden bize yazabilirsin.",
     "error_request_pending": "Bu kişi isteğini kabul edene kadar yeni mesaj gönderemezsin.",
     "mute": "Sessize al",
     "unmute": "Sesi aç",

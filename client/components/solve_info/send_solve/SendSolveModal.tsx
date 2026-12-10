@@ -21,6 +21,7 @@ import {
 	SendMessageDocument,
 } from '../../../@types/generated/graphql';
 import {toastError, toastSuccess} from '../../../util/toast';
+import {getGqlErrorMessage} from '../../../util/gql-error';
 import block from '../../../styles/bem';
 import {useBackdropClose} from '../../../util/hooks/useBackdropClose';
 import './SendSolveModal.scss';
@@ -104,7 +105,7 @@ export default function SendSolveModal({solveId, onClose}: Props) {
 			toastSuccess(t('solve_info.send_sent', {name: picked.username}));
 			onClose();
 		} catch (e) {
-			toastError(e as Error);
+			toastError(getGqlErrorMessage(e, t, 'messages.send_failed'));
 		} finally {
 			setSending(false);
 		}

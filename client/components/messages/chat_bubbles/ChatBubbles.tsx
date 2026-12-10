@@ -48,6 +48,7 @@ import {getDateFromNow} from '../../../util/dates';
 import {getTimeString} from '../../../util/time';
 import {getCubeTypeBucketLabel} from '../../../util/cubes/util';
 import {toastError} from '../../../util/toast';
+import {getGqlErrorMessage} from '../../../util/gql-error';
 import block from '../../../styles/bem';
 import './ChatBubbles.scss';
 
@@ -184,6 +185,8 @@ export default function ChatBubbles() {
 	const [threadAccepted, setThreadAccepted] = useState(false);
 	// Read-only for this side: the answered welcome message (shared/welcome.ts).
 	const [replyLocked, setReplyLocked] = useState(false);
+	// The lock comes from an admin deleting the thread: point the member to support.
+	const [closedByAdmin, setClosedByAdmin] = useState(false);
 	const bottomRef = useRef<HTMLDivElement>(null);
 	// On a phone the open window is the whole screen, and the keyboard covers the bottom
 	// of it without resizing the WebView, so the composer has to be lifted by hand.
@@ -391,7 +394,10 @@ export default function ChatBubbles() {
 				// Already reading this thread: append, do not bump the counter.
 				if (incoming.conversation_id === openId) {
 					setMessages((prev) => (prev.some((m) => m.id === incoming.id) ? prev : [...prev, incoming]));
-					if (reopensThread(incoming)) setReplyLocked(false);
+					if (reopensThread(incoming)) {
+						setReplyLocked(false);
+						setClosedByAdmin(false);
+					}
 					void gqlMutateTyped(MarkConversationReadDocument, {conversationId: incoming.conversation_id}).catch(
 						() => {}
 					);
@@ -505,6 +511,7 @@ export default function ChatBubbles() {
 		setLoading(true);
 		setThreadAccepted(false);
 		setReplyLocked(false);
+		setClosedByAdmin(false);
 		try {
 			const res = await gqlQueryTyped(DmMessagesDocument, {conversationId}, {fetchPolicy: 'no-cache'});
 			// Another bubble was opened while this one loaded: its answer is not wanted.
@@ -514,6 +521,7 @@ export default function ChatBubbles() {
 			setMessages([...rows].reverse());
 			setThreadAccepted(Boolean(res?.data?.messages?.accepted));
 			setReplyLocked(Boolean(res?.data?.messages?.reply_locked));
+			setClosedByAdmin(Boolean(res?.data?.messages?.closed_by_admin));
 			// Not awaited: the messages are already here, and waiting for the read mark
 			// kept the window on "Loading" for a second round trip.
 			void gqlMutateTyped(MarkConversationReadDocument, {conversationId})
@@ -672,7 +680,7 @@ export default function ChatBubbles() {
 			}
 			setDraft('');
 		} catch (e) {
-			toastError(e as Error);
+			toastError(getGqlErrorMessage(e, t, 'messages.send_failed'));
 		} finally {
 			setSending(false);
 		}
@@ -847,6 +855,15 @@ export default function ChatBubbles() {
 							))}
 						<div ref={bottomRef} />
 					</div>
+
+					{closedByAdmin && (
+						<div className={b('window-closed')}>
+							{t('messages.closed_by_admin')}{' '}
+							<Link className={b('window-closed-link')} to="/account/support">
+								{t('support.title')}
+							</Link>
+						</div>
+					)}
 
 					<div className={b('window-composer')}>
 						<AdminTemplates compact username={openBubble.username} recipient={openBubble.user} onPick={setDraft} />

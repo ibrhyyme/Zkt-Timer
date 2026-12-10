@@ -66,6 +66,7 @@ import {getDateFromNow, getFullFormattedDate, getLongDate, getRelativeDayKey, ge
 import {getTimeString} from '../../util/time';
 import {getCubeTypeBucketLabel} from '../../util/cubes/util';
 import {toastError} from '../../util/toast';
+import {getGqlErrorMessage} from '../../util/gql-error';
 import SolvePicker from './SolvePicker';
 import GifPicker from '../common/gif/GifPicker';
 import GifMedia from '../common/gif/GifMedia';
@@ -91,6 +92,7 @@ type ThreadEntry = {
 	accepted: boolean;
 	awaitingAccept: boolean;
 	replyLocked: boolean;
+	closedByAdmin: boolean;
 	muted: boolean;
 	hasOlder: boolean;
 	otherReadAt: Date | null;
@@ -264,6 +266,8 @@ function MessagesPage() {
 	const [awaitingAccept, setAwaitingAccept] = useState(false);
 	// Read-only for this side: the answered welcome message (shared/welcome.ts).
 	const [replyLocked, setReplyLocked] = useState(false);
+	// The lock comes from an admin deleting the thread: point the member to support.
+	const [closedByAdmin, setClosedByAdmin] = useState(false);
 	const [threadMuted, setThreadMuted] = useState(false);
 	const [accepting, setAccepting] = useState(false);
 	// Only one row may sit open; the list owns that, not the row.
@@ -433,6 +437,7 @@ function MessagesPage() {
 			accepted: Boolean(data?.accepted),
 			awaitingAccept: Boolean(data?.awaiting_accept),
 			replyLocked: Boolean(data?.reply_locked),
+			closedByAdmin: Boolean(data?.closed_by_admin),
 			muted: Boolean(data?.muted),
 			hasOlder: Boolean(data?.more_results),
 			otherReadAt: data?.other_read_at ? new Date(data.other_read_at) : null,
@@ -464,6 +469,7 @@ function MessagesPage() {
 			setThreadAccepted(cached?.accepted || false);
 			setAwaitingAccept(cached?.awaitingAccept || false);
 			setReplyLocked(cached?.replyLocked || false);
+			setClosedByAdmin(cached?.closedByAdmin || false);
 			setThreadMuted(cached?.muted || false);
 			setHasOlder(cached?.hasOlder || false);
 			setLoadedReadAt(cached?.otherReadAt || null);
@@ -475,6 +481,7 @@ function MessagesPage() {
 				setThreadAccepted(entry.accepted);
 				setAwaitingAccept(entry.awaitingAccept);
 				setReplyLocked(entry.replyLocked);
+				setClosedByAdmin(entry.closedByAdmin);
 				setThreadMuted(entry.muted);
 				setHasOlder(entry.hasOlder);
 				setLoadedReadAt(entry.otherReadAt);
@@ -498,12 +505,13 @@ function MessagesPage() {
 				messages,
 				accepted: threadAccepted,
 				replyLocked,
+				closedByAdmin,
 				muted: threadMuted,
 				awaitingAccept,
 				hasOlder,
 			});
 		}
-	}, [activeId, threadLoading, messages, threadAccepted, replyLocked, threadMuted, awaitingAccept, hasOlder]);
+	}, [activeId, threadLoading, messages, threadAccepted, replyLocked, closedByAdmin, threadMuted, awaitingAccept, hasOlder]);
 
 	/**
 	 * Catches up after the socket comes back.
@@ -537,6 +545,7 @@ function MessagesPage() {
 					if (!mounted.current || shownThread.current !== conversationId) return;
 					setMessages((prev) => mergeFresh(prev, entry.messages));
 					setReplyLocked(entry.replyLocked);
+					setClosedByAdmin(entry.closedByAdmin);
 					setLoadedReadAt(entry.otherReadAt);
 					// Whatever arrived while away was read the moment it appeared here.
 					void gqlMutateTyped(MarkConversationReadDocument, {conversationId}).catch(() => {});
@@ -657,7 +666,7 @@ function MessagesPage() {
 			if (sent?.conversation_id) history.push(`/messages/${sent.conversation_id}`);
 			return;
 		} catch (e) {
-			toastError(e as Error);
+			toastError(getGqlErrorMessage(e, t, 'messages.send_failed'));
 			setSending(false);
 		}
 	}
@@ -804,7 +813,10 @@ function MessagesPage() {
 						next[local] = incoming;
 						return next;
 					});
-					if (reopensThread(incoming as any)) setReplyLocked(false);
+					if (reopensThread(incoming as any)) {
+						setReplyLocked(false);
+						setClosedByAdmin(false);
+					}
 					void gqlMutateTyped(MarkConversationReadDocument, {conversationId: activeId}).catch(() => {});
 				}
 
@@ -936,7 +948,7 @@ function MessagesPage() {
 				patchThread(vars.conversationId, (prev) =>
 					prev.map((m) => (m.id === localId ? {...m, local_status: 'failed'} : m))
 				);
-				toastError(e as Error);
+				toastError(getGqlErrorMessage(e, t, 'messages.send_failed'));
 			}
 		});
 	}
@@ -1893,6 +1905,15 @@ function MessagesPage() {
 							</span>
 						</div>
 						<CloseButton size="sm" label={t('messages.edit_cancel')} onClick={() => setReplyTo(null)} />
+					</div>
+				)}
+
+				{closedByAdmin && (
+					<div className={b('closed-bar')}>
+						<span className={b('closed-bar-text')}>{t('messages.closed_by_admin')}</span>
+						<Link className={b('closed-bar-link')} to="/account/support">
+							{t('support.title')}
+						</Link>
 					</div>
 				)}
 

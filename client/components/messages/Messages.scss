@@ -773,6 +773,26 @@
 		}
 	}
 
+	// An admin deleted the thread: why the composer is off, and where to go instead.
+	&__closed-bar {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-1;
+		padding: $zt-space-3 $zt-space-4 0;
+		font-size: 13px;
+		line-height: 1.45;
+	}
+
+	&__closed-bar-text {
+		color: $zt-text-muted;
+	}
+
+	&__closed-bar-link {
+		align-self: flex-start;
+		font-weight: 600;
+		color: rgb(var(--primary-color));
+	}
+
 	// The strip above the composer while a reply is being written.
 	&__reply-bar {
 		display: flex;

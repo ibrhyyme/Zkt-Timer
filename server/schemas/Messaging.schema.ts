@@ -182,6 +182,13 @@ export class MessageList {
 	reply_locked?: boolean;
 
 	/**
+	 * Why it is locked when an admin deleted the thread (closedByAdmin): the composer
+	 * points the member to support instead of the generic "can't reply" line.
+	 */
+	@Field({nullable: true})
+	closed_by_admin?: boolean;
+
+	/**
 	 * When the other person last read this thread, so "Seen" survives a reload instead
 	 * of waiting for the next live event. Null unless both sides share read receipts,
 	 * the same rule the socket path applies, and null in a thread with more than one

@@ -353,6 +353,19 @@
 		font-style: italic;
 	}
 
+	// An admin deleted the thread: why the composer is off, and where to go instead.
+	&__window-closed {
+		padding: 8px 12px 0;
+		font-size: 12px;
+		line-height: 1.45;
+		color: $zt-text-muted;
+	}
+
+	&__window-closed-link {
+		font-weight: 600;
+		color: rgb(var(--primary-color));
+	}
+
 	&__window-composer {
 		// Anchors the admin template panel, which opens upward from here.
 		position: relative;

@@ -2704,6 +2704,7 @@ type MessageList {
   awaiting_accept: Boolean
   muted: Boolean
   reply_locked: Boolean
+  closed_by_admin: Boolean
   other_read_at: DateTime
 }
 

@@ -5847,6 +5847,7 @@
     "request_delete": "Eliminar",
     "awaiting_accept": "Esperando a que acepten tu solicitud",
     "reply_locked": "No puedes responder en esta conversación",
+    "closed_by_admin": "Un administrador cerró esta conversación. Si necesitas ayuda, escríbenos desde Ajustes de cuenta > Soporte.",
     "error_request_pending": "No puedes enviar otro mensaje hasta que acepten tu solicitud.",
     "mute": "Silenciar",
     "unmute": "Activar sonido",

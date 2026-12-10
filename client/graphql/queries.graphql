@@ -786,6 +786,7 @@ query dmMessages($conversationId: String!, $before: DateTime) {
 		awaiting_accept
 		muted
 		reply_locked
+		closed_by_admin
 		other_read_at
 	}
 }

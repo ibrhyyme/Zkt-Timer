@@ -5811,6 +5811,7 @@
     "request_delete": "删除",
     "awaiting_accept": "等待对方接受你的请求",
     "reply_locked": "此对话无法回复",
+    "closed_by_admin": "管理员已关闭此对话。如需帮助，请通过 账户设置 > 支持 联系我们。",
     "error_request_pending": "在对方接受请求之前，你无法再发送消息。",
     "mute": "静音",
     "unmute": "取消静音",

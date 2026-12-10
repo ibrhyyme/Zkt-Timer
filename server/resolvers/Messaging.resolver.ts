@@ -36,6 +36,7 @@ import {
 	listMessages,
 	reactionsFor,
 	requestQuotaUsed,
+	closedByAdmin,
 	setConversationMuted,
 	setMessageReaction,
 	markConversationRead,
@@ -223,13 +224,16 @@ export class MessagingResolver {
 			}
 		}
 
+		const closed = !context.user.admin && (await closedByAdmin(conversationId, context.user.id));
+
 		return {
 			messages: rows as unknown as Message[],
 			more_results: rows.length === MESSAGE_PAGE_SIZE,
 			accepted: Boolean(participant.accepted_at),
 			awaiting_accept: await requestQuotaUsed(conversationId, context.user.id),
 			muted: Boolean(participant.muted),
-			reply_locked: Boolean(participant.reply_locked),
+			reply_locked: Boolean(participant.reply_locked) || closed,
+			closed_by_admin: closed,
 			other_read_at: otherReadAt,
 		};
 	}
@@ -365,8 +369,8 @@ export class MessagingResolver {
 		// rather than at the conversation level so it also covers a thread the recipient
 		// later un-accepted, and so the sender gets a clear refusal instead of a message
 		// that silently goes nowhere.
-		// A thread closed for this side (the answered welcome message) takes no more
-		// writing from it. An admin writing in opens it again for everyone else.
+		// A thread closed for this side (the answered welcome message, or one an admin
+		// deleted) takes no more writing from it. An admin writing in opens it again.
 		if (isAdmin) {
 			await getPrisma().conversationParticipant.updateMany({
 				where: {conversation_id: targetConversationId, user_id: {not: senderId}, reply_locked: true},
@@ -375,6 +379,10 @@ export class MessagingResolver {
 		} else if ((await getParticipant(targetConversationId, senderId))?.reply_locked) {
 			throw new GraphQLError(ErrorCode.BAD_INPUT, 'This conversation is closed', {
 				i18nKey: 'messages.reply_locked',
+			});
+		} else if (await closedByAdmin(targetConversationId, senderId)) {
+			throw new GraphQLError(ErrorCode.BAD_INPUT, 'This conversation is closed', {
+				i18nKey: 'messages.closed_by_admin',
 			});
 		}
 
@@ -757,7 +765,7 @@ export class MessagingResolver {
 			throw new GraphQLError(ErrorCode.BAD_INPUT, 'Conversation not found');
 		}
 
-		await clearConversation(conversationId, context.user.id, {backToRequests: Boolean(context.user.admin)});
+		await clearConversation(conversationId, context.user.id);
 		return true;
 	}
 

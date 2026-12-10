@@ -5846,6 +5846,7 @@
     "request_delete": "Delete",
     "awaiting_accept": "Waiting for your request to be accepted",
     "reply_locked": "You can't reply to this conversation",
+    "closed_by_admin": "An admin closed this conversation. If you need help, write to us from Account Settings > Support.",
     "error_request_pending": "You cannot send another message until they accept your request.",
     "mute": "Mute",
     "unmute": "Unmute",
