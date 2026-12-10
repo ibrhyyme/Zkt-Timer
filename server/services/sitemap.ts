@@ -255,6 +255,8 @@ export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlug
 		'/trainer/recognition',
 		'/trainer/efficiency',
 		'/trainer/ollcp',
+		// Square-1 CSP trace: open to visitors, but robots.txt closes /trainer/ for it too.
+		'/trainer/csp-trace',
 		// Judge approval tool, the native app's one-time data bridge, and the link-in-bio
 		// page (noindex on purpose): none of them is a search result.
 		'/judge/approve',

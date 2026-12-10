@@ -16,6 +16,7 @@ jest.mock('../../../client/components/layout/Routes', () => ({
 		{path: '/user/:username'},
 		{path: '/stats', restricted: true},
 		{path: '/trainer/recognition'},
+		{path: '/trainer/csp-trace'},
 	],
 }));
 
