@@ -6,6 +6,7 @@ import { listenForBattleEvents, initBattleRealtime } from '../battle/events';
 import { getUserFromClient, broadcastOnlineUsersChanged, ADMIN_ONLINE_WATCHERS_ROOM, getOnlineUsers, userRoom } from './socket_util';
 import { subscribeRound, unsubscribeRound, unsubscribeAllRounds, setPollerIOGetter } from './WcaLivePoller';
 import { handleSocketTransition } from './dm_presence';
+import { listenForCameraLinkEvents } from '../camera_link/events';
 
 let io: Server;
 
@@ -75,6 +76,9 @@ export function initSocket(server: any) {
 
 		// Online Battle events
 		listenForBattleEvents(client);
+
+		// Kamera Timer phone pairing (signaling only)
+		listenForCameraLinkEvents(client);
 
 		// WCA Live round subscription
 		client.on('wca-live:subscribe', ({competitionId, liveRoundId}: {competitionId: string; liveRoundId: string}) => {

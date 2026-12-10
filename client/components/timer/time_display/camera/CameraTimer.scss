@@ -97,11 +97,47 @@
 		opacity: 0.35;
 	}
 
+	// The phone pairing QR, in the panel body while the camera is off (or under the digits
+	// without a panel). Dark on light whatever the theme: scanners need the contrast.
+	&__qr {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		height: 86%;
+		aspect-ratio: 1;
+		border-radius: $zt-radius-md;
+		overflow: hidden;
+
+		svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	// Without a panel the QR stands under the digits on its own.
+	& > &__qr {
+		position: static;
+		transform: none;
+		width: min(220px, 100%);
+		height: auto;
+	}
+
 	&__warning {
 		max-width: 360px;
 		text-align: center;
 		font-size: 0.9rem;
 		color: rgb(var(--warning-color));
+	}
+
+	&__torch {
+		display: inline-flex;
+		align-items: center;
+		gap: $zt-space-1;
+		margin-left: $zt-space-2;
+		text-decoration: underline;
+		cursor: pointer;
 	}
 
 	&__controls {

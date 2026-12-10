@@ -1,5 +1,6 @@
 import { CameraTimerManifest, cameraBrainUrl } from './availability';
 import { BrainSnap, cameraWarnings, CameraWarning, DEFAULT_STOP_MS, meanLuma, PadEvent } from './decision';
+import { PhoneReceiver, ReceiverStatus } from './phone/receiver';
 
 /**
  * The Kamera Timer's moving parts on the page: the camera stream, the brain worker and the
@@ -10,6 +11,10 @@ import { BrainSnap, cameraWarnings, CameraWarning, DEFAULT_STOP_MS, meanLuma, Pa
  *   from brain: ready { delegate, config } | result { t, id, ms, hands, events, snap, nextMs }
  *               | error { message, fatal }
  *
+ * Two sources: the computer's own camera (getUserMedia, frames from requestVideoFrameCallback)
+ * or a phone paired by QR (phone/receiver.ts: decoded VideoFrames with the phone's capture
+ * time). The brain cannot tell them apart.
+ *
  * Every frame goes with its CAPTURE time (requestVideoFrameCallback), so a slow model or a
  * busy page delays a decision but never changes a measured time. While the brain is busy,
  * newer frames are skipped; between results the brain says how soon it wants the next one
@@ -18,11 +23,15 @@ import { BrainSnap, cameraWarnings, CameraWarning, DEFAULT_STOP_MS, meanLuma, Pa
  */
 
 export type EngineStage = 'off' | 'starting' | 'loading' | 'running' | 'error';
-export type EngineError = 'unsupported' | 'permission' | 'not_found' | 'in_use' | 'camera' | 'brain';
+export type EngineError = 'unsupported' | 'permission' | 'not_found' | 'in_use' | 'camera' | 'brain' | 'phone_lost';
+export type EngineSource = 'local' | 'phone';
 
 export interface EngineStatus {
 	stage: EngineStage;
 	error: EngineError | null;
+	source: EngineSource;
+	/** The phone link while the source is a phone: pairing QR, torch, which way up. */
+	phone: ReceiverStatus | null;
 	/** The camera in use, and the ones to pick from (labels only exist after permission). */
 	deviceId: string | null;
 	cameras: { deviceId: string; label: string }[];
@@ -105,6 +114,8 @@ function errorFromMedia(e: any): EngineError {
 export const INITIAL_STATUS: EngineStatus = {
 	stage: 'off',
 	error: null,
+	source: 'local',
+	phone: null,
 	deviceId: null,
 	cameras: [],
 	width: 0,
@@ -132,6 +143,10 @@ export class CameraTimerEngine {
 	private video: HTMLVideoElement | null = null;
 	private stream: MediaStream | null = null;
 	private worker: Worker | null = null;
+	private receiver: PhoneReceiver | null = null;
+	private generator: any = null;
+	private genWriter: any = null;
+	private genStream: MediaStream | null = null;
 	private listeners = new Set<() => void>();
 	private closed = false;
 	private openSeq = 0;
@@ -144,6 +159,8 @@ export class CameraTimerEngine {
 	private nextMs = 0;
 	private hidden = false;
 	private readyAt = 0;
+	/** When the current picture started (a camera opened, a phone connected): warnings settle from here. */
+	private liveAt = 0;
 	private lastHandsAt: number | null = null;
 	private cameraTimes: number[] = [];
 	private modelMs = 0;
@@ -194,7 +211,8 @@ export class CameraTimerEngine {
 		this.video = video;
 		video.muted = true;
 		video.playsInline = true;
-		this.setStatus({ stage: 'starting', error: null });
+		this.stopPhone();
+		this.setStatus({ stage: 'starting', error: null, source: 'local', phone: null });
 
 		this.stopStream();
 		let stream: MediaStream;
@@ -240,6 +258,7 @@ export class CameraTimerEngine {
 			// autoplay of a muted stream does not fail in practice; frames still arrive
 		}
 		this.cameraTimes = [];
+		this.liveAt = performance.now();
 		this.setStatus({
 			deviceId: settings.deviceId || null,
 			width: settings.width || video.videoWidth || 0,
@@ -255,6 +274,121 @@ export class CameraTimerEngine {
 		this.startBrain();
 		this.pump(video, stream);
 		if (!this.statsTimer) this.statsTimer = setInterval(() => this.tickStats(), STATS_EVERY_MS);
+	}
+
+	/**
+	 * Pairs a phone by QR and takes its camera instead of this computer's. The brain starts
+	 * loading during the pairing; the picture goes into a MediaStreamTrackGenerator shown by the
+	 * same video element (drawing every frame into a canvas grows Chromium's GPU memory).
+	 */
+	openPhone(video: HTMLVideoElement): void {
+		if (this.closed) return;
+		++this.openSeq;
+		this.stopStream();
+		this.stopPhone();
+		this.video = video;
+		video.muted = true;
+		video.playsInline = true;
+		const W: any = window;
+		this.generator = new W.MediaStreamTrackGenerator({ kind: 'video' });
+		this.genWriter = this.generator.writable.getWriter();
+		this.genStream = new MediaStream([this.generator]);
+		this.cameraTimes = [];
+		const receiver = new PhoneReceiver();
+		this.receiver = receiver;
+		receiver.onStatus = (s) => {
+			if (this.receiver !== receiver) return;
+			if (s.stage === 'lost' || s.stage === 'error') {
+				this.note('phone_lost', { stage: s.stage });
+				this.setStatus({ phone: s, stage: 'error', error: 'phone_lost' });
+			} else if (s.stage === 'pairing' || s.stage === 'connecting') {
+				this.setStatus({ phone: s, stage: 'starting', error: null });
+			} else {
+				this.setStatus({ phone: s });
+			}
+		};
+		receiver.onFrame = (frame, t, id) => this.onPhoneFrame(receiver, frame, t, id);
+		this.setStatus({ stage: 'starting', error: null, source: 'phone', phone: receiver.status, deviceId: null, cameras: [] });
+		receiver.start();
+		this.startBrain();
+		if (!this.statsTimer) this.statsTimer = setInterval(() => this.tickStats(), STATS_EVERY_MS);
+	}
+
+	/** A new QR for the phone, after the link was lost. */
+	repairPhone(): void {
+		if (!this.receiver) return;
+		// The phone may come back at another angle: the pads the brain learnt no longer apply.
+		if (this.ready) this.reset();
+		this.receiver.repair();
+	}
+
+	setPhoneTorch(on: boolean): void {
+		this.receiver?.setTorch(on);
+	}
+
+	/** The video element moved (the camera panel came or went): show the picture in the new one. */
+	attachVideo(video: HTMLVideoElement): void {
+		if (this.status.source === 'phone') {
+			this.video = video;
+			video.muted = true;
+			video.playsInline = true;
+			if (this.genStream && this.status.width) {
+				video.srcObject = this.genStream;
+				video.play().catch(() => {});
+			}
+			return;
+		}
+		this.open(video, this.status.deviceId || undefined);
+	}
+
+	private onPhoneFrame(receiver: PhoneReceiver, frame: any, t: number, id: number): void {
+		if (this.closed || this.receiver !== receiver) {
+			frame.close();
+			return;
+		}
+		const now = performance.now();
+		this.cameraTimes.push(t / 1000);
+		if (this.cameraTimes.length > 31) this.cameraTimes.shift();
+		if (frame.displayWidth !== this.status.width || frame.displayHeight !== this.status.height) {
+			this.setStatus({ width: frame.displayWidth, height: frame.displayHeight });
+			this.note('camera', { source: 'phone', width: frame.displayWidth, height: frame.displayHeight });
+		}
+		if (this.status.stage === 'starting' && receiver.status.stage === 'connected') {
+			this.liveAt = now;
+			this.lastHandsAt = null;
+			this.setStatus({ stage: this.ready ? 'running' : 'loading' });
+		}
+		if (now - this.lastBrightnessAt > BRIGHTNESS_EVERY_MS) {
+			this.lastBrightnessAt = now;
+			this.sampleBrightness(frame);
+		}
+		this.offer(now, t, id, () => frame.clone());
+		const video = this.video;
+		if (video && this.genStream && video.srcObject !== this.genStream) {
+			video.srcObject = this.genStream;
+			video.play().catch(() => {});
+		}
+		if (this.genWriter) this.genWriter.write(frame).catch(() => frame.close());
+		else frame.close();
+	}
+
+	private stopPhone(): void {
+		if (this.receiver) {
+			this.receiver.close();
+			this.receiver = null;
+		}
+		if (this.generator) {
+			try {
+				this.genWriter?.close();
+			} catch (e) {
+				// closing anyway
+			}
+			this.generator.stop?.();
+		}
+		this.generator = null;
+		this.genWriter = null;
+		if (this.video && this.genStream && this.video.srcObject === this.genStream) this.video.srcObject = null;
+		this.genStream = null;
 	}
 
 	private async storedDeviceId(): Promise<string | null> {
@@ -306,7 +440,8 @@ export class CameraTimerEngine {
 			if (m.config && typeof m.config.leaveFar === 'number') this.leaveFar = m.config.leaveFar;
 			if (m.config && typeof m.config.stopMs === 'number') this.stopMs = m.config.stopMs;
 			this.note('ready', { delegate: m.delegate });
-			this.setStatus({ stage: this.stream ? 'running' : 'loading', delegate: m.delegate || null });
+			const live = this.stream || (this.receiver && this.receiver.status.stage === 'connected' && this.status.width);
+			this.setStatus({ stage: live ? 'running' : this.status.stage === 'starting' ? 'starting' : 'loading', delegate: m.delegate || null });
 			return;
 		}
 		if (m.type === 'error') {
@@ -353,35 +488,41 @@ export class CameraTimerEngine {
 			// Capture time, on the performance.now() clock; receive time or the callback time
 			// for sources that do not report one.
 			const t: number = md.captureTime ?? md.receiveTime ?? now;
-			if (!this.ready || !this.worker || this.hidden || !(t > this.lastT)) return;
-			if (this.busy) {
-				if (!this.stalled && now - this.sentAt > STALL_MS) {
-					this.stalled = true;
-					this.note('stall', {});
-					this.setStatus({ stage: 'error', error: 'brain' });
+			this.offer(now, t, md.presentedFrames, () => {
+				try {
+					return new (window as any).VideoFrame(video, { timestamp: Math.round(t * 1000) });
+				} catch (e) {
+					return null; // no decodable frame yet
 				}
-				return;
-			}
-			if (t - this.lastSentT < this.nextMs - PACE_SLACK_MS) return;
-
-			let frame: any;
-			try {
-				frame = new (window as any).VideoFrame(video, { timestamp: Math.round(t * 1000) });
-			} catch (e) {
-				return; // no decodable frame yet
-			}
-			this.busy = true;
-			this.sentAt = now;
-			this.lastT = t;
-			this.lastSentT = t;
-			const w = Math.min(MODEL_WIDTH, frame.displayWidth);
-			const h = Math.round((frame.displayHeight * w) / frame.displayWidth);
-			this.worker.postMessage({ type: 'frame', t, id: md.presentedFrames, frame, w, h }, [frame]);
+			});
 		};
 		video.requestVideoFrameCallback(onFrame);
 	}
 
-	private sampleBrightness(video: HTMLVideoElement): void {
+	/** Hands a frame to the brain if it is free and wants one this soon; skips it otherwise. */
+	private offer(now: number, t: number, id: number, makeFrame: () => any): void {
+		if (!this.ready || !this.worker || this.hidden || !(t > this.lastT)) return;
+		if (this.busy) {
+			if (!this.stalled && now - this.sentAt > STALL_MS) {
+				this.stalled = true;
+				this.note('stall', {});
+				this.setStatus({ stage: 'error', error: 'brain' });
+			}
+			return;
+		}
+		if (t - this.lastSentT < this.nextMs - PACE_SLACK_MS) return;
+		const frame = makeFrame();
+		if (!frame) return;
+		this.busy = true;
+		this.sentAt = now;
+		this.lastT = t;
+		this.lastSentT = t;
+		const w = Math.min(MODEL_WIDTH, frame.displayWidth);
+		const h = Math.round((frame.displayHeight * w) / frame.displayWidth);
+		this.worker.postMessage({ type: 'frame', t, id, frame, w, h }, [frame]);
+	}
+
+	private sampleBrightness(video: CanvasImageSource): void {
 		try {
 			if (!this.lumaCanvas) {
 				this.lumaCanvas = document.createElement('canvas');
@@ -414,7 +555,7 @@ export class CameraTimerEngine {
 					brightness: this.brightness,
 					modelMs: this.modelMs,
 					sinceHandsMs: this.lastHandsAt === null ? null : now - this.lastHandsAt,
-					runningMs: now - this.readyAt,
+					runningMs: now - Math.max(this.readyAt, this.liveAt),
 			  })
 			: [];
 		this.setStatus({
@@ -467,6 +608,7 @@ export class CameraTimerEngine {
 			brain: this.manifest.brain,
 			mediapipe: this.manifest.mediapipe,
 			userAgent: navigator.userAgent,
+			source: this.status.source,
 			camera: { width: this.status.width, height: this.status.height, fps: this.status.cameraFps },
 			delegate: this.status.delegate,
 			// [captureTime ms, frame number, model ms, hands (flat x,y,z * 21 each)]
@@ -489,6 +631,7 @@ export class CameraTimerEngine {
 		this.closed = true;
 		this.openSeq++;
 		this.stopStream();
+		this.stopPhone();
 		this.worker?.terminate();
 		this.worker = null;
 		if (this.statsTimer) clearInterval(this.statsTimer);

@@ -75,6 +75,10 @@ export enum RedisNamespace {
 	BATTLE_ABANDONS = 'cd:battle:abandons',
 	BATTLE_RECENT_OPPONENT = 'cd:battle:recent_opponent',
 	BATTLE_ENDED = 'cd:battle:ended',
+	// Kamera Timer phone pairing (server/camera_link): a QR's one-shot token, and each paired
+	// socket's peer for the signaling relay. Both expire in 10 minutes.
+	CAMERA_LINK_TOKEN = 'cd:camlink:token',
+	CAMERA_LINK_PEER = 'cd:camlink:peer',
 }
 
 export type generatedRedisKey = {

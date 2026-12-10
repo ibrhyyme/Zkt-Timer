@@ -1,7 +1,7 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal, unstable_batchedUpdates } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { VideoCamera } from 'phosphor-react';
+import { DeviceMobileCamera, Flashlight, VideoCamera } from 'phosphor-react';
 import block from '../../../../styles/bem';
 import { ITimerContext, TimerContext } from '../../Timer';
 import StartInstructions from '../start_instructions/StartInstructions';
@@ -39,6 +39,8 @@ import {
 } from '../../../../util/camera-timer/status_store';
 import { startBlockReason } from '../../../../util/magnet-start/start_guard';
 import { useCameraViewSlot } from './view_slot';
+import { cameraLinkUrl, phoneReceiverSupported } from '../../../../util/camera-timer/phone/receiver';
+import { qrSvg } from '../../../../util/qr-svg';
 import './CameraTimer.scss';
 
 const b = block('camera-timer');
@@ -47,6 +49,26 @@ const BLIND_SUBSET = /(ni|bld)$/;
 
 // Hold ring radius around a palm, in hand sizes (wrist to middle knuckle): clear of the fingers.
 const HOLD_RING = 1.3;
+
+// Which camera the user picked last: the computer's own or a phone. A phone needs no browser
+// permission (the QR is the permission), so it pairs again as soon as the timer opens.
+const SOURCE_STORAGE_KEY = 'zkt_camera_timer_source';
+
+function readSource(): 'local' | 'phone' {
+	try {
+		return window.localStorage.getItem(SOURCE_STORAGE_KEY) === 'phone' ? 'phone' : 'local';
+	} catch (e) {
+		return 'local';
+	}
+}
+
+function storeSource(source: 'local' | 'phone'): void {
+	try {
+		window.localStorage.setItem(SOURCE_STORAGE_KEY, source);
+	} catch (e) {
+		// a convenience only
+	}
+}
 
 // MediaPipe's 21 hand points, joined as bones.
 const BONES: [number, number][] = [
@@ -283,10 +305,13 @@ export default function CameraTimer() {
 
 		// The user picked this input; once the browser remembers the camera permission the
 		// camera opens with the page. The first time it waits for the button (a permission
-		// prompt nobody asked for on page load is worse than one click).
+		// prompt nobody asked for on page load is worse than one click). A phone the user paired
+		// last time shows its QR at once.
 		let alive = true;
 		const perms: any = (navigator as any).permissions;
-		if (perms?.query) {
+		if (readSource() === 'phone' && phoneReceiverSupported()) {
+			if (videoRef.current) created.openPhone(videoRef.current);
+		} else if (perms?.query) {
 			perms
 				.query({ name: 'camera' })
 				.then((p: any) => {
@@ -317,7 +342,7 @@ export default function CameraTimer() {
 		const video = videoRef.current;
 		if (!engine || !video || engine.status.stage === 'off' || engine.status.stage === 'error') return;
 		if (video.srcObject) return;
-		engine.open(video, engine.status.deviceId || undefined);
+		engine.attachVideo(video);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [slot]);
 
@@ -360,8 +385,22 @@ export default function CameraTimer() {
 	}, [engine, stage, slot]);
 
 	function openCamera(deviceId?: string) {
-		if (engine && videoRef.current) engine.open(videoRef.current, deviceId);
+		if (!engine || !videoRef.current) return;
+		storeSource('local');
+		engine.open(videoRef.current, deviceId);
 	}
+
+	function openPhone() {
+		if (!engine || !videoRef.current) return;
+		storeSource('phone');
+		engine.openPhone(videoRef.current);
+	}
+
+	const phoneToken = status.phone?.token || null;
+	const qr = useMemo(
+		() => (phoneToken && typeof window !== 'undefined' ? qrSvg(cameraLinkUrl(window.location.origin, phoneToken)) : null),
+		[phoneToken]
+	);
 
 	function downloadLog() {
 		if (!engine) return;
@@ -385,15 +424,24 @@ export default function CameraTimer() {
 	const running = stage === 'running';
 	const padState = status.padState;
 
+	const phone = status.source === 'phone' ? status.phone : null;
+	const rotation = phone?.rotation || 0;
+
 	let line: string | null = null;
 	if (stage === 'error') {
 		line = t(`camera_timer.error_${status.error || 'camera'}`);
 	} else if (stage === 'off') {
 		line = t('camera_timer.intro');
+	} else if (stage === 'starting' && phone) {
+		line = phone.stage === 'pairing' ? t('camera_timer.phone_scan') : t('camera_timer.phone_connecting');
 	} else if (stage === 'starting') {
 		line = t('camera_timer.starting');
 	} else if (stage === 'loading') {
 		line = t('camera_timer.loading');
+	} else if (!solving && phone && (rotation === 90 || rotation === 270)) {
+		// The pad rules measure in the frame as it comes; a picture on its side would also
+		// squeeze the panel. Landscape first.
+		line = t('camera_timer.phone_landscape');
 	} else if (!solving) {
 		if (padState === 'ready') {
 			line = inspectionOn && !inInspection ? t('camera_timer.ready_inspection') : t('camera_timer.ready');
@@ -413,12 +461,16 @@ export default function CameraTimer() {
 
 	const pictureHidden = !running && stage !== 'loading';
 	const aspect = status.width && status.height ? { aspectRatio: `${status.width} / ${status.height}` } : undefined;
+	// A phone held the other way round: the picture and the drawing over it turn together.
+	const turn = rotation === 180 ? { transform: 'rotate(180deg)' } : undefined;
 	const media = (
 		<>
-			<video ref={videoRef} className={b('video')} />
-			<canvas ref={canvasRef} className={b('overlay')} />
+			<video ref={videoRef} className={b('video')} style={turn} />
+			<canvas ref={canvasRef} className={b('overlay')} style={turn} />
 		</>
 	);
+	const showQr = !!qr && stage === 'starting';
+	const qrBox = showQr ? <div className={b('qr')} dangerouslySetInnerHTML={{ __html: qr }} /> : null;
 	// Desktop timer: a module-style panel left of the digits, there in every state so the digits
 	// never move when the camera opens. Elsewhere (no panel): its own box under the digits, only
 	// while there is a picture.
@@ -427,16 +479,20 @@ export default function CameraTimer() {
 			<div className={b('panel')}>
 				<div className={b('panel-head')}>{t('camera_timer.camera')}</div>
 				<div className={b('panel-body', { off: pictureHidden })} style={aspect}>
-					{pictureHidden && <VideoCamera className={b('panel-placeholder')} aria-hidden="true" />}
+					{pictureHidden && !showQr && <VideoCamera className={b('panel-placeholder')} aria-hidden="true" />}
+					{qrBox}
 					{media}
 				</div>
 			</div>,
 			slot
 		)
 	) : (
-		<div className={b('stage', { hidden: pictureHidden })} style={aspect}>
-			{media}
-		</div>
+		<>
+			{qrBox}
+			<div className={b('stage', { hidden: pictureHidden })} style={aspect}>
+				{media}
+			</div>
+		</>
 	);
 
 	return (
@@ -453,18 +509,45 @@ export default function CameraTimer() {
 						height: status.height,
 						ms: status.modelMs,
 					})}
+					{warning === 'dark' && phone?.torch === false && (
+						<span className={b('torch')} role="button" onClick={() => engine?.setPhoneTorch(true)}>
+							<Flashlight aria-hidden="true" /> {t('camera_timer.torch_on')}
+						</span>
+					)}
 				</div>
 			)}
 
 			{showControls && (
 				<div className={b('controls')}>
-					{(stage === 'off' || stage === 'error') && status.error !== 'unsupported' && (
+					{status.error === 'phone_lost' && (
+						<ConnectTrigger
+							state="idle"
+							icon={DeviceMobileCamera}
+							text={t('camera_timer.phone_reconnect')}
+							onClick={() => engine?.repairPhone()}
+						/>
+					)}
+					{(stage === 'off' || stage === 'error' || (phone && stage === 'starting')) && status.error !== 'unsupported' && (
 						<ConnectTrigger
 							state="idle"
 							icon={VideoCamera}
 							text={t('camera_timer.open_camera')}
 							onClick={() => openCamera()}
 						/>
+					)}
+					{(stage === 'off' || (stage === 'error' && status.error !== 'phone_lost') || (!phone && running)) &&
+						phoneReceiverSupported() && (
+							<ConnectTrigger
+								state="idle"
+								icon={DeviceMobileCamera}
+								text={t('camera_timer.open_phone')}
+								onClick={openPhone}
+							/>
+						)}
+					{running && phone?.torch === true && (
+						<span className={b('log')} role="button" onClick={() => engine?.setPhoneTorch(false)}>
+							{t('camera_timer.torch_off')}
+						</span>
 					)}
 					{running && cameraOptions.length > 1 && (
 						<SelectMenu

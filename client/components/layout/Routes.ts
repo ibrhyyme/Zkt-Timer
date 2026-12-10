@@ -43,6 +43,7 @@ import OAuthService from '../oauth/OAuthService';
 import WcaLoginCallback from '../oauth/WcaLoginCallback';
 import ZktLoginCallback from '../oauth/ZktLoginCallback';
 import NativeMigrate from '../native_migrate/NativeMigrate';
+import CameraLink from '../camera_link/CameraLink';
 import ForceSignOut from '../login/force_sign_out/ForceSignOut';
 import AnnouncementHistory from '../profile/AnnouncementHistory';
 import Support from '../account/support/Support';
@@ -397,6 +398,9 @@ export const routes: (PageContext | RedirectPath)[] = [
 	route('/oauth/:integrationType', null, App, OAuthService, false, true, false, true),
 	// One-time Faz 2 data bridge: runs on the old origin inside the app WebView
 	route('/native-migrate', null, NativeMigrate, null, false, true, false, true),
+	// Kamera Timer phone camera: the page a phone opens from the desktop's QR. No login, no
+	// nav: the #token is the one-shot permission (server/camera_link).
+	route('/camera-link', null, App, CameraLink, false, true, false, true),
 
 	// Redirects
 	routeRedirect('/account/pro', '/pro'),

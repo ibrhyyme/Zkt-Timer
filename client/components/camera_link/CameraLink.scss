@@ -1,0 +1,69 @@
+@import '../../styles/config';
+
+// The phone's camera page: a head, the preview, one line saying what is happening, the start
+// and torch buttons. Flat, theme colours only; the phone sits on a stand while it streams.
+.#{$namespace}-camera-link {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: $zt-space-4;
+	min-height: 100vh;
+	box-sizing: border-box;
+	padding: $zt-space-5 $zt-space-4 calc(#{$zt-space-5} + #{sa(bottom)});
+	background: rgb(var(--theme-background));
+	color: rgb(var(--text-color));
+	text-align: center;
+
+	&__head {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+		font-size: 1.1rem;
+		font-weight: 600;
+	}
+
+	&__preview {
+		position: relative;
+		width: min(480px, 100%);
+		aspect-ratio: 16 / 9;
+		border-radius: $zt-radius-md;
+		border: 1px solid $zt-card-border;
+		background: $zt-card-bg;
+		overflow: hidden;
+
+		&--off {
+			display: none;
+		}
+	}
+
+	&__video {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	&__line {
+		max-width: 420px;
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.45;
+
+		&--warn {
+			color: rgb(var(--warning-color));
+		}
+	}
+
+	&__hint {
+		max-width: 420px;
+		margin: 0;
+		font-size: 0.85rem;
+		color: $zt-text-muted;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: $zt-space-2;
+	}
+}
