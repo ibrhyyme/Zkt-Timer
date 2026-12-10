@@ -33,13 +33,21 @@ import {
 } from '../../../util/chat-bubbles';
 import {gqlMutateTyped, gqlQueryTyped} from '../../api';
 import {
+	ConversationsDocument,
 	DmMessagesDocument,
 	DmMessagesQuery,
 	SendMessageDocument,
 	MarkConversationReadDocument,
 	SocialPreferenceDocument,
 } from '../../../@types/generated/graphql';
-import {useDmEditListener, useDmMessageListener, useDmPresence, useDmUnsendListener, refreshInbox} from '../../../util/hooks/useInbox';
+import {
+	useDmEditListener,
+	useDmMessageListener,
+	useDmPresence,
+	useDmUnsendListener,
+	refreshInbox,
+	useInbox,
+} from '../../../util/hooks/useInbox';
 import {useKeyboardInset} from '../../../util/hooks/useKeyboardInset';
 import {useMe} from '../../../util/hooks/useMe';
 import {isPro} from '../../../lib/pro';
@@ -440,6 +448,70 @@ export default function ChatBubbles() {
 			[me?.id, openId, maxBubbles, solving, location.pathname, bubblesOn]
 		)
 	);
+
+	/*
+	 * An admin's message that arrived while the member was away. The live listener above
+	 * only sees messages delivered over an open socket, and the app drops its socket 5 s
+	 * after it goes to the background, so a message sent then (or while the member was
+	 * offline) used to wait unseen in the inbox (owner, 2026-12-10). Whenever the unread
+	 * count is above zero, unread admin threads get their head, and on a wide screen the
+	 * newest opens its window, the same as a live arrival. Opening marks it read, so the
+	 * count drops and nothing reopens.
+	 */
+	const {unread_total: unreadTotal} = useInbox();
+	// Read when the answer lands, not when the request left.
+	const surfaceCtx = useRef({openId, solving, pathname: location.pathname});
+	surfaceCtx.current = {openId, solving, pathname: location.pathname};
+	useEffect(() => {
+		if (!me?.id || !appLoaded || unreadTotal <= 0) return;
+		let cancelled = false;
+		gqlQueryTyped(ConversationsDocument, {page: 0, requests: false}, {fetchPolicy: 'no-cache'})
+			.then((res) => {
+				if (cancelled) return;
+				const waiting = (res?.data?.conversations?.conversations || []).filter(
+					(c) => c?.id && c.accepted && (c.unread_count || 0) > 0 && c.other_user?.admin && c.other_user.id
+				);
+				if (!waiting.length) return;
+
+				const known = new Set(bubblesRef.current.map((x) => x.conversationId));
+				const fresh = waiting.filter((c) => !known.has(c.id));
+				if (!fresh.length) return;
+
+				// The list is newest first. Opening it adds its head through the open event,
+				// so it is left out here or the stack would get it twice.
+				const newest = fresh[0];
+				const ctx = surfaceCtx.current;
+				const openNewest =
+					!ctx.openId && !ctx.solving && !ctx.pathname.startsWith('/messages') && bubblesFitScreen();
+				const heads = openNewest ? fresh.slice(1) : fresh;
+
+				setBubbles((prev) => {
+					const added: Bubble[] = heads
+						.filter((c) => !prev.some((x) => x.conversationId === c.id || x.userId === c.other_user.id))
+						.map((c) => ({
+							conversationId: c.id,
+							userId: c.other_user.id,
+							username: c.other_user.username || '',
+							user: c.other_user,
+							unread: c.unread_count || 0,
+						}));
+					return added.length ? [...prev, ...added].slice(-maxBubbles) : prev;
+				});
+
+				if (openNewest) {
+					openChatBubble({
+						conversationId: newest.id,
+						userId: newest.other_user.id,
+						username: newest.other_user.username || '',
+						user: newest.other_user,
+					});
+				}
+			})
+			.catch(() => {});
+		return () => {
+			cancelled = true;
+		};
+	}, [me?.id, appLoaded, unreadTotal]);
 
 	/**
 	 * Opening a conversation from somewhere else in the app, currently the inbox panel.

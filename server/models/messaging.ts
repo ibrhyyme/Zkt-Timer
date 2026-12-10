@@ -123,8 +123,9 @@ export async function isBlockedBetween(userA: string, userB: string): Promise<bo
 /**
  * Admins among `userIds`. The team reads every member's read, typing and online state
  * that the member shares, whatever the admin's own switches say (owner, 2026-12-09):
- * reciprocity protects members from each other, not from the support side. The member's
- * own switch is never bypassed.
+ * reciprocity protects members from each other, not from the support side. Read state is
+ * shown to admins even when the member switched it off (owner, 2026-12-10); typing and
+ * online still follow the member's switch.
  */
 export async function adminsAmong(userIds: string[]): Promise<Set<string>> {
 	if (userIds.length === 0) return new Set();

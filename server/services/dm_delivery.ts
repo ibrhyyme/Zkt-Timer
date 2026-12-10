@@ -19,10 +19,11 @@ export const DM_READ_EVENT = 'dm:read';
  *
  * Reciprocal: you only get to see someone else's if you publish your own. Checked here
  * rather than in the UI, so turning the setting off actually stops the data leaving the
- * server instead of just hiding it. One exception, on the viewer's side only: an admin
- * sees what a member shares even with their own switch off (owner, 2026-12-09). The
- * actor's switch is never bypassed, so a member who turned theirs off stays hidden from
- * the admin too, and the admin's own state still follows the admin's switch.
+ * server instead of just hiding it. Admin exceptions: an admin sees what a member shares
+ * even with their own switch off (owner, 2026-12-09), and sees a member's read state even
+ * when the member switched read receipts off (owner, 2026-12-10: gift offers went
+ * unanswered and there was no telling whether they had been read). Typing stays behind
+ * the member's switch, and the admin's own state still follows the admin's switch.
  */
 export async function sharedWithViewer(
 	actorId: string,
@@ -30,9 +31,9 @@ export async function sharedWithViewer(
 	field: 'read_receipts' | 'typing_indicator'
 ): Promise<boolean> {
 	const [actor, viewer] = await Promise.all([getSocialPreference(actorId), getSocialPreference(viewerId)]);
-	if (!(actor as any)[field]) return false;
-	if ((viewer as any)[field]) return true;
-	return (await adminsAmong([viewerId])).has(viewerId);
+	if ((actor as any)[field] && (viewer as any)[field]) return true;
+	if (!(await adminsAmong([viewerId])).has(viewerId)) return false;
+	return field === 'read_receipts' || Boolean((actor as any)[field]);
 }
 
 /** Ephemeral: never stored, only forwarded to people already in the conversation. */
@@ -181,13 +182,20 @@ export async function broadcastUnsend(params: {
  *
  * Two suppressions, both deliberate:
  *  - recipient has a live socket -> they are looking at the app, the in-app badge is
- *    enough and a buzzing phone next to an open chat is pure annoyance.
+ *    enough and a buzzing phone next to an open chat is pure annoyance. Not for a
+ *    message an admin typed (owner, 2026-12-10): members sat "online" on the timer and
+ *    never noticed the Pro gift offers, so the team's message rings anyway.
  *  - one push per conversation per debounce window -> a 20-message burst must not
  *    produce 20 notifications.
  */
 const PUSH_DEBOUNCE_SECONDS = 30;
 
-async function shouldSendPush(recipientId: string, conversationId: string, accepted: boolean): Promise<boolean> {
+async function shouldSendPush(
+	recipientId: string,
+	conversationId: string,
+	accepted: boolean,
+	fromAdmin: boolean
+): Promise<boolean> {
 	// A pending request never rings a phone. Everything else about the request box is
 	// designed so a stranger cannot push themselves into someone's attention: no chat
 	// bubble, no clickable link, no presence. A notification is the loudest channel of
@@ -211,9 +219,11 @@ async function shouldSendPush(recipientId: string, conversationId: string, accep
 		return false;
 	}
 
-	const online = await getClientIdsInRoom(userRoom(recipientId));
-	if (online && online.size > 0) {
-		return false;
+	if (!fromAdmin) {
+		const online = await getClientIdsInRoom(userRoom(recipientId));
+		if (online && online.size > 0) {
+			return false;
+		}
 	}
 
 	const key = createRedisKey(RedisNamespace.PRO_DATA, `dm_push:${recipientId}:${conversationId}`);
@@ -342,8 +352,10 @@ export async function deliverMessage(params: {
 	 */
 	recipients: {id: string; accepted: boolean}[];
 	senderUsername: string;
+	/** An admin typed it: the push goes out even while the recipient has the app open. */
+	fromAdmin?: boolean;
 }): Promise<void> {
-	const {message, recipients, senderUsername} = params;
+	const {message, recipients, senderUsername, fromAdmin = false} = params;
 
 	try {
 		const io = getSocketIO();
@@ -367,7 +379,7 @@ export async function deliverMessage(params: {
 
 	for (const recipient of recipients) {
 		try {
-			if (await shouldSendPush(recipient.id, message.conversation_id, recipient.accepted)) {
+			if (await shouldSendPush(recipient.id, message.conversation_id, recipient.accepted, fromAdmin)) {
 				await sendPushToUser(
 					recipient.id,
 					senderUsername,
