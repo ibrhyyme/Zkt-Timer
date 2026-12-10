@@ -161,7 +161,7 @@ function ProPageContent() {
 	const [restoring, setRestoring] = useState(false);
 	const [offerings, setOfferings] = useState<IapOfferings>({});
 
-	const {data: iapData, refetch: refetchIap} = useQuery<GetIapStatusQuery>(GetIapStatusDocument, {
+	const {data: iapData, error: iapError, refetch: refetchIap} = useQuery<GetIapStatusQuery>(GetIapStatusDocument, {
 		fetchPolicy: 'cache-and-network',
 		skip: !me,
 	});
@@ -268,6 +268,22 @@ function ProPageContent() {
 	const ownedLifetimeBlocked = isLifetimeOwner && selectedPlan !== 'lifetime';
 	const downgradeBlocked = isIapPro && currentPlanId() === 'yearly' && selectedPlan === 'monthly';
 	const iapPaused = iapStatus?.iap_paused_until;
+
+	// A Pro user may be subscribed through a store, which swaps this page for the
+	// "subscribed via" card. Until the IAP status arrives we cannot tell which view
+	// is right, so render only the shell instead of flashing the purchase page.
+	if (userIsPro && !iapData && !iapError) {
+		return (
+			<div className={b()}>
+				{mobileMode && (
+					<div className={b('mobile-header')}>
+						<MobileNav />
+						<AccountDropdown />
+					</div>
+				)}
+			</div>
+		);
+	}
 
 	if (isIapPro && (!native || isCrossPlatform)) {
 		const platformLabel = subscriptionPlatform === 'android' ? 'Android' : 'iOS';
