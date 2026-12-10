@@ -62,7 +62,7 @@ export const mutateActions = {
 			const emailStrings = getEmailStrings(language);
 
 			sendEmailWithTemplate(user, emailStrings.verification_subject, 'email_verification',
-				buildVerificationEmailData(user, ev.code, language));
+				buildVerificationEmailData(user, ev.code, language)).catch(() => {});
 		}
 	},
 

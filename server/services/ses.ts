@@ -5,6 +5,7 @@ import Handlebars from 'handlebars';
 import mjml2html from 'mjml';
 import { createEmailLog } from '../models/email_log';
 import { UserAccount } from '../schemas/UserAccount.schema';
+import { logger } from './logger';
 
 // Resend client initialization
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -82,17 +83,19 @@ async function sendEmail(email: string, subject: string, body: string) {
 		content = body.join('<br/>');
 	}
 
-	try {
-		const data = await resend.emails.send({
-			from: 'ZKT Timer <hello@zktimer.app>',
-			to: [email],
-			subject: subject,
-			html: content,
-		});
+	// The Resend SDK does not throw on API errors (unverified domain, quota): it
+	// returns them in `error`. Unchecked, every mail failed silently for two days.
+	const {data, error} = await resend.emails.send({
+		from: 'ZKT Timer <hello@zktimer.app>',
+		to: [email],
+		subject: subject,
+		html: content,
+	});
 
-		return data;
-	} catch (error) {
-		console.error('Error sending email with Resend:', error);
-		throw error;
+	if (error) {
+		logger.error('Resend send failed', {error: {name: error.name, message: error.message}, subject});
+		throw new Error(`Resend: ${error.name}: ${error.message}`);
 	}
+
+	return data;
 }

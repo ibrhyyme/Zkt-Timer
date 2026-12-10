@@ -41,7 +41,8 @@ export default abstract class Notification {
 			const prefs = await getOrCreateNotificationPreferences(this.input.user);
 
 			if (prefs[notificationType]) {
-				await sendEmailWithTemplate(this.input.user, this.subject(), 'notification', this.data());
+				// A failed mail must not cost the user the in-app notification.
+				await sendEmailWithTemplate(this.input.user, this.subject(), 'notification', this.data()).catch(() => {});
 			}
 		}
 

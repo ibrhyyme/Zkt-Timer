@@ -59,7 +59,7 @@ export const mutateActions = {
 			const emailStrings = getEmailStrings(language);
 
 			sendEmailWithTemplate(user, emailStrings.forgot_subject, 'forgot_password',
-				buildForgotEmailData(user, fp.code, language));
+				buildForgotEmailData(user, fp.code, language)).catch(() => {});
 		}
 	},
 	checkForgotPasswordCode: async (_, { email, code }, { req }) => {
