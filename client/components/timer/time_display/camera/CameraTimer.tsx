@@ -336,6 +336,12 @@ export default function CameraTimer() {
 		setCameraTimerStatus({ engaged: stage === 'running' });
 	}, [stage]);
 
+	// Admins get the phone's last minute of video with the log download.
+	const isAdmin = !!me?.admin;
+	useEffect(() => {
+		engine?.setRecordVideo(isAdmin);
+	}, [engine, isAdmin]);
+
 	// The video element moved (the camera panel came or went) after the camera opened:
 	// the stream is still on the old element, so open it again into the new one.
 	useEffect(() => {
@@ -404,16 +410,23 @@ export default function CameraTimer() {
 
 	function downloadLog() {
 		if (!engine) return;
-		const url = URL.createObjectURL(engine.exportLog());
 		const d = new Date();
 		const p = (n: number) => String(n).padStart(2, '0');
-		const a = document.createElement('a');
-		a.href = url;
-		a.download = `kamera-timer-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.json`;
-		document.body.appendChild(a);
-		a.click();
-		a.remove();
-		setTimeout(() => URL.revokeObjectURL(url), 1000);
+		const base = `kamera-timer-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+		const save = (blob: Blob, name: string) => {
+			const url = URL.createObjectURL(blob);
+			const a = document.createElement('a');
+			a.href = url;
+			a.download = name;
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
+			setTimeout(() => URL.revokeObjectURL(url), 1000);
+		};
+		save(engine.exportLog(), base + '.json');
+		// With a phone camera, the same minute's video goes along (admins only, never uploaded).
+		const video = engine.exportVideo();
+		if (video) save(video, base + '.video.bin');
 	}
 
 	// Nothing until the manifest is known (it also keeps the server render empty).

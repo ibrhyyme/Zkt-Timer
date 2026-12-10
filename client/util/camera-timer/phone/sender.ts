@@ -36,6 +36,9 @@ export function phoneSenderSupported(): boolean {
 	);
 }
 
+// Camera controls reported to the desktop's admin log.
+const CAMERA_KEYS = ['exposureMode', 'exposureTime', 'exposureCompensation', 'iso', 'focusMode', 'focusDistance', 'whiteBalanceMode', 'colorTemperature', 'zoom', 'torch', 'frameRate', 'width', 'height', 'facingMode'];
+
 export class PhoneSender {
 	status: SenderStatus = { stage: 'idle', error: null, torch: null, width: 0, height: 0, fps: 0 };
 	onStatus: ((s: SenderStatus) => void) | null = null;
@@ -438,8 +441,16 @@ export class PhoneSender {
 	};
 
 	private sendInfo(): void {
-		const s = this.track?.getSettings() || {};
-		this.send({ type: 'info', torch: this.status.torch, width: (s as any).width, height: (s as any).height, fps: (s as any).frameRate, ua: navigator.userAgent });
+		const s: any = this.track?.getSettings() || {};
+		// Which exposure and focus controls this camera offers (a short exposure against motion
+		// blur needs exposureMode 'manual' + exposureTime); the admin log keeps the answer.
+		const caps: any = this.track?.getCapabilities?.() || {};
+		const pick = (o: any) => {
+			const out: Record<string, unknown> = {};
+			for (const k of CAMERA_KEYS) if (o[k] !== undefined) out[k] = o[k];
+			return out;
+		};
+		this.send({ type: 'info', torch: this.status.torch, width: s.width, height: s.height, fps: s.frameRate, ua: navigator.userAgent, settings: pick(s), caps: pick(caps) });
 		this.sendOrient(true);
 	}
 

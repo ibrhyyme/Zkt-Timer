@@ -53,6 +53,8 @@ export interface BrainResult {
 	events: PadEvent[];
 	snap: BrainSnap;
 	nextMs: number;
+	/** The brain's cube check on this frame, when its pad timer asked for one (slap stop). */
+	cube?: unknown;
 }
 
 const MODEL_WIDTH = 640;
@@ -144,6 +146,7 @@ export class CameraTimerEngine {
 	private stream: MediaStream | null = null;
 	private worker: Worker | null = null;
 	private receiver: PhoneReceiver | null = null;
+	private recordVideo = false;
 	private generator: any = null;
 	private genWriter: any = null;
 	private genStream: MediaStream | null = null;
@@ -168,7 +171,7 @@ export class CameraTimerEngine {
 	private lastBrightnessAt = 0;
 	private brightness: number | null = null;
 	private lumaCanvas: HTMLCanvasElement | null = null;
-	private log: { frames: [number, number, number, number[][]][]; events: (PadEvent & { kind?: string })[]; notes: any[] } = {
+	private log: { frames: [number, number, number, number[][], unknown?][]; events: (PadEvent & { kind?: string })[]; notes: any[] } = {
 		frames: [],
 		events: [],
 		notes: [],
@@ -308,6 +311,8 @@ export class CameraTimerEngine {
 			}
 		};
 		receiver.onFrame = (frame, t, id) => this.onPhoneFrame(receiver, frame, t, id);
+		receiver.onInfo = (info) => this.note('phone_info', { info });
+		receiver.recordVideo(this.recordVideo ? LOG_WINDOW_MS : 0);
 		this.setStatus({ stage: 'starting', error: null, source: 'phone', phone: receiver.status, deviceId: null, cameras: [] });
 		receiver.start();
 		this.startBrain();
@@ -320,6 +325,18 @@ export class CameraTimerEngine {
 		// The phone may come back at another angle: the pads the brain learnt no longer apply.
 		if (this.ready) this.reset();
 		this.receiver.repair();
+	}
+
+	/** Admins: keep the phone's last minute of video next to the log (never leaves this computer). */
+	setRecordVideo(on: boolean): void {
+		this.recordVideo = on;
+		this.receiver?.recordVideo(on ? LOG_WINDOW_MS : 0);
+	}
+
+	/** The phone's last minute of encoded video (phone/video_ring.ts), null without one. */
+	exportVideo(): Blob | null {
+		const bytes = this.receiver?.exportVideo();
+		return bytes ? new Blob([bytes as BlobPart], { type: 'application/octet-stream' }) : null;
 	}
 
 	setPhoneTorch(on: boolean): void {
@@ -463,7 +480,9 @@ export class CameraTimerEngine {
 		if (r.hands.length) this.lastHandsAt = performance.now();
 		this.latest = { seq: this.latest.seq + 1, hands: r.hands, snap: r.snap };
 
-		this.log.frames.push([Math.round(r.t * 1000) / 1000, r.id, Math.round(r.ms * 10) / 10, r.hands]);
+		const row: [number, number, number, number[][], unknown?] = [Math.round(r.t * 1000) / 1000, r.id, Math.round(r.ms * 10) / 10, r.hands];
+		if (r.cube !== undefined) row.push(r.cube);
+		this.log.frames.push(row);
 		for (const ev of r.events) this.log.events.push(ev);
 		this.trimLog(r.t);
 
@@ -611,7 +630,8 @@ export class CameraTimerEngine {
 			source: this.status.source,
 			camera: { width: this.status.width, height: this.status.height, fps: this.status.cameraFps },
 			delegate: this.status.delegate,
-			// [captureTime ms, frame number, model ms, hands (flat x,y,z * 21 each)]
+			// [captureTime ms, frame number, model ms, hands (flat x,y,z * 21 each), cube check?]
+			// The phone's video of the same minute is a separate file (frame number = its seq).
 			frames: this.log.frames,
 			events: this.log.events,
 			notes: this.log.notes,

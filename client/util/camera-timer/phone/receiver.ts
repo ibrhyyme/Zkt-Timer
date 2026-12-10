@@ -1,6 +1,7 @@
 import { socketClient } from '../../socket/socketio';
 import { fromB64, PhoneClock, Reassembler, WireDecoderConfig } from './wire';
 import { RTC_CONFIG, waitIceComplete } from './signal';
+import { VideoRing } from './video_ring';
 
 /**
  * The desktop side of the phone camera: pairing by QR (server/camera_link), then the phone's
@@ -40,6 +41,8 @@ export class PhoneReceiver {
 	onStatus: ((s: ReceiverStatus) => void) | null = null;
 	/** A decoded frame, its capture time on performance.now()'s clock and its number. Owns the frame. */
 	onFrame: ((frame: any, t: number, id: number) => void) | null = null;
+	/** What the phone says about its camera (settings, capabilities), for the admin log. */
+	onInfo: ((info: Record<string, unknown>) => void) | null = null;
 
 	private pc: RTCPeerConnection | null = null;
 	private ctl: RTCDataChannel | null = null;
@@ -50,6 +53,7 @@ export class PhoneReceiver {
 	private clock = new PhoneClock();
 	private closed = false;
 	private refreshTimer: ReturnType<typeof setTimeout> | null = null;
+	private ring: VideoRing | null = null;
 
 	private set(partial: Partial<ReceiverStatus>): void {
 		this.status = { ...this.status, ...partial };
@@ -144,6 +148,7 @@ export class PhoneReceiver {
 	private onControl(msg: any): void {
 		if (msg?.type === 'info') {
 			this.set({ torch: typeof msg.torch === 'boolean' ? msg.torch : null });
+			this.onInfo?.(msg);
 		} else if (msg?.type === 'orient' && typeof msg.rotation === 'number') {
 			this.set({ rotation: ((Math.round(msg.rotation / 90) * 90) % 360 + 360) % 360 });
 		} else if (msg?.type === 'torch') {
@@ -155,6 +160,17 @@ export class PhoneReceiver {
 		if (this.ctl && this.ctl.readyState === 'open') this.ctl.send(JSON.stringify(msg));
 	}
 
+	/** Keeps the last windowMs of encoded frames for the admin log (0: off, and forget them). */
+	recordVideo(windowMs: number): void {
+		if (windowMs > 0) this.ring ??= new VideoRing(windowMs);
+		else this.ring = null;
+	}
+
+	/** The recorded frames as a file (video_ring.ts), or null when there are none. */
+	exportVideo(): Uint8Array | null {
+		return this.ring && this.ring.size ? this.ring.toBytes() : null;
+	}
+
 	setTorch(on: boolean): void {
 		this.sendControl({ type: 'torch', on });
 	}
@@ -163,9 +179,11 @@ export class PhoneReceiver {
 		const m = asm.push(buf, now);
 		if (!m) return;
 		if (m.kind === 'config') {
+			this.ring?.setConfig(JSON.stringify(m.config));
 			this.configure(m.config);
 			return;
 		}
+		this.ring?.push(m.seq, m.key, m.tsUs, m.arrival, m.data);
 		if (!this.decoder || this.decoder.state !== 'configured' || (this.waitKey && !m.key)) return;
 		this.waitKey = false;
 		this.arrivals.set(m.tsUs, { arrival: m.arrival, seq: m.seq });
@@ -237,6 +255,8 @@ export class PhoneReceiver {
 		this.configKey = null;
 		this.waitKey = true;
 		this.arrivals.clear();
+		// a new phone numbers its frames from 0 again
+		this.ring?.clear();
 	}
 
 	close(): void {
@@ -249,5 +269,7 @@ export class PhoneReceiver {
 		this.dropPeer();
 		this.onFrame = null;
 		this.onStatus = null;
+		this.onInfo = null;
+		this.ring = null;
 	}
 }
