@@ -4182,7 +4182,10 @@
     "signup": "Регистрация"
   },
   "zkt_auth": {
-    "divider_or_email": "или по email",
+    "divider_or": "или",
+    "email_signin": "Войти по почте",
+    "email_signup": "Регистрация по почте",
+    "other_ways": "Другие способы",
     "continue_with_wca": "Войти через WCA",
     "signup_with_wca": "Регистрация через WCA",
     "signup_with_zkt": "Регистрация через ZKT",
@@ -6824,8 +6827,10 @@
     "error_generic": "Что-то пошло не так."
   },
   "social_login": {
-    "continue_with_apple": "Продолжить с Apple",
-    "continue_with_google": "Продолжить с Google",
+    "signin_with_apple": "Войти через Apple",
+    "signin_with_google": "Войти через Google",
+    "signup_with_apple": "Регистрация через Apple",
+    "signup_with_google": "Регистрация через Google",
     "session_expired": "Сессия истекла. Попробуй ещё раз через Google или Apple.",
     "signup_title": "Выбери имя пользователя",
     "signup_description": "Ты регистрируешься через аккаунт {{provider}}. Имя пользователя можно изменить.",

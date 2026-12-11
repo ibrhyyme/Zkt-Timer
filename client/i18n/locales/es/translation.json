@@ -4113,7 +4113,10 @@
     "signup": "Registrarse"
   },
   "zkt_auth": {
-    "divider_or_email": "o con email",
+    "divider_or": "o",
+    "email_signin": "Iniciar sesión con correo",
+    "email_signup": "Regístrate con correo",
+    "other_ways": "Otras opciones",
     "continue_with_wca": "Iniciar sesión con WCA",
     "signup_with_wca": "Regístrate con WCA",
     "signup_with_zkt": "Regístrate con ZKT",
@@ -6768,8 +6771,10 @@
     "error_generic": "Algo salió mal."
   },
   "social_login": {
-    "continue_with_apple": "Continuar con Apple",
-    "continue_with_google": "Continuar con Google",
+    "signin_with_apple": "Iniciar sesión con Apple",
+    "signin_with_google": "Iniciar sesión con Google",
+    "signup_with_apple": "Regístrate con Apple",
+    "signup_with_google": "Regístrate con Google",
     "session_expired": "Tu sesión caducó. Vuelve a intentarlo con Google o Apple.",
     "signup_title": "Elige un nombre de usuario",
     "signup_description": "Te estás registrando con tu cuenta de {{provider}}. Cambia el nombre de usuario si quieres.",

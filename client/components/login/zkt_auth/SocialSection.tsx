@@ -25,21 +25,23 @@ const b = block('zkt-auth');
 interface Props {
 	/** Visible providers, top to bottom. Empty renders nothing. */
 	providers: SocialProvider[];
+	/** Login tab says "sign in with", signup tab "sign up with" (both allowed by Apple and Google). */
+	mode: 'login' | 'signup';
 	onTrigger?: () => void;
 	onFailure: (code: SocialErrorCode, provider: SocialProvider) => void;
 }
 
 /**
- * "Continue with Apple" / "Continue with Google": full width, same size, stacked,
- * above the ZKT and WCA pair (owner's layout, 2026-12-11). Same copy on the login and
- * signup tabs: the provider decides whether this is a first visit, not the tab.
+ * "Sign in with Apple" / "Sign in with Google" ("Sign up with" on the signup tab): full
+ * width, same size, stacked above ZKT and WCA. The tab only changes the words; the
+ * provider still decides whether this is a first visit.
  *
  * Web: the server runs the redirect flow and comes back to the redirect path, the
  * completion screen or /login with an error code. App: the native plugin returns an
  * ID token and the `socialSignIn` mutation answers like the WCA one does; the session
  * token in its result is stored by the Apollo fetch layer.
  */
-export default function SocialSection({ providers, onTrigger, onFailure }: Props) {
+export default function SocialSection({ providers, mode, onTrigger, onFailure }: Props) {
 	const { t } = useTranslation();
 	const [busy, setBusy] = useState<SocialProvider | null>(null);
 
@@ -117,7 +119,7 @@ export default function SocialSection({ providers, onTrigger, onFailure }: Props
 				>
 					<SocialLogo provider={provider} size={18} className={b('social-logo')} />
 					<span>
-						{busy === provider ? t('zkt_auth.connecting') : t(`social_login.continue_with_${provider}`)}
+						{busy === provider ? t('zkt_auth.connecting') : t(`social_login.${mode === 'signup' ? 'signup' : 'signin'}_with_${provider}`)}
 					</span>
 				</button>
 			))}

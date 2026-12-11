@@ -4080,7 +4080,10 @@
     "signup": "注册"
   },
   "zkt_auth": {
-    "divider_or_email": "或使用邮箱",
+    "divider_or": "或",
+    "email_signin": "使用邮箱登录",
+    "email_signup": "使用邮箱注册",
+    "other_ways": "其他方式",
     "continue_with_wca": "使用 WCA 登录",
     "signup_with_wca": "使用 WCA 注册",
     "signup_with_zkt": "使用 ZKT 注册",
@@ -6731,8 +6734,10 @@
     "error_generic": "出错了。"
   },
   "social_login": {
-    "continue_with_apple": "通过 Apple 继续",
-    "continue_with_google": "通过 Google 继续",
+    "signin_with_apple": "通过 Apple 登录",
+    "signin_with_google": "使用 Google 登录",
+    "signup_with_apple": "通过 Apple 注册",
+    "signup_with_google": "使用 Google 注册",
     "session_expired": "会话已过期。请用 Google 或 Apple 重新登录。",
     "signup_title": "设置用户名",
     "signup_description": "你正在用 {{provider}} 账号注册。用户名可以修改。",

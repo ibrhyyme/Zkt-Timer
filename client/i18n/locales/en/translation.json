@@ -4113,8 +4113,11 @@
     "signup": "Sign up"
   },
   "zkt_auth": {
-    "divider_or_email": "or with email",
-    "continue_with_wca": "Log in with WCA",
+    "divider_or": "or",
+    "email_signin": "Sign in with email",
+    "email_signup": "Sign up with email",
+    "other_ways": "Other ways",
+    "continue_with_wca": "Sign in with WCA",
     "signup_with_wca": "Sign up with WCA",
     "signup_with_zkt": "Sign up with ZKT",
     "connecting": "Connecting…",
@@ -6767,8 +6770,10 @@
     "error_generic": "Something went wrong."
   },
   "social_login": {
-    "continue_with_apple": "Continue with Apple",
-    "continue_with_google": "Continue with Google",
+    "signin_with_apple": "Sign in with Apple",
+    "signin_with_google": "Sign in with Google",
+    "signup_with_apple": "Sign up with Apple",
+    "signup_with_google": "Sign up with Google",
     "session_expired": "Your session expired. Try again with Google or Apple.",
     "signup_title": "Choose a username",
     "signup_description": "You're signing up with your {{provider}} account. Change the username if you like.",

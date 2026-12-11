@@ -13,8 +13,6 @@ interface Props {
 	onTrigger?: () => void;
 	/** Signup tab says "sign up", not "log in" — same button, different promise. */
 	mode?: 'login' | 'signup';
-	/** Half width beside WCA, under the Apple and Google buttons: the label shrinks to the name. */
-	compact?: boolean;
 }
 
 /**
@@ -24,7 +22,7 @@ interface Props {
  * Turkish competitor now (it is what their competition results are keyed on),
  * and WCA is the older door.
  */
-export default function ZktSection({ onTrigger, mode = 'login', compact = false }: Props) {
+export default function ZktSection({ onTrigger, mode = 'login' }: Props) {
 	const { t } = useTranslation();
 	const [loading, setLoading] = useState(false);
 
@@ -51,18 +49,17 @@ export default function ZktSection({ onTrigger, mode = 'login', compact = false 
 	return (
 		<button
 			type="button"
-			className={b('btn', { zkt: true, compact })}
+			className={b('btn', { zkt: true })}
 			onClick={handleClick}
 			disabled={loading}
-			aria-label={compact && !loading ? label : undefined}
 		>
 			{/* The auth scene is dark in every theme, so always the white-lettered badge. */}
 			<img
 				src={resourceUri(ZKT_BADGE_ON_DARK)}
-				alt={compact ? '' : 'Zeka Küpü Türkiye'}
+				alt=""
 				className={b('zkt-logo-img')}
 			/>
-			<span>{loading ? t('zkt_auth.connecting') : compact ? 'ZKT' : label}</span>
+			<span>{loading ? t('zkt_auth.connecting') : label}</span>
 		</button>
 	);
 }

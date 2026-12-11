@@ -1,5 +1,6 @@
 import React, { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CaretLeft, EnvelopeSimple } from 'phosphor-react';
 import block from '../../../styles/bem';
 import { useKeyboardInset } from '../../../util/hooks/useKeyboardInset';
 import LanguageSwitcher from '../../common/language_switcher/LanguageSwitcher';
@@ -64,6 +65,9 @@ export default function ZktAuthScene({
 		...(appleVisible ? (['apple'] as const) : []),
 		...(googleVisible ? (['google'] as const) : []),
 	];
+	// E-mail is the fifth way in, behind its own button; its form replaces the provider
+	// list until "Other ways" brings the list back (owner's pick, 2026-12-12).
+	const [emailOpen, setEmailOpen] = useState(false);
 	const [socialFailure, setSocialFailure] = useState<{ code: SocialErrorCode; provider: SocialProvider | null } | null>(
 		null
 	);
@@ -118,6 +122,11 @@ export default function ZktAuthScene({
 	useEffect(() => {
 		setMode(initialMode);
 	}, [initialMode]);
+
+	// Someone who ticked "Remember me" comes back to the e-mail form, already filled.
+	useEffect(() => {
+		if (localStorage.getItem('rememberedEmail')) setEmailOpen(true);
+	}, []);
 
 	// A Google or Apple web callback that failed lands on /login?social_error=<code>.
 	// Read once, then dropped from the address so a reload starts clean (the
@@ -273,36 +282,47 @@ export default function ZktAuthScene({
 					</div>
 				) : (
 					<AuthCard mode={cardMode} setMode={handleModeChange}>
-						{isFormMode && (
-							<div className={b('providers', { compact: socialProviders.length > 0 })}>
-								{/* Apple and Google stacked at full width on top, ZKT and WCA
-								    side by side under them (owner's layout, 2026-12-11). With
-								    no social button the pair stays stacked with full labels. */}
+						{isFormMode && !emailOpen && (
+							<div className={b('providers')}>
+								{/* Five equal full-width ways in, one wording: "X ile giriş yap" on
+								    the login tab, "X ile kayıt ol" on signup (owner, 2026-12-12).
+								    Apple first: App Store 4.8 keeps it no lower than the others. */}
 								<SocialSection
 									providers={socialProviders}
+									mode={mode === 'signup' ? 'signup' : 'login'}
 									onTrigger={choreography.onWcaTrigger}
 									onFailure={(code, provider) => setSocialFailure({ code, provider })}
 								/>
-								<div className={b('providers-pair')}>
-									{/* ZKT first: it is the identity the federation issues now,
-									    and the one a Turkish competitor's results hang off. */}
-									<ZktSection
-										onTrigger={choreography.onWcaTrigger}
-										mode={mode === 'signup' ? 'signup' : 'login'}
-										compact={socialProviders.length > 0}
-									/>
-									<WcaSection
-										onTrigger={choreography.onWcaTrigger}
-										mode={mode === 'signup' ? 'signup' : 'login'}
-										compact={socialProviders.length > 0}
-									/>
-								</div>
+								{/* ZKT first: it is the identity the federation issues now,
+								    and the one a Turkish competitor's results hang off. */}
+								<ZktSection
+									onTrigger={choreography.onWcaTrigger}
+									mode={mode === 'signup' ? 'signup' : 'login'}
+								/>
+								<WcaSection
+									onTrigger={choreography.onWcaTrigger}
+									mode={mode === 'signup' ? 'signup' : 'login'}
+								/>
 								<div className={b('divider')}>
-									<span>{t('zkt_auth.divider_or_email')}</span>
+									<span>{t('zkt_auth.divider_or')}</span>
 								</div>
+								<button
+									type="button"
+									className={b('btn', { email: true })}
+									onClick={() => setEmailOpen(true)}
+								>
+									<EnvelopeSimple size={20} />
+									<span>{t(mode === 'signup' ? 'zkt_auth.email_signup' : 'zkt_auth.email_signin')}</span>
+								</button>
 							</div>
 						)}
-						{body}
+						{isFormMode && emailOpen && (
+							<button type="button" className={b('other-ways')} onClick={() => setEmailOpen(false)}>
+								<CaretLeft size={16} weight="bold" />
+								{t('zkt_auth.other_ways')}
+							</button>
+						)}
+						{(!isFormMode || emailOpen) && body}
 					</AuthCard>
 				)}
 			</div>

@@ -4095,7 +4095,10 @@
     "signup": "Kayıt ol"
   },
   "zkt_auth": {
-    "divider_or_email": "ya da e-postayla",
+    "divider_or": "ya da",
+    "email_signin": "E-posta ile giriş yap",
+    "email_signup": "E-posta ile kayıt ol",
+    "other_ways": "Diğer yollar",
     "continue_with_wca": "WCA ile giriş yap",
     "signup_with_wca": "WCA ile kayıt ol",
     "signup_with_zkt": "ZKT ile kayıt ol",
@@ -6747,8 +6750,10 @@
     "error_generic": "Bir hata oluştu."
   },
   "social_login": {
-    "continue_with_apple": "Apple ile devam et",
-    "continue_with_google": "Google ile devam et",
+    "signin_with_apple": "Apple ile giriş yap",
+    "signin_with_google": "Google ile giriş yap",
+    "signup_with_apple": "Apple ile kayıt ol",
+    "signup_with_google": "Google ile kayıt ol",
     "session_expired": "Oturumun süresi doldu. Google ya da Apple ile yeniden dene.",
     "signup_title": "Kullanıcı adı belirle",
     "signup_description": "{{provider}} hesabınla kayıt oluyorsun. Kullanıcı adını istersen değiştir.",
