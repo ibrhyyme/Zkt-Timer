@@ -3,6 +3,7 @@ import App from './App';
 import Sessions from '../sessions/Sessions';
 import Stats from '../stats/Stats';
 import LoginWrapper from '../login/LoginWrapper';
+import {SOCIAL_SIGNUP_ROUTE} from '../../../shared/social_auth';
 import Trainer from '../trainer/Trainer';
 import Account from '../account/Account';
 import DangerZone from '../account/danger_zone/DangerZone';
@@ -42,6 +43,7 @@ import LinkedAccounts from '../account/linked_accounts/LinkedAccounts';
 import OAuthService from '../oauth/OAuthService';
 import WcaLoginCallback from '../oauth/WcaLoginCallback';
 import ZktLoginCallback from '../oauth/ZktLoginCallback';
+import SocialLoginCallback from '../oauth/SocialLoginCallback';
 import NativeMigrate from '../native_migrate/NativeMigrate';
 import CameraLink from '../camera_link/CameraLink';
 import ForceSignOut from '../login/force_sign_out/ForceSignOut';
@@ -214,6 +216,7 @@ export const routes: (PageContext | RedirectPath)[] = [
 	route('/verify-email', null, App, LoginWrapper, false, true, false, true),
 	route('/wca-signup', null, App, LoginWrapper, false, true, false, true),
 	route('/zkt-signup', null, App, LoginWrapper, false, true, false, true),
+	route(SOCIAL_SIGNUP_ROUTE, null, App, LoginWrapper, false, true, false, true),
 	route('/sessions', null, App, Sessions, false),
 	route('/solves', null, App, Solves, false),
 	// Reachable without an account on purpose: the page itself renders the
@@ -392,6 +395,8 @@ export const routes: (PageContext | RedirectPath)[] = [
 	// Must stay ABOVE /oauth/:integrationType — that wildcard would otherwise
 	// swallow this path and try to LINK an account instead of signing one in.
 	route('/oauth/zkt/login', null, App, ZktLoginCallback, false, true, false, true),
+	// Android Apple return leg (zkttimer://oauth/social/apple?ticket=). Also above the wildcard.
+	route('/oauth/social/:provider', null, App, SocialLoginCallback, false, true, false, true),
 	// NOT restricted: the native relay renders this page in the EXTERNAL browser with
 	// no session — SSR 401 would eat the OAuth code. createIntegration enforces auth
 	// server-side, so an unauthenticated web visitor still can't link anything.

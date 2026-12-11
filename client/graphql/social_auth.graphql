@@ -1,0 +1,70 @@
+# Google + Apple sign-in. Web goes through the server redirect routes
+# (shared/social_auth.ts); these are the app's native path and Linked Accounts.
+
+fragment SocialSignInResultFragment on SocialSignInResult {
+	success
+	needsUsername
+	sessionToken
+	pendingToken
+	suggestedUsername
+	isPrivateRelay
+}
+
+mutation socialSignIn(
+	$provider: String!
+	$idToken: String!
+	$nonce: String
+	$authorizationCode: String
+	$firstName: String
+	$lastName: String
+) {
+	socialSignIn(
+		provider: $provider
+		idToken: $idToken
+		nonce: $nonce
+		authorizationCode: $authorizationCode
+		firstName: $firstName
+		lastName: $lastName
+	) {
+		...SocialSignInResultFragment
+	}
+}
+
+mutation completeSocialSignup($username: String!, $acceptedTerms: Boolean!, $pendingToken: String) {
+	completeSocialSignup(username: $username, acceptedTerms: $acceptedTerms, pendingToken: $pendingToken) {
+		id
+		session_token
+	}
+}
+
+mutation linkSocialAccount(
+	$provider: String!
+	$idToken: String!
+	$nonce: String
+	$authorizationCode: String
+	$firstName: String
+	$lastName: String
+) {
+	linkSocialAccount(
+		provider: $provider
+		idToken: $idToken
+		nonce: $nonce
+		authorizationCode: $authorizationCode
+		firstName: $firstName
+		lastName: $lastName
+	) {
+		success
+	}
+}
+
+mutation unlinkSocialAccount($provider: String!) {
+	unlinkSocialAccount(provider: $provider)
+}
+
+query mySocialIdentities {
+	mySocialIdentities {
+		provider
+		email
+		created_at
+	}
+}

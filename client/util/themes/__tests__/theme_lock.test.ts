@@ -7,7 +7,7 @@ import {FIXED_THEME_PATH, isFixedThemePath, isLightThemePath, isThemeLocked, loc
 // theme, and a visitor who is not signed in has no theme of their own.
 describe('theme lock', () => {
 	it('pins the fixed pages for a signed-in user', () => {
-		for (const p of ['/login', '/signup', '/wca-signup', '/zkt-signup', '/welcome', '/signup/step']) {
+		for (const p of ['/login', '/signup', '/wca-signup', '/zkt-signup', '/social-signup', '/welcome', '/signup/step']) {
 			expect(isThemeLocked(p, true)).toBe(true);
 		}
 	});

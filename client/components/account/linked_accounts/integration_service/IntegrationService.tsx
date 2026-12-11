@@ -120,9 +120,7 @@ export default function IntegrationService(props: Props) {
 	if (integration) {
 		if (!hasPassword) {
 			revokeButton = (
-				<p style={{fontSize: '0.8rem', marginTop: '0.5rem'}}>
-					{t('integration.disconnect_no_password')}
-				</p>
+				<p className={b('note')}>{t('integration.disconnect_no_password')}</p>
 			);
 		} else {
 			revokeButton = (
@@ -142,9 +140,7 @@ export default function IntegrationService(props: Props) {
 				<img alt={`Logo for ${service.name}`} src={logoSrc} />
 				<h4>{service.name}</h4>
 			</div>
-			<div className={b('description')}>
-				<p>{t(`integration.${integrationType}_description`)}</p>
-			</div>
+			<p className={b('description')}>{t(`integration.${integrationType}_description`)}</p>
 			<div className={b('actions')}>
 				<Button
 					fullWidth

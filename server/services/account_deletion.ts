@@ -6,6 +6,7 @@ import {UserAccount} from '../schemas/UserAccount.schema';
 import {IntegrationType} from '../../shared/integration';
 import {logger} from './logger';
 import {deleteObject} from './storage';
+import {revokeAppleToken} from './social_auth';
 
 /**
  * Deleting an account has to reach further than the database.
@@ -79,6 +80,31 @@ async function revokeProviderGrants(user: UserAccount): Promise<void> {
 	);
 }
 
+type AppleTokenRow = {apple_refresh_token: string | null; apple_client_id: string | null};
+
+/** Read with the other rows, before the delete cascades them away. */
+function findAppleTokens(userId: string): Promise<AppleTokenRow[]> {
+	return getPrisma().socialIdentity.findMany({
+		where: {user_id: userId, provider: 'apple'},
+		select: {apple_refresh_token: true, apple_client_id: true},
+	});
+}
+
+/** Apple requires the Sign in with Apple token to be revoked when the account is deleted. */
+async function revokeAppleTokens(userId: string, rows: AppleTokenRow[]): Promise<void> {
+	await Promise.all(
+		rows.map(async ({apple_refresh_token, apple_client_id}) => {
+			if (!apple_refresh_token || !apple_client_id) return;
+			try {
+				const revoked = await withTimeout(revokeAppleToken(apple_refresh_token, apple_client_id));
+				if (!revoked) logger.warn('[AccountDeletion] Apple token revoke refused', {userId});
+			} catch (err: any) {
+				logger.warn('[AccountDeletion] Apple token revoke failed', {userId, error: err?.message});
+			}
+		})
+	);
+}
+
 async function removeFiles(userId: string, storagePaths: string[]): Promise<void> {
 	for (const storagePath of storagePaths) {
 		try {
@@ -100,13 +126,14 @@ async function removeRevenueCatCustomer(userId: string, revenueCatUserId?: strin
 }
 
 export async function deleteAccountCompletely(user: UserAccount): Promise<void> {
-	const [storagePaths, account] = await Promise.all([
+	const [storagePaths, account, appleTokens] = await Promise.all([
 		collectStoragePaths(user.id),
 		getPrisma().userAccount.findUnique({where: {id: user.id}, select: {revenuecat_user_id: true}}),
+		findAppleTokens(user.id),
 	]);
 
 	// Only after the reads: a failed read must not cost a surviving account its grants.
-	await revokeProviderGrants(user);
+	await Promise.all([revokeProviderGrants(user), revokeAppleTokens(user.id, appleTokens)]);
 
 	// Throws when the transaction fails, which leaves the files and the customer record
 	// in place for an account that still exists.

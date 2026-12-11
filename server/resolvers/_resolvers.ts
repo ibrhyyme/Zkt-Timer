@@ -32,6 +32,7 @@ export * from './OllcpStat.resolver';
 export * from './WcaCompetition.resolver';
 export * from './WcaAuth.resolver';
 export * from './ZktAuth.resolver';
+export * from './SocialAuth.resolver';
 export * from './WcaResult.resolver';
 export * from './WcaSchedule.resolver';
 export * from './PromoCode.resolver';

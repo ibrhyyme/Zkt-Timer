@@ -1,7 +1,15 @@
 @import '../../../../styles/config';
 
+// One layout for every card in Linked Accounts: ZKT, WCA and the social providers
+// (social_account/SocialAccountCard uses these classes too), so they match exactly.
+$integration-logo-size: 70px;
+// A bare mark (Apple, Google) fills its box edge to edge; the ZKT and WCA badges leave
+// a margin inside theirs. Drawn smaller in the same box, the two weigh the same.
+$integration-glyph-size: 52px;
+
 .#{$namespace}-integration {
 	width: 100%;
+	height: 100%;
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -11,20 +19,37 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+		color: rgb(var(--text-color));
 
 		img {
-			width: 70px;
-			height: auto;
+			display: block;
+			width: $integration-logo-size;
+			height: $integration-logo-size;
+			object-fit: contain;
 		}
 
 		h4 {
-			margin-top: 10px;
+			margin-top: $zt-space-3;
 		}
 	}
 
+	&__glyph {
+		display: block;
+		width: $integration-glyph-size;
+		height: $integration-glyph-size;
+		margin: calc((#{$integration-logo-size} - #{$integration-glyph-size}) / 2);
+	}
+
+	// Grows to fill the card, so the buttons sit on one line across a row of cards.
+	// A <p> on every card: the global p rule's size and margin are overridden here.
 	&__description {
-		font-size: 0.85rem;
-		margin: 5px 0 10px;
+		flex: 1;
+		width: 100%;
+		margin: $zt-space-1 0 $zt-space-3;
+		font-size: 1rem;
+		line-height: 1.45;
+		text-align: center;
+		overflow-wrap: anywhere;
 	}
 
 	&__actions {
@@ -32,9 +57,19 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+		gap: $zt-space-1;
+	}
 
-		> *:not(:last-child) {
-			margin-bottom: 5px;
+	// Said instead of the disconnect button when it is the last way in.
+	&__note {
+		margin: $zt-space-1 0 0;
+		font-size: 0.8rem;
+		text-align: center;
+		color: $zt-text-muted;
+
+		a {
+			color: rgb(var(--primary-color));
+			text-decoration: underline;
 		}
 	}
 }

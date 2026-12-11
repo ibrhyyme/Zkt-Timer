@@ -6,6 +6,8 @@ import Forgot from './forgot/Forgot';
 import EmailVerification from './email_verification/EmailVerification';
 import WcaSignup from './wca_signup/WcaSignup';
 import ZktSignup from './zkt_signup/ZktSignup';
+import SocialSignup from './social_signup/SocialSignup';
+import { SOCIAL_SIGNUP_ROUTE } from '../../../shared/social_auth';
 import ZktAuthScene from './zkt_auth/ZktAuthScene';
 import { AuthMode } from './zkt_auth/AuthCard';
 
@@ -41,6 +43,10 @@ export default function LoginWrapper() {
 		mode = 'legacy';
 		legacyChild = <ZktSignup />;
 		legacyTitle = t('zkt_signup.title');
+	} else if (path.startsWith(SOCIAL_SIGNUP_ROUTE)) {
+		mode = 'legacy';
+		legacyChild = <SocialSignup />;
+		legacyTitle = t('social_login.signup_title');
 	} else {
 		mode = 'login';
 	}

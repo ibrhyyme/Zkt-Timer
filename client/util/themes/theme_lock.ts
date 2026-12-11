@@ -10,7 +10,7 @@ import {APP_THEME_PRESETS} from './theme_consts';
  * build-native-bundle.js), so a stored light snapshot is not painted on these pages
  * before the app starts. Keep the three in step.
  */
-export const FIXED_THEME_PATH = /^\/(login|signup|wca-signup|zkt-signup|welcome|links)(\/|$)/;
+export const FIXED_THEME_PATH = /^\/(login|signup|wca-signup|zkt-signup|social-signup|welcome|links)(\/|$)/;
 
 /**
  * The landing page is the one fixed page on the light theme (owner, 2026-10-27: "the

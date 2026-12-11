@@ -27,5 +27,6 @@ export const SITE_CONFIG_SCALAR_FIELDS = [
 	'online_battle_enabled',
 	'method_steps_version',
 	'welcome_message_enabled',
+	'social_login_enabled',
 	'updated_at',
 ] as const;

@@ -80,7 +80,7 @@ const WCA_STATS = gql`query { wcaStats { totalUsers wcaConnected wcaWithId wcaWi
 const TEST_WCA_NOTIFICATION = gql`mutation TestWcaNotification($wcaId: String!) { testWcaNotification(wcaId: $wcaId) }`;
 const MY_PUSH_TOKENS = gql`query { adminMyPushTokens { platform } }`;
 
-type FeatureKey = 'maintenance_mode' | 'trainer_enabled' | 'community_enabled' | 'leaderboards_enabled' | 'rooms_enabled' | 'battle_enabled' | 'messaging_enabled' | 'presence_enabled' | 'pro_enabled' | 'wca_backfill_enabled' | 'zkt_backfill_enabled' | 'smart_telemetry_enabled' | 'magnet_telemetry_enabled' | 'online_battle_enabled' | 'welcome_message_enabled';
+type FeatureKey = 'maintenance_mode' | 'trainer_enabled' | 'community_enabled' | 'leaderboards_enabled' | 'rooms_enabled' | 'battle_enabled' | 'messaging_enabled' | 'presence_enabled' | 'pro_enabled' | 'wca_backfill_enabled' | 'zkt_backfill_enabled' | 'smart_telemetry_enabled' | 'magnet_telemetry_enabled' | 'online_battle_enabled' | 'welcome_message_enabled' | 'social_login_enabled';
 
 // labelKey / descriptionKey (translated) win over the plain label / description when set.
 const PAGE_TOGGLES: {key: FeatureKey; label: string; description: string; labelKey?: string; descriptionKey?: string}[] = [
@@ -106,6 +106,13 @@ const PAGE_TOGGLES: {key: FeatureKey; label: string; description: string; labelK
 		descriptionKey: 'site_config.online_battle_enabled_desc',
 	},
 	{key: 'pro_enabled', label: 'Pro Membership', description: 'Pro subscription sales page + paywall. Keep off if payment not ready.'},
+	{
+		key: 'social_login_enabled',
+		label: 'Google + Apple',
+		description: '',
+		labelKey: 'site_config.social_login_enabled',
+		descriptionKey: 'site_config.social_login_enabled_desc',
+	},
 ];
 
 export default function SiteConfigPanel() {
@@ -386,10 +393,11 @@ export default function SiteConfigPanel() {
 									onChange={() => handleToggle(key, value)}
 								/>
 							</div>
-							{/* Not a page, so it has no access list; its answers sit here instead. */}
+							{/* Not a page, so it has no access list; its answers sit here instead.
+							    Sign-in buttons face visitors with no account, so no access list either. */}
 							{key === 'welcome_message_enabled' ? (
 								<WelcomeStats />
-							) : (
+							) : key === 'social_login_enabled' ? null : (
 								<FeatureAccessControl
 									feature={key}
 									currentOverride={override}

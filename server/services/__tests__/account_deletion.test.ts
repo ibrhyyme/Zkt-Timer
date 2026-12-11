@@ -10,6 +10,7 @@ const prisma = {
 	supportTicketAttachment: {findMany: jest.fn()},
 	integration: {findMany: jest.fn()},
 	userAccount: {findUnique: jest.fn()},
+	socialIdentity: {findMany: jest.fn()},
 };
 jest.mock('../../database', () => ({getPrisma: () => prisma}));
 
@@ -34,6 +35,10 @@ jest.mock('../../models/user_account', () => ({
 const deleteObject = jest.fn();
 jest.mock('../storage', () => ({deleteObject: (...a: any[]) => deleteObject(...a)}));
 
+// The Apple endpoint itself is never reached: revokeAppleToken is the boundary.
+const revokeAppleToken = jest.fn();
+jest.mock('../social_auth', () => ({revokeAppleToken: (...a: any[]) => revokeAppleToken(...a)}));
+
 import {deleteAccountCompletely} from '../account_deletion';
 
 const user = {id: 'user-1'} as any;
@@ -56,9 +61,16 @@ beforeEach(() => {
 	]);
 	prisma.integration.findMany.mockResolvedValue([{service_name: 'wca'}, {service_name: 'zkt'}]);
 	prisma.userAccount.findUnique.mockResolvedValue({revenuecat_user_id: 'rc-1'});
+	prisma.socialIdentity.findMany.mockResolvedValue([
+		{apple_refresh_token: 'apple-rt', apple_client_id: 'com.zktimer.app'},
+	]);
 
 	revokeIntegration.mockImplementation(async (service: string) => {
 		calls.push(`revoke:${service}`);
+	});
+	revokeAppleToken.mockImplementation(async () => {
+		calls.push('revoke:apple');
+		return true;
 	});
 	deleteUserAccount.mockImplementation(async () => {
 		calls.push('db');
@@ -197,5 +209,57 @@ describe('deleteAccountCompletely', () => {
 		deleteRevenueCatCustomer.mockRejectedValue(new Error('RevenueCat API error 500'));
 
 		await expect(deleteAccountCompletely(user)).resolves.toBeUndefined();
+	});
+	describe('Sign in with Apple', () => {
+		it('revokes the Apple token with the client id it was issued to, before the delete', async () => {
+			await deleteAccountCompletely(user);
+
+			expect(prisma.socialIdentity.findMany.mock.calls[0][0].where).toEqual({user_id: 'user-1', provider: 'apple'});
+			expect(revokeAppleToken).toHaveBeenCalledWith('apple-rt', 'com.zktimer.app');
+			expect(calls.indexOf('revoke:apple')).toBeLessThan(calls.indexOf('db'));
+		});
+
+		it('skips rows without a refresh token or client id', async () => {
+			prisma.socialIdentity.findMany.mockResolvedValue([
+				{apple_refresh_token: null, apple_client_id: 'com.zktimer.app'},
+				{apple_refresh_token: 'apple-rt', apple_client_id: null},
+			]);
+
+			await deleteAccountCompletely(user);
+
+			expect(revokeAppleToken).not.toHaveBeenCalled();
+			expect(deleteUserAccount).toHaveBeenCalledWith(user);
+		});
+
+		it('still deletes the account when Apple refuses the revoke', async () => {
+			revokeAppleToken.mockResolvedValue(false);
+
+			await deleteAccountCompletely(user);
+
+			expect(deleteUserAccount).toHaveBeenCalledWith(user);
+			expect(logger.warn).toHaveBeenCalledWith('[AccountDeletion] Apple token revoke refused', {userId: 'user-1'});
+		});
+
+		it('still deletes the account when the revoke throws', async () => {
+			revokeAppleToken.mockRejectedValue(new Error('apple down'));
+
+			await deleteAccountCompletely(user);
+
+			expect(deleteUserAccount).toHaveBeenCalledWith(user);
+			expect(logger.warn).toHaveBeenCalledWith(
+				'[AccountDeletion] Apple token revoke failed',
+				expect.objectContaining({error: 'apple down'})
+			);
+		});
+
+		it('touches no grant when the Apple rows could not be read', async () => {
+			prisma.socialIdentity.findMany.mockRejectedValue(new Error('database down'));
+
+			await expect(deleteAccountCompletely(user)).rejects.toThrow('database down');
+
+			expect(revokeIntegration).not.toHaveBeenCalled();
+			expect(revokeAppleToken).not.toHaveBeenCalled();
+			expect(deleteUserAccount).not.toHaveBeenCalled();
+		});
 	});
 });

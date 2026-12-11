@@ -12,9 +12,11 @@ interface Props {
 	onTrigger?: () => void;
 	/** Signup tab says "sign up", not "log in" — same button, different promise. */
 	mode?: 'login' | 'signup';
+	/** Half width beside ZKT, under the Apple and Google buttons: the label shrinks to the name. */
+	compact?: boolean;
 }
 
-export default function WcaSection({ onTrigger, mode = 'login' }: Props) {
+export default function WcaSection({ onTrigger, mode = 'login', compact = false }: Props) {
 	const { t } = useTranslation();
 	const [loading, setLoading] = useState(false);
 
@@ -36,28 +38,22 @@ export default function WcaSection({ onTrigger, mode = 'login' }: Props) {
 		openOAuthAuthorize(`${service.authEndpoint}?${params.toString()}`);
 	}
 
+	const label = t(mode === 'signup' ? 'zkt_auth.signup_with_wca' : 'zkt_auth.continue_with_wca');
+
 	return (
-		<div className={b('wca-section')}>
-			<button
-				type="button"
-				className={b('btn', { wca: true })}
-				onClick={handleClick}
-				disabled={loading}
-			>
-				<img
-					src={resourceUri('/images/logos/wca_logo.svg')}
-					alt="WCA"
-					className={b('wca-logo-img')}
-				/>
-				<span>
-					{loading
-						? t('zkt_auth.connecting')
-						: t(mode === 'signup' ? 'zkt_auth.signup_with_wca' : 'zkt_auth.continue_with_wca')}
-				</span>
-			</button>
-			<div className={b('divider')}>
-				<span>{t('zkt_auth.divider_or_email')}</span>
-			</div>
-		</div>
+		<button
+			type="button"
+			className={b('btn', { wca: true, compact })}
+			onClick={handleClick}
+			disabled={loading}
+			aria-label={compact && !loading ? label : undefined}
+		>
+			<img
+				src={resourceUri('/images/logos/wca_logo.svg')}
+				alt={compact ? '' : 'WCA'}
+				className={b('wca-logo-img')}
+			/>
+			<span>{loading ? t('zkt_auth.connecting') : compact ? 'WCA' : label}</span>
+		</button>
 	);
 }

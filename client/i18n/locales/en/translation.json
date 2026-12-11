@@ -1513,7 +1513,9 @@
     "welcome_message_enabled": "Welcome message",
     "welcome_message_enabled_desc": "After a new member spends about a minute in the app, your account sends them a one-time welcome message with \"where did you hear about us\" choices under it. The sender is the admin who switches this on. Only accounts created in the last 3 days receive it.",
     "welcome_stats_summary": "Sent to {{sent}}, answered by {{answered}}",
-    "online_battle_enable_confirm": "Online Battle opens to everyone: the Leaderboard appears in the menu and the page becomes indexable. Continue?"
+    "online_battle_enable_confirm": "Online Battle opens to everyone: the Leaderboard appears in the menu and the page becomes indexable. Continue?",
+    "social_login_enabled": "Google and Apple sign-in",
+    "social_login_enabled_desc": "Apple and Google buttons on the login and signup screen, and linking in Linked Accounts. While off, only admins see them. In the app they show only on new builds that ship the plugin."
   },
   "offline": {
     "page_title": "No internet connection",
@@ -4041,11 +4043,6 @@
     "solving": "Solving",
     "finished": "Finished"
   },
-  "whatsapp_community": {
-    "title": "WhatsApp Community",
-    "description": "Don't miss updates, new features, and daily tips. Join our WhatsApp community.",
-    "join": "Join the Community"
-  },
   "integration": {
     "disconnect": "Disconnect",
     "disconnect_title": "Disconnect {{name}} account",
@@ -4632,7 +4629,7 @@
   "privacy": {
     "title": "Privacy Policy and Data Protection Notice",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Developer: İbrahim Yıldız.",
-    "last_update": "Last updated: November 12, 2026",
+    "last_update": "Last updated: December 11, 2026",
     "intro_1": "At ZKT Timer (\"Platform\", \"We\"), we place great importance on the security and privacy of our users' (\"User\", \"You\") personal data. This notice has been prepared in accordance with the Turkish Personal Data Protection Law No. 6698 (\"KVKK\") and related legislation to inform you about the processing, storage, and transfer of your personal data.",
     "intro_2": "This notice is for information. Your personal data is processed on the legal grounds set out below; where your explicit consent is required, it is asked for separately and explicitly.",
     "section_1_title": "1. Data Controller",
@@ -4655,7 +4652,7 @@
     "section_3_item_2": "<strong>Contact Data:</strong> Email address.",
     "section_3_item_3": "<strong>Transaction Security Data:</strong> IP address, the IP address and country at sign-up, password (stored as an irreversible hash), last seen time, server request logs (IP address, browser information and the page opened).",
     "section_3_item_4": "<strong>Usage Data:</strong> Solve times, scrambles, smart cube move records, sessions, statistics, goals and in-platform activity.",
-    "section_3_item_5": "<strong>Linked Accounts:</strong> If you link your WCA account: your WCA ID, your name on the WCA, email address, profile photo, country and competition information. If you sign in with ZKT: your ZKT ID, name, profile photo and, if you allow it, your email address.",
+    "section_3_item_5": "<strong>Linked Accounts:</strong> If you link your WCA account: your WCA ID, your name on the WCA, email address, profile photo, country and competition information. If you sign in with ZKT: your ZKT ID, name, profile photo and, if you allow it, your email address. If you sign in with Google or Apple, or link those accounts: the user identifier the provider gives you, your email address (Apple's relay address if you use Hide My Email) and your name (Apple sends your name only at the first sign-in); for an Apple account also a refresh token, kept so that your Sign in with Apple permission can be revoked when you delete your account. No profile photo is taken from Google or Apple.",
     "section_3_item_6": "<strong>Device and App Data:</strong> Push notification token; crash reports collected through Google Firebase Crashlytics without being tied to a person (device model, operating system, and app, update bundle and WebView versions; not linked to your account); device, operating system and app version when you open a support request; the device name and Bluetooth identifier of the smart cubes and timers you connect; phone model, operating system and sensor measurements during Magnet Timer calibration; and, while a field study is running, technical records such as phone model, raw magnetometer measurements, cube model and cube battery level.",
     "section_3_item_7": "<strong>Purchase Data:</strong> Pro subscription status and transaction IDs. Your card details never reach us; payments are processed by the app store you purchase through.",
     "section_3_item_8": "<strong>Communication and Community Content:</strong> Messages, room chats, reports, support requests and the photos and videos you attach to them.",
@@ -4675,7 +4672,7 @@
     "section_5_item_3": "Our email delivery provider,",
     "section_5_item_4": "Google and Apple notification services for push notifications, and Google Firebase Crashlytics for app crash reports,",
     "section_5_item_5": "Authorized public institutions and organizations upon request,",
-    "section_5_item_6": "World Cube Association (WCA) and Zeka Küpü Türkiye (ZKT), when you choose to link your account; sign-in takes place on these services' own pages,",
+    "section_5_item_6": "World Cube Association (WCA) and Zeka Küpü Türkiye (ZKT), when you choose to link your account, and Google and Apple, when you sign in with them or link those accounts; sign-in takes place on these services' own pages, Google and Apple receive only the requests needed to complete the sign-in, and when you delete your account Apple is asked to revoke the sign-in permission,",
     "section_5_item_7": "YouTube (Google) when you play music in a room: your search goes through our server; when you pick a song, the player loads directly from youtube-nocookie.com and your IP address and device information reach YouTube,",
     "section_5_item_8": "OpenStreetMap Nominatim when you search for a location in competitions: your search goes through our server and your IP address is not passed on,",
     "section_5_item_9": "KLIPY when you search for a GIF in messages or room chat, or view a GIF someone sent: your search text and app language go from your device straight to KLIPY, GIFs load from KLIPY's servers and your IP address reaches KLIPY; no account information is passed on, and messages store only the GIF's identifier,",
@@ -4689,7 +4686,7 @@
     "public_note": "Your email address, IP address and message contents are never shown publicly.",
     "retention_title": "7. Retention Periods",
     "retention_item_1": "Your account and usage data are kept for as long as your account stays open.",
-    "retention_item_2": "When you delete your account from Settings, your solves, sessions, statistics, messages, profile, uploaded files and email delivery records are permanently deleted; deleted data cannot be restored. Requests are sent to the services concerned to revoke your WCA and ZKT link permissions and to delete your customer record at our subscription infrastructure provider.",
+    "retention_item_2": "When you delete your account from Settings, your solves, sessions, statistics, messages, profile, uploaded files and email delivery records are permanently deleted; deleted data cannot be restored. Requests are sent to the services concerned to revoke your WCA and ZKT link permissions and your Sign in with Apple permission, and to delete your customer record at our subscription infrastructure provider.",
     "retention_item_3": "Messages are deleted automatically after 365 days. Copies of reported messages are deleted after 365 days if the report has been concluded; open reports are kept until the review ends.",
     "retention_item_4": "Server and transaction security records are kept for at most 1 year and deleted at the end of that period.",
     "retention_item_5": "Online Battle matches stay in your opponent's history. When you delete your account, the link between your account and the match and move records is removed, and a deleted account is shown in the match.",
@@ -6531,7 +6528,7 @@
         "body": [
           "The account page has seven sections: Personal Info, Notifications, Social, Linked Accounts, Announcements, Support and Danger Zone.",
           "Personal Info is where you change your name, username and email, and set your password. An email change is confirmed with a six-digit code sent to the new address. If your account was created through WCA, this is also where you set a password so you can sign in with email as well.",
-          "Linked Accounts is where you connect your ZKT and WCA accounts. Once linked, that account's competitions, results and records become visible inside ZKT Timer. The link to join the WhatsApp community is here too.",
+          "Linked Accounts is where you connect your ZKT and WCA accounts. Once linked, that account's competitions, results and records become visible inside ZKT Timer. If you link your Apple or Google account, you can log in without a password.",
           "Support is where you report a bug, ask a question or send a suggestion. A ticket works like a conversation: you can reply, attach a screenshot or video, close it once it is solved and reopen it later."
         ],
         "steps": [
@@ -6768,5 +6765,36 @@
     "error_competition_not_found": "The federation does not know this competition.",
     "error_federation_unreachable": "Could not reach the federation.",
     "error_generic": "Something went wrong."
+  },
+  "social_login": {
+    "continue_with_apple": "Continue with Apple",
+    "continue_with_google": "Continue with Google",
+    "session_expired": "Your session expired. Try again with Google or Apple.",
+    "signup_title": "Choose a username",
+    "signup_description": "You're signing up with your {{provider}} account. Change the username if you like.",
+    "signup_submit": "Continue",
+    "relay_existing_account": "Already have an account? <login>Log in</login>, then link it from Linked Accounts.",
+    "google_description": "Link your Google account and log in without a password.",
+    "apple_description": "Link your Apple account and log in without a password.",
+    "linked_as": "Linked as {{email}}.",
+    "linked_success": "Your {{provider}} account is linked.",
+    "unlink_needs_password": "{{provider}} is your only way to log in right now. <pwd>Set a password</pwd> before you unlink it.",
+    "errors": {
+      "access_denied": "You didn't give permission, so the sign-in stopped. You can try again if you change your mind.",
+      "state_mismatch": "The session check didn't match. This usually happens after a page refresh or when you come back through an old link. Start again.",
+      "not_logged_in": "Log in first to link an account.",
+      "failed": "Couldn't finish signing in. Try again in a moment.",
+      "rate_limited": "Too many attempts. Wait a few minutes and try again.",
+      "social_login_disabled": "Google and Apple sign-in is off right now. You can log in with your email.",
+      "provider_not_configured": "This sign-in option isn't working right now. You can log in with your email.",
+      "invalid_token": "Couldn't verify the sign-in. Try again.",
+      "identity_linked_elsewhere": "This account is linked to another ZKT Timer account. Unlink it there first.",
+      "provider_already_linked": "An account of this kind is already linked. Unlink the old one first to switch.",
+      "email_already_registered": "An account with this email already exists. Log in to it, then link from Linked Accounts.",
+      "email_missing": "Your account did not share an email address. Allow email sharing and try again.",
+      "apple_exchange_failed": "Couldn't reach Apple. Try again in a moment.",
+      "last_sign_in_method": "This is your only way to log in. Set a password before you unlink it.",
+      "email_not_verified": "The email on the account you signed in with isn't verified. Verify it there and try again, or sign up with email."
+    }
   }
 }

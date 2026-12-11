@@ -196,6 +196,11 @@ app.use(helmet({
 	hsts: {maxAge: 31536000, includeSubDomains: true, preload: true},
 }));
 
+// Google / Apple web sign-in. Above the CSRF check on purpose: Apple's callback is a
+// cross-site form POST that cannot carry the header; the signed state cookie guards it.
+import { socialOAuthRouter } from './api/social_oauth';
+app.use(socialOAuthRouter);
+
 // CSRF protection: state-mutating methods require Content-Type/header check
 // JSON body or apollo-require-preflight mandatory — prevents form-based attacks
 app.use(requireCsrfHeader);

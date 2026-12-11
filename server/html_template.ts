@@ -23,7 +23,7 @@ export default (payload: HtmlPagePayload) => {
 			<head>
 				<meta charset="UTF-8" />
 				<meta http-equiv="X-UA-Compatible" content="ie=edge" />
-				<script>try{var _t=JSON.parse(localStorage.getItem('zkt_theme')),_p=location.pathname.split('/')[1];if(_t&&['login','signup','wca-signup','zkt-signup','welcome','links'].indexOf(_p)<0){var _h=document.documentElement,_s=_h.style;if(_t.bg)_s.setProperty('--background-color',_t.bg);if(_t.mod)_s.setProperty('--module-color',_t.mod);if(_t.btn)_s.setProperty('--button-color',_t.btn);if(_t.txt)_s.setProperty('--text-color',_t.txt);if(_t.pri)_s.setProperty('--primary-color',_t.pri);if(_t.sec)_s.setProperty('--secondary-color',_t.sec);_h.classList.add(_t.light?'theme-light':'theme-dark');}}catch(e){}</script>
+				<script>try{var _t=JSON.parse(localStorage.getItem('zkt_theme')),_p=location.pathname.split('/')[1];if(_t&&['login','signup','wca-signup','zkt-signup','social-signup','welcome','links'].indexOf(_p)<0){var _h=document.documentElement,_s=_h.style;if(_t.bg)_s.setProperty('--background-color',_t.bg);if(_t.mod)_s.setProperty('--module-color',_t.mod);if(_t.btn)_s.setProperty('--button-color',_t.btn);if(_t.txt)_s.setProperty('--text-color',_t.txt);if(_t.pri)_s.setProperty('--primary-color',_t.pri);if(_t.sec)_s.setProperty('--secondary-color',_t.sec);_h.classList.add(_t.light?'theme-light':'theme-dark');}}catch(e){}</script>
 				<link rel="stylesheet" href="${distBase}/${cssFileName}?v=${version}">
 				<link rel="stylesheet" href="/public/cubing-icons/cubing-icons.css">
 				<link rel="icon" type="image/png" href="${resourceBase}/images/zkt-logo.png?v=${version}">

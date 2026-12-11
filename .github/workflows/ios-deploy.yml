@@ -69,6 +69,8 @@ jobs:
           REVENUECAT_ANDROID_KEY: ${{ secrets.REVENUECAT_ANDROID_KEY }}
           KLIPY_API_KEY: ${{ secrets.KLIPY_API_KEY }}
           REVENUECAT_IOS_KEY: ${{ secrets.REVENUECAT_IOS_KEY }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+          GOOGLE_IOS_CLIENT_ID: ${{ secrets.GOOGLE_IOS_CLIENT_ID }}
         run: yarn build
 
       - name: Assemble native bundle (webDir)
@@ -88,6 +90,28 @@ jobs:
             exit 1
           fi
           echo -n "$GOOGLE_SERVICE_INFO_PLIST_BASE64" | base64 --decode > ios/App/App/GoogleService-Info.plist
+
+      # GoogleSignIn throws (the app crashes) when the reversed iOS client ID is not
+      # a registered URL scheme. The plugin ships in every build, and an OTA bundle
+      # built with the ID would show the Google button on this binary, so a build
+      # without the scheme is refused instead of shipped. The ID is public; it lives
+      # in a secret only so the bundle define and this scheme share one source.
+      - name: Register Google sign-in URL scheme
+        env:
+          GOOGLE_IOS_CLIENT_ID: ${{ secrets.GOOGLE_IOS_CLIENT_ID }}
+        run: |
+          if [[ ! "$GOOGLE_IOS_CLIENT_ID" =~ ^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$ ]]; then
+            echo "ERROR: GOOGLE_IOS_CLIENT_ID secret is missing or not an iOS OAuth client ID"
+            exit 1
+          fi
+          REVERSED="com.googleusercontent.apps.${GOOGLE_IOS_CLIENT_ID%.apps.googleusercontent.com}"
+          PLIST=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy \
+            -c "Add :CFBundleURLTypes:1 dict" \
+            -c "Add :CFBundleURLTypes:1:CFBundleURLName string google-sign-in" \
+            -c "Add :CFBundleURLTypes:1:CFBundleURLSchemes array" \
+            -c "Add :CFBundleURLTypes:1:CFBundleURLSchemes:0 string $REVERSED" \
+            "$PLIST"
 
       - name: Setup signing keychain
         env:

@@ -236,6 +236,7 @@ export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlug
 		'/verify-email',
 		'/wca-signup',
 		'/zkt-signup',
+		'/social-signup',
 		'/unsub-emails',
 		'/account',
 		'/oauth',

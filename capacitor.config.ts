@@ -61,6 +61,17 @@ const config: CapacitorConfig = {
             statsUrl: '',
             appReadyTimeout: 15000,
         },
+        SocialLogin: {
+            // Read at `cap sync` time by the plugin's configure-dependencies script:
+            // false keeps that provider's SDK out of the binary. Only Google and
+            // Apple are used (client/util/social-login/).
+            providers: {
+                google: true,
+                apple: true,
+                facebook: false,
+                twitter: false,
+            },
+        },
     },
 };
 

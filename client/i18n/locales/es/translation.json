@@ -1513,7 +1513,9 @@
     "welcome_message_enabled": "Mensaje de bienvenida",
     "welcome_message_enabled_desc": "Cuando un miembro nuevo lleva un minuto en la app, tu cuenta le envía una sola vez un mensaje de bienvenida con opciones de \"dónde nos conociste\" debajo. Lo envía el admin que activa este interruptor. Solo lo reciben las cuentas creadas en los últimos 3 días.",
     "welcome_stats_summary": "Enviado a {{sent}}, respondido por {{answered}}",
-    "online_battle_enable_confirm": "Online Battle se abrirá a todos: Clasificación aparecerá en el menú y la página será indexable. ¿Continuar?"
+    "online_battle_enable_confirm": "Online Battle se abrirá a todos: Clasificación aparecerá en el menú y la página será indexable. ¿Continuar?",
+    "social_login_enabled": "Acceso con Google y Apple",
+    "social_login_enabled_desc": "Botones de Apple y Google en las pantallas de acceso y registro, y vinculación en Cuentas vinculadas. Desactivado, solo los admins los ven. En la app solo aparecen en versiones nuevas que incluyen el plugin."
   },
   "offline": {
     "page_title": "Sin conexión a internet",
@@ -4041,11 +4043,6 @@
     "solving": "Resolviendo",
     "finished": "Terminado"
   },
-  "whatsapp_community": {
-    "title": "Comunidad de WhatsApp",
-    "description": "No te pierdas las novedades, las nuevas funciones ni los consejos diarios. Únete a nuestra comunidad de WhatsApp.",
-    "join": "Unirse a la comunidad"
-  },
   "integration": {
     "disconnect": "Desconectar",
     "disconnect_title": "Desconectar cuenta de {{name}}",
@@ -4632,7 +4629,7 @@
   "privacy": {
     "title": "Política de Privacidad y Aviso de Protección de Datos",
     "app_identity": "Aplicación: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Desarrollador: İbrahim Yıldız.",
-    "last_update": "Última actualización: 12 de noviembre de 2026",
+    "last_update": "Última actualización: 11 de diciembre de 2026",
     "intro_1": "En ZKT Timer (\"Plataforma\", \"Nosotros\"), otorgamos gran importancia a la seguridad y privacidad de los datos personales de nuestros usuarios (\"Usuario\", \"Usted\"). Este aviso ha sido preparado de conformidad con la Ley de Protección de Datos Personales de Turquía N.° 6698 (\"KVKK\") y la legislación relacionada para informarle sobre el procesamiento, almacenamiento y transferencia de sus datos personales.",
     "intro_2": "Este texto tiene fines informativos. Sus datos personales se tratan sobre las bases jurídicas indicadas a continuación; cuando se requiere su consentimiento explícito, se le solicita por separado y de forma expresa.",
     "section_1_title": "1. Responsable del Tratamiento",
@@ -4655,7 +4652,7 @@
     "section_3_item_2": "<strong>Datos de contacto:</strong> Dirección de correo electrónico.",
     "section_3_item_3": "<strong>Datos de seguridad de las transacciones:</strong> Dirección IP, la dirección IP y el país en el momento del registro, contraseña (almacenada como hash irreversible), última hora de actividad, registros de solicitudes del servidor (dirección IP, información del navegador y página abierta).",
     "section_3_item_4": "<strong>Datos de uso:</strong> Tiempos de resolución, mezclas, registros de movimientos del cubo inteligente, sesiones, estadísticas, objetivos y actividad dentro de la plataforma.",
-    "section_3_item_5": "<strong>Cuentas vinculadas:</strong> Si vincula su cuenta de la WCA: su WCA ID, su nombre en la WCA, correo electrónico, foto de perfil, país e información de competiciones. Si inicia sesión con ZKT: su ZKT ID, nombre, foto de perfil y, si lo permite, su correo electrónico.",
+    "section_3_item_5": "<strong>Cuentas vinculadas:</strong> Si vincula su cuenta de la WCA: su WCA ID, su nombre en la WCA, correo electrónico, foto de perfil, país e información de competiciones. Si inicia sesión con ZKT: su ZKT ID, nombre, foto de perfil y, si lo permite, su correo electrónico. Si inicia sesión con Google o Apple, o vincula esas cuentas: el identificador de usuario que le asigna el proveedor, su correo electrónico (la dirección de reenvío de Apple si usa Ocultar mi correo) y su nombre (Apple solo envía su nombre en el primer inicio de sesión); para una cuenta de Apple, además, un token de actualización que se conserva para poder revocar su permiso de inicio de sesión con Apple cuando elimine su cuenta. No se obtiene ninguna foto de perfil de Google ni de Apple.",
     "section_3_item_6": "<strong>Datos del dispositivo y de la aplicación:</strong> Token de notificaciones push; informes de fallos recopilados mediante Google Firebase Crashlytics sin vincularlos a ninguna persona (modelo del dispositivo, sistema operativo y versiones de la aplicación, del paquete de actualización y de WebView; no se asocian a su cuenta); dispositivo, sistema operativo y versión de la aplicación cuando abre una solicitud de soporte; el nombre del dispositivo y el identificador Bluetooth de los cubos inteligentes y cronómetros que conecte; modelo del teléfono, sistema operativo y mediciones del sensor durante la calibración de Magnet Timer; y, mientras haya un estudio de campo activo, registros técnicos como el modelo del teléfono, mediciones brutas del magnetómetro, modelo del cubo y nivel de batería del cubo.",
     "section_3_item_7": "<strong>Datos de compra:</strong> Estado de la suscripción Pro e identificadores de transacción. Los datos de su tarjeta nunca nos llegan; los pagos los procesa la tienda de aplicaciones en la que realiza la compra.",
     "section_3_item_8": "<strong>Comunicaciones y contenido de la comunidad:</strong> Mensajes, chats de salas, denuncias, solicitudes de soporte y las fotos y vídeos que adjunte a ellas.",
@@ -4675,7 +4672,7 @@
     "section_5_item_3": "Nuestro proveedor de envío de correos electrónicos,",
     "section_5_item_4": "Los servicios de notificaciones de Google y Apple para las notificaciones push, y Google Firebase Crashlytics para los informes de fallos de la aplicación,",
     "section_5_item_5": "Instituciones y organizaciones públicas autorizadas previa solicitud,",
-    "section_5_item_6": "World Cube Association (WCA) y Zeka Küpü Türkiye (ZKT), cuando decide vincular su cuenta; el inicio de sesión se realiza en las propias páginas de estos servicios,",
+    "section_5_item_6": "World Cube Association (WCA) y Zeka Küpü Türkiye (ZKT), cuando decide vincular su cuenta, y Google y Apple, cuando inicia sesión con ellos o vincula esas cuentas; el inicio de sesión se realiza en las propias páginas de estos servicios, Google y Apple solo reciben las solicitudes necesarias para completarlo y, cuando elimina su cuenta, se pide a Apple que revoque el permiso de inicio de sesión,",
     "section_5_item_7": "YouTube (Google) cuando reproduce música en una sala: su búsqueda pasa por nuestro servidor; al elegir una canción, el reproductor se carga directamente desde youtube-nocookie.com y su dirección IP y la información de su dispositivo llegan a YouTube,",
     "section_5_item_8": "OpenStreetMap Nominatim cuando busca una ubicación en las competiciones: su búsqueda pasa por nuestro servidor y su dirección IP no se transmite,",
     "section_5_item_9": "KLIPY cuando busca un GIF en los mensajes o en el chat de una sala, o ve un GIF que alguien envió: el texto de búsqueda y el idioma de la aplicación van directamente desde su dispositivo a KLIPY, los GIF se cargan desde los servidores de KLIPY y su dirección IP llega a KLIPY; no se transmite información de su cuenta y los mensajes solo guardan el identificador del GIF,",
@@ -4689,7 +4686,7 @@
     "public_note": "Su dirección de correo electrónico, su dirección IP y el contenido de sus mensajes nunca se muestran públicamente.",
     "retention_title": "7. Plazos de conservación",
     "retention_item_1": "Los datos de su cuenta y de uso se conservan mientras su cuenta permanezca abierta.",
-    "retention_item_2": "Cuando elimina su cuenta desde Ajustes, sus resoluciones, sesiones, estadísticas, mensajes, perfil, archivos subidos y registros de envío de correo se eliminan de forma permanente; los datos eliminados no se pueden recuperar. Se envían solicitudes a los servicios correspondientes para revocar sus permisos de vinculación con la WCA y ZKT y para eliminar su registro de cliente en nuestro proveedor de infraestructura de suscripciones.",
+    "retention_item_2": "Cuando elimina su cuenta desde Ajustes, sus resoluciones, sesiones, estadísticas, mensajes, perfil, archivos subidos y registros de envío de correo se eliminan de forma permanente; los datos eliminados no se pueden recuperar. Se envían solicitudes a los servicios correspondientes para revocar sus permisos de vinculación con la WCA y ZKT y su permiso de inicio de sesión con Apple, y para eliminar su registro de cliente en nuestro proveedor de infraestructura de suscripciones.",
     "retention_item_3": "Los mensajes se eliminan automáticamente al cabo de 365 días. Las copias de los mensajes denunciados se eliminan a los 365 días si la denuncia ha concluido; las denuncias abiertas se conservan hasta que termina la revisión.",
     "retention_item_4": "Los registros del servidor y de seguridad de las transacciones se conservan durante un máximo de 1 año y se eliminan al finalizar ese plazo.",
     "retention_item_5": "Las partidas de Online Battle permanecen en el historial de su rival. Cuando elimina su cuenta, se elimina el vínculo entre su cuenta y los registros de partidas y movimientos, y en la partida aparece una cuenta eliminada.",
@@ -6532,7 +6529,7 @@
         "body": [
           "La página de cuenta tiene siete secciones: Información personal, Notificaciones, Social, Cuentas vinculadas, Anuncios, Soporte y Zona de riesgo.",
           "En Información personal cambias tu nombre, tu nombre de usuario y tu correo, y estableces tu contraseña. El cambio de correo se confirma con un código de seis dígitos enviado a la nueva dirección. Si creaste la cuenta con WCA, aquí también puedes poner una contraseña para entrar además con correo.",
-          "En Cuentas vinculadas conectas tus cuentas de ZKT y WCA. Una vez vinculada, las competiciones, los resultados y los récords de esa cuenta se ven dentro de ZKT Timer. El enlace para unirte a la comunidad de WhatsApp también está aquí.",
+          "En Cuentas vinculadas conectas tus cuentas de ZKT y WCA. Una vez vinculada, las competiciones, los resultados y los récords de esa cuenta se ven dentro de ZKT Timer. Si vinculas tu cuenta de Apple o de Google, entras sin contraseña.",
           "Desde Soporte informas de un error, haces una pregunta o envías una sugerencia. El ticket funciona como una conversación: puedes responder, adjuntar una captura o un vídeo, cerrarlo cuando se resuelva y reabrirlo más tarde."
         ],
         "steps": [
@@ -6769,5 +6766,36 @@
     "error_competition_not_found": "La federación no conoce esta competición.",
     "error_federation_unreachable": "No se pudo conectar con la federación.",
     "error_generic": "Algo salió mal."
+  },
+  "social_login": {
+    "continue_with_apple": "Continuar con Apple",
+    "continue_with_google": "Continuar con Google",
+    "session_expired": "Tu sesión caducó. Vuelve a intentarlo con Google o Apple.",
+    "signup_title": "Elige un nombre de usuario",
+    "signup_description": "Te estás registrando con tu cuenta de {{provider}}. Cambia el nombre de usuario si quieres.",
+    "signup_submit": "Continuar",
+    "relay_existing_account": "¿Ya tienes una cuenta? <login>Inicia sesión</login> y vincúlala desde Cuentas vinculadas.",
+    "google_description": "Vincula tu cuenta de Google y entra sin contraseña.",
+    "apple_description": "Vincula tu cuenta de Apple y entra sin contraseña.",
+    "linked_as": "Vinculada como {{email}}.",
+    "linked_success": "Tu cuenta de {{provider}} quedó vinculada.",
+    "unlink_needs_password": "{{provider}} es ahora tu única forma de entrar. <pwd>Crea una contraseña</pwd> antes de desvincularla.",
+    "errors": {
+      "access_denied": "No diste permiso, así que el inicio de sesión se detuvo. Puedes volver a intentarlo si cambias de idea.",
+      "state_mismatch": "La verificación de la sesión no coincidió. Suele pasar al recargar la página o al volver desde un enlace antiguo. Empieza de nuevo.",
+      "not_logged_in": "Inicia sesión primero para vincular una cuenta.",
+      "failed": "No se pudo completar el inicio de sesión. Inténtalo de nuevo en un momento.",
+      "rate_limited": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
+      "social_login_disabled": "El inicio de sesión con Google y Apple está desactivado ahora. Puedes entrar con tu email.",
+      "provider_not_configured": "Esta opción de acceso no funciona ahora. Puedes entrar con tu email.",
+      "invalid_token": "No se pudo verificar el inicio de sesión. Inténtalo de nuevo.",
+      "identity_linked_elsewhere": "Esta cuenta está vinculada a otra cuenta de ZKT Timer. Desvincúlala allí primero.",
+      "provider_already_linked": "Ya tienes vinculada una cuenta de este tipo. Desvincula la anterior para cambiarla.",
+      "email_already_registered": "Ya existe una cuenta con este email. Inicia sesión en ella y vincula desde Cuentas vinculadas.",
+      "email_missing": "Tu cuenta no compartió una dirección de email. Permite compartir el email y vuelve a intentarlo.",
+      "apple_exchange_failed": "No se pudo conectar con Apple. Inténtalo de nuevo en un momento.",
+      "last_sign_in_method": "Es tu única forma de entrar. Crea una contraseña antes de desvincularla.",
+      "email_not_verified": "El correo de la cuenta con la que iniciaste sesión no está verificado. Verifícalo allí e inténtalo de nuevo, o regístrate con tu correo."
+    }
   }
 }

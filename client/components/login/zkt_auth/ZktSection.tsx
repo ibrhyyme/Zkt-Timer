@@ -11,10 +11,10 @@ const b = block('zkt-auth');
 
 interface Props {
 	onTrigger?: () => void;
-	/** Rendered above WcaSection, which draws the "or e-mail" divider. */
-	showDivider?: boolean;
 	/** Signup tab says "sign up", not "log in" — same button, different promise. */
 	mode?: 'login' | 'signup';
+	/** Half width beside WCA, under the Apple and Google buttons: the label shrinks to the name. */
+	compact?: boolean;
 }
 
 /**
@@ -24,7 +24,7 @@ interface Props {
  * Turkish competitor now (it is what their competition results are keyed on),
  * and WCA is the older door.
  */
-export default function ZktSection({ onTrigger, showDivider = false, mode = 'login' }: Props) {
+export default function ZktSection({ onTrigger, mode = 'login', compact = false }: Props) {
 	const { t } = useTranslation();
 	const [loading, setLoading] = useState(false);
 
@@ -46,31 +46,23 @@ export default function ZktSection({ onTrigger, showDivider = false, mode = 'log
 		openOAuthAuthorize(`${service.authEndpoint}?${params.toString()}`);
 	}
 
+	const label = t(mode === 'signup' ? 'zkt_auth.signup_with_zkt' : 'zkt_auth.continue_with_zkt');
+
 	return (
-		<div className={b('wca-section')}>
-			<button
-				type="button"
-				className={b('btn', { zkt: true })}
-				onClick={handleClick}
-				disabled={loading}
-			>
-				{/* The auth scene is dark in every theme, so always the white-lettered badge. */}
-				<img
-					src={resourceUri(ZKT_BADGE_ON_DARK)}
-					alt="Zeka Küpü Türkiye"
-					className={b('zkt-logo-img')}
-				/>
-				<span>
-					{loading
-						? t('zkt_auth.connecting')
-						: t(mode === 'signup' ? 'zkt_auth.signup_with_zkt' : 'zkt_auth.continue_with_zkt')}
-				</span>
-			</button>
-			{showDivider && (
-				<div className={b('divider')}>
-					<span>{t('zkt_auth.divider_or_email')}</span>
-				</div>
-			)}
-		</div>
+		<button
+			type="button"
+			className={b('btn', { zkt: true, compact })}
+			onClick={handleClick}
+			disabled={loading}
+			aria-label={compact && !loading ? label : undefined}
+		>
+			{/* The auth scene is dark in every theme, so always the white-lettered badge. */}
+			<img
+				src={resourceUri(ZKT_BADGE_ON_DARK)}
+				alt={compact ? '' : 'Zeka Küpü Türkiye'}
+				className={b('zkt-logo-img')}
+			/>
+			<span>{loading ? t('zkt_auth.connecting') : compact ? 'ZKT' : label}</span>
+		</button>
 	);
 }

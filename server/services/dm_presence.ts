@@ -222,9 +222,16 @@ export async function handleSocketTransition(userId: string, event: 'connect' | 
 
 	// On connect the socket has already joined, so 1 means it is the first. On
 	// disconnect it has already left its rooms, so 0 means the last one just went.
-	if (event === 'connect' && count === 1) {
-		await broadcastPresence(userId, true);
-	} else if (event === 'disconnect' && count === 0) {
-		await broadcastPresence(userId, false);
+	// socket.ts fires this without awaiting, so a throw here is an unhandled rejection
+	// that takes the whole process down. The account may already be gone (deleted
+	// while a tab was still open), which makes the preference lookup fail.
+	try {
+		if (event === 'connect' && count === 1) {
+			await broadcastPresence(userId, true);
+		} else if (event === 'disconnect' && count === 0) {
+			await broadcastPresence(userId, false);
+		}
+	} catch (err) {
+		logger.warn('[DMPresence] transition failed', {userId, event, error: (err as Error)?.message});
 	}
 }

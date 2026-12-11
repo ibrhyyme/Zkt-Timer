@@ -21,6 +21,18 @@ function getIntegrationsByUserId(context: GraphQLContext, userId: string) {
 	});
 }
 
+/**
+ * Whether the account keeps a way in once this integration is gone: a password, another
+ * integration, or a Google / Apple identity (those sign in on their own).
+ */
+async function hasOtherWayIn(context: GraphQLContext, integrationId: string): Promise<boolean> {
+	if ((context.user as any).password) return true;
+	const others = (await getIntegrationsByUserId(context, context.user.id)).filter((i) => i.id !== integrationId);
+	if (others.length) return true;
+	const socialCount = await context.prisma.socialIdentity.count({where: {user_id: context.user.id}});
+	return socialCount > 0;
+}
+
 function getIntegrationMe(context: GraphQLContext, intType: IntegrationType) {
 	const {user} = context;
 	return getIntegrationGetMe(intType, user);
@@ -43,9 +55,7 @@ function deleteIntegrationById(context: GraphQLContext, id: string) {
  * lets "ZKT ile giriş" find the account, and a new sign-in grants afresh.
  */
 async function dropWithdrawnZktLink(context: GraphQLContext, integration: {id: string}) {
-	const hasPassword = !!(context.user as any).password;
-	const others = (await getIntegrationsByUserId(context, context.user.id)).filter((i) => i.id !== integration.id);
-	if (!hasPassword && others.length === 0) return integration;
+	if (!(await hasOtherWayIn(context, integration.id))) return integration;
 	await deleteIntegrationById(context, integration.id);
 	return null;
 }
@@ -194,15 +204,10 @@ export class IntegrationResolver {
 			throw new GraphQLError(ErrorCode.FORBIDDEN, 'This account is not linked');
 		}
 
-		// Lockout guard: a user with no password must keep at least one OAuth login.
+		// Lockout guard: a user with no password must keep at least one other way in.
 		// The client hides the unlink button in this case, but a direct mutation would bypass it.
-		const hasPassword = !!(user as any).password;
-		if (!hasPassword) {
-			const allIntegrations = await getIntegrationsByUserId(context, user.id);
-			const remaining = allIntegrations.filter((i) => i.id !== integration.id);
-			if (remaining.length === 0) {
-				throw new GraphQLError(ErrorCode.FORBIDDEN, 'Bu hesabin tek giris yontemini kaldiramazsiniz. Once bir sifre belirleyin.');
-			}
+		if (!(await hasOtherWayIn(context, integration.id))) {
+			throw new GraphQLError(ErrorCode.FORBIDDEN, 'Bu hesabin tek giris yontemini kaldiramazsiniz. Once bir sifre belirleyin.');
 		}
 
 		// Best-effort: telling the provider is courtesy, removing the link is the

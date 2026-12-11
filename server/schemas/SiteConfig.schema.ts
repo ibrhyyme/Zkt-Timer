@@ -121,6 +121,10 @@ export class SiteConfig {
 	@Field({nullable: true})
 	welcome_message_enabled?: boolean;
 
+	/** Google + Apple sign-in, off by default. Nullable: an older cached config lacks it. */
+	@Field({nullable: true})
+	social_login_enabled?: boolean;
+
 	@Field(() => [FeatureOverrideEntry])
 	featureOverrides: FeatureOverrideEntry[];
 
@@ -380,6 +384,9 @@ export class UpdateSiteConfigInput {
 
 	@Field({nullable: true})
 	welcome_message_enabled?: boolean;
+
+	@Field({nullable: true})
+	social_login_enabled?: boolean;
 
 	@Field(() => [FeatureOverrideEntryInput], {nullable: true})
 	featureOverrides?: FeatureOverrideEntryInput[];

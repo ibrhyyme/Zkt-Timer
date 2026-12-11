@@ -79,6 +79,7 @@ model UserAccount {
   email_verifications           EmailVerification[]
   image                         Image[]
   integrations                  Integration[]
+  social_identities             SocialIdentity[]
   metric_logs                   MetricLog[]
   notifications_triggered       Notification[]          @relation("notification_triggering_user")
   notifications                 Notification[]          @relation("notification_for")
@@ -260,6 +261,31 @@ model Integration {
   @@map("integration")
 }
 
+/// Google / Apple sign-in. One row per provider account linked to a user; the provider's
+/// `sub` claim is the identity, never the email (an address can change hands, `sub` cannot).
+model SocialIdentity {
+  id                  String      @id @default(uuid())
+  user_id             String
+  /// 'google' | 'apple' (shared/social_auth.ts SocialProvider)
+  provider            String
+  subject             String
+  /// Address the provider reported at link time, shown in Linked Accounts. Not used to match.
+  email               String?
+  /// Apple only: refresh token from the server-side code exchange, needed to revoke the
+  /// grant when the account is deleted (App Store rule 5.1.1(v)).
+  apple_refresh_token String?
+  /// Apple only: the client id the code was exchanged with (bundle id on iOS, services id
+  /// on web/Android). Revoking needs the same client id that issued the token.
+  apple_client_id     String?
+  created_at          DateTime    @default(now())
+  user                UserAccount @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([provider, subject])
+  /// One account per provider per user; also serves as the user_id index.
+  @@unique([user_id, provider])
+  @@map("social_identity")
+}
+
 model Notification {
   id                         String       @id @default(uuid())
   user_id                    String
@@ -371,6 +397,9 @@ model SiteConfig {
   /// Sends each new account one welcome message from an admin after their second active
   /// minute. Off by default. Switching it on records who switched it as the sender.
   welcome_message_enabled Boolean @default(false)
+  /// Google + Apple sign-in buttons and endpoints. Off by default: admins can use them
+  /// while it is off, so the flow is tried live before everyone sees it.
+  social_login_enabled Boolean @default(false)
   /// The admin the welcome message comes from. Set by updateSiteConfig, never by the client.
   welcome_sender_id    String?
   /// Bumped by the smart cube method steps reindex when it finishes. Devices only ever

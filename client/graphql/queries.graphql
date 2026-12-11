@@ -179,6 +179,7 @@ query siteConfig {
 		online_battle_enabled
 		method_steps_version
 		welcome_message_enabled
+		social_login_enabled
 		featureOverrides {
 			feature
 			mode

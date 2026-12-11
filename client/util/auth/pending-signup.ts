@@ -10,7 +10,7 @@
 // sessionStorage, not localStorage: the token holds the provider's access and
 // refresh tokens and only has to survive the one same-tab navigation between the
 // two pages. It never goes in the URL for the same reason.
-export type PendingSignupProvider = 'zkt' | 'wca';
+export type PendingSignupProvider = 'zkt' | 'wca' | 'social';
 
 function storageKey(provider: PendingSignupProvider): string {
 	return `zkt_pending_signup_${provider}`;

@@ -1499,7 +1499,9 @@
     "welcome_message_enabled": "Hoş geldin mesajı",
     "welcome_message_enabled_desc": "Yeni üye uygulamada yaklaşık bir dakika geçirince senin hesabından ona bir kez hoş geldin mesajı gider, altında \"nereden duydun\" seçenekleri olur. Gönderen, bu anahtarı açan admindir. Sadece son 3 günde kayıt olanlara gider.",
     "welcome_stats_summary": "{{sent}} kişiye gönderildi, {{answered}} kişi cevapladı",
-    "online_battle_enable_confirm": "Online Battle herkese açılacak: menüde Sıralama görünecek ve sayfa arama motorlarına açılacak. Devam edilsin mi?"
+    "online_battle_enable_confirm": "Online Battle herkese açılacak: menüde Sıralama görünecek ve sayfa arama motorlarına açılacak. Devam edilsin mi?",
+    "social_login_enabled": "Google ve Apple ile giriş",
+    "social_login_enabled_desc": "Giriş ve kayıt ekranında Apple ve Google düğmeleri, Bağlı Hesaplar'da bağlama. Kapalıyken yalnız adminler görür. Uygulamada yalnız eklentiyi taşıyan yeni sürümlerde çıkar."
   },
   "offline": {
     "page_title": "İnternet bağlantısı yok",
@@ -4023,11 +4025,6 @@
     "solving": "Çözüyor",
     "finished": "Bitirdi"
   },
-  "whatsapp_community": {
-    "title": "WhatsApp Topluluğu",
-    "description": "Güncellemeleri, yeni özellikleri ve günlük ipuçlarını kaçırma. WhatsApp topluluğumuza katıl.",
-    "join": "Topluluğa Katıl"
-  },
   "integration": {
     "disconnect": "Bağlantıyı kes",
     "disconnect_title": "{{name}} hesabının bağlantısını kes",
@@ -4613,7 +4610,7 @@
   "privacy": {
     "title": "Gizlilik Politikası ve KVKK Aydınlatma Metni",
     "app_identity": "Uygulama: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Geliştirici: İbrahim Yıldız.",
-    "last_update": "Son güncelleme: 12 Kasım 2026",
+    "last_update": "Son güncelleme: 11 Aralık 2026",
     "intro_1": "ZKT Timer (\"Platform\", \"Biz\") olarak, kullanıcılarımızın (\"Kullanıcı\", \"Siz\") kişisel verilerinin güvenliğine ve gizliliğine büyük önem veriyoruz. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") ve ilgili mevzuat uyarınca kişisel verilerinizin işlenmesi, saklanması ve aktarılması hakkında sizleri aydınlatmak amacıyla hazırlanmıştır.",
     "intro_2": "Bu metin bilgilendirme amaçlıdır. Kişisel verileriniz aşağıda belirtilen hukuki sebeplere dayanılarak işlenir; açık rızanızın gerektiği durumlarda bu rıza ayrıca ve açıkça alınır.",
     "section_1_title": "1. Veri Sorumlusu",
@@ -4636,7 +4633,7 @@
     "section_3_item_2": "<strong>İletişim Bilgileri:</strong> E-posta adresi.",
     "section_3_item_3": "<strong>İşlem Güvenliği Bilgileri:</strong> IP adresi, kayıt sırasındaki IP adresi ve ülke bilgisi, şifre (geri döndürülemez şekilde hashlenmiş olarak), son görülme zamanı, sunucu istek kayıtları (IP adresi, tarayıcı bilgisi ve açılan sayfa).",
     "section_3_item_4": "<strong>Kullanım Verileri:</strong> Çözüm süreleri, karıştırmalar, akıllı küp hamle kayıtları, seanslar, istatistikler, hedefler ve platform içi etkinlikler.",
-    "section_3_item_5": "<strong>Bağlı Hesaplar:</strong> WCA hesabınızı bağlarsanız WCA ID'niz, WCA'daki adınız, e-posta adresiniz, profil fotoğrafınız, ülkeniz ve yarışma bilgileriniz; ZKT ile giriş yaparsanız ZKT ID'niz, adınız, profil fotoğrafınız ve izin verirseniz e-posta adresiniz.",
+    "section_3_item_5": "<strong>Bağlı Hesaplar:</strong> WCA hesabınızı bağlarsanız WCA ID'niz, WCA'daki adınız, e-posta adresiniz, profil fotoğrafınız, ülkeniz ve yarışma bilgileriniz; ZKT ile giriş yaparsanız ZKT ID'niz, adınız, profil fotoğrafınız ve izin verirseniz e-posta adresiniz. Google veya Apple ile giriş yaparsanız ya da bu hesapları bağlarsanız: sağlayıcının size verdiği kullanıcı kimliği, e-posta adresiniz (Apple'da \"E-postamı Gizle\" seçeneğini kullanırsanız Apple'ın yönlendirme adresi) ve adınız (Apple adınızı yalnızca ilk girişte gönderir); Apple hesabınız için ayrıca, hesabınızı sildiğinizde Apple'daki giriş izninin iptal edilebilmesi amacıyla bir yenileme anahtarı. Google ve Apple'dan profil fotoğrafı alınmaz.",
     "section_3_item_6": "<strong>Cihaz ve Uygulama Verileri:</strong> Anlık bildirim belirteci; Google Firebase Crashlytics ile kişiye bağlanmadan toplanan çökme raporları (cihaz modeli, işletim sistemi, uygulama, güncelleme paketi ve WebView sürümü; hesabınızla ilişkilendirilmez); destek talebi açtığınızda cihaz, işletim sistemi ve uygulama sürümü; bağladığınız akıllı küp ve zamanlayıcıların cihaz adı ve Bluetooth kimliği; Magnet Timer ayarında telefon modeli, işletim sistemi ve sensör ölçümleri; saha ölçümü açıkken telefon modeli, ham manyetometre ölçümleri, küp modeli ve küp pil seviyesi gibi teknik kayıtlar.",
     "section_3_item_7": "<strong>Satın Alma Bilgileri:</strong> Pro abonelik durumu ve işlem kimlikleri. Kart bilgileriniz bize ulaşmaz; ödemeyi satın almayı yaptığınız uygulama mağazası işler.",
     "section_3_item_8": "<strong>İletişim ve Topluluk İçerikleri:</strong> Mesajlar, oda sohbetleri, şikâyetler, destek talepleri ve bunlara eklediğiniz fotoğraf ve videolar.",
@@ -4656,7 +4653,7 @@
     "section_5_item_3": "E-posta gönderim hizmeti sağlayıcısı,",
     "section_5_item_4": "Anlık bildirimler için Google ve Apple bildirim servisleri, uygulama çökme raporları için Google Firebase Crashlytics,",
     "section_5_item_5": "Talep edilmesi halinde yetkili kamu kurum ve kuruluşları,",
-    "section_5_item_6": "Hesabınızı bağlamayı seçtiğinizde World Cube Association (WCA) ve Zeka Küpü Türkiye (ZKT); giriş bu hizmetlerin kendi sayfalarında yapılır,",
+    "section_5_item_6": "Hesabınızı bağlamayı seçtiğinizde World Cube Association (WCA) ve Zeka Küpü Türkiye (ZKT), Google veya Apple ile giriş yaptığınızda ya da bu hesapları bağladığınızda Google ve Apple; giriş bu hizmetlerin kendi sayfalarında yapılır, Google ve Apple'a yalnızca girişi tamamlamak için gereken istekler gönderilir, hesabınızı sildiğinizde Apple'dan giriş izninin iptali istenir,",
     "section_5_item_7": "Odada müzik çaldığınızda YouTube (Google): aramanız sunucumuz üzerinden iletilir; şarkı seçtiğinizde oynatıcı youtube-nocookie.com adresinden doğrudan yüklenir ve IP adresiniz ile cihaz bilgileriniz YouTube'a ulaşır,",
     "section_5_item_8": "Yarışmalarda konum aradığınızda OpenStreetMap Nominatim: aramanız sunucumuz üzerinden iletilir, IP adresiniz iletilmez,",
     "section_5_item_9": "Mesajlarda veya oda sohbetinde GIF aradığınızda ya da gönderilen bir GIF'i görüntülediğinizde KLIPY: arama metniniz ve uygulama diliniz cihazınızdan doğrudan KLIPY'ye gider, GIF'ler KLIPY sunucularından yüklenir ve IP adresiniz KLIPY'ye ulaşır; hesap bilgileriniz iletilmez, mesajlarda yalnızca GIF'in kimliği saklanır,",
@@ -4670,7 +4667,7 @@
     "public_note": "E-posta adresiniz, IP adresiniz ve mesaj içerikleriniz hiçbir zaman herkese açık gösterilmez.",
     "retention_title": "7. Saklama Süreleri",
     "retention_item_1": "Hesap ve kullanım verileriniz, hesabınız açık kaldığı sürece saklanır.",
-    "retention_item_2": "Hesabınızı Ayarlar'dan sildiğinizde çözümleriniz, seanslarınız, istatistikleriniz, mesajlarınız, profiliniz, yüklediğiniz dosyalar ve e-posta gönderim kayıtlarınız kalıcı olarak silinir; silinen veriler geri getirilemez. WCA ve ZKT bağlantı izinlerinizin iptali ve abonelik altyapısı sağlayıcısındaki müşteri kaydınızın silinmesi için ilgili hizmetlere istek gönderilir.",
+    "retention_item_2": "Hesabınızı Ayarlar'dan sildiğinizde çözümleriniz, seanslarınız, istatistikleriniz, mesajlarınız, profiliniz, yüklediğiniz dosyalar ve e-posta gönderim kayıtlarınız kalıcı olarak silinir; silinen veriler geri getirilemez. WCA ve ZKT bağlantı izinlerinizin ve Apple ile giriş izninizin iptali ve abonelik altyapısı sağlayıcısındaki müşteri kaydınızın silinmesi için ilgili hizmetlere istek gönderilir.",
     "retention_item_3": "Mesajlar 365 gün sonra otomatik olarak silinir. Şikâyet edilen mesajların kopyaları, şikâyet sonuçlandıysa 365 gün sonunda silinir; sonuçlanmamış şikâyetler inceleme bitene kadar saklanır.",
     "retention_item_4": "Sunucu ve işlem güvenliği kayıtları en fazla 1 yıl saklanır ve süre sonunda silinir.",
     "retention_item_5": "Online Battle maçları rakibinizin geçmişinde kalır. Hesabınızı sildiğinizde maç ve hamle kayıtlarıyla hesabınız arasındaki bağ kaldırılır, maçta silinmiş hesap görünür.",
@@ -6511,7 +6508,7 @@
         "body": [
           "Hesap sayfası yedi bölüme ayrılır: Kişisel Bilgiler, Bildirimler, Sosyal, Bağlı Hesaplar, Duyurular, Destek ve Riskli Alan.",
           "Kişisel Bilgiler'de adını, kullanıcı adını ve e-posta adresini değiştirir, şifreni belirlersin. E-posta değişikliği yeni adrese gönderilen altı haneli kodla onaylanır. Hesabını WCA ile açtıysan buradan şifre belirleyip e-postayla da giriş yapabilirsin.",
-          "Bağlı Hesaplar'da ZKT ve WCA hesaplarını bağlarsın. Bağladığın hesabın yarışmaları, sonuçları ve rekorları ZKT Timer içinde görünür. WhatsApp topluluğuna katılma bağlantısı da burada.",
+          "Bağlı Hesaplar'da ZKT ve WCA hesaplarını bağlarsın. Bağladığın hesabın yarışmaları, sonuçları ve rekorları ZKT Timer içinde görünür. Apple ya da Google hesabını bağlarsan şifre yazmadan giriş yaparsın.",
           "Destek bölümünden hata bildirir, soru sorar ya da öneri gönderirsin. Açtığın talep sohbet gibi ilerler: yanıtlayabilir, ekran görüntüsü ya da video ekleyebilir, çözülünce kapatabilir ya da yeniden açabilirsin."
         ],
         "steps": [
@@ -6748,5 +6745,36 @@
     "error_competition_not_found": "Yarışma federasyonda bulunamadı.",
     "error_federation_unreachable": "Federasyona ulaşılamadı.",
     "error_generic": "Bir hata oluştu."
+  },
+  "social_login": {
+    "continue_with_apple": "Apple ile devam et",
+    "continue_with_google": "Google ile devam et",
+    "session_expired": "Oturumun süresi doldu. Google ya da Apple ile yeniden dene.",
+    "signup_title": "Kullanıcı adı belirle",
+    "signup_description": "{{provider}} hesabınla kayıt oluyorsun. Kullanıcı adını istersen değiştir.",
+    "signup_submit": "Devam",
+    "relay_existing_account": "Zaten hesabın var mı? <login>Giriş yap</login>, sonra Bağlı Hesaplar'dan bağla.",
+    "google_description": "Google hesabını bağla, şifre yazmadan giriş yap.",
+    "apple_description": "Apple hesabını bağla, şifre yazmadan giriş yap.",
+    "linked_as": "{{email}} adresiyle bağlı.",
+    "linked_success": "{{provider}} hesabın bağlandı.",
+    "unlink_needs_password": "{{provider}} şu an tek giriş yolun. Bağlantıyı kesmek için önce <pwd>bir şifre belirle</pwd>.",
+    "errors": {
+      "access_denied": "İzin vermedin, bu yüzden giriş tamamlanmadı. Fikrini değiştirirsen tekrar deneyebilirsin.",
+      "state_mismatch": "Oturum doğrulaması eşleşmedi. Bu genelde sayfayı yenilediğinde ya da eski bir bağlantıdan döndüğünde olur. Baştan dene.",
+      "not_logged_in": "Hesap bağlamak için önce giriş yap.",
+      "failed": "Giriş tamamlanamadı. Biraz sonra tekrar dene.",
+      "rate_limited": "Çok fazla deneme oldu. Birkaç dakika bekleyip tekrar dene.",
+      "social_login_disabled": "Google ve Apple ile giriş şu an kapalı. E-postanla giriş yapabilirsin.",
+      "provider_not_configured": "Bu giriş yolu şu an çalışmıyor. E-postanla giriş yapabilirsin.",
+      "invalid_token": "Giriş doğrulanamadı. Tekrar dene.",
+      "identity_linked_elsewhere": "Bu hesap başka bir ZKT Timer hesabına bağlı. Önce o hesaptan bağlantıyı kes.",
+      "provider_already_linked": "Hesabına bu türden bir hesap zaten bağlı. Değiştirmek için önce eskisinin bağlantısını kes.",
+      "email_already_registered": "Bu e-postayla zaten bir hesap var. O hesaba giriş yap, sonra Bağlı Hesaplar'dan bağla.",
+      "email_missing": "Hesabından e-posta adresi gelmedi. E-posta paylaşımına izin verip tekrar dene.",
+      "apple_exchange_failed": "Apple'a bağlanılamadı. Biraz sonra tekrar dene.",
+      "last_sign_in_method": "Bu senin tek giriş yolun. Bağlantıyı kesmek için önce bir şifre belirle.",
+      "email_not_verified": "Giriş yaptığın hesabın e-posta adresi doğrulanmamış. Adresi orada doğrulayıp tekrar dene ya da e-postayla kayıt ol."
+    }
   }
 }

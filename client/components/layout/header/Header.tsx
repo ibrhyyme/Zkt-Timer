@@ -103,6 +103,7 @@ export function getPageKeywords(currentPath: string, t: TFunction): string {
 		currentPath === '/signup' ||
 		currentPath === '/wca-signup' ||
 		currentPath === '/zkt-signup' ||
+		currentPath === '/social-signup' ||
 		currentPath === '/forgot'
 	) {
 		return t('seo.login_keywords', fallback);
@@ -323,7 +324,7 @@ export const getStructuredData = (currentPath: string, finalTitle: string, final
 // ZKT competitions private — accessible only to registered users
 const NO_INDEX_PATHS = [
 	'/settings', '/sessions', '/force-log-out', '/account', '/oauth', '/admin',
-	'/verify-email', '/wca-signup', '/zkt-signup',
+	'/verify-email', '/wca-signup', '/zkt-signup', '/social-signup',
 	// Private conversations — never a search result.
 	'/messages',
 	// Solve history lists the device's own solves, so a crawler always gets the empty

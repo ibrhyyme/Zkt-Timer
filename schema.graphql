@@ -322,6 +322,7 @@ type Query {
   wcaCompetitions(filter: WcaCompetitionFilterInput): [WcaCompetition]
   wcaSearchCompetitions(query: String): [WcaCompetition]
   myWcaCompetitions: [WcaCompetition]
+  mySocialIdentities: [SocialIdentityView]
   wcaResults(wcaId: String): [WcaResult]
   wcaRecentRecords: [WcaRecentRecord]
   wcaCompetitionDetail(input: WcaScheduleInput): WcaCompetitionDetail
@@ -508,6 +509,10 @@ type Mutation {
   completeWcaSignup(pendingToken: String, acceptedTerms: Boolean!, username: String): PublicUserAccount
   authenticateWithZkt(code: String): ZktOAuthResult
   completeZktSignup(pendingToken: String, acceptedTerms: Boolean!, username: String): PublicUserAccount
+  socialSignIn(lastName: String, firstName: String, authorizationCode: String, nonce: String, idToken: String, provider: String): SocialSignInResult
+  completeSocialSignup(pendingToken: String, acceptedTerms: Boolean!, username: String): PublicUserAccount
+  linkSocialAccount(lastName: String, firstName: String, authorizationCode: String, nonce: String, idToken: String, provider: String): SocialSignInResult
+  unlinkSocialAccount(provider: String): Boolean
   createPromoCode(input: CreatePromoCodeInput): PromoCode
   redeemPromoCode(code: String): RedeemPromoCodeResult
   togglePromoCodeActive(isActive: Boolean, id: String): PromoCode
@@ -1451,6 +1456,7 @@ type SiteConfig {
   online_battle_enabled: Boolean
   method_steps_version: Int
   welcome_message_enabled: Boolean
+  social_login_enabled: Boolean
   featureOverrides: [FeatureOverrideEntry]
   updated_at: DateTime
 }
@@ -1781,6 +1787,24 @@ type ZktOAuthResult {
   zktMemberNo: Float
   sessionToken: String
   pendingToken: String
+}
+
+type SocialSignInResult {
+  success: Boolean
+  needsUsername: Boolean
+  sessionToken: String
+  pendingToken: String
+  suggestedUsername: String
+  firstName: String
+  lastName: String
+  email: String
+  isPrivateRelay: Boolean
+}
+
+type SocialIdentityView {
+  provider: String
+  email: String
+  created_at: DateTime
 }
 
 type WcaResult {
@@ -3373,6 +3397,7 @@ input UpdateSiteConfigInput {
   magnet_telemetry_enabled: Boolean
   online_battle_enabled: Boolean
   welcome_message_enabled: Boolean
+  social_login_enabled: Boolean
   featureOverrides: [FeatureOverrideEntryInput!]
 }
 

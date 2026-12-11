@@ -419,12 +419,84 @@
 		}
 	}
 
-	/* ── Provider buttons (ZKT, WCA) ───────────── */
-	&__wca-section {
+	/* ── Provider buttons (Apple, Google, ZKT, WCA) ─ */
+	&__providers {
 		display: flex;
 		flex-direction: column;
 		gap: $zt-space-3;
 		margin-bottom: 14px;
+	}
+
+	&__social-section,
+	&__providers-pair {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-3;
+	}
+
+	// Under the Apple and Google buttons, ZKT and WCA share one row at half width.
+	&__providers--compact #{$self}__providers-pair {
+		flex-direction: row;
+
+		> * {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+	}
+
+	&__btn--compact {
+		gap: $zt-space-2;
+		padding: 0 $zt-space-2;
+	}
+
+	/* Apple and Google draw their own buttons: the scene is dark in every theme, so
+	   Apple's white style (HIG: white on dark backgrounds) and Google's light style
+	   (white, #747775 hairline, #1F1F1F text). Brand colours by the providers' rules,
+	   the one place this scene does not follow the theme. */
+	&__btn--social {
+		color: #1f1f1f;
+		background: #ffffff;
+		border-color: #ffffff;
+
+		&:hover:not(:disabled) {
+			background: #f2f2f2;
+		}
+
+		&:active:not(:disabled) {
+			background: #e6e6e6;
+		}
+
+		&:disabled {
+			color: #6b6b6b;
+			background: #ffffff;
+		}
+	}
+
+	&__btn--apple {
+		color: #000000;
+	}
+
+	&__btn--google {
+		border-color: #747775;
+	}
+
+	&__social-logo {
+		flex: none;
+	}
+
+	/* Completion screen after a first Google or Apple sign-in (SocialSignup). */
+	&__social-signup-mark {
+		display: flex;
+		justify-content: center;
+		color: rgb(var(--text-color));
+	}
+
+	&__social-signup-note {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.5;
+		text-align: center;
+		color: $zt-text-muted;
 	}
 
 	/* WCA's mark is dark line-art drawn for a light background, so on this card

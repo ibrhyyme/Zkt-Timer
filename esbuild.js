@@ -101,6 +101,11 @@ require('esbuild')
 			// keys are inlined at build time as a fallback (see client/lib/iap.ts).
 			'process.env.REVENUECAT_IOS_KEY': JSON.stringify(process.env.REVENUECAT_IOS_KEY || ''),
 			'process.env.REVENUECAT_ANDROID_KEY': JSON.stringify(process.env.REVENUECAT_ANDROID_KEY || ''),
+			// Google sign-in OAuth client IDs (public, not secrets) for the native
+			// plugin (client/util/social-login/). Empty hides the Google and Apple
+			// buttons in the app; the web flow is built server-side and ignores them.
+			'process.env.GOOGLE_WEB_CLIENT_ID': JSON.stringify(process.env.GOOGLE_WEB_CLIENT_ID || ''),
+			'process.env.GOOGLE_IOS_CLIENT_ID': JSON.stringify(process.env.GOOGLE_IOS_CLIENT_ID || ''),
 			// KLIPY GIF search. A client key by KLIPY's own design: their terms require
 			// search requests to come from the user's device, never through our server,
 			// so it ends up in the bundle no matter where it is configured. Empty means

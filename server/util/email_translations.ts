@@ -27,6 +27,12 @@ interface EmailStrings {
 	email_change_warning_title: string;
 	email_change_warning_intro: string;
 	email_change_warning_closing: string;
+	// Social sign-in link notice ({{provider}} = Google | Apple)
+	social_linked_subject: string;
+	social_linked_title: string;
+	social_linked_intro: string;
+	social_linked_support_label: string;
+	social_linked_closing: string;
 }
 
 const emailTranslations: Record<SupportedLang, EmailStrings> = {
@@ -55,6 +61,11 @@ const emailTranslations: Record<SupportedLang, EmailStrings> = {
 		email_change_warning_title: 'E-postanı değiştirmek istedin mi?',
 		email_change_warning_intro: 'Selam <strong>{{name}}</strong>! Hesabındaki e-posta adresi <strong>{{new_email}}</strong> olarak değiştirilmek isteniyor. Bu sen değilsen, en kısa sürede şifreni sıfırla ve hesabını koru.',
 		email_change_warning_closing: 'Görüşmek üzere',
+		social_linked_subject: 'ZKT Timer hesabına {{provider}} ile giriş eklendi',
+		social_linked_title: 'Hesabına {{provider}} ile giriş eklendi',
+		social_linked_intro: 'Selam <strong>{{name}}</strong>! ZKT Timer hesabına artık {{provider}} ile de girilebiliyor. Bunu sen yaptıysan bir şey yapmana gerek yok. Sen yapmadıysan bize hemen yaz.',
+		social_linked_support_label: 'Bize yaz',
+		social_linked_closing: 'Görüşmek üzere',
 	},
 	en: {
 		greeting: 'Hi',
@@ -81,6 +92,11 @@ const emailTranslations: Record<SupportedLang, EmailStrings> = {
 		email_change_warning_title: 'Did you request an email change?',
 		email_change_warning_intro: 'Hi <strong>{{name}}</strong>! Your account email is being changed to <strong>{{new_email}}</strong>. If this was not you, please reset your password immediately to secure your account.',
 		email_change_warning_closing: 'Stay safe',
+		social_linked_subject: '{{provider}} sign-in added to your ZKT Timer account',
+		social_linked_title: '{{provider}} sign-in was added to your account',
+		social_linked_intro: 'Hi <strong>{{name}}</strong>! Your ZKT Timer account can now be signed into with {{provider}}. If you did this, there is nothing else to do. If you did not, write to us right away.',
+		social_linked_support_label: 'Contact us',
+		social_linked_closing: 'Stay safe',
 	},
 	es: {
 		greeting: 'Hola',
@@ -107,6 +123,11 @@ const emailTranslations: Record<SupportedLang, EmailStrings> = {
 		email_change_warning_title: '¿Solicitaste cambiar tu correo?',
 		email_change_warning_intro: 'Hola <strong>{{name}}</strong>! El correo de tu cuenta se está cambiando a <strong>{{new_email}}</strong>. Si no fuiste tú, restablece tu contraseña de inmediato para proteger tu cuenta.',
 		email_change_warning_closing: 'Cuídate',
+		social_linked_subject: 'Inicio de sesión con {{provider}} añadido a tu cuenta de ZKT Timer',
+		social_linked_title: 'Se añadió el inicio de sesión con {{provider}} a tu cuenta',
+		social_linked_intro: 'Hola <strong>{{name}}</strong>! Ahora se puede entrar en tu cuenta de ZKT Timer con {{provider}}. Si fuiste tú, no tienes que hacer nada. Si no fuiste tú, escríbenos cuanto antes.',
+		social_linked_support_label: 'Escríbenos',
+		social_linked_closing: 'Cuídate',
 	},
 	ru: {
 		greeting: 'Привет',
@@ -133,6 +154,11 @@ const emailTranslations: Record<SupportedLang, EmailStrings> = {
 		email_change_warning_title: 'Ты запросил смену почты?',
 		email_change_warning_intro: 'Привет <strong>{{name}}</strong>! Почта твоего аккаунта меняется на <strong>{{new_email}}</strong>. Если это был не ты, немедленно сбрось пароль, чтобы защитить аккаунт.',
 		email_change_warning_closing: 'Береги себя',
+		social_linked_subject: 'В аккаунт ZKT Timer добавлен вход через {{provider}}',
+		social_linked_title: 'К аккаунту добавлен вход через {{provider}}',
+		social_linked_intro: 'Привет <strong>{{name}}</strong>! Теперь в твой аккаунт ZKT Timer можно войти через {{provider}}. Если это сделал ты, ничего делать не нужно. Если нет, сразу напиши нам.',
+		social_linked_support_label: 'Написать нам',
+		social_linked_closing: 'Береги себя',
 	},
 	zh: {
 		greeting: '你好',
@@ -159,6 +185,11 @@ const emailTranslations: Record<SupportedLang, EmailStrings> = {
 		email_change_warning_title: '你请求更改邮箱了吗？',
 		email_change_warning_intro: '你好 <strong>{{name}}</strong>！你的账户邮箱正在被更改为 <strong>{{new_email}}</strong>。如果不是你本人，请立即重置密码以保护账户。',
 		email_change_warning_closing: '注意安全',
+		social_linked_subject: '你的 ZKT Timer 账户已添加 {{provider}} 登录',
+		social_linked_title: '你的账户已添加 {{provider}} 登录',
+		social_linked_intro: '你好 <strong>{{name}}</strong>！你的 ZKT Timer 账户现在可以用 {{provider}} 登录了。如果是你本人操作，无需任何处理。如果不是你，请立即联系我们。',
+		social_linked_support_label: '联系我们',
+		social_linked_closing: '注意安全',
 	},
 };
 
@@ -230,6 +261,22 @@ export function buildEmailChangeWarningData(user: MailUser, newEmail: string, la
 		title: s.email_change_warning_title,
 		intro: s.email_change_warning_intro.replace('{{name}}', name).replace('{{new_email}}', escapedNewEmail),
 		closing: s.email_change_warning_closing,
+		team: s.team,
+		footer_rights: s.footer_rights,
+	};
+}
+
+// The provider and support link are ours, never user input; only the name is escaped.
+export function buildSocialLinkedEmailData(user: MailUser, providerLabel: string, supportLink: string, lang?: string) {
+	const s = getEmailStrings(lang);
+	const name = escapeHtml(user.first_name || '');
+	return {
+		subject: s.social_linked_subject.replace('{{provider}}', providerLabel),
+		title: s.social_linked_title.replace('{{provider}}', providerLabel),
+		intro: s.social_linked_intro.replace('{{name}}', name).replace('{{provider}}', providerLabel),
+		support_label: s.social_linked_support_label,
+		support_link: supportLink,
+		closing: s.social_linked_closing,
 		team: s.team,
 		footer_rights: s.footer_rights,
 	};

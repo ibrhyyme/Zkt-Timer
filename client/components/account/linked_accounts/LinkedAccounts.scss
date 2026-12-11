@@ -4,11 +4,18 @@
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 	align-items: start;
-	gap: 16px;
+	gap: $zt-space-4;
 
 	// Cards space themselves through the grid gap here, not their own margin.
 	.#{$namespace}-settings-card {
 		margin-bottom: 0;
 		height: 100%;
+		display: flex;
+		flex-direction: column;
+	}
+
+	// The body fills the card, so every card's buttons end on the same line.
+	.#{$namespace}-settings-card__body {
+		flex: 1;
 	}
 }

@@ -13,7 +13,12 @@ import EmailTakenPane from './EmailTakenPane';
 import AuthFailurePane from './AuthFailurePane';
 import WcaSection from './WcaSection';
 import ZktSection from './ZktSection';
+import SocialSection from './SocialSection';
+import { AuthProvider } from './auth-provider';
 import { useChoreography } from './useChoreography';
+import { useSocialLoginVisible } from '../social/useSocialLoginVisible';
+import { SocialErrorCode, readSocialErrorParams, socialErrorKey } from '../social/social-flow';
+import { SOCIAL_ERROR_PARAM, SocialProvider } from '../../../../shared/social_auth';
 import './zkt_auth.scss';
 
 const b = block('zkt-auth');
@@ -29,9 +34,9 @@ interface Props {
 	zktStep?: number;
 	zktConflictData?: { ownerUsername: string | null };
 	/** Payload for the shared "this email already has an account" screen. */
-	emailTakenData?: { email: string | null; provider: 'wca' | 'zkt' };
+	emailTakenData?: { email: string | null; provider: AuthProvider };
 	/** Reason for a sign-in that failed with no dedicated screen. */
-	failureData?: { detail: string | null; provider: 'wca' | 'zkt' };
+	failureData?: { detail: string | null; provider: AuthProvider };
 	legacyChild?: ReactNode;
 	legacyTitle?: string;
 }
@@ -52,6 +57,16 @@ export default function ZktAuthScene({
 	const choreography = useChoreography();
 	const rootRef = useRef<HTMLDivElement>(null);
 	const keyboardInset = useKeyboardInset();
+	// Apple on top, Google under it, both or neither on a native build (the plugin probe).
+	const appleVisible = useSocialLoginVisible('apple');
+	const googleVisible = useSocialLoginVisible('google');
+	const socialProviders: SocialProvider[] = [
+		...(appleVisible ? (['apple'] as const) : []),
+		...(googleVisible ? (['google'] as const) : []),
+	];
+	const [socialFailure, setSocialFailure] = useState<{ code: SocialErrorCode; provider: SocialProvider | null } | null>(
+		null
+	);
 
 	// A soft keyboard is drawn over the bottom of the screen without the page getting any
 	// shorter (iOS always, and the app on both platforms). The card was centred in a
@@ -104,6 +119,20 @@ export default function ZktAuthScene({
 		setMode(initialMode);
 	}, [initialMode]);
 
+	// A Google or Apple web callback that failed lands on /login?social_error=<code>.
+	// Read once, then dropped from the address so a reload starts clean (the
+	// redirect parameter stays).
+	useEffect(() => {
+		const failure = readSocialErrorParams(window.location.search);
+		if (!failure) return;
+		setSocialFailure(failure);
+		const params = new URLSearchParams(window.location.search);
+		params.delete(SOCIAL_ERROR_PARAM);
+		params.delete('provider');
+		const rest = params.toString();
+		window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : ''));
+	}, []);
+
 	// URL sync for login/signup tab toggle — replaceState (no back-stack churn)
 	useEffect(() => {
 		if (typeof window === 'undefined') return;
@@ -144,7 +173,14 @@ export default function ZktAuthScene({
 		.join(' ');
 
 	let body: ReactNode;
-	if (mode === 'login') {
+	if (socialFailure) {
+		body = (
+			<AuthFailurePane
+				detail={t(socialErrorKey(socialFailure.code))}
+				provider={socialFailure.provider ?? 'google'}
+			/>
+		);
+	} else if (mode === 'login') {
 		body = (
 			<LoginPane
 				onFieldFill={choreography.onFieldFill}
@@ -186,14 +222,15 @@ export default function ZktAuthScene({
 		body = legacyChild;
 	}
 
-	const isFormMode = mode === 'login' || mode === 'signup';
+	const isFormMode = (mode === 'login' || mode === 'signup') && !socialFailure;
+	const cardMode: AuthMode = socialFailure ? 'auth-failure' : mode;
 
 	return (
 		<div
 			ref={rootRef}
 			className={b({ keyboard: keyboardInset > 0 })}
 			style={{ '--keyboard-h': `${keyboardInset}px` } as React.CSSProperties}
-			data-mode={mode}
+			data-mode={cardMode}
 		>
 			{/* Language switcher — sayfa sag ust kosesi */}
 			<div className={b('lang-floating')}>
@@ -214,7 +251,7 @@ export default function ZktAuthScene({
 			    icindeki mobile guard Three.js init'i atlar — bundle/perf
 			    tasarrufu korunur, layout JS state degisikligi olmadan stabil.
 			    WCA callback ve legacy modlarda cube YOK. */}
-			{(mode === 'login' || mode === 'signup') && (
+			{isFormMode && (
 				<div className={b('stage-cube')}>
 					<AuthCube
 						chaos={choreography.chaos}
@@ -235,21 +272,35 @@ export default function ZktAuthScene({
 						</div>
 					</div>
 				) : (
-					<AuthCard mode={mode} setMode={handleModeChange}>
+					<AuthCard mode={cardMode} setMode={handleModeChange}>
 						{isFormMode && (
-							<>
-								{/* ZKT first: it is the identity the federation issues now,
-								    and the one a Turkish competitor's results hang off.
-								    WCA keeps the divider so the pair reads as one block. */}
-								<ZktSection
+							<div className={b('providers', { compact: socialProviders.length > 0 })}>
+								{/* Apple and Google stacked at full width on top, ZKT and WCA
+								    side by side under them (owner's layout, 2026-12-11). With
+								    no social button the pair stays stacked with full labels. */}
+								<SocialSection
+									providers={socialProviders}
 									onTrigger={choreography.onWcaTrigger}
-									mode={mode === 'signup' ? 'signup' : 'login'}
+									onFailure={(code, provider) => setSocialFailure({ code, provider })}
 								/>
-								<WcaSection
-									onTrigger={choreography.onWcaTrigger}
-									mode={mode === 'signup' ? 'signup' : 'login'}
-								/>
-							</>
+								<div className={b('providers-pair')}>
+									{/* ZKT first: it is the identity the federation issues now,
+									    and the one a Turkish competitor's results hang off. */}
+									<ZktSection
+										onTrigger={choreography.onWcaTrigger}
+										mode={mode === 'signup' ? 'signup' : 'login'}
+										compact={socialProviders.length > 0}
+									/>
+									<WcaSection
+										onTrigger={choreography.onWcaTrigger}
+										mode={mode === 'signup' ? 'signup' : 'login'}
+										compact={socialProviders.length > 0}
+									/>
+								</div>
+								<div className={b('divider')}>
+									<span>{t('zkt_auth.divider_or_email')}</span>
+								</div>
+							</div>
 						)}
 						{body}
 					</AuthCard>

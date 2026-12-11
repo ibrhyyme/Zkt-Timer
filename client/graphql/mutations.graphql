@@ -61,6 +61,7 @@ mutation updateSiteConfig($input: UpdateSiteConfigInput!) {
 		magnet_telemetry_enabled
 		online_battle_enabled
 		welcome_message_enabled
+		social_login_enabled
 		featureOverrides {
 			feature
 			mode

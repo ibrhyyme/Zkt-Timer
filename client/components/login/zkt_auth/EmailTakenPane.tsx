@@ -2,13 +2,14 @@ import React from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import { Info } from 'phosphor-react';
 import block from '../../../styles/bem';
+import { AUTH_PROVIDER_NAME, AuthProvider } from './auth-provider';
 
 const b = block('zkt-auth');
 
 interface Props {
 	/** The address the provider handed us, shown so it is obvious which account. */
 	email: string | null;
-	provider: 'wca' | 'zkt';
+	provider: AuthProvider;
 }
 
 /**
@@ -23,7 +24,7 @@ interface Props {
  */
 export default function EmailTakenPane({ email, provider }: Props) {
 	const { t } = useTranslation();
-	const providerName = provider === 'zkt' ? 'Zeka Küpü Türkiye' : 'WCA';
+	const providerName = AUTH_PROVIDER_NAME[provider];
 
 	return (
 		<div className={b('wca-conflict')}>

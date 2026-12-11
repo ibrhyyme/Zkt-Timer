@@ -4,18 +4,22 @@ import {NotificationType} from '../../@types/enums';
 
 // How the account was created. Kept next to its labels so adding a provider is
 // one edit: the union, and the two strings an admin reads in the notification.
-export type RegistrationMethod = 'local' | 'wca' | 'zkt';
+export type RegistrationMethod = 'local' | 'wca' | 'zkt' | 'google' | 'apple';
 
 const METHOD_LABEL: Record<RegistrationMethod, string> = {
 	local: 'E-posta',
 	wca: 'WCA',
 	zkt: 'ZKT',
+	google: 'Google',
+	apple: 'Apple',
 };
 
 const METHOD_ACCOUNT_LABEL: Record<RegistrationMethod, string> = {
 	local: 'e-posta',
 	wca: 'WCA hesabı',
 	zkt: 'ZKT hesabı',
+	google: 'Google hesabı',
+	apple: 'Apple hesabı',
 };
 
 export default class NewUserSignupNotification extends Notification {
