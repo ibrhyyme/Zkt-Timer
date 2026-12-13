@@ -35,6 +35,50 @@ jobs:
     - name: Tests
       run: yarn test --silent
 
+    # tsc and Jest (ts-jest) never see the code production runs: the Docker build
+    # compiles the server with babel (prod.babelrc), and babel can emit JS that tsc
+    # accepts but Node cannot parse (2026-12-13: a decorated parameter with a default
+    # value kept its raw `@(...)`, and the site crash-looped). Compile the same way.
+    - name: Compile like the Docker build
+      run: |
+        yarn compile-server
+        yarn compile-shared
+        yarn compile-client
+        npx babel scripts/emit-graphql-schema.ts --out-dir build/scripts --config-file ./prod.babelrc
+
+    - name: Syntax check compiled output
+      run: find build -name '*.js' -print0 | xargs -0 -n 1 -P 8 node --check
+
+    # Loads every compiled resolver, schema and legacy API module and builds the
+    # GraphQL schema the way server/app.ts does at boot, without a database. Catches
+    # import-time crashes and babel-only decorator/metadata failures. JSON is copied
+    # in as the runtime stage does (babel skips it). Runs from a temp dir so the
+    # repo's schema.graphql is not touched.
+    - name: Boot the compiled schema
+      run: |
+        cp -r shared/data build/shared/data
+        mkdir -p build/client/i18n && cp -r client/i18n/locales build/client/i18n/locales
+        cd "$(mktemp -d)" && node "$GITHUB_WORKSPACE/build/scripts/emit-graphql-schema.js"
+
+    # The server can boot fine while the browser gets a white page (a bundle that
+    # throws on load, a render crash that unmounts the root). Build the bundle as the
+    # Docker build does and open the client-only shell (the same files OTA ships to
+    # phones) in Chromium; scripts/smoke-client-render.js fails when #app stays empty.
+    - name: Build the web bundle
+      env:
+        DEPLOYING: 'true'
+        NODE_ENV: production
+        PRO_ENABLED: 'true'
+      run: |
+        yarn build
+        yarn bundle:native
+
+    - name: Install Chromium
+      run: npx playwright install --with-deps chromium
+
+    - name: Render check in a browser
+      run: node scripts/smoke-client-render.js
+
   deploy:
     needs: verify
     runs-on: ubuntu-latest
@@ -112,8 +156,44 @@ jobs:
           export APP_VERSION="${APP_VERSION:-dev}"
           echo "APP_VERSION=$APP_VERSION"
 
-          # 5. Build et ve başlat
-          docker compose up -d --no-deps --build app-server
+          # 5. Build et ve başlat. The running image is tagged :previous first so a
+          # new server that never comes up can be swapped back without a rebuild.
+          docker tag zkt-timer-app-server:latest zkt-timer-app-server:previous 2>/dev/null || true
+          docker compose build app-server
+          docker compose up -d --no-deps app-server
+
+          # 5a. Health check: /api/version answers only after `prisma db push` and a
+          # full server boot, /welcome runs the whole SSR pipeline (public page, no
+          # cookie, no redirect). Both must answer within 90 s and again 15 s later
+          # with no restart in between (a crash loop answers briefly at best).
+          # Asked from inside the container with its own Node (fetch is built in), so the
+          # host needs no curl. Fails while the container is restarting, as it should.
+          probe() {
+            docker exec zkt-timer-app-server-1 node -e "Promise.all(['/api/version', '/welcome'].map(p => fetch('http://127.0.0.1:3000' + p))).then(rs => process.exit(rs.every(r => r.ok) ? 0 : 1), () => process.exit(1))" >/dev/null 2>&1
+          }
+          healthy() {
+            for i in $(seq 1 45); do
+              probe && return 0
+              sleep 2
+            done
+            return 1
+          }
+          stable() {
+            healthy || return 1
+            sleep 15
+            probe || return 1
+            [ "$(docker inspect -f '{{.RestartCount}}' zkt-timer-app-server-1)" = "0" ]
+          }
+          if ! stable; then
+            echo "YENI SUNUCU AYAGA KALKMADI, son loglar:"
+            docker logs --tail 80 zkt-timer-app-server-1 2>&1 || true
+            if docker image inspect zkt-timer-app-server:previous >/dev/null 2>&1; then
+              docker tag zkt-timer-app-server:previous zkt-timer-app-server:latest
+              docker compose up -d --no-deps app-server
+              if healthy; then echo "ONCEKI SURUME GERI DONULDU, site calisiyor."; else echo "GERI DONUS DA AYAGA KALKMADI, elle bak."; fi
+            fi
+            exit 1
+          fi
 
           # 5. İzinleri düzelt
           sudo chmod -R 755 public/uploads/
