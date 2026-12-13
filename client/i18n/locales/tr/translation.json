@@ -6860,7 +6860,7 @@
     "text": "ZKT Timer'ın Android uygulaması var"
   },
   "anon": {
-    "banner_text": "Çözümlerin bu cihazda saklanıyor. Hesap açarsan her cihazdan erişirsin.",
+    "banner_text": "Çözümlerin bu cihazda saklanıyor. Hesap açarsan sunucuya da yedeklenir.",
     "banner_text_with_count": "Bu cihazda {{count}} çözümün var. Hesap aç, kaybetme.",
     "banner_cta": "Hesap aç",
     "banner_dismiss": "Kapat",
@@ -6978,6 +6978,14 @@
     "look": "Göz at",
     "new_looks_title": "Yeni temalar ve arka planlar",
     "new_looks": "Görünüm ayarlarına 4 yeni tema ve 3 yeni hazır arka plan geldi."
+  },
+  "welcome_cards": {
+    "saved_here_title": "Hoş geldin",
+    "saved_here": "Sürelerin şimdilik yalnız bu cihazda. Hesap açarsan sunucuya da yedeklenir, kaybolmaz.",
+    "trainer_title": "Trainer",
+    "trainer": "OLL ve PLL algoritmalarını vaka vaka çalışabilirsin, hesap gerekmiyor.",
+    "app_title": "ZKT Timer telefonda da var",
+    "app": "iPhone ve Android uygulaması internet olmadan da çalışır."
   },
   "admin_competition_gift": {
     "title": "Yarışma hediyesi",

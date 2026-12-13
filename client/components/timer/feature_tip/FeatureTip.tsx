@@ -17,6 +17,7 @@ import {
 	noteFeatureTipShown,
 	readFeatureTipPreview,
 	readFeatureTipState,
+	welcomeCardShownThisLoad,
 } from '../../../lib/feature_tips/store';
 import PresetBackground from '../timer_background/presets/PresetBackground';
 import { PRESET_BACKGROUND_IDS } from '../timer_background/presets/preset_shaders';
@@ -74,7 +75,7 @@ export default function FeatureTip({ blocked }: Props) {
 				setTip(preview);
 				return;
 			}
-			if (featureTipShownThisLoad() || announcementShownThisLoad()) return;
+			if (featureTipShownThisLoad() || announcementShownThisLoad() || welcomeCardShownThisLoad()) return;
 			const startedAt = firstSolveTime();
 			if (startedAt === null) return;
 			const next = pickFeatureTip(FEATURE_TIPS, readFeatureTipState(), Date.now(), isFeatureTipRelevant, startedAt);

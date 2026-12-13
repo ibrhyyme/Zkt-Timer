@@ -6883,7 +6883,7 @@
     "text": "ZKT Timer tiene app para Android"
   },
   "anon": {
-    "banner_text": "Tus solves se guardan en este dispositivo. Crea una cuenta para acceder desde cualquier sitio.",
+    "banner_text": "Tus solves se guardan en este dispositivo. Si creas una cuenta, también se guarda una copia en el servidor.",
     "banner_text_with_count": "Tienes {{count}} solves en este dispositivo. Crea una cuenta para no perderlos.",
     "banner_cta": "Crear cuenta",
     "banner_dismiss": "Cerrar",
@@ -7001,6 +7001,14 @@
     "look": "Echar un vistazo",
     "new_looks_title": "Nuevos temas y fondos",
     "new_looks": "En Apariencia hay 4 temas nuevos y 3 fondos listos nuevos."
+  },
+  "welcome_cards": {
+    "saved_here_title": "Te damos la bienvenida",
+    "saved_here": "Por ahora tus tiempos solo están en este dispositivo. Si creas una cuenta, también se guarda una copia en el servidor y no los perderás.",
+    "trainer_title": "Entrenador",
+    "trainer": "Practica los algoritmos de OLL y PLL caso por caso, sin necesidad de cuenta.",
+    "app_title": "ZKT Timer también está en el móvil",
+    "app": "La app para iPhone y Android funciona sin conexión a internet."
   },
   "admin_competition_gift": {
     "title": "Regalo de competición",

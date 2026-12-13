@@ -20,6 +20,9 @@ export function readFeatureTipPreview(): string | null {
 // app open" survives moving between pages.
 let tipShown = false;
 let announcementShown = false;
+// A visitor's welcome card (lib/welcome_cards) uses the same spot on the timer: the two never
+// share an app open.
+let welcomeCardShown = false;
 
 export function readFeatureTipState(): FeatureTipState {
 	try {
@@ -66,4 +69,12 @@ export function noteAnnouncementShown() {
 
 export function announcementShownThisLoad(): boolean {
 	return announcementShown;
+}
+
+export function noteWelcomeCardShown() {
+	welcomeCardShown = true;
+}
+
+export function welcomeCardShownThisLoad(): boolean {
+	return welcomeCardShown;
 }

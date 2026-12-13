@@ -102,6 +102,9 @@
 	}
 
 	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-2;
 		margin-top: $zt-space-2;
 	}
 
