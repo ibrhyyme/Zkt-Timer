@@ -32,8 +32,8 @@ export default function Reports() {
 	// URL query param ile baslangic tabini sec (notification linki support'a yonlendirebilir)
 	const initialTab: Tab = useMemo(() => {
 		if (typeof window === 'undefined') return 'reports';
-		const params = new URLSearchParams(window.location.search);
-		return params.get('tab') === 'support' ? 'support' : 'reports';
+		const tab = new URLSearchParams(window.location.search).get('tab');
+		return tab === 'support' || tab === 'messages' ? tab : 'reports';
 	}, []);
 
 	const [activeTab, setActiveTab] = useState<Tab>(initialTab);

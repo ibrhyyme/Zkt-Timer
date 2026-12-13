@@ -1,0 +1,312 @@
+@import '../../../styles/config';
+
+// The admin user list. Its own block: AdminUsers.scss stays, because the Pro and regular
+// solver lists still borrow its table classes.
+.#{$namespace}-admin-user-list {
+	width: 100%;
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: $zt-space-5 $zt-space-4;
+
+	&__toolbar {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: $zt-space-3;
+		margin-bottom: $zt-space-4;
+	}
+
+	&__search {
+		flex: 1 1 320px;
+		max-width: 560px;
+	}
+
+	&__total {
+		font-family: $zt-font-mono;
+		font-size: 0.875rem;
+		color: $zt-text-muted;
+	}
+
+	&__filters {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: $zt-space-3 $zt-space-5;
+		margin-bottom: $zt-space-5;
+		padding: $zt-space-4;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-lg;
+		background: $zt-card-bg;
+	}
+
+	&__filter {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-2;
+	}
+
+	&__filter-label {
+		@include zt-eyebrow;
+	}
+
+	// The shared chip look; here a chip toggles, so the selected one stays clickable.
+	&__chip.#{$namespace}-choice-group__option--selected {
+		cursor: pointer;
+	}
+
+	&__table-wrap {
+		overflow-x: auto;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-lg;
+		background: $zt-card-bg;
+	}
+
+	&__table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.875rem;
+	}
+
+	&__head {
+		@include zt-eyebrow;
+		padding: $zt-space-3 $zt-space-4;
+		text-align: left;
+		white-space: nowrap;
+		border-bottom: 1px solid $zt-card-border;
+	}
+
+	&__sort {
+		display: inline-flex;
+		align-items: center;
+		gap: $zt-space-1;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-transform: inherit;
+		cursor: pointer;
+
+		&:hover,
+		&--active {
+			color: rgb(var(--text-color));
+		}
+
+		@include zt-focus-ring;
+	}
+
+	&__row {
+		cursor: pointer;
+
+		&:not(:last-child) {
+			border-bottom: 1px solid $zt-card-border;
+		}
+
+		&:hover {
+			background: $zt-control-bg;
+		}
+	}
+
+	&__cell {
+		padding: $zt-space-3 $zt-space-4;
+		vertical-align: middle;
+		color: rgb(var(--text-color));
+
+		&--date {
+			white-space: nowrap;
+		}
+	}
+
+	&__user {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-3;
+		min-width: 0;
+	}
+
+	&__user-text {
+		min-width: 0;
+	}
+
+	&__name-line {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: $zt-space-2;
+	}
+
+	&__username {
+		font-weight: 700;
+		color: rgb(var(--text-color));
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		@include zt-focus-ring;
+	}
+
+	&__sub {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 $zt-space-2;
+		margin-top: 2px;
+		font-size: 0.8125rem;
+		color: $zt-text-muted;
+	}
+
+	&__email {
+		overflow-wrap: anywhere;
+	}
+
+	&__tags {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: $zt-space-1;
+	}
+
+	&__tag {
+		display: inline-flex;
+		align-items: center;
+		padding: 2px $zt-space-2;
+		border: 1px solid transparent;
+		border-radius: $zt-radius-sm;
+		background: $zt-control-bg;
+		color: rgb(var(--text-color));
+		font-size: 0.75rem;
+		font-weight: 600;
+		white-space: nowrap;
+
+		// The latest device: the accent lives in the border and a light fill, the text keeps
+		// the text colour.
+		&--last {
+			border-color: rgb(var(--primary-color));
+			background: rgba(var(--primary-color), 0.12);
+		}
+
+		&--role {
+			border-color: $zt-control-border-hover;
+			background: transparent;
+		}
+
+		&--banned {
+			border-color: rgb(var(--error-color));
+			background: rgba(var(--error-color), 0.12);
+		}
+	}
+
+	&__tier {
+		@include zt-pro-tag;
+		text-transform: uppercase;
+	}
+
+	&__date {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__date-main {
+		font-family: $zt-font-mono;
+		font-size: 0.8125rem;
+	}
+
+	&__date-sub {
+		font-size: 0.75rem;
+		color: $zt-text-muted;
+	}
+
+	&__muted {
+		color: $zt-text-muted;
+	}
+
+	&__state {
+		padding: $zt-space-6 $zt-space-4;
+		text-align: center;
+		color: $zt-text-muted;
+	}
+
+	&__pager {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: $zt-space-3;
+		margin-top: $zt-space-4;
+	}
+
+	&__pager-controls {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-3;
+	}
+
+	&__modal-actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: $zt-space-2;
+		margin-top: $zt-space-3;
+	}
+
+	&__range,
+	&__page {
+		font-family: $zt-font-mono;
+		font-size: 0.875rem;
+		color: $zt-text-muted;
+	}
+
+	// Phone: each row becomes a block, every cell a labelled line.
+	@include bp-down($bp-md) {
+		padding: $zt-space-4 $zt-space-3;
+
+		&__search {
+			flex-basis: 100%;
+			max-width: none;
+		}
+
+		&__filters {
+			grid-template-columns: 1fr;
+			padding: $zt-space-3;
+		}
+
+		&__table-wrap {
+			overflow-x: visible;
+		}
+
+		&__table thead {
+			display: none;
+		}
+
+		&__table,
+		&__table tbody {
+			display: block;
+		}
+
+		&__row {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: $zt-space-2 $zt-space-3;
+			padding: $zt-space-3;
+		}
+
+		&__cell {
+			padding: 0;
+			min-width: 0;
+
+			&[data-label]::before {
+				@include zt-eyebrow;
+				content: attr(data-label);
+				display: block;
+				margin-bottom: 2px;
+			}
+
+			&--user {
+				grid-column: 1 / -1;
+			}
+		}
+
+		&__state {
+			display: block;
+		}
+	}
+}

@@ -1,60 +1,82 @@
 @import '../../../styles/config';
 
 .#{$namespace}-manage-user {
-	display: grid;
-	// Identity + actions on the left, everything worth reading on the right. The
-	// old third column held the user's own timer preferences, which told a
-	// moderator nothing and stole half the width from the solve breakdown.
-	grid-template-columns: 280px minmax(0, 1fr);
-	gap: 0;
-	padding: 16px;
-	box-sizing: border-box;
-	align-items: start;
+	display: flex;
+	flex-direction: column;
+	gap: $zt-space-5;
+	max-width: 1100px;
+	margin: 0 auto;
+	width: 100%;
 
-	@include bp-down($bp-md) {
-		grid-template-columns: 1fr;
+	&__back {
+		display: inline-flex;
+		align-items: center;
+		gap: $zt-space-1;
+		align-self: flex-start;
+		color: $zt-text-muted;
+		font-size: 0.875rem;
+		font-weight: 600;
+		text-decoration: none;
+
+		&:hover {
+			color: rgb(var(--text-color));
+		}
+
+		&:focus-visible {
+			@include zt-focus-ring;
+		}
 	}
 
-	&__col {
+	// Identity on the left, the four facts on the right; stacked on a phone.
+	&__header {
+		@include zt-card;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: $zt-space-5;
+
+		@include bp-down($bp-lg) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		@include bp-down($bp-sm) {
+			padding: $zt-space-4;
+		}
+	}
+
+	&__identity {
+		display: flex;
+		gap: $zt-space-4;
+		min-width: 0;
+	}
+
+	&__avatar {
+		flex-shrink: 0;
+	}
+
+	&__who {
 		display: flex;
 		flex-direction: column;
-		gap: 20px;
-		padding: 0 20px;
-
-		&:first-child {
-			padding-left: 0;
-		}
-
-		&:last-child {
-			padding-right: 0;
-		}
-
-		&:not(:last-child) {
-			border-right: 1px solid rgba(var(--text-color), 0.08);
-		}
-
-		@include bp-down($bp-md) {
-			padding: 0;
-			border-right: none !important;
-
-			&:not(:last-child) {
-				border-bottom: 1px solid rgba(var(--text-color), 0.08);
-				padding-bottom: 20px;
-				margin-bottom: 20px;
-			}
-		}
+		gap: $zt-space-2;
+		min-width: 0;
 	}
 
-	&__header {
-		padding-bottom: 16px;
-		border-bottom: 1px solid rgba(var(--text-color), 0.08);
-	}
-
-	&__tier {
+	&__name-row {
 		display: flex;
 		align-items: center;
+		flex-wrap: wrap;
 		gap: $zt-space-2;
-		margin-top: $zt-space-3;
+	}
+
+	&__username {
+		color: rgb(var(--text-color));
+		font-size: 1.375rem;
+		font-weight: 700;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+
+		&:hover {
+			text-decoration: underline;
+		}
 	}
 
 	// The app-wide gold Pro tag, the same one the users table and profiles show.
@@ -69,140 +91,215 @@
 		}
 	}
 
-	&__tier-until {
-		font-size: 12px;
+	&__muted {
 		color: $zt-text-muted;
+		font-size: 0.8125rem;
 	}
 
-	&__list {
+	&__tags {
 		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
+		flex-wrap: wrap;
+		gap: $zt-space-1;
 
-	&__card {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		background: rgb(var(--button-color));
-		border: 1px solid rgba(var(--text-color), 0.08);
-		border-radius: 12px;
-		padding: 12px 16px;
-		gap: 12px;
-
-		&--wca {
-			flex-direction: column;
-			align-items: stretch;
-			gap: 12px;
+		&:empty {
+			display: none;
 		}
 	}
 
-	&__card-label {
-		color: rgba(var(--text-color), 0.7);
-		font-size: 0.875rem;
-		flex-shrink: 0;
-	}
-
-	&__card-value {
+	&__tag {
+		padding: 2px 8px;
+		border-radius: $zt-radius-sm;
+		background: $zt-control-bg;
 		color: rgb(var(--text-color));
-		font-size: 0.9rem;
-		text-align: right;
-		word-break: break-all;
-	}
-
-	&__card-wca-identity {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-	}
-
-	&__wca-avatar {
-		width: 32px;
-		height: 32px;
-		border-radius: 50%;
-		object-fit: cover;
-		flex-shrink: 0;
-	}
-
-	&__wca-name {
-		font-size: 1rem;
-		font-weight: 600;
-		color: rgb(var(--text-color));
-	}
-
-	&__card-stats {
-		display: flex;
-		gap: 24px;
-		flex-wrap: wrap;
-	}
-
-	&__card-stat {
-		display: flex;
-		flex-direction: column;
-		gap: 3px;
-	}
-
-	&__card-stat-label {
-		font-size: 0.7rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: rgba(var(--text-color), 0.7);
-	}
-
-	&__card-stat-value {
-		font-size: 0.9rem;
-		font-weight: 600;
-		color: rgb(var(--text-color));
-		font-family: 'SF Mono', 'Roboto Mono', 'Fira Code', monospace;
-		font-variant-numeric: tabular-nums;
-	}
-
-	&__actions {
-		padding-top: 4px;
-	}
-
-	&__section {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-
-	&__section-title {
 		font-size: 0.75rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: rgba(var(--text-color), 0.55);
+		font-weight: 600;
+
+		&--danger {
+			background: rgba(var(--error-color), 0.16);
+		}
 	}
 
-	// Bans and reports, side by side under the numbers. Both are empty for almost
-	// every user, so stacking them wasted a screen of vertical space.
-	&__meta-row {
+	&__contact {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: $zt-space-3;
+		row-gap: $zt-space-1;
+		font-size: 0.875rem;
+		color: rgb(var(--text-color));
+	}
+
+	&__email {
+		overflow-wrap: anywhere;
+	}
+
+	&__facts {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 20px;
-		align-items: start;
-
-		@include bp-down($bp-grid-collapse) {
-			grid-template-columns: 1fr;
-		}
+		gap: $zt-space-3 $zt-space-4;
+		margin: 0;
+		align-content: start;
 	}
 
-	&__card-meta {
+	&__fact {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-end;
 		gap: 2px;
-		flex-shrink: 0;
+		min-width: 0;
 
-		span {
-			font-size: 0.8rem;
-			color: rgba(var(--text-color), 0.7);
+		dt {
+			@include zt-eyebrow;
+		}
+
+		dd {
+			margin: 0;
+			font-size: 0.875rem;
+			color: rgb(var(--text-color));
+			overflow-wrap: anywhere;
 		}
 	}
 
-	&__card-date {
+	&__sections {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-4;
+		min-width: 0;
+	}
+
+	&__stack {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-6;
+		min-width: 0;
+	}
+
+	// On a phone the four tabs sit in two rows of two: nothing scrolls sideways.
+	&__sections &__tabs {
+		@include bp-down($bp-sm) {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 0 $zt-space-4;
+
+			button {
+				text-align: left;
+			}
+		}
+	}
+
+	// Two columns of blocks on a computer, one on a tablet or phone.
+	&__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: $zt-space-5 $zt-space-6;
+		align-items: start;
+
+		@include bp-down($bp-md) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	&__linked-identity {
+		display: inline-flex;
+		align-items: center;
+		gap: $zt-space-2;
+	}
+
+	&__linked-avatar {
+		width: 20px;
+		height: 20px;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	// Bans and reports: one hairline-split list each.
+	&__log {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-2;
+		min-width: 0;
+	}
+
+	// The admin action log runs under both lists, across the full width.
+	&__log--wide {
+		grid-column: 1 / -1;
+		align-items: flex-start;
+
+		> ul {
+			align-self: stretch;
+		}
+	}
+
+	&__log-detail {
+		font-size: 0.8125rem;
+		color: rgb(var(--text-color));
+		overflow-wrap: anywhere;
+	}
+
+	&__log-title {
+		@include zt-eyebrow;
+		display: flex;
+		justify-content: space-between;
+		gap: $zt-space-2;
+		margin: 0;
+	}
+
+	&__log-count {
+		text-transform: none;
+		letter-spacing: 0;
+	}
+
+	&__log-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid $zt-card-border;
+	}
+
+	&__log-item {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-1;
+		padding: $zt-space-2 0;
+		border-bottom: 1px solid $zt-card-border;
+	}
+
+	&__log-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: $zt-space-3;
+	}
+
+	&__log-reason {
+		font-size: 0.875rem;
+		color: rgb(var(--text-color));
+		overflow-wrap: anywhere;
+	}
+
+	&__log-state {
+		flex-shrink: 0;
+		padding: 1px 6px;
+		border-radius: $zt-radius-sm;
+		background: $zt-control-bg;
+		color: $zt-text-muted;
 		font-size: 0.75rem;
-		color: rgba(var(--text-color), 0.45);
+		font-weight: 600;
+
+		&--on {
+			background: rgba(var(--error-color), 0.16);
+			color: rgb(var(--text-color));
+		}
+	}
+
+	&__log-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-3;
+		font-size: 0.8125rem;
+		color: $zt-text-muted;
+
+		a {
+			color: inherit;
+		}
 	}
 }

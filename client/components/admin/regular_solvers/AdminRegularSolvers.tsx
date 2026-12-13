@@ -2,7 +2,6 @@ import React from 'react';
 import {gql} from '@apollo/client';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import {useDispatch} from 'react-redux';
 import {useHistory} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {ChatCircleText, Gift} from 'phosphor-react';
@@ -11,11 +10,10 @@ import Button from '../../common/button/Button';
 import Switch from '../../common/switch/Switch';
 import IconButton from '../../common/icon_button/IconButton';
 import AvatarImage from '../../common/avatar/avatar_image/AvatarImage';
-import {openModal} from '../../../actions/general';
 import {openDirectMessage} from '../../../util/chat-bubbles';
 import {countryName} from '../../../util/country-name';
 import {toastError, toastSuccess} from '../../../util/toast';
-import ManageUser from '../manage_user/ManageUser';
+import {openManageUser} from '../manage_user/manage_user_util';
 import '../users/AdminUsers.scss';
 import '../pro_users/AdminProUsers.scss';
 
@@ -81,7 +79,6 @@ interface Row {
  */
 export default function AdminRegularSolvers() {
 	const {t, i18n} = useTranslation();
-	const dispatch = useDispatch();
 	const history = useHistory();
 	const [hidePro, setHidePro] = React.useState(true);
 	const [rows, setRows] = React.useState<Row[] | null>(null);
@@ -125,10 +122,6 @@ export default function AdminRegularSolvers() {
 		}
 	}
 
-	function openManageUser(userId: string) {
-		dispatch(openModal(<ManageUser userId={userId} />, {width: 1100}));
-	}
-
 	const all = rows || [];
 	const pageCount = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
 	const safePage = Math.min(page, pageCount - 1);
@@ -151,7 +144,7 @@ export default function AdminRegularSolvers() {
 			const tier = user.is_premium ? 'Premium' : user.is_pro ? 'Pro' : 'Basic';
 			const offeredAt = offered[user.id] || user.pro_gift_offered_at;
 			return (
-				<tr key={user.id} className="zt-admin-users__row" onClick={() => openManageUser(user.id)}>
+				<tr key={user.id} className="zt-admin-users__row" onClick={() => openManageUser(history, user.id)}>
 					<td className="zt-admin-users__cell zt-admin-users__cell--user">
 						<div className="zt-admin-users__user-info">
 							<div className="zt-admin-users__avatar-wrapper">

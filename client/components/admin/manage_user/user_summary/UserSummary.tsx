@@ -29,36 +29,50 @@ export default function UserSummary(props: Props) {
 		);
 	}
 
-	function getSummarySection(cubeTypes: UserAccountSolvesSummary[]) {
+	// One row per puzzle, most solves first: read top to bottom like a stats table.
+	function getSolvesTable(cubeTypes: UserAccountSolvesSummary[]) {
 		if (!cubeTypes || !cubeTypes.length) {
-			return (
-				<div className={b('solve-cubetype')}>
-					<span>{t('no_data')}</span>
-				</div>
-			);
+			return <span className={b('empty')}>{t('no_data')}</span>;
 		}
 
-		return cubeTypes.map((ct, idx) => {
-			const cubeType = getCubeTypeInfoById(ct.cube_type);
-			const bucketId = `${ct.cube_type || 'unknown'}::${ct.scramble_subset || ''}`;
-			const label = getCubeTypeBucketLabel(ct.cube_type, ct.scramble_subset)
-				|| cubeType?.name
-				|| ct.cube_type
-				|| t('no_data');
+		const rows = [...cubeTypes].sort((a, c) => c.count - a.count);
 
-			return (
-				<div key={`timer-ss-${bucketId}-${idx}`} className={b('solve-cubetype')}>
-					<h4>{label}</h4>
-					<div className={b('pills')}>
-						{getPill(t('solves_count'), ct.count.toLocaleString())}
-						{getPill(t('total_time'), getTimeString(ct.sum, 2))}
-						{getPill(t('average'), getTimeString(ct.average, 2))}
-						{getPill(t('min_time'), getTimeString(ct.min_time, 2))}
-						{getPill(t('max_time'), getTimeString(ct.max_time, 2))}
-					</div>
-				</div>
-			);
-		});
+		return (
+			<div className={b('table-wrap')}>
+				<table className={b('table')}>
+					<thead>
+						<tr>
+							<th />
+							<th>{t('solves_count')}</th>
+							<th>{t('average')}</th>
+							<th>{t('min_time')}</th>
+							<th>{t('max_time')}</th>
+							<th>{t('total_time')}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{rows.map((ct, idx) => {
+							const cubeType = getCubeTypeInfoById(ct.cube_type);
+							const label =
+								getCubeTypeBucketLabel(ct.cube_type, ct.scramble_subset) ||
+								cubeType?.name ||
+								ct.cube_type ||
+								t('no_data');
+							return (
+								<tr key={`${ct.cube_type || 'unknown'}::${ct.scramble_subset || ''}::${idx}`}>
+									<th scope="row">{label}</th>
+									<td>{ct.count.toLocaleString()}</td>
+									<td>{getTimeString(ct.average, 2)}</td>
+									<td>{getTimeString(ct.min_time, 2)}</td>
+									<td>{getTimeString(ct.max_time, 2)}</td>
+									<td>{getTimeString(ct.sum, 2)}</td>
+								</tr>
+							);
+						})}
+					</tbody>
+				</table>
+			</div>
+		);
 	}
 
 	return (
@@ -74,7 +88,7 @@ export default function UserSummary(props: Props) {
 			</div>
 			<div className={b('section')}>
 				<h3>{t('timer_solves')}</h3>
-				{getSummarySection(summary.timer_solves)}
+				{getSolvesTable(summary.timer_solves)}
 			</div>
 		</div>
 	);

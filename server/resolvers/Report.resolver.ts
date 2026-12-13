@@ -9,6 +9,7 @@ import {checkRateLimit} from '../services/rate_limit';
 import {extractIp} from '../util/request';
 import {logger} from '../services/logger';
 import {ALG_SET_MODERATION} from '../../shared/trainer/alg_sets';
+import {recordAdminAction} from '../services/admin_audit';
 
 const MAX_REPORT_REASON_LENGTH = 1000;
 
@@ -148,6 +149,7 @@ export class ReportResolver {
 	@Mutation(() => Number)
 	async resolveReports(@Ctx() context: GraphQLContext, @Arg('userId') userId: string) {
 		const res = await resolveReportsOfUserId(context, userId);
+		await recordAdminAction({actorId: context.user.id, action: 'reports_resolve', targetUserId: userId, details: {count: res.count}});
 		return res.count;
 	}
 }

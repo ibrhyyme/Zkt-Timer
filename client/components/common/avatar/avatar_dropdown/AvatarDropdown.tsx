@@ -5,7 +5,7 @@ import {copyText} from '../../copy_text/CopyText';
 import {CaretDown, User, Copy, Flag, Pen, GearSix, ChatCircleDots} from 'phosphor-react';
 import {toastSuccess} from '../../../../util/toast';
 import {openModal} from '../../../../actions/general';
-import UserView from '../../../admin/manage_user/ManageUser';
+import {openManageUser} from '../../../admin/manage_user/manage_user_util';
 import {useDispatch} from 'react-redux';
 import {PublicUserAccount, UserAccount, UserAccountForAdmin} from '../../../../../server/schemas/UserAccount.schema';
 import ReportUser from '../../../profile/report/ReportUser';
@@ -47,11 +47,7 @@ export default function AvatarDropdown(props: Props) {
 	}
 
 	function manageUser() {
-		dispatch(
-			openModal(<UserView userId={user.id} />, {
-				width: 1200,
-			})
-		);
+		openManageUser(history, user.id);
 	}
 
 	function reportProfile() {

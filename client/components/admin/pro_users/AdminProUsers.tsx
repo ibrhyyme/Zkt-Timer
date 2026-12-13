@@ -2,16 +2,16 @@ import React from 'react';
 import {gql} from '@apollo/client';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import {useDispatch} from 'react-redux';
+import {useHistory} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {gqlQuery} from '../../api';
 import Input from '../../common/inputs/input/Input';
 import Button from '../../common/button/Button';
 import ChoiceGroup from '../../common/choice_group/ChoiceGroup';
+import HorizontalNav from '../../common/horizontal_nav/HorizontalNav';
 import AvatarImage from '../../common/avatar/avatar_image/AvatarImage';
 import {useInput} from '../../../util/hooks/useInput';
-import {openModal} from '../../../actions/general';
-import ManageUser from '../manage_user/ManageUser';
+import {openManageUser} from '../manage_user/manage_user_util';
 import {
 	DEFAULT_PAID_FACETS,
 	PaidFacet,
@@ -64,19 +64,19 @@ const PAGE_SIZE = 50;
 const SOURCE_VALUES = ['all', 'lifetime', 'yearly', 'monthly'];
 const PLATFORM_VALUES = ['all', 'ios', 'android'];
 
-/** 'paid' = store purchases (/admin/pro-users), 'granted' = promo code or admin (/admin/pro-grants). */
+/** 'paid' = store purchases, 'granted' = promo code or admin; the two tabs of /admin/pro-users. */
 export type ProListKind = 'paid' | 'granted';
 
-function ProUserRow({kind, row, now, onUpdated}: {kind: ProListKind; row: ProRow; now: Date; onUpdated: () => void}) {
+function ProUserRow({kind, row, now}: {kind: ProListKind; row: ProRow; now: Date}) {
 	const {t} = useTranslation();
-	const dispatch = useDispatch();
+	const history = useHistory();
 	const [copied, setCopied] = React.useState(false);
 	const {user} = row;
 	const platform = rowPlatform(row);
 	const expiring = isExpiringSoon(row, now);
 	const paid = kind === 'paid';
 
-	const handleManage = () => dispatch(openModal(<ManageUser userId={user.id} onUserUpdated={onUpdated} />, {width: 1100}));
+	const handleManage = () => openManageUser(history, user.id);
 
 	function copyRcId(e: React.MouseEvent) {
 		e.stopPropagation();
@@ -305,7 +305,7 @@ export function ProUsersList({kind}: {kind: ProListKind}) {
 								</tr>
 							) : (
 								pageRows.map((row) => (
-									<ProUserRow key={row.user.id} kind={kind} row={row} now={now} onUpdated={fetchData} />
+									<ProUserRow key={row.user.id} kind={kind} row={row} now={now} />
 								))
 							)}
 						</tbody>
@@ -331,7 +331,27 @@ export function ProUsersList({kind}: {kind: ProListKind}) {
 	);
 }
 
-/** Paid members: store purchases, filtered by plan and platform. */
+/**
+ * One page, two lists: store purchases (filtered by plan and platform) and memberships
+ * given through a promo code or by an admin. ?tab=granted opens the second; the old
+ * /admin/pro-grants address redirects there.
+ */
 export default function AdminProUsers() {
-	return <ProUsersList kind="paid" />;
+	const {t} = useTranslation();
+	const [kind, setKind] = React.useState<ProListKind>(() => {
+		if (typeof window === 'undefined') return 'paid';
+		return new URLSearchParams(window.location.search).get('tab') === 'granted' ? 'granted' : 'paid';
+	});
+
+	const tabs = [
+		{id: 'paid', value: t('admin_pro_users.tab_paid')},
+		{id: 'granted', value: t('admin_pro_users.tab_granted')},
+	];
+
+	return (
+		<>
+			<HorizontalNav tabs={tabs} tabId={kind} onChange={(id) => setKind(id as ProListKind)} />
+			<ProUsersList key={kind} kind={kind} />
+		</>
+	);
 }

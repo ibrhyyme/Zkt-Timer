@@ -259,5 +259,10 @@ describe('private user types stay behind me and admin roots', () => {
 		const banLogFields: any = (schema.getType('BanLog') as any).getFields();
 		expect(String(banLogFields.created_by.type)).toBe('PublicUserAccount');
 		expect(String(banLogFields.banned_user.type)).toBe('PublicUserAccount');
+
+		// The audit log names both sides of an admin action; neither may carry email or IP.
+		const auditFields: any = (schema.getType('AdminAuditEntry') as any).getFields();
+		expect(String(auditFields.actor.type)).toBe('PublicUserAccount');
+		expect(String(auditFields.target.type)).toBe('PublicUserAccount');
 	});
 });

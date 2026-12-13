@@ -1,9 +1,10 @@
 import {gql} from '@apollo/client';
 import {gqlMutate} from '../components/api';
+import {isAndroidNative, isNative} from './platform';
 
 const HEARTBEAT_MUTATION = gql`
-	mutation RecordActivityHeartbeat($path: String) {
-		recordActivityHeartbeat(path: $path) {
+	mutation RecordActivityHeartbeat($path: String, $platform: String) {
+		recordActivityHeartbeat(path: $path, platform: $platform) {
 			success
 		}
 	}
@@ -35,7 +36,8 @@ async function tick() {
 
 	try {
 		const path = typeof window !== 'undefined' ? window.location.pathname : '';
-		await gqlMutate(HEARTBEAT_MUTATION, {path});
+		const platform = isNative() ? (isAndroidNative() ? 'android' : 'ios') : 'web';
+		await gqlMutate(HEARTBEAT_MUTATION, {path, platform});
 	} catch {
 		// Sessizce gec — heartbeat best-effort
 	}

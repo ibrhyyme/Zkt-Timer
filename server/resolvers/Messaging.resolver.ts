@@ -57,6 +57,7 @@ import {
 	SocialPreference,
 	UpdateSocialPreferenceInput,
 } from '../schemas/Messaging.schema';
+import {recordAdminAction} from '../services/admin_audit';
 
 /**
  * Abuse ceilings. Deliberately generous for a normal conversation and tight enough
@@ -462,12 +463,15 @@ export class MessagingResolver {
 
 		const i18n = createI18nInstance(user.settings?.locale || 'en');
 		const body = i18n.t('admin_templates.items.pro_gift.text', {username: user.username || ''}) as string;
+		let message: Message;
 		try {
-			return await this.sendMessage(context, body, userId);
+			message = await this.sendMessage(context, body, userId);
 		} catch (e) {
 			await getPrisma().userAccount.update({where: {id: userId}, data: {pro_gift_offered_at: null}});
 			throw e;
 		}
+		await recordAdminAction({actorId: context.user.id, action: 'pro_gift_offer', targetUserId: userId});
+		return message;
 	}
 
 	@Authorized([Role.LOGGED_IN])

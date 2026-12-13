@@ -1,0 +1,188 @@
+@import '../../../styles/config';
+
+.#{$namespace}-admin-audit {
+	width: 100%;
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: $zt-space-5 $zt-space-4;
+
+	&__toolbar {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: $zt-space-3;
+		margin-bottom: $zt-space-4;
+	}
+
+	&__total,
+	&__range {
+		font-family: $zt-font-mono;
+		font-size: 0.875rem;
+		color: $zt-text-muted;
+	}
+
+	&__table-wrap {
+		overflow-x: auto;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-lg;
+		background: $zt-card-bg;
+	}
+
+	&__table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.875rem;
+	}
+
+	&__head {
+		@include zt-eyebrow;
+		padding: $zt-space-3 $zt-space-4;
+		text-align: left;
+		white-space: nowrap;
+		border-bottom: 1px solid $zt-card-border;
+	}
+
+	&__row:not(:last-child) {
+		border-bottom: 1px solid $zt-card-border;
+	}
+
+	&__cell {
+		padding: $zt-space-3 $zt-space-4;
+		vertical-align: top;
+		color: rgb(var(--text-color));
+
+		&--time {
+			white-space: nowrap;
+		}
+
+		&--target {
+			overflow-wrap: anywhere;
+		}
+	}
+
+	&__time-main {
+		display: block;
+		font-family: $zt-font-mono;
+		font-size: 0.8125rem;
+	}
+
+	&__time-sub {
+		display: block;
+		font-size: 0.75rem;
+		color: $zt-text-muted;
+	}
+
+	&__link {
+		font-weight: 700;
+		color: rgb(var(--text-color));
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		@include zt-focus-ring;
+	}
+
+	&__action {
+		display: inline-flex;
+		padding: 2px $zt-space-2;
+		border-radius: $zt-radius-sm;
+		background: $zt-control-bg;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	&__details {
+		display: grid;
+		gap: 2px;
+		margin: 0;
+	}
+
+	&__detail {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 $zt-space-2;
+		font-size: 0.8125rem;
+
+		dt {
+			color: $zt-text-muted;
+		}
+
+		dd {
+			margin: 0;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	&__muted {
+		color: $zt-text-muted;
+	}
+
+	&__state {
+		padding: $zt-space-6 $zt-space-4;
+		text-align: center;
+		color: $zt-text-muted;
+	}
+
+	&__pager {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: $zt-space-3;
+		margin-top: $zt-space-4;
+	}
+
+	&__pager-controls {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-3;
+	}
+
+	// Phone: each row becomes a block, every cell a labelled line.
+	@include bp-down($bp-md) {
+		padding: $zt-space-4 $zt-space-3;
+
+		&__table-wrap {
+			overflow-x: visible;
+		}
+
+		&__table thead {
+			display: none;
+		}
+
+		&__table,
+		&__table tbody {
+			display: block;
+		}
+
+		&__row {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: $zt-space-2 $zt-space-3;
+			padding: $zt-space-3;
+		}
+
+		&__cell {
+			padding: 0;
+			min-width: 0;
+
+			&[data-label]::before {
+				@include zt-eyebrow;
+				content: attr(data-label);
+				display: block;
+				margin-bottom: 2px;
+			}
+
+			&:last-child {
+				grid-column: 1 / -1;
+			}
+		}
+
+		&__state {
+			display: block;
+		}
+	}
+}

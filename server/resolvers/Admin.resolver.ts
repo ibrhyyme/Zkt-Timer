@@ -28,30 +28,22 @@ import { createBanLog, deactivateAllBanLogs } from '../models/ban_log';
 import { resolveReportsOfUserId } from './Report.resolver';
 import { PaginationArgsInput, AdminUserFiltersInput, AdminUserSortInput, AdminUserSortField } from '../schemas/Pagination.schema';
 import { getPaginatedResponse, PaginatedRequestInput } from '../util/pagination/paginated_response';
+import { adminUserFilterConditions, adminUserSearchCondition } from '../util/admin_user_search';
+import { auditLabelFor, recordAdminAction } from '../services/admin_audit';
 import { sendPushToUser } from '../services/push';
 import { deleteAccountCompletely } from '../services/account_deletion';
-import { AdminSendPushResult, PushTokenInfo } from '../schemas/PushToken.schema';
-import { OnlineStats, OnlineUser, BackfillResult, ZktBackfillResult, WcaStats, MethodStepsBackfillResult, AdminDashboardStats } from '../schemas/SiteConfig.schema';
-import { getSolveSteps } from '../util/solve/solve_method';
+import { AdminSendPushResult } from '../schemas/PushToken.schema';
+import { BackfillResult, ZktBackfillResult, WcaStats, MethodStepsBackfillResult, AdminDashboardStats } from '../schemas/SiteConfig.schema';
 import { getMethodStepsReindexStatus, startMethodStepsReindex } from '../services/method_steps_reindex';
-import { parseSmartTurns } from '../../shared/smart_cube/parse_turns';
-import { getOnlineCounts, getOnlineUsers, disconnectUserSockets } from '../services/socket_util';
-import WcaResultEnteredNotification from '../resources/notification_types/wca_result_entered';
-import WcaRoundFinishedNotification from '../resources/notification_types/wca_round_finished';
-import CompetitionGroupsPublishedNotification from '../resources/notification_types/competition_groups_published';
-import CompetitionScheduleChangedNotification from '../resources/notification_types/competition_schedule_changed';
-import CompetitionResultsOfficialNotification from '../resources/notification_types/competition_results_official';
-import { buildZktAnnouncementText } from '../resources/notification_types/zkt_competition_announced';
-import { TimelineEntry } from '../services/CompetitionLifecycle';
+import { disconnectUserSockets } from '../services/socket_util';
 import { getPrisma } from '../database';
-import { WcaApiService } from '../services/WcaApiService';
 import axios from 'axios';
 import { runWcaBackfill } from '../services/WcaBackfillService';
 import { runZktBackfill } from '../services/ZktBackfillService';
 import { archiveCompetition } from '../services/CompetitionArchiveService';
-import { BulkArchiveResult, ReindexESResult, ReindexLLResult } from '../schemas/ArchiveAdmin.schema';
+import { BulkArchiveResult, ReindexESResult } from '../schemas/ArchiveAdmin.schema';
 import { ARCHIVED_COMP_INDEX, bootstrapArchivedCompIndex, getSearchClient } from '../services/search';
-import { todayBoundsIstanbul, thisWeekBoundsIstanbul, thisMonthBoundsIstanbul } from '../util/calendar_window';
+import { buildAdminDashboardStats } from '../services/admin_dashboard_stats';
 
 @Resolver()
 export class AdminResolver {
@@ -63,61 +55,20 @@ export class AdminResolver {
 		@Arg('filters', () => AdminUserFiltersInput, {nullable: true}) filters?: AdminUserFiltersInput,
 		@Arg('sort', () => AdminUserSortInput, {nullable: true}) sort?: AdminUserSortInput
 	) {
-		const conditions: any[] = [];
-
-		if (pageArgs.searchQuery) {
-			conditions.push({
-				OR: [
-					{username: {contains: pageArgs.searchQuery, mode: 'insensitive'}},
-					{email: {contains: pageArgs.searchQuery, mode: 'insensitive'}},
-					{
-						integrations: {
-							some: {
-								service_name: 'wca',
-								OR: [
-									{wca_name: {contains: pageArgs.searchQuery, mode: 'insensitive'}},
-									{wca_id: {contains: pageArgs.searchQuery, mode: 'insensitive'}},
-									{wca_user_id: {contains: pageArgs.searchQuery, mode: 'insensitive'}},
-								],
-							},
-						},
-					},
-				],
-			});
-		}
-
-		if (filters) {
-			if (filters.admin) conditions.push({admin: true});
-			if (filters.mod) conditions.push({mod: true});
-			if (filters.is_pro) conditions.push({is_pro: true});
-			if (filters.email_verified) conditions.push({email_verified: true});
-			if (filters.verified) conditions.push({verified: true});
-			if (filters.banned) {
-				conditions.push({OR: [{banned_forever: true}, {banned_until: {gt: new Date()}}]});
-			}
-			if (filters.platforms?.length) {
-				for (const platform of filters.platforms) {
-					conditions.push({pushTokens: {some: {platform}}});
-				}
-			}
-			if (filters.has_wca) {
-				conditions.push({integrations: {some: {service_name: 'wca'}}});
-			}
-			if (filters.has_zkt) {
-				conditions.push({integrations: {some: {service_name: 'zkt'}}});
-			}
-		}
+		const search = adminUserSearchCondition(pageArgs.searchQuery);
+		const conditions: any[] = [...(search ? [search] : []), ...adminUserFilterConditions(filters, new Date())];
 
 		const where = conditions.length === 0 ? {} : conditions.length === 1 ? conditions[0] : {AND: conditions};
 
 		// Explicit column sort replaces the admins-first default entirely: pinning staff to the
 		// top would defeat "show me the oldest signups". A `last_seen_at` of null means the
 		// account has never been seen, so it sorts as infinitely old (first when ascending).
+		// The same holds for `last_solve_at` (never solved).
 		let orderBy: any[] = [{admin: 'desc'}, {created_at: 'desc'}];
 		if (sort) {
 			const direction = sort.direction === 'asc' ? 'asc' : 'desc';
-			if (sort.field === AdminUserSortField.last_seen_at) {
-				orderBy = [{last_seen_at: {sort: direction, nulls: direction === 'asc' ? 'first' : 'last'}}];
+			if (sort.field === AdminUserSortField.last_seen_at || sort.field === AdminUserSortField.last_solve_at) {
+				orderBy = [{[sort.field]: {sort: direction, nulls: direction === 'asc' ? 'first' : 'last'}}];
 			} else {
 				orderBy = [{created_at: direction}];
 			}
@@ -134,11 +85,17 @@ export class AdminResolver {
 					id: true,
 					username: true,
 					email: true,
+					first_name: true,
+					last_name: true,
 					verified: true,
 					email_verified: true,
 					created_at: true,
 					last_solve_at: true,
 					last_seen_at: true,
+					last_platform: true,
+					platforms_seen: true,
+					// Provider and date only: the row also holds the linked email and Apple tokens.
+					social_identities: {select: {provider: true, created_at: true}},
 					join_country: true,
 					join_ip: true,
 					banned_forever: true,
@@ -196,6 +153,13 @@ export class AdminResolver {
 		const { prisma } = context;
 		const sessions = await prisma.session.findMany({ where: { user_id: userId } });
 		const solves = await prisma.solve.findMany({ where: { user_id: userId, from_timer: true } });
+		// A member's whole history leaving the server: the one read the log records.
+		await recordAdminAction({
+			actorId: context.user.id,
+			action: 'user_data_export',
+			targetUserId: userId,
+			details: {sessions: sessions.length, solves: solves.length},
+		});
 		return JSON.stringify({ sessions, solves });
 	}
 
@@ -236,7 +200,14 @@ export class AdminResolver {
 		// Disconnect all sockets of banned user — prevent ghost users in lists,
 		// and block real-time notification/chat flows.
 		disconnectUserSockets(targetUser.id);
-		return await createBanLog(admin, targetUser, reason, min, forever, res.banned_until);
+		const banLog = await createBanLog(admin, targetUser, reason, min, forever, res.banned_until);
+		await recordAdminAction({
+			actorId: admin.id,
+			action: 'ban',
+			targetUserId: targetUser.id,
+			details: {reason, minutes: forever ? null : min, forever, delete_published_solves: !!deletePublishedSolves},
+		});
+		return banLog;
 	}
 
 	@Authorized([Role.ADMIN])
@@ -246,6 +217,7 @@ export class AdminResolver {
 
 		await unbanUserAccount(targetUser);
 		await deactivateAllBanLogs(userId);
+		await recordAdminAction({actorId: context.user.id, action: 'unban', targetUserId: userId});
 
 		return getUserById(userId);
 	}
@@ -262,6 +234,7 @@ export class AdminResolver {
 		await updateUserAccountWithParams(targetUser.id, {
 			verified,
 		});
+		await recordAdminAction({actorId: context.user.id, action: verified ? 'verify' : 'unverify', targetUserId: userId});
 
 		return getUserById(userId);
 	}
@@ -281,6 +254,7 @@ export class AdminResolver {
 		await updateUserAccountWithParams(targetUser.id, {
 			mod: isMod,
 		});
+		await recordAdminAction({actorId: context.user.id, action: isMod ? 'mod_grant' : 'mod_revoke', targetUserId: userId});
 
 		return getUserById(userId);
 	}
@@ -304,6 +278,12 @@ export class AdminResolver {
 		await updateUserAccountWithParams(targetUser.id, {
 			is_pro: isPro,
 			pro_expires_at: isPro ? pro_expires_at : null,
+		});
+		await recordAdminAction({
+			actorId: context.user.id,
+			action: isPro ? 'pro_grant' : 'pro_revoke',
+			targetUserId: targetUser.id,
+			details: isPro ? {minutes: minutes && minutes > 0 ? minutes : null, expires_at: pro_expires_at} : null,
 		});
 
 		if (isPro) {
@@ -347,6 +327,12 @@ export class AdminResolver {
 			premium_expires_at: isPremium ? premium_expires_at : null,
 			...(isPremium ? {is_pro: false, pro_expires_at: null} : {}),
 		});
+		await recordAdminAction({
+			actorId: context.user.id,
+			action: isPremium ? 'premium_grant' : 'premium_revoke',
+			targetUserId: targetUser.id,
+			details: isPremium ? {minutes: minutes && minutes > 0 ? minutes : null, expires_at: premium_expires_at} : null,
+		});
 
 		if (isPremium) {
 			try {
@@ -372,19 +358,19 @@ export class AdminResolver {
 	@Mutation(() => UserAccount)
 	async adminDeleteUserAccount(@Ctx() context: GraphQLContext, @Arg('userId') userId: string) {
 		const targetUser = await getUserByIdOrThrow404(userId);
+		// Named before the delete: afterwards the row the label comes from is gone, and the
+		// log row keeps no foreign key to it.
+		const label = auditLabelFor(targetUser);
 		disconnectUserSockets(targetUser.id);
 		await deleteAccountCompletely(targetUser);
+		await recordAdminAction({
+			actorId: context.user.id,
+			action: 'account_delete',
+			targetLabel: label,
+			details: {user_id: targetUser.id, email: targetUser.email},
+		});
 
 		return targetUser;
-	}
-
-	@Authorized([Role.ADMIN])
-	@Query(() => [PushTokenInfo])
-	async adminMyPushTokens(@Ctx() context: GraphQLContext): Promise<{platform: string}[]> {
-		return getPrisma().pushToken.findMany({
-			where: {userId: context.user!.id},
-			select: {platform: true},
-		});
 	}
 
 	@Authorized([Role.ADMIN])
@@ -392,308 +378,19 @@ export class AdminResolver {
 	async adminSendPushToUser(
 		@Arg('userId') userId: string,
 		@Arg('title') title: string,
-		@Arg('body') body: string
+		@Arg('body') body: string,
+		@Ctx() context: GraphQLContext
 	): Promise<AdminSendPushResult> {
 		await getUserByIdOrThrow404(userId);
 		await sendPushToUser(userId, title, body);
+		await recordAdminAction({actorId: context.user.id, action: 'push_send', targetUserId: userId, details: {title, body}});
 		return {success: true};
-	}
-
-	@Authorized([Role.ADMIN])
-	@Query(() => OnlineStats)
-	async onlineStats(): Promise<OnlineStats> {
-		return getOnlineCounts();
-	}
-
-	@Authorized([Role.ADMIN])
-	@Query(() => [OnlineUser])
-	async onlineUsers(): Promise<OnlineUser[]> {
-		return getOnlineUsers();
 	}
 
 	@Authorized([Role.ADMIN])
 	@Query(() => AdminDashboardStats)
 	async adminDashboardStats(): Promise<AdminDashboardStats> {
-		const prisma = getPrisma();
-		const {start: todayStart} = todayBoundsIstanbul();
-		const {start: weekStart} = thisWeekBoundsIstanbul();
-		const {start: monthStart} = thisMonthBoundsIstanbul();
-
-		const [
-			total_users,
-			dau,
-			wau,
-			mau,
-			signups_today,
-			signups_week,
-			solves_today,
-			solves_week,
-			solves_total,
-			pro_users_count,
-			pro_paid_count,
-			pending_reports_count,
-			pending_support_tickets_count,
-			online,
-			wca_connected,
-			zkt_connected,
-		] = await Promise.all([
-			prisma.userAccount.count(),
-			prisma.userAccount.count({ where: { last_seen_at: { gte: todayStart } } }),
-			prisma.userAccount.count({ where: { last_seen_at: { gte: weekStart } } }),
-			prisma.userAccount.count({ where: { last_seen_at: { gte: monthStart } } }),
-			prisma.userAccount.count({ where: { created_at: { gte: todayStart } } }),
-			prisma.userAccount.count({ where: { created_at: { gte: weekStart } } }),
-			prisma.solve.count({ where: { created_at: { gte: todayStart }, OR: [{ trainer_name: null }, { trainer_name: '' }] } }),
-			prisma.solve.count({ where: { created_at: { gte: weekStart }, OR: [{ trainer_name: null }, { trainer_name: '' }] } }),
-			prisma.solve.count({ where: { OR: [{ trainer_name: null }, { trainer_name: '' }] } }),
-			prisma.userAccount.count({ where: { OR: [{ is_pro: true }, { is_premium: true }] } }),
-			// Same rule as classifyMembership: a store product only counts under Pro, since
-			// granting Premium clears is_pro but leaves the old product id behind.
-			prisma.userAccount.count({ where: { is_pro: true, is_premium: false, iap_product_id: { not: null } } }),
-			prisma.report.count({ where: { resolved_at: null } }),
-			prisma.supportTicket.count({ where: { resolved_at: null } }),
-			getOnlineCounts(),
-			prisma.integration.count({ where: { service_name: 'wca' } }),
-			prisma.integration.count({ where: { service_name: 'zkt' } }),
-		]);
-
-		return {
-			total_users,
-			dau,
-			wau,
-			mau,
-			signups_today,
-			signups_week,
-			solves_today,
-			solves_week,
-			solves_total,
-			pro_users_count,
-			pro_paid_count,
-			pending_reports_count,
-			pending_support_tickets_count,
-			online_users: online.uniqueUsers,
-			wca_connected,
-			zkt_connected,
-			// Injected by docker-compose from the deploy workflow. Rides along on
-			// this query rather than a separate endpoint so the dashboard still
-			// makes a single request.
-			app_version: process.env.APP_VERSION || 'dev',
-			build_sha: process.env.RELEASE_NAME || 'dev',
-		};
-	}
-
-	/**
-	 * Test mutation: Sends WCA notifications to a user.
-	 * Finds user by WCA ID, tests both result_entered and round_finished pushes.
-	 * Works with sample data, no real competition required.
-	 */
-	@Authorized([Role.ADMIN])
-	@Mutation(() => Boolean)
-	async testWcaNotification(
-		@Arg('wcaId') wcaId: string
-	): Promise<boolean> {
-		const prisma = getPrisma();
-
-		// Find user by WCA ID
-		const integration = await prisma.integration.findFirst({
-			where: {service_name: 'wca', wca_id: wcaId},
-			include: {
-				user: {
-					include: {settings: true},
-				},
-			},
-		});
-
-		if (!integration?.user) {
-			throw new GraphQLError(ErrorCode.NOT_FOUND, `User not found for WCA ID '${wcaId}'`);
-		}
-
-		const user = integration.user;
-		const locale = (user as any).settings?.locale || 'en';
-		const eventId = '333';
-		const eventName = WcaApiService.getShortEventName(eventId);
-		const compId = 'TestCompetition2026';
-		const compName = 'Test Competition 2026';
-
-		const baseInput = {
-			user: user as any,
-			triggeringUser: user as any,
-			sendEmail: false,
-		};
-
-		// --- Test 1: Result entered (Avg + Single) ---
-		{
-			const body = 'Avg: 12.45 · Single: 11.20';
-			const notif = new WcaResultEnteredNotification(baseInput, {
-				competitionId: compId,
-				competitionName: compName,
-				eventId,
-				eventName,
-				roundNumber: 1,
-				resultText: body,
-				locale,
-			});
-			await notif.send().catch(() => {});
-			await sendPushToUser(user.id, notif.subject(), body, {
-				type: 'wca_result_entered',
-				competitionId: compId,
-				eventId,
-				roundNumber: '1',
-			});
-		}
-
-		// --- Test 2: Round 1 finished, advanced to next round ---
-		{
-			const notif = new WcaRoundFinishedNotification(baseInput, {
-				competitionId: compId,
-				competitionName: compName,
-				eventId,
-				eventName,
-				roundNumber: 1,
-				ranking: 14,
-				advancing: true,
-				advancingQuestionable: false,
-				isFinal: false,
-				locale,
-			});
-			await notif.send().catch(() => {});
-			await sendPushToUser(user.id, notif.subject(), notif.inAppMessage(), {
-				type: 'wca_round_finished',
-				competitionId: compId,
-				eventId,
-				roundNumber: '1',
-			});
-		}
-
-		// --- Test 3: Round 2 finished, did NOT advance ---
-		{
-			const notif = new WcaRoundFinishedNotification(baseInput, {
-				competitionId: compId,
-				competitionName: compName,
-				eventId,
-				eventName,
-				roundNumber: 2,
-				ranking: 9,
-				advancing: false,
-				advancingQuestionable: false,
-				isFinal: false,
-				locale,
-			});
-			await notif.send().catch(() => {});
-			await sendPushToUser(user.id, notif.subject(), notif.inAppMessage(), {
-				type: 'wca_round_finished',
-				competitionId: compId,
-				eventId,
-				roundNumber: '2',
-			});
-		}
-
-		// --- Test 4: Final finished ---
-		{
-			const notif = new WcaRoundFinishedNotification(baseInput, {
-				competitionId: compId,
-				competitionName: compName,
-				eventId,
-				eventName,
-				roundNumber: 3,
-				ranking: 5,
-				advancing: false,
-				advancingQuestionable: false,
-				isFinal: true,
-				locale,
-			});
-			await notif.send().catch(() => {});
-			await sendPushToUser(user.id, notif.subject(), notif.inAppMessage(), {
-				type: 'wca_round_finished',
-				competitionId: compId,
-				eventId,
-				roundNumber: '3',
-			});
-		}
-
-		// --- Competition lifecycle samples (this user only, never a broadcast) ---
-		const day = new Date();
-		day.setUTCDate(day.getUTCDate() + 3);
-		const at = (hour: number, minute = 0) => {
-			const d = new Date(day);
-			d.setUTCHours(hour, minute, 0, 0);
-			return d.toISOString();
-		};
-		const entry = (activityCode: string, assignmentCode: string, start: string): TimelineEntry => ({
-			key: `${activityCode}|${assignmentCode}`,
-			activityCode,
-			assignmentCode,
-			name: null,
-			start,
-			end: start,
-		});
-		const lifecycleMeta = {
-			source: 'wca' as const,
-			competitionId: compId,
-			competitionName: compName,
-			registrantId: 1,
-			timezone: 'Europe/Istanbul',
-			locale,
-		};
-
-		// --- Test 5: Groups published ---
-		{
-			const notif = new CompetitionGroupsPublishedNotification(baseInput, {
-				...lifecycleMeta,
-				summary: {
-					competing: [entry('333-r1-g2', 'competitor', at(7, 30))],
-					duties: {judge: 2, scrambler: 1, runner: 0, other: 0},
-				},
-			});
-			await notif.send().catch(() => {});
-			await sendPushToUser(user.id, notif.subject(), notif.detail(), notif.pushData());
-		}
-
-		// --- Test 6: Schedule changed (one move + one more change) ---
-		{
-			const notif = new CompetitionScheduleChangedNotification(baseInput, {
-				...lifecycleMeta,
-				diff: {
-					changed: [
-						{before: entry('333-r1-g2', 'competitor', at(7, 30)), after: entry('333-r1-g2', 'competitor', at(8, 0))},
-						{before: entry('222-r1-g1', 'staff-judge', at(9, 0)), after: entry('222-r1-g1', 'staff-judge', at(9, 30))},
-					],
-					added: [],
-					removed: [],
-				},
-			});
-			await notif.send().catch(() => {});
-			await sendPushToUser(user.id, notif.subject(), notif.detail(), notif.pushData());
-		}
-
-		// --- Test 7: Results official, with a national rank climb ---
-		{
-			const notif = new CompetitionResultsOfficialNotification(baseInput, {
-				...lifecycleMeta,
-				rankLines: [{eventId: '333', type: 'average', best: 1124, before: 45, after: 38}],
-			});
-			await notif.send().catch(() => {});
-			await sendPushToUser(user.id, notif.subject(), notif.detail(), notif.pushData());
-		}
-
-		// --- Test 8: ZKT announcement text, pushed to this user alone ---
-		{
-			const openAt = new Date(at(17, 0));
-			const {title, body} = buildZktAnnouncementText(locale, {
-				stage: 'announced',
-				competitionName: 'ZKT Test Open 2026',
-				openAt,
-				timezone: 'Europe/Istanbul',
-			});
-			await sendPushToUser(user.id, title, body, {
-				type: 'zkt_competition_announced',
-				stage: 'announced',
-				competitionId: 'zkt-test-open-2026',
-				link: '/competitions',
-			});
-		}
-
-		return true;
+		return buildAdminDashboardStats();
 	}
 
 	@Authorized([Role.ADMIN])
@@ -963,86 +660,6 @@ export class AdminResolver {
 		}
 
 		console.log('[ReindexES] Done.', result);
-		return result;
-	}
-
-	@Authorized([Role.ADMIN])
-	@Mutation(() => ReindexLLResult)
-	async reindexLLCaseKeys(): Promise<ReindexLLResult> {
-		const prisma = getPrisma();
-		const result: ReindexLLResult = { total: 0, scanned: 0, ollUpdated: 0, pllUpdated: 0, failed: 0 };
-		const BATCH_SIZE = 200;
-		let cursor: string | undefined;
-
-		while (true) {
-			const batch: any[] = await prisma.solve.findMany({
-				take: BATCH_SIZE,
-				...(cursor ? { skip: 1, cursor: { id: cursor } } : {}),
-				where: {
-					is_smart_cube: true,
-					smart_turns: { not: null },
-					solve_method_steps: {
-						some: {
-							step_name: { in: ['oll', 'pll'] },
-							OR: [{ oll_case_key: null }, { pll_case_key: null }],
-						},
-					},
-				},
-				select: {
-					id: true,
-					smart_turns: true,
-					scramble: true,
-					dnf: true,
-					solve_method_steps: {
-						where: { step_name: { in: ['oll', 'pll'] } },
-						select: { id: true, step_name: true, oll_case_key: true, pll_case_key: true },
-					},
-				},
-				orderBy: { id: 'asc' },
-			});
-			if (batch.length === 0) break;
-
-			result.total += batch.length;
-
-			for (const solve of batch) {
-				try {
-					const turns = parseSmartTurns(solve.smart_turns);
-					if (turns.length === 0) continue;
-					// Case keys of OLL/PLL rows: a CFOP-only pass by definition
-					const steps = getSolveSteps(turns, solve.scramble, 'cfop', undefined, { endedSolved: !solve.dnf });
-					if (!steps) continue;
-					result.scanned++;
-
-					for (const step of solve.solve_method_steps) {
-						if (step.step_name === 'oll' && steps.oll?.ollCaseKey && step.oll_case_key !== steps.oll.ollCaseKey) {
-							await prisma.solveMethodStep.update({
-								where: { id: step.id },
-								data: { oll_case_key: steps.oll.ollCaseKey },
-							});
-							result.ollUpdated++;
-						} else if (step.step_name === 'pll' && steps.pll?.pllCaseKey && step.pll_case_key !== steps.pll.pllCaseKey) {
-							await prisma.solveMethodStep.update({
-								where: { id: step.id },
-								data: { pll_case_key: steps.pll.pllCaseKey },
-							});
-							result.pllUpdated++;
-						}
-					}
-				} catch (e: any) {
-					result.failed++;
-					console.warn('[ReindexLL] solve failed', solve.id, e?.message);
-				}
-			}
-
-			if (result.total % 1000 === 0) {
-				console.log(`[ReindexLL] ${result.total} scanned, OLL: ${result.ollUpdated}, PLL: ${result.pllUpdated}`);
-			}
-
-			cursor = batch[batch.length - 1].id;
-			if (batch.length < BATCH_SIZE) break;
-		}
-
-		console.log('[ReindexLL] Done.', result);
 		return result;
 	}
 }

@@ -64,6 +64,7 @@ import {
 	isAlgSetVisibility,
 	isSharedVisibility,
 } from '../../shared/trainer/alg_sets';
+import {recordAdminAction} from '../services/admin_audit';
 
 /**
  * Trainer algorithm sets (design .feedback/designs/trainer-sets.md section 4).
@@ -774,6 +775,13 @@ export class AlgSetResolver {
 			]);
 		}
 		logger.info('Alg set visibility changed by admin', {setId: set.id, hidden, adminId: context.user.id});
+		await recordAdminAction({
+			actorId: context.user.id,
+			action: hidden ? 'alg_set_hide' : 'alg_set_show',
+			targetUserId: set.user_id,
+			targetLabel: set.name,
+			details: {set_id: set.id, ...(hidden ? {reason: reason ?? null} : {})},
+		});
 
 		const row = await getAlgSetRowById(prisma, set.id);
 		return toAlgSet(row as AlgSetSummaryRow, viewerOf(context), false);

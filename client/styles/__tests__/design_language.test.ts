@@ -33,18 +33,22 @@ const BASELINE = {
 	// calendar button went onto tokens (2026-11-11).
 	// 425: the auth scene went onto the corner tokens (2026-11-26).
 	// 401: the messages page went onto the corner tokens (2026-12-08).
-	scssHandRadius: 401,
+	// 387: the admin panel rework (nav rail, site settings, users, user page) went onto tokens (2026-12-13).
+	scssHandRadius: 387,
 	// 116: the WCA loading bar's glow went (2026-11-11).
 	// 103: the auth scene's glows went (2026-11-26).
 	// 102: the messages page's thread menu took zt-menu-panel (2026-12-08).
 	scssDropShadow: 102,
-	tsxFixedTailwindColor: 67,
+	// 65: the admin user page lost its fixed Tailwind colours (2026-12-13).
+	tsxFixedTailwindColor: 65,
 	// 116: the competition list row's hover lost --button-color (2026-11-09).
 	// 103: the competitions section's rows and the calendar button left --button-color (2026-11-11).
 	// 90: the messages page's surfaces left --button-color (2026-12-08).
-	scssButtonColor: 90,
+	// 88: the admin user page's surfaces left --button-color (2026-12-13).
+	scssButtonColor: 88,
 	tsxButtonColor: 25,
-	tsxRoundedXl: 66,
+	// 65: the admin panel rework (2026-12-13).
+	tsxRoundedXl: 65,
 };
 
 function stripComments(src: string): string {

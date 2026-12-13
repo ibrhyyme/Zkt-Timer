@@ -3,6 +3,7 @@ import {SiteConfig, UpdateSiteConfigInput} from '../schemas/SiteConfig.schema';
 import {GraphQLContext} from '../@types/interfaces/server.interface';
 import {Role} from '../middlewares/auth';
 import {getSiteConfig, siteConfigForViewer, updateSiteConfig} from '../models/site_config';
+import {changedFields, recordAdminAction} from '../services/admin_audit';
 
 @Resolver()
 export class SiteConfigResolver {
@@ -23,6 +24,7 @@ export class SiteConfigResolver {
 		const {featureOverrides, ...rest} = input;
 
 		const updates: any = {...rest};
+		const before = await getSiteConfig();
 
 		// The welcome message goes out as whoever switched it on. Recorded here, from the
 		// session, so no client can choose which account it speaks for.
@@ -31,8 +33,7 @@ export class SiteConfigResolver {
 		}
 
 		if (featureOverrides !== undefined) {
-			const current = await getSiteConfig();
-			const merged: Record<string, any> = {...current.feature_overrides};
+			const merged: Record<string, any> = {...before.feature_overrides};
 			for (const entry of featureOverrides) {
 				if (entry.mode === 'ALL') {
 					delete merged[entry.feature];
@@ -47,6 +48,29 @@ export class SiteConfigResolver {
 		}
 
 		const updated = await updateSiteConfig(updates, ctx.user?.id);
+
+		const {feature_overrides: _overrides, welcome_sender_id: _sender, ...switches} = updates;
+		const changes = changedFields(before as any, switches);
+		if (Object.keys(changes).length) {
+			await recordAdminAction({
+				actorId: ctx.user.id,
+				action: 'site_config_update',
+				targetLabel: Object.keys(changes).join(', '),
+				details: changes,
+			});
+		}
+		for (const entry of featureOverrides ?? []) {
+			const from = (before.feature_overrides as Record<string, any>)?.[entry.feature] ?? {mode: 'ALL', users: []};
+			const to = entry.mode === 'ALL' ? {mode: 'ALL', users: []} : {mode: entry.mode, users: entry.users ?? []};
+			if (JSON.stringify(from) === JSON.stringify(to)) continue;
+			await recordAdminAction({
+				actorId: ctx.user.id,
+				action: 'feature_access_update',
+				targetLabel: entry.feature,
+				details: {from, to},
+			});
+		}
+
 		return updated as SiteConfig;
 	}
 }

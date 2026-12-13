@@ -292,9 +292,6 @@ type Query {
   adminUserSearch(sort: AdminUserSortInput, filters: AdminUserFiltersInput, pageArgs: PaginationArgsInput): PaginatedUserAccountsForAdmin
   getUserAccountForAdmin(userId: String): UserAccountForAdmin
   adminExportUserData(userId: String): String
-  adminMyPushTokens: [PushTokenInfo]
-  onlineStats: OnlineStats
-  onlineUsers: [OnlineUser]
   adminDashboardStats: AdminDashboardStats
   wcaStats: WcaStats
   methodStepsReindexStatus: MethodStepsBackfillResult
@@ -382,6 +379,9 @@ type Query {
   adminGrowthReport(includeMonths: Boolean = true, month: Int, year: Int, metric: String): AdminGrowthReport
   adminProUsers: [AdminProUserRow]
   adminRegularSolvers(hidePro: Boolean = true): [AdminRegularSolverRow]
+  adminAnalytics: AdminAnalytics
+  adminUserDetail(userId: String): AdminUserDetail
+  adminAuditLog(page: Int = 0, action: String, actorId: String, targetUserId: String): PaginatedAdminAuditEntries
   zktJudgeMe(jti: String, competitionId: String): JSON
   zktJudgeBoard(roundId: String, competitionId: String): JSON
   zktJudgeHelpers(competitionId: String): JSON
@@ -471,13 +471,11 @@ type Mutation {
   setPremiumStatus(minutes: Float, isPremium: Boolean, userId: String): UserAccount
   adminDeleteUserAccount(userId: String): UserAccount
   adminSendPushToUser(body: String, title: String, userId: String): AdminSendPushResult
-  testWcaNotification(wcaId: String): Boolean
   backfillWcaIds: BackfillResult
   backfillZktIds: ZktBackfillResult
   reindexSmartCubeMethodSteps: MethodStepsBackfillResult
   bulkArchiveWcaCompetitions(skipExisting: Boolean = true, rateLimitMs: Int = 1500, endDate: String, startDate: String): BulkArchiveResult
   reindexArchivedCompsToES: ReindexESResult
-  reindexLLCaseKeys: ReindexLLResult
   updateStatsModuleBlocks(blocks: [StatsModuleBlockInput]): StatsModule
   fetchWcaRecords: [WcaRecord]
   publishWcaRecord(recordId: String): WcaRecord
@@ -528,7 +526,7 @@ type Mutation {
   setRecordWatchEnabled(enabled: Boolean, id: String): RecordWatch
   sendTestRecordNotification(source: String, locale: String): Boolean
   deleteRecordWatch(id: String): Boolean
-  recordActivityHeartbeat(path: String): ActivityHeartbeatResult
+  recordActivityHeartbeat(platform: String, path: String): ActivityHeartbeatResult
   sendMessage(gifId: String, gifProvider: String, replyToId: String, solveId: String, conversationId: String, recipientId: String, body: String): Message
   adminSendProGiftOffer(userId: String): Message
   markConversationRead(conversationId: String): Boolean
@@ -985,6 +983,11 @@ type UserAccountSummary {
   bans: Int
 }
 
+type AdminSocialIdentity {
+  provider: String
+  created_at: DateTime
+}
+
 type PublicUserAccount implements IPublicUserAccount {
   id: String
   admin: Boolean
@@ -1164,6 +1167,9 @@ type UserAccountForAdmin implements IPublicUserAccount & IUserAccount & IUserAcc
   iap_latest_event_at: DateTime
   revenuecat_user_id: String
   pro_gift_offered_at: DateTime
+  last_platform: String
+  platforms_seen: [String!]
+  social_identities: [AdminSocialIdentity!]
 }
 
 interface IUserAccountForAdmin implements IUserAccount & IPublicUserAccount {
@@ -1211,6 +1217,9 @@ interface IUserAccountForAdmin implements IUserAccount & IPublicUserAccount {
   iap_latest_event_at: DateTime
   revenuecat_user_id: String
   pro_gift_offered_at: DateTime
+  last_platform: String
+  platforms_seen: [String!]
+  social_identities: [AdminSocialIdentity!]
 }
 
 type PushTokenInfo {
@@ -1262,6 +1271,9 @@ type InternalUserAccount implements IPublicUserAccount & IUserAccount & IUserAcc
   iap_latest_event_at: DateTime
   revenuecat_user_id: String
   pro_gift_offered_at: DateTime
+  last_platform: String
+  platforms_seen: [String!]
+  social_identities: [AdminSocialIdentity!]
 }
 
 interface IInternalUserAccount implements IUserAccountForAdmin & IUserAccount & IPublicUserAccount {
@@ -1309,6 +1321,9 @@ interface IInternalUserAccount implements IUserAccountForAdmin & IUserAccount & 
   iap_latest_event_at: DateTime
   revenuecat_user_id: String
   pro_gift_offered_at: DateTime
+  last_platform: String
+  platforms_seen: [String!]
+  social_identities: [AdminSocialIdentity!]
 }
 
 type PaginatedUserAccounts {
@@ -1427,17 +1442,6 @@ type FeatureOverrideEntry {
   users: [FeatureOverrideUser]
 }
 
-type OnlineStats {
-  totalSockets: Int
-  uniqueUsers: Int
-  anonymous: Int
-}
-
-type OnlineUser {
-  user: PublicUserAccount
-  tabCount: Int
-}
-
 type SiteConfig {
   id: String
   maintenance_mode: Boolean
@@ -1511,21 +1515,38 @@ type WcaStats {
   bothConnected: Int
 }
 
+type AdminDailyCount {
+  day: String
+  count: Int
+}
+
 type AdminDashboardStats {
   total_users: Int
   dau: Int
   wau: Int
   mau: Int
+  dau_prev: Int
+  wau_prev: Int
+  mau_prev: Int
+  dau_series: [AdminDailyCount]
   signups_today: Int
   signups_week: Int
+  signups_today_prev: Int
+  signups_week_prev: Int
   solves_today: Int
   solves_week: Int
+  solves_today_prev: Int
+  solves_week_prev: Int
   solves_total: Int
   pro_users_count: Int
   pro_paid_count: Int
+  pro_expiring_count: Int
+  pro_billing_issue_count: Int
   pending_reports_count: Int
   pending_support_tickets_count: Int
+  pending_message_reports_count: Int
   online_users: Int
+  online_anonymous: Int
   wca_connected: Int
   zkt_connected: Int
   app_version: String
@@ -1544,14 +1565,6 @@ type BulkArchiveResult {
 type ReindexESResult {
   total: Int
   indexed: Int
-  failed: Int
-}
-
-type ReindexLLResult {
-  total: Int
-  scanned: Int
-  ollUpdated: Int
-  pllUpdated: Int
   failed: Int
 }
 
@@ -3199,6 +3212,65 @@ type AdminRegularSolverRow {
   last_solve_at: DateTime
 }
 
+type AdminRetentionCell {
+  offset: Int
+  active: Int
+  rate: Float
+}
+
+type AdminRetentionRow {
+  week: String
+  size: Int
+  cells: [AdminRetentionCell]
+}
+
+type AdminFeatureUsageRow {
+  category: String
+  minutes_7: Int
+  members_7: Int
+  minutes_30: Int
+  members_30: Int
+}
+
+type AdminDeviceCount {
+  kind: String
+  count: Int
+}
+
+type AdminAnalytics {
+  retention: [AdminRetentionRow]
+  features: [AdminFeatureUsageRow]
+  devices: [AdminDeviceCount]
+}
+
+type AdminUserMembership {
+  tier: String
+  source: String
+  status: String
+  expires_at: DateTime
+  last_event_at: DateTime
+  promo_code: String
+}
+
+type AdminUserPromoRedemption {
+  code: String
+  membership_type: String
+  duration_minutes: Int
+  redeemed_at: DateTime
+}
+
+type AdminUserPushDevice {
+  platform: String
+  token_count: Int
+  updated_at: DateTime
+}
+
+type AdminUserDetail {
+  membership: AdminUserMembership
+  promo_redemptions: [AdminUserPromoRedemption]
+  push_devices: [AdminUserPushDevice]
+}
+
 type Notification {
   id: String
   user_id: String
@@ -3625,6 +3697,7 @@ input AdminUserSortInput {
 enum AdminUserSortField {
   created_at
   last_seen_at
+  last_solve_at
 }
 
 enum AdminUserSortDirection {
@@ -3640,6 +3713,10 @@ input AdminUserFiltersInput {
   verified: Boolean
   banned: Boolean
   platforms: [String!]
+  logins: [String!]
+  tiers: [String!]
+  statuses: [String!]
+  roles: [String!]
   has_wca: Boolean
   has_zkt: Boolean
 }
@@ -3682,6 +3759,23 @@ type LandingStats {
   supported_language_count: Int
   cuber_count: Int
   solve_count: Int
+}
+
+type PaginatedAdminAuditEntries {
+  items: [AdminAuditEntry]
+  total: Int
+  hasMore: Boolean
+}
+
+type AdminAuditEntry {
+  id: String
+  action: String
+  actor: PublicUserAccount
+  target_user_id: String
+  target: PublicUserAccount
+  target_label: String
+  details: String
+  created_at: DateTime
 }
 
 input BanUserInput {

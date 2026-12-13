@@ -1,0 +1,215 @@
+@import '../../../styles/config';
+
+// Admin Analytics. Same language as the dashboard: flat cards on tokens, numbers in
+// mono, one hue for magnitude (the theme accent), nothing animates.
+.#{$namespace}-admin-analytics {
+	width: 100%;
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: $zt-space-5;
+
+	&__title {
+		margin: 0 0 $zt-space-1;
+		font-size: 2rem;
+		font-weight: 800;
+		color: rgb(var(--text-color));
+	}
+
+	&__note {
+		margin: 0 0 $zt-space-3;
+		font-size: 0.85rem;
+		color: $zt-text-muted;
+	}
+
+	&__block {
+		@include zt-card($zt-space-4);
+		margin-top: $zt-space-4;
+		min-width: 0;
+	}
+
+	&__block-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: $zt-space-2 $zt-space-3;
+		margin-bottom: $zt-space-1;
+
+		.#{$namespace}-admin-analytics__block-title {
+			margin: 0;
+		}
+	}
+
+	&__block-title {
+		margin: 0 0 $zt-space-1;
+		font-size: 1rem;
+		font-weight: 700;
+		color: rgb(var(--text-color));
+	}
+
+	&__pair {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: $zt-space-4;
+
+		.#{$namespace}-admin-analytics__block {
+			margin-top: $zt-space-4;
+		}
+
+		@include bp-down($bp-xl) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+	}
+
+	&__empty {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: $zt-space-2;
+		padding: $zt-space-5;
+		text-align: center;
+		font-size: 0.9rem;
+		color: $zt-text-muted;
+
+		p {
+			margin: 0;
+		}
+	}
+
+	// Retention table: hairline rows, a header row, mono figures.
+	&__scroll {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	&__retention {
+		width: 100%;
+		border-collapse: separate;
+		border-spacing: 2px;
+		font-size: 0.875rem;
+		color: rgb(var(--text-color));
+
+		th,
+		td {
+			padding: $zt-space-2;
+			text-align: left;
+			white-space: nowrap;
+		}
+
+		thead th {
+			@include zt-eyebrow;
+			border-bottom: 1px solid $zt-card-border;
+		}
+
+		tbody th {
+			font-weight: 600;
+		}
+
+		.#{$namespace}-admin-analytics__num,
+		.#{$namespace}-admin-analytics__cell {
+			text-align: right;
+		}
+	}
+
+	&__num {
+		font-family: $zt-font-mono;
+	}
+
+	&__cell {
+		min-width: 64px;
+		border-radius: $zt-radius-sm;
+
+		&--open {
+			background: transparent;
+		}
+	}
+
+	&__cell-rate {
+		font-family: $zt-font-mono;
+		font-weight: 700;
+	}
+
+	&__cell-count {
+		margin-left: $zt-space-1;
+		font-family: $zt-font-mono;
+		font-size: 0.75rem;
+		color: $zt-text-muted;
+	}
+
+	// Meter list: name, bar, figure per row. One grid for the whole list (rows are
+	// subgrids), so every bar starts and ends at the same x. On a phone the bar drops
+	// under the name.
+	&__meters {
+		display: grid;
+		grid-template-columns: minmax(110px, max-content) minmax(0, 1fr) max-content;
+		gap: $zt-space-2 $zt-space-3;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@include bp-down($bp-sm) {
+			grid-template-columns: minmax(0, 1fr) max-content;
+		}
+	}
+
+	&__meter {
+		display: grid;
+		grid-column: 1 / -1;
+		grid-template-columns: subgrid;
+		align-items: center;
+		font-size: 0.875rem;
+		color: rgb(var(--text-color));
+
+		@include bp-down($bp-sm) {
+			row-gap: $zt-space-1;
+
+			.#{$namespace}-admin-analytics__meter-track {
+				grid-column: 1 / -1;
+				grid-row: 2;
+			}
+		}
+	}
+
+	&__meter-name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-weight: 600;
+	}
+
+	&__meter-track {
+		display: block;
+		height: 8px;
+		overflow: hidden;
+		border-radius: $zt-radius-sm;
+		background: rgba(var(--primary-color), 0.12);
+	}
+
+	&__meter-fill {
+		display: block;
+		height: 100%;
+		min-width: 2px;
+		background: rgb(var(--primary-color));
+	}
+
+	&__meter-figure {
+		text-align: right;
+		font-family: $zt-font-mono;
+		font-size: 0.8rem;
+		white-space: nowrap;
+		color: $zt-text-muted;
+	}
+
+	@include bp-down($bp-md) {
+		padding: $zt-space-3;
+
+		&__title {
+			font-size: 1.5rem;
+		}
+
+		&__block {
+			padding: $zt-space-3;
+		}
+	}
+}

@@ -154,6 +154,20 @@ class IUserAccount extends IPublicUserAccount {
 	bans?: BanLog[];
 }
 
+/**
+ * A linked Google / Apple sign-in as the admin list shows it. Provider and date only:
+ * the identity's email and Apple tokens never leave the server.
+ */
+@ObjectType()
+export class AdminSocialIdentity {
+	/** 'google' | 'apple' */
+	@Field()
+	provider: string;
+
+	@Field()
+	created_at: Date;
+}
+
 @InterfaceType({ implements: IUserAccount })
 class IUserAccountForAdmin extends IUserAccount {
 	@Field()
@@ -216,6 +230,17 @@ class IUserAccountForAdmin extends IUserAccount {
 	/** When the Pro gift offer went out from the regular solvers list; read only there. */
 	@Field(() => Date, {nullable: true})
 	pro_gift_offered_at?: Date;
+
+	/** 'web' | 'android' | 'ios' of the latest activity heartbeat. */
+	@Field({nullable: true})
+	last_platform?: string;
+
+	/** Every device type seen in heartbeats; empty before device tracking began. */
+	@Field(() => [String], {nullable: true})
+	platforms_seen?: string[];
+
+	@Field(() => [AdminSocialIdentity], {nullable: true})
+	social_identities?: AdminSocialIdentity[];
 }
 
 @InterfaceType({ implements: IUserAccountForAdmin })

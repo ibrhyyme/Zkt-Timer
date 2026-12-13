@@ -192,29 +192,12 @@ query siteConfig {
 	}
 }
 
-query onlineStats {
-	onlineStats {
-		totalSockets
-		uniqueUsers
-		anonymous
-	}
-}
-
 query wcaStats {
 	wcaStats {
 		totalUsers
 		wcaConnected
 		wcaWithId
 		wcaWithoutId
-	}
-}
-
-query onlineUsers {
-	onlineUsers {
-		tabCount
-		user {
-			...PublicUserFragment
-		}
 	}
 }
 

@@ -45,7 +45,13 @@ model UserAccount {
   unsub_id           String?     @default(uuid())
   last_solve_at              DateTime?
   last_seen_at               DateTime?
-  daily_goal_reminder        Boolean     @default(false)
+  /// Device type of the latest activity heartbeat: 'web' | 'android' | 'ios'.
+  /// Written only when it changes (Activity.resolver recordActivityHeartbeat).
+  last_platform              String?
+  /// Every device type the member has been active on. Empty for accounts last active
+  /// before this was recorded; the admin list falls back to push token platforms then.
+  platforms_seen             String[]    @default([])
+  daily_goal_reminder       Boolean     @default(false)
   last_daily_goal_reminder   DateTime?
   daily_goal_count_room_solves Boolean   @default(false)
   daily_goal_count_warmup_solves Boolean @default(false)
@@ -63,6 +69,8 @@ model UserAccount {
   /// (Messaging.resolver adminSendProGiftOffer). Once per person; doubles as the claim.
   pro_gift_offered_at        DateTime?
   action_log                 ActionLog[]
+  admin_actions_done            AdminAuditLog[]         @relation("admin_audit_actor")
+  admin_actions_received        AdminAuditLog[]         @relation("admin_audit_target")
 
   algorithm_override            AlgorithmOverride[]
   badges                        Badge[]
@@ -318,6 +326,27 @@ model ActionLog {
   user           UserAccount? @relation(fields: [user_email], references: [email], onDelete: Cascade)
 
   @@map("action_log")
+}
+
+/// Who did what from the admin panel (services/admin_audit.ts). Kept forever: a deleted
+/// account only nulls its side of the row, and target_label still names the target.
+model AdminAuditLog {
+  id             String       @id @default(uuid())
+  actor_id       String?
+  target_user_id String?
+  /// Username (or email) of the target when the action happened.
+  target_label   String
+  /// One of ADMIN_AUDIT_ACTIONS in shared/admin_audit.ts.
+  action         String
+  /// JSON: duration, reason, old and new values.
+  details        String?
+  created_at     DateTime     @default(now())
+  actor          UserAccount? @relation("admin_audit_actor", fields: [actor_id], references: [id], onDelete: SetNull)
+  target         UserAccount? @relation("admin_audit_target", fields: [target_user_id], references: [id], onDelete: SetNull)
+
+  @@index([target_user_id, created_at])
+  @@index([created_at])
+  @@map("admin_audit_log")
 }
 
 model MetricLog {

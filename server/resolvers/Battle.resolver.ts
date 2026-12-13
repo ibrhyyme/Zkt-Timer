@@ -27,6 +27,7 @@ import {
 	VoidBattleMatchResult,
 } from '../schemas/Battle.schema';
 import {BATTLE_PUZZLE, LEADERBOARD_PAGE_SIZE} from '../../shared/battle/config';
+import {recordAdminAction} from '../services/admin_audit';
 
 const SEARCH_MAX_LENGTH = 50;
 /** Deep enough for any real list, low enough that a page number cannot ask for a huge OFFSET. */
@@ -165,6 +166,7 @@ export class BattleResolver {
 		if (!result) {
 			throw new GraphQLError(ErrorCode.NOT_FOUND);
 		}
+		await recordAdminAction({actorId: ctx.user.id, action: 'battle_void', targetLabel: id, details: {match_id: id}});
 		return result;
 	}
 }

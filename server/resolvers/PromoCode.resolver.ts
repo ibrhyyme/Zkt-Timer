@@ -12,6 +12,7 @@ import {checkRateLimit} from '../services/rate_limit';
 import {extractIp} from '../util/request';
 import {logger} from '../services/logger';
 import {expiryAtLeast, isPremiumActive, isProActive} from '../util/pro_gift_rules';
+import {recordAdminAction} from '../services/admin_audit';
 
 @Resolver()
 export class PromoCodeResolver {
@@ -49,7 +50,7 @@ export class PromoCodeResolver {
 			throw new GraphQLError(ErrorCode.BAD_INPUT, 'A promo code with this name already exists');
 		}
 
-		return getPrisma().promoCode.create({
+		const promo = await getPrisma().promoCode.create({
 			data: {
 				code,
 				membership_type: input.membership_type,
@@ -58,6 +59,13 @@ export class PromoCodeResolver {
 				created_by_id: context.user.id,
 			},
 		});
+		await recordAdminAction({
+			actorId: context.user.id,
+			action: 'promo_create',
+			targetLabel: code,
+			details: {membership_type: input.membership_type, duration_minutes: input.duration_minutes, max_uses: input.max_uses},
+		});
+		return promo;
 	}
 
 	@Authorized([Role.LOGGED_IN])
@@ -206,17 +214,29 @@ export class PromoCodeResolver {
 
 	@Authorized([Role.ADMIN])
 	@Mutation(() => PromoCode)
-	async togglePromoCodeActive(@Arg('id') id: string, @Arg('isActive') isActive: boolean) {
-		return getPrisma().promoCode.update({
+	async togglePromoCodeActive(@Arg('id') id: string, @Arg('isActive') isActive: boolean, @Ctx() context: GraphQLContext) {
+		const promo = await getPrisma().promoCode.update({
 			where: {id},
 			data: {is_active: isActive},
 		});
+		await recordAdminAction({
+			actorId: context.user.id,
+			action: isActive ? 'promo_activate' : 'promo_deactivate',
+			targetLabel: promo.code,
+		});
+		return promo;
 	}
 
 	@Authorized([Role.ADMIN])
 	@Mutation(() => Boolean)
-	async deletePromoCode(@Arg('id') id: string) {
-		await getPrisma().promoCode.delete({where: {id}});
+	async deletePromoCode(@Arg('id') id: string, @Ctx() context: GraphQLContext) {
+		const deleted = await getPrisma().promoCode.delete({where: {id}});
+		await recordAdminAction({
+			actorId: context.user.id,
+			action: 'promo_delete',
+			targetLabel: deleted.code,
+			details: {uses: deleted.current_uses, max_uses: deleted.max_uses},
+		});
 		return true;
 	}
 }

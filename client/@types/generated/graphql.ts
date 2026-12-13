@@ -154,6 +154,25 @@ export type AdminActiveUsersResult = {
   total_active_users?: Maybe<Scalars['Int']>;
 };
 
+export type AdminAnalytics = {
+  __typename?: 'AdminAnalytics';
+  devices?: Maybe<Array<Maybe<AdminDeviceCount>>>;
+  features?: Maybe<Array<Maybe<AdminFeatureUsageRow>>>;
+  retention?: Maybe<Array<Maybe<AdminRetentionRow>>>;
+};
+
+export type AdminAuditEntry = {
+  __typename?: 'AdminAuditEntry';
+  action?: Maybe<Scalars['String']>;
+  actor?: Maybe<PublicUserAccount>;
+  created_at?: Maybe<Scalars['DateTime']>;
+  details?: Maybe<Scalars['String']>;
+  id?: Maybe<Scalars['String']>;
+  target?: Maybe<PublicUserAccount>;
+  target_label?: Maybe<Scalars['String']>;
+  target_user_id?: Maybe<Scalars['String']>;
+};
+
 export type AdminBattleMatchPage = {
   __typename?: 'AdminBattleMatchPage';
   hasMore?: Maybe<Scalars['Boolean']>;
@@ -232,26 +251,59 @@ export type AdminCubeCalibrationSummary = {
   weak_ratio?: Maybe<Scalars['Float']>;
 };
 
+export type AdminDailyCount = {
+  __typename?: 'AdminDailyCount';
+  count?: Maybe<Scalars['Int']>;
+  day?: Maybe<Scalars['String']>;
+};
+
 export type AdminDashboardStats = {
   __typename?: 'AdminDashboardStats';
   app_version?: Maybe<Scalars['String']>;
   build_sha?: Maybe<Scalars['String']>;
   dau?: Maybe<Scalars['Int']>;
+  dau_prev?: Maybe<Scalars['Int']>;
+  dau_series?: Maybe<Array<Maybe<AdminDailyCount>>>;
   mau?: Maybe<Scalars['Int']>;
+  mau_prev?: Maybe<Scalars['Int']>;
+  online_anonymous?: Maybe<Scalars['Int']>;
   online_users?: Maybe<Scalars['Int']>;
+  pending_message_reports_count?: Maybe<Scalars['Int']>;
   pending_reports_count?: Maybe<Scalars['Int']>;
   pending_support_tickets_count?: Maybe<Scalars['Int']>;
+  pro_billing_issue_count?: Maybe<Scalars['Int']>;
+  pro_expiring_count?: Maybe<Scalars['Int']>;
   pro_paid_count?: Maybe<Scalars['Int']>;
   pro_users_count?: Maybe<Scalars['Int']>;
   signups_today?: Maybe<Scalars['Int']>;
+  signups_today_prev?: Maybe<Scalars['Int']>;
   signups_week?: Maybe<Scalars['Int']>;
+  signups_week_prev?: Maybe<Scalars['Int']>;
   solves_today?: Maybe<Scalars['Int']>;
+  solves_today_prev?: Maybe<Scalars['Int']>;
   solves_total?: Maybe<Scalars['Int']>;
   solves_week?: Maybe<Scalars['Int']>;
+  solves_week_prev?: Maybe<Scalars['Int']>;
   total_users?: Maybe<Scalars['Int']>;
   wau?: Maybe<Scalars['Int']>;
+  wau_prev?: Maybe<Scalars['Int']>;
   wca_connected?: Maybe<Scalars['Int']>;
   zkt_connected?: Maybe<Scalars['Int']>;
+};
+
+export type AdminDeviceCount = {
+  __typename?: 'AdminDeviceCount';
+  count?: Maybe<Scalars['Int']>;
+  kind?: Maybe<Scalars['String']>;
+};
+
+export type AdminFeatureUsageRow = {
+  __typename?: 'AdminFeatureUsageRow';
+  category?: Maybe<Scalars['String']>;
+  members_7?: Maybe<Scalars['Int']>;
+  members_30?: Maybe<Scalars['Int']>;
+  minutes_7?: Maybe<Scalars['Int']>;
+  minutes_30?: Maybe<Scalars['Int']>;
 };
 
 export type AdminGrowthReport = {
@@ -282,9 +334,36 @@ export type AdminRegularSolverRow = {
   user?: Maybe<UserAccountForAdmin>;
 };
 
+export type AdminRetentionCell = {
+  __typename?: 'AdminRetentionCell';
+  active?: Maybe<Scalars['Int']>;
+  offset?: Maybe<Scalars['Int']>;
+  rate?: Maybe<Scalars['Float']>;
+};
+
+export type AdminRetentionRow = {
+  __typename?: 'AdminRetentionRow';
+  cells?: Maybe<Array<Maybe<AdminRetentionCell>>>;
+  size?: Maybe<Scalars['Int']>;
+  week?: Maybe<Scalars['String']>;
+};
+
 export type AdminSendPushResult = {
   __typename?: 'AdminSendPushResult';
   success?: Maybe<Scalars['Boolean']>;
+};
+
+export type AdminSocialIdentity = {
+  __typename?: 'AdminSocialIdentity';
+  created_at?: Maybe<Scalars['DateTime']>;
+  provider?: Maybe<Scalars['String']>;
+};
+
+export type AdminUserDetail = {
+  __typename?: 'AdminUserDetail';
+  membership?: Maybe<AdminUserMembership>;
+  promo_redemptions?: Maybe<Array<Maybe<AdminUserPromoRedemption>>>;
+  push_devices?: Maybe<Array<Maybe<AdminUserPushDevice>>>;
 };
 
 export type AdminUserFiltersInput = {
@@ -294,9 +373,38 @@ export type AdminUserFiltersInput = {
   has_wca?: InputMaybe<Scalars['Boolean']>;
   has_zkt?: InputMaybe<Scalars['Boolean']>;
   is_pro?: InputMaybe<Scalars['Boolean']>;
+  logins?: InputMaybe<Array<Scalars['String']>>;
   mod?: InputMaybe<Scalars['Boolean']>;
   platforms?: InputMaybe<Array<Scalars['String']>>;
+  roles?: InputMaybe<Array<Scalars['String']>>;
+  statuses?: InputMaybe<Array<Scalars['String']>>;
+  tiers?: InputMaybe<Array<Scalars['String']>>;
   verified?: InputMaybe<Scalars['Boolean']>;
+};
+
+export type AdminUserMembership = {
+  __typename?: 'AdminUserMembership';
+  expires_at?: Maybe<Scalars['DateTime']>;
+  last_event_at?: Maybe<Scalars['DateTime']>;
+  promo_code?: Maybe<Scalars['String']>;
+  source?: Maybe<Scalars['String']>;
+  status?: Maybe<Scalars['String']>;
+  tier?: Maybe<Scalars['String']>;
+};
+
+export type AdminUserPromoRedemption = {
+  __typename?: 'AdminUserPromoRedemption';
+  code?: Maybe<Scalars['String']>;
+  duration_minutes?: Maybe<Scalars['Int']>;
+  membership_type?: Maybe<Scalars['String']>;
+  redeemed_at?: Maybe<Scalars['DateTime']>;
+};
+
+export type AdminUserPushDevice = {
+  __typename?: 'AdminUserPushDevice';
+  platform?: Maybe<Scalars['String']>;
+  token_count?: Maybe<Scalars['Int']>;
+  updated_at?: Maybe<Scalars['DateTime']>;
 };
 
 export enum AdminUserSortDirection {
@@ -306,7 +414,8 @@ export enum AdminUserSortDirection {
 
 export enum AdminUserSortField {
   CreatedAt = 'created_at',
-  LastSeenAt = 'last_seen_at'
+  LastSeenAt = 'last_seen_at',
+  LastSolveAt = 'last_solve_at'
 }
 
 export type AdminUserSortInput = {
@@ -997,12 +1106,14 @@ export type IInternalUserAccount = {
   join_country?: Maybe<Scalars['String']>;
   join_ip?: Maybe<Scalars['String']>;
   last_name?: Maybe<Scalars['String']>;
+  last_platform?: Maybe<Scalars['String']>;
   last_seen_at?: Maybe<Scalars['DateTime']>;
   last_solve_at?: Maybe<Scalars['DateTime']>;
   mod?: Maybe<Scalars['Boolean']>;
   notification_preferences?: Maybe<NotificationPreference>;
   offline_hash?: Maybe<Scalars['String']>;
   pending_email?: Maybe<Scalars['String']>;
+  platforms_seen?: Maybe<Array<Scalars['String']>>;
   premium_expires_at?: Maybe<Scalars['DateTime']>;
   pro_expires_at?: Maybe<Scalars['DateTime']>;
   pro_gift_offered_at?: Maybe<Scalars['DateTime']>;
@@ -1011,6 +1122,7 @@ export type IInternalUserAccount = {
   reports_for?: Maybe<Array<Maybe<Report>>>;
   revenuecat_user_id?: Maybe<Scalars['String']>;
   settings?: Maybe<Setting>;
+  social_identities?: Maybe<Array<AdminSocialIdentity>>;
   summary?: Maybe<UserAccountSummary>;
   timer_background?: Maybe<TimerBackground>;
   top_averages?: Maybe<Array<Maybe<TopAverage>>>;
@@ -1099,12 +1211,14 @@ export type IUserAccountForAdmin = {
   join_country?: Maybe<Scalars['String']>;
   join_ip?: Maybe<Scalars['String']>;
   last_name?: Maybe<Scalars['String']>;
+  last_platform?: Maybe<Scalars['String']>;
   last_seen_at?: Maybe<Scalars['DateTime']>;
   last_solve_at?: Maybe<Scalars['DateTime']>;
   mod?: Maybe<Scalars['Boolean']>;
   notification_preferences?: Maybe<NotificationPreference>;
   offline_hash?: Maybe<Scalars['String']>;
   pending_email?: Maybe<Scalars['String']>;
+  platforms_seen?: Maybe<Array<Scalars['String']>>;
   premium_expires_at?: Maybe<Scalars['DateTime']>;
   pro_expires_at?: Maybe<Scalars['DateTime']>;
   pro_gift_offered_at?: Maybe<Scalars['DateTime']>;
@@ -1113,6 +1227,7 @@ export type IUserAccountForAdmin = {
   reports_for?: Maybe<Array<Maybe<Report>>>;
   revenuecat_user_id?: Maybe<Scalars['String']>;
   settings?: Maybe<Setting>;
+  social_identities?: Maybe<Array<AdminSocialIdentity>>;
   summary?: Maybe<UserAccountSummary>;
   timer_background?: Maybe<TimerBackground>;
   top_averages?: Maybe<Array<Maybe<TopAverage>>>;
@@ -1222,12 +1337,14 @@ export type InternalUserAccount = IInternalUserAccount & IPublicUserAccount & IU
   join_country?: Maybe<Scalars['String']>;
   join_ip?: Maybe<Scalars['String']>;
   last_name?: Maybe<Scalars['String']>;
+  last_platform?: Maybe<Scalars['String']>;
   last_seen_at?: Maybe<Scalars['DateTime']>;
   last_solve_at?: Maybe<Scalars['DateTime']>;
   mod?: Maybe<Scalars['Boolean']>;
   notification_preferences?: Maybe<NotificationPreference>;
   offline_hash?: Maybe<Scalars['String']>;
   pending_email?: Maybe<Scalars['String']>;
+  platforms_seen?: Maybe<Array<Scalars['String']>>;
   premium_expires_at?: Maybe<Scalars['DateTime']>;
   pro_expires_at?: Maybe<Scalars['DateTime']>;
   pro_gift_offered_at?: Maybe<Scalars['DateTime']>;
@@ -1236,6 +1353,7 @@ export type InternalUserAccount = IInternalUserAccount & IPublicUserAccount & IU
   reports_for?: Maybe<Array<Maybe<Report>>>;
   revenuecat_user_id?: Maybe<Scalars['String']>;
   settings?: Maybe<Setting>;
+  social_identities?: Maybe<Array<AdminSocialIdentity>>;
   summary?: Maybe<UserAccountSummary>;
   timer_background?: Maybe<TimerBackground>;
   top_averages?: Maybe<Array<Maybe<TopAverage>>>;
@@ -1524,7 +1642,6 @@ export type Mutation = {
   redeemPromoCode?: Maybe<RedeemPromoCodeResult>;
   registerPushToken?: Maybe<PushTokenResult>;
   reindexArchivedCompsToES?: Maybe<ReindexEsResult>;
-  reindexLLCaseKeys?: Maybe<ReindexLlResult>;
   reindexSmartCubeMethodSteps?: Maybe<MethodStepsBackfillResult>;
   removeAlgSetItems?: Maybe<AlgSet>;
   removeBadgeFromUser?: Maybe<Badge>;
@@ -1568,7 +1685,6 @@ export type Mutation = {
   setVerifiedStatus?: Maybe<UserAccount>;
   socialSignIn?: Maybe<SocialSignInResult>;
   splitSession?: Maybe<Session>;
-  testWcaNotification?: Maybe<Scalars['Boolean']>;
   togglePromoCodeActive?: Maybe<PromoCode>;
   translateAnnouncementContent?: Maybe<TranslateAnnouncementResult>;
   unbanUserAccount?: Maybe<UserAccount>;
@@ -2064,6 +2180,7 @@ export type MutationPublishWcaRecordArgs = {
 
 export type MutationRecordActivityHeartbeatArgs = {
   path?: InputMaybe<Scalars['String']>;
+  platform?: InputMaybe<Scalars['String']>;
 };
 
 
@@ -2344,11 +2461,6 @@ export type MutationSplitSessionArgs = {
   buckets?: InputMaybe<Array<InputMaybe<SessionBucketInput>>>;
   name?: InputMaybe<Scalars['String']>;
   sessionId?: InputMaybe<Scalars['String']>;
-};
-
-
-export type MutationTestWcaNotificationArgs = {
-  wcaId?: InputMaybe<Scalars['String']>;
 };
 
 
@@ -2684,17 +2796,11 @@ export type OllcpStatType = {
   total?: Maybe<Scalars['Int']>;
 };
 
-export type OnlineStats = {
-  __typename?: 'OnlineStats';
-  anonymous?: Maybe<Scalars['Int']>;
-  totalSockets?: Maybe<Scalars['Int']>;
-  uniqueUsers?: Maybe<Scalars['Int']>;
-};
-
-export type OnlineUser = {
-  __typename?: 'OnlineUser';
-  tabCount?: Maybe<Scalars['Int']>;
-  user?: Maybe<PublicUserAccount>;
+export type PaginatedAdminAuditEntries = {
+  __typename?: 'PaginatedAdminAuditEntries';
+  hasMore?: Maybe<Scalars['Boolean']>;
+  items?: Maybe<Array<Maybe<AdminAuditEntry>>>;
+  total?: Maybe<Scalars['Int']>;
 };
 
 export type PaginatedCustomTrainers = {
@@ -2879,17 +2985,19 @@ export type PushTokenResult = {
 export type Query = {
   __typename?: 'Query';
   adminActiveUsers?: Maybe<AdminActiveUsersResult>;
+  adminAnalytics?: Maybe<AdminAnalytics>;
+  adminAuditLog?: Maybe<PaginatedAdminAuditEntries>;
   adminCubeCalibrationSummary?: Maybe<Array<Maybe<AdminCubeCalibrationSummary>>>;
   adminCubeCalibrations?: Maybe<Array<Maybe<AdminCubeCalibrationRow>>>;
   adminDashboardStats?: Maybe<AdminDashboardStats>;
   adminExportUserData?: Maybe<Scalars['String']>;
   adminFlaggedBattleMatches?: Maybe<AdminBattleMatchPage>;
   adminGrowthReport?: Maybe<AdminGrowthReport>;
-  adminMyPushTokens?: Maybe<Array<Maybe<PushTokenInfo>>>;
   adminProUsers?: Maybe<Array<Maybe<AdminProUserRow>>>;
   adminRegularSolvers?: Maybe<Array<Maybe<AdminRegularSolverRow>>>;
   adminTrainerAlternatives?: Maybe<PaginatedTrainerAlternatives>;
   adminUserDailyActivity?: Maybe<UserDailyActivityResult>;
+  adminUserDetail?: Maybe<AdminUserDetail>;
   adminUserSearch?: Maybe<PaginatedUserAccountsForAdmin>;
   adminWelcomeStats?: Maybe<WelcomeStats>;
   algSet?: Maybe<AlgSet>;
@@ -2952,8 +3060,6 @@ export type Query = {
   myZktProfile?: Maybe<PublicZktProfile>;
   notificationPreferences?: Maybe<NotificationPreference>;
   notifications?: Maybe<Array<Maybe<Notification>>>;
-  onlineStats?: Maybe<OnlineStats>;
-  onlineUsers?: Maybe<Array<Maybe<OnlineUser>>>;
   proGiftCompetitions?: Maybe<Array<Maybe<ProGiftCompetitionOption>>>;
   profile: Profile;
   publicWcaProfile?: Maybe<PublicWcaProfile>;
@@ -3018,6 +3124,14 @@ export type QueryAdminActiveUsersArgs = {
 };
 
 
+export type QueryAdminAuditLogArgs = {
+  action?: InputMaybe<Scalars['String']>;
+  actorId?: InputMaybe<Scalars['String']>;
+  page?: InputMaybe<Scalars['Int']>;
+  targetUserId?: InputMaybe<Scalars['String']>;
+};
+
+
 export type QueryAdminCubeCalibrationSummaryArgs = {
   days?: InputMaybe<Scalars['Int']>;
 };
@@ -3064,6 +3178,11 @@ export type QueryAdminTrainerAlternativesArgs = {
 
 
 export type QueryAdminUserDailyActivityArgs = {
+  userId?: InputMaybe<Scalars['String']>;
+};
+
+
+export type QueryAdminUserDetailArgs = {
   userId?: InputMaybe<Scalars['String']>;
 };
 
@@ -3510,15 +3629,6 @@ export type ReindexEsResult = {
   __typename?: 'ReindexESResult';
   failed?: Maybe<Scalars['Int']>;
   indexed?: Maybe<Scalars['Int']>;
-  total?: Maybe<Scalars['Int']>;
-};
-
-export type ReindexLlResult = {
-  __typename?: 'ReindexLLResult';
-  failed?: Maybe<Scalars['Int']>;
-  ollUpdated?: Maybe<Scalars['Int']>;
-  pllUpdated?: Maybe<Scalars['Int']>;
-  scanned?: Maybe<Scalars['Int']>;
   total?: Maybe<Scalars['Int']>;
 };
 
@@ -4312,12 +4422,14 @@ export type UserAccountForAdmin = IPublicUserAccount & IUserAccount & IUserAccou
   join_country?: Maybe<Scalars['String']>;
   join_ip?: Maybe<Scalars['String']>;
   last_name?: Maybe<Scalars['String']>;
+  last_platform?: Maybe<Scalars['String']>;
   last_seen_at?: Maybe<Scalars['DateTime']>;
   last_solve_at?: Maybe<Scalars['DateTime']>;
   mod?: Maybe<Scalars['Boolean']>;
   notification_preferences?: Maybe<NotificationPreference>;
   offline_hash?: Maybe<Scalars['String']>;
   pending_email?: Maybe<Scalars['String']>;
+  platforms_seen?: Maybe<Array<Scalars['String']>>;
   premium_expires_at?: Maybe<Scalars['DateTime']>;
   pro_expires_at?: Maybe<Scalars['DateTime']>;
   pro_gift_offered_at?: Maybe<Scalars['DateTime']>;
@@ -4326,6 +4438,7 @@ export type UserAccountForAdmin = IPublicUserAccount & IUserAccount & IUserAccou
   reports_for?: Maybe<Array<Maybe<Report>>>;
   revenuecat_user_id?: Maybe<Scalars['String']>;
   settings?: Maybe<Setting>;
+  social_identities?: Maybe<Array<AdminSocialIdentity>>;
   summary?: Maybe<UserAccountSummary>;
   timer_background?: Maybe<TimerBackground>;
   top_averages?: Maybe<Array<Maybe<TopAverage>>>;
@@ -6104,20 +6217,10 @@ export type SiteConfigQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type SiteConfigQuery = { __typename?: 'Query', siteConfig?: { __typename?: 'SiteConfig', id?: string | null, maintenance_mode?: boolean | null, trainer_enabled?: boolean | null, community_enabled?: boolean | null, leaderboards_enabled?: boolean | null, rooms_enabled?: boolean | null, battle_enabled?: boolean | null, messaging_enabled?: boolean | null, presence_enabled?: boolean | null, pro_enabled?: boolean | null, wca_backfill_enabled?: boolean | null, zkt_backfill_enabled?: boolean | null, smart_telemetry_enabled?: boolean | null, magnet_telemetry_enabled?: boolean | null, online_battle_enabled?: boolean | null, method_steps_version?: number | null, welcome_message_enabled?: boolean | null, social_login_enabled?: boolean | null, updated_at?: any | null, featureOverrides?: Array<{ __typename?: 'FeatureOverrideEntry', feature?: string | null, mode?: string | null, users?: Array<{ __typename?: 'FeatureOverrideUser', id?: string | null, username?: string | null } | null> | null } | null> | null } | null };
 
-export type OnlineStatsQueryVariables = Exact<{ [key: string]: never; }>;
-
-
-export type OnlineStatsQuery = { __typename?: 'Query', onlineStats?: { __typename?: 'OnlineStats', totalSockets?: number | null, uniqueUsers?: number | null, anonymous?: number | null } | null };
-
 export type WcaStatsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
 export type WcaStatsQuery = { __typename?: 'Query', wcaStats?: { __typename?: 'WcaStats', totalUsers?: number | null, wcaConnected?: number | null, wcaWithId?: number | null, wcaWithoutId?: number | null } | null };
-
-export type OnlineUsersQueryVariables = Exact<{ [key: string]: never; }>;
-
-
-export type OnlineUsersQuery = { __typename?: 'Query', onlineUsers?: Array<{ __typename?: 'OnlineUser', tabCount?: number | null, user?: { __typename?: 'PublicUserAccount', id?: string | null, username?: string | null, verified?: boolean | null, created_at?: any | null, banned_forever?: boolean | null, is_pro?: boolean | null, is_premium?: boolean | null, banned_until?: any | null, admin?: boolean | null, mod?: boolean | null, integrations?: Array<{ __typename?: 'Integration', id?: string | null, service_name?: IntegrationType | null, wca_country_iso2?: string | null, zkt_country_iso2?: string | null } | null> | null, profile?: { __typename?: 'Profile', pfp_image?: { __typename?: 'Image', id?: string | null, user_id?: string | null, storage_path?: string | null } | null } | null } | null } | null> | null };
 
 export type SolveByShareCodeQueryVariables = Exact<{
   shareCode?: InputMaybe<Scalars['String']>;
@@ -6668,9 +6771,7 @@ export const GetIapStatusDocument = {"kind":"Document","definitions":[{"kind":"O
 export const TrainerOptionsSettingDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"TrainerOptionsSetting"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"settings"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"trainer_options"}}]}}]}}]} as unknown as DocumentNode<TrainerOptionsSettingQuery, TrainerOptionsSettingQueryVariables>;
 export const SettingsLocaleDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"SettingsLocale"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"settings"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"locale"}}]}}]}}]} as unknown as DocumentNode<SettingsLocaleQuery, SettingsLocaleQueryVariables>;
 export const SiteConfigDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"siteConfig"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"siteConfig"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"maintenance_mode"}},{"kind":"Field","name":{"kind":"Name","value":"trainer_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"community_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"leaderboards_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"rooms_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"battle_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"messaging_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"presence_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"pro_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"wca_backfill_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"zkt_backfill_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"smart_telemetry_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"magnet_telemetry_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"online_battle_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"method_steps_version"}},{"kind":"Field","name":{"kind":"Name","value":"welcome_message_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"social_login_enabled"}},{"kind":"Field","name":{"kind":"Name","value":"featureOverrides"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"feature"}},{"kind":"Field","name":{"kind":"Name","value":"mode"}},{"kind":"Field","name":{"kind":"Name","value":"users"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"username"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"updated_at"}}]}}]}}]} as unknown as DocumentNode<SiteConfigQuery, SiteConfigQueryVariables>;
-export const OnlineStatsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"onlineStats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"onlineStats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalSockets"}},{"kind":"Field","name":{"kind":"Name","value":"uniqueUsers"}},{"kind":"Field","name":{"kind":"Name","value":"anonymous"}}]}}]}}]} as unknown as DocumentNode<OnlineStatsQuery, OnlineStatsQueryVariables>;
 export const WcaStatsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"wcaStats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"wcaStats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totalUsers"}},{"kind":"Field","name":{"kind":"Name","value":"wcaConnected"}},{"kind":"Field","name":{"kind":"Name","value":"wcaWithId"}},{"kind":"Field","name":{"kind":"Name","value":"wcaWithoutId"}}]}}]}}]} as unknown as DocumentNode<WcaStatsQuery, WcaStatsQueryVariables>;
-export const OnlineUsersDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"onlineUsers"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"onlineUsers"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"tabCount"}},{"kind":"Field","name":{"kind":"Name","value":"user"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"PublicUserFragment"}}]}}]}}]}},...PublicUserFragmentFragmentDoc.definitions,...ImageFragmentFragmentDoc.definitions]} as unknown as DocumentNode<OnlineUsersQuery, OnlineUsersQueryVariables>;
 export const SolveByShareCodeDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"solveByShareCode"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"shareCode"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"solveByShareCode"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"shareCode"},"value":{"kind":"Variable","name":{"kind":"Name","value":"shareCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"SolveWithUserFragment"}}]}}]}},...SolveWithUserFragmentFragmentDoc.definitions,...SolveFragmentFragmentDoc.definitions,...PublicUserFragmentFragmentDoc.definitions,...ImageFragmentFragmentDoc.definitions]} as unknown as DocumentNode<SolveByShareCodeQuery, SolveByShareCodeQueryVariables>;
 export const SolveReplayDataDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"solveReplayData"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"shareCode"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"solveReplayData"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}},{"kind":"Argument","name":{"kind":"Name","value":"shareCode"},"value":{"kind":"Variable","name":{"kind":"Name","value":"shareCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"smart_gyro"}},{"kind":"Field","name":{"kind":"Name","value":"reconstruction_vote"}},{"kind":"Field","name":{"kind":"Name","value":"is_owner"}}]}}]}}]} as unknown as DocumentNode<SolveReplayDataQuery, SolveReplayDataQueryVariables>;
 export const ProfileDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"profile"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"username"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"profile"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"username"},"value":{"kind":"Variable","name":{"kind":"Name","value":"username"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"ProfileFragment"}}]}}]}},...ProfileFragmentFragmentDoc.definitions,...PublicUserFragmentFragmentDoc.definitions,...ImageFragmentFragmentDoc.definitions,...TopSolveFragmentFragmentDoc.definitions,...SolveFragmentFragmentDoc.definitions,...TopAverageFragmentFragmentDoc.definitions]} as unknown as DocumentNode<ProfileQuery, ProfileQueryVariables>;

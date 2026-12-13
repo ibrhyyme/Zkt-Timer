@@ -28,6 +28,9 @@ const MINUTE_MS = 60 * 1000;
 // at this number.
 const ROW_LIMIT = 500;
 
+/** Device types the heartbeat may report; anything else is ignored. */
+const HEARTBEAT_PLATFORMS = ['web', 'android', 'ios'];
+
 function currentMinuteBucket(): bigint {
 	return BigInt(Math.floor(Date.now() / MINUTE_MS));
 }
@@ -49,6 +52,8 @@ export class ActivityResolver {
 	async recordActivityHeartbeat(
 		@Arg('path', {nullable: true}) path: string | undefined,
 		@Ctx() context: GraphQLContext,
+		// Absent from clients older than the device tracking; they keep working.
+		@Arg('platform', {nullable: true}) platform?: string,
 	): Promise<ActivityHeartbeatResult> {
 		const userId = context.user.id;
 		const bucket = currentMinuteBucket();
@@ -68,6 +73,23 @@ export class ActivityResolver {
 			`;
 		} catch (e) {
 			logger.error('[Heartbeat] upsert failed', {userId, error: (e as any)?.message});
+		}
+
+		if (platform && HEARTBEAT_PLATFORMS.includes(platform)) {
+			try {
+				// The WHERE clause makes the steady state (same device every minute) a
+				// primary-key read with no row write.
+				await getPrisma().$executeRaw`
+					UPDATE user_account
+					SET last_platform = ${platform},
+						platforms_seen = CASE WHEN ${platform} = ANY(platforms_seen) THEN platforms_seen
+							ELSE array_append(platforms_seen, ${platform}::text) END
+					WHERE id = ${userId}
+						AND (last_platform IS DISTINCT FROM ${platform} OR NOT (${platform} = ANY(platforms_seen)))
+				`;
+			} catch (e) {
+				logger.error('[Heartbeat] platform update failed', {userId, error: (e as any)?.message});
+			}
 		}
 
 		// Returns at once for everyone but a member in their first days who has not had it.

@@ -7,6 +7,7 @@ import { sendBulkEmailDirect } from '../services/ses';
 import { checkRateLimit } from '../services/rate_limit';
 import { extractIp } from '../util/request';
 import { logger } from '../services/logger';
+import {recordAdminAction} from '../services/admin_audit';
 
 // Bulk email reaches every user, so it is heavily throttled even for admins:
 // guards against accidental double-submit and a compromised admin account flooding the list.
@@ -86,6 +87,12 @@ export class BulkEmailResolver {
 			subject,
 			content
 		);
+		await recordAdminAction({
+			actorId: adminId,
+			action: 'bulk_email',
+			targetLabel: subject,
+			details: { subject, send_to_all: sendToAll, recipients: users.length, success: successCount, failed: failCount, skipped: skippedCount },
+		});
 
 		return { successCount, failCount, skippedCount };
 	}

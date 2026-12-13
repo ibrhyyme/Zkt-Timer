@@ -56,10 +56,11 @@ import type { Store } from 'redux';
 import type { Request } from 'express';
 import Reports from '../admin/reports/Reports';
 import AdminDashboard from '../admin/dashboard/AdminDashboard';
+import AdminAnalytics from '../admin/analytics/AdminAnalytics';
 import DefaultTimer from '../timer/DefaultTimer';
 import AdminUsers from '../admin/users/AdminUsers';
+import ManageUser from '../admin/manage_user/ManageUser';
 import AdminProUsers from '../admin/pro_users/AdminProUsers';
-import AdminProGrants from '../admin/pro_users/AdminProGrants';
 import AdminRegularSolvers from '../admin/regular_solvers/AdminRegularSolvers';
 import UnsubEmails from '../unsub/UnsubEmails';
 
@@ -70,11 +71,12 @@ import AdminEmail from '../admin/email/AdminEmail';
 import AdminAlgorithms from '../admin/algorithms/AdminAlgorithms';
 import AdminPromoCodes from '../admin/promo_codes/AdminPromoCodes';
 import SiteConfigPanel from '../admin/site_config/SiteConfigPanel';
+import AdminTools from '../admin/tools/AdminTools';
 import SmartCubeTelemetryPanel from '../admin/smart_cube_telemetry/SmartCubeTelemetryPanel';
 import MagnetTelemetryPanel from '../admin/magnet_telemetry/MagnetTelemetryPanel';
+import AdminAuditLog from '../admin/audit_log/AdminAuditLog';
 import AdminBattleMatches from '../admin/battle/AdminBattleMatches';
 import AdminMedia from '../admin/media/AdminMedia';
-import AdminQrTest from '../admin/qr_test/AdminQrTest';
 import Welcome from '../landing/welcome/Welcome';
 import RootRedirect from '../landing/root_redirect/RootRedirect';
 import ProPage from '../pro_page/ProPage';
@@ -374,21 +376,23 @@ export const routes: (PageContext | RedirectPath)[] = [
 
 	// Admin
 	route('/admin/dashboard', App, Admin, AdminDashboard, true, false, true),
+	route('/admin/analytics', App, Admin, AdminAnalytics, true, false, true),
 	route('/admin/reports', App, Admin, Reports, true, false, true),
 	route('/admin/users', App, Admin, AdminUsers, true, false, true),
+	route('/admin/users/:userId', App, Admin, ManageUser, true, false, true),
 	route('/admin/pro-users', App, Admin, AdminProUsers, true, false, true),
-	route('/admin/pro-grants', App, Admin, AdminProGrants, true, false, true),
 	route('/admin/regular-solvers', App, Admin, AdminRegularSolvers, true, false, true),
 	route('/admin/announcements', App, Admin, AdminAnnouncements, true, false, true),
 	route('/admin/email', App, Admin, AdminEmail, true, false, true),
 	route('/admin/algorithms', App, Admin, AdminAlgorithms, true, false, true),
 	route('/admin/promo-codes', App, Admin, AdminPromoCodes, true, false, true),
 	route('/admin/site-config', App, Admin, SiteConfigPanel, true, false, true),
+	route('/admin/tools', App, Admin, AdminTools, true, false, true),
 	route('/admin/media', App, Admin, AdminMedia, true, false, true),
 	route('/admin/smart-telemetry', App, Admin, SmartCubeTelemetryPanel, true, false, true),
 	route('/admin/magnet-telemetry', App, Admin, MagnetTelemetryPanel, true, false, true),
+	route('/admin/audit-log', App, Admin, AdminAuditLog, true, false, true),
 	route('/admin/online-battle', App, Admin, AdminBattleMatches, true, false, true),
-	route('/admin/qr-test', App, Admin, AdminQrTest, true, false, true),
 
 	// OAuth
 	route('/oauth/wca/login', null, App, WcaLoginCallback, false, true, false, true),
@@ -436,6 +440,7 @@ export const routes: (PageContext | RedirectPath)[] = [
 	routeRedirect('/community/friends', '/competitions'),
 	routeRedirect('/community', '/competitions'),
 	routeRedirect('/admin', '/admin/dashboard'),
+	routeRedirect('/admin/pro-grants', '/admin/pro-users?tab=granted'),
 	// Standard and Smart Cube became one Algorithm Trainer. The incoming query is kept
 	// (`?cat=pll` survives), the target's `mode` wins (shared/redirect_query.ts).
 	routeRedirect('/trainer/standard/train', '/trainer/algorithms/train'),

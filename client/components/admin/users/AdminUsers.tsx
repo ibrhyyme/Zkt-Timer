@@ -1,52 +1,49 @@
 import React from 'react';
-import './AdminUsers.scss';
-import {gqlQueryTyped} from '../../api';
-import Input from '../../common/inputs/input/Input';
-import {useInput} from '../../../util/hooks/useInput';
+import './AdminUserList.scss';
+import '../../common/choice_group/ChoiceGroup.scss';
 import {gql} from '@apollo/client';
 import dayjs from 'dayjs';
-import AvatarImage from '../../common/avatar/avatar_image/AvatarImage';
 import relativeTime from 'dayjs/plugin/relativeTime';
+import {Link, useHistory} from 'react-router-dom';
 import {useDispatch} from 'react-redux';
-import {openModal} from '../../../actions/general';
-import ManageUser from '../manage_user/ManageUser';
 import {useTranslation} from 'react-i18next';
+import {ArrowDown, ArrowUp, ArrowsDownUp, EnvelopeSimple, MagnifyingGlass} from 'phosphor-react';
+import block from '../../../styles/bem';
+import {gqlQueryTyped} from '../../api';
+import Input from '../../common/inputs/input/Input';
+import Button, {CommonType} from '../../common/button/Button';
+import AvatarImage from '../../common/avatar/avatar_image/AvatarImage';
+import {openModal} from '../../../actions/general';
 import {countryName} from '../../../util/country-name';
+import {toastError} from '../../../util/toast';
 import SendFilteredEmailModal from './SendFilteredEmailModal';
-import {ArrowDown, ArrowsDownUp, ArrowUp, EnvelopeSimple} from 'phosphor-react';
+import {
+	devicesOf,
+	EMPTY_SELECTION,
+	FILTER_GROUPS,
+	FilterGroup,
+	FilterSelection,
+	isBanned,
+	loginsOf,
+	selectionCount,
+	tierOf,
+	toggleOption,
+	toServerFilters,
+} from './admin_user_list';
 
 // No dayjs.locale() here: the locale is global and follows the app language (util/dates.ts).
-// Setting it when this module loads turned every date and month name in the app Turkish.
 dayjs.extend(relativeTime);
 
-interface UserAccountData {
-	id: string;
-	username: string;
-	email: string;
-	verified: boolean;
-	email_verified: boolean;
-	created_at: string;
-	last_solve_at?: string;
-	last_seen_at?: string;
-	join_country?: string;
-	join_ip?: string;
-	banned_forever: boolean;
-	banned_until?: string;
-	is_pro: boolean;
-	admin: boolean;
-	mod: boolean;
-	profile?: {
-		pfp_image?: {
-			storage_path?: string;
-		};
-	};
-	pushTokens?: {
-		platform: string;
-	}[];
-}
+const b = block('admin-user-list');
+const chip = block('choice-group');
+
+const PAGE_SIZE = 50;
+const SEARCH_DEBOUNCE_MS = 300;
+// The bulk email collects every matching id; the search caps a page at 100.
+const RECIPIENT_PAGE_SIZE = 100;
 
 const ADMIN_USER_SEARCH_QUERY = gql`
-	query AdminUserSearch($pageArgs: PaginationArgsInput, $filters: AdminUserFiltersInput, $sort: AdminUserSortInput) {
+	query AdminUserList($pageArgs: PaginationArgsInput, $filters: AdminUserFiltersInput, $sort: AdminUserSortInput) {
 		adminUserSearch(pageArgs: $pageArgs, filters: $filters, sort: $sort) {
 			hasMore
 			total
@@ -54,16 +51,18 @@ const ADMIN_USER_SEARCH_QUERY = gql`
 				id
 				username
 				email
-				verified
-				email_verified
+				first_name
+				last_name
 				created_at
 				last_solve_at
 				last_seen_at
+				last_platform
+				platforms_seen
 				join_country
-				join_ip
 				banned_forever
-				is_pro
 				banned_until
+				is_pro
+				is_premium
 				admin
 				mod
 				profile {
@@ -74,6 +73,9 @@ const ADMIN_USER_SEARCH_QUERY = gql`
 				pushTokens {
 					platform
 				}
+				social_identities {
+					provider
+				}
 				integrations {
 					service_name
 				}
@@ -82,112 +84,132 @@ const ADMIN_USER_SEARCH_QUERY = gql`
 	}
 `;
 
-function UserTableRow({user, onUpdated}: {user: UserAccountData; onUpdated: () => void}) {
-	const dispatch = useDispatch();
+const ADMIN_USER_RECIPIENTS_QUERY = gql`
+	query AdminUserListRecipients($pageArgs: PaginationArgsInput, $filters: AdminUserFiltersInput) {
+		adminUserSearch(pageArgs: $pageArgs, filters: $filters) {
+			hasMore
+			items {
+				id
+				username
+				email
+			}
+		}
+	}
+`;
+
+type SortField = 'created_at' | 'last_seen_at' | 'last_solve_at';
+interface SortState {
+	field: SortField;
+	direction: 'asc' | 'desc';
+}
+
+function DateCell({value, empty, label}: {value?: string | null; empty: string; label: string}) {
+	return (
+		<td className={b('cell', {date: true})} data-label={label}>
+			{value ? (
+				<span className={b('date')}>
+					<span className={b('date-main')}>{dayjs(value).format('DD MMM YYYY')}</span>
+					<span className={b('date-sub')}>{dayjs(value).fromNow()}</span>
+				</span>
+			) : (
+				<span className={b('muted')}>{empty}</span>
+			)}
+		</td>
+	);
+}
+
+function UserRow({user, now}: {user: any; now: Date}) {
 	const {t, i18n} = useTranslation();
-
-	const badges = [];
-	if (user.admin) badges.push({label: 'Admin', color: 'red'});
-	if (user.mod) badges.push({label: 'Mod', color: 'orange'});
-	if (user.is_pro) badges.push({label: 'Pro', color: 'pro'});
-	if (user.email_verified) badges.push({label: t('admin_users.verified'), color: 'green'});
-	if (user.verified) badges.push({label: t('admin_users.approved'), color: 'blue'});
-	if (user.banned_forever || user.banned_until) badges.push({label: t('admin_users.banned'), color: 'gray'});
-
-	const hasWca = (user as any).integrations?.some((i: any) => i.service_name === 'wca');
-	if (hasWca) badges.push({label: 'WCA', color: 'teal'});
-
-	// Second federation, same treatment: which identity a member carries is the
-	// thing you scan this list for.
-	const hasZkt = (user as any).integrations?.some((i: any) => i.service_name === 'zkt');
-	if (hasZkt) badges.push({label: 'ZKT', color: 'blue'});
-
-	const platforms = user.pushTokens ? [...new Set(user.pushTokens.map((pt) => pt.platform))] : [];
-	const platformColors: Record<string, string> = {WEB: 'blue', ANDROID: 'green', IOS: 'gray'};
-	platforms.forEach((p) => badges.push({label: p, color: platformColors[p] || 'gray'}));
-
-	const handleManage = () => {
-		dispatch(openModal(<ManageUser userId={user.id} onUserUpdated={onUpdated} />, {width: 1100}));
-	};
+	const history = useHistory();
+	const href = `/admin/users/${user.id}`;
+	const tier = tierOf(user);
+	const logins = loginsOf(user);
+	const devices = devicesOf(user);
+	const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ').trim();
 
 	return (
-		<tr className="zt-admin-users__row" onClick={handleManage}>
-			<td className="zt-admin-users__cell zt-admin-users__cell--user">
-				<div className="zt-admin-users__user-info">
-					<div className="zt-admin-users__avatar-wrapper">
-						<AvatarImage user={user} profile={user.profile} />
-					</div>
-					<div className="zt-admin-users__user-details">
-						<div className="zt-admin-users__username">{user.username}</div>
-						<div className="zt-admin-users__email">{user.email}</div>
+		<tr className={b('row')} onClick={() => history.push(href)}>
+			<td className={b('cell', {user: true})}>
+				<div className={b('user')}>
+					<AvatarImage user={user} profile={user.profile} small />
+					<div className={b('user-text')}>
+						<div className={b('name-line')}>
+							<Link to={href} className={b('username')} onClick={(e) => e.stopPropagation()}>
+								{user.username || user.email}
+							</Link>
+							{user.admin && <span className={b('tag', {role: true})}>{t('admin_users.list.opt_admin')}</span>}
+							{user.mod && <span className={b('tag', {role: true})}>{t('admin_users.list.opt_mod')}</span>}
+							{isBanned(user, now) && <span className={b('tag', {banned: true})}>{t('admin_users.banned')}</span>}
+						</div>
+						<div className={b('sub')}>
+							{fullName && <span>{fullName}</span>}
+							<span className={b('email')}>{user.email}</span>
+						</div>
 					</div>
 				</div>
 			</td>
-			<td className="zt-admin-users__cell zt-admin-users__cell--date">
-				<div className="zt-admin-users__date-main">{dayjs(user.created_at).format('DD MMM YYYY')}</div>
-				<div className="zt-admin-users__date-sub">{dayjs(user.created_at).fromNow()}</div>
-			</td>
-			<td className="zt-admin-users__cell zt-admin-users__cell--date">
-				{user.last_seen_at ? (
-					<>
-						<div className="zt-admin-users__date-main">{dayjs(user.last_seen_at).format('DD MMM YYYY')}</div>
-						<div className="zt-admin-users__date-sub">{dayjs(user.last_seen_at).fromNow()}</div>
-					</>
+			<td className={b('cell')} data-label={t('admin_users.list.col_tier')}>
+				{tier === 'basic' ? (
+					<span className={b('muted')}>{t('admin_users.list.opt_basic')}</span>
 				) : (
-					<span className="zt-admin-users__no-data">{t('admin_users.never_seen')}</span>
+					// A plan name, not a word: lang keeps Turkish casing from writing "PREMİUM".
+					<span className={b('tier')} lang="en">
+						{t(`admin_users.list.opt_${tier}`)}
+					</span>
 				)}
 			</td>
-			<td className="zt-admin-users__cell zt-admin-users__cell--country" title={user.join_country || undefined}>
-				{user.join_country ? countryName(user.join_country, i18n.language) : '-'}
+			<td className={b('cell')} data-label={t('admin_users.list.col_logins')}>
+				{logins.length ? (
+					<span className={b('tags')}>
+						{logins.map((l) => (
+							<span key={l} className={b('tag')}>
+								{t(`admin_users.list.opt_${l}`)}
+							</span>
+						))}
+					</span>
+				) : (
+					<span className={b('muted')}>-</span>
+				)}
 			</td>
-			<td className="zt-admin-users__cell zt-admin-users__cell--ip">{user.join_ip || '-'}</td>
-			<td className="zt-admin-users__cell zt-admin-users__cell--badges">
-				<div className="zt-admin-users__badges">
-					{badges.map((badge) => (
-						<span key={badge.label} className={`zt-admin-users__badge zt-admin-users__badge--${badge.color}`}>
-							{badge.label}
-						</span>
-					))}
-				</div>
+			<td className={b('cell')} data-label={t('admin_users.list.col_devices')}>
+				{devices.devices.length ? (
+					<span
+						className={b('tags')}
+						title={devices.fromPushTokens ? t('admin_users.list.devices_from_push') : undefined}
+					>
+						{devices.devices.map((d) => {
+							const last = d === devices.last;
+							return (
+								<span
+									key={d}
+									className={b('tag', {last})}
+									title={last ? t('admin_users.list.last_device') : undefined}
+								>
+									{t(`admin_users.list.opt_${d.toUpperCase()}`)}
+								</span>
+							);
+						})}
+					</span>
+				) : (
+					<span className={b('muted')}>-</span>
+				)}
 			</td>
-			<td className="zt-admin-users__cell zt-admin-users__cell--actions">
-				<button className="zt-admin-users__manage-btn" onClick={(e) => { e.stopPropagation(); handleManage(); }}>
-					{t('admin_users.manage')}
-				</button>
+			<DateCell value={user.last_seen_at} empty={t('admin_users.never_seen')} label={t('admin_users.list.col_last_seen')} />
+			<DateCell value={user.last_solve_at} empty={t('admin_users.never_solved')} label={t('admin_users.list.col_last_solve')} />
+			<DateCell value={user.created_at} empty="-" label={t('admin_users.list.col_created')} />
+			<td className={b('cell')} data-label={t('admin_users.list.col_country')} title={user.join_country || undefined}>
+				{user.join_country ? countryName(user.join_country, i18n.language) : <span className={b('muted')}>-</span>}
 			</td>
 		</tr>
 	);
 }
 
-type SortField = 'created_at' | 'last_seen_at';
-type SortDirection = 'asc' | 'desc';
-
-interface SortState {
-	field: SortField;
-	direction: SortDirection;
-}
-
-function SortableHeaderCell({
-	label,
-	field,
-	sort,
-	onToggle,
-}: {
-	label: string;
-	field: SortField;
-	sort: SortState | null;
-	onToggle: (field: SortField) => void;
-}) {
+function SortHeader({label, field, sort, onSort}: {label: string; field: SortField; sort: SortState | null; onSort: (f: SortField) => void}) {
 	const active = sort?.field === field;
-	const Icon = !active ? ArrowsDownUp : sort?.direction === 'asc' ? ArrowUp : ArrowDown;
-
+	const Icon = !active ? ArrowsDownUp : sort.direction === 'asc' ? ArrowUp : ArrowDown;
 	return (
-		<th className="zt-admin-users__header-cell">
-			<button
-				type="button"
-				className={`zt-admin-users__sort-btn${active ? ' zt-admin-users__sort-btn--active' : ''}`}
-				onClick={() => onToggle(field)}
-			>
+		<th className={b('head')} aria-sort={active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : undefined}>
+			<button type="button" className={b('sort', {active})} onClick={() => onSort(field)}>
 				{label}
 				<Icon size={13} weight="bold" />
 			</button>
@@ -195,252 +217,222 @@ function SortableHeaderCell({
 	);
 }
 
-const FILTERS = [
-	{key: 'ADMIN', label: 'Admin', color: '#ef4444'},
-	{key: 'MOD', label: 'Mod', color: '#f97316'},
-	{key: 'PRO', label: 'Pro', color: '#a855f7'},
-	{key: 'VERIFIED', label: 'Dogrulanmis', color: '#22c55e'},
-	{key: 'APPROVED', label: 'Onayli', color: '#3b82f6'},
-	{key: 'BANNED', label: 'Banned', color: '#6b7280'},
-	{key: 'WCA', label: 'WCA', color: '#14b8a6'},
-	{key: 'ZKT', label: 'ZKT', color: '#3b82f6'},
-	{key: 'WEB', label: 'Web', color: '#3b82f6'},
-	{key: 'ANDROID', label: 'Android', color: '#22c55e'},
-	{key: 'IOS', label: 'iOS', color: '#6b7280'},
-];
-
-function buildServerFilters(activeFilters: string[]) {
-	if (activeFilters.length === 0) return undefined;
-
-	const filters: any = {};
-	const platforms: string[] = [];
-
-	for (const key of activeFilters) {
-		switch (key) {
-			case 'ADMIN': filters.admin = true; break;
-			case 'MOD': filters.mod = true; break;
-			case 'PRO': filters.is_pro = true; break;
-			case 'VERIFIED': filters.email_verified = true; break;
-			case 'APPROVED': filters.verified = true; break;
-			case 'BANNED': filters.banned = true; break;
-			case 'WCA': filters.has_wca = true; break;
-			case 'ZKT': filters.has_zkt = true; break;
-			case 'WEB': platforms.push('WEB'); break;
-			case 'ANDROID': platforms.push('ANDROID'); break;
-			case 'IOS': platforms.push('IOS'); break;
-		}
-	}
-
-	if (platforms.length > 0) filters.platforms = platforms;
-	return filters;
-}
-
 export default function AdminUsers() {
 	const {t} = useTranslation();
-	const [query, setQuery] = useInput('');
-	const [users, setUsers] = React.useState<UserAccountData[]>([]);
-	const [loading, setLoading] = React.useState(false);
-	const [page, setPage] = React.useState(0);
-	const [hasMore, setHasMore] = React.useState(true);
-	const [total, setTotal] = React.useState(0);
-	const [activeFilters, setActiveFilters] = React.useState<string[]>([]);
+	const dispatch = useDispatch();
+	const [query, setQuery] = React.useState('');
+	const [search, setSearch] = React.useState('');
+	const [selection, setSelection] = React.useState<FilterSelection>(EMPTY_SELECTION);
 	const [sort, setSort] = React.useState<SortState | null>(null);
-	const [showEmailModal, setShowEmailModal] = React.useState(false);
+	const [page, setPage] = React.useState(0);
+	const [users, setUsers] = React.useState<any[]>([]);
+	const [total, setTotal] = React.useState(0);
+	const [loading, setLoading] = React.useState(true);
+	const [failed, setFailed] = React.useState(false);
+	const [collecting, setCollecting] = React.useState(false);
+	const [now, setNow] = React.useState(() => new Date());
+	const requestId = React.useRef(0);
 
-	const filtersRef = React.useRef(activeFilters);
-	filtersRef.current = activeFilters;
-
-	const sortRef = React.useRef(sort);
-	sortRef.current = sort;
-
-	async function fetchData(currentPage: number, currentFilters?: string[], currentSort?: SortState) {
-		setLoading(true);
-		try {
-			const filters = buildServerFilters(currentFilters ?? filtersRef.current);
-			const res = await gqlQueryTyped(
-				ADMIN_USER_SEARCH_QUERY,
-				{
-					pageArgs: {
-						page: currentPage,
-						searchQuery: query,
-						pageSize: 50,
-					},
-					filters,
-					sort: currentSort ?? sortRef.current ?? undefined,
-				},
-				{
-					fetchPolicy: 'network-only',
-				}
-			);
-
-			if (!res.data.adminUserSearch) {
-				console.error('AdminUserSearch returned null response');
-				return;
-			}
-
-			setUsers(res.data.adminUserSearch.items);
-			setHasMore(res.data.adminUserSearch.hasMore);
-			setTotal(res.data.adminUserSearch.total);
-		} catch (error) {
-			console.error('Error fetching admin users:', error);
-		} finally {
-			setLoading(false);
-		}
-	}
-
+	// Typing waits for a pause before it asks the server.
 	React.useEffect(() => {
-		setPage(0);
-		fetchData(0);
+		const id = window.setTimeout(() => {
+			setSearch(query.trim());
+			setPage(0);
+		}, SEARCH_DEBOUNCE_MS);
+		return () => window.clearTimeout(id);
 	}, [query]);
 
-	function toggleFilter(key: string) {
-		const next = activeFilters.includes(key) ? activeFilters.filter((f) => f !== key) : [...activeFilters, key];
-		setActiveFilters(next);
+	React.useEffect(() => {
+		const id = ++requestId.current;
+		setLoading(true);
+		setFailed(false);
+		gqlQueryTyped(
+			ADMIN_USER_SEARCH_QUERY,
+			{
+				pageArgs: {page, pageSize: PAGE_SIZE, searchQuery: search},
+				filters: toServerFilters(selection),
+				sort: sort ?? undefined,
+			},
+			{fetchPolicy: 'network-only'}
+		)
+			.then((res: any) => {
+				// A slower answer to an older search must not overwrite a newer one.
+				if (id !== requestId.current) return;
+				const data = res.data?.adminUserSearch;
+				setUsers(data?.items ?? []);
+				setTotal(data?.total ?? 0);
+				setNow(new Date());
+			})
+			.catch((err) => {
+				if (id !== requestId.current) return;
+				console.error('[AdminUsers] search failed', err);
+				setFailed(true);
+			})
+			.finally(() => {
+				if (id === requestId.current) setLoading(false);
+			});
+	}, [search, selection, sort, page]);
+
+	function toggle(group: FilterGroup, option: string) {
+		setSelection((prev) => toggleOption(prev, group, option));
 		setPage(0);
-		fetchData(0, next);
 	}
 
-	// First click on a column sorts oldest-first, clicking the same column again flips to
-	// newest-first. Switching columns always restarts at oldest-first.
-	function toggleSort(field: SortField) {
-		const current = sortRef.current;
-		const next: SortState =
-			current?.field === field
-				? {field, direction: current.direction === 'asc' ? 'desc' : 'asc'}
-				: {field, direction: 'asc'};
-
-		setSort(next);
+	// First click shows the newest first; a second click on the same column flips it.
+	function onSort(field: SortField) {
+		setSort((prev) =>
+			prev?.field === field ? {field, direction: prev.direction === 'desc' ? 'asc' : 'desc'} : {field, direction: 'desc'}
+		);
 		setPage(0);
-		fetchData(0, undefined, next);
 	}
 
-	const handlePrevPage = () => {
-		if (page > 0) {
-			const newPage = page - 1;
-			setPage(newPage);
-			fetchData(newPage);
-		}
-	};
+	function clearFilters() {
+		setSelection(EMPTY_SELECTION);
+		setQuery('');
+		setSearch('');
+		setPage(0);
+	}
 
-	const handleNextPage = () => {
-		if (hasMore) {
-			const newPage = page + 1;
-			setPage(newPage);
-			fetchData(newPage);
+	async function openEmail() {
+		if (collecting) return;
+		setCollecting(true);
+		try {
+			const recipients: Array<{id: string; username: string; email: string}> = [];
+			const filters = toServerFilters(selection);
+			for (let p = 0; ; p++) {
+				const res: any = await gqlQueryTyped(
+					ADMIN_USER_RECIPIENTS_QUERY,
+					{pageArgs: {page: p, pageSize: RECIPIENT_PAGE_SIZE, searchQuery: search}, filters},
+					{fetchPolicy: 'network-only'}
+				);
+				const data = res.data?.adminUserSearch;
+				recipients.push(...(data?.items ?? []));
+				if (!data?.hasMore) break;
+			}
+			dispatch(
+				openModal(<SendFilteredEmailModal users={recipients} />, {
+					title: t('admin_users.list.email_title'),
+					description: t('admin_users.recipients_count', {count: recipients.length}),
+					width: 560,
+				})
+			);
+		} catch (err) {
+			toastError(err);
+		} finally {
+			setCollecting(false);
 		}
-	};
+	}
+
+	const filtered = selectionCount(selection) > 0 || search !== '';
+	const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
+	const from = total === 0 ? 0 : page * PAGE_SIZE + 1;
+	const to = page * PAGE_SIZE + users.length;
+
+	let body: React.ReactNode;
+	if (failed) body = t('admin_users.list.failed');
+	else if (!loading && users.length === 0) body = t('admin_users.no_users_found');
+	else if (loading && users.length === 0) body = t('admin_users.loading');
 
 	return (
-		<div className="zt-admin-users">
-			<div className="zt-admin-users__container">
-				<div className="zt-admin-users__header">
-						<h1 className="zt-admin-users__title">{t('admin_users.page_title')}</h1>
-					<div className="zt-admin-users__search">
-						<Input value={query} onChange={setQuery} placeholder={t('admin_users.search_placeholder')} />
-					</div>
-					<div className="zt-admin-users__stats">{t('admin_users.total_users', {count: total})}</div>
-					<div style={{display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '12px', alignItems: 'center'}}>
-						{FILTERS.map((f) => {
-							const active = activeFilters.includes(f.key);
-							return (
-								<button
-									key={f.key}
-									type="button"
-									onClick={() => toggleFilter(f.key)}
-									style={{
-										padding: '4px 12px',
-										borderRadius: '12px',
-										fontSize: '0.75rem',
-										fontWeight: 600,
-										cursor: 'pointer',
-										transition: 'all 0.15s',
-										border: 'none',
-										backgroundColor: active ? f.color : 'rgba(255,255,255,0.06)',
-										color: active ? '#fff' : 'rgba(255,255,255,0.5)',
-									}}
-								>
-									{f.label}
-								</button>
-							);
-						})}
-						{activeFilters.length > 0 && users.length > 0 && (
-							<button
-								onClick={() => setShowEmailModal(true)}
-								style={{
-									marginLeft: '8px',
-									padding: '4px 14px',
-									borderRadius: '12px',
-									fontSize: '0.75rem',
-									fontWeight: 600,
-									cursor: 'pointer',
-									border: 'none',
-									backgroundColor: '#3b82f6',
-									color: '#fff',
-									display: 'flex',
-									alignItems: 'center',
-									gap: '4px',
-								}}
-							>
-								<EnvelopeSimple size={14} weight="bold" />
-								{t('admin_users.send_email_filtered')} ({total})
-							</button>
-						)}
-					</div>
+		<div className={b()}>
+			<div className={b('toolbar')}>
+				<div className={b('search')}>
+					<Input
+						icon={<MagnifyingGlass />}
+						value={query}
+						onChange={(e) => setQuery(e.target.value)}
+						placeholder={t('admin_users.list.search_placeholder')}
+						noMargin
+					/>
 				</div>
-
-				{loading ? (
-					<div className="zt-admin-users__loading">{t('admin_users.loading')}</div>
-				) : (
-					<>
-						<div className="zt-admin-users__table-wrapper">
-							<table className="zt-admin-users__table">
-								<thead>
-									<tr className="zt-admin-users__header-row">
-										<th className="zt-admin-users__header-cell">{t('admin_users.user')}</th>
-										<SortableHeaderCell
-											label={t('admin_users.register_date')}
-											field="created_at"
-											sort={sort}
-											onToggle={toggleSort}
-										/>
-										<SortableHeaderCell
-											label={t('admin_users.last_seen')}
-											field="last_seen_at"
-											sort={sort}
-											onToggle={toggleSort}
-										/>
-										<th className="zt-admin-users__header-cell">{t('admin_users.country')}</th>
-										<th className="zt-admin-users__header-cell">IP</th>
-										<th className="zt-admin-users__header-cell">{t('admin_users.status')}</th>
-										<th className="zt-admin-users__header-cell" style={{textAlign: 'right'}}>
-										<div style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px'}}>
-											<button onClick={handlePrevPage} disabled={page === 0} className="zt-admin-users__pagination-btn">←</button>
-											<span style={{fontSize: '0.8rem', opacity: 0.6}}>{page + 1}</span>
-											<button onClick={handleNextPage} disabled={!hasMore} className="zt-admin-users__pagination-btn">→</button>
-										</div>
-									</th>
-									</tr>
-								</thead>
-								<tbody>
-									{users.map((user) => (
-										<UserTableRow key={user.id} user={user} onUpdated={() => fetchData(page)} />
-									))}
-								</tbody>
-							</table>
-						</div>
-
-						{users.length === 0 && !loading && (
-							<div className="zt-admin-users__empty">{t('admin_users.no_users_found')}</div>
-						)}
-					</>
+				<span className={b('total')} aria-live="polite">
+					{loading ? t('admin_users.loading') : t('admin_users.list.total', {count: total})}
+				</span>
+				{filtered && <Button small text={t('admin_users.list.clear_filters')} onClick={clearFilters} />}
+				{filtered && total > 0 && (
+					<Button
+						small
+						theme={CommonType.PRIMARY}
+						icon={<EnvelopeSimple weight="bold" />}
+						iconFirst
+						disabled={collecting}
+						text={
+							collecting ? t('admin_users.list.collecting') : t('admin_users.list.send_email', {count: total})
+						}
+						onClick={openEmail}
+					/>
 				)}
 			</div>
 
-			{showEmailModal && (
-				<SendFilteredEmailModal
-					users={users.map((u) => ({id: u.id, username: u.username, email: u.email}))}
-					onClose={() => setShowEmailModal(false)}
-				/>
+			<div className={b('filters')}>
+				{FILTER_GROUPS.map(({group, options}) => {
+					const label = t(`admin_users.list.group_${group}`);
+					return (
+						<div key={group} className={b('filter')} role="group" aria-label={label}>
+							<span className={b('filter-label')}>{label}</span>
+							<div className={chip()}>
+								{options.map((option) => {
+									const selected = selection[group].includes(option);
+									return (
+										<button
+											key={option}
+											type="button"
+											aria-pressed={selected}
+											className={chip('option', {selected}) + ' ' + b('chip')}
+											onClick={() => toggle(group, option)}
+										>
+											{t(`admin_users.list.opt_${option}`)}
+										</button>
+									);
+								})}
+							</div>
+						</div>
+					);
+				})}
+			</div>
+
+			<div className={b('table-wrap')}>
+				<table className={b('table')}>
+					<thead>
+						<tr>
+							<th className={b('head')}>{t('admin_users.list.col_user')}</th>
+							<th className={b('head')}>{t('admin_users.list.col_tier')}</th>
+							<th className={b('head')}>{t('admin_users.list.col_logins')}</th>
+							<th className={b('head')}>{t('admin_users.list.col_devices')}</th>
+							<SortHeader label={t('admin_users.list.col_last_seen')} field="last_seen_at" sort={sort} onSort={onSort} />
+							<SortHeader label={t('admin_users.list.col_last_solve')} field="last_solve_at" sort={sort} onSort={onSort} />
+							<SortHeader label={t('admin_users.list.col_created')} field="created_at" sort={sort} onSort={onSort} />
+							<th className={b('head')}>{t('admin_users.list.col_country')}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{body ? (
+							<tr>
+								<td colSpan={8} className={b('state')}>
+									{body}
+								</td>
+							</tr>
+						) : (
+							users.map((user) => <UserRow key={user.id} user={user} now={now} />)
+						)}
+					</tbody>
+				</table>
+			</div>
+
+			{total > 0 && (
+				<div className={b('pager')}>
+					<span className={b('range')}>{t('admin_users.list.range', {from, to, total})}</span>
+					<div className={b('pager-controls')}>
+						<Button small text={t('admin_users.list.prev')} disabled={page === 0 || loading} onClick={() => setPage(page - 1)} />
+						<span className={b('page')}>{t('admin_users.list.page', {page: page + 1, pages: pageCount})}</span>
+						<Button
+							small
+							text={t('admin_users.list.next')}
+							disabled={page >= pageCount - 1 || loading}
+							onClick={() => setPage(page + 1)}
+						/>
+					</div>
+				</div>
 			)}
 		</div>
 	);

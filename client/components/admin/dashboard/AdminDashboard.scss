@@ -1,8 +1,10 @@
 @import '../../../styles/config';
 
+// Admin dashboard. Flat cards on tokens, numbers in mono, colour only where it means
+// something (a change up or down, a failed payment). Nothing moves or redraws on its own.
 .#{$namespace}-admin-dashboard {
 	width: 100%;
-	padding: 20px;
+	padding: $zt-space-5;
 
 	&__container {
 		max-width: 1400px;
@@ -10,9 +12,16 @@
 	}
 
 	&__loading {
-		text-align: center;
-		padding: 60px 20px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: $zt-space-3;
+		padding: $zt-space-8 $zt-space-5;
 		color: $zt-text-muted;
+
+		p {
+			margin: 0;
+		}
 	}
 
 	&__header {
@@ -20,84 +29,145 @@
 		align-items: center;
 		justify-content: space-between;
 		flex-wrap: wrap;
-		gap: 16px;
-		// Owns the spacing that used to live on __title, so the badge stays on the
-		// title's baseline instead of being pushed down by it.
-		margin-bottom: 24px;
+		gap: $zt-space-3;
+		margin-bottom: $zt-space-4;
 	}
 
 	&__title {
 		font-size: 2rem;
-		font-weight: 600;
+		font-weight: 800;
 		color: rgb(var(--text-color));
 		margin-bottom: 0;
 	}
 
-	&__version {
+	&__refresh {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-3;
+	}
+
+	&__refresh-time {
+		font-size: 0.85rem;
+		color: $zt-text-muted;
+	}
+
+	// Pending work: one link per kind that has something waiting.
+	&__pending {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-2;
+		margin-bottom: $zt-space-6;
+	}
+
+	&__pending-item {
 		display: inline-flex;
-		align-items: baseline;
-		gap: 10px;
-		padding: 7px 14px;
+		align-items: center;
+		gap: $zt-space-2;
+		min-height: $zt-control-h-md;
+		padding: 0 $zt-space-4 0 $zt-space-3;
+		background: $zt-card-bg;
+		border: 1px solid $zt-card-border;
+		// The warning edge says "needs action"; the text keeps the text colour.
+		border-left: 2px solid rgb(var(--warning-color));
 		border-radius: $zt-radius-md;
-		background: rgb(var(--module-color));
-		border: 1px solid rgba(var(--text-color), 0.12);
-	}
-
-	// Hierarchy here comes from size and weight only — every one of these keeps a
-	// full-strength color.
-	&__version-label {
-		font-size: 0.68rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
 		color: rgb(var(--text-color));
+		text-decoration: none;
+		transition: background-color $zt-transition;
+
+		&:hover {
+			background: $zt-control-bg;
+		}
+
+		@include zt-focus-ring;
 	}
 
-	&__version-value {
+	&__pending-icon {
+		display: flex;
+		color: $zt-text-muted;
+	}
+
+	&__pending-count {
 		font-family: $zt-font-mono;
 		font-size: 1.05rem;
 		font-weight: 700;
-		color: rgb(var(--primary-color));
 	}
 
-	&__version-build {
-		font-family: $zt-font-mono;
-		font-size: 0.75rem;
-		font-weight: 500;
-		color: rgb(var(--text-color));
+	&__pending-label {
+		font-size: 0.9rem;
+		font-weight: 600;
+	}
+
+	&__pending-none {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+		margin-bottom: $zt-space-6;
+		font-size: 0.9rem;
+		color: $zt-text-muted;
 	}
 
 	&__section {
-		margin-bottom: 32px;
+		margin-bottom: $zt-space-6;
 	}
 
 	&__section-title {
-		font-size: 0.85rem;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		color: $zt-text-muted;
-		margin-bottom: 12px;
+		@include zt-eyebrow;
+		margin: 0 0 $zt-space-3;
 	}
 
 	&__grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-		gap: 14px;
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		gap: $zt-space-3;
+
+		&--pair {
+			grid-template-columns: repeat(2, minmax(0, 220px));
+		}
+
+		&--three,
+		&--growth {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		&--four {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
 	}
 
-	&__card-link {
-		text-decoration: none;
-		color: inherit;
+	// DAU / WAU / MAU beside the 30-day line on a wide screen, the line under them below.
+	&__activity {
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		gap: $zt-space-3;
+		align-items: stretch;
+
+		@include bp-down($bp-xl) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	&__card-link,
+	&__card-button {
 		display: block;
+		color: inherit;
+		text-decoration: none;
 
 		.#{$namespace}-admin-dashboard__card {
 			cursor: pointer;
-			transition: background-color 0.15s ease;
+			transition: background-color $zt-transition;
+		}
 
-			&:hover {
-				background-color: rgba(var(--text-color), 0.05);
-			}
+		&:hover .#{$namespace}-admin-dashboard__card {
+			background-color: $zt-control-bg;
+		}
+
+		&:focus-visible {
+			outline: none;
+		}
+
+		&:focus-visible .#{$namespace}-admin-dashboard__card {
+			outline: 2px solid rgb(var(--primary-color));
+			outline-offset: 2px;
 		}
 	}
 
@@ -105,48 +175,224 @@
 		all: unset;
 		display: block;
 		width: 100%;
-		cursor: pointer;
+		box-sizing: border-box;
 		font-family: inherit;
+	}
 
-		.#{$namespace}-admin-dashboard__card {
-			transition: background-color 0.15s ease;
+	&__card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-1;
+		height: 100%;
+		box-sizing: border-box;
+		padding: $zt-space-4;
+		background: $zt-card-bg;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-lg;
+
+		// The card whose list is open below: the selectable-card mark.
+		&--expanded {
+			border-color: rgb(var(--primary-color));
+			background: rgba(var(--primary-color), 0.08);
 		}
 
-		&:hover .#{$namespace}-admin-dashboard__card {
-			background-color: rgba(var(--text-color), 0.05);
+		&--attention {
+			border-left: 2px solid rgb(var(--warning-color));
+		}
+	}
+
+	&__card-label {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+		padding-right: $zt-space-5;
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: $zt-text-muted;
+	}
+
+	&__card-icon {
+		display: flex;
+		flex-shrink: 0;
+	}
+
+	&__card-value {
+		font-family: $zt-font-mono;
+		font-size: 1.75rem;
+		font-weight: 700;
+		line-height: 1.2;
+		color: rgb(var(--text-color));
+	}
+
+	&__card-delta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: $zt-space-2;
+	}
+
+	&__delta {
+		font-family: $zt-font-mono;
+		font-size: 0.8rem;
+		font-weight: 700;
+		white-space: nowrap;
+
+		&--up {
+			color: rgb(var(--success-color));
 		}
 
-		// all: unset drops the browser ring, so the card carries the shared one.
-		&:focus-visible .#{$namespace}-admin-dashboard__card {
-			outline: 2px solid rgb(var(--primary-color));
-			outline-offset: 2px;
+		&--down {
+			color: rgb(var(--error-color));
 		}
+
+		&--flat {
+			color: $zt-text-muted;
+		}
+	}
+
+	&__card-sub {
+		font-size: 0.8rem;
+		color: $zt-text-muted;
 	}
 
 	&__card-caret {
 		position: absolute;
-		top: 12px;
-		right: 12px;
+		top: $zt-space-4;
+		right: $zt-space-4;
 		display: flex;
-		align-items: center;
 		color: $zt-text-muted;
 		pointer-events: none;
 	}
 
+	// 30-day daily active line.
+	&__spark {
+		@include zt-card($zt-space-4);
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-2;
+		min-width: 0;
+	}
+
+	&__spark-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: $zt-space-1 $zt-space-3;
+	}
+
+	&__spark-title {
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: $zt-text-muted;
+	}
+
+	&__spark-stats {
+		font-family: $zt-font-mono;
+		font-size: 0.8rem;
+		color: $zt-text-muted;
+	}
+
+	&__spark-plot {
+		position: relative;
+		flex: 1;
+		min-height: 64px;
+		cursor: crosshair;
+		border-radius: $zt-radius-sm;
+
+		@include zt-focus-ring;
+
+		svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+			min-height: 64px;
+		}
+	}
+
+	&__spark-base {
+		stroke: $zt-card-border;
+		stroke-width: 1;
+		vector-effect: non-scaling-stroke;
+	}
+
+	&__spark-line {
+		fill: none;
+		stroke: rgb(var(--primary-color));
+		stroke-width: 2;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+		vector-effect: non-scaling-stroke;
+	}
+
+	&__spark-guide {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 1px;
+		background: $zt-control-bg-active;
+		pointer-events: none;
+	}
+
+	&__spark-dot {
+		position: absolute;
+		width: 8px;
+		height: 8px;
+		margin: -4px 0 0 -4px;
+		border-radius: 50%;
+		background: rgb(var(--primary-color));
+		// A ring in the page colour keeps the dot off the line.
+		box-shadow: 0 0 0 2px rgb(var(--background-color));
+		pointer-events: none;
+	}
+
+	&__spark-tip {
+		@include zt-float;
+		position: absolute;
+		top: 0;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: $zt-space-1 $zt-space-2;
+		margin-left: $zt-space-2;
+		white-space: nowrap;
+		pointer-events: none;
+		font-size: 0.8rem;
+
+		&--left {
+			transform: translateX(-100%);
+			margin-left: -$zt-space-2;
+		}
+	}
+
+	&__spark-tip-day {
+		color: $zt-text-muted;
+	}
+
+	&__spark-tip-value {
+		font-family: $zt-font-mono;
+		font-weight: 700;
+		color: rgb(var(--text-color));
+	}
+
+	&__spark-axis {
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.75rem;
+		color: $zt-text-muted;
+	}
+
 	&__expand-panel {
-		margin-top: 14px;
-		background-color: rgba(var(--text-color), 0.03);
-		border: 1px solid rgba(var(--text-color), 0.06);
-		border-radius: $zt-radius-lg;
-		padding: 14px;
-		animation: dashboardExpand 0.2s ease;
+		@include zt-card($zt-space-3);
+		margin-top: $zt-space-3;
 	}
 
 	&__month-controls {
 		display: flex;
 		align-items: center;
-		gap: 10px;
-		margin-bottom: 12px;
+		gap: $zt-space-2;
+		margin-bottom: $zt-space-3;
 	}
 
 	&__month-label {
@@ -156,8 +402,8 @@
 	}
 
 	&__panel-summary {
-		padding: 10px 12px;
-		margin-bottom: 8px;
+		padding: $zt-space-2 $zt-space-3;
+		margin-bottom: $zt-space-2;
 		background-color: rgba(var(--primary-color), 0.08);
 		border-radius: $zt-radius-md;
 		font-size: 0.95rem;
@@ -169,7 +415,7 @@
 	// hierarchy, so it stays at full contrast.
 	&__panel-summary-note {
 		display: block;
-		margin-top: 4px;
+		margin-top: $zt-space-1;
 		font-size: 0.82rem;
 		font-weight: 500;
 		color: rgb(var(--text-color));
@@ -180,56 +426,52 @@
 		flex-direction: column;
 
 		&--online {
-			.zt-admin-dashboard__table-header,
-			.zt-admin-dashboard__table-row {
+			.#{$namespace}-admin-dashboard__table-header,
+			.#{$namespace}-admin-dashboard__table-row {
 				grid-template-columns: 2fr 1fr auto;
 			}
 		}
 	}
 
 	&__table-header {
+		@include zt-eyebrow;
 		display: grid;
 		grid-template-columns: 2fr 1fr 1fr;
-		padding: 8px 12px;
-		font-size: 0.75rem;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		color: $zt-text-muted;
-		border-bottom: 1px solid rgba(var(--text-color), 0.06);
+		gap: $zt-space-2;
+		padding: $zt-space-2 $zt-space-3;
+		border-bottom: 1px solid $zt-card-border;
 	}
 
 	&__table-row {
 		display: grid;
 		grid-template-columns: 2fr 1fr 1fr;
-		padding: 10px 12px;
-		font-size: 0.85rem;
+		gap: $zt-space-2;
+		padding: $zt-space-2 $zt-space-3;
+		font-size: 0.875rem;
 		color: rgb(var(--text-color));
 		align-items: center;
-		border-bottom: 1px solid rgba(var(--text-color), 0.04);
+		border-bottom: 1px solid $zt-card-border;
 
 		&:last-child {
 			border-bottom: none;
 		}
 
-		&:hover {
-			background-color: rgba(var(--text-color), 0.03);
-		}
-
 		&--clickable {
 			cursor: pointer;
-			transition: background-color 120ms ease;
+			transition: background-color $zt-transition;
 
 			&:hover {
-				background-color: rgba(var(--text-color), 0.06);
+				background-color: $zt-control-bg;
 			}
+
+			@include zt-focus-ring;
 		}
 	}
 
 	&__table-user {
 		display: flex;
 		align-items: center;
-		gap: 10px;
+		gap: $zt-space-2;
 		min-width: 0;
 	}
 
@@ -240,6 +482,7 @@
 	}
 
 	&__table-time {
+		font-family: $zt-font-mono;
 		font-weight: 600;
 	}
 
@@ -250,10 +493,14 @@
 
 	&__table-loading,
 	&__table-empty {
-		padding: 24px;
+		padding: $zt-space-5;
 		text-align: center;
 		color: $zt-text-muted;
 		font-size: 0.9rem;
+
+		p {
+			margin: 0 0 $zt-space-2;
+		}
 	}
 
 	// Growth report (signups / solves), opened in place from the users and solve cards.
@@ -431,105 +678,76 @@
 		margin: 0 0 $zt-space-2;
 	}
 
-	@keyframes dashboardExpand {
-		from { opacity: 0; transform: translateY(-6px); }
-		to { opacity: 1; transform: translateY(0); }
-	}
-
-	&__card {
+	&__version {
 		display: flex;
-		align-items: center;
-		gap: 14px;
-		padding: 18px 20px;
-		background-color: rgba(var(--text-color), 0.03);
-		border: 1px solid rgba(var(--text-color), 0.06);
-		border-radius: $zt-radius-lg;
-		position: relative;
-		min-height: 92px;
-		box-sizing: border-box;
-
-		&--highlight {
-			background-color: rgba(var(--primary-color), 0.08);
-			border-color: rgba(var(--primary-color), 0.25);
-		}
-	}
-
-	&__card-icon {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 44px;
-		height: 44px;
-		flex-shrink: 0;
-		border-radius: $zt-radius-md;
-		background-color: rgba(var(--text-color), 0.06);
-		color: rgb(var(--text-color));
-	}
-
-	&__card-body {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-		min-width: 0;
-	}
-
-	&__card-label {
-		font-size: 0.8rem;
+		flex-wrap: wrap;
+		gap: $zt-space-2;
+		padding-top: $zt-space-4;
+		border-top: 1px solid $zt-card-border;
+		font-size: 0.75rem;
 		color: $zt-text-muted;
-		font-weight: 500;
 	}
 
-	&__card-value {
-		font-size: 1.6rem;
-		font-weight: 700;
-		color: rgb(var(--text-color));
-		line-height: 1.2;
+	&__version-value {
+		font-family: $zt-font-mono;
 	}
 
-	&__card-sub {
-		font-size: 0.7rem;
-		color: $zt-text-muted;
-		margin-top: 2px;
-	}
-
-	@media (max-width: 750px) {
-		padding: 12px;
-
-		&__header {
-			gap: 10px;
-			margin-bottom: 18px;
-		}
+	@include bp-down($bp-md) {
+		padding: $zt-space-3;
 
 		&__title {
 			font-size: 1.5rem;
 		}
 
-		&__version {
-			padding: 5px 10px;
-			gap: 8px;
+		&__pending,
+		&__pending-none {
+			margin-bottom: $zt-space-5;
 		}
 
-		&__version-value {
-			font-size: 0.95rem;
+		&__section {
+			margin-bottom: $zt-space-5;
 		}
 
 		&__grid {
-			grid-template-columns: repeat(2, 1fr);
-			gap: 10px;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: $zt-space-2;
+
+			&--three {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+		}
+
+		&__grid--growth,
+		&__grid--four {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		&__activity {
+			gap: $zt-space-2;
 		}
 
 		&__card {
-			padding: 14px;
-			gap: 10px;
+			padding: $zt-space-3;
 		}
 
-		&__card-icon {
-			width: 36px;
-			height: 36px;
+		&__card-caret {
+			top: $zt-space-3;
+			right: $zt-space-3;
 		}
 
 		&__card-value {
-			font-size: 1.3rem;
+			font-size: 1.35rem;
+		}
+	}
+
+	// Three activity cards side by side get too narrow for a delta line on a small phone.
+	@include bp-down($bp-xs) {
+		&__grid--three {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		&__card-label {
+			font-size: 0.8rem;
 		}
 	}
 }

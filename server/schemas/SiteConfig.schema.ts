@@ -41,28 +41,6 @@ export class FeatureOverrideEntryInput {
 	@Field(() => [FeatureOverrideUserInput], {nullable: true})
 	users?: FeatureOverrideUserInput[];
 }
-import {PublicUserAccount} from './UserAccount.schema';
-
-@ObjectType()
-export class OnlineStats {
-	@Field(() => Int)
-	totalSockets: number;
-
-	@Field(() => Int)
-	uniqueUsers: number;
-
-	@Field(() => Int)
-	anonymous: number;
-}
-
-@ObjectType()
-export class OnlineUser {
-	@Field(() => PublicUserAccount)
-	user: PublicUserAccount;
-
-	@Field(() => Int)
-	tabCount: number;
-}
 
 @ObjectType()
 export class SiteConfig {
@@ -273,11 +251,26 @@ export class WcaStats {
 	bothConnected: number;
 }
 
+/** One Istanbul calendar day of a dashboard series. */
+@ObjectType()
+export class AdminDailyCount {
+	/** YYYY-MM-DD on the Istanbul calendar. */
+	@Field(() => String)
+	day: string;
+
+	@Field(() => Int)
+	count: number;
+}
+
 @ObjectType()
 export class AdminDashboardStats {
 	@Field(() => Int)
 	total_users: number;
 
+	/**
+	 * Members with at least one activity heartbeat in the running day, week (from Monday)
+	 * and month, Istanbul calendar. The same source as the lists the cards open.
+	 */
 	@Field(() => Int)
 	dau: number;
 
@@ -287,6 +280,20 @@ export class AdminDashboardStats {
 	@Field(() => Int)
 	mau: number;
 
+	/** The same counts for the previous period up to the same point (see dashboard_windows.ts). */
+	@Field(() => Int)
+	dau_prev: number;
+
+	@Field(() => Int)
+	wau_prev: number;
+
+	@Field(() => Int)
+	mau_prev: number;
+
+	/** Daily active members for the last 30 Istanbul days, oldest first, today last. */
+	@Field(() => [AdminDailyCount])
+	dau_series: AdminDailyCount[];
+
 	@Field(() => Int)
 	signups_today: number;
 
@@ -294,10 +301,22 @@ export class AdminDashboardStats {
 	signups_week: number;
 
 	@Field(() => Int)
+	signups_today_prev: number;
+
+	@Field(() => Int)
+	signups_week_prev: number;
+
+	@Field(() => Int)
 	solves_today: number;
 
 	@Field(() => Int)
 	solves_week: number;
+
+	@Field(() => Int)
+	solves_today_prev: number;
+
+	@Field(() => Int)
+	solves_week_prev: number;
 
 	@Field(() => Int)
 	solves_total: number;
@@ -309,14 +328,34 @@ export class AdminDashboardStats {
 	@Field(() => Int)
 	pro_paid_count: number;
 
+	/** Pro or Premium whose end date falls within the next 7 days (the Pro list's "ends soon"). */
+	@Field(() => Int)
+	pro_expiring_count: number;
+
+	/** Store Pro the store reports a failed payment for (classifyMembership's billing_issue). */
+	@Field(() => Int)
+	pro_billing_issue_count: number;
+
 	@Field(() => Int)
 	pending_reports_count: number;
 
 	@Field(() => Int)
 	pending_support_tickets_count: number;
 
+	/** Open direct-message reports. */
+	@Field(() => Int)
+	pending_message_reports_count: number;
+
+	/**
+	 * Signed-in members online at load time. The dashboard shows the live socket list's
+	 * length instead; kept for older bundles.
+	 */
 	@Field(() => Int)
 	online_users: number;
+
+	/** Sockets with no signed-in member at load time. */
+	@Field(() => Int)
+	online_anonymous: number;
 
 	@Field(() => Int)
 	wca_connected: number;

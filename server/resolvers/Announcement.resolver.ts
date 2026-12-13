@@ -14,6 +14,7 @@ import { Role } from '../middlewares/auth';
 import { sendPushToAll, sendPushToAllLocalized, sendPushToPlatforms } from '../services/push';
 import { translateAnnouncement } from '../util/gemini';
 import { SUPPORTED_LANGUAGES, matchSupportedLanguage } from '../../shared/i18n_language';
+import { changedFields, recordAdminAction } from '../services/admin_audit';
 
 const ANNOUNCEMENT_CATEGORIES = ['FEATURE', 'BUGFIX', 'IMPORTANT', 'INFO'];
 const MAX_ANNOUNCEMENT_TITLE_LENGTH = 200;
@@ -298,6 +299,13 @@ export class AnnouncementResolver {
 					});
 			}
 
+			await recordAdminAction({
+				actorId: context.user.id,
+				action: 'announcement_create',
+				targetLabel: announcement.title,
+				details: { announcement_id: announcement.id, draft: !!input.isDraft, push: !!input.sendNotification && !input.isDraft },
+			});
+
 			return {
 				...announcement,
 				category: announcement.category as string,
@@ -363,6 +371,14 @@ export class AnnouncementResolver {
 					_count: { select: { views: true } }
 				}
 			});
+			// Field names only: the texts can be long and the announcement itself holds them.
+			const changed = Object.keys(changedFields(existing, updateData));
+			await recordAdminAction({
+				actorId: context.user.id,
+				action: 'announcement_update',
+				targetLabel: announcement.title,
+				details: { announcement_id: id, changed: changed.join(', ') || null, published: !!updateData.publishedAt },
+			});
 
 			return {
 				...announcement,
@@ -416,7 +432,13 @@ export class AnnouncementResolver {
 		@Ctx() context: GraphQLContext
 	): Promise<boolean> {
 		try {
-			await context.prisma.announcement.delete({ where: { id } });
+			const deleted = await context.prisma.announcement.delete({ where: { id } });
+			await recordAdminAction({
+				actorId: context.user.id,
+				action: 'announcement_delete',
+				targetLabel: deleted.title,
+				details: { announcement_id: id },
+			});
 			return true;
 		} catch (error) {
 			throw new GraphQLError(ErrorCode.INTERNAL_SERVER_ERROR, 'Failed to delete announcement');

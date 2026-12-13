@@ -3,31 +3,91 @@ import './Admin.scss';
 import block from '../../styles/bem';
 import PageTitle from '../common/page_title/PageTitle';
 import {Link} from 'react-router-dom';
-import {SquaresFour, CaretDown, CaretRight} from 'phosphor-react';
+import {
+	SquaresFour,
+	ChartLineUp,
+	Users,
+	CrownSimple,
+	CalendarCheck,
+	Flag,
+	Image,
+	ListNumbers,
+	Sword,
+	Megaphone,
+	EnvelopeSimple,
+	Ticket,
+	GearSix,
+	Wrench,
+	Cube,
+	Magnet,
+	ClockCounterClockwise,
+	CaretDown,
+	IconProps,
+} from 'phosphor-react';
 import {useTranslation} from 'react-i18next';
 import {useMe} from '../../util/hooks/useMe';
 
 const b = block('admin');
 
-const PANO_TAB = {id: 'dashboard', link: '/admin/dashboard', labelKey: 'admin_nav.dashboard'};
+interface NavItem {
+	id: string;
+	link: string;
+	labelKey: string;
+	Icon: React.ComponentType<IconProps>;
+}
 
-const SECONDARY_TABS = [
-	{id: 'reports', link: '/admin/reports', labelKey: 'admin_nav.reports'},
-	{id: 'users', link: '/admin/users', labelKey: 'admin_nav.users'},
-	{id: 'pro-users', link: '/admin/pro-users', labelKey: 'admin_nav.pro_users'},
-	{id: 'pro-grants', link: '/admin/pro-grants', labelKey: 'admin_nav.pro_grants'},
-	{id: 'regular-solvers', link: '/admin/regular-solvers', labelKey: 'admin_nav.regular_solvers'},
-	{id: 'announcements', link: '/admin/announcements', labelKey: 'admin_nav.announcements'},
-	{id: 'email', link: '/admin/email', labelKey: 'admin_nav.email'},
-	{id: 'algorithms', link: '/admin/algorithms', labelKey: 'admin_nav.algorithms'},
-	{id: 'promo-codes', link: '/admin/promo-codes', labelKey: 'admin_nav.promo'},
-	{id: 'media', link: '/admin/media', labelKey: 'admin_nav.media'},
-	{id: 'site-config', link: '/admin/site-config', labelKey: 'admin_nav.site_config'},
-	{id: 'smart-telemetry', link: '/admin/smart-telemetry', labelKey: 'admin_nav.smart_telemetry'},
-	{id: 'magnet-telemetry', link: '/admin/magnet-telemetry', labelKey: 'admin_nav.magnet_telemetry'},
-	{id: 'online-battle', link: '/admin/online-battle', labelKey: 'admin_nav.online_battle'},
-	{id: 'qr-test', link: '/admin/qr-test', labelKey: 'admin_nav.qr_test'},
+interface NavGroup {
+	/** Null for the dashboard, which stands above the groups. */
+	labelKey: string | null;
+	items: NavItem[];
+}
+
+const NAV_GROUPS: NavGroup[] = [
+	{
+		labelKey: null,
+		items: [
+			{id: 'dashboard', link: '/admin/dashboard', labelKey: 'admin_nav.dashboard', Icon: SquaresFour},
+			{id: 'analytics', link: '/admin/analytics', labelKey: 'admin_nav.analytics', Icon: ChartLineUp},
+		],
+	},
+	{
+		labelKey: 'admin_nav.group_members',
+		items: [
+			{id: 'users', link: '/admin/users', labelKey: 'admin_nav.users', Icon: Users},
+			{id: 'pro-users', link: '/admin/pro-users', labelKey: 'admin_nav.pro_users', Icon: CrownSimple},
+			{id: 'regular-solvers', link: '/admin/regular-solvers', labelKey: 'admin_nav.regular_solvers', Icon: CalendarCheck},
+		],
+	},
+	{
+		labelKey: 'admin_nav.group_moderation',
+		items: [
+			{id: 'reports', link: '/admin/reports', labelKey: 'admin_nav.reports', Icon: Flag},
+			{id: 'media', link: '/admin/media', labelKey: 'admin_nav.media', Icon: Image},
+			{id: 'algorithms', link: '/admin/algorithms', labelKey: 'admin_nav.algorithms', Icon: ListNumbers},
+			{id: 'online-battle', link: '/admin/online-battle', labelKey: 'admin_nav.online_battle', Icon: Sword},
+		],
+	},
+	{
+		labelKey: 'admin_nav.group_outreach',
+		items: [
+			{id: 'announcements', link: '/admin/announcements', labelKey: 'admin_nav.announcements', Icon: Megaphone},
+			{id: 'email', link: '/admin/email', labelKey: 'admin_nav.email', Icon: EnvelopeSimple},
+			{id: 'promo-codes', link: '/admin/promo-codes', labelKey: 'admin_nav.promo', Icon: Ticket},
+		],
+	},
+	{
+		labelKey: 'admin_nav.group_site',
+		items: [
+			{id: 'site-config', link: '/admin/site-config', labelKey: 'admin_nav.site_config', Icon: GearSix},
+			{id: 'tools', link: '/admin/tools', labelKey: 'admin_nav.tools', Icon: Wrench},
+			{id: 'smart-telemetry', link: '/admin/smart-telemetry', labelKey: 'admin_nav.smart_telemetry', Icon: Cube},
+			{id: 'magnet-telemetry', link: '/admin/magnet-telemetry', labelKey: 'admin_nav.magnet_telemetry', Icon: Magnet},
+			{id: 'audit-log', link: '/admin/audit-log', labelKey: 'admin_nav.audit_log', Icon: ClockCounterClockwise},
+		],
+	},
 ];
+
+const ALL_ITEMS = NAV_GROUPS.flatMap((group) => group.items);
 
 interface Props {
 	path: string;
@@ -36,6 +96,7 @@ interface Props {
 
 export default function Admin(props: Props) {
 	const {path, children} = props;
+	// /admin/users/<id> belongs to Users.
 	const page = path.split('/')[2];
 	const me = useMe();
 	const {t} = useTranslation();
@@ -66,60 +127,48 @@ export default function Admin(props: Props) {
 		return null;
 	}
 
-	const isPanoActive = page === PANO_TAB.id;
-	const activeSecondary = SECONDARY_TABS.find((tab) => tab.id === page);
-	const triggerLabel = activeSecondary ? t(activeSecondary.labelKey) : t('admin_nav.other_pages');
+	const active = ALL_ITEMS.find((item) => item.id === page) ?? ALL_ITEMS[0];
+
+	// One list, two shapes: the desktop rail and the phone dropdown panel.
+	function renderGroups(onPick?: () => void) {
+		return NAV_GROUPS.map((group, index) => (
+			<div key={group.labelKey ?? index} className={b('group')}>
+				{group.labelKey && <div className={b('group-label')}>{t(group.labelKey)}</div>}
+				{group.items.map(({id, link, labelKey, Icon}) => (
+					<Link key={id} to={link} className={b('item', {active: id === active.id})} onClick={onPick}>
+						<Icon size={18} weight={id === active.id ? 'fill' : 'regular'} className={b('item-icon')} />
+						<span className={b('item-label')}>{t(labelKey)}</span>
+					</Link>
+				))}
+			</div>
+		));
+	}
+
+	const ActiveIcon = active.Icon;
 
 	return (
 		<div className={b()}>
 			<PageTitle pageName="Admin">
-				<div className={b('nav-grid')}>
-					<Link
-						to={PANO_TAB.link}
-						className={b('pano-card', {active: isPanoActive})}
+				<div className={b('dropdown')} ref={dropdownRef}>
+					<button
+						type="button"
+						className={b('dropdown-trigger', {open})}
+						aria-expanded={open}
+						onClick={() => setOpen((v) => !v)}
 					>
-						<div className={b('pano-icon')}>
-							<SquaresFour size={24} weight="bold" />
-						</div>
-						<div className={b('pano-label')}>{t(PANO_TAB.labelKey)}</div>
-					</Link>
-
-					<div className={b('dropdown')} ref={dropdownRef}>
-						<button
-							type="button"
-							className={b('dropdown-trigger', {open, has_active: !!activeSecondary})}
-							onClick={() => setOpen((v) => !v)}
-						>
-							<span className={b('dropdown-trigger-label')}>{triggerLabel}</span>
-							<CaretDown
-								size={16}
-								weight="bold"
-								className={b('dropdown-trigger-caret', {open})}
-							/>
-						</button>
-
-						{open && (
-							<div className={b('dropdown-panel')}>
-								{SECONDARY_TABS.map((tab) => {
-									const active = page === tab.id;
-									return (
-										<Link
-											key={tab.id}
-											to={tab.link}
-											className={b('dropdown-item', {active})}
-											onClick={() => setOpen(false)}
-										>
-											<span className={b('dropdown-item-label')}>{t(tab.labelKey)}</span>
-											<CaretRight size={14} weight="bold" className={b('dropdown-item-caret')} />
-										</Link>
-									);
-								})}
-							</div>
-						)}
-					</div>
+						<ActiveIcon size={18} weight="fill" />
+						<span className={b('dropdown-trigger-label')}>{t(active.labelKey)}</span>
+						<CaretDown size={16} weight="bold" className={b('dropdown-trigger-caret', {open})} />
+					</button>
+					{open && <div className={b('dropdown-panel')}>{renderGroups(() => setOpen(false))}</div>}
 				</div>
 			</PageTitle>
-			{children}
+			<div className={b('layout')}>
+				<nav className={b('rail')} aria-label="Admin">
+					{renderGroups()}
+				</nav>
+				<div className={b('content')}>{children}</div>
+			</div>
 		</div>
 	);
 }

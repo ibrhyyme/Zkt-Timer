@@ -1,56 +1,104 @@
 @import '../../../../styles/config';
 
 .#{$namespace}-manage-user-summary {
+	display: flex;
+	flex-direction: column;
+	gap: $zt-space-5;
+	min-width: 0;
+
 	&__section {
-		padding: 10px;
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-2;
+		min-width: 0;
+
+		h3 {
+			@include zt-eyebrow;
+			margin: 0;
+		}
 	}
 
 	&__pills {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 8px;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: $zt-space-2;
+
+		@include bp-down($bp-sm) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 
 	&__pill {
-		padding: 10px 12px;
-		background-color: rgb(var(--button-color));
-		border: 1px solid rgba(var(--text-color), 0.08);
-		border-radius: 12px;
+		padding: $zt-space-2 $zt-space-3;
+		background: $zt-card-bg;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-md;
 		display: flex;
 		flex-direction: column;
-		gap: 4px;
-	}
-
-	&__solve-cubetype {
-		> span {
-			color: rgb(var(--text-color));
-			opacity: 0.8;
-			font-size: 1.1rem;
-			margin: 5px 0 10px;
-			font-style: italic;
-		}
-
-		&:not(:last-child) {
-			margin-bottom: 15px;
-		}
+		gap: $zt-space-1;
 	}
 
 	&__pill-title {
-		font-size: 0.7rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: rgba(var(--text-color), 0.6);
+		@include zt-eyebrow;
+		font-size: 0.6875rem;
 	}
 
 	&__pill-value {
 		font-size: 1rem;
 		font-weight: 700;
 		color: rgb(var(--text-color));
-		font-family: 'SF Mono', 'Roboto Mono', monospace;
+		font-family: $zt-font-mono;
 		font-variant-numeric: tabular-nums;
 	}
 
-	> *:not(:last-child) {
-		border-bottom: 2px solid rgb(var(--theme-module-opposite), 0.2);
+	&__empty {
+		color: $zt-text-muted;
+		font-size: 0.875rem;
+	}
+
+	// Six columns do not fit a phone: the table scrolls sideways inside its own box.
+	&__table-wrap {
+		overflow-x: auto;
+	}
+
+	&__table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.875rem;
+
+		th,
+		td {
+			padding: $zt-space-2 $zt-space-3;
+			border-bottom: 1px solid $zt-card-border;
+			white-space: nowrap;
+		}
+
+		thead th {
+			@include zt-eyebrow;
+			font-size: 0.6875rem;
+			text-align: right;
+		}
+
+		tbody th {
+			text-align: left;
+			font-weight: 600;
+			color: rgb(var(--text-color));
+		}
+
+		td {
+			text-align: right;
+			font-family: $zt-font-mono;
+			font-variant-numeric: tabular-nums;
+			color: rgb(var(--text-color));
+		}
+
+		th:first-child {
+			padding-left: 0;
+		}
+
+		td:last-child,
+		thead th:last-child {
+			padding-right: 0;
+		}
 	}
 }

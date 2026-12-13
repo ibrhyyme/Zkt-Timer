@@ -18,9 +18,7 @@ import {
 	Gif,
 	UserCircle,
 } from 'phosphor-react';
-import {useDispatch} from 'react-redux';
-import {openModal} from '../../actions/general';
-import ManageUser from '../admin/manage_user/ManageUser';
+import {openManageUser} from '../admin/manage_user/manage_user_util';
 import Header from '../layout/header/Header';
 import MobileNav from '../layout/nav/mobile_nav/MobileNav';
 import AvatarImage from '../common/avatar/avatar_image/AvatarImage';
@@ -207,7 +205,6 @@ function QuotedMessage({quote, mine}: {quote: any; mine: boolean}) {
 function MessagesPage() {
 	const {t} = useTranslation();
 	const me = useMe();
-	const dispatch = useDispatch();
 	const inbox = useInbox();
 	const requestCount = inbox.request_count;
 	const unreadTotal = inbox.unread_total;
@@ -1630,7 +1627,7 @@ function MessagesPage() {
 							<button
 								type="button"
 								className={b('who', {button: true})}
-								onClick={() => dispatch(openModal(<ManageUser userId={threadOther.id} />, {width: 1100}))}
+								onClick={() => openManageUser(history, threadOther.id)}
 							>
 								{who}
 							</button>

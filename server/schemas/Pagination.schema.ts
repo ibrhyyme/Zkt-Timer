@@ -55,8 +55,25 @@ export class AdminUserFiltersInput {
 	@Field(() => Boolean, {nullable: true})
 	banned?: boolean;
 
+	/** Device group: WEB / ANDROID / IOS, any of them (OR). */
 	@Field(() => [String], {nullable: true})
 	platforms?: string[];
+
+	/** Sign-in group: google / apple / wca / zkt, any of them (OR). */
+	@Field(() => [String], {nullable: true})
+	logins?: string[];
+
+	/** Membership group: basic / pro / premium, any of them (OR). */
+	@Field(() => [String], {nullable: true})
+	tiers?: string[];
+
+	/** Status group: email_verified / verified / banned, any of them (OR). */
+	@Field(() => [String], {nullable: true})
+	statuses?: string[];
+
+	/** Role group: admin / mod, any of them (OR). */
+	@Field(() => [String], {nullable: true})
+	roles?: string[];
 
 	@Field(() => Boolean, {nullable: true})
 	has_wca?: boolean;
@@ -70,6 +87,7 @@ export class AdminUserFiltersInput {
 export enum AdminUserSortField {
 	created_at = 'created_at',
 	last_seen_at = 'last_seen_at',
+	last_solve_at = 'last_solve_at',
 }
 
 registerEnumType(AdminUserSortField, {name: 'AdminUserSortField'});

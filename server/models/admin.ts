@@ -4,6 +4,7 @@ import {
 	UserAccountSummary,
 } from '../schemas/UserAccount.schema';
 import {getPrisma} from '../database';
+import {publicUserInclude} from './user_account';
 
 
 export async function getUserAccountForAdmin(userId: string): Promise<UserAccountForAdmin> {
@@ -18,6 +19,8 @@ export async function getUserAccountForAdmin(userId: string): Promise<UserAccoun
 		},
 		include: {
 			integrations: true,
+			// Provider and date only: the row also holds the linked email and Apple tokens.
+			social_identities: {select: {provider: true, created_at: true}},
 			badges: {
 				include: {
 					badge_type: true,
@@ -28,15 +31,18 @@ export async function getUserAccountForAdmin(userId: string): Promise<UserAccoun
 					pfp_image: true,
 				},
 			},
+			// Who filed the report and who set the ban: the admin user page names them.
 			reports_for: {
 				orderBy: {
 					created_at: 'desc',
 				},
+				include: {created_by: publicUserInclude},
 			},
 			bans: {
 				orderBy: {
 					created_at: 'desc',
 				},
+				include: {created_by: publicUserInclude},
 			},
 			settings: true,
 		},

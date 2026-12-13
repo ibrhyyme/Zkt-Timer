@@ -2,7 +2,7 @@ import React from 'react';
 import './UserActions.scss';
 import {gql} from '@apollo/client';
 import {gqlMutate, gqlQuery} from '../../../api';
-import {closeModal, openModal} from '../../../../actions/general';
+import {openModal} from '../../../../actions/general';
 import {openDirectMessage} from '../../../../util/chat-bubbles';
 import BanUser from '../ban_user/BanUser';
 import SetProModal from '../set_pro/SetProModal';
@@ -11,42 +11,29 @@ import Button from '../../../common/button/Button';
 import {toastSuccess} from '../../../../util/toast';
 import {useDispatch} from 'react-redux';
 import {useHistory} from 'react-router-dom';
-import {UserAccountForAdmin} from '../../../../../server/schemas/UserAccount.schema';
 import {useTranslation} from 'react-i18next';
 import SendPushModal from '../send_push/SendPushModal';
 import fileDownload from 'js-file-download';
+import {ManagedUser} from '../manage_user_query';
 
 const b = block('manage-user-actions');
 
 interface Props {
-	user: UserAccountForAdmin;
-	updateUser: () => void;
+	user: ManagedUser;
+	/** Refetch the page after a change. */
+	onChanged: () => void;
 }
 
+/**
+ * The actions an admin reaches for every day (write, give or take Pro, push) on the
+ * first row; the rare ones (verify, competition manager, data export) on a quieter
+ * second row. Ban and delete live apart, at the bottom of the page (UserDangerZone).
+ */
 export default function UserActions(props: Props) {
+	const {user, onChanged} = props;
 	const dispatch = useDispatch();
 	const history = useHistory();
 	const {t} = useTranslation('translation', {keyPrefix: 'admin_users.manage_user'});
-
-	const {user, updateUser} = props;
-	const banned = user.banned_forever || user.banned_until;
-
-	async function unbanUser() {
-		const query = gql`
-			mutation Mutate($userId: String) {
-				unbanUserAccount(userId: $userId) {
-					id
-				}
-			}
-		`;
-
-		await gqlMutate(query, {
-			userId: user.id,
-		});
-
-		updateUser();
-		toastSuccess(t('user_unbanned'));
-	}
 
 	async function toggleVerifyUser() {
 		const query = gql`
@@ -63,7 +50,7 @@ export default function UserActions(props: Props) {
 			verified: !user.verified,
 		});
 
-		updateUser();
+		onChanged();
 		toastSuccess(user.verified ? t('user_unverified') : t('user_verified'));
 	}
 
@@ -84,13 +71,12 @@ export default function UserActions(props: Props) {
 			isMod: !user.mod,
 		});
 
-		updateUser();
+		onChanged();
 		toastSuccess(user.mod ? t('mod_removed') : t('mod_granted'));
 	}
 
 	function toggleProStatus() {
 		if (user.is_pro) {
-			// Remove Pro
 			const query = gql`
 				mutation Mutate($userId: String, $isPro: Boolean) {
 					setProStatus(userId: $userId, isPro: $isPro) {
@@ -101,12 +87,11 @@ export default function UserActions(props: Props) {
 				}
 			`;
 			gqlMutate(query, {userId: user.id, isPro: false}).then(() => {
-				updateUser();
+				onChanged();
 				toastSuccess(t('pro_removed', {username: user.username}));
 			});
 		} else {
-			// Open duration modal
-			dispatch(openModal(<SetProModal user={user} type="pro" />, {onComplete: updateUser}));
+			dispatch(openModal(<SetProModal user={user} type="pro" />, {onComplete: onChanged}));
 		}
 	}
 
@@ -122,33 +107,12 @@ export default function UserActions(props: Props) {
 				}
 			`;
 			gqlMutate(query, {userId: user.id, isPremium: false}).then(() => {
-				updateUser();
+				onChanged();
 				toastSuccess(t('premium_removed', {username: user.username}));
 			});
 		} else {
-			dispatch(openModal(<SetProModal user={user} type="premium" />, {onComplete: updateUser}));
+			dispatch(openModal(<SetProModal user={user} type="premium" />, {onComplete: onChanged}));
 		}
-	}
-
-	async function deleteUser() {
-		if (!window.confirm(t('delete_confirm', {username: user.username}))) {
-			return;
-		}
-
-		const query = gql`
-			mutation Mutate($userId: String!) {
-				adminDeleteUserAccount(userId: $userId) {
-					id
-				}
-			}
-		`;
-
-		await gqlMutate(query, {
-			userId: user.id,
-		});
-
-		toastSuccess(t('user_deleted'));
-		updateUser();
 	}
 
 	async function exportUserData() {
@@ -163,85 +127,122 @@ export default function UserActions(props: Props) {
 		toastSuccess(t('user_data_exported'));
 	}
 
+	return (
+		<div className={b()}>
+			<div className={b('row')}>
+				<Button text={t('send_message')} primary onClick={() => openDirectMessage(history, user)} />
+				<Button
+					text={user.is_pro ? t('remove_pro') : t('make_pro')}
+					warning={user.is_pro}
+					onClick={toggleProStatus}
+				/>
+				<Button
+					text={user.is_premium ? t('remove_premium') : t('make_premium')}
+					warning={user.is_premium}
+					onClick={togglePremiumStatus}
+				/>
+				<Button
+					text={t('send_push')}
+					onClick={() =>
+						dispatch(
+							openModal(<SendPushModal userId={user.id} username={user.username} />, {
+								title: t('send_push'),
+								width: 400,
+							})
+						)
+					}
+				/>
+			</div>
+			<div className={b('row', {rare: true})}>
+				<Button
+					small
+					text={user.verified ? t('unverify_user') : t('verify_user')}
+					warning={user.verified}
+					onClick={toggleVerifyUser}
+				/>
+				<Button
+					small
+					text={user.mod ? t('remove_mod') : t('make_mod')}
+					warning={user.mod}
+					onClick={toggleModStatus}
+				/>
+				<Button small text={t('export_user_data')} onClick={exportUserData} />
+			</div>
+		</div>
+	);
+}
+
+interface DangerProps extends Props {
+	/** The account is gone: leave the page. */
+	onDeleted: () => void;
+}
+
+/** Ban and delete, apart from everything else and each behind its own confirmation. */
+export function UserDangerZone(props: DangerProps) {
+	const {user, onChanged, onDeleted} = props;
+	const dispatch = useDispatch();
+	const {t} = useTranslation('translation', {keyPrefix: 'admin_users.manage_user'});
+	const banned = user.banned_forever || user.banned_until;
+
+	async function unbanUser() {
+		const query = gql`
+			mutation Mutate($userId: String) {
+				unbanUserAccount(userId: $userId) {
+					id
+				}
+			}
+		`;
+
+		await gqlMutate(query, {
+			userId: user.id,
+		});
+
+		onChanged();
+		toastSuccess(t('user_unbanned'));
+	}
+
+	async function deleteUser() {
+		const query = gql`
+			mutation Mutate($userId: String!) {
+				adminDeleteUserAccount(userId: $userId) {
+					id
+				}
+			}
+		`;
+
+		await gqlMutate(query, {
+			userId: user.id,
+		});
+
+		toastSuccess(t('user_deleted'));
+		onDeleted();
+	}
+
 	function toggleBan() {
 		if (banned) {
 			unbanUser();
 		} else {
-			dispatch(
-				openModal(<BanUser user={user} />, {
-					onComplete: updateUser,
-				})
-			);
+			// The ban form (reason, length, delete published solves) is the confirmation.
+			dispatch(openModal(<BanUser user={user} />, {onComplete: onChanged}));
 		}
 	}
 
-	// Grouped, not one long wrapping row. Three kinds of action live here and
-	// they were interleaved: granting a role sat between banning and deleting,
-	// so the destructive buttons had no visual weight of their own.
 	return (
-		<div className={b()}>
-			<div className={b('group')}>
-				<span className={b('group-label')}>{t('group_roles')}</span>
-				<div className={b('grid')}>
-					<Button
-						text={user.verified ? t('unverify_user') : t('verify_user')}
-						primary={!user.verified}
-						warning={user.verified}
-						onClick={toggleVerifyUser}
-					/>
-					<Button
-						text={user.mod ? t('remove_mod') : t('make_mod')}
-						primary={!user.mod}
-						warning={user.mod}
-						onClick={toggleModStatus}
-					/>
-					<Button
-						text={user.is_pro ? t('remove_pro') : t('make_pro')}
-						primary={!user.is_pro}
-						warning={user.is_pro}
-						onClick={toggleProStatus}
-					/>
-					<Button
-						text={user.is_premium ? t('remove_premium') : t('make_premium')}
-						primary={!user.is_premium}
-						warning={user.is_premium}
-						onClick={togglePremiumStatus}
-					/>
-				</div>
+		<section className={b('danger')}>
+			<h3 className={b('danger-title')}>{t('group_danger')}</h3>
+			<div className={b('row')}>
+				<Button text={banned ? t('unban_user') : t('ban_user')} onClick={toggleBan} danger={!banned} />
+				<Button
+					text={t('delete_user')}
+					danger
+					confirmModalProps={{
+						title: t('delete_user'),
+						description: t('delete_confirm', {username: user.username}),
+						triggerAction: deleteUser,
+						buttonText: t('delete_user'),
+					}}
+				/>
 			</div>
-
-			<div className={b('group')}>
-				<span className={b('group-label')}>{t('group_tools')}</span>
-				<div className={b('grid')}>
-					<Button
-						text={t('send_message')}
-						primary
-						onClick={() => {
-							dispatch(closeModal());
-							openDirectMessage(history, user);
-						}}
-					/>
-					<Button
-						text={t('send_push')}
-						primary
-						onClick={() => dispatch(openModal(
-							<SendPushModal userId={user.id} username={user.username} />,
-							{title: t('send_push'), width: 400}
-						))}
-					/>
-					<Button text={t('export_user_data')} onClick={exportUserData} />
-				</div>
-			</div>
-
-			{/* Ban and delete last, under their own heading: they are the two that
-			    cannot be undone with the button next to them. */}
-			<div className={b('group', {danger: true})}>
-				<span className={b('group-label')}>{t('group_danger')}</span>
-				<div className={b('grid')}>
-					<Button text={banned ? t('unban_user') : t('ban_user')} onClick={toggleBan} danger />
-					<Button text={t('delete_user')} danger onClick={deleteUser} />
-				</div>
-			</div>
-		</div>
+		</section>
 	);
 }

@@ -11,6 +11,7 @@ import {notifyAdminsOfSupportTicket, notifyAdminsOfTicketReply, notifyUserOfTick
 import {createRedisKey, getValueFromRedis, setKeyInRedis, RedisNamespace} from '../services/redis';
 import {logger} from '../services/logger';
 import {uploadSupportTicketAttachment} from '../models/support_ticket_attachment';
+import {recordAdminAction} from '../services/admin_audit';
 
 const MAX_ATTACHMENTS_PER_MESSAGE = 1;
 // Ceiling per conversation so a single ticket cannot be used as free file storage.
@@ -411,6 +412,15 @@ export class SupportTicketResolver {
 			data: {resolved_at: new Date()},
 			include: {created_by: publicUserInclude},
 		});
+		// An owner closing their own ticket is not an admin action.
+		if (isAdmin && ticket.created_by_id !== user.id) {
+			await recordAdminAction({
+				actorId: user.id,
+				action: 'support_ticket_resolve',
+				targetUserId: ticket.created_by_id,
+				details: {ticket_id: id, subject: ticket.subject},
+			});
+		}
 
 		return updated as any;
 	}
