@@ -267,7 +267,7 @@ export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlug
 		...sitemapLaunchExclusions(onlineBattleLaunched),
 	];
 
-	// "/" and "/welcome" are one page (localizedPath), listed once.
+	// "/" and "/timer" are one page (localizedPath), listed once.
 	const listedPaths = new Set<string>();
 
 	for (let i = 0; i < routes.length; i += 1) {

@@ -1,12 +1,16 @@
 import React, { useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useMe } from '../../../util/hooks/useMe';
+import { isNative } from '../../../util/platform';
 
 export default function RootRedirect() {
 	const history = useHistory();
 	const me = useMe();
 
 	useEffect(() => {
+		// A signed-out web visitor starts on the timer (as the SSR router sends "/");
+		// the native app still opens on the landing after install.
+		const guestStart = isNative() ? '/welcome' : '/timer';
 		const checkAuth = async () => {
 			if (typeof window === 'undefined') return;
 
@@ -63,10 +67,10 @@ export default function RootRedirect() {
 					return;
 				}
 
-				history.replace('/welcome');
+				history.replace(guestStart);
 
 			} catch (e) {
-				history.replace('/welcome');
+				history.replace(guestStart);
 			}
 		};
 

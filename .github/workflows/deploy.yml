@@ -60,7 +60,12 @@ jobs:
     # import-time crashes and babel-only decorator/metadata failures. JSON is copied
     # in as the runtime stage does (babel skips it). Runs from a temp dir so the
     # repo's schema.graphql is not touched.
+    # The runner has no .env (Prisma loads one on import locally, which hides this).
+    # server/services/ses.ts constructs Resend at module load and Resend throws
+    # without a key; the placeholder is never sent anywhere, nothing here mails.
     - name: Boot the compiled schema
+      env:
+        RESEND_API_KEY: re_ci_placeholder
       run: |
         cp -r shared/data build/shared/data
         mkdir -p build/client/i18n && cp -r client/i18n/locales build/client/i18n/locales

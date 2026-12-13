@@ -31,13 +31,10 @@ export function languageFromQuery(value: unknown): SupportedLanguage | null {
 
 /** Address of `path` (no query) in `lang`. */
 export function localizedPath(path: string, lang: SupportedLanguage): string {
-	// "/" redirects anonymous visitors to /welcome but stays the canonical home page, as
-	// it always was. A translation points at /welcome itself, so its address answers 200
-	// instead of a redirect (search engines drop hreflang targets that redirect).
-	if (path === '/' || path === '/welcome') {
-		return lang === FALLBACK_LANGUAGE ? '/' : `/welcome?${LANGUAGE_QUERY_PARAM}=${lang}`;
-	}
-	return lang === FALLBACK_LANGUAGE ? path : `${path}?${LANGUAGE_QUERY_PARAM}=${lang}`;
+	// "/" redirects everyone to the timer, so the timer is its address: search engines
+	// drop canonical and hreflang targets that redirect.
+	const target = path === '/' ? '/timer' : path;
+	return lang === FALLBACK_LANGUAGE ? target : `${target}?${LANGUAGE_QUERY_PARAM}=${lang}`;
 }
 
 export interface LanguageAlternate {

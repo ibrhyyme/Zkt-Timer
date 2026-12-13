@@ -3,7 +3,6 @@ import {languageAlternates, languageFromQuery, localizedPath} from '../seo_langu
 describe('localizedPath', () => {
 	it('keeps the bare path for the fallback language', () => {
 		expect(localizedPath('/timer', 'en')).toBe('/timer');
-		expect(localizedPath('/', 'en')).toBe('/');
 	});
 
 	it('pins other languages with ?lang=', () => {
@@ -11,10 +10,11 @@ describe('localizedPath', () => {
 		expect(localizedPath('/trainer/algorithms', 'zh')).toBe('/trainer/algorithms?lang=zh');
 	});
 
-	it('points translated home pages at /welcome, which answers without a redirect', () => {
-		expect(localizedPath('/', 'tr')).toBe('/welcome?lang=tr');
+	it('points the root at the timer it redirects to, and keeps /welcome its own page', () => {
+		expect(localizedPath('/', 'en')).toBe('/timer');
+		expect(localizedPath('/', 'tr')).toBe('/timer?lang=tr');
+		expect(localizedPath('/welcome', 'en')).toBe('/welcome');
 		expect(localizedPath('/welcome', 'tr')).toBe('/welcome?lang=tr');
-		expect(localizedPath('/welcome', 'en')).toBe('/');
 	});
 });
 

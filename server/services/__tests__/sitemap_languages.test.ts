@@ -31,19 +31,19 @@ describe('site sitemap languages', () => {
 		process.env.BASE_URI = prevBase;
 	});
 
-	it('lists every page once per language, the home page once in all', () => {
+	it('lists every page once per language, the root once as the timer it opens', () => {
 		const locations = getDefaultSiteMapUrls().map((u) => u.location);
 		expect(locations).toEqual([
-			'https://zktimer.app/welcome?lang=tr',
-			'https://zktimer.app/',
-			'https://zktimer.app/welcome?lang=es',
-			'https://zktimer.app/welcome?lang=ru',
-			'https://zktimer.app/welcome?lang=zh',
 			'https://zktimer.app/timer?lang=tr',
 			'https://zktimer.app/timer',
 			'https://zktimer.app/timer?lang=es',
 			'https://zktimer.app/timer?lang=ru',
 			'https://zktimer.app/timer?lang=zh',
+			'https://zktimer.app/welcome?lang=tr',
+			'https://zktimer.app/welcome',
+			'https://zktimer.app/welcome?lang=es',
+			'https://zktimer.app/welcome?lang=ru',
+			'https://zktimer.app/welcome?lang=zh',
 		]);
 	});
 

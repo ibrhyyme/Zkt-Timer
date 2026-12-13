@@ -41,8 +41,8 @@ export default function Welcome() {
 	const ogImage = `${SITE_URL}/public/images/og/timer-2026-11.jpg`;
 
 	const lang = matchSupportedLanguage(i18n.language) || FALLBACK_LANGUAGE;
-	// "/" for English, /welcome?lang=tr for a translation (shared/seo_language.ts).
-	const pageUrl = `${SITE_URL}${localizedPath('/', lang)}`;
+	// Its own page: "/" now opens the timer (shared/seo_language.ts).
+	const pageUrl = `${SITE_URL}${localizedPath('/welcome', lang)}`;
 	// No faqSchema here: the FAQ answers are rendered on /help, and that is where
 	// the FAQPage markup now lives.
 	const { websiteSchema, organizationSchema, softwareSchema, navigationSchema } = getStructuredData('/', title, desc, t, lang);
@@ -55,7 +55,7 @@ export default function Welcome() {
 				<meta name="keywords" content={keywords} />
 				<meta name="author" content="ZKT Timer" />
 				<link rel="canonical" href={pageUrl} />
-				{renderLanguageAlternates('/')}
+				{renderLanguageAlternates('/welcome')}
 
 				{/* Open Graph */}
 				<meta property="og:title" content={title} />

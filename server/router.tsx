@@ -180,15 +180,12 @@ function appUseRouteForPage(routePath, route: PageContext) {
 		const promises: ((store: Store<any>, req: Request) => Promise<any>)[] = route.prefetchData || [];
 		const me = await initUserAccount(store, req);
 
-		// Redirect root route to timer if authenticated, to welcome if not. The query
-		// travels along, so /?lang=tr still opens the Turkish page.
+		// The root opens the timer for everyone: a visitor from a "cube timer" search
+		// wants to time a solve, not read the landing (/welcome stays reachable). The
+		// query travels along, so /?lang=tr still opens the Turkish page.
 		const rootSearch = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
-		if (routePath === '/' && me) {
+		if (routePath === '/') {
 			res.status(302).redirect(mergeRedirectQuery('/timer', rootSearch));
-			return;
-		}
-		if (routePath === '/' && !me) {
-			res.status(302).redirect(mergeRedirectQuery('/welcome', rootSearch));
 			return;
 		}
 
