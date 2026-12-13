@@ -1874,7 +1874,6 @@
   "notification_prefs": {
     "email_notifications": "E-posta Bildirimleri",
     "marketing_emails": "ZKT Timer'dan ipucu, güncellemeler ve diğer e-postalar",
-    "support_ticket_reply": "Destek talebime cevap geldiğinde e-posta gönder",
     "email_notifications_description": "Hangi durumlarda e-posta almak istediğini seç.",
     "competition_notifications": "Yarışma Bildirimleri",
     "competition_notifications_description": "Hangi yarışma bildirimlerini almak istediğini seç.",

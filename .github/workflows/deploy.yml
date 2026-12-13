@@ -3,12 +3,18 @@ name: ZKTimer Deploy
 on:
   push:
     branches: [ main ]
+  # "Run workflow" button for a push GitHub never turned into a run (2026-12-13:
+  # 0475f9a8 reached main, the other workflows ran, this one did not).
+  workflow_dispatch:
 
 jobs:
   # esbuild does not typecheck and the server builds straight from git, so this
   # is the only gate between a type error or a failing test and production.
   # Node 24 matches both Dockerfile stages.
   verify:
+    # The server always deploys origin/main, so verifying any other branch would
+    # check code that is not the code shipped. Skipping verify skips deploy too.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
 

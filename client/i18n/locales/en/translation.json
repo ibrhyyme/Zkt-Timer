@@ -1888,7 +1888,6 @@
   "notification_prefs": {
     "email_notifications": "Email Notifications",
     "marketing_emails": "Tips, updates, and other emails from ZKT Timer",
-    "support_ticket_reply": "Email me when my support ticket gets a reply",
     "email_notifications_description": "Choose when you want to hear from us by email.",
     "competition_notifications": "Competition Notifications",
     "competition_notifications_description": "Choose which competition notifications you want to get.",

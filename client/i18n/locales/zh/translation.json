@@ -1863,7 +1863,6 @@
   "notification_prefs": {
     "email_notifications": "电子邮件通知",
     "marketing_emails": "来自 ZKT Timer 的技巧、更新和其他电子邮件",
-    "support_ticket_reply": "我的支持请求收到回复时发送邮件",
     "email_notifications_description": "选择你希望在什么情况下收到我们的邮件。",
     "competition_notifications": "比赛通知",
     "competition_notifications_description": "选择你想接收的比赛通知。",

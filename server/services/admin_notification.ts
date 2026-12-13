@@ -170,16 +170,15 @@ export async function notifyUserOfTicketReply(
 	ticketId: string
 ): Promise<void> {
 	try {
-		// Email is on for this one: the reporter is not necessarily in the app when the
-		// answer lands, and a support reply nobody sees is a support reply that failed.
-		// Opt-out lives in notification preferences (`support_ticket_reply`).
-		// Read here, not from the caller's user row: that row does not carry settings.
+		// No email (owner, 2026-12-14): in-app plus push is enough, and the monthly mail quota
+		// is kept for verification and account security mails.
+		// Locale read here, not from the caller's user row: that row does not carry settings.
 		const settings = await getPrisma().setting.findUnique({
 			where: {user_id: user.id},
 			select: {locale: true},
 		});
 		const notification = new SupportTicketReplyNotification(
-			{user: user as UserAccount, triggeringUser: admin, sendEmail: true},
+			{user: user as UserAccount, triggeringUser: admin, sendEmail: false},
 			ticketSubject,
 			ticketId,
 			settings?.locale
