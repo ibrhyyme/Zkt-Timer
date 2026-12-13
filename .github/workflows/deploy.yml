@@ -15,7 +15,9 @@ jobs:
     # The server always deploys origin/main, so verifying any other branch would
     # check code that is not the code shipped. Skipping verify skips deploy too.
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04 and Playwright 1.58 cannot install
+    # Chromium there (2026-12-14). Move on together with a Playwright upgrade.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
