@@ -3,10 +3,19 @@
  *
  * Outputs (under dist/ota/, shipped into the runtime image with the rest of dist/):
  *   bundle-<semver>.zip   index.html at the zip root (Capgo requirement)
- *   latest.json           { version, file, release, min_native, built_at }
+ *   files/<sha256>[.br]   every bundle file once, named by the SHA-256 of its content,
+ *                         brotli-compressed when that makes it smaller
+ *   latest.json           { version, file, manifest, release, min_native, built_at }
  *
  * /api/ota/latest (server/app.ts) reads latest.json and answers the plugin's
- * update-check POST. The semver is 1.0.<epoch-seconds>: Capgo requires semver and
+ * update-check POST with both the zip `url` and the per-file `manifest`. Capgo
+ * (6.50.1 and 8.51.14, every version a store build shipped) takes the manifest when
+ * present and downloads only the files whose hash it does not already hold (APK/IPA
+ * builtin assets, or its capgo_downloads cache, which earlier zip downloads also
+ * fill). Manifest file_hash is the SHA-256 of the UNCOMPRESSED file: the plugin
+ * strips `.br` from file_name, decompresses, then checks the hash.
+ *
+ * The semver is 1.0.<epoch-seconds>: Capgo requires semver and
  * the epoch patch keeps it monotonically increasing across deploys. The underlying
  * git RELEASE_NAME is recorded as `release` for traceability.
  *
@@ -26,43 +35,99 @@
  *
  * Run AFTER build-native-bundle.js: node build-ota-zip.js
  */
-require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+const zlib = require('zlib');
 const AdmZip = require('adm-zip');
 
 const ROOT = __dirname;
 const BUNDLE = path.join(ROOT, 'native-bundle');
 const OUT_DIR = path.join(ROOT, 'dist', 'ota');
+const FILES_SUBDIR = 'files';
 
-// First native version that ships the local-bundle architecture (Capgo plugin,
-// Preferences, zkttimer:// scheme). Bundles must never be offered below this.
-const MIN_NATIVE_VERSION = process.env.OTA_MIN_NATIVE_VERSION || '1.6.0';
-
-if (!fs.existsSync(path.join(BUNDLE, 'index.html'))) {
-	console.error('[ota-zip] native-bundle/index.html missing — run build-native-bundle.js first');
-	process.exit(1);
+function listFiles(dir) {
+	return fs
+		.readdirSync(dir, {withFileTypes: true})
+		.flatMap((e) => (e.isDirectory() ? listFiles(path.join(dir, e.name)) : [path.join(dir, e.name)]));
 }
 
-const version = `1.0.${Math.floor(Date.now() / 1000)}`;
-const release = process.env.RELEASE_NAME || 'dev';
-const fileName = `bundle-${version}.zip`;
+/**
+ * Writes each file of bundleDir once into filesDir, named by its content hash, and
+ * returns the manifest entries: file_name is the bundle-relative path ('/'-separated,
+ * plus '.br' when the served copy is brotli), file_hash the lowercase hex SHA-256 of
+ * the original bytes, file the served name relative to dist/ota/.
+ */
+function buildFileManifest(bundleDir, filesDir) {
+	fs.mkdirSync(filesDir, {recursive: true});
+	return listFiles(bundleDir)
+		.map((abs) => path.relative(bundleDir, abs).split(path.sep).join('/'))
+		.sort()
+		.map((rel) => {
+			const raw = fs.readFileSync(path.join(bundleDir, rel));
+			const hash = crypto.createHash('sha256').update(raw).digest('hex');
+			const br = zlib.brotliCompressSync(raw, {
+				params: {
+					[zlib.constants.BROTLI_PARAM_QUALITY]: zlib.constants.BROTLI_MAX_QUALITY,
+					[zlib.constants.BROTLI_PARAM_SIZE_HINT]: raw.length,
+				},
+			});
+			const useBr = br.length < raw.length;
+			const served = useBr ? `${hash}.br` : hash;
+			fs.writeFileSync(path.join(filesDir, served), useBr ? br : raw);
+			return {
+				file_name: useBr ? `${rel}.br` : rel,
+				file_hash: hash,
+				file: `${FILES_SUBDIR}/${served}`,
+				size: useBr ? br.length : raw.length,
+			};
+		});
+}
 
-fs.rmSync(OUT_DIR, {recursive: true, force: true});
-fs.mkdirSync(OUT_DIR, {recursive: true});
+function main() {
+	require('dotenv').config();
 
-const zip = new AdmZip();
-zip.addLocalFolder(BUNDLE); // adds contents at zip root → index.html at root
-zip.writeZip(path.join(OUT_DIR, fileName));
+	// First native version that ships the local-bundle architecture (Capgo plugin,
+	// Preferences, zkttimer:// scheme). Bundles must never be offered below this.
+	const MIN_NATIVE_VERSION = process.env.OTA_MIN_NATIVE_VERSION || '1.6.0';
 
-const manifest = {
-	version,
-	file: fileName,
-	release,
-	min_native: MIN_NATIVE_VERSION,
-	built_at: new Date().toISOString(),
-};
-fs.writeFileSync(path.join(OUT_DIR, 'latest.json'), JSON.stringify(manifest, null, '\t'));
+	if (!fs.existsSync(path.join(BUNDLE, 'index.html'))) {
+		console.error('[ota-zip] native-bundle/index.html missing — run build-native-bundle.js first');
+		process.exit(1);
+	}
 
-const sizeMb = (fs.statSync(path.join(OUT_DIR, fileName)).size / 1024 / 1024).toFixed(1);
-console.info(`[ota-zip] OK — ${fileName} (${sizeMb} MB), release=${release}, min_native=${MIN_NATIVE_VERSION}`);
+	const version = `1.0.${Math.floor(Date.now() / 1000)}`;
+	const release = process.env.RELEASE_NAME || 'dev';
+	const fileName = `bundle-${version}.zip`;
+
+	fs.rmSync(OUT_DIR, {recursive: true, force: true});
+	fs.mkdirSync(OUT_DIR, {recursive: true});
+
+	const zip = new AdmZip();
+	zip.addLocalFolder(BUNDLE); // adds contents at zip root → index.html at root
+	zip.writeZip(path.join(OUT_DIR, fileName));
+
+	const files = buildFileManifest(BUNDLE, path.join(OUT_DIR, FILES_SUBDIR));
+
+	const latest = {
+		version,
+		file: fileName,
+		manifest: files.map(({file_name, file_hash, file}) => ({file_name, file_hash, file})),
+		release,
+		min_native: MIN_NATIVE_VERSION,
+		built_at: new Date().toISOString(),
+	};
+	fs.writeFileSync(path.join(OUT_DIR, 'latest.json'), JSON.stringify(latest, null, '\t'));
+
+	const sizeMb = (fs.statSync(path.join(OUT_DIR, fileName)).size / 1024 / 1024).toFixed(1);
+	const filesMb = (files.reduce((sum, f) => sum + f.size, 0) / 1024 / 1024).toFixed(1);
+	console.info(
+		`[ota-zip] OK — ${fileName} (${sizeMb} MB), ${files.length} files (${filesMb} MB served), release=${release}, min_native=${MIN_NATIVE_VERSION}`
+	);
+}
+
+if (require.main === module) {
+	main();
+}
+
+module.exports = {buildFileManifest};

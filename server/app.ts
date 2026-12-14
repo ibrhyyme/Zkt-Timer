@@ -560,13 +560,20 @@ app.get('/api/version', (req, res) => {
 
 // OTA update check (Faz 2 local bundle): the @capgo/capacitor-updater plugin POSTs
 // device info here and expects {version, url} (semver!) or {message} for no-update.
-// Artifacts are produced by `yarn bundle:ota` into dist/ota/ (latest.json + zip) and
-// served via the existing /dist static mount. min_native gates incompatible bundles
+// With `manifest` the plugin downloads per file and skips every file it already holds;
+// `url` (the zip) stays because the plugin reads it unconditionally.
+// Artifacts are produced by `yarn bundle:ota` into dist/ota/ (latest.json, zip, files/)
+// and served via the existing /dist static mount. min_native gates incompatible bundles
 // away from binaries whose native plugin set is too old.
 app.post('/api/ota/latest', (req, res) => {
 	res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
 
-	let manifest: { version: string; file: string; min_native?: string } | null = null;
+	let manifest: {
+		version: string;
+		file: string;
+		min_native?: string;
+		manifest?: { file_name: string; file_hash: string; file: string }[];
+	} | null = null;
 	try {
 		manifest = JSON.parse(fs.readFileSync(`${__dirname}/../dist/ota/latest.json`, 'utf8'));
 	} catch (e) {
@@ -588,9 +595,17 @@ app.post('/api/ota/latest', (req, res) => {
 
 	// The plugin itself skips the download when the offered version matches the one
 	// it is already running, so we always answer with the latest.
+	const otaBase = 'https://zktimer.app/dist/ota/';
 	res.json({
 		version: manifest.version,
-		url: `https://zktimer.app/dist/ota/${manifest.file}`,
+		url: otaBase + manifest.file,
+		...(manifest.manifest && {
+			manifest: manifest.manifest.map((f) => ({
+				file_name: f.file_name,
+				file_hash: f.file_hash,
+				download_url: otaBase + f.file,
+			})),
+		}),
 	});
 });
 
