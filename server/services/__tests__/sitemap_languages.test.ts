@@ -34,14 +34,13 @@ describe('site sitemap languages', () => {
 		process.env.BASE_URI = prevBase;
 	});
 
-	it('lists every page once per language, the root once as the timer it opens', () => {
+	it('lists every page once per language, the root once as the timer it opens, without the redirected /welcome', () => {
 		const locations = getDefaultSiteMapUrls().map((u) => u.location);
 		expect(locations).toEqual([
 			...SUPPORTED_LANGUAGES.map((lang) => at('/timer', lang)),
-			...SUPPORTED_LANGUAGES.map((lang) => at('/welcome', lang)),
 		]);
 		expect(locations).toContain('https://zktimer.app/timer?lang=de');
-		expect(locations).toContain('https://zktimer.app/welcome?lang=fil');
+		expect(locations.some((l) => l.includes('/welcome'))).toBe(false);
 	});
 
 	it('gives each entry the full hreflang set with x-default on English', () => {

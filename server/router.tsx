@@ -196,17 +196,19 @@ function appUseRouteForPage(routePath, route: PageContext) {
 		const me = await initUserAccount(store, req);
 
 		// The root opens the timer for everyone: a visitor from a "cube timer" search
-		// wants to time a solve, not read the landing (/welcome stays reachable). The
-		// query travels along, so /?lang=tr still opens the Turkish page.
+		// wants to time a solve, not read the landing. The query travels along, so
+		// /?lang=tr still opens the Turkish page.
 		const rootSearch = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
 		if (routePath === '/') {
 			res.status(302).redirect(mergeRedirectQuery('/timer', rootSearch));
 			return;
 		}
 
-		// Redirect logged-in users from welcome page to timer
-		if (routePath === '/welcome' && me) {
-			res.status(302).redirect('/timer');
+		// The landing is gone from the web (owner, 2026-12-15): Google kept /welcome?lang=tr as
+		// the brand result. 301 so search engines move it to the timer. Only the native app,
+		// which renders without this server, still shows the landing.
+		if (routePath === '/welcome') {
+			res.status(301).redirect(mergeRedirectQuery('/timer', rootSearch));
 			return;
 		}
 
