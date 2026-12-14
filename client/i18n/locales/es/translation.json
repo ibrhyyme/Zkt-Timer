@@ -663,6 +663,8 @@
     "reset_season_confirm": "¿Eliminar todo el historial de resoluciones de este algoritmo?",
     "export": "Exportar",
     "export_pdf": "Exportar como PDF",
+    "pdf_alts_one": "Algoritmo principal + 1 alternativa",
+    "pdf_alts_all": "Todas las alternativas",
     "show_moves": "Mostrar movimientos",
     "hide_moves": "Ocultar movimientos",
     "ble_make_first_move": "Haz tu primer movimiento",

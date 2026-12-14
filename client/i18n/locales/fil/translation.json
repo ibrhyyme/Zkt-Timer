@@ -706,6 +706,8 @@
     "ble_scramble_first": "I-scramble muna ang cube",
     "export": "I-export ang algorithms",
     "export_pdf": "I-export bilang PDF",
+    "pdf_alts_one": "Pangunahing algorithm + 1 choice",
+    "pdf_alts_all": "Lahat ng choices",
     "reset": "I-reset",
     "connect_cube": "Ikonekta ang Cube",
     "disconnect_cube": "I-disconnect",

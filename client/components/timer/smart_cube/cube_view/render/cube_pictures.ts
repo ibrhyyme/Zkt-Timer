@@ -30,20 +30,26 @@ export interface CubePictureRequest {
 	faceColors?: string[];
 	/** The floating hints of the hidden faces (scramble previews). */
 	hints?: boolean;
+	/** The ZKT logo on the U centre (the share card); small pictures go without it. */
+	logo?: boolean;
 }
 
 /** The renderers go after this long without a picture. */
 const RELEASE_AFTER_MS = 20000;
+/** Longest wait for the logo texture; past it the picture is drawn without the logo. */
+const LOGO_WAIT_MS = 3000;
 
 interface Job {
 	request: CubePictureRequest;
 	resolve: (url: string | null) => void;
+	/** Already waited once for the logo texture. */
+	waited?: boolean;
 }
 
 const queue: Job[] = [];
-/** One per puzzle size and hints or not (hints change the framing), each made on first use. */
+/** One per puzzle size, hints or not (hints change the framing) and logo or not, each made on first use. */
 const renderers = new Map<string, CubeRenderer>();
-const rendererKey = (size: PuzzleSize, hints: boolean) => `${size}${hints ? 'h' : ''}`;
+const rendererKey = (size: PuzzleSize, hints: boolean, logo: boolean) => `${size}${hints ? 'h' : ''}${logo ? 'l' : ''}`;
 let scheduled = false;
 let releaseTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -67,17 +73,39 @@ function schedule() {
 
 function runNext() {
 	scheduled = false;
-	const job = queue.shift();
-	if (job) job.resolve(drawNow(job.request));
+	const job = queue[0];
+	if (!job) return;
+	// The logo texture loads on its own; a picture taken before it arrives has a bare centre.
+	const loading = job.request.logo && !job.waited ? logoLoading(job.request) : null;
+	if (loading) {
+		job.waited = true;
+		scheduled = true;
+		Promise.race([loading, new Promise((resolve) => setTimeout(resolve, LOGO_WAIT_MS))]).then(() =>
+			requestAnimationFrame(runNext)
+		);
+		return;
+	}
+	queue.shift();
+	job.resolve(drawNow(job.request));
 	schedule();
 	if (releaseTimer) clearTimeout(releaseTimer);
 	releaseTimer = setTimeout(releaseAll, RELEASE_AFTER_MS);
 }
 
-function drawNow({ size, turns, looks, pixels, faceColors, hints = false }: CubePictureRequest): string | null {
-	const key = rendererKey(size, hints);
+/** The logo texture's load, while it is still on its way. */
+function logoLoading({ size, hints = false }: CubePictureRequest): Promise<void> | null {
 	try {
-		const cube = rendererFor(size, hints);
+		return rendererFor(size, hints, true).logoLoading;
+	} catch {
+		// No WebGL: drawNow meets the same error and reports it.
+		return null;
+	}
+}
+
+function drawNow({ size, turns, looks, pixels, faceColors, hints = false, logo = false }: CubePictureRequest): string | null {
+	const key = rendererKey(size, hints, logo);
+	try {
+		const cube = rendererFor(size, hints, logo);
 		cube.setFaceColors(faceColors ?? DEFAULT_NXN_COLORS);
 		cube.setMoves(turns);
 		cube.setCapLooks(looks ?? null);
@@ -92,8 +120,8 @@ function drawNow({ size, turns, looks, pixels, faceColors, hints = false }: Cube
 	}
 }
 
-function rendererFor(size: PuzzleSize, hints: boolean): CubeRenderer {
-	const key = rendererKey(size, hints);
+function rendererFor(size: PuzzleSize, hints: boolean, logo: boolean): CubeRenderer {
+	const key = rendererKey(size, hints, logo);
 	let cube = renderers.get(key);
 	if (cube) return cube;
 	const deg = Math.PI / 180;
@@ -106,7 +134,7 @@ function rendererFor(size: PuzzleSize, hints: boolean): CubeRenderer {
 		// The same look on every device: a picture is drawn once and kept.
 		quality: 'medium',
 		floor: false,
-		logo: false,
+		logo,
 		hints,
 	});
 	// Only capture() draws; nothing is animated.

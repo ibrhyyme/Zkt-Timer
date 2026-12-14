@@ -706,6 +706,8 @@
     "ble_scramble_first": "Először keverd össze a kockát",
     "export": "Algoritmusok exportálása",
     "export_pdf": "Exportálás PDF-ként",
+    "pdf_alts_one": "Fő algoritmus + 1 alternatíva",
+    "pdf_alts_all": "Összes alternatíva",
     "reset": "Visszaállítás",
     "connect_cube": "Kocka csatlakoztatása",
     "disconnect_cube": "Leválasztás",

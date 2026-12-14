@@ -726,6 +726,8 @@
     "ble_scramble_first": "Amestecă mai întâi cubul",
     "export": "Exportă algoritmi",
     "export_pdf": "Exportă ca PDF",
+    "pdf_alts_one": "Algoritmul principal + 1 alternativă",
+    "pdf_alts_all": "Toate alternativele",
     "reset": "Resetează",
     "connect_cube": "Conectează cubul",
     "disconnect_cube": "Deconectează",

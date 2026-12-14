@@ -686,6 +686,8 @@
     "ble_scramble_first": "Hãy scramble khối Rubik trước",
     "export": "Xuất công thức",
     "export_pdf": "Xuất dạng PDF",
+    "pdf_alts_one": "Công thức chính + 1 công thức khác",
+    "pdf_alts_all": "Tất cả công thức khác",
     "reset": "Đặt lại",
     "connect_cube": "Kết nối khối Rubik",
     "disconnect_cube": "Ngắt kết nối",

@@ -686,6 +686,8 @@
     "ble_scramble_first": "Scramble kiub dahulu",
     "export": "Eksport formula",
     "export_pdf": "Eksport sebagai PDF",
+    "pdf_alts_one": "Algoritma utama + 1 alternatif",
+    "pdf_alts_all": "Semua alternatif",
     "reset": "Reset",
     "connect_cube": "Sambung Kiub",
     "disconnect_cube": "Putuskan Sambungan",

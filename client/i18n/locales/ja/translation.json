@@ -686,6 +686,8 @@
     "ble_scramble_first": "まずキューブをスクランブルしてください",
     "export": "手順をエクスポート",
     "export_pdf": "PDFとしてエクスポート",
+    "pdf_alts_one": "メイン手順 + 別手順1つ",
+    "pdf_alts_all": "すべての別手順",
     "reset": "リセット",
     "connect_cube": "キューブを接続",
     "disconnect_cube": "接続解除",

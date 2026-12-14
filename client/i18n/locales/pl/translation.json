@@ -746,6 +746,8 @@
     "ble_scramble_first": "Najpierw pomieszaj kostkę",
     "export": "Eksportuj algorytmy",
     "export_pdf": "Eksportuj do PDF",
+    "pdf_alts_one": "Główny algorytm + 1 alternatywa",
+    "pdf_alts_all": "Wszystkie alternatywy",
     "reset": "Resetuj",
     "connect_cube": "Połącz kostkę",
     "disconnect_cube": "Rozłącz",

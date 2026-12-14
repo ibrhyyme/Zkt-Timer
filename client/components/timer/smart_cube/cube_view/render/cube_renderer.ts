@@ -135,6 +135,8 @@ export class CubeRenderer {
 	private logo: THREE.Mesh | null = null;
 	private logoCapId = -1;
 	private logoReady = false;
+	/** Settles once the logo texture has loaded or failed; null when nothing is loading. */
+	logoLoading: Promise<void> | null = null;
 	private target = new THREE.Quaternion();
 	private back: BackView = 'none';
 	private active = true;
@@ -443,13 +445,25 @@ export class CubeRenderer {
 
 	private addLogo(group: THREE.Group, capId: number) {
 		const side = DIM.capHalf * 2 * DIM.logoScale;
-		const texture = new THREE.TextureLoader().load(LOGO_URL, () => {
-			if (this.disposed) return;
-			this.logoReady = true;
-			this.paint();
-			this.dirty = true;
-			this.wake();
-		});
+		let settle = () => {};
+		this.logoLoading = new Promise((resolve) => (settle = resolve));
+		const settled = () => {
+			this.logoLoading = null;
+			settle();
+		};
+		const texture = new THREE.TextureLoader().load(
+			LOGO_URL,
+			() => {
+				settled();
+				if (this.disposed) return;
+				this.logoReady = true;
+				this.paint();
+				this.dirty = true;
+				this.wake();
+			},
+			undefined,
+			settled
+		);
 		texture.encoding = THREE.sRGBEncoding;
 		texture.anisotropy = this.stage.renderer.capabilities.getMaxAnisotropy();
 		const logo = new THREE.Mesh(new THREE.PlaneGeometry(side, side), createLogoMaterial(texture));

@@ -24,6 +24,7 @@ import {isHiddenSubset, subsetLabel} from '../../../../util/trainer/subset_label
 import {openAddToSet} from '../../sets/AddToSetSheet';
 import {toAddItems} from '../../sets/add_items';
 import {useBackdropClose} from '../../../../util/hooks/useBackdropClose';
+import {useActionMenu, anchorOf} from '../../../common/action_menu/ActionMenu';
 
 const b = block('trainer');
 
@@ -44,6 +45,7 @@ export default function AlgorithmSelector() {
 	const me = useMe();
 	const {getSubsets, getAlgorithmsWithSubset} = useAlgorithmData();
 	const [pdfLoading, setPdfLoading] = useState(false);
+	const pdfMenu = useActionMenu();
 	const isLL = isLLCategory(selectedCategory);
 	const isIso = isIsometricCategory(selectedCategory);
 	const effectiveFrontFace = (isLL || isIso) ? getDefaultFrontFace(options.topFace) : options.frontFace;
@@ -271,12 +273,9 @@ export default function AlgorithmSelector() {
 		}
 	}, [dispatch, isF2L, slotFilter, filteredAlgorithmsWithSubset, checkedAlgorithms, options.selectLearning, selectedCategory]);
 
-	const handlePdfExport = useCallback(async () => {
-		if (!isPro(me)) {
-			openProOnlyModal(reduxDispatch, t, 'trainer_pdf');
-			return;
-		}
-
+	// maxAlts: how many alternatives each card prints under its main algorithm; null prints them all.
+	// Large cases carry a hundred or more, which made the full PDF unreadable.
+	const handlePdfExport = useCallback(async (maxAlts: number | null) => {
 		// If selected algorithms exist, use them; otherwise use all visible algorithms
 		const baseAlgs = checkedAlgorithms.length > 0
 			? checkedAlgorithms.map((a) => ({name: a.name, algorithm: a.algorithm, subset: a.subset}))
@@ -298,8 +297,11 @@ export default function AlgorithmSelector() {
 				const defaultAlts = entry?.alternatives || [];
 				const customAlts = getCustomAlternatives(selectedCategory, alg.subset, alg.name);
 				const allAlts = [...defaultAlts, ...customAlts];
+				const alternatives = maxAlts === null
+					? allAlts
+					: allAlts.filter((alt) => alt.trim() !== alg.algorithm.trim()).slice(0, maxAlts);
 				// The badge shows the group as the screen does: translated, none for the hidden Default.
-				return {...alg, subset: subsetLabel(t, alg.subset), alternatives: allAlts};
+				return {...alg, subset: subsetLabel(t, alg.subset), alternatives};
 			});
 
 			const description = t(`trainer.cat_info.${categoryInfoKey(selectedCategory)}.desc`, {defaultValue: ''});
@@ -316,7 +318,22 @@ export default function AlgorithmSelector() {
 		} finally {
 			setPdfLoading(false);
 		}
-	}, [me, checkedAlgorithms, filteredAlgorithmsWithSubset, selectedCategory, options.topFace, effectiveFrontFace, reduxDispatch, t]);
+	}, [checkedAlgorithms, filteredAlgorithmsWithSubset, selectedCategory, options.topFace, effectiveFrontFace, t]);
+
+	const openPdfMenu = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+		if (!isPro(me)) {
+			openProOnlyModal(reduxDispatch, t, 'trainer_pdf');
+			return;
+		}
+		pdfMenu.open({
+			title: t('trainer.export_pdf'),
+			items: [
+				{id: 'pdf-short', label: t('trainer.pdf_alts_one'), onSelect: () => handlePdfExport(1)},
+				{id: 'pdf-all', label: t('trainer.pdf_alts_all'), onSelect: () => handlePdfExport(null)},
+			],
+			...anchorOf(e.currentTarget),
+		});
+	}, [me, reduxDispatch, t, pdfMenu.open, handlePdfExport]);
 
 	const handleTopFaceChange = useCallback(
 		(value: string) => {
@@ -355,6 +372,7 @@ export default function AlgorithmSelector() {
 
 	return (
 		<div className={b('selector')}>
+			{pdfMenu.element}
 			{/* Phone: the category's long name opens its description (the side panel is hidden there). */}
 			{hasCatInfo && (
 				<button type="button" className={b('cat-info-btn')} onClick={() => setShowCatInfo(true)}>
@@ -506,7 +524,7 @@ export default function AlgorithmSelector() {
 							</button>
 							<button
 								className={b('selector-action-btn', {'pdf': true})}
-								onClick={handlePdfExport}
+								onClick={openPdfMenu}
 								disabled={pdfLoading}
 								title={t('trainer.export_pdf')}
 								aria-label={t('trainer.export_pdf')}

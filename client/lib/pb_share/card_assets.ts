@@ -170,6 +170,7 @@ export async function renderScramblePicture(
 		pixels: CUBE_PIXELS,
 		faceColors: colors,
 		hints: true,
+		logo: true,
 	});
 	const img = await loadCardImage(url);
 	return img ? cropToContent(img, img.naturalWidth, img.naturalHeight) : null;

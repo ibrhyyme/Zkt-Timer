@@ -746,6 +746,8 @@
     "ble_scramble_first": "Nejdřív kostku zamíchej",
     "export": "Exportovat algoritmy",
     "export_pdf": "Exportovat do PDF",
+    "pdf_alts_one": "Hlavní algoritmus + 1 alternativa",
+    "pdf_alts_all": "Všechny alternativy",
     "reset": "Resetovat",
     "connect_cube": "Připojit kostku",
     "disconnect_cube": "Odpojit",

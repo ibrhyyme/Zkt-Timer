@@ -706,6 +706,8 @@
     "ble_scramble_first": "Scramble the cube first",
     "export": "Export algorithms",
     "export_pdf": "Export as PDF",
+    "pdf_alts_one": "Main algorithm + 1 alternative",
+    "pdf_alts_all": "All alternatives",
     "reset": "Reset",
     "connect_cube": "Connect Cube",
     "disconnect_cube": "Disconnect",

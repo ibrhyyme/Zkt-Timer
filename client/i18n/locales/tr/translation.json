@@ -649,6 +649,8 @@
     "reset_season_confirm": "Bu algoritmanın bütün çözüm geçmişi silinsin mi?",
     "export": "Dışa Aktar",
     "export_pdf": "PDF Olarak Dışa Aktar",
+    "pdf_alts_one": "Ana algoritma + 1 alternatif",
+    "pdf_alts_all": "Tüm alternatifler",
     "show_moves": "Hamleleri göster",
     "hide_moves": "Hamleleri gizle",
     "ble_make_first_move": "İlk hamleyi yap",

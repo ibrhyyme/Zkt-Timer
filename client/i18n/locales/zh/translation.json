@@ -686,6 +686,8 @@
     "ble_scramble_first": "先打乱魔方",
     "export": "导出公式",
     "export_pdf": "导出为 PDF",
+    "pdf_alts_one": "主公式 + 1 个替代公式",
+    "pdf_alts_all": "全部替代公式",
     "reset": "重置",
     "connect_cube": "连接魔方",
     "disconnect_cube": "断开连接",
