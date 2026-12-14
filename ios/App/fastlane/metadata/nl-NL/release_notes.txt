@@ -1,0 +1,1 @@
+Nieuw startscherm: donkerblauwe achtergrond, hetzelfde logo en geen geflikker meer bij het openen. Wisselen tussen pagina's gaat soepeler, en de profielpagina laadt nu in één keer.

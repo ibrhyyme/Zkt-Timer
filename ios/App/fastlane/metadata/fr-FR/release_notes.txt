@@ -1,0 +1,1 @@
+Nouvel écran de démarrage : fond bleu marine, le même logo et plus de scintillement à l'ouverture. Les changements de page sont plus fluides, et la page de profil s'affiche d'un seul coup.

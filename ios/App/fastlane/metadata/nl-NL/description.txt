@@ -1,0 +1,30 @@
+ZKT Timer is een speedcube timer die elke solve bewaart en je laat zien waar je tijd blijft. Je kunt timen met aanraken, StackMat, GAN Timer, QiYi Timer of een smart cube. Inspectie, +2 en DNF volgen de WCA-regels, en na elke solve komt er een nieuwe scramble.
+
+Smart cubes
+Smart cubes van GAN, MoYu, QiYi, Giiker en Particula maken verbinding via Bluetooth. De kubus draait in 3D op het scherm mee terwijl jij draait. De tijd start bij je eerste zet en stopt zodra de kubus is opgelost. Met Pro zie je per solve de tijden voor Cross, F2L, OLL en PLL, het aantal zetten en de TPS, en kun je de solve zet voor zet terugkijken. Je statistieken laten ook zien bij welke OLL- en PLL-cases je vertraagt.
+
+Algoritmetrainer
+Meer dan 40 sets, waaronder OLL, PLL, F2L, ZBLL, COLL, CMLL en sets voor 2x2, 4x4, Pyraminx en Square-1. Bij elke case zie je het patroon. Je kunt eigen sets maken en PLL-herkenning oefenen. Met Pro oefen je algoritmes op een smart cube en zie je of elke zet klopt, en kun je algoritmes als pdf downloaden.
+
+Online Battle en rooms
+Online Battle koppelt je aan iemand die op hetzelfde moment zoekt. Jullie lossen allebei dezelfde scramble op met een smart cube, en wie als eerste drie rondes wint, wint de match. De tijden komen van de klok in de kubus zelf, dus vertraging op internet verandert niets aan de uitslag. Voorlopig alleen 3x3, met kubussen van GAN, QiYi en de MoYu WeiLong V10 AI.
+In rooms los je dezelfde scramble op als je vrienden en chat je mee. Offline Battle zet twee spelers tegenover elkaar op één telefoon.
+
+Wedstrijden
+Volg komende WCA- en ZKT-wedstrijden, met groepen, schema en live uitslagen op één pagina. Met Pro volg je tot 5 deelnemers per wedstrijd en krijg je meldingen over hun uitslagen en over records in de onderdelen die je kiest.
+
+Statistieken en gegevens
+PB, Ao5, Ao12 en het aantal solves zijn voor iedereen. Met Pro krijg je alle statistiekmodules en grafieken, en zet je ze onder de timer zoals jij wilt. Je kunt importeren uit csTimer en Twisty Timer en al je solves exporteren. Als je bent ingelogd, krijgen je solves een back-up op de server, en de app werkt ook offline. Met Pro zijn je solves op al je apparaten gelijk.
+
+Pro geeft je ook
+Magneettimer: til een magnetische kubus op van naast de camera aan de achterkant van je telefoon en de tijd start; zet hem op tafel en hij stopt.
+Neerleggen om te stoppen: als je klaar bent, laat je de kubus of je handen op tafel vallen en de timer stopt.
+6 extra thema's en je eigen video als achtergrond.
+Muziek, smart cubes en GAN Timer in rooms.
+Je beste tijden publiceren op de ranglijst.
+Plannen per maand, per jaar en voor altijd.
+
+De app is beschikbaar in 23 talen, ook in het Nederlands. Je kunt hetzelfde account ook in de browser gebruiken op zktimer.app.
+
+Gebruiksvoorwaarden (EULA): https://zktimer.app/terms
+Privacybeleid: https://zktimer.app/privacy

@@ -1,0 +1,1 @@
+Új nyitóképernyő: sötétkék háttér, ugyanaz a logó, és megnyitáskor nincs többé villogás. Simábbak az oldalváltások, a profiloldal pedig most egyben töltődik be.

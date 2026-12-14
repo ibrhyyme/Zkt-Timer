@@ -1,0 +1,1 @@
+Online Battle ghép bạn với một người cũng đang tìm trận. Hai bạn giải cùng một scramble trên smart cube, ai thắng ba vòng trước sẽ thắng trận.

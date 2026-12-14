@@ -1,0 +1,1 @@
+Ecran de pornire nou: fundal bleumarin, același logo și fără pâlpâit la deschidere. Trecerea între pagini e mai fluidă, iar pagina de profil se încarcă acum dintr-odată.

@@ -24,25 +24,43 @@ end
 
 # Apple searches English (U.K.) in most storefronts, Turkey's default language
 # included, and English (U.S.) only in the US and Japan; Latin America reads
-# Spanish (Mexico). One folder also feeds these locales, text and screenshots alike.
-LISTING_ALIASES = { "en-US" => %w[en-GB en-CA], "es-ES" => %w[es-MX] }.freeze
+# Spanish (Mexico), Portugal Portuguese (Portugal), Canada French (Canada).
+# One folder also feeds these locales, text and screenshots alike.
+LISTING_ALIASES = {
+  "en-US" => %w[en-GB en-CA],
+  "es-ES" => %w[es-MX],
+  "pt-BR" => %w[pt-PT],
+  "fr-FR" => %w[fr-CA]
+}.freeze
+
+# A language with listing text but no screenshot folder of its own shows this
+# set. Without it the App Store falls back to the primary language (Turkish).
+SCREENSHOT_FALLBACK = "en-US"
 
 # Copies each locale folder into a temp dir under the codes the store already
 # uses for that language, so an existing localization is updated instead of a
 # second one opening beside it. A language the store does not have keeps its code.
-def stage_listing_locales(src, live_codes)
+# Each locale in `borrowers` gets a copy of the SCREENSHOT_FALLBACK folder.
+def stage_listing_locales(src, live_codes, borrowers = [])
   staged = Dir.mktmpdir("listing")
-  Dir.children(src).sort.each do |local|
-    next unless File.directory?(File.join(src, local))
+  sources = Dir.children(src).sort.select { |l| File.directory?(File.join(src, l)) }.map { |l| [l, l] }
+  sources += borrowers.map { |l| [SCREENSHOT_FALLBACK, l] }
+  sources.each do |from, local|
     targets = live_codes.select { |c| listing_language(c) == listing_language(local) }
     targets = [local] if targets.empty?
     targets |= LISTING_ALIASES.fetch(local, [])
     targets.each do |target|
-      FileUtils.cp_r(File.join(src, local), File.join(staged, target))
-      UI.message("Listing #{local} -> #{target}")
+      FileUtils.cp_r(File.join(src, from), File.join(staged, target))
+      UI.message("Listing #{from} -> #{target}")
     end
   end
   staged
+end
+
+# Metadata locales whose language has no screenshot folder.
+def screenshot_borrowers(metadata_dir, screenshots_dir)
+  shot_languages = Dir.children(screenshots_dir).map { |l| listing_language(l) }
+  Dir.children(metadata_dir).sort.reject { |l| shot_languages.include?(listing_language(l)) }
 end
 
 platform :ios do
@@ -162,19 +180,22 @@ platform :ios do
 
     # overwrite_screenshots clears every device size of each uploaded locale, so a
     # screenshots:true run must carry the iPad set as well as the iPhone set. With
-    # no images in the folder the current screenshots are left alone.
+    # no images in the folder the current screenshots are left alone. A locale with
+    # text but no screenshot folder uploads the English set (iPhone and iPad).
     screenshots_dir = fastlane_path("screenshots")
     has_screenshots = !!screenshots_dir && !Dir.glob(File.join(screenshots_dir, "**", "*.png")).empty?
     upload_screenshots = options[:screenshots].to_s == "true" && has_screenshots
     unless upload_screenshots
       UI.important(has_screenshots ? "Screenshots left as they are: run with the screenshots box ticked to replace them" : "Screenshots left as they are: no PNG under fastlane/screenshots")
     end
+    borrowers = upload_screenshots ? screenshot_borrowers(fastlane_path("metadata"), screenshots_dir) : []
+    UI.message("#{SCREENSHOT_FALLBACK} screenshots also go to: #{borrowers.join(', ')}") unless borrowers.empty?
     deliver(
       api_key: api_key,
       app_identifier: APP_IDENTIFIER,
       app_version: version,
       metadata_path: stage_listing_locales(fastlane_path("metadata"), live_codes),
-      screenshots_path: upload_screenshots ? stage_listing_locales(screenshots_dir, live_codes) : nil,
+      screenshots_path: upload_screenshots ? stage_listing_locales(screenshots_dir, live_codes, borrowers) : nil,
       skip_binary_upload: true,
       skip_screenshots: !upload_screenshots,
       overwrite_screenshots: true,

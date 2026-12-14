@@ -1,0 +1,1 @@
+Nuova schermata di avvio: sfondo blu notte, lo stesso logo e niente sfarfallio all'apertura. Il passaggio tra le pagine è più fluido, e la pagina del profilo si carica tutta in una volta.

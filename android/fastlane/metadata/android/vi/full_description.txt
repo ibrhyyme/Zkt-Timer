@@ -1,0 +1,27 @@
+ZKT Timer là app bấm giờ speedcube, lưu lại mọi lượt giải và cho bạn thấy thời gian bị mất ở đâu. Bạn có thể bấm giờ bằng cách chạm màn hình, StackMat, GAN Timer, QiYi Timer hoặc smart cube. Thời gian quan sát, +2 và DNF theo luật WCA, và sau mỗi lượt giải sẽ có scramble mới.
+
+Smart cube
+Smart cube của GAN, MoYu, QiYi, Giiker và Particula kết nối qua Bluetooth. Khối xoay 3D trên màn hình theo đúng tay bạn. Thời gian bắt đầu ở bước xoay đầu tiên và dừng khi khối được giải xong. Với Pro, bạn xem được thời gian Cross, F2L, OLL và PLL, số bước xoay và TPS của từng lượt giải, và xem lại từng bước một. Thống kê còn cho thấy những case OLL và PLL nào làm bạn chậm lại.
+
+Luyện công thức
+Hơn 40 bộ, gồm OLL, PLL, F2L, ZBLL, COLL, CMLL và các bộ cho 2x2, 4x4, Pyraminx và Square-1. Mỗi case đều có hình mẫu. Bạn có thể tự tạo bộ riêng và luyện nhận diện PLL. Với Pro, bạn luyện công thức trên smart cube và biết ngay từng bước xoay đúng hay sai, và tải công thức về dưới dạng PDF.
+
+Online Battle và phòng đấu
+Online Battle ghép bạn với một người đang tìm trận cùng lúc. Cả hai giải cùng một scramble trên smart cube, ai thắng ba vòng trước sẽ thắng trận. Thời gian lấy từ đồng hồ trong chính khối, nên mạng chậm không làm thay đổi kết quả. Hiện tại chỉ có 3x3, với các khối GAN, QiYi và MoYu WeiLong V10 AI.
+Trong phòng đấu, bạn giải cùng scramble với bạn bè và trò chuyện. Offline Battle cho hai người đối đầu trên cùng một điện thoại.
+
+Giải đấu
+Theo dõi các giải đấu WCA và ZKT sắp diễn ra, với chia nhóm, lịch thi đấu và kết quả trực tiếp trên một trang. Với Pro, bạn theo dõi tối đa 5 thí sinh mỗi giải và nhận thông báo về kết quả của họ cũng như các kỷ lục bị phá ở nội dung bạn chọn.
+
+Thống kê và dữ liệu
+PB, Ao5, Ao12 và tổng số lượt giải dành cho mọi người. Với Pro, bạn có toàn bộ module thống kê và biểu đồ, và sắp xếp chúng dưới timer. Bạn có thể nhập dữ liệu từ csTimer và Twisty Timer và xuất toàn bộ lượt giải. Khi đăng nhập, lượt giải của bạn được sao lưu lên máy chủ, và app vẫn chạy khi không có mạng. Với Pro, lượt giải đồng bộ trên mọi thiết bị của bạn.
+
+Pro còn có
+Magnet Timer: nhấc khối có nam châm khỏi chỗ cạnh camera sau của điện thoại là thời gian bắt đầu; đặt xuống bàn là dừng.
+Đập bàn để dừng: giải xong, thả khối hoặc đặt tay xuống bàn là timer dừng.
+6 giao diện thêm và video nền của riêng bạn.
+Nhạc, smart cube và GAN Timer trong phòng đấu.
+Đăng thời gian tốt nhất lên bảng xếp hạng.
+Gói tháng, gói năm và gói trọn đời.
+
+App có 23 ngôn ngữ, trong đó có tiếng Việt. Bạn cũng có thể dùng cùng tài khoản trên trình duyệt tại zktimer.app.

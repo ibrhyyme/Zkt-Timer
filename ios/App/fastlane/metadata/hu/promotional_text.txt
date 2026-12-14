@@ -1,0 +1,1 @@
+Az Online Battle összepárosít valakivel, aki épp most keres ellenfelet. Ugyanazt a keverést rakjátok ki okoskockán, és aki előbb nyer három kört, viszi a meccset.

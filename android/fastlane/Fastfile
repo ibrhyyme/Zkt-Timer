@@ -21,6 +21,10 @@ def listing_language(code)
   c.split("-").first
 end
 
+# A locale folder without images/ (text only) gets this locale's screenshots and
+# feature graphic. Without them Play shows the default listing's images.
+IMAGES_FALLBACK = "en-US"
+
 # Copies each locale folder into a temp dir under the codes the store already
 # uses for that language, so an existing listing is updated instead of a second
 # one opening beside it. A language the store does not have yet keeps its code.
@@ -28,11 +32,13 @@ def stage_listing_locales(src, live_codes)
   staged = Dir.mktmpdir("listing")
   Dir.children(src).sort.each do |local|
     next unless File.directory?(File.join(src, local))
+    borrow = !File.directory?(File.join(src, local, "images"))
     targets = live_codes.select { |c| listing_language(c) == listing_language(local) }
     targets = [local] if targets.empty?
     targets.each do |target|
       FileUtils.cp_r(File.join(src, local), File.join(staged, target))
-      UI.message("Listing #{local} -> #{target}")
+      FileUtils.cp_r(File.join(src, IMAGES_FALLBACK, "images"), File.join(staged, target, "images")) if borrow
+      UI.message("Listing #{local} -> #{target}#{borrow ? " (#{IMAGES_FALLBACK} images)" : ''}")
     end
   end
   staged

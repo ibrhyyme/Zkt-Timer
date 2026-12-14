@@ -1,0 +1,1 @@
+Nová úvodní obrazovka: tmavě modré pozadí, stejné logo a žádné blikání při otevření. Přechody mezi stránkami jsou plynulejší a stránka profilu se teď načte celá najednou.

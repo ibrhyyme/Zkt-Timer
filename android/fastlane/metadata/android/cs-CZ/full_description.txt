@@ -1,0 +1,27 @@
+ZKT Timer jsou stopky pro speedcubing, které uloží každé složení a ukážou ti, kde ztrácíš čas. Čas můžeš měřit dotykem, StackMatem, GAN Timerem, QiYi Timerem nebo smart kostkou. Inspekce, +2 a DNF se řídí pravidly WCA a po každém složení dostaneš nový scramble.
+
+Smart kostky
+Smart kostky GAN, MoYu, QiYi, Giiker a Particula se připojují přes Bluetooth. Kostka se na obrazovce otáčí ve 3D spolu s tebou. Čas se spustí prvním tahem a zastaví se, když je kostka složená. S Pro vidíš u každého složení časy Cross, F2L, OLL a PLL, počet tahů a TPS a můžeš si ho přehrát tah po tahu. Statistiky ti také ukážou, u kterých případů OLL a PLL zpomaluješ.
+
+Trenažér algoritmů
+Přes 40 sad, mezi nimi OLL, PLL, F2L, ZBLL, COLL, CMLL a sady pro 2x2, 4x4, Pyraminx a Square-1. Každý případ má svůj vzor. Můžeš si vytvořit vlastní sady a trénovat rozpoznávání PLL. S Pro trénuješ algoritmy na smart kostce a vidíš, jestli je každý tah správně, a algoritmy si můžeš stáhnout jako PDF.
+
+Online Battle a místnosti
+Online Battle tě spojí s někým, kdo hledá soupeře ve stejnou chvíli. Oba skládáte stejný scramble na smart kostce a kdo první vyhraje tři kola, bere zápas. Časy jdou z hodin přímo v kostce, takže zpoždění internetu výsledek nezmění. Zatím jen 3x3, s kostkami GAN, QiYi a MoYu WeiLong V10 AI.
+V místnostech skládáš stejný scramble jako tvoji kamarádi a můžete si psát. Offline Battle postaví dva hráče proti sobě na jednom telefonu.
+
+Soutěže
+Sleduj nadcházející soutěže WCA a ZKT, se skupinami, harmonogramem a živými výsledky na jedné stránce. S Pro můžeš sledovat až 5 soutěžících na soutěži a dostávat upozornění na jejich výsledky a na rekordy padlé v disciplínách, které si vybereš.
+
+Statistiky a data
+PB, Ao5, Ao12 a počet složení má k dispozici každý. S Pro získáš všechny moduly statistik a grafy a můžeš si je rozložit pod stopkami. Můžeš importovat z csTimer a Twisty Timer a exportovat všechna složení. Když jsi přihlášený, složení se zálohují na server a aplikace funguje i offline. S Pro se složení synchronizují na všech tvých zařízeních.
+
+S Pro navíc
+Magnet Timer: zvedni magnetickou kostku z místa vedle zadního fotoaparátu telefonu a čas se spustí; polož ji na stůl a zastaví se.
+Zastavení položením: až skončíš, pusť kostku nebo ruce na stůl a stopky se zastaví.
+6 dalších motivů a vlastní video na pozadí.
+Hudba, smart kostky a GAN Timer v místnostech.
+Zveřejnění nejlepších časů v žebříčku.
+Měsíční, roční a doživotní tarif.
+
+Aplikace je ve 23 jazycích, včetně češtiny. Stejný účet můžeš používat i v prohlížeči na zktimer.app.

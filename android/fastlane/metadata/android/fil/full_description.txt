@@ -1,0 +1,27 @@
+Ang ZKT Timer ay speed cube timer na nagse-save ng bawat solve at ipinapakita kung saan napupunta ang oras mo. Puwede kang mag-time gamit ang touch, StackMat, GAN Timer, QiYi Timer o smart cube. Sumusunod sa WCA rules ang inspection, +2 at DNF, at may bagong scramble pagkatapos ng bawat solve.
+
+Smart cubes
+Kumokonekta sa Bluetooth ang mga smart cube ng GAN, MoYu, QiYi, Giiker at Particula. Umiikot din in 3D sa screen ang cube habang iniikot mo ito. Nagsisimula ang oras sa unang move mo at humihinto kapag solved na ang cube. Sa Pro, makikita mo ang Cross, F2L, OLL at PLL times, move count at TPS ng bawat solve, at puwede mo itong i-replay move by move. Ipinapakita rin ng stats mo kung aling OLL at PLL cases ang nagpapabagal sa iyo.
+
+Algorithm trainer
+Mahigit 40 sets, kasama ang OLL, PLL, F2L, ZBLL, COLL, CMLL at mga set para sa 2x2, 4x4, Pyraminx at Square-1. May pattern ang bawat case. Puwede kang gumawa ng sarili mong sets at mag-practice ng PLL recognition. Sa Pro, puwede kang mag-drill ng algorithms sa smart cube at makita kung tama ang bawat move, at i-download ang algorithms bilang PDF.
+
+Online Battle at rooms
+Ipinapares ka ng Online Battle sa isang taong naghahanap din ng kalaban sa parehong oras. Pareho ninyong sinosolve ang parehong scramble sa smart cube, at ang unang manalo ng tatlong rounds ang panalo sa match. Galing sa sariling orasan ng cube ang times, kaya hindi nababago ng internet lag ang resulta. Sa ngayon, 3x3 lang ito, gamit ang GAN, QiYi at MoYu WeiLong V10 AI cubes.
+Sa rooms, sinosolve mo ang parehong scramble kasama ng mga kaibigan mo habang nagcha-chat. Sa Offline Battle, magkaharap ang dalawang player sa iisang phone.
+
+Competitions
+Sundan ang mga paparating na WCA at ZKT competitions, kasama ang groups, schedule at live results sa iisang page. Sa Pro, puwede kang mag-follow ng hanggang 5 competitors bawat competition at ma-notify sa results nila at sa records na nabasag sa mga event na pinili mo.
+
+Stats at data
+Bukas sa lahat ang PB, ao5, ao12 at solve count. Sa Pro, makukuha mo ang lahat ng stats modules at charts, at puwede mo silang ayusin sa ilalim ng timer. Puwede kang mag-import mula sa csTimer at Twisty Timer at i-export ang lahat ng solves mo. Kapag naka-sign in ka, naba-back up sa server ang mga solve mo, at gumagana pa rin ang app kahit offline. Sa Pro, naka-sync ang solves mo sa lahat ng device mo.
+
+Dagdag pa sa Pro
+Magnet Timer: iangat ang magnetic cube mula sa tabi ng rear camera ng phone at magsisimula ang oras; ilapag ito sa mesa at hihinto ito.
+Ibagsak para mag-stop: pagkatapos mo, ibagsak ang cube o ang mga kamay mo sa mesa at hihinto ang timer.
+6 extra themes at sarili mong video background.
+Music, smart cubes at GAN Timer sa rooms.
+Pag-publish ng best times mo sa leaderboard.
+Monthly, yearly at lifetime plans.
+
+Nasa 23 languages ang app, kasama ang Filipino. Magagamit mo rin ang parehong account sa browser sa zktimer.app.

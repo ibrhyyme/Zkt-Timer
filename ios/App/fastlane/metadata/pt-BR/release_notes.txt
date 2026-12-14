@@ -1,0 +1,1 @@
+Nova tela de abertura: fundo azul-marinho, o mesmo logo e nada de piscar ao abrir. A troca entre páginas ficou mais suave, e a página de perfil agora carrega de uma vez.

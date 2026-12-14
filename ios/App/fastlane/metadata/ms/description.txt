@@ -1,0 +1,30 @@
+ZKT Timer ialah speed cube timer yang menyimpan setiap solve dan menunjukkan ke mana masa anda pergi. Anda boleh mengambil masa dengan sentuhan, StackMat, GAN Timer, QiYi Timer atau smart cube. Pemeriksaan, +2 dan DNF mengikut peraturan WCA, dan scramble baharu muncul selepas setiap solve.
+
+Smart cube
+Smart cube GAN, MoYu, QiYi, Giiker dan Particula bersambung melalui Bluetooth. Kiub berpusing dalam 3D di skrin mengikut gerakan anda. Masa bermula pada gerakan pertama dan berhenti apabila kiub selesai. Dengan Pro, anda nampak masa Cross, F2L, OLL dan PLL, bilangan gerakan dan TPS setiap solve, dan boleh memainkannya semula gerakan demi gerakan. Statistik anda juga menunjukkan kes OLL dan PLL yang melambatkan anda.
+
+Latihan formula
+Lebih 40 set, termasuk OLL, PLL, F2L, ZBLL, COLL, CMLL dan set untuk 2x2, 4x4, Pyraminx dan Square-1. Setiap kes ditunjukkan dengan coraknya. Anda boleh membina set sendiri dan berlatih mengecam PLL. Dengan Pro, anda boleh berlatih formula pada smart cube dan melihat sama ada setiap gerakan betul, serta memuat turun formula sebagai PDF.
+
+Online Battle dan bilik
+Online Battle memadankan anda dengan seseorang yang mencari lawan pada masa yang sama. Anda berdua menyelesaikan scramble yang sama pada smart cube, dan yang pertama menang tiga pusingan memenangi perlawanan. Masa diambil daripada jam dalam kiub itu sendiri, jadi kelewatan internet tidak mengubah keputusan. Buat masa ini hanya 3x3, dengan kiub GAN, QiYi dan MoYu WeiLong V10 AI.
+Dalam bilik, anda menyelesaikan scramble yang sama dengan rakan sambil berbual. Offline Battle meletakkan dua pemain bersemuka pada satu telefon.
+
+Pertandingan
+Ikuti pertandingan WCA dan ZKT yang akan datang, dengan kumpulan, jadual dan keputusan langsung dalam satu halaman. Dengan Pro, anda boleh mengikuti sehingga 5 peserta bagi setiap pertandingan dan menerima pemberitahuan tentang keputusan mereka serta rekod yang dipecahkan dalam acara pilihan anda.
+
+Statistik dan data
+PB, Ao5, Ao12 dan jumlah solve dibuka untuk semua. Dengan Pro, anda dapat semua modul statistik dan carta, dan boleh menyusunnya di bawah timer. Anda boleh import daripada csTimer dan Twisty Timer dan eksport semua solve anda. Apabila log masuk, solve anda disandarkan ke pelayan, dan aplikasi tetap berfungsi tanpa internet. Dengan Pro, solve anda disegerakkan pada semua peranti.
+
+Pro juga menambah
+Magnet Timer: angkat kiub bermagnet dari sebelah kamera belakang telefon dan masa bermula; letak di atas meja dan ia berhenti.
+Lepas untuk henti: bila selesai, lepaskan kiub atau tangan anda ke atas meja dan timer berhenti.
+6 tema tambahan dan latar video anda sendiri.
+Muzik, smart cube dan GAN Timer dalam bilik.
+Menyiarkan masa terbaik anda di papan pendahulu.
+Pelan bulanan, tahunan dan seumur hidup.
+
+Aplikasi ini ada dalam 23 bahasa, termasuk bahasa Melayu. Anda juga boleh guna akaun yang sama dalam pelayar di zktimer.app.
+
+Terma Penggunaan (EULA): https://zktimer.app/terms
+Dasar Privasi: https://zktimer.app/privacy

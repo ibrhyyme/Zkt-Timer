@@ -1,0 +1,1 @@
+Online Battle findet dir einen Gegner, der gerade sucht. Ihr löst denselben Scramble auf einem Smart Cube, und wer zuerst drei Runden gewinnt, holt das Match.

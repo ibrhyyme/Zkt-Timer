@@ -1,1 +1,1 @@
-Uygulama hızlı açıldığında üst barın saatin altına girdiği, alttaki kutuların da ekranın dibine kaydığı hata düzeltildi.
+Açılış ekranı yenilendi: uygulama artık kendi lacivert arka planında, aynı logoyla ve titremeden açılıyor. Sayfa geçişleri ve profil sayfası daha akıcı.

@@ -62,11 +62,15 @@ jobs:
   ios:
     if: inputs.platform != 'android'
     name: App Store listing
-    runs-on: macos-15
-    # deliver waits until Apple finishes processing every uploaded screenshot,
-    # which took over 15 minutes for the 50-image set on 2026-11-02. The listing
-    # aliases (en-GB, en-CA, es-MX) raise the set to 128 images.
-    timeout-minutes: 90
+    # Only Ruby and the App Store Connect API (deliver reads image sizes with the
+    # fastimage gem; no Xcode, no Transporter since no binary is uploaded), so it
+    # runs on Linux and does not wait in the macOS runner queue.
+    runs-on: ubuntu-latest
+    # deliver waits until Apple finishes processing every uploaded screenshot.
+    # 128 images (8 locales x 16) took ~53 min on 2026-11-03. Since 2026-12-15 the
+    # 17 text-only languages borrow the en-US set (Fastfile SCREENSHOT_FALLBACK) and
+    # the aliases add pt-PT and fr-CA: 27 locales x 16 = 432 images.
+    timeout-minutes: 240
 
     steps:
       - name: Checkout

@@ -1,0 +1,1 @@
+Layar pembuka baru: latar biru navy, logo yang sama, dan tidak berkedip lagi saat dibuka. Pindah halaman jadi lebih mulus, dan halaman profil sekarang langsung tampil utuh.

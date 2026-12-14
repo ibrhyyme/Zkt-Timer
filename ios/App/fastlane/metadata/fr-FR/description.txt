@@ -1,0 +1,30 @@
+ZKT Timer est un chrono de speedcube qui garde chaque résolution et te montre où passe ton temps. Tu peux chronométrer au toucher, avec un StackMat, un GAN Timer, un QiYi Timer ou un smart cube. L'inspection, le +2 et le DNF suivent les règles WCA, et un nouveau mélange arrive après chaque résolution.
+
+Smart cubes
+Les smart cubes GAN, MoYu, QiYi, Giiker et Particula se connectent en Bluetooth. Le cube tourne en 3D à l'écran en même temps que toi. Le chrono démarre à ton premier mouvement et s'arrête quand le cube est résolu. Avec Pro, tu vois les temps de Cross, F2L, OLL et PLL, le nombre de mouvements et le TPS de chaque résolution, et tu peux la rejouer mouvement par mouvement. Tes stats montrent aussi les cas OLL et PLL qui te ralentissent.
+
+Entraîneur d'algorithmes
+Plus de 40 sets, dont OLL, PLL, F2L, ZBLL, COLL, CMLL et des sets pour 2x2, 4x4, Pyraminx et Square-1. Chaque cas affiche son motif. Tu peux créer tes propres sets et t'entraîner à reconnaître les PLL. Avec Pro, tu travailles les algorithmes sur un smart cube en voyant si chaque mouvement est juste, et tu peux télécharger les algorithmes en PDF.
+
+Online Battle et salons
+Online Battle te met face à quelqu'un qui cherche au même moment. Vous résolvez tous les deux le même mélange sur un smart cube, et le premier à gagner trois manches remporte le match. Les temps viennent de l'horloge du cube lui-même, donc la latence internet ne change pas le résultat. Pour l'instant, c'est seulement en 3x3, avec les cubes GAN, QiYi et MoYu WeiLong V10 AI.
+Dans les salons, tu résous le même mélange que tes amis et vous discutez. Offline Battle met deux joueurs face à face sur un seul téléphone.
+
+Compétitions
+Suis les compétitions WCA et ZKT à venir, avec les groupes, le programme et les résultats en direct sur une seule page. Avec Pro, tu peux suivre jusqu'à 5 compétiteurs par compétition et recevoir une notification pour leurs résultats et pour les records battus dans les épreuves que tu choisis.
+
+Stats et données
+PB, Ao5, Ao12 et nombre de résolutions sont ouverts à tous. Avec Pro, tu as tous les modules de stats et tous les graphiques, et tu peux les placer sous le chrono. Tu peux importer depuis csTimer et Twisty Timer et exporter toutes tes résolutions. Quand tu es connecté, tes résolutions sont sauvegardées sur le serveur, et l'app fonctionne aussi hors ligne. Avec Pro, tes résolutions se synchronisent sur tous tes appareils.
+
+Pro ajoute aussi
+Chrono magnétique : soulève un cube magnétique posé près de la caméra arrière du téléphone et le temps démarre ; repose-le sur la table et il s'arrête.
+Poser pour arrêter : quand tu as fini, lâche le cube ou pose tes mains sur la table et le chrono s'arrête.
+6 thèmes en plus et ta propre vidéo en fond d'écran.
+Musique, smart cubes et GAN Timer dans les salons.
+Publication de tes meilleurs temps dans le classement.
+Formules mensuelle, annuelle et à vie.
+
+L'app est disponible en 23 langues, dont le français. Tu peux aussi utiliser le même compte dans le navigateur sur zktimer.app.
+
+Conditions d'utilisation (EULA) : https://zktimer.app/terms
+Politique de confidentialité : https://zktimer.app/privacy

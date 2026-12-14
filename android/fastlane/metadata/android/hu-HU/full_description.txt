@@ -1,0 +1,27 @@
+A ZKT Timer egy speedcubing időmérő, amely minden kirakást elment, és megmutatja, hol megy el az időd. Mérhetsz érintéssel, StackMattel, GAN Timerrel, QiYi Timerrel vagy okoskockával. A megtekintés, a +2 és a DNF a WCA szabályai szerint működik, és minden kirakás után új keverés jön.
+
+Okoskockák
+A GAN, MoYu, QiYi, Giiker és Particula okoskockák Bluetooth-on csatlakoznak. A kocka a képernyőn 3D-ben veled együtt forog. Az idő az első lépéssel indul, és megáll, amikor a kocka ki van rakva. Pro-val minden kirakásnál látod a Cross, F2L, OLL és PLL idejét, a lépésszámot és a TPS-t, és lépésről lépésre visszajátszhatod. A statisztikák azt is megmutatják, melyik OLL és PLL esetnél lassulsz le.
+
+Algoritmusgyakorló
+Több mint 40 készlet, köztük OLL, PLL, F2L, ZBLL, COLL, CMLL, valamint készletek 2x2-höz, 4x4-hez, Pyraminxhez és Square-1-hez. Minden esetnél ott a mintája. Saját készleteket állíthatsz össze, és gyakorolhatod a PLL-felismerést. Pro-val okoskockán gyakorolhatod az algoritmusokat, látod, hogy minden lépés jó-e, és PDF-ben letöltheted az algoritmusokat.
+
+Online Battle és szobák
+Az Online Battle összepárosít valakivel, aki ugyanabban a pillanatban keres ellenfelet. Mindketten ugyanazt a keverést rakjátok ki okoskockán, és aki előbb nyer három kört, viszi a meccset. Az időt maga a kocka órája méri, így az internetes késés nem változtat az eredményen. Egyelőre csak 3x3-ban, GAN, QiYi és MoYu WeiLong V10 AI kockákkal.
+A szobákban ugyanazt a keverést rakod ki, mint a barátaid, és közben chattelhettek. Az Offline Battle két játékost ültet szembe egymással egy telefonon.
+
+Versenyek
+Kövesd a közelgő WCA- és ZKT-versenyeket: csoportok, menetrend és élő eredmények egy oldalon. Pro-val versenyenként legfeljebb 5 versenyzőt követhetsz, és értesítést kapsz az eredményeikről, valamint a kiválasztott versenyszámokban megdőlt rekordokról.
+
+Statisztika és adatok
+A PB, az Ao5, az Ao12 és a kirakások száma mindenkinek elérhető. Pro-val megkapod az összes statisztikai modult és grafikont, és elrendezheted őket az időmérő alatt. Importálhatsz csTimerből és Twisty Timerből, és exportálhatod az összes kirakásodat. Bejelentkezve a kirakásaid a szerverre mentődnek, és az app offline is működik. Pro-val a kirakásaid minden eszközödön szinkronban vannak.
+
+Pro-val ezek is
+Mágneses időmérő: emeld fel a telefon hátsó kamerája mellől a mágneses kockát, és indul az idő; tedd le az asztalra, és megáll.
+Idő leállítása lecsapással: ha végeztél, ejtsd a kockát vagy a kezedet az asztalra, és az időmérő megáll.
+6 extra téma és saját videós háttér.
+Zene, okoskockák és GAN Timer a szobákban.
+A legjobb időid közzététele a ranglistán.
+Havi, éves és örökös csomag.
+
+Az app 23 nyelven érhető el, magyarul is. Ugyanazzal a fiókkal böngészőben is használhatod a zktimer.app címen.

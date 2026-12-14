@@ -1,0 +1,1 @@
+Online Battle mencarikan lawan yang juga sedang mencari. Selesaikan scramble yang sama pada smart cube, dan yang pertama menang tiga pusingan menang perlawanan.

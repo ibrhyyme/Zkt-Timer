@@ -1,0 +1,27 @@
+ZKT Timer ist ein Speedcube-Timer, der jeden Solve speichert und dir zeigt, wo die Zeit verloren geht. Du kannst per Touch, mit StackMat, GAN Timer, QiYi Timer oder einem Smart Cube stoppen. Inspektion, +2 und DNF folgen den WCA-Regeln, und nach jedem Solve kommt ein neuer Scramble.
+
+Smart Cubes
+Smart Cubes von GAN, MoYu, QiYi, Giiker und Particula verbinden sich per Bluetooth. Der Würfel dreht sich auf dem Bildschirm in 3D mit, während du ihn drehst. Die Zeit startet mit deinem ersten Zug und stoppt, sobald der Würfel gelöst ist. Mit Pro siehst du für jeden Solve die Zeiten für Cross, F2L, OLL und PLL, die Zuganzahl und TPS und kannst ihn Zug für Zug abspielen. Deine Statistik zeigt außerdem, bei welchen OLL- und PLL-Fällen du langsamer wirst.
+
+Algorithmen-Trainer
+Mehr als 40 Sets, darunter OLL, PLL, F2L, ZBLL, COLL, CMLL sowie Sets für 2x2, 4x4, Pyraminx und Square-1. Zu jedem Fall siehst du das Muster. Du kannst eigene Sets anlegen und die PLL-Erkennung üben. Mit Pro übst du Algorithmen auf einem Smart Cube und siehst bei jedem Zug, ob er stimmt, und du kannst Algorithmen als PDF herunterladen.
+
+Online Battle und Räume
+Online Battle bringt dich mit jemandem zusammen, der im selben Moment sucht. Ihr löst beide denselben Scramble auf einem Smart Cube, und wer zuerst drei Runden gewinnt, holt das Match. Die Zeiten kommen von der Uhr im Würfel selbst, deshalb ändert eine langsame Verbindung nichts am Ergebnis. Vorerst nur 3x3, mit Würfeln von GAN, QiYi und dem MoYu WeiLong V10 AI.
+In Räumen löst du denselben Scramble wie deine Freunde und chattest dabei. Offline Battle setzt zwei Spieler an einem Handy gegeneinander.
+
+Wettbewerbe
+Verfolge kommende WCA- und ZKT-Wettbewerbe mit Gruppen, Zeitplan und Live-Ergebnissen auf einer Seite. Mit Pro folgst du bis zu 5 Teilnehmern pro Wettbewerb und bekommst Benachrichtigungen zu ihren Ergebnissen und zu Rekorden in den Disziplinen, die du auswählst.
+
+Statistik und Daten
+PB, Ao5, Ao12 und die Anzahl der Solves stehen allen offen. Mit Pro bekommst du alle Statistikmodule und Diagramme und kannst sie unter dem Timer anordnen. Du kannst aus csTimer und Twisty Timer importieren und alle Solves exportieren. Wenn du angemeldet bist, werden deine Solves auf dem Server gesichert, und die App funktioniert auch offline. Mit Pro sind deine Solves auf allen Geräten synchron.
+
+Mit Pro außerdem
+Magnet-Timer: Heb einen magnetischen Würfel neben der Rückkamera des Handys hoch, und die Zeit läuft; stell ihn auf den Tisch, und sie stoppt.
+Drop-to-Stop: Wenn du fertig bist, lass den Würfel oder deine Hände auf den Tisch fallen, und der Timer stoppt.
+6 zusätzliche Themes und dein eigener Video-Hintergrund.
+Musik, Smart Cubes und GAN Timer in Räumen.
+Deine besten Zeiten in der Bestenliste veröffentlichen.
+Pläne monatlich, jährlich und lebenslang.
+
+Die App gibt es in 23 Sprachen, auch auf Deutsch. Mit demselben Konto kannst du sie auch im Browser unter zktimer.app nutzen.

@@ -1,0 +1,30 @@
+ZKT Timer este un cronometru pentru speedcubing care păstrează fiecare rezolvare și îți arată unde se duce timpul. Poți cronometra prin atingere, cu StackMat, GAN Timer, QiYi Timer sau un smart cube. Inspecția, +2 și DNF urmează regulile WCA, iar după fiecare rezolvare apare un scramble nou.
+
+Smart cube
+Smart cube-urile GAN, MoYu, QiYi, Giiker și Particula se conectează prin Bluetooth. Cubul se rotește în 3D pe ecran odată cu tine. Timpul pornește la prima mutare și se oprește când cubul e rezolvat. Cu Pro vezi timpii pentru Cross, F2L, OLL și PLL, numărul de mutări și TPS-ul fiecărei rezolvări și o poți relua mutare cu mutare. Statisticile îți arată și la ce cazuri OLL și PLL încetinești.
+
+Trainer de algoritmi
+Peste 40 de seturi, printre care OLL, PLL, F2L, ZBLL, COLL, CMLL și seturi pentru 2x2, 4x4, Pyraminx și Square-1. Fiecare caz își arată modelul. Îți poți face propriile seturi și poți exersa recunoașterea PLL. Cu Pro exersezi algoritmii pe un smart cube și vezi dacă fiecare mutare e corectă, iar algoritmii îi poți descărca în PDF.
+
+Online Battle și camere
+Online Battle te pune față în față cu cineva care caută adversar în același moment. Rezolvați amândoi același scramble pe un smart cube, iar cine câștigă primul trei runde ia meciul. Timpii vin din ceasul cubului, așa că întârzierea internetului nu schimbă rezultatul. Deocamdată doar 3x3, cu cuburile GAN, QiYi și MoYu WeiLong V10 AI.
+În camere rezolvi același scramble ca prietenii tăi și vorbiți pe chat. Offline Battle pune doi jucători față în față pe un singur telefon.
+
+Competiții
+Urmărește competițiile WCA și ZKT care urmează, cu grupe, program și rezultate live pe o singură pagină. Cu Pro poți urmări până la 5 concurenți la fiecare competiție și primești notificări despre rezultatele lor și despre recordurile doborâte în probele pe care le alegi.
+
+Statistici și date
+PB, Ao5, Ao12 și numărul de rezolvări sunt pentru toată lumea. Cu Pro ai toate modulele de statistici și toate graficele și le poți aranja sub cronometru. Poți importa din csTimer și Twisty Timer și poți exporta toate rezolvările. Când ești conectat, rezolvările tale au copie de rezervă pe server, iar aplicația merge și offline. Cu Pro rezolvările se sincronizează pe toate dispozitivele tale.
+
+Cu Pro mai ai
+Magnet Timer: ridică un cub magnetic de lângă camera din spate a telefonului și timpul pornește; pune-l pe masă și se oprește.
+Drop to stop: când termini, lasă cubul sau mâinile pe masă și cronometrul se oprește.
+6 teme în plus și propriul tău fundal video.
+Muzică, smart cube și GAN Timer în camere.
+Publicarea celor mai buni timpi ai tăi în clasament.
+Planuri lunare, anuale și pe viață.
+
+Aplicația e disponibilă în 23 de limbi, inclusiv în română. Același cont îl poți folosi și în browser, pe zktimer.app.
+
+Termeni de utilizare (EULA): https://zktimer.app/terms
+Politica de confidențialitate: https://zktimer.app/privacy

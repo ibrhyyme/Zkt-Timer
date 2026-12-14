@@ -1,1 +1,1 @@
-Fixed a bug where opening the app quickly could put the top bar under the clock and push the boxes at the bottom to the edge of the screen.
+New launch screen: the app now opens on its own navy background, with the same logo and no flicker. Page transitions and the profile page are smoother.

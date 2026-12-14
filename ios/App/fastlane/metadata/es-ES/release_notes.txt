@@ -1,1 +1,1 @@
-Corregido un error por el que, al abrir la app rápido, la barra superior podía quedar debajo de la hora y los recuadros de abajo pegados al borde de la pantalla.
+Nueva pantalla de inicio: la app ahora se abre sobre su propio fondo azul marino, con el mismo logo y sin parpadeos. Las transiciones entre páginas y la página de perfil son más fluidas.

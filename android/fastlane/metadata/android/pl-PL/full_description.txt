@@ -1,0 +1,27 @@
+ZKT Timer to timer do speedcubingu, który zapisuje każde ułożenie i pokazuje, gdzie tracisz czas. Czas mierzysz dotykiem, StackMatem, GAN Timerem, QiYi Timerem albo smart cube. Inspekcja, +2 i DNF działają według przepisów WCA, a po każdym ułożeniu pojawia się nowy scramble.
+
+Smart cube
+Smart cube od GAN, MoYu, QiYi, Giiker i Particula łączą się przez Bluetooth. Kostka obraca się na ekranie w 3D razem z twoimi ruchami. Czas startuje przy pierwszym ruchu i zatrzymuje się, gdy kostka jest ułożona. Z Pro widzisz czasy Cross, F2L, OLL i PLL, liczbę ruchów i TPS każdego ułożenia, a całe ułożenie możesz odtworzyć ruch po ruchu. Statystyki pokazują też, przy których przypadkach OLL i PLL zwalniasz.
+
+Trener algorytmów
+Ponad 40 zestawów, w tym OLL, PLL, F2L, ZBLL, COLL, CMLL oraz zestawy do 2x2, 4x4, Pyraminxa i Square-1. Każdy przypadek ma swój wzór. Możesz tworzyć własne zestawy i ćwiczyć rozpoznawanie PLL. Z Pro ćwiczysz algorytmy na smart cube i widzisz, czy każdy ruch jest poprawny, a algorytmy możesz pobrać jako PDF.
+
+Online Battle i pokoje
+Online Battle łączy cię z kimś, kto szuka rywala w tej samej chwili. Oboje układacie ten sam scramble na smart cube, a kto pierwszy wygra trzy rundy, wygrywa mecz. Czasy pochodzą z zegara samej kostki, więc opóźnienia w internecie nie zmieniają wyniku. Na razie tylko 3x3, na kostkach GAN, QiYi i MoYu WeiLong V10 AI.
+W pokojach układasz ten sam scramble co znajomi i rozmawiacie na czacie. Offline Battle stawia dwóch graczy naprzeciw siebie na jednym telefonie.
+
+Zawody
+Śledź nadchodzące zawody WCA i ZKT: grupy, harmonogram i wyniki na żywo na jednej stronie. Z Pro możesz obserwować do 5 zawodników na zawodach i dostawać powiadomienia o ich wynikach oraz o rekordach pobitych w wybranych konkurencjach.
+
+Statystyki i dane
+PB, Ao5, Ao12 i liczba ułożeń są dostępne dla wszystkich. Z Pro masz wszystkie moduły statystyk i wykresy, i możesz ułożyć je pod timerem. Możesz importować dane z csTimer i Twisty Timer oraz eksportować wszystkie ułożenia. Gdy jesteś zalogowany, ułożenia trafiają do kopii zapasowej na serwerze, a aplikacja działa też offline. Z Pro ułożenia synchronizują się na wszystkich twoich urządzeniach.
+
+Z Pro dostajesz też
+Magnet Timer: podnieś magnetyczną kostkę leżącą obok tylnego aparatu telefonu i czas rusza; odłóż ją na stół, a się zatrzyma.
+Uderz, aby zatrzymać: po ułożeniu upuść kostkę albo dłonie na stół i timer staje.
+6 dodatkowych motywów i własne wideo w tle.
+Muzyka, smart cube i GAN Timer w pokojach.
+Publikowanie najlepszych czasów w rankingu.
+Plany miesięczny, roczny i dożywotni.
+
+Aplikacja jest dostępna w 23 językach, także po polsku. Tego samego konta możesz używać w przeglądarce na zktimer.app.

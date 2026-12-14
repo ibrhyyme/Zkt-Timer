@@ -24,4 +24,4 @@ Odalarda müzik, smart küp ve GAN Timer.
 En iyi süreni sıralamada yayınlama.
 Aylık, yıllık ve ömür boyu seçenekleri var.
 
-Uygulama Türkçe, İngilizce, İspanyolca, Rusça ve Çince. Aynı hesapla zktimer.app adresinden tarayıcıda da kullanabilirsin.
+Uygulama 23 dilde. Aynı hesapla zktimer.app adresinden tarayıcıda da kullanabilirsin.

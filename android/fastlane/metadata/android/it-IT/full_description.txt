@@ -1,0 +1,27 @@
+ZKT Timer è un timer per speedcubing che salva ogni risoluzione e ti mostra dove perdi tempo. Puoi cronometrare con il tocco, StackMat, GAN Timer, QiYi Timer o uno smart cube. Ispezione, +2 e DNF seguono il regolamento WCA, e dopo ogni risoluzione arriva un nuovo scramble.
+
+Smart cube
+Gli smart cube GAN, MoYu, QiYi, Giiker e Particula si collegano via Bluetooth. Il cubo gira in 3D sullo schermo mentre lo giri tu. Il tempo parte alla prima mossa e si ferma quando il cubo è risolto. Con Pro vedi i tempi di Cross, F2L, OLL e PLL, il numero di mosse e il TPS di ogni risoluzione, e puoi rivederla mossa per mossa. Le statistiche ti mostrano anche quali casi OLL e PLL ti rallentano.
+
+Trainer di algoritmi
+Più di 40 set, tra cui OLL, PLL, F2L, ZBLL, COLL, CMLL e set per 2x2, 4x4, Pyraminx e Square-1. Ogni caso mostra il suo pattern. Puoi creare i tuoi set ed esercitarti a riconoscere le PLL. Con Pro alleni gli algoritmi su uno smart cube vedendo se ogni mossa è giusta, e puoi scaricare gli algoritmi in PDF.
+
+Online Battle e stanze
+Online Battle ti abbina a qualcuno che sta cercando nello stesso momento. Risolvete entrambi lo stesso scramble su uno smart cube, e chi vince per primo tre round si prende la sfida. I tempi arrivano dall'orologio del cubo stesso, quindi il ritardo della connessione non cambia il risultato. Per ora solo 3x3, con i cubi GAN, QiYi e MoYu WeiLong V10 AI.
+Nelle stanze risolvi lo stesso scramble dei tuoi amici e chatti con loro. Offline Battle mette due giocatori uno di fronte all'altro sullo stesso telefono.
+
+Gare
+Segui le prossime gare WCA e ZKT, con gruppi, programma e risultati in diretta in un'unica pagina. Con Pro puoi seguire fino a 5 partecipanti per gara e ricevere notifiche sui loro risultati e sui record battuti nelle categorie che scegli.
+
+Statistiche e dati
+PB, Ao5, Ao12 e numero di risoluzioni sono per tutti. Con Pro hai tutti i moduli statistici e i grafici, e puoi disporli sotto il timer. Puoi importare da csTimer e Twisty Timer ed esportare tutte le tue risoluzioni. Quando hai fatto l'accesso, le tue risoluzioni vengono salvate sul server, e l'app funziona anche offline. Con Pro le risoluzioni si sincronizzano su tutti i tuoi dispositivi.
+
+Con Pro hai anche
+Magnet Timer: solleva un cubo magnetico da accanto alla fotocamera posteriore del telefono e il tempo parte; rimettilo sul tavolo e si ferma.
+Appoggia per fermare: quando finisci, lascia cadere il cubo o le mani sul tavolo e il timer si ferma.
+6 temi extra e il tuo video come sfondo.
+Musica, smart cube e GAN Timer nelle stanze.
+Pubblicazione dei tuoi tempi migliori in classifica.
+Piani mensile, annuale e a vita.
+
+L'app è disponibile in 23 lingue, italiano compreso. Puoi usare lo stesso account anche dal browser su zktimer.app.
