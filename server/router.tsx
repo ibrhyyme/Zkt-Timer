@@ -208,7 +208,8 @@ function appUseRouteForPage(routePath, route: PageContext) {
 		// the brand result. 301 so search engines move it to the timer. Only the native app,
 		// which renders without this server, still shows the landing.
 		if (routePath === '/welcome') {
-			res.status(301).redirect(mergeRedirectQuery('/timer', rootSearch));
+			// res.redirect(url) alone resets the status to 302: pass it as the first argument.
+			res.redirect(301, mergeRedirectQuery('/timer', rootSearch));
 			return;
 		}
 
