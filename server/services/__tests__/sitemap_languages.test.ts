@@ -21,6 +21,9 @@ jest.mock('../../../client/components/layout/Routes', () => ({
 }));
 
 import {getDefaultSiteMapUrls} from '../sitemap';
+import {SUPPORTED_LANGUAGES} from '../../../shared/i18n_language';
+
+const at = (path: string, lang: string) => `https://zktimer.app${path}${lang === 'en' ? '' : `?lang=${lang}`}`;
 
 describe('site sitemap languages', () => {
 	const prevBase = process.env.BASE_URI;
@@ -34,28 +37,27 @@ describe('site sitemap languages', () => {
 	it('lists every page once per language, the root once as the timer it opens', () => {
 		const locations = getDefaultSiteMapUrls().map((u) => u.location);
 		expect(locations).toEqual([
-			'https://zktimer.app/timer?lang=tr',
-			'https://zktimer.app/timer',
-			'https://zktimer.app/timer?lang=es',
-			'https://zktimer.app/timer?lang=ru',
-			'https://zktimer.app/timer?lang=zh',
-			'https://zktimer.app/welcome?lang=tr',
-			'https://zktimer.app/welcome',
-			'https://zktimer.app/welcome?lang=es',
-			'https://zktimer.app/welcome?lang=ru',
-			'https://zktimer.app/welcome?lang=zh',
+			...SUPPORTED_LANGUAGES.map((lang) => at('/timer', lang)),
+			...SUPPORTED_LANGUAGES.map((lang) => at('/welcome', lang)),
 		]);
+		expect(locations).toContain('https://zktimer.app/timer?lang=de');
+		expect(locations).toContain('https://zktimer.app/welcome?lang=fil');
 	});
 
 	it('gives each entry the full hreflang set with x-default on English', () => {
 		const timer = getDefaultSiteMapUrls().find((u) => u.location === 'https://zktimer.app/timer?lang=tr');
-		expect(timer?.alternates).toEqual([
+		expect(timer?.alternates).toHaveLength(SUPPORTED_LANGUAGES.length + 1);
+		expect(timer?.alternates?.slice(0, 5)).toEqual([
 			{hrefLang: 'tr', location: 'https://zktimer.app/timer?lang=tr'},
 			{hrefLang: 'en', location: 'https://zktimer.app/timer'},
 			{hrefLang: 'es', location: 'https://zktimer.app/timer?lang=es'},
 			{hrefLang: 'ru', location: 'https://zktimer.app/timer?lang=ru'},
 			{hrefLang: 'zh-Hans', location: 'https://zktimer.app/timer?lang=zh'},
-			{hrefLang: 'x-default', location: 'https://zktimer.app/timer'},
 		]);
+		expect(timer?.alternates).toContainEqual({hrefLang: 'de', location: 'https://zktimer.app/timer?lang=de'});
+		expect(timer?.alternates).toContainEqual({hrefLang: 'pt', location: 'https://zktimer.app/timer?lang=pt'});
+		// Filipino is announced as Tagalog, the ISO 639-1 code Google's hreflang takes.
+		expect(timer?.alternates).toContainEqual({hrefLang: 'tl', location: 'https://zktimer.app/timer?lang=fil'});
+		expect(timer?.alternates?.[SUPPORTED_LANGUAGES.length]).toEqual({hrefLang: 'x-default', location: 'https://zktimer.app/timer'});
 	});
 });

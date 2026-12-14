@@ -93,6 +93,8 @@ describe('klipyLocale', () => {
 		expect(klipyLocale('en-US')).toBe('us');
 		expect(klipyLocale('zh')).toBe('cn');
 		expect(klipyLocale(undefined)).toBe('tr');
-		expect(klipyLocale('de')).toBe('tr');
+		expect(klipyLocale('de')).toBe('de');
+		expect(klipyLocale('fil')).toBe('ph');
+		expect(klipyLocale('sv')).toBe('tr');
 	});
 });

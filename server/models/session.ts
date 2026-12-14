@@ -1,19 +1,13 @@
 import uniqid from 'uniqid';
 import {getPrisma} from '../database';
 import {UserAccount} from '../schemas/UserAccount.schema';
+import {createI18nInstance} from '../i18n_server';
+import {FALLBACK_LANGUAGE, matchSupportedLanguage} from '../../shared/i18n_language';
 
-// Must match the i18n key in client 'sessions.new_session' exactly.
-const DEFAULT_SESSION_NAME: Record<string, string> = {
-	tr: 'Yeni Sezon',
-	en: 'New Session',
-	es: 'Nueva sesión',
-	ru: 'Новая сессия',
-	zh: '新建阶段',
-};
-
+// The client's 'sessions.new_session' text, so a new account's first session carries the
+// same name the app would give it.
 export function getDefaultSessionName(locale?: string | null): string {
-	if (!locale) return DEFAULT_SESSION_NAME.en;
-	return DEFAULT_SESSION_NAME[locale] || DEFAULT_SESSION_NAME.en;
+	return createI18nInstance(matchSupportedLanguage(locale) || FALLBACK_LANGUAGE).t('sessions.new_session') as string;
 }
 
 export function createDefaultSession(user: UserAccount, locale?: string | null) {

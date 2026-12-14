@@ -38,7 +38,7 @@ describe('sendSocialLinkedEmail', () => {
 	});
 
 	it('names Apple and falls back to English for an unknown locale', async () => {
-		setting.findUnique.mockResolvedValue({locale: 'de'});
+		setting.findUnique.mockResolvedValue({locale: 'xx'});
 
 		await sendSocialLinkedEmail(user, 'apple');
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlagSvg, FlagCode } from './flag-icons.generated';
 import FancyDropdown, { FancyDropdownOption } from '../../timer/header_control/FancyDropdown';
+import { LANGUAGE_INFO, SUPPORTED_LANGUAGES } from '../../../../shared/i18n_language';
 
 interface Props {
 	// Which edge of the panel lines up with the trigger. 'end' (default) opens
@@ -11,14 +12,13 @@ interface Props {
 	align?: 'start' | 'end';
 }
 
-// i18n language code → ISO country code (for flag). en → us (global preference), zh → cn.
-export const LANG_OPTIONS: { code: string; flag: FlagCode; label: string }[] = [
-	{ code: 'tr', flag: 'tr', label: 'Türkçe' },
-	{ code: 'en', flag: 'us', label: 'English' },
-	{ code: 'es', flag: 'es', label: 'Español' },
-	{ code: 'ru', flag: 'ru', label: 'Русский' },
-	{ code: 'zh', flag: 'cn', label: '中文' },
-];
+// Every shipped language with its own name and flag (shared/i18n_language.ts). The hand-written
+// five keep their place on top; the rest follow in the table's order.
+export const LANG_OPTIONS: { code: string; flag: FlagCode; label: string }[] = SUPPORTED_LANGUAGES.map((code) => ({
+	code,
+	flag: LANGUAGE_INFO[code].country as FlagCode,
+	label: LANGUAGE_INFO[code].nativeName,
+}));
 
 const FLAG_SIZE = 18;
 

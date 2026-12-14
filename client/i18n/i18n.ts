@@ -3,27 +3,53 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { Capacitor } from '@capacitor/core';
 
-import trTranslation from './locales/tr/translation.json';
 import enTranslation from './locales/en/translation.json';
-import esTranslation from './locales/es/translation.json';
-import ruTranslation from './locales/ru/translation.json';
-import zhTranslation from './locales/zh/translation.json';
 import {
 	FALLBACK_LANGUAGE,
 	SUPPORTED_LANGUAGES,
+	localeFileUrl,
 	matchSupportedLanguage,
 } from '../../shared/i18n_language';
 import { LANGUAGE_QUERY_PARAM, languageFromQuery } from '../../shared/seo_language';
+import { settleLanguageSwitch } from './language_switch';
 
+// Only the fallback language is in the bundle. The others (23 languages, about 450 KB of
+// JSON each) are copied to dist/locales/ by esbuild.js and fetched when picked, so a visitor
+// downloads one language instead of all of them. The SSR page preloads the one it rendered
+// (server/html_template.ts), and the client waits for it before hydrating (App.tsx).
 const resources = {
-	tr: { translation: trTranslation },
 	en: { translation: enTranslation },
-	es: { translation: esTranslation },
-	ru: { translation: ruTranslation },
-	zh: { translation: zhTranslation },
+};
+
+const localeBackend = {
+	type: 'backend' as const,
+	init() {},
+	read(language: string, _namespace: string, callback: (err: unknown, data: unknown) => void) {
+		if (typeof window === 'undefined' || typeof fetch === 'undefined') {
+			callback(null, {});
+			return;
+		}
+		const version = String((window as any).__ASSET_VERSION__ || '');
+		fetch(localeFileUrl(language, version))
+			.then((res) => {
+				if (!res.ok) throw new Error(`locale ${language}: HTTP ${res.status}`);
+				return res.json();
+			})
+			// A failed load leaves the language on the English fallback; the next launch retries.
+			.then((data) => callback(null, data), (err) => callback(err, null));
+	},
 };
 
 const LANGUAGE_KEY = 'zkt_language';
+
+function readQueryLanguage(): string | null {
+	try {
+		return languageFromQuery(new URLSearchParams(window.location.search).get(LANGUAGE_QUERY_PARAM));
+	} catch (e) {
+		// No URLSearchParams.
+		return null;
+	}
+}
 
 /**
  * A language this browser already settled on: one the user picked, one a previous launch
@@ -34,12 +60,8 @@ function readSavedLanguage(): string | null {
 	if (typeof window === 'undefined') return null;
 	// ?lang= (a translation's own address, see shared/seo_language.ts): the SSR router
 	// rendered the page in it, so it wins over everything saved before.
-	try {
-		const fromQuery = languageFromQuery(new URLSearchParams(window.location.search).get(LANGUAGE_QUERY_PARAM));
-		if (fromQuery) return fromQuery;
-	} catch (e) {
-		// No URLSearchParams: fall through to what is saved.
-	}
+	const fromQuery = readQueryLanguage();
+	if (fromQuery) return fromQuery;
 	try {
 		const stored = window.localStorage.getItem(LANGUAGE_KEY);
 		if (matchSupportedLanguage(stored)) return stored;
@@ -55,13 +77,22 @@ function readSavedLanguage(): string | null {
 	return null;
 }
 
+// Web: the one-time move off English (shared/language_switch.ts) settles before the saved
+// language is read, following what the SSR router decided for this page. The native app has
+// no server and asks the device after boot (settleNativeLanguageSwitch).
+if (typeof window !== 'undefined' && !Capacitor.isNativePlatform()) {
+	settleLanguageSwitch(readQueryLanguage(), navigator.languages || [navigator.language]);
+}
+
 const savedLanguageAtBoot = readSavedLanguage();
 
-i18n
+const initDone = i18n
+	.use(localeBackend)
 	.use(LanguageDetector)
 	.use(initReactI18next)
 	.init({
 		resources,
+		partialBundledLanguages: true,
 		fallbackLng: FALLBACK_LANGUAGE,
 		supportedLngs: [...SUPPORTED_LANGUAGES],
 		returnObjects: true,
@@ -82,6 +113,12 @@ i18n
 			useSuspense: false,
 		},
 	});
+
+/** Resolves once the starting language is loaded (or failed to load). Render after it. */
+export const i18nReady: Promise<void> = initDone.then(
+	() => undefined,
+	() => undefined
+);
 
 // Client-side: update HTML lang attribute and set cookie for SSR
 function resolveLang(lng: string): string {
@@ -112,6 +149,29 @@ async function adoptDeviceLanguage(): Promise<void> {
 	}
 }
 
+/**
+ * Native half of the one-time move off English (shared/language_switch.ts). iOS reports the
+ * app's own localization in navigator, so the phone's language comes from the Device plugin
+ * when the shell has it; the timer's card then tells the user (LanguageSwitchCard).
+ */
+async function settleNativeLanguageSwitch(): Promise<void> {
+	if (!Capacitor.isNativePlatform()) return;
+	const tags: string[] = [...(navigator.languages || [navigator.language])];
+	if (Capacitor.isPluginAvailable('Device')) {
+		try {
+			const { Device } = await import('@capacitor/device');
+			const { value } = await Device.getLanguageCode();
+			tags.unshift(value);
+		} catch (e) {
+			// navigator alone.
+		}
+	}
+	const switchTo = settleLanguageSwitch(null, tags);
+	if (switchTo && resolveLang(i18n.language) === 'en') {
+		await i18n.changeLanguage(switchTo);
+	}
+}
+
 if (typeof document !== 'undefined') {
 	const lng = resolveLang(i18n.language);
 	document.documentElement.lang = lng;
@@ -125,6 +185,8 @@ if (typeof document !== 'undefined') {
 
 	if (!savedLanguageAtBoot) {
 		adoptDeviceLanguage();
+	} else {
+		settleNativeLanguageSwitch();
 	}
 }
 

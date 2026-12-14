@@ -6,6 +6,7 @@ import {sendPushToUser} from './push';
 import {WcaApiService} from './WcaApiService';
 import WcaCompetitionCountdownNotification from '../resources/notification_types/wca_competition_countdown';
 import WcaFollowCountdownNotification from '../resources/notification_types/wca_follow_countdown';
+import {SUPPORTED_LANGUAGES} from '../../shared/i18n_language';
 
 const TICK_LOCK_TTL_MS = 60 * 60 * 1000; // 1 saat
 const LOCK_KEY = createRedisKey(RedisNamespace.WCA_WCIF, 'countdown_cron_lock');
@@ -167,7 +168,7 @@ async function runTick() {
 
 function getUserLocale(state: {user?: any}): string {
 	const locale = state.user?.settings?.locale;
-	return locale && ['tr', 'en', 'es', 'ru', 'zh'].includes(locale) ? locale : 'en';
+	return locale && (SUPPORTED_LANGUAGES as readonly string[]).includes(locale) ? locale : 'en';
 }
 
 // Takipci icin: yarisma start_date'i target gunlerden birine duser mi?

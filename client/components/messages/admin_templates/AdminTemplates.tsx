@@ -5,14 +5,16 @@ import block from '../../../styles/bem';
 import Button from '../../common/button/Button';
 import {useMe} from '../../../util/hooks/useMe';
 import {isPro} from '../../../lib/pro';
+import {LANGUAGE_INFO, SUPPORTED_LANGUAGES, SupportedLanguage} from '../../../../shared/i18n_language';
 import './AdminTemplates.scss';
 
 const b = block('admin-templates');
 
 /** Keys under admin_templates.items in the translation files, in menu order. */
 const TEMPLATE_KEYS = ['thanks', 'feedback', 'fixed', 'new_feature', 'review', 'record', 'pro_gift', 'pro_granted'] as const;
-const LANGUAGES = ['tr', 'en', 'es', 'ru', 'zh'] as const;
-const DATE_LOCALES: Record<string, string> = {tr: 'tr-TR', en: 'en-GB', es: 'es-ES', ru: 'ru-RU', zh: 'zh-CN'};
+const LANGUAGES = SUPPORTED_LANGUAGES;
+/** English dates read day-month here (en-GB); the rest use their own locale. */
+const dateLocale = (lang: string) => (lang === 'en' ? 'en-GB' : LANGUAGE_INFO[lang as SupportedLanguage]?.locale || 'en-GB');
 /** The owner hands out Pro gifts for 3 months; pro_granted states the end date. */
 const PRO_GIFT_MONTHS = 3;
 
@@ -47,7 +49,7 @@ export default function AdminTemplates({username, recipient, onPick, compact}: P
 	const keys = TEMPLATE_KEYS.filter((key) => key !== 'pro_gift' || !isPro(recipient));
 	const giftEnd = new Date();
 	giftEnd.setMonth(giftEnd.getMonth() + PRO_GIFT_MONTHS);
-	const date = giftEnd.toLocaleDateString(DATE_LOCALES[lang], {day: 'numeric', month: 'long', year: 'numeric'});
+	const date = giftEnd.toLocaleDateString(dateLocale(lang), {day: 'numeric', month: 'long', year: 'numeric'});
 
 	return (
 		<>
@@ -90,7 +92,8 @@ export default function AdminTemplates({username, recipient, onPick, compact}: P
 								key={code}
 								type="button"
 								className={b('lang', {active: lang === code})}
-								onClick={() => setLang(code)}
+								// Only the app's own language is loaded; fetch the picked one first.
+								onClick={() => i18n.loadLanguages(code).then(() => setLang(code))}
 							>
 								{code.toUpperCase()}
 							</button>

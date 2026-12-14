@@ -8,11 +8,12 @@ import {UserAccount, InternalUserAccount} from '../schemas/UserAccount.schema';
 import {createI18nInstance} from '../i18n_server';
 import {notifyAdminsOfProPurchase} from '../services/admin_notification';
 import {planFromProductId, ProductPlan} from '../util/pro_membership';
+import {SUPPORTED_LANGUAGES} from '../../shared/i18n_language';
 
 // Lives in util/pro_membership so the admin Pro list classifies with the same rule.
 export {planFromProductId};
 
-const SUPPORTED_LOCALES = ['tr', 'en', 'es', 'ru', 'zh'];
+const SUPPORTED_LOCALES: readonly string[] = SUPPORTED_LANGUAGES;
 
 export type IapPushKind = 'initial' | 'change' | 'silent';
 

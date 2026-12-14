@@ -5,8 +5,9 @@ import {isZktCompetitionId, zktSlugOf} from '../services/ZktWcaAdapter';
 import {createI18nInstance} from '../i18n_server';
 import {createRedisKey, fetchDataFromCache, RedisNamespace} from '../services/redis';
 import {logger} from '../services/logger';
+import {SUPPORTED_LANGUAGES} from '../../shared/i18n_language';
 
-const SUPPORTED_LANGS = ['tr', 'en', 'es', 'ru', 'zh'];
+const SUPPORTED_LANGS: readonly string[] = SUPPORTED_LANGUAGES;
 const DEFAULT_LANG = 'tr';
 
 // One i18n instance per language, built on first use. The calendar export reads

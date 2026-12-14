@@ -65,10 +65,12 @@ async function getLocale(context: GraphQLContext): Promise<string> {
 function resolveLocale(announcement: any, lang: string) {
 	if (lang === 'tr' || !announcement.translations) return announcement;
 	const t = announcement.translations as Record<string, { title?: string; content?: string }>;
+	// The admin writes the hand-made languages (en, es, ru, zh); the others read English, not
+	// the Turkish original.
 	return {
 		...announcement,
-		title: t[lang]?.title || announcement.title,
-		content: t[lang]?.content || announcement.content,
+		title: t[lang]?.title || t.en?.title || announcement.title,
+		content: t[lang]?.content || t.en?.content || announcement.content,
 	};
 }
 

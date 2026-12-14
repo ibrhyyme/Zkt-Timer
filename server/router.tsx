@@ -23,6 +23,7 @@ import { logger } from './services/logger';
 import { ErrorCode } from './constants/errors';
 import { fillRedirectParams, mergeRedirectQuery } from '../shared/redirect_query';
 import { LANGUAGE_QUERY_PARAM, languageFromQuery } from '../shared/seo_language';
+import { LANGUAGE_SWITCH_KEY, NO_LANGUAGE_SWITCH, pickLanguageSwitch } from '../shared/language_switch';
 import { seedBattleLaunch } from './services/battle_launch_ssr';
 import { seedSiteConfig } from './services/site_config_ssr';
 import { seedTrainerCategory } from './services/trainer_category_ssr';
@@ -161,6 +162,20 @@ function appUseRouteForPage(routePath, route: PageContext) {
 		// shared/seo_language.ts). It wins over the cookie and becomes the visitor's
 		// language, as picking it in settings would; the client reads the same param.
 		const queryLanguage = languageFromQuery(req.query?.[LANGUAGE_QUERY_PARAM]);
+		// Once per browser (shared/language_switch.ts): a visitor saved as 'en' before their
+		// language shipped moves to it. Only an existing cookie with no ?lang= can qualify; every
+		// other path settles the language here, so the rule is recorded as done for them too.
+		if (!req.cookies?.[LANGUAGE_SWITCH_KEY]) {
+			const switchTo =
+				!queryLanguage && req.cookies?.zkt_language
+					? pickLanguageSwitch(req.cookies.zkt_language, parseAcceptLanguage(req.headers['accept-language']))
+					: null;
+			res.cookie(LANGUAGE_SWITCH_KEY, switchTo || NO_LANGUAGE_SWITCH, { maxAge: 365 * 24 * 60 * 60 * 1000, path: '/' });
+			if (switchTo) {
+				res.cookie('zkt_language', switchTo, { maxAge: 365 * 24 * 60 * 60 * 1000, path: '/' });
+				req.cookies.zkt_language = switchTo;
+			}
+		}
 		if (queryLanguage) {
 			res.cookie('zkt_language', queryLanguage, { maxAge: 365 * 24 * 60 * 60 * 1000, path: '/' });
 			if (req.cookies) req.cookies.zkt_language = queryLanguage;

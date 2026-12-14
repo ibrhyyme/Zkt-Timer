@@ -1,4 +1,5 @@
 import SupportTicketReplyNotification from '../support_ticket_reply';
+import {SUPPORTED_LANGUAGES} from '../../../../shared/i18n_language';
 
 // Text methods are pure; send() is the only DB path and is never called here.
 const stubInput: any = {user: {id: 'u1'}, triggeringUser: {id: 'admin'}, sendEmail: false};
@@ -22,11 +23,12 @@ describe('SupportTicketReplyNotification', () => {
 
 	it('falls back to English for a missing or unknown locale', () => {
 		expect(notif(null).subject()).toBe('Support replied to your request');
-		expect(notif('de').linkText()).toBe('View support requests');
+		expect(notif('sv').linkText()).toBe('View support requests');
+		expect(notif('de').linkText()).toBe('Support-Anfragen anzeigen');
 	});
 
-	it('has every key in all five languages', () => {
-		for (const lng of ['tr', 'en', 'es', 'ru', 'zh']) {
+	it('has every key in every supported language', () => {
+		for (const lng of SUPPORTED_LANGUAGES) {
 			const n = notif(lng);
 			for (const text of [n.subject(), n.inAppMessage(), n.message(), n.linkText(), n.categoryName()]) {
 				expect(text).not.toContain('notifications.support_ticket_reply');

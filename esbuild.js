@@ -22,6 +22,23 @@ if (deploying) {
 	watch = false;
 }
 
+// Language files: every language but the bundled English fallback is fetched on demand
+// from dist/locales/<lang>.json (client/i18n/i18n.ts). Minified copies, written at start;
+// like the bundle in watch mode, a translation edit needs a dev restart.
+{
+	const fs = require('fs');
+	const path = require('path');
+	const localesDir = path.join(__dirname, 'client/i18n/locales');
+	const outDir = path.join(__dirname, 'dist/locales');
+	fs.rmSync(outDir, {recursive: true, force: true});
+	fs.mkdirSync(outDir, {recursive: true});
+	for (const lang of fs.readdirSync(localesDir)) {
+		const file = path.join(localesDir, lang, 'translation.json');
+		if (lang === 'en' || !fs.existsSync(file)) continue;
+		fs.writeFileSync(path.join(outDir, `${lang}.json`), JSON.stringify(JSON.parse(fs.readFileSync(file, 'utf-8'))));
+	}
+}
+
 // Solver Web Worker build (cubejs Kociemba - runs off main thread)
 require('esbuild').build({
 	entryPoints: ['client/util/solver-worker-entry.ts'],

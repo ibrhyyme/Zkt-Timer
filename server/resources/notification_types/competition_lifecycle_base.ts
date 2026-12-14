@@ -4,8 +4,9 @@ import {createI18nInstance} from '../../i18n_server';
 import {WcaApiService} from '../../services/WcaApiService';
 import {parseActivityCode} from '../../services/WcifTransformer';
 import {formatCompTime, LifecycleSource, ResultType, TimelineEntry} from '../../services/CompetitionLifecycle';
+import {SUPPORTED_LANGUAGES} from '../../../shared/i18n_language';
 
-export const LIFECYCLE_LOCALES = ['tr', 'en', 'es', 'ru', 'zh'];
+export const LIFECYCLE_LOCALES: readonly string[] = SUPPORTED_LANGUAGES;
 
 export function lifecycleLocale(locale?: string | null): string {
 	return locale && LIFECYCLE_LOCALES.includes(locale) ? locale : 'en';

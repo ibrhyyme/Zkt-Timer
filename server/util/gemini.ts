@@ -1,6 +1,6 @@
 /**
  * Gemini API runtime wrapper. Used for announcement translation.
- * Shares the same endpoint + model + system prompt logic as existing scripts/translate-zh.mjs.
+ * The UI files are translated offline by scripts/translate-locale.mjs, which uses its own model.
  */
 
 const GEMINI_MODEL = 'gemini-2.5-flash-lite';

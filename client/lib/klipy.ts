@@ -15,6 +15,7 @@
  */
 
 import {GIF_PROVIDER_KLIPY} from '../../shared/gif';
+import {LANGUAGE_INFO, matchSupportedLanguage} from '../../shared/i18n_language';
 
 const API_BASE = 'https://api.klipy.com/api/v1';
 const PAGE_SIZE = 24;
@@ -60,13 +61,11 @@ export function isGifSearchAvailable(): boolean {
 
 /**
  * KLIPY's locale is an ISO 3166 country code. The UI language is the only signal used:
- * no geolocation, and the five app languages map onto their main market.
+ * no geolocation, and each app language maps onto its main market (the flag's country).
  */
-const LANGUAGE_TO_COUNTRY: Record<string, string> = {tr: 'tr', en: 'us', es: 'es', ru: 'ru', zh: 'cn'};
-
 export function klipyLocale(language: string | undefined): string {
-	const base = (language || 'tr').slice(0, 2).toLowerCase();
-	return LANGUAGE_TO_COUNTRY[base] || 'tr';
+	const lang = matchSupportedLanguage(language || 'tr');
+	return lang ? LANGUAGE_INFO[lang].country : 'tr';
 }
 
 function pickRendition(size: any): {url: string; width: number; height: number} | null {

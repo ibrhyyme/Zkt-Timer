@@ -24,6 +24,7 @@ import {
 import {
 	announcementShownThisLoad,
 	featureTipShownThisLoad,
+	languageSwitchCardShownThisLoad,
 	noteWelcomeCardShown,
 } from '../../../lib/feature_tips/store';
 
@@ -123,9 +124,9 @@ export default function WelcomeCard({ blocked }: Props) {
 		showTimerRef.current = setTimeout(() => {
 			showTimerRef.current = null;
 			if (blockedRef.current || modalOpenRef.current) return;
-			// A feature tip or the announcement window had this app open: the card waits for the
-			// next one (pickWelcomeCard catches up on a missed stage).
-			if (featureTipShownThisLoad() || announcementShownThisLoad()) return;
+			// A feature tip, the language card or the announcement window had this app open: the
+			// card waits for the next one (pickWelcomeCard catches up on a missed stage).
+			if (featureTipShownThisLoad() || announcementShownThisLoad() || languageSwitchCardShownThisLoad()) return;
 			const next = pickWelcomeCard(WELCOME_CARDS, getAnonSolveCount(), readSeen(), {
 				native: isNative(),
 				appStripShown: appStripShown(),

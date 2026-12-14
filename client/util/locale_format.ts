@@ -6,19 +6,11 @@
 // on an English browser then saw "11,663" next to "12.135" on one screen. Every helper
 // here takes the i18next language explicitly (pass `i18n.language`), so the output only
 // depends on the language picked in the app. Pure Intl, no i18n import: unit-testable.
-
-const INTL_LOCALES: Record<string, string> = {
-	tr: 'tr-TR',
-	en: 'en-US',
-	es: 'es-ES',
-	ru: 'ru-RU',
-	zh: 'zh-CN',
-};
+import {FALLBACK_LANGUAGE, LANGUAGE_INFO, matchSupportedLanguage} from '../../shared/i18n_language';
 
 /** i18next language ("tr", "tr-TR") to the BCP 47 locale Intl should use. */
 export function intlLocale(language: string | null | undefined): string {
-	const primary = String(language || '').toLowerCase().split(/[-_]/)[0];
-	return INTL_LOCALES[primary] || INTL_LOCALES.en;
+	return LANGUAGE_INFO[matchSupportedLanguage(language) || FALLBACK_LANGUAGE].locale;
 }
 
 /** 12450 -> "12.450" (tr), "12,450" (en), "12 450" (ru). */

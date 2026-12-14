@@ -160,7 +160,7 @@ describe('buildZktAnnouncementText', () => {
 	});
 
 	it('falls back to English for an unknown locale', () => {
-		const a = buildZktAnnouncementText('de', {stage: 'opened', competitionName: 'ZKT Ankara', openAt, timezone: null});
+		const a = buildZktAnnouncementText('xx', {stage: 'opened', competitionName: 'ZKT Ankara', openAt, timezone: null});
 		expect(a.title).toBe('ZKT Ankara: registration is open');
 	});
 });

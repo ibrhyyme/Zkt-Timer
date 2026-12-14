@@ -5,7 +5,7 @@ import Helmet from 'react-helmet';
 import { resourceUri } from '../../../util/storage';
 import { useBattleLaunch } from '../../battle/useBattleLaunch';
 import { battleCanonicalPath, isLaunchNoIndexPath } from '../../battle/battle_landing_modes';
-import { FALLBACK_LANGUAGE, matchSupportedLanguage } from '../../../../shared/i18n_language';
+import { FALLBACK_LANGUAGE, LANGUAGE_INFO, SUPPORTED_LANGUAGES, matchSupportedLanguage } from '../../../../shared/i18n_language';
 import { languageAlternates, localizedPath } from '../../../../shared/seo_language';
 import { TrainerCategorySeo, trainerCategoryCopy } from '../../../util/trainer/category_seo';
 import { useTrainerCategorySeo } from '../../../util/trainer/useTrainerCategorySeo';
@@ -39,12 +39,12 @@ export const DEFAULT_FEATURED_IMAGE = resourceUri('/images/og/timer-2026-11.jpg'
 export const SITE_URL = 'https://zktimer.app';
 export const LOGO_URL = `${SITE_URL}/public/images/zkt-logo.png`;
 
-export const OG_LOCALE_MAP: Record<string, string> = {
-	tr: 'tr_TR', en: 'en_US', es: 'es_ES', ru: 'ru_RU', zh: 'zh_CN'
-};
-const LANG_CODE_MAP: Record<string, string> = {
-	tr: 'tr-TR', en: 'en-US', es: 'es-ES', ru: 'ru-RU', zh: 'zh-CN'
-};
+export const OG_LOCALE_MAP: Record<string, string> = Object.fromEntries(
+	SUPPORTED_LANGUAGES.map((lang) => [lang, LANGUAGE_INFO[lang].ogLocale])
+);
+const LANG_CODE_MAP: Record<string, string> = Object.fromEntries(
+	SUPPORTED_LANGUAGES.map((lang) => [lang, LANGUAGE_INFO[lang].locale])
+);
 
 /**
  * hreflang links tying a page to its translations (shared/seo_language.ts). Returned as

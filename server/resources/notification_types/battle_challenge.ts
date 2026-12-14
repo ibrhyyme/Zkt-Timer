@@ -4,8 +4,9 @@ import {NotificationType} from '../../@types/enums';
 import {createI18nInstance} from '../../i18n_server';
 import {challengePath} from '../../../shared/battle/challenge';
 import {CHALLENGE_TTL_SEC} from '../../../shared/battle/config';
+import {SUPPORTED_LANGUAGES} from '../../../shared/i18n_language';
 
-const LOCALES = ['tr', 'en', 'es', 'ru', 'zh'];
+const LOCALES: readonly string[] = SUPPORTED_LANGUAGES;
 
 interface BattleChallengeMeta {
 	code: string;

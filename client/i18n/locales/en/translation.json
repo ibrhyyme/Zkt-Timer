@@ -7001,6 +7001,10 @@
     "new_looks_title": "New themes and backgrounds",
     "new_looks": "Appearance settings have 4 new themes and 3 new ready-made backgrounds."
   },
+  "language_switch": {
+    "title": "Zkt-Timer is now in English",
+    "text": "Your browser uses this language, so we switched to it."
+  },
   "welcome_cards": {
     "saved_here_title": "Welcome",
     "saved_here": "For now your times are only on this device. Create an account and they are backed up to our server too, so they will not get lost.",

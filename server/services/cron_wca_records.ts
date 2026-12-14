@@ -9,6 +9,7 @@ import {watchMatchesRecord, WatchRule, RecordCandidate} from './record_radar_mat
 import {ZktFederationService} from './ZktFederationService';
 import {ZKT_PREFIX} from './ZktWcaAdapter';
 import RecordBrokenNotification, {RecordSource} from '../resources/notification_types/record_broken';
+import {SUPPORTED_LANGUAGES} from '../../shared/i18n_language';
 
 const TICK_LOCK_TTL_MS = 170_000; // < 3 min interval
 const LOCK_KEY = createRedisKey(RedisNamespace.WCA_WCIF, 'record_radar_cron_lock');
@@ -64,7 +65,7 @@ function dateStr(offsetDays: number): string {
 
 function userLocale(user: any): string {
 	const locale = user?.settings?.locale;
-	return locale && ['tr', 'en', 'es', 'ru', 'zh'].includes(locale) ? locale : 'en';
+	return locale && (SUPPORTED_LANGUAGES as readonly string[]).includes(locale) ? locale : 'en';
 }
 
 /**

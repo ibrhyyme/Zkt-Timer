@@ -11,18 +11,9 @@
 //
 // Pure: imported by the SSR router, the sitemap job and the client header.
 
-import {FALLBACK_LANGUAGE, SUPPORTED_LANGUAGES, SupportedLanguage, matchSupportedLanguage} from './i18n_language';
+import {FALLBACK_LANGUAGE, LANGUAGE_INFO, SUPPORTED_LANGUAGES, SupportedLanguage, matchSupportedLanguage} from './i18n_language';
 
 export const LANGUAGE_QUERY_PARAM = 'lang';
-
-/** hreflang value per shipped language. The Chinese translation is Simplified. */
-const HREFLANG: Record<SupportedLanguage, string> = {
-	tr: 'tr',
-	en: 'en',
-	es: 'es',
-	ru: 'ru',
-	zh: 'zh-Hans',
-};
 
 /** `?lang=` value of a request, or null when absent or not a language we ship. */
 export function languageFromQuery(value: unknown): SupportedLanguage | null {
@@ -45,7 +36,7 @@ export interface LanguageAlternate {
 /** One hreflang alternate per shipped language, plus x-default on the fallback language. */
 export function languageAlternates(path: string): LanguageAlternate[] {
 	return [
-		...SUPPORTED_LANGUAGES.map((lang) => ({hrefLang: HREFLANG[lang], path: localizedPath(path, lang)})),
+		...SUPPORTED_LANGUAGES.map((lang) => ({hrefLang: LANGUAGE_INFO[lang].hreflang, path: localizedPath(path, lang)})),
 		{hrefLang: 'x-default', path: localizedPath(path, FALLBACK_LANGUAGE)},
 	];
 }

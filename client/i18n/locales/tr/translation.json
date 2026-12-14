@@ -6979,6 +6979,10 @@
     "new_looks_title": "Yeni temalar ve arka planlar",
     "new_looks": "Görünüm ayarlarına 4 yeni tema ve 3 yeni hazır arka plan geldi."
   },
+  "language_switch": {
+    "title": "Zkt-Timer artık Türkçe",
+    "text": "Tarayıcın bu dilde olduğu için dili değiştirdik."
+  },
   "welcome_cards": {
     "saved_here_title": "Hoş geldin",
     "saved_here": "Sürelerin şimdilik yalnız bu cihazda. Hesap açarsan sunucuya da yedeklenir, kaybolmaz.",

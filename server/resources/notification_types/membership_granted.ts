@@ -2,8 +2,9 @@ import Notification from './notification';
 import {NotificationInput} from '../../@types/interfaces/server.interface';
 import {NotificationType} from '../../@types/enums';
 import {createI18nInstance} from '../../i18n_server';
+import {LANGUAGE_INFO, SUPPORTED_LANGUAGES, SupportedLanguage} from '../../../shared/i18n_language';
 
-const SUPPORTED_LOCALES = ['tr', 'en', 'es', 'ru', 'zh'];
+const SUPPORTED_LOCALES: readonly string[] = SUPPORTED_LANGUAGES;
 
 export default class MembershipGrantedNotification extends Notification {
 	private membershipType: 'pro' | 'premium';
@@ -29,10 +30,7 @@ export default class MembershipGrantedNotification extends Notification {
 	}
 
 	private formatDateTime(date: Date): string {
-		const localeMap: Record<string, string> = {
-			tr: 'tr-TR', en: 'en-US', es: 'es-ES', ru: 'ru-RU', zh: 'zh-CN',
-		};
-		return date.toLocaleString(localeMap[this.locale] || 'en-US', {
+		return date.toLocaleString(LANGUAGE_INFO[this.locale as SupportedLanguage]?.locale || 'en-US', {
 			day: 'numeric',
 			month: 'long',
 			year: 'numeric',

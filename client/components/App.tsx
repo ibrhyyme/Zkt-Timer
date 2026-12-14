@@ -1,4 +1,4 @@
-import '../i18n/i18n';
+import { i18nReady } from '../i18n/i18n';
 import React from 'react';
 import 'seedrandom';
 import thunk from 'redux-thunk';
@@ -59,22 +59,28 @@ const tree = (
 // The native bundle's generated index.html ships an empty #app (no SSR).
 // React 17's hydrate() quietly rendered into it; React 19's hydrateRoot() would
 // report a hydration error and re-render the whole tree on every launch.
-const container = document.getElementById('app');
-if (container.hasChildNodes()) {
-	hydrateRoot(container, tree);
-} else {
-	const root = createRoot(container);
-	flushSync(() => root.render(tree));
-	// The shell's static boot cover (build-native-bundle.js) stands in until the first page is
-	// on screen. Removed here rather than in a layout, because routes outside the App shell
-	// (/welcome for every signed-out user) never mount LoadingCover.
-	document.getElementById('boot-cover')?.remove();
-	// Capgo: the bundle booted. Sent here for the same reason: from the App layout alone, a
-	// session that stayed on /welcome past appReadyTimeout had its fresh OTA rolled back.
-	if (Capacitor.isPluginAvailable('CapacitorUpdater')) {
-		import('@capgo/capacitor-updater')
-			.then(({ CapacitorUpdater }) => CapacitorUpdater.notifyAppReady())
-			.catch(() => {});
+// Waits for the language file: the server rendered in that language, and hydrating with
+// the English fallback would not match its markup.
+i18nReady.then(mount);
+
+function mount() {
+	const container = document.getElementById('app');
+	if (container.hasChildNodes()) {
+		hydrateRoot(container, tree);
+	} else {
+		const root = createRoot(container);
+		flushSync(() => root.render(tree));
+		// The shell's static boot cover (build-native-bundle.js) stands in until the first page is
+		// on screen. Removed here rather than in a layout, because routes outside the App shell
+		// (/welcome for every signed-out user) never mount LoadingCover.
+		document.getElementById('boot-cover')?.remove();
+		// Capgo: the bundle booted. Sent here for the same reason: from the App layout alone, a
+		// session that stayed on /welcome past appReadyTimeout had its fresh OTA rolled back.
+		if (Capacitor.isPluginAvailable('CapacitorUpdater')) {
+			import('@capgo/capacitor-updater')
+				.then(({ CapacitorUpdater }) => CapacitorUpdater.notifyAppReady())
+				.catch(() => {});
+		}
 	}
 }
 

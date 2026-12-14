@@ -8,6 +8,10 @@ type Env = {
 	navigatorLanguage?: string;
 	stored?: string | null;
 	cookie?: string;
+	/** Other cookies, e.g. the SSR router's zkt_lang_switch. */
+	cookies?: Record<string, string>;
+	/** Other localStorage entries. */
+	storage?: Record<string, string>;
 	/** window.location.search, e.g. "?lang=tr" (a translation's own address). */
 	search?: string;
 	beforeDeviceAnswers?: (i18n: any) => Promise<void> | void;
@@ -18,6 +22,7 @@ const flush = () => new Promise((r) => setImmediate(r));
 async function boot(env: Env) {
 	const store: Record<string, string> = {};
 	if (env.stored) store.zkt_language = env.stored;
+	Object.assign(store, env.storage);
 	const localStorage = {
 		getItem: (k: string) => (k in store ? store[k] : null),
 		setItem: (k: string, v: string) => { store[k] = String(v); },
@@ -25,6 +30,7 @@ async function boot(env: Env) {
 	};
 	const cookieJar: Record<string, string> = {};
 	if (env.cookie) cookieJar.zkt_language = env.cookie;
+	Object.assign(cookieJar, env.cookies);
 	const document = {
 		documentElement: { lang: '' },
 		get cookie() {
@@ -86,8 +92,13 @@ describe('native first launch language', () => {
 		expect(document.documentElement.lang).toBe('tr');
 	});
 
-	it('opens English on a German phone', async () => {
+	it('opens German on a German phone', async () => {
 		const { i18n } = await boot({ native: true, deviceLanguage: 'de', navigatorLanguage: 'de-DE' });
+		expect(i18n.language).toBe('de');
+	});
+
+	it('opens English on a phone in a language we do not ship', async () => {
+		const { i18n } = await boot({ native: true, deviceLanguage: 'sv', navigatorLanguage: 'sv-SE' });
 		expect(i18n.language).toBe('en');
 	});
 
@@ -97,9 +108,10 @@ describe('native first launch language', () => {
 	});
 
 	it('never overrides a saved choice', async () => {
-		const { i18n, getLanguageCode } = await boot({ native: true, deviceLanguage: 'tr', navigatorLanguage: 'tr-TR', stored: 'en' });
-		expect(getLanguageCode).not.toHaveBeenCalled();
+		const { i18n } = await boot({ native: true, deviceLanguage: 'tr', navigatorLanguage: 'tr-TR', stored: 'en' });
 		expect(i18n.language).toBe('en');
+		const spanish = await boot({ native: true, deviceLanguage: 'vi', navigatorLanguage: 'vi-VN', stored: 'es' });
+		expect(spanish.i18n.language).toBe('es');
 	});
 
 	it('keeps the navigator guess when the shell has no Device plugin', async () => {
@@ -128,5 +140,62 @@ describe('native first launch language', () => {
 		const { i18n, getLanguageCode } = await boot({ native: false, deviceLanguage: 'ru', navigatorLanguage: 'en-US', cookie: 'tr' });
 		expect(getLanguageCode).not.toHaveBeenCalled();
 		expect(i18n.language).toBe('tr');
+	});
+});
+
+// One-time move off English for browsers saved as 'en' before their language shipped
+// (shared/language_switch.ts).
+describe('one-time language switch', () => {
+	it('native: moves a saved English to the phone language once, and leaves a card notice', async () => {
+		const { i18n, store } = await boot({ native: true, deviceLanguage: 'vi', navigatorLanguage: 'en-US', stored: 'en' });
+		expect(i18n.language).toBe('vi');
+		expect(store.zkt_language).toBe('vi');
+		expect(store.zkt_lang_switch).toBe('vi');
+		expect(store.zkt_lang_switch_notice).toBe('vi');
+	});
+
+	it('native: never runs a second time', async () => {
+		const { i18n } = await boot({ native: true, deviceLanguage: 'vi', stored: 'en', storage: { zkt_lang_switch: '0' } });
+		expect(i18n.language).toBe('en');
+	});
+
+	it('web: follows the language the SSR router switched to, so hydration matches', async () => {
+		const { i18n, store } = await boot({
+			native: false,
+			navigatorLanguage: 'vi-VN',
+			stored: 'en',
+			cookie: 'vi',
+			cookies: { zkt_lang_switch: 'vi' },
+		});
+		expect(i18n.language).toBe('vi');
+		expect(store.zkt_language).toBe('vi');
+		expect(store.zkt_lang_switch).toBe('vi');
+		expect(store.zkt_lang_switch_notice).toBe('vi');
+	});
+
+	it('web: follows the server when it decided not to switch', async () => {
+		const { i18n, store } = await boot({
+			native: false,
+			navigatorLanguage: 'vi-VN',
+			stored: 'en',
+			cookie: 'en',
+			cookies: { zkt_lang_switch: '0' },
+		});
+		expect(i18n.language).toBe('en');
+		expect(store.zkt_lang_switch).toBe('0');
+		expect(store.zkt_lang_switch_notice).toBeUndefined();
+	});
+
+	it('web: an old server switch does not undo English picked since', async () => {
+		// localStorage was cleared; the cookies remember the switch and the later pick.
+		const { i18n } = await boot({ native: false, navigatorLanguage: 'vi-VN', cookie: 'en', cookies: { zkt_lang_switch: 'vi' } });
+		expect(i18n.language).toBe('en');
+	});
+
+	it('web: leaves a Turkish browser on the English it chose', async () => {
+		const { i18n, store, cookieJar } = await boot({ native: false, navigatorLanguage: 'tr-TR', stored: 'en', cookie: 'en' });
+		expect(i18n.language).toBe('en');
+		expect(store.zkt_lang_switch).toBe('0');
+		expect(cookieJar.zkt_lang_switch).toBe('0');
 	});
 });

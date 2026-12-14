@@ -82,7 +82,8 @@ describe('locale_format', () => {
 
 	it('maps region tags and unknown languages', () => {
 		expect(intlLocale('tr-TR')).toBe('tr-TR');
-		expect(intlLocale('de')).toBe('en-US');
+		expect(intlLocale('de')).toBe('de-DE');
+		expect(intlLocale('sv')).toBe('en-US');
 	});
 
 	it('picks at most three units and drops seconds past an hour', () => {

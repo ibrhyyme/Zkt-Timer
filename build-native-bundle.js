@@ -3,7 +3,7 @@
  *
  * Output: native-bundle/
  *   index.html          (generated below — client-only boot shell)
- *   dist/               (app.min.js/css + the three worker bundles, copied from ./dist)
+ *   dist/               (app.min.js/css, the three worker bundles and locales/, copied from ./dist)
  *   public/             (runtime assets, copied from ./public minus exclusions)
  *
  * The directory layout mirrors the live site's URL structure on purpose: hardcoded
@@ -122,6 +122,12 @@ for (const file of DIST_FILES) {
 		continue;
 	}
 	fs.copyFileSync(src, path.join(distOut, file));
+}
+// Language files fetched on demand (client/i18n/i18n.ts); the app must have them offline.
+if (fs.existsSync(path.join(DIST, 'locales'))) {
+	copyDir(path.join(DIST, 'locales'), path.join(distOut, 'locales'), null);
+} else {
+	missing.push('locales/');
 }
 if (missing.length) {
 	console.error('[native-bundle] Missing build outputs (run `yarn build` first):', missing.join(', '));

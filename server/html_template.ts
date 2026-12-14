@@ -1,4 +1,5 @@
 import { HelmetData } from 'react-helmet';
+import { FALLBACK_LANGUAGE, localeFileUrl, matchSupportedLanguage } from '../shared/i18n_language';
 
 export interface HtmlPagePayload {
 	html: string;
@@ -17,6 +18,13 @@ export default (payload: HtmlPagePayload) => {
 	// Cache-busting: Browsers download new files at each deployment
 	const version = process.env.RELEASE_NAME || Date.now().toString();
 
+	// The client hydrates only after this page's language file has loaded (client/i18n/i18n.ts),
+	// so start that download with the HTML instead of after the bundle.
+	const pageLang = matchSupportedLanguage(lang);
+	const localePreload = pageLang && pageLang !== FALLBACK_LANGUAGE
+		? `<link rel="preload" href="${localeFileUrl(pageLang, version)}" as="fetch" crossorigin="anonymous">`
+		: '';
+
 	return `
 		<!DOCTYPE html>
 		<html lang="${lang}">
@@ -25,6 +33,7 @@ export default (payload: HtmlPagePayload) => {
 				<meta http-equiv="X-UA-Compatible" content="ie=edge" />
 				<script>try{var _t=JSON.parse(localStorage.getItem('zkt_theme')),_p=location.pathname.split('/')[1];if(_t&&['login','signup','wca-signup','zkt-signup','social-signup','welcome','links'].indexOf(_p)<0){var _h=document.documentElement,_s=_h.style;if(_t.bg)_s.setProperty('--background-color',_t.bg);if(_t.mod)_s.setProperty('--module-color',_t.mod);if(_t.btn)_s.setProperty('--button-color',_t.btn);if(_t.txt)_s.setProperty('--text-color',_t.txt);if(_t.pri)_s.setProperty('--primary-color',_t.pri);if(_t.sec)_s.setProperty('--secondary-color',_t.sec);_h.classList.add(_t.light?'theme-light':'theme-dark');}}catch(e){}</script>
 				<link rel="stylesheet" href="${distBase}/${cssFileName}?v=${version}">
+				${localePreload}
 				<link rel="stylesheet" href="/public/cubing-icons/cubing-icons.css">
 				<link rel="icon" type="image/png" href="${resourceBase}/images/zkt-logo.png?v=${version}">
 				<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">

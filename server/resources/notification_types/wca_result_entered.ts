@@ -3,6 +3,7 @@ import {NotificationInput} from '../../@types/interfaces/server.interface';
 import {NotificationType} from '../../@types/enums';
 import {createI18nInstance} from '../../i18n_server';
 import {isZktCompetitionId} from '../../services/ZktWcaAdapter';
+import {SUPPORTED_LANGUAGES} from '../../../shared/i18n_language';
 
 interface WcaResultEnteredMeta {
 	competitionId: string;
@@ -21,7 +22,7 @@ export default class WcaResultEnteredNotification extends Notification {
 	constructor(input: NotificationInput, meta: WcaResultEnteredMeta) {
 		super(input);
 		this.meta = meta;
-		const locale = meta.locale && ['tr', 'en', 'es', 'ru', 'zh'].includes(meta.locale) ? meta.locale : 'en';
+		const locale = meta.locale && (SUPPORTED_LANGUAGES as readonly string[]).includes(meta.locale) ? meta.locale : 'en';
 		this.i18n = createI18nInstance(locale);
 	}
 

@@ -13,6 +13,7 @@ import {WcaApiService} from '../services/WcaApiService';
 import RecordBrokenNotification, {RecordSource} from '../resources/notification_types/record_broken';
 import {ZktFederationService} from '../services/ZktFederationService';
 import {ZKT_PREFIX, zktRecordsToRecordEntries} from '../services/ZktWcaAdapter';
+import {SUPPORTED_LANGUAGES} from '../../shared/i18n_language';
 
 const EVENT_SET = new Set(WCA_EVENT_IDS);
 const CONTINENT_SET = new Set(WCA_CONTINENTS.map((c) => c.id));
@@ -115,7 +116,7 @@ export class RecordWatchResolver {
 		@Arg('source', {nullable: true}) source?: string
 	): Promise<boolean> {
 		const {user} = context;
-		const loc = locale && ['tr', 'en', 'es', 'ru', 'zh'].includes(locale) ? locale : 'en';
+		const loc = locale && (SUPPORTED_LANGUAGES as readonly string[]).includes(locale) ? locale : 'en';
 		const src: RecordSource = String(source).toUpperCase() === 'ZKT' ? 'ZKT' : 'WCA';
 
 		let meta: any = null;

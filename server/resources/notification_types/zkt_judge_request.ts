@@ -5,8 +5,9 @@ import {createI18nInstance} from '../../i18n_server';
 import {WcaApiService} from '../../services/WcaApiService';
 import {judgeStaffPath} from '../../services/zkt_judge_progress';
 import type {JudgeRequestNotify, JudgeRequestPurpose} from '../../services/zkt_judge_request';
+import {SUPPORTED_LANGUAGES} from '../../../shared/i18n_language';
 
-const LOCALES = ['tr', 'en', 'es', 'ru', 'zh'];
+const LOCALES: readonly string[] = SUPPORTED_LANGUAGES;
 
 export interface ZktJudgeRequestMeta {
 	purpose: JudgeRequestPurpose;

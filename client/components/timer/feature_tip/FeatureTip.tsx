@@ -13,6 +13,7 @@ import {
 	announcementShownThisLoad,
 	countFeatureTipView,
 	featureTipShownThisLoad,
+	languageSwitchCardShownThisLoad,
 	markFeatureTipSeen,
 	noteFeatureTipShown,
 	readFeatureTipPreview,
@@ -75,7 +76,13 @@ export default function FeatureTip({ blocked }: Props) {
 				setTip(preview);
 				return;
 			}
-			if (featureTipShownThisLoad() || announcementShownThisLoad() || welcomeCardShownThisLoad()) return;
+			if (
+				featureTipShownThisLoad() ||
+				announcementShownThisLoad() ||
+				welcomeCardShownThisLoad() ||
+				languageSwitchCardShownThisLoad()
+			)
+				return;
 			const startedAt = firstSolveTime();
 			if (startedAt === null) return;
 			const next = pickFeatureTip(FEATURE_TIPS, readFeatureTipState(), Date.now(), isFeatureTipRelevant, startedAt);

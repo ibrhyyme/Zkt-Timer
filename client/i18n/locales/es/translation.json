@@ -7002,6 +7002,10 @@
     "new_looks_title": "Nuevos temas y fondos",
     "new_looks": "En Apariencia hay 4 temas nuevos y 3 fondos listos nuevos."
   },
+  "language_switch": {
+    "title": "Zkt-Timer ya está en español",
+    "text": "Tu navegador usa este idioma, así que lo cambiamos."
+  },
   "welcome_cards": {
     "saved_here_title": "Te damos la bienvenida",
     "saved_here": "Por ahora tus tiempos solo están en este dispositivo. Si creas una cuenta, también se guarda una copia en el servidor y no los perderás.",

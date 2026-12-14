@@ -5596,7 +5596,7 @@
     "player_2": "玩家 2",
     "share_text": "ZKT Timer 对战：{{player1}} {{score1}}，{{player2}} {{score2}}",
     "settings": "设置",
-    "+2": "+2",
+    "plus_two": "+2",
     "dnf": "DNF",
     "display": "显示",
     "round_detail": "第 {{number}} 回合",
@@ -6962,6 +6962,10 @@
     "look": "看看",
     "new_looks_title": "新主题和背景",
     "new_looks": "外观设置新增了 4 个主题和 3 个预设背景。"
+  },
+  "language_switch": {
+    "title": "Zkt-Timer 现已支持中文",
+    "text": "你的浏览器使用这种语言，所以我们已切换过来。"
   },
   "welcome_cards": {
     "saved_here_title": "欢迎",

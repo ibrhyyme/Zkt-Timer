@@ -23,6 +23,8 @@ let announcementShown = false;
 // A visitor's welcome card (lib/welcome_cards) uses the same spot on the timer: the two never
 // share an app open.
 let welcomeCardShown = false;
+// The card that tells a visitor their language was switched (LanguageSwitchCard), same spot.
+let languageSwitchCardShown = false;
 
 export function readFeatureTipState(): FeatureTipState {
 	try {
@@ -77,4 +79,12 @@ export function noteWelcomeCardShown() {
 
 export function welcomeCardShownThisLoad(): boolean {
 	return welcomeCardShown;
+}
+
+export function noteLanguageSwitchCardShown() {
+	languageSwitchCardShown = true;
+}
+
+export function languageSwitchCardShownThisLoad(): boolean {
+	return languageSwitchCardShown;
 }

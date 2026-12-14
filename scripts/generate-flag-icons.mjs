@@ -29,9 +29,12 @@ const SOURCES = [
 ];
 
 // i18n language flag codes (ISO country code used for the flag artwork).
-// en -> us (global preference), zh -> cn. Keep in sync with LANG_OPTIONS
-// in client/components/common/language_switcher/LanguageSwitcher.tsx.
-const CODES = ['tr', 'us', 'es', 'ru', 'cn'];
+// en -> us (global preference), zh -> cn. Keep in sync with LANGUAGE_INFO[].country
+// in shared/i18n_language.ts.
+const CODES = [
+	'tr', 'us', 'es', 'ru', 'cn',
+	'de', 'fr', 'it', 'br', 'pl', 'nl', 'ua', 'vn', 'id', 'my', 'th', 'jp', 'kr', 'in', 'ph', 'cz', 'ro', 'hu',
+];
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(

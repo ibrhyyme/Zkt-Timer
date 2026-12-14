@@ -24,6 +24,7 @@ jest.mock('../../../client/components/layout/Routes', () => ({
 }));
 
 import {getDefaultSiteMapUrls} from '../sitemap';
+import {SUPPORTED_LANGUAGES} from '../../../shared/i18n_language';
 
 describe('site sitemap trainer categories', () => {
 	const prevBase = process.env.BASE_URI;
@@ -46,7 +47,7 @@ describe('site sitemap trainer categories', () => {
 	it('gives a category page its translations and hreflang set', () => {
 		const tr = getDefaultSiteMapUrls(false, ['oll']).find((u) => u.location === 'https://zktimer.app/trainer/algorithms/oll?lang=tr');
 		expect(tr?.alternates).toContainEqual({hrefLang: 'x-default', location: 'https://zktimer.app/trainer/algorithms/oll'});
-		expect(tr?.alternates).toHaveLength(6);
+		expect(tr?.alternates).toHaveLength(SUPPORTED_LANGUAGES.length + 1);
 	});
 
 	it('leaves out the judge tool, the native data bridge, the link-in-bio page and the solve history', () => {

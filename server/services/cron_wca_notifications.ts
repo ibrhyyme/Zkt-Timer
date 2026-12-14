@@ -14,6 +14,7 @@ import {isZktCompetitionId} from './ZktWcaAdapter';
 import {judgedOnPhone, resultReadyToNotify} from './result_notify_ready';
 import {createI18nInstance} from '../i18n_server';
 import {archiveCompetition} from './CompetitionArchiveService';
+import {SUPPORTED_LANGUAGES} from '../../shared/i18n_language';
 
 const TICK_LOCK_TTL_MS = 55_000;
 const LOCK_KEY = createRedisKey(RedisNamespace.WCA_WCIF, 'notifications_cron_lock');
@@ -125,7 +126,7 @@ async function loadStates() {
 
 function getUserLocale(state: StateRow): string {
 	const locale = (state.user as any)?.settings?.locale;
-	return locale && ['tr', 'en', 'es', 'ru', 'zh'].includes(locale) ? locale : 'en';
+	return locale && (SUPPORTED_LANGUAGES as readonly string[]).includes(locale) ? locale : 'en';
 }
 
 async function processCompetition(compId: string, states: StateRow[]): Promise<number> {
@@ -493,7 +494,7 @@ async function loadFollows() {
 
 function getFollowLocale(follow: FollowRow): string {
 	const locale = (follow.user as any)?.settings?.locale;
-	return locale && ['tr', 'en', 'es', 'ru', 'zh'].includes(locale) ? locale : 'en';
+	return locale && (SUPPORTED_LANGUAGES as readonly string[]).includes(locale) ? locale : 'en';
 }
 
 async function sendFollowResultEntered(

@@ -6,12 +6,34 @@ import 'dayjs/locale/en';
 import 'dayjs/locale/es';
 import 'dayjs/locale/ru';
 import 'dayjs/locale/zh-cn';
+import 'dayjs/locale/de';
+import 'dayjs/locale/fr';
+import 'dayjs/locale/it';
+import 'dayjs/locale/pt-br';
+import 'dayjs/locale/pl';
+import 'dayjs/locale/nl';
+import 'dayjs/locale/uk';
+import 'dayjs/locale/vi';
+import 'dayjs/locale/id';
+import 'dayjs/locale/ms';
+import 'dayjs/locale/th';
+import 'dayjs/locale/ja';
+import 'dayjs/locale/ko';
+import 'dayjs/locale/hi';
+import 'dayjs/locale/tl-ph';
+import 'dayjs/locale/cs';
+import 'dayjs/locale/ro';
+import 'dayjs/locale/hu';
 import i18n from '../i18n/i18n';
+import {matchSupportedLanguage} from '../../shared/i18n_language';
 
-// App language -> dayjs locale. Chinese is zh-cn in dayjs; without it zh fell back to Turkish.
-const DAYJS_LOCALES: [string, string][] = [['tr', 'tr'], ['en', 'en'], ['es', 'es'], ['ru', 'ru'], ['zh', 'zh-cn']];
+// App language -> dayjs locale where the names differ. Chinese is zh-cn in dayjs; without it
+// zh fell back to Turkish.
+const DAYJS_LOCALES: Record<string, string> = {zh: 'zh-cn', pt: 'pt-br', fil: 'tl-ph'};
 function resolveLang(lng: string): string {
-	return DAYJS_LOCALES.find(([app]) => lng?.startsWith(app))?.[1] || 'tr';
+	const lang = matchSupportedLanguage(lng);
+	if (!lang) return 'tr';
+	return DAYJS_LOCALES[lang] || lang;
 }
 
 dayjs.extend(relativeTime);

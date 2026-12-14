@@ -3,13 +3,14 @@ import {GraphQLContext} from '../@types/interfaces/server.interface';
 import {LandingStats} from '../schemas/LandingStats.schema';
 import {WcaApiService} from '../services/WcaApiService';
 import {createRedisKey, RedisNamespace, getValueFromRedis, setKeyInRedis} from '../services/redis';
+import {SUPPORTED_LANGUAGES} from '../../shared/i18n_language';
 
 const CACHE_TTL_SECONDS = 15 * 60; // 15 dk
 const CACHE_KEY = 'landing_stats_v2';
 
 // Statik destek metrikleri
 const SUPPORTED_EVENT_COUNT = 17; // WCA resmi etkinlik sayisi
-const SUPPORTED_LANGUAGE_COUNT = 5; // tr, en, es, ru, zh
+const SUPPORTED_LANGUAGE_COUNT = SUPPORTED_LANGUAGES.length;
 
 @Resolver()
 export class LandingStatsResolver {

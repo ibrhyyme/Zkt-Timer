@@ -83,10 +83,12 @@ describe('phoneStartFor', () => {
 });
 
 describe('watchLanguage', () => {
-	it('sends one of the five app languages, Turkish otherwise', () => {
+	it('sends one of the five watch languages, English for any other app language', () => {
 		expect(watchLanguage('en')).toBe('en');
 		expect(watchLanguage('zh-CN')).toBe('zh');
-		expect(watchLanguage('de')).toBe('tr');
+		// The app ships German, the watch does not: a German user gets English, not Turkish.
+		expect(watchLanguage('de')).toBe('en');
+		expect(watchLanguage('fil')).toBe('en');
 		expect(watchLanguage(undefined)).toBe('tr');
 	});
 });

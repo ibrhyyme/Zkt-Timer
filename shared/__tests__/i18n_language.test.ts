@@ -7,8 +7,14 @@ describe('matchSupportedLanguage', () => {
 		expect(matchSupportedLanguage('EN')).toBe('en');
 	});
 
+	it('maps the older Indonesian and Tagalog codes', () => {
+		expect(matchSupportedLanguage('in-ID')).toBe('id');
+		expect(matchSupportedLanguage('tl')).toBe('fil');
+		expect(matchSupportedLanguage('fil-PH')).toBe('fil');
+	});
+
 	it('rejects languages we do not ship and junk', () => {
-		expect(matchSupportedLanguage('de-DE')).toBeNull();
+		expect(matchSupportedLanguage('sv-SE')).toBeNull();
 		expect(matchSupportedLanguage('')).toBeNull();
 		expect(matchSupportedLanguage(undefined)).toBeNull();
 		// "tro" must not count as Turkish just because it starts with "tr"
@@ -18,11 +24,11 @@ describe('matchSupportedLanguage', () => {
 
 describe('pickSupportedLanguage', () => {
 	it('takes the first shipped language in preference order', () => {
-		expect(pickSupportedLanguage(['de-DE', 'tr-TR', 'en-US'])).toBe('tr');
+		expect(pickSupportedLanguage(['sv-SE', 'tr-TR', 'en-US'])).toBe('tr');
 	});
 
 	it('returns null when nothing matches', () => {
-		expect(pickSupportedLanguage(['de', 'fr'])).toBeNull();
+		expect(pickSupportedLanguage(['sv', 'da'])).toBeNull();
 		expect(pickSupportedLanguage([])).toBeNull();
 	});
 });

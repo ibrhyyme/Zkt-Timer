@@ -9,6 +9,7 @@
 
 import crypto from 'crypto';
 import {flattenActivities, parseActivityCode, WcifData, WcifPerson, WcifVenue} from './WcifTransformer';
+import {LANGUAGE_INFO, SupportedLanguage} from '../../shared/i18n_language';
 
 export type LifecycleSource = 'wca' | 'zkt';
 
@@ -580,7 +581,8 @@ export function decideReminder(args: {
 
 // --- Formatting -----------------------------------------------------------------
 
-const LOCALE_TAGS: Record<string, string> = {tr: 'tr-TR', en: 'en-GB', es: 'es-ES', ru: 'ru-RU', zh: 'zh-CN'};
+// English reads day-month (en-GB); every other language uses its own locale.
+const LOCALE_TAGS: Record<string, string> = {en: 'en-GB'};
 
 export type CompTimeStyle = 'weekday_time' | 'date_time' | 'time';
 
@@ -598,7 +600,7 @@ export function formatCompTime(iso: string | Date | null, timeZone: string | nul
 		options.day = 'numeric';
 		options.month = 'long';
 	}
-	const tag = LOCALE_TAGS[locale] || 'en-GB';
+	const tag = LOCALE_TAGS[locale] || LANGUAGE_INFO[locale as SupportedLanguage]?.locale || 'en-GB';
 	try {
 		return new Intl.DateTimeFormat(tag, {...options, timeZone: timeZone || 'UTC'}).format(date);
 	} catch {

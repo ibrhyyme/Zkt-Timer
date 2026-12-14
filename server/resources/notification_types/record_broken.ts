@@ -2,6 +2,7 @@ import Notification from './notification';
 import {NotificationInput} from '../../@types/interfaces/server.interface';
 import {NotificationType} from '../../@types/enums';
 import {createI18nInstance} from '../../i18n_server';
+import {SUPPORTED_LANGUAGES} from '../../../shared/i18n_language';
 
 /**
  * A record was broken at a live competition, for either authority.
@@ -36,7 +37,7 @@ export default class RecordBrokenNotification extends Notification {
 	constructor(input: NotificationInput, meta: RecordBrokenMeta) {
 		super(input);
 		this.meta = meta;
-		const locale = meta.locale && ['tr', 'en', 'es', 'ru', 'zh'].includes(meta.locale) ? meta.locale : 'en';
+		const locale = meta.locale && (SUPPORTED_LANGUAGES as readonly string[]).includes(meta.locale) ? meta.locale : 'en';
 		this.i18n = createI18nInstance(locale);
 	}
 

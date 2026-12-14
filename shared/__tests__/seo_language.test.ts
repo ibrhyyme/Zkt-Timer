@@ -21,7 +21,11 @@ describe('localizedPath', () => {
 describe('languageAlternates', () => {
 	it('lists every shipped language once plus x-default on English', () => {
 		const alternates = languageAlternates('/timer');
-		expect(alternates.map((a) => a.hrefLang)).toEqual(['tr', 'en', 'es', 'ru', 'zh-Hans', 'x-default']);
+		expect(alternates.map((a) => a.hrefLang)).toEqual([
+			'tr', 'en', 'es', 'ru', 'zh-Hans',
+			'de', 'fr', 'it', 'pt', 'pl', 'nl', 'uk', 'vi', 'id', 'ms', 'th', 'ja', 'ko', 'hi', 'tl', 'cs', 'ro', 'hu',
+			'x-default',
+		]);
 		expect(alternates.find((a) => a.hrefLang === 'x-default')?.path).toBe('/timer');
 		expect(alternates.find((a) => a.hrefLang === 'tr')?.path).toBe('/timer?lang=tr');
 	});
@@ -31,7 +35,8 @@ describe('languageFromQuery', () => {
 	it('accepts shipped languages only', () => {
 		expect(languageFromQuery('tr')).toBe('tr');
 		expect(languageFromQuery('TR')).toBe('tr');
-		expect(languageFromQuery('de')).toBeNull();
+		expect(languageFromQuery('de')).toBe('de');
+		expect(languageFromQuery('sv')).toBeNull();
 		expect(languageFromQuery(['tr', 'en'])).toBeNull();
 		expect(languageFromQuery(undefined)).toBeNull();
 	});

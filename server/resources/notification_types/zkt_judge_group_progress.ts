@@ -4,8 +4,9 @@ import {NotificationType} from '../../@types/enums';
 import {createI18nInstance} from '../../i18n_server';
 import {WcaApiService} from '../../services/WcaApiService';
 import {judgeStaffPath, type JudgeProgressGroup} from '../../services/zkt_judge_progress';
+import {SUPPORTED_LANGUAGES} from '../../../shared/i18n_language';
 
-const LOCALES = ['tr', 'en', 'es', 'ru', 'zh'];
+const LOCALES: readonly string[] = SUPPORTED_LANGUAGES;
 
 export interface ZktJudgeGroupProgressMeta {
 	competition: {id: string; slug: string; name: string};

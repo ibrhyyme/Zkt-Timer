@@ -93,10 +93,12 @@ export function phoneStartFor(ageMs: unknown, now: number): number {
 	return now - age;
 }
 
-/** The two-letter code the watch understands; anything else is the app's fallback. */
+/** The watch speaks five languages; an app language it lacks gets English, the app's fallback. */
+const WATCH_LANGUAGES = ['tr', 'en', 'es', 'ru', 'zh'];
 export function watchLanguage(i18nLanguage: string | undefined): string {
-	const code = (i18nLanguage || '').slice(0, 2).toLowerCase();
-	return ['tr', 'en', 'es', 'ru', 'zh'].includes(code) ? code : 'tr';
+	const code = (i18nLanguage || '').toLowerCase().split(/[-_]/)[0];
+	if (WATCH_LANGUAGES.includes(code)) return code;
+	return code ? 'en' : 'tr';
 }
 
 export const READY_HOLD_MIN = 1;

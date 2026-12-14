@@ -22,6 +22,7 @@ import TimerVideoBackground from './timer_background/TimerVideoBackground';
 import PresetBackground from './timer_background/presets/PresetBackground';
 import FeatureTip from './feature_tip/FeatureTip';
 import WelcomeCard from './welcome_card/WelcomeCard';
+import LanguageSwitchCard from './language_switch_card/LanguageSwitchCard';
 import { isPresetBackgroundId } from './timer_background/presets/preset_shaders';
 import { resolveTimerBackground } from '../../../shared/timer_background';
 import { smartCubePuzzleFor } from './helpers/util';
@@ -447,6 +448,11 @@ export default function Timer(props: TimerProps) {
 						    never in the same app open as a feature tip. */}
 						{!props.inModal && (
 							<WelcomeCard blocked={!!context.timeStartedAt || !!context.inInspection || isStreamer} />
+						)}
+						{/* Once, after the app moved a visitor off English to their own language
+						    (shared/language_switch.ts): same spot, never with the cards above. */}
+						{!props.inModal && (
+							<LanguageSwitchCard blocked={!!context.timeStartedAt || !!context.inInspection || isStreamer} />
 						)}
 						{/* Mobile: catches touches across the whole screen while the timer runs or
 							inspection counts down, so KeyWatcher sees them wherever they land. Its

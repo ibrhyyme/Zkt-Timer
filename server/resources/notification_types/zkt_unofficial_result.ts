@@ -4,8 +4,9 @@ import {NotificationType} from '../../@types/enums';
 import {createI18nInstance} from '../../i18n_server';
 import {formatWcaResult} from '../../services/CompetitionLifecycle';
 import type {JudgeEndResult} from '../../services/zkt_judge_end';
+import {SUPPORTED_LANGUAGES} from '../../../shared/i18n_language';
 
-const LOCALES = ['tr', 'en', 'es', 'ru', 'zh'];
+const LOCALES: readonly string[] = SUPPORTED_LANGUAGES;
 
 export interface ZktUnofficialResultMeta {
 	competition: {id: string; slug: string; name: string};
