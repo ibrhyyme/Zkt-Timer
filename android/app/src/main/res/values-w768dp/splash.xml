@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Root font-size is 14px from 768 to 1500 CSS px: 288dp - 2 x 88dp = 112dp = 8rem. -->
-    <dimen name="splash_logo_inset">88dp</dimen>
+    <!-- Root font-size is 14px from 768 to 1500 CSS px: 112dp = 8rem, (288 - 112) / 2 = 88 = 88/288. -->
+    <item name="splash_logo_inset" type="fraction">30.556%</item>
 </resources>
