@@ -11,7 +11,7 @@ let loading: Promise<Record<string, string>> | null = null;
 export function loadLLPatterns(): Promise<Record<string, string>> {
 	if (cache) return Promise.resolve(cache);
 	if (!loading) {
-		loading = fetch('/public/trainer/ll-patterns.json')
+		loading = fetch('/public/trainer/ll-patterns.json?v=2')
 			.then((res) => res.json())
 			.then((data) => {
 				cache = data;

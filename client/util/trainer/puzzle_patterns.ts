@@ -18,7 +18,7 @@ let loading: Promise<PuzzlePatterns> | null = null;
 export function loadPuzzlePatterns(): Promise<PuzzlePatterns> {
 	if (cache) return Promise.resolve(cache);
 	if (!loading) {
-		loading = fetch('/public/trainer/puzzle-patterns.json')
+		loading = fetch('/public/trainer/puzzle-patterns.json?v=2')
 			.then((res) => res.json())
 			.then((data) => {
 				cache = data;

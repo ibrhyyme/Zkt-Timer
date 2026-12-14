@@ -38,7 +38,7 @@ export default (payload: HtmlPagePayload) => {
 				<link rel="icon" type="image/png" href="${resourceBase}/images/zkt-logo.png?v=${version}">
 				<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 				<!-- PWA Manifest -->
-				<link rel="manifest" href="/public/manifest.webmanifest">
+				<link rel="manifest" href="/public/manifest.webmanifest?v=2">
 				<meta name="theme-color" content="#0F142B">
 
 				<!-- iOS / PWA -->

@@ -73,7 +73,7 @@ export default function LinksPage() {
 
 			<main className={b('body')}>
 				<header className={b('head')}>
-					<img className={b('logo')} src="/public/images/zkt-logo.png" alt="" />
+					<img className={b('logo')} src="/public/images/zkt-logo.png?v=2" alt="" />
 					<h1 className={b('name')}>ZKT Timer</h1>
 					<p className={b('tagline')}>{t('links_page.tagline')}</p>
 				</header>

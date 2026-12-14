@@ -705,7 +705,7 @@ export async function generateTrainerPdf({category, categoryDescription, algorit
 		robotoBoldBuf,
 	] = await Promise.all([
 		import('jspdf'),
-		loadAsBase64('/public/images/zkt-logo-dark.png'),
+		loadAsBase64('/public/images/zkt-logo-dark.png?v=2'),
 		loadFontAsArrayBuffer('/public/fonts/Roboto-Regular.ttf'),
 		loadFontAsArrayBuffer('/public/fonts/Roboto-Bold.ttf'),
 		loadLLPatterns(),

@@ -238,7 +238,7 @@ export default function CuberCardCanvas({user, integration, records, zktProfile}
 							{/* The card is always dark, so the ZKT mark takes its light-lettered
 							    file outright instead of following the app theme. */}
 							<img
-								src={resourceUri(isZkt ? '/images/zkt-logo.png' : '/images/logos/wca_logo.svg')}
+								src={resourceUri(isZkt ? '/images/zkt-logo.png?v=2' : '/images/logos/wca_logo.svg')}
 								alt={isZkt ? 'ZKT' : 'WCA'}
 								className={b('wca-logo')}
 								crossOrigin="anonymous"
@@ -302,7 +302,7 @@ export default function CuberCardCanvas({user, integration, records, zktProfile}
 			)}
 
 			<div className={b('watermark')}>
-				<img src={resourceUri('/images/zkt-logo.png')} alt="" className={b('watermark-logo')} />
+				<img src={resourceUri('/images/zkt-logo.png?v=2')} alt="" className={b('watermark-logo')} />
 				ZKT TIMER
 			</div>
 		</div>

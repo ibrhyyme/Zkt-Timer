@@ -107,7 +107,7 @@ async function loadAssets(pdf: jsPDF): Promise<Assets> {
 		loadArrayBuffer('/public/fonts/Roboto-Bold.ttf'),
 		loadArrayBuffer('/public/fonts/ComicNeue-Bold.ttf'),
 		loadArrayBuffer('/public/fonts/ComicNeue-Regular.ttf'),
-		loadAsDataUrl('/public/images/zkt-logo-dark.png'),
+		loadAsDataUrl('/public/images/zkt-logo-dark.png?v=2'),
 		loadAsDataUrl('/public/images/sponsors/beyoglu.png'),
 	]);
 

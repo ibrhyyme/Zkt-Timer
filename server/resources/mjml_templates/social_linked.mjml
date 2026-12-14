@@ -18,7 +18,7 @@
 			<!-- HEADER: logo + wordmark -->
 			<mj-section padding="32px 32px 24px">
 				<mj-column>
-					<mj-image src="https://zktimer.app/public/images/zkt-logo.png" alt="ZKT Timer" width="56px" height="56px" padding="0" href="https://zktimer.app" />
+					<mj-image src="https://zktimer.app/public/images/zkt-logo.png?v=2" alt="ZKT Timer" width="56px" height="56px" padding="0" href="https://zktimer.app" />
 					<mj-text align="center" font-size="15px" font-weight="700" color="#0E1015" letter-spacing="0.2px" padding="10px 0 0">ZKT Timer</mj-text>
 				</mj-column>
 			</mj-section>

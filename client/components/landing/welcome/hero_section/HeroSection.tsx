@@ -141,7 +141,7 @@ export default function HeroSection() {
 					{/* Logo — scale yerine fadeInUp kullanildi (framer-motion SSR scale leading-zero bug'i) */}
 					<motion.div className={b('logo-wrap')} variants={fadeInUp}>
 						<img
-							src="/public/images/zkt-logo.png"
+							src="/public/images/zkt-logo.png?v=2"
 							alt="ZKT Timer Logo"
 							className={b('logo')}
 						/>

@@ -110,7 +110,7 @@ export default function LandingNav(props: Props) {
 		<div className={b({scrolled})}>
 			<div className={b('body')}>
 				<a href="/" className={b('brand')}>
-					<img src="/public/images/zkt-logo.png" alt="" width={28} height={28} />
+					<img src="/public/images/zkt-logo.png?v=2" alt="" width={28} height={28} />
 					<span>ZKT Timer</span>
 				</a>
 				<div className={b('links')}>

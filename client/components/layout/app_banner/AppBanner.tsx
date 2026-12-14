@@ -68,7 +68,7 @@ export default function AppBanner(props: Props) {
 
 	return (
 		<div className={`${b()} ${own()}`} ref={ref}>
-			<img className={own('icon')} src={resourceUri('images/zkt-logo.png')} alt="" width={28} height={28} />
+			<img className={own('icon')} src={resourceUri('images/zkt-logo.png?v=2')} alt="" width={28} height={28} />
 			<span className={b('text')}>{t('app_banner.text')}</span>
 			<a href={PLAY_STORE_URL} className={b('cta')} target="_blank" rel="noopener noreferrer">
 				Google Play

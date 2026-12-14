@@ -91,11 +91,11 @@ const INDEX_HTML = `<!DOCTYPE html>
 		<script>try{var _t=JSON.parse(localStorage.getItem('zkt_theme')),_p=location.pathname.split('/')[1];if(_t&&['login','signup','wca-signup','zkt-signup','social-signup','welcome','links'].indexOf(_p)<0){var _h=document.documentElement,_s=_h.style;if(_t.bg)_s.setProperty('--background-color',_t.bg);if(_t.mod)_s.setProperty('--module-color',_t.mod);if(_t.btn)_s.setProperty('--button-color',_t.btn);if(_t.txt)_s.setProperty('--text-color',_t.txt);if(_t.pri)_s.setProperty('--primary-color',_t.pri);if(_t.sec)_s.setProperty('--secondary-color',_t.sec);_h.classList.add(_t.light?'theme-light':'theme-dark');}}catch(e){}</script>
 		<link rel="stylesheet" href="/dist/app.min.css?v=${version}">
 		<link rel="stylesheet" href="/public/cubing-icons/cubing-icons.css">
-		<link rel="icon" type="image/png" href="/public/images/zkt-logo.png">
+		<link rel="icon" type="image/png" href="/public/images/zkt-logo.png?v=2">
 		<style>body{margin:0;background:#12141C}#app{min-height:100vh}</style>
 	</head>
 	<body>
-		<div id="boot-cover" class="zt-loading-cover" aria-hidden="true"><span class="zt-logo spin" style="width:8rem;height:8rem"><img class="zt-logo__img zt-logo__img--dark" src="/public/images/zkt-logo.png" alt=""><img class="zt-logo__img zt-logo__img--light" src="/public/images/zkt-logo-white.png" alt=""></span></div>
+		<div id="boot-cover" class="zt-loading-cover" aria-hidden="true"><span class="zt-logo spin" style="width:8rem;height:8rem"><img class="zt-logo__img zt-logo__img--dark" src="/public/images/zkt-logo.png?v=2" alt=""><img class="zt-logo__img zt-logo__img--light" src="/public/images/zkt-logo-white.png?v=2" alt=""></span></div>
 		<script>try{window.Capacitor.nativePromise('SplashScreen','hide',{}).catch(function(){})}catch(e){}</script>
 		<div id="app"></div>
 	</body>

@@ -369,7 +369,7 @@ export default function PbShareSheet({ sources }: Props) {
 	const showDate = style.showDate !== false;
 
 	// The logo the site shows on a ground of that lightness: the bright one under light text.
-	const logoPath = isLightRgb(hexToRgbTriplet(textColor)) ? '/public/images/zkt-logo.png' : '/public/images/zkt-logo-white.png';
+	const logoPath = isLightRgb(hexToRgbTriplet(textColor)) ? '/public/images/zkt-logo.png?v=2' : '/public/images/zkt-logo-white.png?v=2';
 	const [logo, setLogo] = useState<{ path: string; image: CanvasImageSource | null }>({ path: '', image: null });
 	useEffect(() => {
 		let cancelled = false;

@@ -37,7 +37,7 @@ export const DEFAULT_KEYWORDS = "rubiks cube timer, cube timer, speedcubing time
 // an overwrite in place keeps showing the old picture for weeks.
 export const DEFAULT_FEATURED_IMAGE = resourceUri('/images/og/timer-2026-11.jpg');
 export const SITE_URL = 'https://zktimer.app';
-export const LOGO_URL = `${SITE_URL}/public/images/zkt-logo.png`;
+export const LOGO_URL = `${SITE_URL}/public/images/zkt-logo.png?v=2`;
 
 export const OG_LOCALE_MAP: Record<string, string> = Object.fromEntries(
 	SUPPORTED_LANGUAGES.map((lang) => [lang, LANGUAGE_INFO[lang].ogLocale])
@@ -529,7 +529,7 @@ export default function Header(props: Props) {
 		<Helmet>
 			<title>{finalTitle}</title>
 			<link rel="canonical" href={fullUrl} />
-			<link rel="icon" type="image/png" href="/public/images/zkt-logo.png" />
+			<link rel="icon" type="image/png" href="/public/images/zkt-logo.png?v=2" />
 
 			{shouldNoIndex && <meta name="robots" content="noindex, nofollow" />}
 			{!shouldNoIndex && renderLanguageAlternates(canonicalPath)}

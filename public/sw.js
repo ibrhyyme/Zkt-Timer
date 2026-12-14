@@ -11,9 +11,9 @@ const CORE = [
   '/dist/app.min.js?v=' + CACHE_VERSION,
   '/dist/app.min.css?v=' + CACHE_VERSION,
   '/public/cubing-icons/cubing-icons.css',
-  '/public/manifest.webmanifest',
-  '/public/images/apple-touch-icon.png',
-  '/public/images/zkt-logo.png'
+  '/public/manifest.webmanifest?v=2',
+  '/public/images/apple-touch-icon.png?v=2',
+  '/public/images/zkt-logo.png?v=2'
 ];
 
 // Last-resort offline page for navigations with an empty cache (e.g. first
@@ -241,8 +241,8 @@ self.addEventListener('push', (event) => {
   const payloadData = data.data || (data.notification && data.notification.data) || {};
   const options = {
     body: (data.notification && data.notification.body) || '',
-    icon: '/public/images/zkt-logo.png',
-    badge: '/public/images/apple-touch-icon.png',
+    icon: '/public/images/zkt-logo.png?v=2',
+    badge: '/public/images/apple-touch-icon.png?v=2',
     data: payloadData
   };
   event.waitUntil(self.registration.showNotification(title, options));

@@ -49,7 +49,7 @@ export function getAlgNotation(category: string, text: string): string | null {
 	return notations.get(category)?.get(textKey(text)) ?? null;
 }
 
-const PUBLIC_LIBRARY_URL = '/public/trainer/default-algs.json';
+const PUBLIC_LIBRARY_URL = '/public/trainer/default-algs.json?v=2';
 const IDB_NAME = 'zkt-trainer-library';
 const IDB_STORE = 'entries';
 const MAINS_KEY = 'mains';

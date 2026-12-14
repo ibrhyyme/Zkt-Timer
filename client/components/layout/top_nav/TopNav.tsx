@@ -21,7 +21,7 @@ export default function TopNav(props: Props) {
 				<div className={b('logo')}>
 					<a href="/">
 						<img
-							src={white ? '/public/images/zkt-logo-white.png' : '/public/images/zkt-logo.png'}
+							src={white ? '/public/images/zkt-logo-white.png?v=2' : '/public/images/zkt-logo.png?v=2'}
 							alt="ZKT Timer"
 						/>
 					</a>

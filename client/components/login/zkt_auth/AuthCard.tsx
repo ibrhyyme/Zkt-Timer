@@ -32,7 +32,7 @@ export default function AuthCard({ mode, setMode, children }: Props) {
 		<div className={b('card')}>
 			<div className={b('logo-container')}>
 				<img
-					src={resourceUri('/images/zkt-logo.png')}
+					src={resourceUri('/images/zkt-logo.png?v=2')}
 					alt="Zeka Küpü Türkiye"
 					className={b('logo')}
 				/>
