@@ -85,6 +85,8 @@ app.use(compression());
 // Body limit: 5MB is sufficient for GraphQL + REST (DoS protection — previously 200MB).
 // IAP webhook payloads are small, 256KB is enough. Upload route is separate.
 app.use('/api/iap/revenuecat-webhook', bodyParser.json({ limit: '256kb' }));
+// Crash reports are small; a bigger body is not a report (handler trims fields further).
+app.use('/api/client-crash', bodyParser.json({ limit: '32kb' }));
 app.use(bodyParser.json({ limit: '5mb' }));
 app.use(cookieParser());
 
@@ -278,6 +280,15 @@ app.get(['/security.txt', '/.well-known/security.txt'], (_req, res) => {
 });
 
 // JS/CSS files with deployment hash → safe for long-term caching
+// Source maps never leave the server (server/util/client_crash/source_map.ts reads them
+// from sourcemaps/). esbuild writes none into dist/; this keeps a stray one private too.
+app.use('/dist', (req, res, next) => {
+	if (req.path.endsWith('.map')) {
+		res.status(404).end();
+		return;
+	}
+	next();
+});
 app.use('/dist', express.static(`${__dirname}/../dist`, { maxAge: '1y', immutable: true }));
 
 // /public — 30-day cache for image/font files (important for LCP), 1-day for others
@@ -517,6 +528,10 @@ app.post('/api/iap/revenuecat-webhook', revenueCatWebhookHandler);
 // IAP sync — instant RevenueCat check after restore/purchase
 import { iapSyncHandler } from './api/iap_sync';
 app.post('/api/iap/sync', iapSyncHandler);
+
+// Client error reports (our own crash reporting, no third party). See the client-crash skill.
+import { clientCrashHandler } from './api/client_crash';
+app.post('/api/client-crash', clientCrashHandler);
 
 // Cover images for YouTube links shared in DMs. Routed through us so the reader's IP
 // and the video someone sent them privately never reach Google. See the handler.

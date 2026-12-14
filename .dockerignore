@@ -4,6 +4,7 @@ client/@types/generated
 node_modules
 build
 dist
+sourcemaps
 migrations
 .git
 .idea

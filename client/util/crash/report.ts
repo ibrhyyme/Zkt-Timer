@@ -1,0 +1,118 @@
+import {getApiBase} from '../api-base';
+import {getSessionToken} from '../auth/session-token';
+import {isAndroidNative, isNative} from '../platform';
+
+/**
+ * Our own client error reporting: POSTs to /api/client-crash on our server, nothing
+ * goes to a third party. Same code on the web and in the native WebView (absolute API
+ * base + Bearer there). Server side and admin page: see the client-crash skill.
+ */
+
+type CrashKind = 'boundary' | 'error' | 'rejection';
+
+// One broken page can throw in a loop; a handful of reports says everything.
+const MAX_REPORTS_PER_PAGE = 10;
+
+let sent = 0;
+const seen = new Set<string>();
+let sessionCounted = false;
+let crashCounted = false;
+
+/**
+ * The heartbeat's first successful tick counts this page load as a session for the
+ * crash-free rate; a crash report sent before that counts it instead. One count either way.
+ */
+export function takeSessionCount(): boolean {
+	if (sessionCounted) return false;
+	sessionCounted = true;
+	return true;
+}
+
+/** Undo for a heartbeat that failed to go out, so the next one carries the count. */
+export function releaseSessionCount(): void {
+	sessionCounted = false;
+}
+
+// Errors we cannot act on: offline fetches, extension code, a cross-origin script
+// without detail, ResizeObserver's harmless loop warning. Server filters the same.
+const NOISE = /^(Script error\.?|ResizeObserver loop.*|Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?|The network connection was lost\.?)$/i;
+
+function describe(error: unknown): {message: string; stack: string} {
+	if (error instanceof Error) {
+		return {message: `${error.name}: ${error.message}`, stack: error.stack || ''};
+	}
+	if (typeof error === 'string') return {message: error, stack: ''};
+	try {
+		return {message: JSON.stringify(error)?.slice(0, 500) || String(error), stack: ''};
+	} catch (e) {
+		return {message: String(error), stack: ''};
+	}
+}
+
+export function reportClientError(kind: CrashKind, error: unknown, componentStack?: string | null): void {
+	if (typeof window === 'undefined') return;
+	try {
+		const {message, stack} = describe(error);
+		const bare = error instanceof Error ? error.message : message;
+		if (NOISE.test(bare.trim()) || /-extension:\/\//.test(stack.split('\n').slice(0, 3).join('\n'))) return;
+
+		const key = `${message}|${stack.split('\n')[1] || ''}`;
+		if (seen.has(key) || sent >= MAX_REPORTS_PER_PAGE) return;
+		seen.add(key);
+		sent++;
+
+		const fatal = kind === 'boundary';
+		const countCrash = fatal && !crashCounted;
+		if (countCrash) crashCounted = true;
+
+		const body = JSON.stringify({
+			kind,
+			message,
+			stack,
+			component_stack: componentStack || null,
+			path: window.location.pathname,
+			release: process.env.RELEASE_NAME,
+			platform: isNative() ? (isAndroidNative() ? 'android' : 'ios') : 'web',
+			count_session: takeSessionCount(),
+			count_crash: countCrash,
+		});
+		void send(body);
+	} catch (e) {
+		// Reporting must never add a second failure.
+	}
+}
+
+async function send(body: string): Promise<void> {
+	try {
+		const headers: Record<string, string> = {'Content-Type': 'application/json'};
+		if (isNative()) {
+			headers['X-ZKT-Native'] = '1';
+			const token = await getSessionToken();
+			if (token) headers.Authorization = `Bearer ${token}`;
+		}
+		await fetch(`${getApiBase()}/api/client-crash`, {
+			method: 'POST',
+			headers,
+			body,
+			credentials: isNative() ? 'include' : 'same-origin',
+			// The page may be reloaded right after a crash; let the request finish.
+			keepalive: true,
+		});
+	} catch (e) {
+		// Offline or blocked: the report is lost, nothing else to do.
+	}
+}
+
+let installed = false;
+
+/** Errors outside React rendering: event handlers, timers, promises nobody awaited. */
+export function installGlobalErrorHandlers(): void {
+	if (installed || typeof window === 'undefined') return;
+	installed = true;
+	window.addEventListener('error', (event: ErrorEvent) => {
+		reportClientError('error', event.error ?? event.message);
+	});
+	window.addEventListener('unhandledrejection', (event: PromiseRejectionEvent) => {
+		reportClientError('rejection', event.reason);
+	});
+}

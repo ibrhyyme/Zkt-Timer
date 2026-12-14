@@ -74,6 +74,9 @@ interface FancyDropdownProps {
 	// this must not close the panel it lives in.
 	nested?: boolean;
 	disabled?: boolean;
+	// Rows laid out in this many columns, in a wider panel (two on a phone). For a long list of
+	// short names that should all be in view at once, such as the 23 languages.
+	columns?: 3;
 }
 
 export default function FancyDropdown(props: FancyDropdownProps) {
@@ -96,6 +99,7 @@ export default function FancyDropdown(props: FancyDropdownProps) {
 		noTriggerStyles,
 		nested,
 		disabled,
+		columns,
 	} = props;
 
 	// Open control — scroll selected item to center of panel.
@@ -218,7 +222,7 @@ export default function FancyDropdown(props: FancyDropdownProps) {
 
 			<Select.Portal>
 				<Select.Content
-					className={[b('panel'), panelClassName].filter(Boolean).join(' ')}
+					className={[b('panel', { columns: !!columns }), panelClassName].filter(Boolean).join(' ')}
 					position="popper"
 					side={placement.side}
 					// Not in reversed use: the panel is placed in physical coordinates there.
@@ -239,7 +243,7 @@ export default function FancyDropdown(props: FancyDropdownProps) {
 					<Select.Viewport
 						// The list is turned, not the panel: the panel's transform-origin is the
 						// trigger's anchor point, so turning it would swing it off-screen.
-						className={b('viewport', { reversed })}
+						className={b('viewport', { reversed, columns: !!columns })}
 						ref={viewportRef}
 						// Radix Select's scroll lock (react-remove-scroll, a non-capture document
 						// listener) judges the drag direction physically, so in a turned list it

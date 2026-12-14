@@ -21,6 +21,7 @@ import {
 	Cube,
 	Magnet,
 	ClockCounterClockwise,
+	Bug,
 	CaretDown,
 	IconProps,
 } from 'phosphor-react';
@@ -82,6 +83,7 @@ const NAV_GROUPS: NavGroup[] = [
 			{id: 'tools', link: '/admin/tools', labelKey: 'admin_nav.tools', Icon: Wrench},
 			{id: 'smart-telemetry', link: '/admin/smart-telemetry', labelKey: 'admin_nav.smart_telemetry', Icon: Cube},
 			{id: 'magnet-telemetry', link: '/admin/magnet-telemetry', labelKey: 'admin_nav.magnet_telemetry', Icon: Magnet},
+			{id: 'crashes', link: '/admin/crashes', labelKey: 'admin_nav.crashes', Icon: Bug},
 			{id: 'audit-log', link: '/admin/audit-log', labelKey: 'admin_nav.audit_log', Icon: ClockCounterClockwise},
 		],
 	},

@@ -163,6 +163,7 @@ model UserAccount {
 
   // Activity heartbeats — admin gorunurlugu icin dakika bucket'lari
   activity_heartbeats           UserActivityHeartbeat[] @relation("activity_heartbeat_user")
+  client_crashes                ClientCrashUser[]
 
   // Direct messaging
   conversation_participations   ConversationParticipant[]
@@ -2361,4 +2362,62 @@ model BattleChallenge {
   @@index([to_user_id, created_at])
   @@index([status, expires_at])
   @@map("battle_challenge")
+}
+
+// ==========================================
+// CLIENT CRASH REPORTS (own error reporting, no third party)
+// ==========================================
+
+// One row per distinct error (fingerprint = normalized message + top frame).
+// Written by POST /api/client-crash (server/api/client_crash.ts). Groups not seen
+// for 90 days are deleted by cron, their user rows with them.
+model ClientCrashGroup {
+  id              String            @id @default(uuid())
+  fingerprint     String            @unique
+  message         String
+  // Any report in the group came from the root error boundary (the page went down).
+  fatal           Boolean           @default(false)
+  // Resolved "source:function" of the top frame, or the raw frame when no map matched.
+  top_frame       String?
+  sample_stack    String
+  resolved_stack  String?
+  component_stack String?
+  sample_path     String?
+  sample_release  String?
+  count           Int               @default(0)
+  // {"Chrome 103": 4}, {"macOS 10.12": 4}, {"web": 4}: counters per report.
+  browsers        Json              @default("{}")
+  os              Json              @default("{}")
+  platforms       Json              @default("{}")
+  first_seen_at   DateTime          @default(now())
+  last_seen_at    DateTime          @default(now())
+  users           ClientCrashUser[]
+
+  @@index([last_seen_at])
+  @@map("client_crash_group")
+}
+
+// Signed-in members a group reached, so a crash can be matched to a support request.
+model ClientCrashUser {
+  group_id      String
+  user_id       String
+  count         Int              @default(1)
+  first_seen_at DateTime         @default(now())
+  last_seen_at  DateTime         @default(now())
+  group         ClientCrashGroup @relation(fields: [group_id], references: [id], onDelete: Cascade)
+  user          UserAccount      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@id([group_id, user_id])
+  @@index([user_id])
+  @@map("client_crash_user")
+}
+
+// Crash-free session rate, per Istanbul day. Signed-in sessions only: a session is
+// counted by its first heartbeat (or its first crash report, if that comes first).
+model ClientSessionDaily {
+  day              String @id // YYYY-MM-DD, Europe/Istanbul
+  sessions         Int    @default(0)
+  crashed_sessions Int    @default(0)
+
+  @@map("client_session_daily")
 }

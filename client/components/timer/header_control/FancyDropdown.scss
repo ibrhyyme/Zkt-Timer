@@ -109,6 +109,17 @@
 			min-width: #{'max(150px, var(--radix-select-trigger-width, 0px))'};
 			max-width: $zt-menu-max-w-phone;
 		}
+
+		// `columns` (the 23 languages, owner 2026-12-14): wide enough for every row in view.
+		&--columns {
+			width: #{'min(540px, calc(100vw - 24px))'};
+			max-width: none;
+
+			@include bp-down($bp-md) {
+				width: #{'min(360px, calc(100vw - 24px))'};
+				max-width: none;
+			}
+		}
 	}
 
 	&__viewport {
@@ -125,6 +136,15 @@
 			rotate: 180deg;
 		}
 
+		&--columns {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+
+			@include bp-down($bp-md) {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+		}
+
 		&::-webkit-scrollbar {
 			width: 6px;
 		}
@@ -135,6 +155,7 @@
 			background: rgba(var(--text-color), 0.2);
 			border-radius: 3px;
 		}
+
 	}
 
 	&__group-label {

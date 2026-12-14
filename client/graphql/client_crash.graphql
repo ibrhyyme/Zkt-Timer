@@ -1,0 +1,65 @@
+query AdminClientCrashGroups {
+	adminClientCrashGroups {
+		id
+		message
+		fatal
+		top_frame
+		count
+		user_count
+		platforms {
+			key
+			count
+		}
+		first_seen_at
+		last_seen_at
+	}
+}
+
+query AdminClientCrashGroup($id: String!) {
+	adminClientCrashGroup(id: $id) {
+		id
+		message
+		fatal
+		top_frame
+		count
+		user_count
+		platforms {
+			key
+			count
+		}
+		first_seen_at
+		last_seen_at
+		sample_stack
+		resolved_stack
+		component_stack
+		sample_path
+		sample_release
+		browsers {
+			key
+			count
+		}
+		os {
+			key
+			count
+		}
+		users {
+			user_id
+			username
+			count
+			first_seen_at
+			last_seen_at
+		}
+	}
+}
+
+query AdminClientSessionDays($days: Int) {
+	adminClientSessionDays(days: $days) {
+		day
+		sessions
+		crashed_sessions
+	}
+}
+
+mutation AdminDeleteClientCrashGroup($id: String!) {
+	adminDeleteClientCrashGroup(id: $id)
+}

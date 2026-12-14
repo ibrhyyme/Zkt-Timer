@@ -48,6 +48,7 @@ export * from './Messaging.resolver';
 export * from './Welcome.resolver';
 export * from './SmartCubeTelemetry.resolver';
 export * from './MagnetTelemetry.resolver';
+export * from './ClientCrash.resolver';
 export * from './Cube.resolver';
 export * from './AlgSet.resolver';
 export * from './Battle.resolver';

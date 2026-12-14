@@ -61,6 +61,7 @@ export default function Privacy() {
 				<li dangerouslySetInnerHTML={{__html: t('privacy.section_3_item_7')}} />
 				<li dangerouslySetInnerHTML={{__html: t('privacy.section_3_item_8')}} />
 				<li dangerouslySetInnerHTML={{__html: t('privacy.section_3_item_9')}} />
+				<li dangerouslySetInnerHTML={{__html: t('privacy.section_3_item_10')}} />
 			</ul>
 
 			<h2>{t('privacy.section_4_title')}</h2>

@@ -56,6 +56,7 @@ export * from './Messaging.schema';
 export * from './Welcome.schema';
 export * from './SmartCubeTelemetry.schema';
 export * from './MagnetTelemetry.schema';
+export * from './ClientCrash.schema';
 export * from './Cube.schema';
 export * from './AlgSet.schema';
 export * from './Battle.schema';

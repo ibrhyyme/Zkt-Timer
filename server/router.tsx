@@ -204,7 +204,7 @@ function appUseRouteForPage(routePath, route: PageContext) {
 			return;
 		}
 
-		// The landing is gone from the web (owner, 2026-12-15): Google kept /welcome?lang=tr as
+		// The landing is gone from the web (owner, 2026-12-14): Google kept /welcome?lang=tr as
 		// the brand result. 301 so search engines move it to the timer. Only the native app,
 		// which renders without this server, still shows the landing.
 		if (routePath === '/welcome') {

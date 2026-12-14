@@ -70,6 +70,7 @@ export default function LanguageSwitcher(props: Props = {}) {
 			ariaLabel={t('nav.language')}
 			align={align}
 			triggerMinWidth={56}
+			columns={3}
 		/>
 	);
 }

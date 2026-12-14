@@ -19,6 +19,8 @@ dist/
 .out/
 build/
 native-bundle/
+# Private source maps of the minified bundle (esbuild.js), read by the crash reporter
+sourcemaps/
 
 # logs
 logs/

@@ -362,6 +362,9 @@ type Query {
   magnetTelemetryRows(newestFirst: Boolean, deviceModel: String, eventType: String, username: String, offset: Int, limit: Int): [MagnetTelemetryRow]
   magnetTelemetrySamples(id: String): String
   magnetTelemetrySummary(days: Int): [MagnetTelemetrySummary]
+  adminClientCrashGroups: [ClientCrashGroupRow]
+  adminClientCrashGroup(id: String): ClientCrashGroupDetail
+  adminClientSessionDays(days: Int): [ClientSessionDay]
   myCubeState: MyCubeState
   adminCubeCalibrations(deviceModel: String, platform: String, puzzle: String, username: String, offset: Int, limit: Int): [AdminCubeCalibrationRow]
   adminCubeCalibrationSummary(days: Int): [AdminCubeCalibrationSummary]
@@ -526,7 +529,7 @@ type Mutation {
   setRecordWatchEnabled(enabled: Boolean, id: String): RecordWatch
   sendTestRecordNotification(source: String, locale: String): Boolean
   deleteRecordWatch(id: String): Boolean
-  recordActivityHeartbeat(platform: String, path: String): ActivityHeartbeatResult
+  recordActivityHeartbeat(sessionStart: Boolean, platform: String, path: String): ActivityHeartbeatResult
   sendMessage(gifId: String, gifProvider: String, replyToId: String, solveId: String, conversationId: String, recipientId: String, body: String): Message
   adminSendProGiftOffer(userId: String): Message
   markConversationRead(conversationId: String): Boolean
@@ -546,6 +549,7 @@ type Mutation {
   answerWelcomeSurvey(source: String, messageId: String): Message
   recordSmartCubeTelemetry(events: [SmartCubeTelemetryInput]): SmartCubeTelemetryResult
   recordMagnetTelemetry(events: [MagnetTelemetryInput]): MagnetTelemetryResult
+  adminDeleteClientCrashGroup(id: String): Boolean
   createCube(input: CubeInput): Cube
   updateCube(input: CubeUpdateInput, id: String): Cube
   setCubeArchived(archived: Boolean, id: String): Cube
@@ -2914,6 +2918,57 @@ type MagnetTelemetrySummary {
   unknown_hints: Int
   median_sigma: Float
   rate_hz: Float
+}
+
+type ClientCrashCount {
+  key: String
+  count: Int
+}
+
+type ClientCrashGroupRow {
+  id: String
+  message: String
+  fatal: Boolean
+  top_frame: String
+  count: Int
+  user_count: Int
+  platforms: [ClientCrashCount]
+  first_seen_at: DateTime
+  last_seen_at: DateTime
+}
+
+type ClientCrashUserRow {
+  user_id: String
+  username: String
+  count: Int
+  first_seen_at: DateTime
+  last_seen_at: DateTime
+}
+
+type ClientCrashGroupDetail {
+  id: String
+  message: String
+  fatal: Boolean
+  top_frame: String
+  count: Int
+  user_count: Int
+  platforms: [ClientCrashCount]
+  first_seen_at: DateTime
+  last_seen_at: DateTime
+  sample_stack: String
+  resolved_stack: String
+  component_stack: String
+  sample_path: String
+  sample_release: String
+  browsers: [ClientCrashCount]
+  os: [ClientCrashCount]
+  users: [ClientCrashUserRow]
+}
+
+type ClientSessionDay {
+  day: String
+  sessions: Int
+  crashed_sessions: Int
 }
 
 type CubeCalibration {

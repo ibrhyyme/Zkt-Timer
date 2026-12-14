@@ -94,6 +94,11 @@ require('esbuild')
 		target: dev ? 'esnext' : ['es2020', 'chrome90', 'firefox88', 'safari14', 'edge90'],
 		treeShaking: true,
 		legalComments: 'none',
+		// Production: a map for the crash reporter, without the sources and without the
+		// sourceMappingURL comment. It is moved out of dist/ below (dist/ is public and goes
+		// into the native bundle and the OTA zip); server/util/client_crash/source_map.ts reads it.
+		sourcemap: dev ? false : 'external',
+		sourcesContent: false,
 		resolveExtensions: ['.tsx', '.ts', '.jsx', '.js'],
 		define: {
 			'process.env.RESOURCES_BASE_URI': JSON.stringify(resourceBaseUri),
@@ -147,6 +152,7 @@ require('esbuild')
 		watch,
 	})
 	.then((result) => {
+		if (!dev) moveSourceMapsOutOfDist();
 		console.info('Watching...');
 
 		// Clean shutdown - does not leave zombie process
@@ -164,3 +170,23 @@ require('esbuild')
 		console.error('Build failed:', err);
 		process.exit(1);
 	});
+
+// sourcemaps/ sits next to dist/, outside every public or bundled path. Only the JS map
+// is kept (the crash reporter resolves JS frames); the CSS one is dropped.
+function moveSourceMapsOutOfDist() {
+	const fs = require('fs');
+	const path = require('path');
+	const mapDir = path.join(__dirname, 'sourcemaps');
+	const distDir = path.join(__dirname, 'dist');
+	fs.rmSync(mapDir, {recursive: true, force: true});
+	fs.mkdirSync(mapDir, {recursive: true});
+	for (const file of fs.readdirSync(distDir)) {
+		if (!file.endsWith('.map')) continue;
+		const from = path.join(distDir, file);
+		if (file === `${deploymentId}.min.js.map`) {
+			fs.renameSync(from, path.join(mapDir, 'app.min.js.map'));
+		} else {
+			fs.rmSync(from);
+		}
+	}
+}

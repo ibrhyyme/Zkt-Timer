@@ -11,6 +11,7 @@ import {
 } from '../schemas/Activity.schema';
 import {logger} from '../services/logger';
 import {maybeSendWelcomeMessage} from '../services/welcome_message';
+import {countClientSession} from '../models/client_crash';
 import {normalizeActivityPath} from '../../shared/util/activity_path';
 import {
 	todayBoundsIstanbul,
@@ -54,6 +55,8 @@ export class ActivityResolver {
 		@Ctx() context: GraphQLContext,
 		// Absent from clients older than the device tracking; they keep working.
 		@Arg('platform', {nullable: true}) platform?: string,
+		// First heartbeat of a page load: counts one session for the crash-free rate.
+		@Arg('sessionStart', {nullable: true}) sessionStart?: boolean,
 	): Promise<ActivityHeartbeatResult> {
 		const userId = context.user.id;
 		const bucket = currentMinuteBucket();
@@ -90,6 +93,12 @@ export class ActivityResolver {
 			} catch (e) {
 				logger.error('[Heartbeat] platform update failed', {userId, error: (e as any)?.message});
 			}
+		}
+
+		if (sessionStart) {
+			countClientSession(1, 0).catch((e) =>
+				logger.error('[Heartbeat] session count failed', {userId, error: (e as any)?.message})
+			);
 		}
 
 		// Returns at once for everyone but a member in their first days who has not had it.

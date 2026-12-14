@@ -48,10 +48,34 @@ export function initCronJobs() {
 	initCompetitionFollowCleanupCronJob();
 	initArchiveFreezeCronJob();
 	initActivityHeartbeatCleanupCronJob();
+	initClientCrashRetentionCronJob();
 	initWarmupSolveCleanupCronJob();
 	initMessageRetentionCronJob();
 	initEmailLogRetentionCronJob();
 	initLogRetentionCronJob();
+}
+
+function initClientCrashRetentionCronJob() {
+	// Her gun 03:50 LA: 90 gundur gorulmeyen hata gruplarini sil (kullanici satirlari cascade
+	// ile gider). Gizlilik metnindeki 90 gun sozu buna dayanir (privacy.section_3_item_10).
+	const job = new CronJob(
+		'0 50 3 * * *',
+		async () => {
+			try {
+				const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+				const result = await getPrisma().clientCrashGroup.deleteMany({where: {last_seen_at: {lt: cutoff}}});
+				if (result.count > 0) {
+					logger.info(`[ClientCrashRetention] Deleted ${result.count} old crash group(s)`);
+				}
+			} catch (e) {
+				logger.error('[ClientCrashRetention] cron failed', {error: e});
+			}
+		},
+		null,
+		true,
+		'America/Los_Angeles'
+	);
+	logger.debug('Initiated cron job for client crash retention.', {running: job.running});
 }
 
 function initActivityHeartbeatCleanupCronJob() {

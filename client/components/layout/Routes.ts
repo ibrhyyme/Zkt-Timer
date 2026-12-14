@@ -75,6 +75,8 @@ import AdminTools from '../admin/tools/AdminTools';
 import SmartCubeTelemetryPanel from '../admin/smart_cube_telemetry/SmartCubeTelemetryPanel';
 import MagnetTelemetryPanel from '../admin/magnet_telemetry/MagnetTelemetryPanel';
 import AdminAuditLog from '../admin/audit_log/AdminAuditLog';
+import AdminCrashes from '../admin/crashes/AdminCrashes';
+import AdminCrashDetail from '../admin/crashes/AdminCrashDetail';
 import AdminBattleMatches from '../admin/battle/AdminBattleMatches';
 import AdminMedia from '../admin/media/AdminMedia';
 import Welcome from '../landing/welcome/Welcome';
@@ -392,6 +394,8 @@ export const routes: (PageContext | RedirectPath)[] = [
 	route('/admin/smart-telemetry', App, Admin, SmartCubeTelemetryPanel, true, false, true),
 	route('/admin/magnet-telemetry', App, Admin, MagnetTelemetryPanel, true, false, true),
 	route('/admin/audit-log', App, Admin, AdminAuditLog, true, false, true),
+	route('/admin/crashes', App, Admin, AdminCrashes, true, false, true),
+	route('/admin/crashes/:groupId', App, Admin, AdminCrashDetail, true, false, true),
 	route('/admin/online-battle', App, Admin, AdminBattleMatches, true, false, true),
 
 	// OAuth

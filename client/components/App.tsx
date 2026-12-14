@@ -17,8 +17,13 @@ import { routes } from './layout/Routes';
 import reducers from '../reducers/reducers';
 import { setStore } from './store';
 import { initApollo } from './api';
+import { installGlobalErrorHandlers } from '../util/crash/report';
+import CrashBoundary from './common/crash_boundary/CrashBoundary';
 
 import 'react-toastify/dist/ReactToastify.css';
+
+// Our own error reporting (POST /api/client-crash), installed before anything else runs.
+installGlobalErrorHandlers();
 
 // Guard the parse: a shell served without SSR state (e.g. the SW's offline
 // fallback page) must still boot the app instead of crashing the bundle.
@@ -42,18 +47,21 @@ import { DataProvider } from '../providers/DataProvider';
 
 // No third-party error reporting. The Sentry init that stood here sent every
 // page view and error to CubeDesk's Sentry organisation (inherited with the
-// fork) and was removed on 2026-10-26; nothing replaces it by design.
+// fork) and was removed on 2026-10-26. Errors now go to our own server only:
+// CrashBoundary below and the window handlers above (see the client-crash skill).
 
 const tree = (
-	<ApolloProvider client={apolloClient}>
-		<Provider store={store as any}>
-			<Router>
-				<DataProvider>
-					<Switch>{routes.map((route) => mapSingleRoute(route))}</Switch>
-				</DataProvider>
-			</Router>
-		</Provider>
-	</ApolloProvider>
+	<CrashBoundary>
+		<ApolloProvider client={apolloClient}>
+			<Provider store={store as any}>
+				<Router>
+					<DataProvider>
+						<Switch>{routes.map((route) => mapSingleRoute(route))}</Switch>
+					</DataProvider>
+				</Router>
+			</Provider>
+		</ApolloProvider>
+	</CrashBoundary>
 );
 
 // The native bundle's generated index.html ships an empty #app (no SSR).

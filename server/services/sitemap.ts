@@ -227,7 +227,7 @@ export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlug
 
 	// Paths that should not be included in the sitemap
 	const excludedPaths = [
-		// 301s to /timer on the web since 2026-12-15 (router.tsx).
+		// 301s to /timer on the web since 2026-12-14 (router.tsx).
 		'/welcome',
 		'/settings',
 		'/sessions',

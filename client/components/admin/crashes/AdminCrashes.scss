@@ -1,0 +1,242 @@
+@import '../../../styles/config';
+
+// /admin/crashes list and detail. Same table language as the audit log.
+.#{$namespace}-admin-crashes {
+	width: 100%;
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: $zt-space-5 $zt-space-4;
+	color: rgb(var(--text-color));
+
+	&__stats {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-3;
+		margin-bottom: $zt-space-3;
+	}
+
+	&__stat {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 200px;
+		padding: $zt-space-3 $zt-space-4;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-lg;
+		background: $zt-card-bg;
+	}
+
+	&__stat-label {
+		@include zt-eyebrow;
+	}
+
+	&__stat-value {
+		font-family: $zt-font-mono;
+		font-size: 1.5rem;
+		font-weight: 700;
+	}
+
+	&__stat-sub,
+	&__hint,
+	&__frame,
+	&__time-sub {
+		font-size: 0.8125rem;
+		color: $zt-text-muted;
+	}
+
+	&__hint {
+		margin: 0 0 $zt-space-4;
+		line-height: 1.5;
+	}
+
+	&__table-wrap {
+		overflow-x: auto;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-lg;
+		background: $zt-card-bg;
+	}
+
+	&__table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.875rem;
+	}
+
+	&__head {
+		@include zt-eyebrow;
+		padding: $zt-space-3 $zt-space-4;
+		text-align: left;
+		white-space: nowrap;
+		border-bottom: 1px solid $zt-card-border;
+
+		&--num {
+			text-align: right;
+		}
+	}
+
+	&__row:not(:last-child) {
+		border-bottom: 1px solid $zt-card-border;
+	}
+
+	&__cell {
+		padding: $zt-space-3 $zt-space-4;
+		vertical-align: top;
+
+		&--error {
+			overflow-wrap: anywhere;
+		}
+
+		&--num {
+			text-align: right;
+			font-family: $zt-font-mono;
+		}
+
+		&--time {
+			white-space: nowrap;
+		}
+	}
+
+	&__frame {
+		display: block;
+		margin-top: 2px;
+		font-family: $zt-font-mono;
+		overflow-wrap: anywhere;
+	}
+
+	&__time-main {
+		display: block;
+		font-family: $zt-font-mono;
+		font-size: 0.8125rem;
+	}
+
+	&__time-sub {
+		display: block;
+	}
+
+	&__link {
+		font-weight: 700;
+		color: rgb(var(--text-color));
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		@include zt-focus-ring;
+	}
+
+	&__tag {
+		display: inline-flex;
+		margin-right: $zt-space-2;
+		padding: 1px 6px;
+		border-radius: $zt-radius-sm;
+		font-size: 0.75rem;
+		font-weight: 700;
+		vertical-align: 1px;
+
+		&--fatal {
+			color: rgb(var(--error-color));
+			border: 1px solid rgba(var(--error-color), 0.5);
+		}
+	}
+
+	&__state {
+		padding: $zt-space-6 $zt-space-4;
+		text-align: center;
+		color: $zt-text-muted;
+	}
+
+	&__back {
+		display: inline-block;
+		margin-bottom: $zt-space-4;
+		font-size: 0.875rem;
+		color: $zt-text-muted;
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 1.25rem;
+		font-weight: 700;
+		overflow-wrap: anywhere;
+	}
+
+	&__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-3 $zt-space-6;
+		margin: $zt-space-4 0;
+
+		dt {
+			@include zt-eyebrow;
+		}
+
+		dd {
+			margin: 2px 0 0;
+			font-family: $zt-font-mono;
+			font-size: 0.875rem;
+		}
+	}
+
+	&__distribution {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-5;
+		margin-bottom: $zt-space-4;
+	}
+
+	&__counts ul {
+		margin: $zt-space-1 0 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.875rem;
+
+		li {
+			display: flex;
+			justify-content: space-between;
+			gap: $zt-space-4;
+		}
+	}
+
+	&__count {
+		font-family: $zt-font-mono;
+		color: $zt-text-muted;
+	}
+
+	&__section {
+		@include zt-eyebrow;
+		margin: $zt-space-5 0 $zt-space-2;
+	}
+
+	&__stack {
+		margin: 0;
+		padding: $zt-space-3 $zt-space-4;
+		overflow-x: auto;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-lg;
+		background: $zt-card-bg;
+		font-family: $zt-font-mono;
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		white-space: pre;
+	}
+
+	&__raw {
+		margin-top: $zt-space-3;
+
+		summary {
+			cursor: pointer;
+			font-size: 0.875rem;
+			color: $zt-text-muted;
+			margin-bottom: $zt-space-2;
+		}
+	}
+
+	&__actions {
+		margin-top: $zt-space-5;
+	}
+}

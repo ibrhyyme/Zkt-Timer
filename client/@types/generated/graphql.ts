@@ -768,6 +768,62 @@ export type CaseStat = {
   lastSeenAt?: Maybe<Scalars['Float']>;
 };
 
+export type ClientCrashCount = {
+  __typename?: 'ClientCrashCount';
+  count?: Maybe<Scalars['Int']>;
+  key?: Maybe<Scalars['String']>;
+};
+
+export type ClientCrashGroupDetail = {
+  __typename?: 'ClientCrashGroupDetail';
+  browsers?: Maybe<Array<Maybe<ClientCrashCount>>>;
+  component_stack?: Maybe<Scalars['String']>;
+  count?: Maybe<Scalars['Int']>;
+  fatal?: Maybe<Scalars['Boolean']>;
+  first_seen_at?: Maybe<Scalars['DateTime']>;
+  id?: Maybe<Scalars['String']>;
+  last_seen_at?: Maybe<Scalars['DateTime']>;
+  message?: Maybe<Scalars['String']>;
+  os?: Maybe<Array<Maybe<ClientCrashCount>>>;
+  platforms?: Maybe<Array<Maybe<ClientCrashCount>>>;
+  resolved_stack?: Maybe<Scalars['String']>;
+  sample_path?: Maybe<Scalars['String']>;
+  sample_release?: Maybe<Scalars['String']>;
+  sample_stack?: Maybe<Scalars['String']>;
+  top_frame?: Maybe<Scalars['String']>;
+  user_count?: Maybe<Scalars['Int']>;
+  users?: Maybe<Array<Maybe<ClientCrashUserRow>>>;
+};
+
+export type ClientCrashGroupRow = {
+  __typename?: 'ClientCrashGroupRow';
+  count?: Maybe<Scalars['Int']>;
+  fatal?: Maybe<Scalars['Boolean']>;
+  first_seen_at?: Maybe<Scalars['DateTime']>;
+  id?: Maybe<Scalars['String']>;
+  last_seen_at?: Maybe<Scalars['DateTime']>;
+  message?: Maybe<Scalars['String']>;
+  platforms?: Maybe<Array<Maybe<ClientCrashCount>>>;
+  top_frame?: Maybe<Scalars['String']>;
+  user_count?: Maybe<Scalars['Int']>;
+};
+
+export type ClientCrashUserRow = {
+  __typename?: 'ClientCrashUserRow';
+  count?: Maybe<Scalars['Int']>;
+  first_seen_at?: Maybe<Scalars['DateTime']>;
+  last_seen_at?: Maybe<Scalars['DateTime']>;
+  user_id?: Maybe<Scalars['String']>;
+  username?: Maybe<Scalars['String']>;
+};
+
+export type ClientSessionDay = {
+  __typename?: 'ClientSessionDay';
+  crashed_sessions?: Maybe<Scalars['Int']>;
+  day?: Maybe<Scalars['String']>;
+  sessions?: Maybe<Scalars['Int']>;
+};
+
 export type CommunityAlgSetPage = {
   __typename?: 'CommunityAlgSetPage';
   has_more?: Maybe<Scalars['Boolean']>;
@@ -1549,6 +1605,7 @@ export type Mutation = {
   addNewSmartDevice?: Maybe<SmartDevice>;
   addSupportTicketMessage?: Maybe<SupportTicketMessage>;
   addWarmupSolves?: Maybe<Scalars['Boolean']>;
+  adminDeleteClientCrashGroup?: Maybe<Scalars['Boolean']>;
   adminDeleteTrainerAlternative?: Maybe<TrainerAlternative>;
   adminDeleteUserAccount?: Maybe<UserAccount>;
   adminSendProGiftOffer?: Maybe<Message>;
@@ -1764,6 +1821,11 @@ export type MutationAddSupportTicketMessageArgs = {
 
 export type MutationAddWarmupSolvesArgs = {
   solves?: InputMaybe<Array<InputMaybe<WarmupSolveInput>>>;
+};
+
+
+export type MutationAdminDeleteClientCrashGroupArgs = {
+  id?: InputMaybe<Scalars['String']>;
 };
 
 
@@ -2181,6 +2243,7 @@ export type MutationPublishWcaRecordArgs = {
 export type MutationRecordActivityHeartbeatArgs = {
   path?: InputMaybe<Scalars['String']>;
   platform?: InputMaybe<Scalars['String']>;
+  sessionStart?: InputMaybe<Scalars['Boolean']>;
 };
 
 
@@ -2987,6 +3050,9 @@ export type Query = {
   adminActiveUsers?: Maybe<AdminActiveUsersResult>;
   adminAnalytics?: Maybe<AdminAnalytics>;
   adminAuditLog?: Maybe<PaginatedAdminAuditEntries>;
+  adminClientCrashGroup?: Maybe<ClientCrashGroupDetail>;
+  adminClientCrashGroups?: Maybe<Array<Maybe<ClientCrashGroupRow>>>;
+  adminClientSessionDays?: Maybe<Array<Maybe<ClientSessionDay>>>;
   adminCubeCalibrationSummary?: Maybe<Array<Maybe<AdminCubeCalibrationSummary>>>;
   adminCubeCalibrations?: Maybe<Array<Maybe<AdminCubeCalibrationRow>>>;
   adminDashboardStats?: Maybe<AdminDashboardStats>;
@@ -3129,6 +3195,16 @@ export type QueryAdminAuditLogArgs = {
   actorId?: InputMaybe<Scalars['String']>;
   page?: InputMaybe<Scalars['Int']>;
   targetUserId?: InputMaybe<Scalars['String']>;
+};
+
+
+export type QueryAdminClientCrashGroupArgs = {
+  id?: InputMaybe<Scalars['String']>;
+};
+
+
+export type QueryAdminClientSessionDaysArgs = {
+  days?: InputMaybe<Scalars['Int']>;
 };
 
 
@@ -5673,6 +5749,32 @@ export type AdminVoidBattleMatchMutationVariables = Exact<{
 
 export type AdminVoidBattleMatchMutation = { __typename?: 'Mutation', adminVoidBattleMatch?: { __typename?: 'VoidBattleMatchResult', match_id?: string | null, changed?: boolean | null, reverted_a?: boolean | null, reverted_b?: boolean | null } | null };
 
+export type AdminClientCrashGroupsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type AdminClientCrashGroupsQuery = { __typename?: 'Query', adminClientCrashGroups?: Array<{ __typename?: 'ClientCrashGroupRow', id?: string | null, message?: string | null, fatal?: boolean | null, top_frame?: string | null, count?: number | null, user_count?: number | null, first_seen_at?: any | null, last_seen_at?: any | null, platforms?: Array<{ __typename?: 'ClientCrashCount', key?: string | null, count?: number | null } | null> | null } | null> | null };
+
+export type AdminClientCrashGroupQueryVariables = Exact<{
+  id: Scalars['String'];
+}>;
+
+
+export type AdminClientCrashGroupQuery = { __typename?: 'Query', adminClientCrashGroup?: { __typename?: 'ClientCrashGroupDetail', id?: string | null, message?: string | null, fatal?: boolean | null, top_frame?: string | null, count?: number | null, user_count?: number | null, first_seen_at?: any | null, last_seen_at?: any | null, sample_stack?: string | null, resolved_stack?: string | null, component_stack?: string | null, sample_path?: string | null, sample_release?: string | null, platforms?: Array<{ __typename?: 'ClientCrashCount', key?: string | null, count?: number | null } | null> | null, browsers?: Array<{ __typename?: 'ClientCrashCount', key?: string | null, count?: number | null } | null> | null, os?: Array<{ __typename?: 'ClientCrashCount', key?: string | null, count?: number | null } | null> | null, users?: Array<{ __typename?: 'ClientCrashUserRow', user_id?: string | null, username?: string | null, count?: number | null, first_seen_at?: any | null, last_seen_at?: any | null } | null> | null } | null };
+
+export type AdminClientSessionDaysQueryVariables = Exact<{
+  days?: InputMaybe<Scalars['Int']>;
+}>;
+
+
+export type AdminClientSessionDaysQuery = { __typename?: 'Query', adminClientSessionDays?: Array<{ __typename?: 'ClientSessionDay', day?: string | null, sessions?: number | null, crashed_sessions?: number | null } | null> | null };
+
+export type AdminDeleteClientCrashGroupMutationVariables = Exact<{
+  id: Scalars['String'];
+}>;
+
+
+export type AdminDeleteClientCrashGroupMutation = { __typename?: 'Mutation', adminDeleteClientCrashGroup?: boolean | null };
+
 export type CubeCalibrationFragmentFragment = { __typename?: 'CubeCalibration', id?: string | null, cube_id?: string | null, platform?: string | null, device_model?: string | null, os_version?: string | null, app_version?: string | null, sensor_name?: string | null, peak_ut?: number | null, rest_ut?: number | null, noise_ut?: number | null, near_min_ut?: number | null, far_max_ut?: number | null, quality?: string | null, sample_count?: number | null, sweep_ms?: number | null, rate_hz?: number | null, algo_version?: number | null, measured_at?: any | null, created_at?: any | null, updated_at?: any | null };
 
 export type CubeFragmentFragment = { __typename?: 'Cube', id?: string | null, puzzle?: string | null, name?: string | null, brand?: string | null, is_smart?: boolean | null, ble_device_id?: string | null, ble_name?: string | null, legacy_smart_device_ids?: Array<string | null> | null, archived_at?: any | null, created_at?: any | null, updated_at?: any | null, solve_count?: number | null, first_used_at?: any | null, last_used_at?: any | null, calibrations?: Array<{ __typename?: 'CubeCalibration', id?: string | null, cube_id?: string | null, platform?: string | null, device_model?: string | null, os_version?: string | null, app_version?: string | null, sensor_name?: string | null, peak_ut?: number | null, rest_ut?: number | null, noise_ut?: number | null, near_min_ut?: number | null, far_max_ut?: number | null, quality?: string | null, sample_count?: number | null, sweep_ms?: number | null, rate_hz?: number | null, algo_version?: number | null, measured_at?: any | null, created_at?: any | null, updated_at?: any | null } | null> | null };
@@ -6708,6 +6810,10 @@ export const AdminFlaggedBattleMatchesDocument = {"kind":"Document", "definition
 export const BattleChallengeDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"battleChallenge"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"code"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"battleChallenge"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"code"},"value":{"kind":"Variable","name":{"kind":"Name","value":"code"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"code"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"expires_at"}},{"kind":"Field","name":{"kind":"Name","value":"restricted"}},{"kind":"Field","name":{"kind":"Name","value":"own"}},{"kind":"Field","name":{"kind":"Name","value":"for_you"}},{"kind":"Field","name":{"kind":"Name","value":"from"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"BattlePlayerFragment"}}]}}]}}]}},...BattlePlayerFragmentFragmentDoc.definitions]} as unknown as DocumentNode<BattleChallengeQuery, BattleChallengeQueryVariables>;
 export const BattleHeadToHeadDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"battleHeadToHead"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"userId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"battleHeadToHead"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"userId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"userId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"wins"}},{"kind":"Field","name":{"kind":"Name","value":"losses"}},{"kind":"Field","name":{"kind":"Name","value":"draws"}}]}}]}}]} as unknown as DocumentNode<BattleHeadToHeadQuery, BattleHeadToHeadQueryVariables>;
 export const AdminVoidBattleMatchDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"adminVoidBattleMatch"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"adminVoidBattleMatch"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"match_id"}},{"kind":"Field","name":{"kind":"Name","value":"changed"}},{"kind":"Field","name":{"kind":"Name","value":"reverted_a"}},{"kind":"Field","name":{"kind":"Name","value":"reverted_b"}}]}}]}}]} as unknown as DocumentNode<AdminVoidBattleMatchMutation, AdminVoidBattleMatchMutationVariables>;
+export const AdminClientCrashGroupsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"AdminClientCrashGroups"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"adminClientCrashGroups"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"message"}},{"kind":"Field","name":{"kind":"Name","value":"fatal"}},{"kind":"Field","name":{"kind":"Name","value":"top_frame"}},{"kind":"Field","name":{"kind":"Name","value":"count"}},{"kind":"Field","name":{"kind":"Name","value":"user_count"}},{"kind":"Field","name":{"kind":"Name","value":"platforms"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"key"}},{"kind":"Field","name":{"kind":"Name","value":"count"}}]}},{"kind":"Field","name":{"kind":"Name","value":"first_seen_at"}},{"kind":"Field","name":{"kind":"Name","value":"last_seen_at"}}]}}]}}]} as unknown as DocumentNode<AdminClientCrashGroupsQuery, AdminClientCrashGroupsQueryVariables>;
+export const AdminClientCrashGroupDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"AdminClientCrashGroup"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"adminClientCrashGroup"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"message"}},{"kind":"Field","name":{"kind":"Name","value":"fatal"}},{"kind":"Field","name":{"kind":"Name","value":"top_frame"}},{"kind":"Field","name":{"kind":"Name","value":"count"}},{"kind":"Field","name":{"kind":"Name","value":"user_count"}},{"kind":"Field","name":{"kind":"Name","value":"platforms"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"key"}},{"kind":"Field","name":{"kind":"Name","value":"count"}}]}},{"kind":"Field","name":{"kind":"Name","value":"first_seen_at"}},{"kind":"Field","name":{"kind":"Name","value":"last_seen_at"}},{"kind":"Field","name":{"kind":"Name","value":"sample_stack"}},{"kind":"Field","name":{"kind":"Name","value":"resolved_stack"}},{"kind":"Field","name":{"kind":"Name","value":"component_stack"}},{"kind":"Field","name":{"kind":"Name","value":"sample_path"}},{"kind":"Field","name":{"kind":"Name","value":"sample_release"}},{"kind":"Field","name":{"kind":"Name","value":"browsers"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"key"}},{"kind":"Field","name":{"kind":"Name","value":"count"}}]}},{"kind":"Field","name":{"kind":"Name","value":"os"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"key"}},{"kind":"Field","name":{"kind":"Name","value":"count"}}]}},{"kind":"Field","name":{"kind":"Name","value":"users"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"user_id"}},{"kind":"Field","name":{"kind":"Name","value":"username"}},{"kind":"Field","name":{"kind":"Name","value":"count"}},{"kind":"Field","name":{"kind":"Name","value":"first_seen_at"}},{"kind":"Field","name":{"kind":"Name","value":"last_seen_at"}}]}}]}}]}}]} as unknown as DocumentNode<AdminClientCrashGroupQuery, AdminClientCrashGroupQueryVariables>;
+export const AdminClientSessionDaysDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"AdminClientSessionDays"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"days"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"adminClientSessionDays"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"days"},"value":{"kind":"Variable","name":{"kind":"Name","value":"days"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"day"}},{"kind":"Field","name":{"kind":"Name","value":"sessions"}},{"kind":"Field","name":{"kind":"Name","value":"crashed_sessions"}}]}}]}}]} as unknown as DocumentNode<AdminClientSessionDaysQuery, AdminClientSessionDaysQueryVariables>;
+export const AdminDeleteClientCrashGroupDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"AdminDeleteClientCrashGroup"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"adminDeleteClientCrashGroup"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}}]}]}}]} as unknown as DocumentNode<AdminDeleteClientCrashGroupMutation, AdminDeleteClientCrashGroupMutationVariables>;
 export const MyCubeStateDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"MyCubeState"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"myCubeState"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"cubes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"CubeFragment"}}]}},{"kind":"Field","name":{"kind":"Name","value":"mains"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"CubeMainFragment"}}]}}]}}]}},...CubeFragmentFragmentDoc.definitions,...CubeCalibrationFragmentFragmentDoc.definitions,...CubeMainFragmentFragmentDoc.definitions]} as unknown as DocumentNode<MyCubeStateQuery, MyCubeStateQueryVariables>;
 export const CreateCubeDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateCube"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"input"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"CubeInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createCube"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"input"},"value":{"kind":"Variable","name":{"kind":"Name","value":"input"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"CubeFragment"}}]}}]}},...CubeFragmentFragmentDoc.definitions,...CubeCalibrationFragmentFragmentDoc.definitions]} as unknown as DocumentNode<CreateCubeMutation, CreateCubeMutationVariables>;
 export const UpdateCubeDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"UpdateCube"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"input"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"CubeUpdateInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"updateCube"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}},{"kind":"Argument","name":{"kind":"Name","value":"input"},"value":{"kind":"Variable","name":{"kind":"Name","value":"input"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"CubeFragment"}}]}}]}},...CubeFragmentFragmentDoc.definitions,...CubeCalibrationFragmentFragmentDoc.definitions]} as unknown as DocumentNode<UpdateCubeMutation, UpdateCubeMutationVariables>;

@@ -1,10 +1,11 @@
 import {gql} from '@apollo/client';
 import {gqlMutate} from '../components/api';
 import {isAndroidNative, isNative} from './platform';
+import {releaseSessionCount, takeSessionCount} from './crash/report';
 
 const HEARTBEAT_MUTATION = gql`
-	mutation RecordActivityHeartbeat($path: String, $platform: String) {
-		recordActivityHeartbeat(path: $path, platform: $platform) {
+	mutation RecordActivityHeartbeat($path: String, $platform: String, $sessionStart: Boolean) {
+		recordActivityHeartbeat(path: $path, platform: $platform, sessionStart: $sessionStart) {
 			success
 		}
 	}
@@ -34,12 +35,15 @@ function isUserEngaged(): boolean {
 async function tick() {
 	if (!isUserEngaged()) return;
 
+	// The first heartbeat of a page load counts it as a session for the crash-free rate.
+	const sessionStart = takeSessionCount();
 	try {
 		const path = typeof window !== 'undefined' ? window.location.pathname : '';
 		const platform = isNative() ? (isAndroidNative() ? 'android' : 'ios') : 'web';
-		await gqlMutate(HEARTBEAT_MUTATION, {path, platform});
+		await gqlMutate(HEARTBEAT_MUTATION, {path, platform, sessionStart});
 	} catch {
-		// Sessizce gec — heartbeat best-effort
+		// Sessizce gec — heartbeat best-effort. The next one carries the session count.
+		if (sessionStart) releaseSessionCount();
 	}
 }
 

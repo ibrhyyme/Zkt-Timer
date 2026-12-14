@@ -85,6 +85,9 @@ COPY --from=builder /app/build/shared ./shared
 COPY --from=builder /app/shared/data ./shared/data
 # 3. Client build dosyaları (Nginx için gerekli statik dosyalar)
 COPY --from=builder /app/dist ./dist
+# 3b. Ana paketin source map'i (esbuild.js yazar). dist/ disinda: public degil, yalniz
+# hata raporlarini cozmek icin sunucu okur (server/util/client_crash/source_map.ts).
+COPY --from=builder /app/sourcemaps ./sourcemaps
 # 4. Public klasörü (Resimler vs. için)
 COPY --from=builder /app/public ./public
 # 5. Prisma şeması ve client (Runtime'da gerekebilir)
