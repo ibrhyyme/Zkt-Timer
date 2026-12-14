@@ -81,7 +81,7 @@ function mount() {
 		// The shell's static boot cover (build-native-bundle.js) stands in until the first page is
 		// on screen. Removed here rather than in a layout, because routes outside the App shell
 		// (/welcome for every signed-out user) never mount LoadingCover.
-		document.getElementById('boot-cover')?.remove();
+		handOffBootCover();
 		// Capgo: the bundle booted. Sent here for the same reason: from the App layout alone, a
 		// session that stayed on /welcome past appReadyTimeout had its fresh OTA rolled back.
 		if (Capacitor.isPluginAvailable('CapacitorUpdater')) {
@@ -90,6 +90,26 @@ function mount() {
 				.catch(() => {});
 		}
 	}
+}
+
+// LoadingCover comes later in the DOM than the boot cover, so it painted on top at once: its logo
+// was not decoded yet (an empty frame) and its spin started over at 0 degrees. On a phone that
+// read as the launch logo stuttering. The boot cover now stays on top until the new logo is
+// decoded, and the new spin continues from the old one's angle.
+function handOffBootCover() {
+	const boot = document.getElementById('boot-cover');
+	if (!boot) return;
+	const next = document.querySelector<HTMLElement>('#app .zt-loading-cover .spin');
+	if (!next) {
+		boot.remove();
+		return;
+	}
+	boot.style.zIndex = '10000001';
+	const [from] = boot.querySelector('.spin')?.getAnimations() ?? [];
+	const [to] = next.getAnimations();
+	if (from && to) to.startTime = from.startTime;
+	const imgs = Array.from(next.querySelectorAll('img'));
+	Promise.all(imgs.map((img) => img.decode().catch(() => undefined))).then(() => boot.remove());
 }
 
 // Native setup that needs no account or app state. It used to sit in the App layout's boot,
