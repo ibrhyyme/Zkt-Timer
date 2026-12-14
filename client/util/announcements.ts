@@ -5,9 +5,9 @@ import {Announcement, GetActiveAnnouncementsDocument, MarkAnnouncementAsViewedDo
  * Active, unseen announcements for the signed-in user, shared by the layout's carousel
  * and the inbox panel.
  *
- * App remounts on every route change (each route is its own <Route> key, map_route.tsx),
- * so both consumers used to refetch on every page switch. One answer per user and
- * language is kept for a minute and concurrent callers share one request.
+ * The carousel asks again on every page switch (so one published during the visit shows
+ * up) and the inbox panel on each of its mounts. One answer per user and language is kept
+ * for a minute and concurrent callers share one request.
  *
  * The server only returns announcements this user has not seen, so anything marked
  * viewed must leave the cache too, or the carousel would reopen on the next page.

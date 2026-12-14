@@ -127,11 +127,16 @@ export interface PageContext extends PageOptions {
 	child: any;
 	/**
 	 * Shared React key for routes that render the same component across multiple paths.
-	 * When set, the <Switch>-rendered <Route> keeps a stable identity across intra-group
-	 * navigation, so the component tree is NOT remounted (state preserved). Used by the
+	 * When set, the page element under the App shell keeps a stable key across intra-group
+	 * navigation, so the page is NOT remounted (state preserved, map_route.tsx). Used by the
 	 * trainer routes so e.g. /trainer/algorithms -> /trainer/algorithms/train does not reset state.
 	 */
 	groupKey?: string;
+	/**
+	 * Rendered inside the App layout (as parent or grandparent). All such routes share one
+	 * <Route> key, so the shell stays mounted across them (map_route.tsx).
+	 */
+	appShell: boolean;
 }
 
 export interface RedirectPath {
@@ -164,6 +169,7 @@ function route(
 		noPadding,
 		prefetchData,
 		ssrMeta,
+		appShell: parent === App || grandparent === App,
 	};
 }
 
@@ -178,7 +184,7 @@ function routeRedirect(path: string, redirect: string): RedirectPath {
  * Trainer routes all render <Trainer> and must share a single mount group so that
  * navigating between modes/sub-views (e.g. /trainer/algorithms -> /trainer/algorithms/train)
  * does NOT remount the tree and wipe TrainerProvider state. The shared groupKey gives the
- * <Switch>-rendered <Route> a stable React key across these paths.
+ * page element a stable React key across these paths.
  */
 // Open by default: the trainer works entirely on local data, and a visitor who
 // cannot try it has no way to judge it.

@@ -5,7 +5,7 @@
 // Built on the Account page's pattern: real routes per section, one markup for both
 // layouts, and the mobile drill-in done entirely in CSS.
 
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import './SettingsPage.scss';
 import {useTranslation} from 'react-i18next';
 import {useLocation} from 'react-router-dom';
@@ -29,6 +29,12 @@ export default function SettingsPage(props: Props) {
 	const tabs = useSettingsTabs();
 	const [query, setQuery] = useState('');
 	const contentRef = useRef<HTMLDivElement>(null);
+
+	// This layout stays mounted across its sections (map_route.tsx): picking a search
+	// result moves to its section, where the results must give way to the section itself.
+	useEffect(() => {
+		setQuery('');
+	}, [pathname]);
 
 	const trimmedQuery = query.trim();
 

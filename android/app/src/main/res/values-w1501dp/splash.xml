@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Above 1500 CSS px the root font-size is 15px again: 120dp = 8rem. -->
+    <dimen name="splash_logo_inset">84dp</dimen>
+</resources>

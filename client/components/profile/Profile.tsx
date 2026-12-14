@@ -5,8 +5,7 @@ import './Profile.scss';
 import { CircleWavyCheck, Plus, YoutubeLogo, TwitchLogo, ShareNetwork } from 'phosphor-react';
 import { shareContent } from '../../util/native-plugins';
 import { gql } from '@apollo/client';
-import { gqlMutate, gqlMutateTyped, gqlQuery } from '../api';
-import { PROFILE_FRAGMENT } from '../../util/graphql/fragments';
+import { gqlMutate, gqlMutateTyped } from '../api';
 import PbCard from './pb_card/PbCard';
 import PFP from './pfp/PFP';
 import UploadCover from '../common/upload_cover/UploadCover';
@@ -17,7 +16,7 @@ import WCA from './wca/WCA';
 import Avatar from '../common/avatar/Avatar';
 import { getStorageURL, resourceUri } from '../../util/storage';
 import { getApiBase } from '../../util/api-base';
-import { Image, Profile as ProfileSchema, PublicUserAccount, RecordProfileViewDocument, TopAverage, TopSolve } from '../../@types/generated/graphql';
+import { Image, Profile as ProfileSchema, RecordProfileViewDocument } from '../../@types/generated/graphql';
 import { safeExternalUrl } from '../../../shared/util/url';
 import { useRouteMatch } from 'react-router-dom';
 import { useSsr } from '../../util/hooks/useSsr';
@@ -43,81 +42,23 @@ import ManageZktData from './manage_zkt_data/ManageZktData';
 import WcaResults from './wca_results/WcaResults';
 import ZktResults, {ZktResultsData} from './zkt_results/ZktResults';
 import {pickRecordsTab, RecordsTab} from './records_tab';
+import {
+	cachedProfileBundle,
+	cachedWcaResults,
+	fetchWcaResults,
+	getProfileData,
+	IProfileData,
+	loadProfileBundle,
+	PROFILE_FRESH_MS,
+	ProfileBundle,
+	saveProfileBundle,
+} from './profile_bundle';
+import {useBattleLaunch} from '../battle/useBattleLaunch';
 import CuberCardCanvas from './cuber_card/CuberCardCanvas';
 import {captureCuberCard, shareOrDownloadCuberCard} from '../../util/cuber_card';
 import {toastError, toastSuccess} from '../../util/toast';
 
 const b = block('profile');
-
-interface IProfileData {
-	user: PublicUserAccount;
-	profile: ProfileSchema;
-	pfpImage?: Image;
-	headerImage?: Image;
-	pbs: {
-		[key: string]: {
-			single?: TopSolve;
-			average?: TopAverage;
-		};
-	};
-}
-
-export async function getProfileData(username: string): Promise<IProfileData> {
-	const query = gql`
-		${PROFILE_FRAGMENT}
-		query Query($username: String) {
-			profile(username: $username) {
-				...ProfileFragment
-			}
-		}
-	`;
-
-	const result = await gqlQuery<{ profile: ProfileSchema }>(query, {
-		username,
-	} as any);
-
-	// For cube_type='wca' bucket, subset is required — PB records without subset
-	// are orphans from the old system and should not appear in the profile list.
-	const topSolves = (result.data.profile.top_solves || []).filter(
-		(ts) => !(ts.solve?.cube_type === 'wca' && !ts.solve?.scramble_subset)
-	);
-	const topAverages = (result.data.profile.top_averages || []).filter(
-		(ta) => !(ta.cube_type === 'wca' && !ta.scramble_subset)
-	);
-
-	// Keyed on the BUCKET — (cube_type, scramble_subset) — not on cube_type alone.
-	// Keying on the type collapsed every subset of the same puzzle into one slot,
-	// so publishing six records showed three: each new subset overwrote the last.
-	// An average also used to be dropped unless a single existed in the same
-	// bucket, which silently hid average-only records.
-	const pbs = {};
-	const bucketKey = (cubeType: string, subset?: string | null) => `${cubeType}::${subset ?? ''}`;
-
-	for (const topSolve of topSolves) {
-		const solve = topSolve.solve;
-		const key = bucketKey(solve.cube_type, solve.scramble_subset);
-		if (!pbs[key]) {
-			pbs[key] = {};
-		}
-		pbs[key].single = topSolve;
-	}
-
-	for (const topAverage of topAverages) {
-		const key = bucketKey(topAverage.cube_type, topAverage.scramble_subset);
-		if (!pbs[key]) {
-			pbs[key] = {};
-		}
-		pbs[key].average = topAverage;
-	}
-
-	return {
-		user: result.data.profile.user,
-		profile: result.data.profile,
-		pfpImage: result.data.profile.pfp_image,
-		headerImage: result.data.profile.header_image,
-		pbs,
-	};
-}
 
 export async function prefetchProfileData(store, req) {
 	const profileData = await getProfileData(req.params.username);
@@ -192,9 +133,13 @@ function SocialIcons({ profile }: { profile: ProfileSchema }) {
 }
 
 export default function Profile() {
+	const match = useRouteMatch() as any;
+	// One instance per profile: moving from one user to another used to draw the first frame of
+	// the new address with the previous user's page. A fresh instance starts from that user's
+	// kept bundle (profile_bundle.ts) or the spinner.
 	return (
 		<OfflineGuard>
-			<ProfileContent />
+			<ProfileContent key={match?.params?.username} />
 		</OfflineGuard>
 	);
 }
@@ -209,21 +154,25 @@ function ProfileContent() {
 	const me = useMe();
 	const mobileMode = useGeneral('mobile_mode');
 	const zktBadge = useZktBadge();
-	const [ssrProfile, setSsrProfile] = useSsr<IProfileData>(matchUsername);
-	const [loading, setLoading] = useState(!ssrProfile);
-	const [profileData, setProfileData] = useState<IProfileData>(ssrProfile);
+	const battleLaunch = useBattleLaunch();
+	const [ssrProfile] = useSsr<IProfileData>(matchUsername);
+	// A profile seen earlier in this visit draws at once from the kept bundle (profile_bundle.ts).
+	const initialBundle = cachedProfileBundle(matchUsername);
+	// The server renders the profile it prefetched, so the page's text is in the HTML (the
+	// profile is in the sitemap). Hydration starts from the same seed; the cards follow it.
+	const ssrSeed = !initialBundle && ssrProfile?.user?.username === matchUsername ? ssrProfile : undefined;
+	const [loading, setLoading] = useState(!initialBundle && !ssrSeed);
+	const [profileData, setProfileData] = useState<IProfileData>(initialBundle?.profileData ?? ssrSeed ?? null);
 	// What the viewer clicked; null until they do. The tab actually shown is
 	// derived from what is available (pickRecordsTab), so no loader has to pick it.
 	const [recordsTab, setRecordsTab] = useState<RecordsTab | null>(null);
-	const [wcaRecords, setWcaRecords] = useState([]);
-	const [wcaIntegration, setWcaIntegration] = useState<any>(null);
-	// The federation counterpart of wcaIntegration. Read live from the federation
-	// through our server, so it is fetched separately rather than served from the
-	// profile payload.
-	const [zktProfile, setZktProfile] = useState<any>(null);
+	const [wcaRecords, setWcaRecords] = useState<any[]>(initialBundle?.wcaRecords ?? []);
+	const [wcaIntegration, setWcaIntegration] = useState<any>(initialBundle?.wcaIntegration ?? null);
+	// The federation counterpart of wcaIntegration (profile_bundle.ts).
+	const [zktProfile, setZktProfile] = useState<any>(initialBundle?.zktProfile ?? null);
 	const [wcaResultsData, setWcaResultsData] = useState<any[]>(null);
 	// undefined while loading, null when hidden, not linked or unavailable.
-	const [zktResultsData, setZktResultsData] = useState<ZktResultsData | null | undefined>(undefined);
+	const [zktResultsData, setZktResultsData] = useState<ZktResultsData | null | undefined>(initialBundle?.zktResultsData);
 	const [fabOpen, setFabOpen] = useState(false);
 	const [cuberCardOpen, setCuberCardOpen] = useState(false);
 	const [cuberCardGenerating, setCuberCardGenerating] = useState(false);
@@ -248,28 +197,69 @@ function ProfileContent() {
 	}, [coverPath]);
 	const hasCover = !!headerImage && !coverBroken;
 
+	function applyBundle(bundle: ProfileBundle) {
+		setProfileData(bundle.profileData);
+		setWcaRecords(bundle.wcaRecords);
+		setWcaIntegration(bundle.wcaIntegration);
+		setZktProfile(bundle.zktProfile);
+		setZktResultsData(bundle.zktResultsData);
+	}
+
+	// One paint with everything in it. The page used to draw after the profile alone and then
+	// push the WCA, ZKT and battle cards in from above as each answer came back.
 	useEffect(() => {
-		if (profileData && profileData?.user?.username === matchUsername) {
-			return;
-		}
-
-		if (!loading) {
-			setLoading(true);
-		}
-
-		getProfileData(matchUsername).then((data) => {
-			setProfileData(data);
-			setSsrProfile(data);
+		let alive = true;
+		const cached = cachedProfileBundle(matchUsername);
+		if (cached) {
+			applyBundle(cached);
 			setLoading(false);
-		});
+			if (Date.now() - cached.at < PROFILE_FRESH_MS) return;
+		}
+
+		const seed = !cached && ssrProfile?.user?.username === matchUsername ? ssrProfile : undefined;
+		if (!cached && !seed) setLoading(true);
+		const viewer = {open: !!battleLaunch?.open, viewerId: me?.id || null};
+		const {first, settled} = loadProfileBundle(matchUsername, viewer, seed);
+		if (!cached) {
+			first.then((bundle) => {
+				if (!alive) return;
+				applyBundle(bundle);
+				setLoading(false);
+			});
+		}
+		// The complete bundle: a refresh of a kept one, or the cards that missed the first paint.
+		settled.then(
+			(bundle) => {
+				if (alive) applyBundle(bundle);
+			},
+			() => {}
+		);
+		return () => {
+			alive = false;
+		};
 	}, [matchUsername]);
 
+	// What the page shows now is what the next visit starts from (a new cover).
 	useEffect(() => {
-		if (user?.id) {
-			loadWcaRecords();
-			loadZktProfile();
-		}
-	}, [user?.id]);
+		if (loading || profileData?.user?.username !== matchUsername) return;
+		saveProfileBundle(matchUsername, {profileData, wcaRecords, wcaIntegration, zktProfile, zktResultsData});
+	}, [loading, profileData, wcaRecords, wcaIntegration, zktProfile, zktResultsData]);
+
+	// The WCA results tab, after the first paint: it is one tab's content, not the page's shape.
+	const wcaResultsId =
+		wcaIntegration?.wca_id && wcaIntegration.wca_show_results !== false ? wcaIntegration.wca_id : null;
+	useEffect(() => {
+		const kept = wcaResultsId ? cachedWcaResults(wcaResultsId) : undefined;
+		setWcaResultsData(kept ?? null);
+		if (!wcaResultsId || kept) return;
+		let alive = true;
+		fetchWcaResults(wcaResultsId).then((rows) => {
+			if (alive) setWcaResultsData(rows);
+		});
+		return () => {
+			alive = false;
+		};
+	}, [wcaResultsId]);
 
 	// The view is counted from the browser, with the visitor's own session (the server skips
 	// the owner). The profile query no longer counts it: on a full page load that query runs
@@ -278,193 +268,6 @@ function ProfileContent() {
 		if (!user?.username) return;
 		gqlMutateTyped(RecordProfileViewDocument, {username: user.username}).catch(() => {});
 	}, [user?.id]);
-
-	async function loadZktProfile() {
-		try {
-			const query = gql`
-				query PublicZktProfile($userId: String) {
-					publicZktProfile(userId: $userId) {
-						zkt_id
-						zkt_name
-						zkt_avatar_url
-						zkt_country_iso2
-						zkt_competition_count
-						zkt_medal_gold
-						zkt_medal_silver
-						zkt_medal_bronze
-						zkt_record_count
-						zkt_personal_bests {
-							event_id
-							single
-							average
-							single_rank {
-								rank
-								total
-							}
-							average_rank {
-								rank
-								total
-							}
-						}
-						zkt_show_competitions
-						zkt_show_medals
-						zkt_show_records
-						zkt_show_pbs
-						zkt_show_rank
-						zkt_show_results
-						zkt_best_rank
-						zkt_best_rank_event
-					}
-				}
-			`;
-			const res = await gqlQuery(query, {userId: user?.id});
-			const zkt = (res.data as any)?.publicZktProfile || null;
-			setZktProfile(zkt);
-
-			// Fetched here, like the WCA results, so switching tabs never remounts a loader.
-			if (zkt?.zkt_id && zkt.zkt_show_results !== false) {
-				loadZktResultsData();
-			} else {
-				setZktResultsData(null);
-			}
-		} catch (error) {
-			// No linked ZKT account is the normal empty case, not a failure.
-			setZktProfile(null);
-			setZktResultsData(null);
-		}
-	}
-
-	async function loadZktResultsData() {
-		try {
-			const query = gql`
-				query PublicZktResults($userId: String) {
-					publicZktResults(userId: $userId) {
-						events {
-							eventId
-							rows {
-								competitionId
-								competitionName
-								date
-								roundLabel
-								roundNumber
-								isFinal
-								ranking
-								single
-								average
-								singleTag
-								averageTag
-								bestAo5
-								solves {
-									text
-									trimmed
-								}
-								chances {
-									chance
-									single
-									average
-									counting
-									noShow
-									solves {
-										text
-										trimmed
-									}
-								}
-							}
-						}
-					}
-				}
-			`;
-			const res = await gqlQuery(query, {userId: user?.id});
-			setZktResultsData((res.data as any)?.publicZktResults || null);
-		} catch (error) {
-			// The federation being unreachable leaves the tab out, as if hidden.
-			setZktResultsData(null);
-		}
-	}
-
-	async function loadWcaRecords() {
-		try {
-			const query = gql`
-				query WcaRecords($userId: String) {
-					wcaRecords(userId: $userId) {
-						id
-						wca_event
-						single_record
-						average_record
-						single_world_rank
-						average_world_rank
-						single_country_rank
-						average_country_rank
-						published
-					}
-					publicWcaProfile(userId: $userId) {
-						wca_id
-						wca_country_iso2
-						wca_competition_count
-						wca_medal_gold
-						wca_medal_silver
-						wca_medal_bronze
-						wca_record_nr
-						wca_record_cr
-						wca_record_wr
-						wca_show_competitions
-						wca_show_medals
-						wca_show_records
-						wca_show_rank
-						wca_show_results
-						best_world_rank
-						best_world_rank_event
-					}
-				}
-			`;
-
-			const res = await gqlQuery(query, { userId: user?.id });
-			const records = (res.data as any).wcaRecords || [];
-			const wcaProfile = (res.data as any).publicWcaProfile || null;
-			setWcaRecords(records);
-
-			// WCA summary metadata is independent of published records — driven by
-			// visibility toggles, not by whether any event is published.
-			if (wcaProfile) {
-				setWcaIntegration(wcaProfile);
-
-				// Also fetch WCA results data here (to prevent remount on tab change)
-				if (wcaProfile.wca_id && wcaProfile.wca_show_results !== false) {
-					loadWcaResultsData(wcaProfile.wca_id);
-				}
-			}
-		} catch (error) {
-			console.error('Failed to load WCA records:', error);
-			setWcaRecords([]);
-		}
-	}
-
-	async function loadWcaResultsData(wcaId: string) {
-		try {
-			const resultsQuery = gql`
-				query WcaResults($wcaId: String!) {
-					wcaResults(wcaId: $wcaId) {
-						competition_id
-						competition_name
-						competition_date
-						event_id
-						round_type_id
-						pos
-						best
-						average
-						attempts
-						regional_single_record
-						regional_average_record
-					}
-				}
-			`;
-			const res = await gqlQuery(resultsQuery, { wcaId });
-			setWcaResultsData((res.data as any).wcaResults || []);
-		} catch (error) {
-			console.error('Failed to load WCA results:', error);
-			setWcaResultsData([]);
-		}
-	}
 
 	async function uploadProfileHeader(variables) {
 		const query = gql`

@@ -5,15 +5,11 @@ import {CaretRight, Sword} from 'phosphor-react';
 import block from '../../../styles/bem';
 import Button from '../../common/button/Button';
 import {openModal} from '../../../actions/general';
-import {gqlQueryTyped} from '../../api';
-import {BattleHeadToHeadDocument, UserBattleRatingDocument} from '../../../@types/generated/graphql';
 import {useMe} from '../../../util/hooks/useMe';
 import {useGeneral} from '../../../util/hooks/useGeneral';
 import {useBattleLaunch} from '../../battle/useBattleLaunch';
-import {BATTLE_PUZZLE} from '../../../../shared/battle/config';
-import type {BattleHeadToHead} from '../../../../shared/battle/types';
-import {toHeadToHead} from '../../battle/online/DuelInviteScreen';
-import {QueueRating, toQueueRating} from '../../battle/online/QueueScreen';
+import {cachedBattleCard, loadBattleCard} from './battle_card_data';
+import {PROFILE_FRESH_MS} from '../profile_bundle';
 import BattlePlayerModal from './BattlePlayerModal';
 import DuelChallengeModal from './DuelChallengeModal';
 import './BattleProfile.scss';
@@ -33,8 +29,9 @@ interface Props {
 /**
  * The profile's Online Battle card: the player's rating and place (ranking-battle 5.6, Q5), and on
  * someone else's profile the score between the two and "Challenge" (duels). The rating opens the
- * player's battle record, "Challenge" what a duel is before the battle screen. Fetched after mount
- * and drawn once both reads are back, so it never reaches the server render and never jumps.
+ * player's battle record, "Challenge" what a duel is before the battle screen. Drawn once both
+ * reads are back, so it never reaches the server render and never jumps. The profile loads them
+ * with the rest of the page (battle_card_data.ts), so the card is normally there on the first paint.
  */
 export default function BattleProfileCard({userId, username, avatar}: Props) {
 	const {t} = useTranslation();
@@ -44,29 +41,22 @@ export default function BattleProfileCard({userId, username, avatar}: Props) {
 	const launch = useBattleLaunch();
 	const open = !!launch?.open;
 	const canChallenge = open && !!me && me.id !== userId && !!username;
-	const [rating, setRating] = useState<QueueRating | null>(null);
-	const [score, setScore] = useState<BattleHeadToHead | null>(null);
-	const [loaded, setLoaded] = useState(false);
+	const cached = open && userId ? cachedBattleCard(userId, canChallenge) : undefined;
+	const [data, setData] = useState(cached?.data ?? null);
+	const [loaded, setLoaded] = useState(!!cached);
+	const rating = data?.rating ?? null;
+	const score = data?.score ?? null;
 
 	useEffect(() => {
-		setRating(null);
-		setScore(null);
-		setLoaded(false);
+		const hit = open && userId ? cachedBattleCard(userId, canChallenge) : undefined;
+		setData(hit?.data ?? null);
+		setLoaded(!!hit);
 		if (!open || !userId) return;
+		if (hit && Date.now() - hit.at < PROFILE_FRESH_MS) return;
 		let alive = true;
-		Promise.all([
-			gqlQueryTyped(UserBattleRatingDocument, {userId, puzzle: BATTLE_PUZZLE}, {fetchPolicy: 'no-cache'})
-				.then((res) => toQueueRating(res?.data?.userBattleRating))
-				.catch(() => null),
-			canChallenge
-				? gqlQueryTyped(BattleHeadToHeadDocument, {userId}, {fetchPolicy: 'no-cache'})
-						.then((res) => toHeadToHead(res?.data?.battleHeadToHead))
-						.catch(() => null)
-				: Promise.resolve(null),
-		]).then(([nextRating, nextScore]) => {
+		loadBattleCard(userId, canChallenge).then((next) => {
 			if (!alive) return;
-			setRating(nextRating);
-			setScore(nextScore);
+			setData(next);
 			setLoaded(true);
 		});
 		return () => {

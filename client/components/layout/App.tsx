@@ -141,8 +141,8 @@ export default function App(props: Props = {}) {
 	// below) has settled. The native local shell boots WITHOUT SSR, so `me` is always
 	// null on the first render even for a logged-in user; the restricted-route guard
 	// must not redirect to /login while that verdict is still pending. Seeded from
-	// appLoaded: App remounts on route changes, and if a previous mount already booted
-	// (redux state survives) there is no pending attempt to wait for.
+	// appLoaded: App remounts after a page outside it (/welcome, /help), and if a previous
+	// mount already booted (redux state survives) there is no pending attempt to wait for.
 	const [authResolved, setAuthResolved] = useState<boolean>(() => Boolean(appLoaded));
 
 	// Online score entry: send what a judge typed before the app closed and take
@@ -437,10 +437,12 @@ export default function App(props: Props = {}) {
 		};
 	}, [me?.id]);
 
-	// Fetch announcements when user logs in. App remounts on every route change, so this
-	// goes through the shared one-minute cache instead of asking on every page.
+	// Fetch announcements when user logs in, and again on each page so one published
+	// during the visit still shows up. Through the shared one-minute cache, so a page
+	// switch inside that minute asks nothing. Skipped while the carousel is open: the
+	// loading flag would take it off screen for a frame and reset its place.
 	useEffect(() => {
-		if (!me || !appLoaded) return;
+		if (!me || !appLoaded || unseenAnnouncements.length > 0) return;
 
 		let mounted = true;
 
@@ -470,7 +472,7 @@ export default function App(props: Props = {}) {
 		return () => {
 			mounted = false;
 		};
-	}, [me?.id, appLoaded, i18n.language]);
+	}, [me?.id, appLoaded, i18n.language, location.pathname]);
 
 	if (typeof window !== 'undefined') {
 		if (!me && restricted) {

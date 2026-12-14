@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Splash icon (windowSplashScreenAnimatedIcon), drawn on a 288dp canvas on every API
+  level (Android 12 system splash and the core-splashscreen compat window alike).
+  The inset (values*/splash.xml) leaves exactly the web boot cover's 8rem logo box
+  (#boot-cover in build-native-bundle.js), so the hand-off shows the same logo at the
+  same size and place. splash_logo.png is public/images/zkt-logo.png with the
+  .zt-logo opacity (0.9) baked in; regenerate it if the web logo changes.
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/splash_logo"
+    android:inset="@dimen/splash_logo_inset" />

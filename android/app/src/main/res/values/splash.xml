@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Inset of the splash logo inside the 288dp splash icon canvas, so the logo matches
+      the web boot cover's 8rem box (#boot-cover in build-native-bundle.js). rem follows
+      the root font-size in client/styles/reset.scss: 15px, 14px from 768 to 1500 CSS px.
+      288dp - 2 x 84dp = 120dp = 8 x 15px.
+    -->
+    <dimen name="splash_logo_inset">84dp</dimen>
+</resources>

@@ -107,7 +107,12 @@ function handOffBootCover() {
 	boot.style.zIndex = '10000001';
 	const [from] = boot.querySelector('.spin')?.getAnimations() ?? [];
 	const [to] = next.getAnimations();
-	if (from && to) to.startTime = from.startTime;
+	if (from && to) {
+		// The boot spin starts late (animation-delay, build-native-bundle.js); without the same
+		// delay the new spin would run that much ahead of it.
+		to.effect?.updateTiming({ delay: from.effect?.getTiming().delay });
+		to.startTime = from.startTime;
+	}
 	const imgs = Array.from(next.querySelectorAll('img'));
 	Promise.all(imgs.map((img) => img.decode().catch(() => undefined))).then(() => boot.remove());
 }

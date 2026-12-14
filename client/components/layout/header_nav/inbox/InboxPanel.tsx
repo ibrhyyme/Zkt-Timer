@@ -1,6 +1,6 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {useHistory} from 'react-router-dom';
+import {useHistory, useLocation} from 'react-router-dom';
 import {gql} from '@apollo/client';
 import {ArrowsOutSimple, CaretLeft, ChatCircleDots, MagnifyingGlass, PencilSimpleLine} from 'phosphor-react';
 import OldDropdown from '../../../common/dropdown/OldDropdown';
@@ -161,9 +161,10 @@ type Row =
 /**
  * The panel's last list, kept across mounts.
  *
- * App remounts on every route change (each route is its own <Route> key, map_route.tsx)
- * and this panel with it, so a mount-time load sent the same four requests on every
- * page switch. A mount inside this window shows the kept list instead. Messages stay
+ * The panel unmounts with the desktop header (the phone layout, a page without the top
+ * nav), and a mount-time load used to send the same four requests on every page switch,
+ * back when the whole layout remounted per route. A mount inside this window shows the
+ * kept list instead. Messages stay
  * current through the socket either way; notifications have no push, so their badge
  * can be up to this far behind until the panel is opened, which always reloads.
  */
@@ -190,6 +191,13 @@ export default function InboxPanel() {
 	const rootRef = useRef<HTMLDivElement>(null);
 
 	const dropdownRef = useRef<any>(null);
+
+	// The header stays mounted across pages (map_route.tsx), and the panel ignores clicks
+	// inside it, so a row that navigates would leave it open over the new page.
+	const {pathname} = useLocation();
+	useEffect(() => {
+		dropdownRef.current?.close();
+	}, [pathname]);
 
 	const [rows, setRows] = useState<Row[]>(() => cachedPanelFor(me?.id)?.rows ?? []);
 	const [loading, setLoading] = useState(false);

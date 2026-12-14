@@ -81,6 +81,10 @@ function copyDir(src, dest, excludes) {
 // which must stay empty for createRoot. Before this, the splash was hidden only by the
 // App layout, so on /welcome (every signed-out start) it stayed up for the whole
 // launchShowDuration.
+//
+// The boot spin waits out the native splash fade (animation-delay = launchFadeOutDuration
+// in capacitor.config.ts): the native splash (Android and iOS) shows the same logo standing still, so a
+// spin from the first frame would cross-fade a still and a turning logo.
 const INDEX_HTML = `<!DOCTYPE html>
 <html lang="tr">
 	<head>
@@ -95,7 +99,7 @@ const INDEX_HTML = `<!DOCTYPE html>
 		<style>body{margin:0;background:#12141C}#app{min-height:100vh}</style>
 	</head>
 	<body>
-		<div id="boot-cover" class="zt-loading-cover" aria-hidden="true"><span class="zt-logo spin" style="width:8rem;height:8rem"><img class="zt-logo__img zt-logo__img--dark" src="/public/images/zkt-logo.png?v=2" alt=""><img class="zt-logo__img zt-logo__img--light" src="/public/images/zkt-logo-white.png?v=2" alt=""></span></div>
+		<div id="boot-cover" class="zt-loading-cover" aria-hidden="true"><span class="zt-logo spin" style="width:8rem;height:8rem;animation-delay:300ms"><img class="zt-logo__img zt-logo__img--dark" src="/public/images/zkt-logo.png?v=2" alt=""><img class="zt-logo__img zt-logo__img--light" src="/public/images/zkt-logo-white.png?v=2" alt=""></span></div>
 		<script>try{window.Capacitor.nativePromise('SplashScreen','hide',{}).catch(function(){})}catch(e){}</script>
 		<div id="app"></div>
 	</body>

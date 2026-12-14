@@ -350,6 +350,13 @@ export default function ChatBubbles() {
 		return () => window.removeEventListener('timerInteractionStart', close);
 	}, [openId]);
 
+	// Moving to another page closes the window too. The layout, and this component with it,
+	// stays mounted across pages (map_route.tsx); on a phone the open window covers the
+	// screen, and the back button would otherwise change the page underneath it.
+	useEffect(() => {
+		setOpenId(null);
+	}, [location.pathname]);
+
 	useDmMessageListener(
 		useCallback(
 			(incoming: any) => {

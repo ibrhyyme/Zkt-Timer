@@ -14,6 +14,8 @@ import { useMe } from '../../../../util/hooks/useMe';
 import { isPro } from '../../../../lib/pro';
 import useExclusiveDropdown from '../../../../util/hooks/useExclusiveDropdown';
 import { inReversedFrame, reversedPlacement } from '../../../../util/reversed-ui';
+import { preloadProfile } from '../../../profile/profile_bundle';
+import { useBattleLaunch } from '../../../battle/useBattleLaunch';
 import './AccountDropdown.scss';
 
 const b = block('nav-account-dropdown');
@@ -50,6 +52,7 @@ export default function AccountDropdown() {
 	// the return then throws "Rendered more hooks than during the previous render".
 	const triggerRef = useRef<HTMLButtonElement>(null);
 	const [reversed, setReversed] = useState(false);
+	const battleLaunch = useBattleLaunch();
 
 	if (!me) {
 		return null;
@@ -115,7 +118,12 @@ export default function AccountDropdown() {
 	});
 
 	function handleOpenChange(next: boolean) {
-		if (next) setReversed(inReversedFrame(triggerRef.current));
+		if (next) {
+			setReversed(inReversedFrame(triggerRef.current));
+			// The profile is the first row here: load it while the menu is open, so picking it
+			// opens a drawn page instead of a spinner (profile_bundle.ts).
+			preloadProfile(me.username, {open: !!battleLaunch?.open, viewerId: me.id});
+		}
 		setOpen(next);
 	}
 	const placement = reversedPlacement('bottom', 'end', reversed);

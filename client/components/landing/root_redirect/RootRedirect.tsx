@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useLayoutEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useMe } from '../../../util/hooks/useMe';
 import { isNative } from '../../../util/platform';
@@ -7,7 +7,12 @@ export default function RootRedirect() {
 	const history = useHistory();
 	const me = useMe();
 
-	useEffect(() => {
+	// The app opens on "/" (the native shell's start URL). A full window.location.replace here
+	// loaded the whole bundle a second time on every signed-in cold start, and the second page
+	// showed as the launch logo blinking and starting over. history.replace stays in the same
+	// page; a layout effect lands it inside the client entry's first flushSync render, so the
+	// boot cover hands off to the timer's LoadingCover, not to an empty "/".
+	useLayoutEffect(() => {
 		// A signed-out web visitor starts on the timer (as the SSR router sends "/");
 		// the native app still opens on the landing after install.
 		const guestStart = isNative() ? '/welcome' : '/timer';
@@ -16,7 +21,7 @@ export default function RootRedirect() {
 
 			// 1. If we have the 'me' object from a parent context or hook, we are definitely logged in
 			if (me) {
-				window.location.replace('/timer');
+				history.replace('/timer');
 				return;
 			}
 
@@ -26,7 +31,7 @@ export default function RootRedirect() {
 			if (hasAuthFlag) {
 				// We have a flag, so we should be logged in. Redirect to timer. 
 				// The App component will handle the actual data fetching.
-				window.location.replace('/timer');
+				history.replace('/timer');
 				return;
 			}
 
@@ -63,7 +68,7 @@ export default function RootRedirect() {
 
 				if (isStandalone) {
 					// In PWA, prefer trying to go to app first.
-					window.location.replace('/timer');
+					history.replace('/timer');
 					return;
 				}
 
