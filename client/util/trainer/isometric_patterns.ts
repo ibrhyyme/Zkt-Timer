@@ -16,6 +16,11 @@ export function loadIsometricPatterns(): Promise<Record<string, string>> {
 			.then((data) => {
 				cache = data;
 				return data;
+			})
+			.catch((err) => {
+				// A failed fetch (deploy swap, offline) must not stay cached: the next call retries.
+				loading = null;
+				throw err;
 			});
 	}
 	return loading;
@@ -38,9 +43,11 @@ export function useIsometricPatternsReady(): boolean {
 	useEffect(() => {
 		if (ready) return;
 		let cancelled = false;
-		loadIsometricPatterns().then(() => {
-			if (!cancelled) setReady(true);
-		});
+		loadIsometricPatterns()
+			.then(() => {
+				if (!cancelled) setReady(true);
+			})
+			.catch(() => {});
 		return () => {
 			cancelled = true;
 		};

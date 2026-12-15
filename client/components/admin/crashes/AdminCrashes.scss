@@ -94,6 +94,11 @@
 		&--time {
 			white-space: nowrap;
 		}
+
+		&--action {
+			text-align: right;
+			vertical-align: middle;
+		}
 	}
 
 	&__frame {

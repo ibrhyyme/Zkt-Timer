@@ -4,11 +4,7 @@
  */
 
 import {useState, useEffect} from 'react';
-
-interface SQ1Pattern {
-	t: number[];
-	b: number[];
-}
+import {generateSq1Pattern, type SQ1Pattern} from './sq1_pattern';
 
 type PuzzlePatterns = Record<string, Record<string, string | SQ1Pattern>>;
 
@@ -23,10 +19,19 @@ export function loadPuzzlePatterns(): Promise<PuzzlePatterns> {
 			.then((data) => {
 				cache = data;
 				return data;
+			})
+			.catch((err) => {
+				// A failed fetch (deploy swap, offline) must not stay cached: the next call retries.
+				loading = null;
+				throw err;
 			});
 	}
 	return loading;
 }
+
+// Square-1 cases the file lacks (SQ1 Parity, CO, Lin...), made on this device. cubing.js has
+// no 3D Square-1, so these cases have no other picture.
+const generatedSq1 = new Map<string, SQ1Pattern>();
 
 export function getPuzzlePattern(puzzleType: string, algorithm: string, category?: string): string | SQ1Pattern | null {
 	if (!cache || !cache[puzzleType]) return null;
@@ -34,7 +39,16 @@ export function getPuzzlePattern(puzzleType: string, algorithm: string, category
 		const catKey = `${category}::${algorithm}`;
 		if (cache[puzzleType][catKey] !== undefined) return cache[puzzleType][catKey];
 	}
-	return cache[puzzleType][algorithm] ?? null;
+	const stored = cache[puzzleType][algorithm];
+	if (stored !== undefined) return stored;
+	if (puzzleType !== 'sq1') return null;
+
+	let pattern = generatedSq1.get(algorithm);
+	if (!pattern) {
+		pattern = generateSq1Pattern(algorithm);
+		generatedSq1.set(algorithm, pattern);
+	}
+	return pattern;
 }
 
 export function isPuzzlePatternsLoaded(): boolean {
@@ -50,9 +64,11 @@ export function usePuzzlePatternsReady(): boolean {
 	useEffect(() => {
 		if (ready) return;
 		let cancelled = false;
-		loadPuzzlePatterns().then(() => {
-			if (!cancelled) setReady(true);
-		});
+		loadPuzzlePatterns()
+			.then(() => {
+				if (!cancelled) setReady(true);
+			})
+			.catch(() => {});
 		return () => {
 			cancelled = true;
 		};

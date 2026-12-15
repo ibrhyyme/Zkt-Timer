@@ -182,9 +182,10 @@ export default function Trainer() {
 	useEffect(() => {
 		ensureCubingReady();
 		ensureKPuzzleReady();
-		loadLLPatterns();
-		loadPuzzlePatterns();
-		loadIsometricPatterns();
+		// Warm-up only: the pattern hooks load again (and retry) when they need the data.
+		loadLLPatterns().catch(() => {});
+		loadPuzzlePatterns().catch(() => {});
+		loadIsometricPatterns().catch(() => {});
 	}, []);
 
 	useEffect(() => {

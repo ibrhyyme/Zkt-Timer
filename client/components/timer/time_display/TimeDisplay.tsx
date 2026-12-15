@@ -454,8 +454,12 @@ export default function TimeDisplay() {
 		body = null;
 	}
 
+	// translate="no": browser translation (Google Translate) swaps the text nodes React keeps
+	// here for its own, and the next solve's update then removed a node no longer in the page,
+	// which took the whole timer down. Digits and the "(+0.52)" diff have nothing to translate.
 	return (
 		<div
+			translate="no"
 			className={b({
 				smart: smartCubeSelected(context),
 				corners: corners && !hideTime,

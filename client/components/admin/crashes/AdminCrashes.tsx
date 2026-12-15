@@ -5,7 +5,13 @@ import {Link} from 'react-router-dom';
 import {useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
 import block from '../../../styles/bem';
-import {AdminClientCrashGroupsDocument, AdminClientSessionDaysDocument} from '../../../@types/generated/graphql';
+import Button from '../../common/button/Button';
+import {gqlMutateTyped} from '../../api';
+import {
+	AdminClientCrashGroupsDocument,
+	AdminClientSessionDaysDocument,
+	AdminDeleteClientCrashGroupDocument,
+} from '../../../@types/generated/graphql';
 import './AdminCrashes.scss';
 
 dayjs.extend(relativeTime);
@@ -37,7 +43,8 @@ function RateCard({label, value}: {label: string; value: ReturnType<typeof crash
 /**
  * /admin/crashes: client error groups from our own reporting (POST /api/client-crash),
  * the ones that reach the most members first, plus the crash-free session rate from
- * the activity heartbeat. A row opens /admin/crashes/:groupId.
+ * the activity heartbeat. A row opens /admin/crashes/:groupId; its delete button clears a fixed
+ * group from the list (if the error comes back it opens a new group and mails again).
  */
 export default function AdminCrashes() {
 	const {t} = useTranslation();
@@ -50,6 +57,11 @@ export default function AdminCrashes() {
 	if (groupsQuery.error) state = t('admin_crashes.failed');
 	else if (groupsQuery.loading && !groups.length) state = t('admin_crashes.loading');
 	else if (!groups.length) state = t('admin_crashes.empty');
+
+	async function remove(id: string) {
+		await gqlMutateTyped(AdminDeleteClientCrashGroupDocument, {id});
+		await groupsQuery.refetch();
+	}
 
 	return (
 		<div className={b()}>
@@ -68,12 +80,13 @@ export default function AdminCrashes() {
 							<th className={b('head', {num: true})}>{t('admin_crashes.col_reports')}</th>
 							<th className={b('head')}>{t('admin_crashes.col_platforms')}</th>
 							<th className={b('head')}>{t('admin_crashes.col_last_seen')}</th>
+							<th className={b('head')} aria-label={t('admin_crashes.delete')} />
 						</tr>
 					</thead>
 					<tbody>
 						{state ? (
 							<tr>
-								<td colSpan={5} className={b('state')}>
+								<td colSpan={6} className={b('state')}>
 									{state}
 								</td>
 							</tr>
@@ -93,6 +106,20 @@ export default function AdminCrashes() {
 									<td className={b('cell', {time: true})}>
 										<span className={b('time-main')}>{dayjs(g.last_seen_at).format('DD MMM YYYY HH:mm')}</span>
 										<span className={b('time-sub')}>{dayjs(g.last_seen_at).fromNow()}</span>
+									</td>
+									<td className={b('cell', {action: true})}>
+										<Button
+											text={t('admin_crashes.delete')}
+											small
+											danger
+											confirmModalProps={{
+												title: t('admin_crashes.delete'),
+												description: t('admin_crashes.delete_description'),
+												buttonText: t('admin_crashes.delete'),
+												hideInput: true,
+												triggerAction: () => remove(g.id),
+											}}
+										/>
 									</td>
 								</tr>
 							))

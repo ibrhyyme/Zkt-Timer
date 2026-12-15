@@ -417,7 +417,8 @@ export default function App(props: Props = {}) {
 	useEffect(() => {
 		if (!me?.id) return;
 
-		const refreshMe = () => { dispatch(getMe() as any); };
+		// Offline on return is fine: the next foreground or page load tries again.
+		const refreshMe = () => { Promise.resolve(dispatch(getMe() as any)).catch(() => {}); };
 
 		let nativeListener: {remove: () => void} | null = null;
 		const onVisibilityChange = () => { if (!document.hidden) refreshMe(); };

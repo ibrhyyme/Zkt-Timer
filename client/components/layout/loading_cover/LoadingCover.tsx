@@ -43,10 +43,17 @@ export default function LoadingCover(props: Props) {
 	}, [fadeOut]);
 
 	useEffect(() => {
-		if (fadeOut || typeof localStorage === 'undefined') return;
+		if (fadeOut) return;
 
-		const backgroundColor = getLocalStorage('background_color');
-		const textColor = getLocalStorage('text_color');
+		// Even naming localStorage throws (SecurityError) when the browser blocks site data.
+		let backgroundColor: string | null;
+		let textColor: string | null;
+		try {
+			backgroundColor = getLocalStorage('background_color');
+			textColor = getLocalStorage('text_color');
+		} catch {
+			return;
+		}
 
 		const newStyle: CSS.Properties = {};
 		if (backgroundColor && backgroundColor.includes(',')) {
@@ -57,7 +64,7 @@ export default function LoadingCover(props: Props) {
 		}
 
 		setStyle(newStyle);
-	}, [typeof localStorage]);
+	}, []);
 
 	// A boot that never finishes throws nothing, so without this the logo would
 	// just spin forever. After the threshold the cover offers a way out.

@@ -1,3 +1,5 @@
+// First: blocked site data would make every later localStorage read throw.
+import '../util/storage-fallback';
 import { i18nReady } from '../i18n/i18n';
 import React from 'react';
 import 'seedrandom';

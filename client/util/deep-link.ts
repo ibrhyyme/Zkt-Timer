@@ -11,7 +11,9 @@ import {isNative} from './platform';
 // Old binaries never registered the zkttimer scheme, so this listener simply never
 // fires there — safe to ship via web deploy.
 export function initDeepLinkHandler(): void {
-	if (!isNative()) {
+	// The /native-migrate bridge page runs on the old https origin inside the WebView, where the
+	// bridge exists but the App plugin does not: addListener would reject there.
+	if (!isNative() || !Capacitor.isPluginAvailable('App')) {
 		return;
 	}
 

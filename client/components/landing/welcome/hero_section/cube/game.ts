@@ -1209,7 +1209,9 @@ class World extends Animation {
 	onResize: Array<() => void> = [];
 
 	constructor(game: CubeGame) {
-		super(true);
+		// Joins the frame loop only once built (end of this constructor): when WebGL is missing the
+		// renderer throws, and a half-built world drew (and threw) on every frame from then on.
+		super(false);
 
 		this.game = game;
 		this.container = this.game.dom.game;
@@ -1238,6 +1240,7 @@ class World extends Animation {
 
 		this.resize();
 		window.addEventListener('resize', this.boundResize, false);
+		this.start();
 	}
 
 	update(delta: number) {
