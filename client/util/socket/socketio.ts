@@ -4,20 +4,31 @@ import {onVisibilityChange} from '../app-visibility';
 import {isNative} from '../platform';
 import {getApiBase} from '../api-base';
 import {getSessionToken} from '../auth/session-token';
+import {getVisitorId} from '../visitor-id';
 
 const CLIENT_RECONNECT_BEFORE_ALERT_TIMEOUT_MS = 5000;
 
 // Native connects cross-origin from the local bundle: needs the absolute server URL,
 // cookies where they still exist (old binaries), and the session JWT via the Socket.IO
 // auth payload (server falls back to it when the handshake has no cookie). On web this
-// resolves to the page origin with default options — behavior unchanged.
+// resolves to the page origin, and the auth payload carries only the visitor id.
 function socketTarget(): string {
 	return getApiBase();
 }
 
+// The device's visitor id rides on every handshake, so the admin dashboard counts the
+// anonymous tabs of one device once.
+function visitorAuth(): Record<string, string> {
+	const visitorId = getVisitorId();
+	return visitorId ? {visitorId} : {};
+}
+
 function socketOptions(extra: Record<string, any> = {}): Record<string, any> {
-	if (typeof window === 'undefined' || !isNative()) {
+	if (typeof window === 'undefined') {
 		return extra;
+	}
+	if (!isNative()) {
+		return {...extra, auth: (cb: (data: Record<string, any>) => void) => cb(visitorAuth())};
 	}
 
 	return {
@@ -25,8 +36,8 @@ function socketOptions(extra: Record<string, any> = {}): Record<string, any> {
 		withCredentials: true,
 		auth: (cb: (data: Record<string, any>) => void) => {
 			getSessionToken()
-				.then((token) => cb(token ? {token} : {}))
-				.catch(() => cb({}));
+				.then((token) => cb(token ? {...visitorAuth(), token} : visitorAuth()))
+				.catch(() => cb(visitorAuth()));
 		},
 	};
 }

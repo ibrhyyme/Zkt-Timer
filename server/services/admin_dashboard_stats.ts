@@ -19,6 +19,7 @@ export async function buildAdminDashboardStats(now: Date = new Date()): Promise<
 	const w = dashboardWindows(now);
 	const series = recentIstanbulDays(SERIES_DAYS, now);
 	const expiringUntil = new Date(now.getTime() + EXPIRING_DAYS * DAY_MS);
+	const anonFrom = new Date(Math.min(w.year.start.getTime(), w.month.previous.start.getTime(), w.week.previous.start.getTime()));
 
 	const [
 		active,
@@ -43,6 +44,10 @@ export async function buildAdminDashboardStats(now: Date = new Date()): Promise<
 		online,
 		wca_connected,
 		zkt_connected,
+		anonRows,
+		anonDailyRows,
+		anonSinceRows,
+		yau,
 	] = await Promise.all([
 		// Six distinct-member counts in one pass over the last two months of heartbeats.
 		// The end minute is inclusive, so a member active this very minute counts today,
@@ -97,10 +102,49 @@ export async function buildAdminDashboardStats(now: Date = new Date()): Promise<
 		getOnlineCounts(),
 		prisma.integration.count({where: {service_name: 'wca'}}),
 		prisma.integration.count({where: {service_name: 'zkt'}}),
+		// Anonymous devices per window, one pass: a device counts when it has a row in the
+		// window and none of its rows there carries an account (bool_and over no rows is
+		// null, so a device not seen in a window is not counted in it).
+		prisma.$queryRaw<Array<Record<string, bigint>>>`
+			SELECT
+				COUNT(*) FILTER (WHERE d) AS anon_dau, COUNT(*) FILTER (WHERE dp) AS anon_dau_prev,
+				COUNT(*) FILTER (WHERE wk) AS anon_wau, COUNT(*) FILTER (WHERE wkp) AS anon_wau_prev,
+				COUNT(*) FILTER (WHERE m) AS anon_mau, COUNT(*) FILTER (WHERE mp) AS anon_mau_prev,
+				COUNT(*) FILTER (WHERE y) AS anon_yau
+			FROM (
+				SELECT
+					bool_and(user_id IS NULL) FILTER (WHERE first_at >= ${w.day.current.start} AND first_at <= ${w.day.current.end}) AS d,
+					bool_and(user_id IS NULL) FILTER (WHERE first_at >= ${w.day.previous.start} AND first_at <= ${w.day.previous.end}) AS dp,
+					bool_and(user_id IS NULL) FILTER (WHERE first_at >= ${w.week.current.start} AND first_at <= ${w.week.current.end}) AS wk,
+					bool_and(user_id IS NULL) FILTER (WHERE first_at >= ${w.week.previous.start} AND first_at <= ${w.week.previous.end}) AS wkp,
+					bool_and(user_id IS NULL) FILTER (WHERE first_at >= ${w.month.current.start} AND first_at <= ${w.month.current.end}) AS m,
+					bool_and(user_id IS NULL) FILTER (WHERE first_at >= ${w.month.previous.start} AND first_at <= ${w.month.previous.end}) AS mp,
+					bool_and(user_id IS NULL) FILTER (WHERE first_at >= ${w.year.start} AND first_at <= ${w.year.end}) AS y
+				FROM daily_visitor
+				WHERE first_at >= ${anonFrom}
+				GROUP BY visitor_id
+			) v
+		`,
+		prisma.$queryRaw<Array<{day: string; count: bigint}>>`
+			SELECT to_char(day, 'YYYY-MM-DD') AS day, COUNT(*) AS count
+			FROM daily_visitor
+			WHERE day >= ${series.keys[0]}::date AND user_id IS NULL
+			GROUP BY day
+		`,
+		prisma.$queryRaw<Array<{since: Date | null}>>`SELECT MIN(first_at) AS since FROM daily_visitor`,
+		// last_seen_at, not heartbeats: those are kept for 90 days.
+		prisma.userAccount.count({where: {last_seen_at: {gte: w.year.start}}}),
 	]);
 
 	const a = active[0] ?? {};
 	const n = (key: string) => Number(a[key] ?? 0);
+	const anon = anonRows[0] ?? {};
+	const an = (key: string) => Number(anon[key] ?? 0);
+	// Anonymous counting began with this table. Until it covers a previous window, a
+	// comparison would set a whole period of members against members plus devices.
+	const anonSince = anonSinceRows[0]?.since ?? null;
+	const anonPrev = (key: string, previous: TimeWindow) =>
+		anonSince && anonSince.getTime() <= previous.start.getTime() ? an(key) : null;
 
 	return {
 		total_users,
@@ -114,6 +158,19 @@ export async function buildAdminDashboardStats(now: Date = new Date()): Promise<
 			series.keys,
 			dailyRows.map((r) => ({day: r.day, count: Number(r.count)}))
 		),
+		yau,
+		anon_dau: an('anon_dau'),
+		anon_wau: an('anon_wau'),
+		anon_mau: an('anon_mau'),
+		anon_yau: an('anon_yau'),
+		anon_dau_prev: anonPrev('anon_dau_prev', w.day.previous),
+		anon_wau_prev: anonPrev('anon_wau_prev', w.week.previous),
+		anon_mau_prev: anonPrev('anon_mau_prev', w.month.previous),
+		anon_series: fillDailySeries(
+			series.keys,
+			anonDailyRows.map((r) => ({day: r.day, count: Number(r.count)}))
+		),
+		anon_since: anonSince,
 		signups_today,
 		signups_week,
 		signups_today_prev,

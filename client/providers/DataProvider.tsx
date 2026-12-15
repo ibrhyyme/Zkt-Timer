@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, ReactNode, useEffect } from
 import { useSelector } from 'react-redux';
 import { useEventListener } from '../util/event_handler';
 import { startActivityHeartbeat, stopActivityHeartbeat } from '../util/activity-heartbeat';
+import { setVisitorAccount, startVisitorPing } from '../util/visitor-ping';
 import { startServerLocaleSync, stopServerLocaleSync } from '../i18n/server-locale-sync';
 
 // One context per counter, each holding a bare number. When all four shared one
@@ -64,6 +65,14 @@ export function DataProvider({ children }: DataProviderProps) {
 		if (!meId) return;
 		startActivityHeartbeat();
 		return () => stopActivityHeartbeat();
+	}, [meId]);
+
+	// Daily visit ping for everyone, signed in or not: the dashboard's total user counts.
+	useEffect(() => {
+		startVisitorPing();
+	}, []);
+	useEffect(() => {
+		setVisitorAccount(meId ?? null);
 	}, [meId]);
 
 	// Notifications are written in settings.locale on the server: keep it equal to the

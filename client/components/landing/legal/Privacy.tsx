@@ -47,6 +47,7 @@ export default function Privacy() {
 				<li>{t('privacy.section_2_item_8')}</li>
 				<li>{t('privacy.section_2_item_9')}</li>
 				<li>{t('privacy.section_2_item_10')}</li>
+				<li>{t('privacy.section_2_item_11')}</li>
 			</ul>
 
 			<h2>{t('privacy.section_3_title')}</h2>

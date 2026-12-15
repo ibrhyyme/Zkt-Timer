@@ -1534,6 +1534,16 @@ type AdminDashboardStats {
   wau_prev: Int
   mau_prev: Int
   dau_series: [AdminDailyCount]
+  yau: Int
+  anon_dau: Int
+  anon_wau: Int
+  anon_mau: Int
+  anon_yau: Int
+  anon_dau_prev: Int
+  anon_wau_prev: Int
+  anon_mau_prev: Int
+  anon_series: [AdminDailyCount]
+  anon_since: DateTime
   signups_today: Int
   signups_week: Int
   signups_today_prev: Int

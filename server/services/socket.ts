@@ -7,6 +7,7 @@ import { getUserFromClient, broadcastOnlineUsersChanged, ADMIN_ONLINE_WATCHERS_R
 import { subscribeRound, unsubscribeRound, unsubscribeAllRounds, setPollerIOGetter } from './WcaLivePoller';
 import { handleSocketTransition } from './dm_presence';
 import { listenForCameraLinkEvents } from '../camera_link/events';
+import { isVisitorId } from '../../shared/visitor_id';
 
 let io: Server;
 
@@ -52,6 +53,10 @@ export function initSocket(server: any) {
 	void initBattleRealtime();
 
 	io.sockets.on('connection', async (client) => {
+		// The device's visitor id, so the dashboard counts anonymous tabs of one device once.
+		const visitorId = client.handshake.auth?.visitorId;
+		if (isVisitorId(visitorId)) client.data.visitorId = visitorId;
+
 		// Online sayaci icin userId attach et (anonymous ise null kalir)
 		try {
 			const user = await getUserFromClient(client);

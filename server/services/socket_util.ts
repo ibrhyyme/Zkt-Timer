@@ -174,22 +174,33 @@ export type OnlineCounts = {
 
 export async function getOnlineCounts(): Promise<OnlineCounts> {
 	const sockets = await getSocketIO().fetchSockets();
+	return countOnline(sockets.map((s) => ({userId: (s as any).data?.userId ?? (s as any).userId, visitorId: s.data?.visitorId})));
+}
+
+/**
+ * Signed-in members by account, anonymous visitors by device: the tabs of one device
+ * share its visitor id (client/util/visitor-id.ts). A socket without one (a bundle older
+ * than the id) still counts on its own.
+ */
+export function countOnline(sockets: Array<{userId?: string | null; visitorId?: string | null}>): OnlineCounts {
 	const userIds = new Set<string>();
-	let anonymous = 0;
+	const visitorIds = new Set<string>();
+	let anonymousWithoutId = 0;
 
 	for (const s of sockets) {
-		const uid = (s as any).data?.userId ?? (s as any).userId;
-		if (uid) {
-			userIds.add(uid);
+		if (s.userId) {
+			userIds.add(s.userId);
+		} else if (s.visitorId) {
+			visitorIds.add(s.visitorId);
 		} else {
-			anonymous++;
+			anonymousWithoutId++;
 		}
 	}
 
 	return {
 		totalSockets: sockets.length,
 		uniqueUsers: userIds.size,
-		anonymous,
+		anonymous: visitorIds.size + anonymousWithoutId,
 	};
 }
 

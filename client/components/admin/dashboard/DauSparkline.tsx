@@ -8,7 +8,10 @@ export interface DailyCount {
 }
 
 interface Props {
+	/** Members per day. */
 	series: DailyCount[];
+	/** Anonymous devices per day, the same days. The main line is members plus these. */
+	anonSeries: DailyCount[];
 }
 
 // Drawing units; the SVG stretches to the card width, the stroke keeps 2px.
@@ -27,21 +30,25 @@ function dayLabel(day: string, locale: string): string {
 	}
 }
 
-// Thirty days of daily active members. Static: it draws once per load, and the hover
-// point only moves while the pointer or the arrow keys move it.
-export default function DauSparkline({series}: Props) {
+// Thirty days of daily users: the total as the line, members as a quieter line under it.
+// Static: it draws once per load, and the hover point only moves while the pointer or
+// the arrow keys move it.
+export default function DauSparkline({series, anonSeries}: Props) {
 	const {t, i18n} = useTranslation();
 	const [active, setActive] = React.useState<number | null>(null);
 	const plotRef = React.useRef<HTMLDivElement>(null);
 
-	const counts = series.map((d) => d.count);
+	const anonOf = (i: number) => anonSeries[i]?.count ?? 0;
+	const counts = series.map((d, i) => d.count + anonOf(i));
 	const {max, average} = summarizeSeries(counts);
 	const top = Math.max(max, 1);
 	const last = series.length - 1;
 
 	const x = (i: number) => (last > 0 ? (i / last) * W : W / 2);
 	const y = (v: number) => H - PAD_Y - (v / top) * (H - PAD_Y * 2);
-	const path = series.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(d.count).toFixed(1)}`).join(' ');
+	const line = (values: number[]) => values.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+	const path = line(counts);
+	const membersPath = line(series.map((d) => d.count));
 
 	function indexAt(clientX: number): number {
 		const rect = plotRef.current?.getBoundingClientRect();
@@ -61,7 +68,7 @@ export default function DauSparkline({series}: Props) {
 
 	const shown = active ?? last;
 	const point = series[shown];
-	const pointStyle = {left: `${(x(shown) / W) * 100}%`, top: `${(y(point.count) / H) * 100}%`};
+	const pointStyle = {left: `${(x(shown) / W) * 100}%`, top: `${(y(counts[shown]) / H) * 100}%`};
 
 	return (
 		<div className="zt-admin-dashboard__spark">
@@ -84,6 +91,7 @@ export default function DauSparkline({series}: Props) {
 			>
 				<svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
 					<line className="zt-admin-dashboard__spark-base" x1={0} x2={W} y1={H - PAD_Y} y2={H - PAD_Y} />
+					<path className="zt-admin-dashboard__spark-line zt-admin-dashboard__spark-line--members" d={membersPath} />
 					<path className="zt-admin-dashboard__spark-line" d={path} />
 				</svg>
 				{active !== null && <span className="zt-admin-dashboard__spark-guide" style={{left: pointStyle.left}} />}
@@ -94,22 +102,31 @@ export default function DauSparkline({series}: Props) {
 						style={{left: pointStyle.left}}
 					>
 						<span className="zt-admin-dashboard__spark-tip-day">{dayLabel(point.day, i18n.language)}</span>
-						<span className="zt-admin-dashboard__spark-tip-value">{t('admin_dashboard.spark_members', {n: point.count})}</span>
+						<span className="zt-admin-dashboard__spark-tip-value">{t('admin_dashboard.spark_users', {n: counts[shown]})}</span>
+						<span className="zt-admin-dashboard__spark-tip-day">
+							{t('admin_dashboard.visitors_split', {members: point.count, anon: anonOf(shown)})}
+						</span>
 					</span>
 				)}
 			</div>
 			<div className="zt-admin-dashboard__spark-axis" aria-hidden="true">
 				<span>{dayLabel(series[0].day, i18n.language)}</span>
+				<span className="zt-admin-dashboard__spark-legend">
+					<span className="zt-admin-dashboard__spark-key">{t('admin_dashboard.spark_legend_total')}</span>
+					<span className="zt-admin-dashboard__spark-key zt-admin-dashboard__spark-key--members">
+						{t('admin_dashboard.spark_legend_members')}
+					</span>
+				</span>
 				<span>{t('admin_dashboard.today')}</span>
 			</div>
 			{/* The same numbers as a table, for a screen reader. */}
 			<table className="sr-only">
 				<caption>{t('admin_dashboard.dau_30_days')}</caption>
 				<tbody>
-					{series.map((d) => (
+					{series.map((d, i) => (
 						<tr key={d.day}>
 							<th scope="row">{d.day}</th>
-							<td>{d.count}</td>
+							<td>{t('admin_dashboard.visitors_split', {members: d.count, anon: anonOf(i)})}</td>
 						</tr>
 					))}
 				</tbody>

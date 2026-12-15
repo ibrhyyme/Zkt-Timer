@@ -3,7 +3,7 @@
 // against yesterday up to this hour), never with a whole finished period: by morning a
 // full yesterday would make every day look like a collapse.
 
-import {todayBoundsIstanbul, thisWeekBoundsIstanbul, thisMonthBoundsIstanbul} from './calendar_window';
+import {todayBoundsIstanbul, thisWeekBoundsIstanbul, thisMonthBoundsIstanbul, monthBoundsIstanbul} from './calendar_window';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TZ = 'Europe/Istanbul';
@@ -22,6 +22,8 @@ export interface DashboardWindows {
 	day: ComparedWindow;
 	week: ComparedWindow;
 	month: ComparedWindow;
+	/** The running Istanbul calendar year. No comparison: nothing goes back a whole year. */
+	year: TimeWindow;
 }
 
 function shifted(start: Date, now: Date, back: number): ComparedWindow {
@@ -49,6 +51,7 @@ export function dashboardWindows(now: Date = new Date()): DashboardWindows {
 			current: {start: monthStart, end: now},
 			previous: {start: prevMonthStart, end: prevMonthEnd},
 		},
+		year: {start: monthBoundsIstanbul(Number(istanbulDayKey(now).slice(0, 4)), 1).start, end: now},
 	};
 }
 

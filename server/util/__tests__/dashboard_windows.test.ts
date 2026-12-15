@@ -31,6 +31,12 @@ describe('dashboardWindows', () => {
 		expect(w.month.previous.start.toISOString()).toBe('2026-01-31T21:00:00.000Z');
 		expect(w.month.previous.end.toISOString()).toBe('2026-02-28T21:00:00.000Z');
 	});
+
+	it('starts the year at Istanbul midnight on 1 January, even before UTC gets there', () => {
+		const w = dashboardWindows(at('2026-12-31T22:30:00Z')); // 01:30 on 1 Jan 2027 in Istanbul
+		expect(w.year.start.toISOString()).toBe('2026-12-31T21:00:00.000Z');
+		expect(w.year.end.toISOString()).toBe('2026-12-31T22:30:00.000Z');
+	});
 });
 
 describe('daily series', () => {

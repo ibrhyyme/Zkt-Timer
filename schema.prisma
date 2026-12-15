@@ -163,6 +163,7 @@ model UserAccount {
 
   // Activity heartbeats — admin gorunurlugu icin dakika bucket'lari
   activity_heartbeats           UserActivityHeartbeat[] @relation("activity_heartbeat_user")
+  daily_visits                  DailyVisitor[]          @relation("daily_visitor_user")
   client_crashes                ClientCrashUser[]
 
   // Direct messaging
@@ -2013,6 +2014,26 @@ model UserActivityHeartbeat {
   @@unique([user_id, minute_bucket])
   @@index([minute_bucket])
   @@map("user_activity_heartbeat")
+}
+
+// One row per device per Istanbul day, from POST /api/visit (server/api/visit.ts).
+// visitor_id is a random id the client keeps in localStorage, so the admin dashboard
+// can count people who use the app without an account. user_id is set when the
+// device was signed in at any point that day. Rows older than 400 days are deleted
+// by cron (the year card needs a whole year).
+model DailyVisitor {
+  day        DateTime     @db.Date
+  visitor_id String
+  user_id    String?
+  // The first ping of that day: lets a running period be compared with the same
+  // stretch of the previous one. timestamptz: raw SQL compares it with JS dates, which
+  // must not depend on the database session's time zone.
+  first_at   DateTime     @default(now()) @db.Timestamptz(3)
+  user       UserAccount? @relation("daily_visitor_user", fields: [user_id], references: [id], onDelete: SetNull)
+
+  @@id([day, visitor_id])
+  @@index([first_at])
+  @@map("daily_visitor")
 }
 
 // ==========================================

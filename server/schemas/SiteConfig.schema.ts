@@ -294,6 +294,48 @@ export class AdminDashboardStats {
 	@Field(() => [AdminDailyCount])
 	dau_series: AdminDailyCount[];
 
+	/**
+	 * Members active in the running Istanbul calendar year: last_seen_at, because the
+	 * heartbeats behind dau/wau/mau are kept for 90 days only.
+	 */
+	@Field(() => Int)
+	yau: number;
+
+	/**
+	 * Devices that used the app without signing in, from DailyVisitor (one ping per device
+	 * a day): a device signed in at any point in the window counts as a member, not here.
+	 * Total users = member count + this. Same windows as dau/wau/mau.
+	 */
+	@Field(() => Int)
+	anon_dau: number;
+
+	@Field(() => Int)
+	anon_wau: number;
+
+	@Field(() => Int)
+	anon_mau: number;
+
+	@Field(() => Int)
+	anon_yau: number;
+
+	/** Null while anonymous counting does not yet cover the previous window. */
+	@Field(() => Int, {nullable: true})
+	anon_dau_prev: number | null;
+
+	@Field(() => Int, {nullable: true})
+	anon_wau_prev: number | null;
+
+	@Field(() => Int, {nullable: true})
+	anon_mau_prev: number | null;
+
+	/** Anonymous devices per day, the same 30 days as dau_series. */
+	@Field(() => [AdminDailyCount])
+	anon_series: AdminDailyCount[];
+
+	/** The oldest anonymous count kept: when counting began, or null before the first ping. */
+	@Field(() => Date, {nullable: true})
+	anon_since: Date | null;
+
 	@Field(() => Int)
 	signups_today: number;
 
@@ -353,7 +395,7 @@ export class AdminDashboardStats {
 	@Field(() => Int)
 	online_users: number;
 
-	/** Sockets with no signed-in member at load time. */
+	/** Devices online with no signed-in member at load time (tabs of one device count once). */
 	@Field(() => Int)
 	online_anonymous: number;
 

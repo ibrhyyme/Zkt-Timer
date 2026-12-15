@@ -124,9 +124,13 @@
 			grid-template-columns: repeat(2, minmax(0, 220px));
 		}
 
-		&--three,
 		&--growth {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		// Day, week, month, year beside the 30-day line.
+		&--activity {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
 		&--four {
@@ -144,6 +148,12 @@
 		@include bp-down($bp-xl) {
 			grid-template-columns: minmax(0, 1fr);
 		}
+	}
+
+	&__activity-note {
+		margin: $zt-space-2 0 0;
+		font-size: 0.8rem;
+		color: $zt-text-muted;
 	}
 
 	&__card-link,
@@ -323,6 +333,13 @@
 		stroke-linejoin: round;
 		stroke-linecap: round;
 		vector-effect: non-scaling-stroke;
+
+		// Members under the total line: the gap between the two is the anonymous users.
+		&--members {
+			stroke: $zt-text-muted;
+			stroke-width: 1.5;
+			stroke-dasharray: 3 3;
+		}
 	}
 
 	&__spark-guide {
@@ -379,8 +396,30 @@
 	&__spark-axis {
 		display: flex;
 		justify-content: space-between;
+		gap: $zt-space-2;
 		font-size: 0.75rem;
 		color: $zt-text-muted;
+	}
+
+	&__spark-legend {
+		display: flex;
+		gap: $zt-space-3;
+	}
+
+	&__spark-key {
+		display: inline-flex;
+		align-items: center;
+		gap: $zt-space-1;
+
+		&::before {
+			content: '';
+			width: 12px;
+			border-top: 2px solid rgb(var(--primary-color));
+		}
+
+		&--members::before {
+			border-top: 1.5px dashed $zt-text-muted;
+		}
 	}
 
 	&__expand-panel {
@@ -740,9 +779,9 @@
 		}
 	}
 
-	// Three activity cards side by side get too narrow for a delta line on a small phone.
+	// Activity cards side by side get too narrow for a delta line on a small phone.
 	@include bp-down($bp-xs) {
-		&__grid--three {
+		&__grid--activity {
 			grid-template-columns: minmax(0, 1fr);
 		}
 

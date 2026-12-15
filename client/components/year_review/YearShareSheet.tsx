@@ -192,6 +192,7 @@ export default function YearShareSheet({ review }: Props) {
 							label: upper(t('year_review.card_best', { event: yearEventName(t, best.event) })),
 							time: formatSolveTime(best.time),
 							day: best.day ? dayLabel(lang, best.day) : '',
+							scramble: best.scramble || '',
 							image: net,
 						}
 					: null,

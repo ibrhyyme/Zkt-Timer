@@ -87,6 +87,7 @@ app.use(compression());
 app.use('/api/iap/revenuecat-webhook', bodyParser.json({ limit: '256kb' }));
 // Crash reports are small; a bigger body is not a report (handler trims fields further).
 app.use('/api/client-crash', bodyParser.json({ limit: '32kb' }));
+app.use('/api/visit', bodyParser.json({ limit: '1kb' }));
 app.use(bodyParser.json({ limit: '5mb' }));
 app.use(cookieParser());
 
@@ -532,6 +533,10 @@ app.post('/api/iap/sync', iapSyncHandler);
 // Client error reports (our own crash reporting, no third party). See the client-crash skill.
 import { clientCrashHandler } from './api/client_crash';
 app.post('/api/client-crash', clientCrashHandler);
+
+// Once-a-day device ping behind the dashboard's visitor counts (members and anonymous).
+import { visitHandler } from './api/visit';
+app.post('/api/visit', visitHandler);
 
 // Cover images for YouTube links shared in DMs. Routed through us so the reader's IP
 // and the video someone sent them privately never reach Google. See the handler.

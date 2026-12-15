@@ -259,6 +259,15 @@ export type AdminDailyCount = {
 
 export type AdminDashboardStats = {
   __typename?: 'AdminDashboardStats';
+  anon_dau?: Maybe<Scalars['Int']>;
+  anon_dau_prev?: Maybe<Scalars['Int']>;
+  anon_mau?: Maybe<Scalars['Int']>;
+  anon_mau_prev?: Maybe<Scalars['Int']>;
+  anon_series?: Maybe<Array<Maybe<AdminDailyCount>>>;
+  anon_since?: Maybe<Scalars['DateTime']>;
+  anon_wau?: Maybe<Scalars['Int']>;
+  anon_wau_prev?: Maybe<Scalars['Int']>;
+  anon_yau?: Maybe<Scalars['Int']>;
   app_version?: Maybe<Scalars['String']>;
   build_sha?: Maybe<Scalars['String']>;
   dau?: Maybe<Scalars['Int']>;
@@ -288,6 +297,7 @@ export type AdminDashboardStats = {
   wau?: Maybe<Scalars['Int']>;
   wau_prev?: Maybe<Scalars['Int']>;
   wca_connected?: Maybe<Scalars['Int']>;
+  yau?: Maybe<Scalars['Int']>;
   zkt_connected?: Maybe<Scalars['Int']>;
 };
 

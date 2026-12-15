@@ -63,6 +63,16 @@ interface DashboardStats {
 	wau_prev: number;
 	mau_prev: number;
 	dau_series: DailyCount[];
+	yau: number;
+	anon_dau: number;
+	anon_wau: number;
+	anon_mau: number;
+	anon_yau: number;
+	anon_dau_prev: number | null;
+	anon_wau_prev: number | null;
+	anon_mau_prev: number | null;
+	anon_series: DailyCount[];
+	anon_since: string | null;
 	signups_today: number;
 	signups_week: number;
 	signups_today_prev: number;
@@ -100,6 +110,19 @@ const STATS_QUERY = gql`
 				day
 				count
 			}
+			yau
+			anon_dau
+			anon_wau
+			anon_mau
+			anon_yau
+			anon_dau_prev
+			anon_wau_prev
+			anon_mau_prev
+			anon_series {
+				day
+				count
+			}
+			anon_since
 			signups_today
 			signups_week
 			signups_today_prev
@@ -695,6 +718,17 @@ export default function AdminDashboard() {
 		previous,
 		text: t('admin_dashboard.vs_month', {n: fmt.format(previous)}),
 	});
+	// Activity cards show members plus anonymous devices. Until anonymous counting covers
+	// the previous window the server sends no previous anonymous count, and the card
+	// shows no comparison rather than members-only against members plus devices.
+	const activity = (members: number, anon: number, membersPrev: number | null, anonPrev: number | null, vs = vsDay) => ({
+		value: members + anon,
+		sub: t('admin_dashboard.visitors_split', {members: fmt.format(members), anon: fmt.format(anon)}),
+		compare: membersPrev === null || anonPrev === null ? undefined : vs(members + anon, membersPrev + anonPrev),
+	});
+	const anonSince = stats.anon_since ? new Date(stats.anon_since) : null;
+	// The note stays until counting has run for a whole year, when the year card is complete.
+	const anonPartial = !anonSince || Date.now() - anonSince.getTime() < 366 * 24 * 60 * 60 * 1000;
 
 	return (
 		<div className="zt-admin-dashboard">
@@ -742,31 +776,42 @@ export default function AdminDashboard() {
 				<section className="zt-admin-dashboard__section">
 					<h2 className="zt-admin-dashboard__section-title">{t('admin_dashboard.activity')}</h2>
 					<div className="zt-admin-dashboard__activity">
-						<div className="zt-admin-dashboard__grid zt-admin-dashboard__grid--three">
+						<div className="zt-admin-dashboard__grid zt-admin-dashboard__grid--activity">
 							<StatCard
 								icon={<UsersThree size={16} weight="bold" />}
 								label={t('admin_dashboard.dau')}
-								value={stats.dau}
-								compare={vsDay(stats.dau, stats.dau_prev)}
+								{...activity(stats.dau, stats.anon_dau, stats.dau_prev, stats.anon_dau_prev, vsDay)}
 								{...toggle('day')}
 							/>
 							<StatCard
 								icon={<UsersThree size={16} weight="bold" />}
 								label={t('admin_dashboard.wau')}
-								value={stats.wau}
-								compare={vsWeek(stats.wau, stats.wau_prev)}
+								{...activity(stats.wau, stats.anon_wau, stats.wau_prev, stats.anon_wau_prev, vsWeek)}
 								{...toggle('week')}
 							/>
 							<StatCard
 								icon={<UsersThree size={16} weight="bold" />}
 								label={t('admin_dashboard.mau')}
-								value={stats.mau}
-								compare={vsMonth(stats.mau, stats.mau_prev)}
+								{...activity(stats.mau, stats.anon_mau, stats.mau_prev, stats.anon_mau_prev, vsMonth)}
 								{...toggle('month')}
 							/>
+							<StatCard
+								icon={<UsersThree size={16} weight="bold" />}
+								label={t('admin_dashboard.yau')}
+								{...activity(stats.yau, stats.anon_yau, null, null)}
+							/>
 						</div>
-						<DauSparkline series={stats.dau_series} />
+						<DauSparkline series={stats.dau_series} anonSeries={stats.anon_series} />
 					</div>
+					{anonPartial && (
+						<p className="zt-admin-dashboard__activity-note">
+							{anonSince
+								? t('admin_dashboard.anon_since_note', {
+										date: new Intl.DateTimeFormat(i18n.language, {dateStyle: 'long'}).format(anonSince),
+								  })
+								: t('admin_dashboard.anon_not_started')}
+						</p>
+					)}
 					{(expanded === 'day' || expanded === 'week' || expanded === 'month') && <ActiveUsersPanel period={expanded} />}
 				</section>
 

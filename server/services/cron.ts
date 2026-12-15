@@ -91,6 +91,13 @@ function initActivityHeartbeatCleanupCronJob() {
 				if (result.count > 0) {
 					logger.info(`[ActivityCleanup] Deleted ${result.count} old heartbeat(s)`);
 				}
+				// Daily visitor rows feed the dashboard's year card: kept 400 days.
+				const visits = await getPrisma().dailyVisitor.deleteMany({
+					where: {first_at: {lt: new Date(Date.now() - 400 * 24 * 60 * 60 * 1000)}},
+				});
+				if (visits.count > 0) {
+					logger.info(`[ActivityCleanup] Deleted ${visits.count} old daily visitor row(s)`);
+				}
 			} catch (e) {
 				logger.error('[ActivityCleanup] cron failed', {error: e});
 			}

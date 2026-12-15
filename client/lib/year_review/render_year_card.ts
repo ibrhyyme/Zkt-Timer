@@ -33,6 +33,8 @@ export interface YearCardBest {
 	label: string;
 	time: string;
 	day: string;
+	/** The scramble text, under the time and the net; empty draws none. */
+	scramble: string;
 	/** The scramble as a flat net; null draws the time alone. */
 	image: CanvasImageSource | null;
 }
@@ -82,12 +84,17 @@ export type YearCardLook = Pick<
 >;
 
 const MONO = PB_CARD_FONT_FAMILY.mono;
+const BEST_SCRAMBLE_SIZE = 24;
+const BEST_SCRAMBLE_LINE = 34;
+const BEST_SCRAMBLE_LINES = 2;
+/** Room under the best solve's time and net for its scramble. */
+const BEST_SCRAMBLE_H = 16 + BEST_SCRAMBLE_LINE * BEST_SCRAMBLE_LINES;
 const GAP = 52;
 const RULE_GAP = 44;
 const STAT_ROW_H = 118;
 /** Each section's height, its label included. */
 const SECTION_H: Record<YearCardSection, number> = {
-	best: 250,
+	best: 250 + BEST_SCRAMBLE_H,
 	progress: 220,
 	months: 200,
 	calendar: 330,
@@ -149,7 +156,7 @@ function drawBest(ctx: CanvasRenderingContext2D, best: YearCardBest, y: number, 
 	const bold = PB_CARD_FONT_WEIGHT[look.font];
 	drawSectionLabel(ctx, best.label, y, look);
 	const top = y + SECTION_LABEL_H;
-	const boxH = SECTION_H.best - SECTION_LABEL_H - 8;
+	const boxH = SECTION_H.best - BEST_SCRAMBLE_H - SECTION_LABEL_H - 8;
 	let imageW = 0;
 	if (best.image) {
 		const iw = (best.image as HTMLCanvasElement).width || 1;
@@ -166,6 +173,37 @@ function drawBest(ctx: CanvasRenderingContext2D, best: YearCardBest, y: number, 
 	ctx.font = `600 26px ${MONO}`;
 	fitFont(ctx, best.day, 600, MONO, 26, textW, 18);
 	ctx.fillText(best.day, PAD_X, top + 20 + size * 0.74 + 52);
+
+	if (best.scramble) {
+		ctx.fillStyle = hexToRgba(look.textColor, 0.86);
+		ctx.font = `500 ${BEST_SCRAMBLE_SIZE}px ${MONO}`;
+		const lines = wrapWords(ctx, best.scramble, CONTENT_W, BEST_SCRAMBLE_LINES);
+		lines.forEach((line, i) => ctx.fillText(line, PAD_X, top + boxH + 16 + BEST_SCRAMBLE_SIZE + i * BEST_SCRAMBLE_LINE));
+	}
+}
+
+/** Words into at most `max` lines of `width`; the last line ends in an ellipsis when text is left. */
+function wrapWords(ctx: CanvasRenderingContext2D, text: string, width: number, max: number): string[] {
+	const lines: string[] = [];
+	let line = '';
+	const words = text.split(/\s+/).filter(Boolean);
+	for (let i = 0; i < words.length; i++) {
+		const next = line ? `${line} ${words[i]}` : words[i];
+		if (ctx.measureText(next).width <= width || !line) {
+			line = next;
+			continue;
+		}
+		if (lines.length === max - 1) {
+			let cut = line;
+			while (cut && ctx.measureText(`${cut} …`).width > width) cut = cut.slice(0, cut.lastIndexOf(' '));
+			lines.push(`${cut} …`);
+			return lines;
+		}
+		lines.push(line);
+		line = words[i];
+	}
+	if (line) lines.push(line);
+	return lines;
 }
 
 function drawProgress(ctx: CanvasRenderingContext2D, progress: YearCardProgress, y: number, look: YearCardLook) {
