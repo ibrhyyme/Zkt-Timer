@@ -52,3 +52,7 @@ if (typeof window !== 'undefined') {
 	ensureStorage('localStorage');
 	ensureStorage('sessionStorage');
 }
+
+// A module, not a global script: without an export TypeScript puts MemoryStorage in the
+// global scope, where it clashed with a test's own MemoryStorage (TS2300).
+export {};
