@@ -19,6 +19,9 @@ export enum RedisNamespace {
 	TRAINER_DATA_DATE = 'cd:trainerdata:date',
 	WCA_COMPETITIONS = 'cd:wca:competitions',
 	WCA_RESULTS = 'cd:wca:results',
+	// Year in review (services/year_review/load.ts): one review per user, year and time zone, plus
+	// everyone's solve counts for the "top X%" line.
+	YEAR_REVIEW = 'cd:yearreview',
 	WCA_WCIF = 'cd:wca:wcif',
 	WCA_COMP_INFO = 'cd:wca:compinfo',
 	WCA_WORLD_RECORDS = 'cd:wca:worldrecords',

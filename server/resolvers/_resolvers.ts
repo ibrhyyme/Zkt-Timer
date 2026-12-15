@@ -57,3 +57,4 @@ export * from './AdminAnalytics.resolver';
 export * from './AdminUserDetail.resolver';
 export * from './AdminAudit.resolver';
 export * from './ZktJudge.resolver';
+export * from './YearReview.resolver';

@@ -90,6 +90,7 @@ import { prefetchDuelMeta, duelSsrMeta } from '../battle/online/duel_ssr';
 import MySchedule from '../community/my_schedule/MySchedule';
 import Rankings from '../rankings/Rankings';
 import LinksPage from '../links/LinksPage';
+import YearReview from '../year_review/YearReview';
 
 /**
  * Page-specific tags for the server-rendered <head>.
@@ -282,6 +283,10 @@ export const routes: (PageContext | RedirectPath)[] = [
 	// Pro — standalone page (not nested under Account). noPadding: ProPage manages its own
 	// safe-area in &__mobile-header; Wrapper padding would double-count the notch inset.
 	route('/pro', null, App, ProPage, false, false, false, false, true),
+
+	// The year in review: a full-screen story over the app, own account only (restricted).
+	// No top nav and no padding: the story covers the screen itself.
+	route('/year/:year', null, App, YearReview, true, false, false, true, true),
 
 	// Trainer — deep-linkable (her derinlik explicit, exact match; hepsi child=Trainer).
 	// Spesifik-once: client <Switch> ilk eslesen route'u render eder.

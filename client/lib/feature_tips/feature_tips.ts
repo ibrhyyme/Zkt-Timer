@@ -33,6 +33,13 @@ export interface FeatureTip {
 
 export const FEATURE_TIPS: FeatureTip[] = [
 	{
+		id: 'year_review_2026',
+		releasedAt: '2026-12-15',
+		titleKey: 'feature_tips.year_review_title',
+		textKey: 'feature_tips.year_review',
+		to: '/year/2026',
+	},
+	{
 		id: 'new_looks',
 		releasedAt: '2026-12-06',
 		titleKey: 'feature_tips.new_looks_title',

@@ -180,6 +180,12 @@
 		&:last-child {
 			border-bottom: none;
 		}
+
+		// No room on the picture for this section (year card): the switch is locked.
+		&--locked {
+			color: rgba(var(--text-color), 0.45);
+			cursor: default;
+		}
 	}
 
 	&__footer {

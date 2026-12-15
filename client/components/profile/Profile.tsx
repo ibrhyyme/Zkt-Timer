@@ -55,6 +55,7 @@ import {
 } from './profile_bundle';
 import {useBattleLaunch} from '../battle/useBattleLaunch';
 import CuberCardCanvas from './cuber_card/CuberCardCanvas';
+import YearReviewEntry from '../year_review/YearReviewEntry';
 import {captureCuberCard, shareOrDownloadCuberCard} from '../../util/cuber_card';
 import {toastError, toastSuccess} from '../../util/toast';
 
@@ -684,6 +685,9 @@ function ProfileContent() {
 				<div className={b('content')}>
 					{/* Desktop publish buttons */}
 					{desktopPublishButtons}
+
+					{/* The year in review, on your own profile during its season */}
+					{myProfile && <YearReviewEntry />}
 
 					{/* Bio Card — at the top, hidden if empty (or a junk "undefined" row) */}
 					{meaningfulBio(profile.bio) && <About profile={profile} />}

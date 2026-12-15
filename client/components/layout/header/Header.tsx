@@ -336,6 +336,8 @@ const NO_INDEX_PATHS = [
 	'/judge/approve',
 	// One-time data bridge the native app opens in its WebView.
 	'/native-migrate',
+	// A signed-in user's own year in review.
+	'/year/',
 ];
 // WCA competition sub-pages — unlimited URLs, thin content risk (same strategy as WCA Live)
 // Main competition page (`/competitions/:id`) and list remain indexable.

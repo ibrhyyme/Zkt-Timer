@@ -3169,6 +3169,7 @@ export type Query = {
   wcaResults?: Maybe<Array<Maybe<WcaResult>>>;
   wcaSearchCompetitions?: Maybe<Array<Maybe<WcaCompetition>>>;
   wcaStats?: Maybe<WcaStats>;
+  yearReview?: Maybe<YearReview>;
   youtubeSearch?: Maybe<Array<Maybe<YouTubeVideoResult>>>;
   zktJudgeBoard?: Maybe<Scalars['JSON']>;
   zktJudgeHelperSearch?: Maybe<Scalars['JSON']>;
@@ -3614,6 +3615,12 @@ export type QueryWcaResultsArgs = {
 
 export type QueryWcaSearchCompetitionsArgs = {
   query?: InputMaybe<Scalars['String']>;
+};
+
+
+export type QueryYearReviewArgs = {
+  timeZone?: InputMaybe<Scalars['String']>;
+  year?: InputMaybe<Scalars['Int']>;
 };
 
 
@@ -5094,6 +5101,144 @@ export type WelcomeStats = {
   answered?: Maybe<Scalars['Int']>;
   sent?: Maybe<Scalars['Int']>;
   sources?: Maybe<Array<Maybe<AcquisitionSourceCount>>>;
+};
+
+export type YearBattleStats = {
+  __typename?: 'YearBattleStats';
+  longest_win_streak?: Maybe<Scalars['Int']>;
+  matches?: Maybe<Scalars['Int']>;
+  peak_rating?: Maybe<Scalars['Float']>;
+  rating?: Maybe<Scalars['Float']>;
+  rating_points?: Maybe<Array<Maybe<Scalars['Int']>>>;
+  wins?: Maybe<Scalars['Int']>;
+};
+
+export type YearBestSolve = {
+  __typename?: 'YearBestSolve';
+  cube_type?: Maybe<Scalars['String']>;
+  day?: Maybe<Scalars['String']>;
+  event?: Maybe<Scalars['String']>;
+  is_smart_cube?: Maybe<Scalars['Boolean']>;
+  scramble?: Maybe<Scalars['String']>;
+  scramble_subset?: Maybe<Scalars['String']>;
+  steps?: Maybe<Array<Maybe<YearSolveStep>>>;
+  time?: Maybe<Scalars['Float']>;
+  tps?: Maybe<Scalars['Float']>;
+  turns?: Maybe<Scalars['Int']>;
+};
+
+export type YearCompEvent = {
+  __typename?: 'YearCompEvent';
+  average?: Maybe<Scalars['String']>;
+  event?: Maybe<Scalars['String']>;
+  final_pos?: Maybe<Scalars['Int']>;
+  single?: Maybe<Scalars['String']>;
+};
+
+export type YearCompetition = {
+  __typename?: 'YearCompetition';
+  bronze?: Maybe<Scalars['Int']>;
+  date?: Maybe<Scalars['String']>;
+  gold?: Maybe<Scalars['Int']>;
+  name?: Maybe<Scalars['String']>;
+  pbs?: Maybe<Scalars['Int']>;
+  records?: Maybe<Scalars['Int']>;
+  silver?: Maybe<Scalars['Int']>;
+};
+
+export type YearEventStats = {
+  __typename?: 'YearEventStats';
+  best_ao5?: Maybe<Scalars['Float']>;
+  best_ao5_day?: Maybe<Scalars['String']>;
+  best_ao5_solves?: Maybe<Array<Maybe<Scalars['Float']>>>;
+  best_ao12?: Maybe<Scalars['Float']>;
+  best_ao100?: Maybe<Scalars['Float']>;
+  best_single?: Maybe<Scalars['Float']>;
+  best_single_day?: Maybe<Scalars['String']>;
+  count?: Maybe<Scalars['Int']>;
+  event?: Maybe<Scalars['String']>;
+  first_month?: Maybe<Scalars['Int']>;
+  first_month_mean?: Maybe<Scalars['Float']>;
+  last_month?: Maybe<Scalars['Int']>;
+  last_month_mean?: Maybe<Scalars['Float']>;
+  mean?: Maybe<Scalars['Float']>;
+  milestones?: Maybe<Array<Maybe<YearMilestone>>>;
+  month_bests: Array<Maybe<Scalars['Float']>>;
+  month_means: Array<Maybe<Scalars['Float']>>;
+  pb_singles?: Maybe<Scalars['Int']>;
+};
+
+export type YearFederationStats = {
+  __typename?: 'YearFederationStats';
+  bronze?: Maybe<Scalars['Int']>;
+  competitions?: Maybe<Scalars['Int']>;
+  comps?: Maybe<Array<Maybe<YearCompetition>>>;
+  events?: Maybe<Array<Maybe<YearCompEvent>>>;
+  first_year?: Maybe<Scalars['Boolean']>;
+  gold?: Maybe<Scalars['Int']>;
+  names?: Maybe<Array<Maybe<Scalars['String']>>>;
+  pb_events?: Maybe<Scalars['Int']>;
+  records?: Maybe<Scalars['Int']>;
+  silver?: Maybe<Scalars['Int']>;
+  solves?: Maybe<Scalars['Int']>;
+};
+
+export type YearMilestone = {
+  __typename?: 'YearMilestone';
+  day?: Maybe<Scalars['String']>;
+  seconds?: Maybe<Scalars['Int']>;
+};
+
+export type YearReview = {
+  __typename?: 'YearReview';
+  battle?: Maybe<YearBattleStats>;
+  persona?: Maybe<Scalars['String']>;
+  solvers?: Maybe<Scalars['Int']>;
+  timer?: Maybe<YearTimerStats>;
+  top_percent?: Maybe<Scalars['Int']>;
+  wca?: Maybe<YearFederationStats>;
+  year?: Maybe<Scalars['Int']>;
+  zkt?: Maybe<YearFederationStats>;
+};
+
+export type YearSolveStep = {
+  __typename?: 'YearSolveStep';
+  step?: Maybe<Scalars['String']>;
+  time?: Maybe<Scalars['Float']>;
+  turns?: Maybe<Scalars['Int']>;
+};
+
+export type YearStepMean = {
+  __typename?: 'YearStepMean';
+  step?: Maybe<Scalars['String']>;
+  time?: Maybe<Scalars['Float']>;
+};
+
+export type YearTimerStats = {
+  __typename?: 'YearTimerStats';
+  active_days?: Maybe<Scalars['Int']>;
+  avg_tps?: Maybe<Scalars['Float']>;
+  best_solve?: Maybe<YearBestSolve>;
+  best_tps?: Maybe<Scalars['Float']>;
+  busiest_day?: Maybe<Scalars['String']>;
+  busiest_day_count?: Maybe<Scalars['Int']>;
+  day_counts?: Maybe<Array<Maybe<Scalars['Int']>>>;
+  dnf_count?: Maybe<Scalars['Int']>;
+  events?: Maybe<Array<Maybe<YearEventStats>>>;
+  first_solve_day?: Maybe<Scalars['String']>;
+  hours?: Maybe<Array<Maybe<Scalars['Int']>>>;
+  longest_session_minutes?: Maybe<Scalars['Int']>;
+  longest_session_solves?: Maybe<Scalars['Int']>;
+  longest_streak?: Maybe<Scalars['Int']>;
+  months?: Maybe<Array<Maybe<Scalars['Int']>>>;
+  plus_two_count?: Maybe<Scalars['Int']>;
+  smart_solves?: Maybe<Scalars['Int']>;
+  smart_turns?: Maybe<Scalars['Int']>;
+  step_means?: Maybe<Array<Maybe<YearStepMean>>>;
+  total_seconds?: Maybe<Scalars['Int']>;
+  total_solves?: Maybe<Scalars['Int']>;
+  trainer_solves?: Maybe<Scalars['Int']>;
+  weekdays?: Maybe<Array<Maybe<Scalars['Int']>>>;
 };
 
 export type YouTubeSearchInput = {
@@ -6646,6 +6791,16 @@ export type MySocialIdentitiesQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type MySocialIdentitiesQuery = { __typename?: 'Query', mySocialIdentities?: Array<{ __typename?: 'SocialIdentityView', provider?: string | null, email?: string | null, created_at?: any | null } | null> | null };
 
+export type YearFederationStatsFragmentFragment = { __typename?: 'YearFederationStats', competitions?: number | null, solves?: number | null, gold?: number | null, silver?: number | null, bronze?: number | null, records?: number | null, pb_events?: number | null, first_year?: boolean | null, names?: Array<string | null> | null, comps?: Array<{ __typename?: 'YearCompetition', name?: string | null, date?: string | null, gold?: number | null, silver?: number | null, bronze?: number | null, pbs?: number | null, records?: number | null } | null> | null, events?: Array<{ __typename?: 'YearCompEvent', event?: string | null, single?: string | null, average?: string | null, final_pos?: number | null } | null> | null };
+
+export type YearReviewQueryVariables = Exact<{
+  year: Scalars['Int'];
+  timeZone?: InputMaybe<Scalars['String']>;
+}>;
+
+
+export type YearReviewQuery = { __typename?: 'Query', yearReview?: { __typename?: 'YearReview', year?: number | null, top_percent?: number | null, solvers?: number | null, persona?: string | null, timer?: { __typename?: 'YearTimerStats', total_solves?: number | null, total_seconds?: number | null, dnf_count?: number | null, active_days?: number | null, longest_streak?: number | null, busiest_day?: string | null, busiest_day_count?: number | null, months?: Array<number | null> | null, hours?: Array<number | null> | null, weekdays?: Array<number | null> | null, smart_solves?: number | null, smart_turns?: number | null, best_tps?: number | null, trainer_solves?: number | null, first_solve_day?: string | null, plus_two_count?: number | null, day_counts?: Array<number | null> | null, longest_session_solves?: number | null, longest_session_minutes?: number | null, avg_tps?: number | null, events?: Array<{ __typename?: 'YearEventStats', event?: string | null, count?: number | null, best_single?: number | null, best_ao5?: number | null, best_ao12?: number | null, first_month?: number | null, first_month_mean?: number | null, last_month?: number | null, last_month_mean?: number | null, pb_singles?: number | null, best_single_day?: string | null, best_ao5_solves?: Array<number | null> | null, best_ao5_day?: string | null, best_ao100?: number | null, mean?: number | null, month_means: Array<number | null>, month_bests: Array<number | null>, milestones?: Array<{ __typename?: 'YearMilestone', seconds?: number | null, day?: string | null } | null> | null } | null> | null, best_solve?: { __typename?: 'YearBestSolve', event?: string | null, time?: number | null, day?: string | null, scramble?: string | null, cube_type?: string | null, scramble_subset?: string | null, is_smart_cube?: boolean | null, turns?: number | null, tps?: number | null, steps?: Array<{ __typename?: 'YearSolveStep', step?: string | null, time?: number | null, turns?: number | null } | null> | null } | null, step_means?: Array<{ __typename?: 'YearStepMean', step?: string | null, time?: number | null } | null> | null } | null, wca?: { __typename?: 'YearFederationStats', competitions?: number | null, solves?: number | null, gold?: number | null, silver?: number | null, bronze?: number | null, records?: number | null, pb_events?: number | null, first_year?: boolean | null, names?: Array<string | null> | null, comps?: Array<{ __typename?: 'YearCompetition', name?: string | null, date?: string | null, gold?: number | null, silver?: number | null, bronze?: number | null, pbs?: number | null, records?: number | null } | null> | null, events?: Array<{ __typename?: 'YearCompEvent', event?: string | null, single?: string | null, average?: string | null, final_pos?: number | null } | null> | null } | null, zkt?: { __typename?: 'YearFederationStats', competitions?: number | null, solves?: number | null, gold?: number | null, silver?: number | null, bronze?: number | null, records?: number | null, pb_events?: number | null, first_year?: boolean | null, names?: Array<string | null> | null, comps?: Array<{ __typename?: 'YearCompetition', name?: string | null, date?: string | null, gold?: number | null, silver?: number | null, bronze?: number | null, pbs?: number | null, records?: number | null } | null> | null, events?: Array<{ __typename?: 'YearCompEvent', event?: string | null, single?: string | null, average?: string | null, final_pos?: number | null } | null> | null } | null, battle?: { __typename?: 'YearBattleStats', matches?: number | null, wins?: number | null, rating?: number | null, peak_rating?: number | null, longest_win_streak?: number | null, rating_points?: Array<number | null> | null } | null } | null };
+
 export type ZktJudgeMeQueryVariables = Exact<{
   competitionId: Scalars['String'];
   jti?: InputMaybe<Scalars['String']>;
@@ -6784,6 +6939,7 @@ export const DmSolveFragmentFragmentDoc = {"kind":"Document","definitions":[{"ki
 export const MessageFragmentFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"MessageFragment"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Message"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"conversation_id"}},{"kind":"Field","name":{"kind":"Name","value":"sender_id"}},{"kind":"Field","name":{"kind":"Name","value":"body"}},{"kind":"Field","name":{"kind":"Name","value":"gif_provider"}},{"kind":"Field","name":{"kind":"Name","value":"gif_id"}},{"kind":"Field","name":{"kind":"Name","value":"kind"}},{"kind":"Field","name":{"kind":"Name","value":"created_at"}},{"kind":"Field","name":{"kind":"Name","value":"edited_at"}},{"kind":"Field","name":{"kind":"Name","value":"reactions"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"user_id"}},{"kind":"Field","name":{"kind":"Name","value":"emoji"}}]}},{"kind":"Field","name":{"kind":"Name","value":"reply_to"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"sender_id"}},{"kind":"Field","name":{"kind":"Name","value":"body"}},{"kind":"Field","name":{"kind":"Name","value":"deleted_at"}},{"kind":"Field","name":{"kind":"Name","value":"solve_id"}},{"kind":"Field","name":{"kind":"Name","value":"gif_id"}},{"kind":"Field","name":{"kind":"Name","value":"sender"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"username"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"sender"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"PublicUserFragment"}}]}},{"kind":"Field","name":{"kind":"Name","value":"solve"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"DmSolveFragment"}}]}}]}}]} as unknown as DocumentNode<MessageFragmentFragment, unknown>;
 export const ConversationViewFragmentFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"ConversationViewFragment"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ConversationView"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"unread_count"}},{"kind":"Field","name":{"kind":"Name","value":"accepted"}},{"kind":"Field","name":{"kind":"Name","value":"muted"}},{"kind":"Field","name":{"kind":"Name","value":"last_message_at"}},{"kind":"Field","name":{"kind":"Name","value":"other_user"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"PublicUserFragment"}}]}},{"kind":"Field","name":{"kind":"Name","value":"last_message"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"MessageFragment"}}]}}]}}]} as unknown as DocumentNode<ConversationViewFragmentFragment, unknown>;
 export const SocialSignInResultFragmentFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"SocialSignInResultFragment"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"SocialSignInResult"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"success"}},{"kind":"Field","name":{"kind":"Name","value":"needsUsername"}},{"kind":"Field","name":{"kind":"Name","value":"sessionToken"}},{"kind":"Field","name":{"kind":"Name","value":"pendingToken"}},{"kind":"Field","name":{"kind":"Name","value":"suggestedUsername"}},{"kind":"Field","name":{"kind":"Name","value":"isPrivateRelay"}}]}}]} as unknown as DocumentNode<SocialSignInResultFragmentFragment, unknown>;
+export const YearFederationStatsFragmentFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"YearFederationStatsFragment"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"YearFederationStats"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"competitions"}},{"kind":"Field","name":{"kind":"Name","value":"solves"}},{"kind":"Field","name":{"kind":"Name","value":"gold"}},{"kind":"Field","name":{"kind":"Name","value":"silver"}},{"kind":"Field","name":{"kind":"Name","value":"bronze"}},{"kind":"Field","name":{"kind":"Name","value":"records"}},{"kind":"Field","name":{"kind":"Name","value":"pb_events"}},{"kind":"Field","name":{"kind":"Name","value":"first_year"}},{"kind":"Field","name":{"kind":"Name","value":"names"}},{"kind":"Field","name":{"kind":"Name","value":"comps"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"gold"}},{"kind":"Field","name":{"kind":"Name","value":"silver"}},{"kind":"Field","name":{"kind":"Name","value":"bronze"}},{"kind":"Field","name":{"kind":"Name","value":"pbs"}},{"kind":"Field","name":{"kind":"Name","value":"records"}}]}},{"kind":"Field","name":{"kind":"Name","value":"events"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"event"}},{"kind":"Field","name":{"kind":"Name","value":"single"}},{"kind":"Field","name":{"kind":"Name","value":"average"}},{"kind":"Field","name":{"kind":"Name","value":"final_pos"}}]}}]}}]} as unknown as DocumentNode<YearFederationStatsFragmentFragment, unknown>;
 export const AdminProUsersDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"AdminProUsers"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pageArgs"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArgsInput"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"search"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"adminUserSearch"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"pageArgs"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pageArgs"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"is_pro"},"value":{"kind":"BooleanValue","value":true}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"hasMore"}},{"kind":"Field","name":{"kind":"Name","value":"total"}},{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"username"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"created_at"}},{"kind":"Field","name":{"kind":"Name","value":"is_pro"}},{"kind":"Field","name":{"kind":"Name","value":"pro_expires_at"}},{"kind":"Field","name":{"kind":"Name","value":"iap_platform"}},{"kind":"Field","name":{"kind":"Name","value":"iap_product_id"}},{"kind":"Field","name":{"kind":"Name","value":"iap_cancellation_at"}},{"kind":"Field","name":{"kind":"Name","value":"iap_billing_issue_at"}},{"kind":"Field","name":{"kind":"Name","value":"iap_paused_until"}},{"kind":"Field","name":{"kind":"Name","value":"revenuecat_user_id"}},{"kind":"Field","name":{"kind":"Name","value":"profile"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"pfp_image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"storage_path"}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<AdminProUsersQuery, AdminProUsersQueryVariables>;
 export const MyAlgSetsDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"MyAlgSets"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"myAlgSets"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"own"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"AlgSetSummaryFragment"}}]}},{"kind":"Field","name":{"kind":"Name","value":"saved"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"set_id"}},{"kind":"Field","name":{"kind":"Name","value":"saved_at"}},{"kind":"Field","name":{"kind":"Name","value":"unavailable"}},{"kind":"Field","name":{"kind":"Name","value":"set"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"AlgSetSummaryFragment"}}]}}]}}]}}]}},...AlgSetSummaryFragmentFragmentDoc.definitions,...AlgSetItemFragmentFragmentDoc.definitions,...AlgSetOwnerFragmentFragmentDoc.definitions]} as unknown as DocumentNode<MyAlgSetsQuery, MyAlgSetsQueryVariables>;
 export const AlgSetDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"AlgSet"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"code"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"algSet"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"code"},"value":{"kind":"Variable","name":{"kind":"Name","value":"code"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"AlgSetFragment"}}]}}]}},...AlgSetFragmentFragmentDoc.definitions,...AlgSetHeadFragmentFragmentDoc.definitions,...AlgSetItemFragmentFragmentDoc.definitions,...AlgSetOwnerFragmentFragmentDoc.definitions]} as unknown as DocumentNode<AlgSetQuery, AlgSetQueryVariables>;
@@ -6921,6 +7077,7 @@ export const CompleteSocialSignupDocument = {"kind":"Document","definitions":[{"
 export const LinkSocialAccountDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"linkSocialAccount"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"provider"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"idToken"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"nonce"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"authorizationCode"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"firstName"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"lastName"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"linkSocialAccount"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"provider"},"value":{"kind":"Variable","name":{"kind":"Name","value":"provider"}}},{"kind":"Argument","name":{"kind":"Name","value":"idToken"},"value":{"kind":"Variable","name":{"kind":"Name","value":"idToken"}}},{"kind":"Argument","name":{"kind":"Name","value":"nonce"},"value":{"kind":"Variable","name":{"kind":"Name","value":"nonce"}}},{"kind":"Argument","name":{"kind":"Name","value":"authorizationCode"},"value":{"kind":"Variable","name":{"kind":"Name","value":"authorizationCode"}}},{"kind":"Argument","name":{"kind":"Name","value":"firstName"},"value":{"kind":"Variable","name":{"kind":"Name","value":"firstName"}}},{"kind":"Argument","name":{"kind":"Name","value":"lastName"},"value":{"kind":"Variable","name":{"kind":"Name","value":"lastName"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"success"}}]}}]}}]} as unknown as DocumentNode<LinkSocialAccountMutation, LinkSocialAccountMutationVariables>;
 export const UnlinkSocialAccountDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"unlinkSocialAccount"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"provider"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"unlinkSocialAccount"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"provider"},"value":{"kind":"Variable","name":{"kind":"Name","value":"provider"}}}]}]}}]} as unknown as DocumentNode<UnlinkSocialAccountMutation, UnlinkSocialAccountMutationVariables>;
 export const MySocialIdentitiesDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"mySocialIdentities"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"mySocialIdentities"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"provider"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"created_at"}}]}}]}}]} as unknown as DocumentNode<MySocialIdentitiesQuery, MySocialIdentitiesQueryVariables>;
+export const YearReviewDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"yearReview"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"year"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"timeZone"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"yearReview"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"year"},"value":{"kind":"Variable","name":{"kind":"Name","value":"year"}}},{"kind":"Argument","name":{"kind":"Name","value":"timeZone"},"value":{"kind":"Variable","name":{"kind":"Name","value":"timeZone"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"year"}},{"kind":"Field","name":{"kind":"Name","value":"timer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"total_solves"}},{"kind":"Field","name":{"kind":"Name","value":"total_seconds"}},{"kind":"Field","name":{"kind":"Name","value":"dnf_count"}},{"kind":"Field","name":{"kind":"Name","value":"active_days"}},{"kind":"Field","name":{"kind":"Name","value":"longest_streak"}},{"kind":"Field","name":{"kind":"Name","value":"busiest_day"}},{"kind":"Field","name":{"kind":"Name","value":"busiest_day_count"}},{"kind":"Field","name":{"kind":"Name","value":"months"}},{"kind":"Field","name":{"kind":"Name","value":"hours"}},{"kind":"Field","name":{"kind":"Name","value":"weekdays"}},{"kind":"Field","name":{"kind":"Name","value":"events"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"event"}},{"kind":"Field","name":{"kind":"Name","value":"count"}},{"kind":"Field","name":{"kind":"Name","value":"best_single"}},{"kind":"Field","name":{"kind":"Name","value":"best_ao5"}},{"kind":"Field","name":{"kind":"Name","value":"best_ao12"}},{"kind":"Field","name":{"kind":"Name","value":"first_month"}},{"kind":"Field","name":{"kind":"Name","value":"first_month_mean"}},{"kind":"Field","name":{"kind":"Name","value":"last_month"}},{"kind":"Field","name":{"kind":"Name","value":"last_month_mean"}},{"kind":"Field","name":{"kind":"Name","value":"pb_singles"}},{"kind":"Field","name":{"kind":"Name","value":"best_single_day"}},{"kind":"Field","name":{"kind":"Name","value":"best_ao5_solves"}},{"kind":"Field","name":{"kind":"Name","value":"best_ao5_day"}},{"kind":"Field","name":{"kind":"Name","value":"best_ao100"}},{"kind":"Field","name":{"kind":"Name","value":"mean"}},{"kind":"Field","name":{"kind":"Name","value":"month_means"}},{"kind":"Field","name":{"kind":"Name","value":"month_bests"}},{"kind":"Field","name":{"kind":"Name","value":"milestones"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"seconds"}},{"kind":"Field","name":{"kind":"Name","value":"day"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"smart_solves"}},{"kind":"Field","name":{"kind":"Name","value":"smart_turns"}},{"kind":"Field","name":{"kind":"Name","value":"best_tps"}},{"kind":"Field","name":{"kind":"Name","value":"trainer_solves"}},{"kind":"Field","name":{"kind":"Name","value":"first_solve_day"}},{"kind":"Field","name":{"kind":"Name","value":"plus_two_count"}},{"kind":"Field","name":{"kind":"Name","value":"day_counts"}},{"kind":"Field","name":{"kind":"Name","value":"longest_session_solves"}},{"kind":"Field","name":{"kind":"Name","value":"longest_session_minutes"}},{"kind":"Field","name":{"kind":"Name","value":"avg_tps"}},{"kind":"Field","name":{"kind":"Name","value":"best_solve"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"event"}},{"kind":"Field","name":{"kind":"Name","value":"time"}},{"kind":"Field","name":{"kind":"Name","value":"day"}},{"kind":"Field","name":{"kind":"Name","value":"scramble"}},{"kind":"Field","name":{"kind":"Name","value":"cube_type"}},{"kind":"Field","name":{"kind":"Name","value":"scramble_subset"}},{"kind":"Field","name":{"kind":"Name","value":"is_smart_cube"}},{"kind":"Field","name":{"kind":"Name","value":"turns"}},{"kind":"Field","name":{"kind":"Name","value":"tps"}},{"kind":"Field","name":{"kind":"Name","value":"steps"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"step"}},{"kind":"Field","name":{"kind":"Name","value":"time"}},{"kind":"Field","name":{"kind":"Name","value":"turns"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"step_means"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"step"}},{"kind":"Field","name":{"kind":"Name","value":"time"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"wca"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"YearFederationStatsFragment"}}]}},{"kind":"Field","name":{"kind":"Name","value":"zkt"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"YearFederationStatsFragment"}}]}},{"kind":"Field","name":{"kind":"Name","value":"battle"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"matches"}},{"kind":"Field","name":{"kind":"Name","value":"wins"}},{"kind":"Field","name":{"kind":"Name","value":"rating"}},{"kind":"Field","name":{"kind":"Name","value":"peak_rating"}},{"kind":"Field","name":{"kind":"Name","value":"longest_win_streak"}},{"kind":"Field","name":{"kind":"Name","value":"rating_points"}}]}},{"kind":"Field","name":{"kind":"Name","value":"top_percent"}},{"kind":"Field","name":{"kind":"Name","value":"solvers"}},{"kind":"Field","name":{"kind":"Name","value":"persona"}}]}}]}},...YearFederationStatsFragmentFragmentDoc.definitions]} as unknown as DocumentNode<YearReviewQuery, YearReviewQueryVariables>;
 export const ZktJudgeMeDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"zktJudgeMe"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"competitionId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"jti"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"zktJudgeMe"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"competitionId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"competitionId"}}},{"kind":"Argument","name":{"kind":"Name","value":"jti"},"value":{"kind":"Variable","name":{"kind":"Name","value":"jti"}}}]}]}}]} as unknown as DocumentNode<ZktJudgeMeQuery, ZktJudgeMeQueryVariables>;
 export const ZktJudgeBoardDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"zktJudgeBoard"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"competitionId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"roundId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"zktJudgeBoard"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"competitionId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"competitionId"}}},{"kind":"Argument","name":{"kind":"Name","value":"roundId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"roundId"}}}]}]}}]} as unknown as DocumentNode<ZktJudgeBoardQuery, ZktJudgeBoardQueryVariables>;
 export const ZktJudgeRequestDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"zktJudgeRequest"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"input"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ZktJudgeRequestInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"zktJudgeRequest"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"input"},"value":{"kind":"Variable","name":{"kind":"Name","value":"input"}}}]}]}}]} as unknown as DocumentNode<ZktJudgeRequestMutation, ZktJudgeRequestMutationVariables>;

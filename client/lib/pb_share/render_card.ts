@@ -17,10 +17,10 @@ import {
 export const PB_CARD_WIDTH = 1080;
 export const PB_CARD_HEIGHT = 1920;
 
-const PAD_X = 96;
-const PAD_TOP = 140;
-const PAD_BOTTOM = 120;
-const CONTENT_W = PB_CARD_WIDTH - PAD_X * 2;
+export const PAD_X = 96;
+export const PAD_TOP = 140;
+export const PAD_BOTTOM = 120;
+export const CONTENT_W = PB_CARD_WIDTH - PAD_X * 2;
 const MONO = PB_CARD_FONT_FAMILY.mono;
 /** The scramble picture's largest box; it shrinks to the room left, and below the least it goes. */
 const PICTURE_MAX_W = 600;
@@ -87,7 +87,7 @@ function sourceSize(source: CanvasImageSource): [number, number] {
 }
 
 /** Fills the box with the picture, cropping what does not fit (CSS object-fit: cover). */
-function drawCover(ctx: CanvasRenderingContext2D, source: CanvasImageSource, x: number, y: number, w: number, h: number) {
+export function drawCover(ctx: CanvasRenderingContext2D, source: CanvasImageSource, x: number, y: number, w: number, h: number) {
 	const [sw, sh] = sourceSize(source);
 	if (!sw || !sh) return;
 	const scale = Math.max(w / sw, h / sh);
@@ -96,7 +96,7 @@ function drawCover(ctx: CanvasRenderingContext2D, source: CanvasImageSource, x: 
 	ctx.drawImage(source, (sw - cw) / 2, (sh - ch) / 2, cw, ch, x, y, w, h);
 }
 
-function setSpacing(ctx: CanvasRenderingContext2D, em: number, size: number) {
+export function setSpacing(ctx: CanvasRenderingContext2D, em: number, size: number) {
 	// Older WebViews have no letterSpacing; the text is simply set tight there.
 	if ('letterSpacing' in ctx) (ctx as any).letterSpacing = `${em * size}px`;
 }
@@ -119,7 +119,7 @@ export function wrapWords(measure: (text: string) => number, text: string, maxWi
 	return lines;
 }
 
-function fitFont(ctx: CanvasRenderingContext2D, text: string, weight: number, family: string, start: number, maxWidth: number, min: number): number {
+export function fitFont(ctx: CanvasRenderingContext2D, text: string, weight: number, family: string, start: number, maxWidth: number, min: number): number {
 	let size = start;
 	ctx.font = `${weight} ${size}px ${family}`;
 	while (size > min && ctx.measureText(text).width > maxWidth) {
@@ -127,6 +127,114 @@ function fitFont(ctx: CanvasRenderingContext2D, text: string, weight: number, fa
 		ctx.font = `${weight} ${size}px ${family}`;
 	}
 	return size;
+}
+
+/** The card's ground: its colour, the scene or photo over it, and a veil under a photo. */
+export function drawCardGround(ctx: CanvasRenderingContext2D, look: Pick<PbCardLook, 'bgColor' | 'background' | 'backgroundImage'>) {
+	const W = PB_CARD_WIDTH;
+	const H = PB_CARD_HEIGHT;
+	ctx.fillStyle = look.bgColor;
+	ctx.fillRect(0, 0, W, H);
+	if (look.background !== 'theme' && look.backgroundImage) {
+		drawCover(ctx, look.backgroundImage, 0, 0, W, H);
+		if (look.background === 'photo') {
+			// A photo can be bright anywhere: a dark veil keeps the words readable on any picture.
+			const veil = ctx.createLinearGradient(0, 0, 0, H);
+			veil.addColorStop(0, 'rgba(0,0,0,0.62)');
+			veil.addColorStop(0.3, 'rgba(0,0,0,0.38)');
+			veil.addColorStop(0.6, 'rgba(0,0,0,0.45)');
+			veil.addColorStop(1, 'rgba(0,0,0,0.75)');
+			ctx.fillStyle = veil;
+			ctx.fillRect(0, 0, W, H);
+		}
+	}
+}
+
+/** Height of the footer block from its rule to the card's bottom padding. */
+export const CARD_FOOTER_H = 128;
+
+/**
+ * The card's bottom row from `footerTop` down: a hairline, the avatar and @name with the date
+ * under it, and the ZKT logo with its name in the corner, in the card's own face.
+ */
+export function drawCardFooter(
+	ctx: CanvasRenderingContext2D,
+	look: Pick<PbCardLook, 'font' | 'textColor' | 'accentColor' | 'showName' | 'showDate' | 'avatar' | 'logo'>,
+	username: string | undefined,
+	date: string,
+	footerTop: number
+) {
+	const family = PB_CARD_FONT_FAMILY[look.font];
+	const bold = PB_CARD_FONT_WEIGHT[look.font];
+	const text = look.textColor;
+	const muted = hexToRgba(text, 0.72);
+	const accent = look.accentColor;
+	ctx.save();
+	ctx.textAlign = 'left';
+	ctx.fillStyle = hexToRgba(text, 0.14);
+	ctx.fillRect(PAD_X, footerTop, CONTENT_W, 2);
+	const rowMid = footerTop + 40 + 44;
+	let x = PAD_X;
+
+	if (look.showName && username) {
+		ctx.save();
+		ctx.beginPath();
+		ctx.arc(x + 44, rowMid, 44, 0, Math.PI * 2);
+		ctx.closePath();
+		ctx.clip();
+		if (look.avatar) {
+			drawCover(ctx, look.avatar, x, rowMid - 44, 88, 88);
+		} else {
+			ctx.fillStyle = accent;
+			ctx.fillRect(x, rowMid - 44, 88, 88);
+			ctx.fillStyle = '#ffffff';
+			ctx.font = `${bold} 42px ${family}`;
+			ctx.textAlign = 'center';
+			ctx.fillText(username.charAt(0).toUpperCase(), x + 44, rowMid + 15);
+		}
+		ctx.restore();
+		x += 88 + 24;
+	}
+
+	// The corner: the logo and the name (owner, 2026-12-09), in the card's own face.
+	const brandFont = `${bold} 34px ${family}`;
+	ctx.font = brandFont;
+	setSpacing(ctx, 0.08, 34);
+	const brandTextW = ctx.measureText(BRAND).width;
+	setSpacing(ctx, 0, 0);
+	const brandW = brandTextW + (look.logo ? LOGO_SIZE + 16 : 0);
+	const nameMaxW = PB_CARD_WIDTH - PAD_X - brandW - 32 - x;
+
+	const showName = look.showName && !!username;
+	if (showName && look.showDate) {
+		ctx.fillStyle = text;
+		fitFont(ctx, `@${username}`, bold, family, 38, nameMaxW, 22);
+		ctx.fillText(`@${username}`, x, rowMid - 4);
+		ctx.fillStyle = muted;
+		ctx.font = `500 28px ${family}`;
+		ctx.fillText(date, x, rowMid + 34);
+	} else if (showName) {
+		ctx.fillStyle = text;
+		fitFont(ctx, `@${username}`, bold, family, 38, nameMaxW, 22);
+		ctx.fillText(`@${username}`, x, rowMid + 13);
+	} else if (look.showDate) {
+		ctx.fillStyle = muted;
+		ctx.font = `500 30px ${family}`;
+		ctx.fillText(date, x, rowMid + 11);
+	}
+
+	ctx.fillStyle = hexToRgba(text, 0.92);
+	ctx.font = brandFont;
+	setSpacing(ctx, 0.08, 34);
+	ctx.textAlign = 'right';
+	ctx.fillText(BRAND, PB_CARD_WIDTH - PAD_X, rowMid + 12);
+	setSpacing(ctx, 0, 0);
+	if (look.logo) {
+		ctx.imageSmoothingQuality = 'high';
+		ctx.drawImage(look.logo, PB_CARD_WIDTH - PAD_X - brandW, rowMid - LOGO_SIZE / 2, LOGO_SIZE, LOGO_SIZE);
+	}
+
+	ctx.restore();
 }
 
 export function drawPbCard(ctx: CanvasRenderingContext2D, data: PbCardData, look: PbCardLook) {
@@ -143,22 +251,7 @@ export function drawPbCard(ctx: CanvasRenderingContext2D, data: PbCardData, look
 	ctx.textBaseline = 'alphabetic';
 	ctx.textAlign = 'left';
 
-	// Ground
-	ctx.fillStyle = look.bgColor;
-	ctx.fillRect(0, 0, W, H);
-	if (look.background !== 'theme' && look.backgroundImage) {
-		drawCover(ctx, look.backgroundImage, 0, 0, W, H);
-		if (look.background === 'photo') {
-			// A photo can be bright anywhere: a dark veil keeps the words readable on any picture.
-			const veil = ctx.createLinearGradient(0, 0, 0, H);
-			veil.addColorStop(0, 'rgba(0,0,0,0.62)');
-			veil.addColorStop(0.3, 'rgba(0,0,0,0.38)');
-			veil.addColorStop(0.6, 'rgba(0,0,0,0.45)');
-			veil.addColorStop(1, 'rgba(0,0,0,0.75)');
-			ctx.fillStyle = veil;
-			ctx.fillRect(0, 0, W, H);
-		}
-	}
+	drawCardGround(ctx, look);
 
 	// Top: "NEW PB" (or the puzzle) and what it is
 	ctx.fillStyle = accent;
@@ -177,7 +270,7 @@ export function drawPbCard(ctx: CanvasRenderingContext2D, data: PbCardData, look
 	const topEnd = PAD_TOP + 42 + 24 + SUBTITLE + 20 + 40;
 
 	// Bottom row geometry, needed to centre the middle block between the two
-	const footerTop = H - PAD_BOTTOM - 128;
+	const footerTop = H - PAD_BOTTOM - CARD_FOOTER_H;
 
 	// Middle: the time, a short accent rule, then the scramble or the solves
 	const timeSize = fitFont(ctx, data.time, bold, family, 300, CONTENT_W, 120);
@@ -420,68 +513,7 @@ export function drawPbCard(ctx: CanvasRenderingContext2D, data: PbCardData, look
 	}
 
 	// Bottom: who and when, and where it was timed
-	ctx.fillStyle = hexToRgba(text, 0.14);
-	ctx.fillRect(PAD_X, footerTop, CONTENT_W, 2);
-	const rowMid = footerTop + 40 + 44;
-	let x = PAD_X;
-
-	if (look.showName && data.username) {
-		ctx.save();
-		ctx.beginPath();
-		ctx.arc(x + 44, rowMid, 44, 0, Math.PI * 2);
-		ctx.closePath();
-		ctx.clip();
-		if (look.avatar) {
-			drawCover(ctx, look.avatar, x, rowMid - 44, 88, 88);
-		} else {
-			ctx.fillStyle = accent;
-			ctx.fillRect(x, rowMid - 44, 88, 88);
-			ctx.fillStyle = '#ffffff';
-			ctx.font = `${bold} 42px ${family}`;
-			ctx.textAlign = 'center';
-			ctx.fillText(data.username.charAt(0).toUpperCase(), x + 44, rowMid + 15);
-		}
-		ctx.restore();
-		x += 88 + 24;
-	}
-
-	// The corner: the logo and the name (owner, 2026-12-09), in the card's own face.
-	const brandFont = `${bold} 34px ${family}`;
-	ctx.font = brandFont;
-	setSpacing(ctx, 0.08, 34);
-	const brandTextW = ctx.measureText(BRAND).width;
-	setSpacing(ctx, 0, 0);
-	const brandW = brandTextW + (look.logo ? LOGO_SIZE + 16 : 0);
-	const nameMaxW = PB_CARD_WIDTH - PAD_X - brandW - 32 - x;
-
-	const showName = look.showName && !!data.username;
-	if (showName && look.showDate) {
-		ctx.fillStyle = text;
-		fitFont(ctx, `@${data.username}`, bold, family, 38, nameMaxW, 22);
-		ctx.fillText(`@${data.username}`, x, rowMid - 4);
-		ctx.fillStyle = muted;
-		ctx.font = `500 28px ${family}`;
-		ctx.fillText(data.date, x, rowMid + 34);
-	} else if (showName) {
-		ctx.fillStyle = text;
-		fitFont(ctx, `@${data.username}`, bold, family, 38, nameMaxW, 22);
-		ctx.fillText(`@${data.username}`, x, rowMid + 13);
-	} else if (look.showDate) {
-		ctx.fillStyle = muted;
-		ctx.font = `500 30px ${family}`;
-		ctx.fillText(data.date, x, rowMid + 11);
-	}
-
-	ctx.fillStyle = hexToRgba(text, 0.92);
-	ctx.font = brandFont;
-	setSpacing(ctx, 0.08, 34);
-	ctx.textAlign = 'right';
-	ctx.fillText(BRAND, PB_CARD_WIDTH - PAD_X, rowMid + 12);
-	setSpacing(ctx, 0, 0);
-	if (look.logo) {
-		ctx.imageSmoothingQuality = 'high';
-		ctx.drawImage(look.logo, PB_CARD_WIDTH - PAD_X - brandW, rowMid - LOGO_SIZE / 2, LOGO_SIZE, LOGO_SIZE);
-	}
+	drawCardFooter(ctx, look, data.username, data.date, footerTop);
 
 	ctx.restore();
 }

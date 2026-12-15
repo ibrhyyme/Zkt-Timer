@@ -1,0 +1,788 @@
+@import '../../styles/config';
+
+// The year in review story. Each card stands on a still of one of the timer's ready-made scenes
+// (lib/year_review/scenes.ts) under a flat dark veil, white ink, like the share picture. Without
+// WebGL2 a card falls back to the page colour or the user's accent. `--year-ink` is the card's
+// text colour as an RGB triplet, so bars, hairlines and muted text follow any ground.
+.#{$namespace}-year {
+	position: fixed;
+	inset: 0;
+	z-index: 9000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgb(var(--background-color));
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+
+	&__frame {
+		--year-ink: var(--text-color);
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		height: 100%;
+		padding-top: #{sa(top)};
+		padding-bottom: #{sa(bottom)};
+		overflow: hidden;
+		background: rgb(var(--background-color));
+		color: rgb(var(--year-ink));
+		transition: background-color 0.45s ease, color 0.45s ease;
+
+		@include bp-up($bp-md) {
+			width: auto;
+			height: min(92vh, 880px);
+			aspect-ratio: 9 / 16;
+			padding: 0;
+			border: 1px solid $zt-divider;
+			border-radius: $zt-radius-lg;
+		}
+
+		&--accent {
+			--year-ink: var(--theme-primary-opposite);
+			background: rgb(var(--primary-color));
+		}
+
+		// A scene is always dark (fixed palettes), so the ink is always white.
+		&--scene {
+			--year-ink: 255, 255, 255;
+			background: rgb(10, 11, 18);
+		}
+
+		> :not(.#{$namespace}-year__scene) {
+			position: relative;
+			z-index: 1;
+		}
+	}
+
+	&__scene {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		background-size: cover;
+		background-position: center;
+		animation: zt-year-fade 0.6s ease-out both;
+
+		// A flat veil: the scene stays visible, the words stay readable on its brightest part.
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: rgba(0, 0, 0, 0.42);
+		}
+	}
+
+	&__top {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-2;
+		padding: $zt-space-3 $zt-space-3 0;
+	}
+
+	&__progress {
+		display: flex;
+		gap: $zt-space-1;
+	}
+
+	&__segment {
+		flex: 1;
+		height: 3px;
+		overflow: hidden;
+		background: rgba(var(--year-ink), 0.25);
+	}
+
+	&__segment-fill {
+		display: block;
+		height: 100%;
+		background: rgb(var(--year-ink));
+		transform: scaleX(0);
+		transform-origin: left center;
+
+		&--done {
+			transform: scaleX(1);
+		}
+
+		&--active {
+			animation-name: zt-year-progress;
+			animation-timing-function: linear;
+			animation-fill-mode: forwards;
+		}
+
+		&--paused {
+			animation-play-state: paused;
+		}
+	}
+
+	&__bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-left: $zt-space-1;
+	}
+
+	&__brand {
+		@include zt-eyebrow;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__actions {
+		display: flex;
+		align-items: center;
+
+		button {
+			color: inherit;
+		}
+	}
+
+	&__stage {
+		flex: 1;
+		display: flex;
+		min-height: 0;
+		padding: $zt-space-5 $zt-space-6 $zt-space-7;
+		cursor: pointer;
+		touch-action: manipulation;
+	}
+
+	&__state {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: $zt-space-4;
+		padding: $zt-space-6;
+		text-align: center;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__slide {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: $zt-space-4;
+		width: 100%;
+		min-width: 0;
+
+		// Each line of a card rises in after the one before it.
+		> * {
+			animation: zt-year-rise 0.5s ease-out both;
+		}
+
+		@for $i from 2 through 7 {
+			> :nth-child(#{$i}) {
+				animation-delay: #{($i - 1) * 0.09}s;
+			}
+		}
+
+		&--share {
+			justify-content: flex-end;
+		}
+
+		&--dense {
+			gap: $zt-space-3;
+		}
+	}
+
+	&__eyebrow {
+		@include zt-eyebrow;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__title {
+		margin: 0;
+		font-size: clamp(28px, 7.5vw, 40px);
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.01em;
+		overflow-wrap: anywhere;
+
+		&--xl {
+			font-size: clamp(38px, 11vw, 60px);
+		}
+	}
+
+	&__text {
+		margin: 0;
+		font-size: 17px;
+		line-height: 1.45;
+
+		&--muted {
+			color: rgba(var(--year-ink), 0.72);
+		}
+	}
+
+	&__big {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-1;
+	}
+
+	&__big-number,
+	&__hero-time {
+		font-family: $zt-font-mono;
+		font-size: clamp(60px, 19vw, 104px);
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.03em;
+		font-variant-numeric: tabular-nums;
+		overflow-wrap: anywhere;
+	}
+
+	&__hero-time--md {
+		font-size: clamp(52px, 15vw, 84px);
+	}
+
+	&__big-unit,
+	&__hero-label {
+		@include zt-eyebrow;
+		font-size: 14px;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__stats {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: $zt-space-4 $zt-space-3;
+		padding-top: $zt-space-4;
+		border-top: 1px solid rgba(var(--year-ink), 0.16);
+	}
+
+	&__stat {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-1;
+		min-width: 0;
+	}
+
+	&__stat-value {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+		font-family: $zt-font-mono;
+		font-size: 26px;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__medal {
+		flex: none;
+		display: inline-block;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+
+		&--lg {
+			width: 14px;
+			height: 14px;
+		}
+	}
+
+	&__stat-label {
+		@include zt-eyebrow;
+		color: rgba(var(--year-ink), 0.72);
+		overflow-wrap: anywhere;
+	}
+
+	&__bars {
+		display: flex;
+		align-items: stretch;
+		gap: 3px;
+		height: 170px;
+	}
+
+	&__bar-col {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-1;
+		min-width: 0;
+	}
+
+	&__bar-track {
+		position: relative;
+		flex: 1;
+	}
+
+	&__bar-fill {
+		position: absolute;
+		inset: 0;
+		background: rgba(var(--year-ink), 0.38);
+		transform-origin: bottom center;
+		animation: zt-year-grow-y 0.7s ease-out both;
+
+		&--top {
+			background: rgb(var(--year-ink));
+		}
+	}
+
+	&__bar-label {
+		height: 14px;
+		font-family: $zt-font-mono;
+		font-size: 11px;
+		line-height: 14px;
+		text-align: center;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__rows {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-3;
+	}
+
+	&__row {
+		display: grid;
+		grid-template-columns: minmax(72px, 34%) minmax(0, 1fr) auto;
+		align-items: center;
+		gap: $zt-space-3;
+	}
+
+	&__row-name {
+		font-weight: 700;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__row-track {
+		height: 10px;
+		background: rgba(var(--year-ink), 0.12);
+	}
+
+	&__row-fill {
+		display: block;
+		height: 100%;
+		background: rgba(var(--year-ink), 0.45);
+		transform-origin: left center;
+		animation: zt-year-grow-x 0.7s ease-out both;
+
+		&--top {
+			background: rgb(var(--year-ink));
+		}
+	}
+
+	&__row-value {
+		font-family: $zt-font-mono;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__row-wrap {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	&__row-detail {
+		font-family: $zt-font-mono;
+		font-size: 12px;
+		color: rgba(var(--year-ink), 0.72);
+		font-variant-numeric: tabular-nums;
+	}
+
+	// The scramble of the year's best: its text, then the flat net.
+	&__scramble {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-2;
+	}
+
+	&__scramble-text {
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		margin: 0;
+		overflow: hidden;
+		font-family: $zt-font-mono;
+		font-size: 13px;
+		line-height: 1.5;
+		color: rgba(var(--year-ink), 0.86);
+		word-spacing: 0.15em;
+	}
+
+	&__picture {
+		display: flex;
+		max-width: 220px;
+		height: 150px;
+
+		img {
+			max-width: 100%;
+			max-height: 100%;
+			object-fit: contain;
+		}
+	}
+
+	// The CFOP split of one solve: one bar per step, as wide as its share of the time.
+	&__steps {
+		display: flex;
+		gap: 3px;
+	}
+
+	&__step {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		flex-basis: 0;
+		min-width: 44px;
+	}
+
+	&__step-bar {
+		height: 8px;
+		background: rgba(var(--year-ink), 0.55);
+	}
+
+	&__step:first-child &__step-bar {
+		background: rgb(var(--year-ink));
+	}
+
+	&__step-name {
+		@include zt-eyebrow;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__step-time {
+		font-family: $zt-font-mono;
+		font-size: 13px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__times {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-1 $zt-space-3;
+		font-family: $zt-font-mono;
+		font-size: 17px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__chart {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-1;
+	}
+
+	&__chart-svg {
+		width: 100%;
+		height: 140px;
+		overflow: visible;
+	}
+
+	&__chart-line {
+		polyline {
+			fill: none;
+			stroke: rgba(var(--year-ink), 0.45);
+			stroke-width: 2;
+			stroke-linejoin: round;
+			stroke-linecap: round;
+			stroke-dasharray: 4 4;
+		}
+
+		&--strong polyline {
+			stroke: rgb(var(--year-ink));
+			stroke-width: 3;
+			stroke-dasharray: none;
+		}
+	}
+
+	&__chart-labels {
+		display: flex;
+		justify-content: space-between;
+		font-family: $zt-font-mono;
+		font-size: 11px;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__legend {
+		display: flex;
+		gap: $zt-space-4;
+		font-size: 13px;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__legend-item {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+
+		&::before {
+			content: '';
+			width: 16px;
+			border-top: 2px dashed rgba(var(--year-ink), 0.6);
+		}
+
+		&--strong::before {
+			border-top: 3px solid rgb(var(--year-ink));
+		}
+	}
+
+	// The year as twelve rows of days.
+	&__calendar {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	&__cal-row {
+		display: grid;
+		grid-template-columns: 14px repeat(31, minmax(0, 1fr));
+		gap: 2px;
+		align-items: center;
+	}
+
+	&__cal-month {
+		font-family: $zt-font-mono;
+		font-size: 10px;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__cal-day {
+		aspect-ratio: 1;
+		background: rgba(var(--year-ink), 0.1);
+
+		&--none {
+			background: none;
+		}
+
+		&--l1 {
+			background: rgba(var(--year-ink), 0.32);
+		}
+
+		&--l2 {
+			background: rgba(var(--year-ink), 0.52);
+		}
+
+		&--l3 {
+			background: rgba(var(--year-ink), 0.76);
+		}
+
+		&--l4 {
+			background: rgb(var(--year-ink));
+		}
+	}
+
+	&__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__list-row {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-3;
+		padding: $zt-space-2 0;
+		border-top: 1px solid rgba(var(--year-ink), 0.16);
+
+		&--tall {
+			padding: $zt-space-3 0;
+		}
+	}
+
+	&__list-date {
+		flex: none;
+		width: 56px;
+		font-family: $zt-font-mono;
+		font-size: 13px;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__list-body {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	&__list-main {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-weight: 700;
+	}
+
+	&__list-side {
+		font-family: $zt-font-mono;
+		font-size: 13px;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__list-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-1;
+	}
+
+	&__tag {
+		padding: 1px 6px;
+		border: 1px solid rgba(var(--year-ink), 0.3);
+		font-family: $zt-font-mono;
+		font-size: 11px;
+		color: rgba(var(--year-ink), 0.86);
+	}
+
+	&__list-medals {
+		flex: none;
+		display: flex;
+		gap: 4px;
+	}
+
+	// Best competition result per event: name, single, average.
+	&__table {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__table-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 84px 84px;
+		align-items: center;
+		gap: $zt-space-2;
+		padding: $zt-space-2 0;
+		border-top: 1px solid rgba(var(--year-ink), 0.16);
+
+		&--head {
+			@include zt-eyebrow;
+			border-top: 0;
+			color: rgba(var(--year-ink), 0.72);
+		}
+
+		> :not(:first-child) {
+			text-align: right;
+		}
+	}
+
+	&__table-name {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		font-weight: 700;
+	}
+
+	&__table-sub {
+		font-family: $zt-font-mono;
+		font-size: 11px;
+		font-weight: 400;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__table-value {
+		font-family: $zt-font-mono;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__names {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-1;
+		font-size: 15px;
+		color: rgba(var(--year-ink), 0.72);
+	}
+
+	&__cta {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-3;
+		margin-top: $zt-space-4;
+
+		> * {
+			width: 100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&__slide > *,
+		&__bar-fill,
+		&__row-fill,
+		&__scene {
+			animation: none;
+		}
+
+		&__frame {
+			transition: none;
+		}
+	}
+}
+
+@keyframes zt-year-progress {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+
+@keyframes zt-year-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes zt-year-rise {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+}
+
+@keyframes zt-year-grow-y {
+	from {
+		transform: scaleY(0);
+	}
+}
+
+@keyframes zt-year-grow-x {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+// The profile's way in: one quiet card above the bio, only in the review season.
+.#{$namespace}-year-entry {
+	@include zt-card;
+	display: flex;
+	align-items: center;
+	gap: $zt-space-4;
+	padding: $zt-space-4;
+	margin-bottom: $zt-space-4;
+	border-color: rgba(var(--primary-color), 0.55);
+
+	&__mark {
+		flex: none;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 48px;
+		background: rgb(var(--primary-color));
+		color: rgb(var(--theme-primary-opposite));
+		font-family: $zt-font-mono;
+		font-weight: 700;
+		font-size: 15px;
+	}
+
+	&__body {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	&__title {
+		font-weight: 800;
+	}
+
+	&__text {
+		font-size: 14px;
+		color: $zt-text-muted;
+	}
+}

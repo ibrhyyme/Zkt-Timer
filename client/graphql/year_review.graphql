@@ -1,0 +1,116 @@
+# The year in review (server/resolvers/YearReview.resolver.ts).
+
+fragment YearFederationStatsFragment on YearFederationStats {
+	competitions
+	solves
+	gold
+	silver
+	bronze
+	records
+	pb_events
+	first_year
+	names
+	comps {
+		name
+		date
+		gold
+		silver
+		bronze
+		pbs
+		records
+	}
+	events {
+		event
+		single
+		average
+		final_pos
+	}
+}
+
+query yearReview($year: Int!, $timeZone: String) {
+	yearReview(year: $year, timeZone: $timeZone) {
+		year
+		timer {
+			total_solves
+			total_seconds
+			dnf_count
+			active_days
+			longest_streak
+			busiest_day
+			busiest_day_count
+			months
+			hours
+			weekdays
+			events {
+				event
+				count
+				best_single
+				best_ao5
+				best_ao12
+				first_month
+				first_month_mean
+				last_month
+				last_month_mean
+				pb_singles
+				best_single_day
+				best_ao5_solves
+				best_ao5_day
+				best_ao100
+				mean
+				month_means
+				month_bests
+				milestones {
+					seconds
+					day
+				}
+			}
+			smart_solves
+			smart_turns
+			best_tps
+			trainer_solves
+			first_solve_day
+			plus_two_count
+			day_counts
+			longest_session_solves
+			longest_session_minutes
+			avg_tps
+			best_solve {
+				event
+				time
+				day
+				scramble
+				cube_type
+				scramble_subset
+				is_smart_cube
+				turns
+				tps
+				steps {
+					step
+					time
+					turns
+				}
+			}
+			step_means {
+				step
+				time
+			}
+		}
+		wca {
+			...YearFederationStatsFragment
+		}
+		zkt {
+			...YearFederationStatsFragment
+		}
+		battle {
+			matches
+			wins
+			rating
+			peak_rating
+			longest_win_streak
+			rating_points
+		}
+		top_percent
+		solvers
+		persona
+	}
+}

@@ -389,6 +389,7 @@ type Query {
   zktJudgeBoard(roundId: String, competitionId: String): JSON
   zktJudgeHelpers(competitionId: String): JSON
   zktJudgeHelperSearch(query: String, competitionId: String): JSON
+  yearReview(timeZone: String, year: Int): YearReview
 }
 
 type Mutation {
@@ -3831,6 +3832,133 @@ type AdminAuditEntry {
   target_label: String
   details: String
   created_at: DateTime
+}
+
+type YearReview {
+  year: Int
+  timer: YearTimerStats
+  wca: YearFederationStats
+  zkt: YearFederationStats
+  battle: YearBattleStats
+  top_percent: Int
+  solvers: Int
+  persona: String
+}
+
+type YearTimerStats {
+  total_solves: Int
+  total_seconds: Int
+  dnf_count: Int
+  active_days: Int
+  longest_streak: Int
+  busiest_day: String
+  busiest_day_count: Int
+  months: [Int]
+  hours: [Int]
+  weekdays: [Int]
+  events: [YearEventStats]
+  smart_solves: Int
+  smart_turns: Int
+  best_tps: Float
+  trainer_solves: Int
+  first_solve_day: String
+  plus_two_count: Int
+  day_counts: [Int]
+  longest_session_solves: Int
+  longest_session_minutes: Int
+  avg_tps: Float
+  best_solve: YearBestSolve
+  step_means: [YearStepMean]
+}
+
+type YearEventStats {
+  event: String
+  count: Int
+  best_single: Float
+  best_ao5: Float
+  best_ao12: Float
+  first_month: Int
+  first_month_mean: Float
+  last_month: Int
+  last_month_mean: Float
+  pb_singles: Int
+  best_single_day: String
+  best_ao5_solves: [Float]
+  best_ao5_day: String
+  best_ao100: Float
+  mean: Float
+  month_means: [Float]!
+  month_bests: [Float]!
+  milestones: [YearMilestone]
+}
+
+type YearMilestone {
+  seconds: Int
+  day: String
+}
+
+type YearBestSolve {
+  event: String
+  time: Float
+  day: String
+  scramble: String
+  cube_type: String
+  scramble_subset: String
+  is_smart_cube: Boolean
+  turns: Int
+  tps: Float
+  steps: [YearSolveStep]
+}
+
+type YearSolveStep {
+  step: String
+  time: Float
+  turns: Int
+}
+
+type YearStepMean {
+  step: String
+  time: Float
+}
+
+type YearFederationStats {
+  competitions: Int
+  solves: Int
+  gold: Int
+  silver: Int
+  bronze: Int
+  records: Int
+  pb_events: Int
+  first_year: Boolean
+  names: [String]
+  comps: [YearCompetition]
+  events: [YearCompEvent]
+}
+
+type YearCompetition {
+  name: String
+  date: String
+  gold: Int
+  silver: Int
+  bronze: Int
+  pbs: Int
+  records: Int
+}
+
+type YearCompEvent {
+  event: String
+  single: String
+  average: String
+  final_pos: Int
+}
+
+type YearBattleStats {
+  matches: Int
+  wins: Int
+  rating: Float
+  peak_rating: Float
+  longest_win_streak: Int
+  rating_points: [Int]
 }
 
 input BanUserInput {
