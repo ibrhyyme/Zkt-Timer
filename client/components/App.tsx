@@ -111,7 +111,10 @@ function handOffBootCover() {
 		// The boot spin starts late (animation-delay, build-native-bundle.js); without the same
 		// delay the new spin would run that much ahead of it.
 		to.effect?.updateTiming({ delay: from.effect?.getTiming().delay });
-		to.startTime = from.startTime;
+		// On a fast phone (iPhone) the bundle runs before the boot cover is first drawn, so its
+		// spin is still pending with no start time. Copying that null froze the new spin at 0
+		// degrees for the whole boot; left alone, both start on the same frame.
+		if (from.startTime !== null) to.startTime = from.startTime;
 	}
 	const imgs = Array.from(next.querySelectorAll('img'));
 	Promise.all(imgs.map((img) => img.decode().catch(() => undefined))).then(() => boot.remove());

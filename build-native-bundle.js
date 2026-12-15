@@ -85,6 +85,12 @@ function copyDir(src, dest, excludes) {
 // The boot spin waits out the native splash fade (animation-delay = launchFadeOutDuration
 // in capacitor.config.ts): the native splash (Android and iOS) shows the same logo standing still, so a
 // spin from the first frame would cross-fade a still and a turning logo.
+//
+// iOS hides the splash only once the boot cover's logo is decoded and drawn (two frames).
+// WKWebView draws the page much later than the hide call lands, so the splash faded into an
+// empty background and the logo popped back: a blink on every launch. iOS has no ANR to
+// avoid, and the plugin's own 10 s auto-hide still caps it. The spin restarts at the hide so
+// its delay again matches the fade.
 const INDEX_HTML = `<!DOCTYPE html>
 <html lang="tr">
 	<head>
@@ -100,7 +106,7 @@ const INDEX_HTML = `<!DOCTYPE html>
 	</head>
 	<body>
 		<div id="boot-cover" class="zt-loading-cover" aria-hidden="true"><span class="zt-logo spin" style="width:8rem;height:8rem;animation-delay:300ms"><img class="zt-logo__img zt-logo__img--dark" src="/public/images/zkt-logo.png?v=2" alt=""><img class="zt-logo__img zt-logo__img--light" src="/public/images/zkt-logo-white.png?v=2" alt=""></span></div>
-		<script>try{window.Capacitor.nativePromise('SplashScreen','hide',{}).catch(function(){})}catch(e){}</script>
+		<script>try{(function(C){if(C.getPlatform()!=='ios'){C.nativePromise('SplashScreen','hide',{}).catch(function(){});return}var i=[].slice.call(document.querySelectorAll('#boot-cover img'));Promise.all(i.map(function(m){return m.decode().catch(function(){})})).then(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){[].forEach.call(document.querySelectorAll('.zt-loading-cover .spin'),function(s){s.getAnimations().forEach(function(a){a.startTime=document.timeline.currentTime})});C.nativePromise('SplashScreen','hide',{fadeOutDuration:300}).catch(function(){})})})})})(window.Capacitor)}catch(e){}</script>
 		<div id="app"></div>
 	</body>
 	<script type="text/javascript">
