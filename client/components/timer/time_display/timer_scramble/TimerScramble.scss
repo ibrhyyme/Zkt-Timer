@@ -306,18 +306,11 @@ transform $scrambleTurnDuration $scrambleTurnEasing;
 
 	&__megaminx-lines {
 		width: 100%;
+		// The global reset gives every div Archivo, and the moves then stand in no columns.
+		font-family: inherit;
+		// What ScrambleLines caps its size by.
+		container-type: inline-size;
 		text-align: center;
-	}
-
-	&__megaminx-line {
-		white-space: nowrap;
-		padding: 1px 0;
-
-		@include bp-down($bp-lg) {
-			font-size: 0.7rem;
-			overflow-x: auto;
-			text-align: center;
-		}
 	}
 
 	&__turn {

@@ -321,6 +321,11 @@
 	flex: 1 1 auto;
 	align-self: stretch;
 	padding-bottom: $zt-control-h-md + $zt-space-6;
+
+	// The smallest phones: part of the empty strip goes to the scramble above.
+	@media (max-height: 600px) {
+		padding-bottom: $zt-control-h-md + $zt-space-4;
+	}
 }
 
 .#{$namespace}-time-display__corners {

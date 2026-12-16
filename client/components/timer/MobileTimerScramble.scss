@@ -12,6 +12,14 @@
 
     @media (max-height: 745px) {
         padding-top: 1rem;
+        // A long scramble (4x4 and up, Megaminx) asks for the height it needs to stay readable
+        // (MobileTimerScramble.tsx). On a short phone it was left with the 60px floor and
+        // shrank to 8px; now the module panel gives way first (Dashboard.scss).
+        flex: 1 1 var(--zt-scramble-room, 0px);
+    }
+
+    @media (max-height: 600px) {
+        padding-top: 0.5rem;
     }
 
     overflow: hidden; // No overflow since font auto-shrinks
@@ -149,12 +157,34 @@
         white-space: pre-wrap;
         padding: 1rem 0.5rem;
         display: flex;
-        align-items: center;
-        justify-content: center;
+        flex-direction: column;
+
+        // Centred by auto margins, not by align-items: a scramble taller than the screen
+        // then starts at the top, where centring put its first lines out of scroll reach.
+        &::before {
+            content: '';
+            margin-top: auto;
+        }
+
+        &::after {
+            content: '';
+            margin-bottom: auto;
+        }
+
+        // A column stretches its items; the block of lines keeps its own width, centred.
+        > .zt-scramble-lines {
+            align-self: center;
+        }
 
         &--megaminx {
-            font-size: clamp(0.95rem, 3.6vw, 1.2rem);
-            line-height: 1.5;
+            // One scramble line per row (ScrambleLines caps the size by this width); the block
+            // reaches into the overlay's side padding to keep that size up on a narrow phone.
+            container-type: inline-size;
+            width: calc(100% + 2rem);
+            padding-left: 0;
+            padding-right: 0;
+            font-size: 1.35rem;
+            line-height: 1.7;
         }
     }
 

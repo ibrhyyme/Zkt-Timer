@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import TextArea from '../../common/inputs/textarea/TextArea';
 import block from '../../../styles/bem';
+import ScrambleLines from '../../common/scramble_lines/ScrambleLines';
 import CopyIconButton from './CopyIconButton';
 import './SolveCard.scss';
 
@@ -27,7 +28,7 @@ export default function SolveScramble({ scramble, editMode, onChange, children }
 				{editMode && onChange ? (
 					<TextArea fullWidth autoSize value={scramble} name="scramble" onChange={onChange} />
 				) : (
-					<div className={b('scramble-text')}>{scramble}</div>
+					<div className={b('scramble-text')}><ScrambleLines scramble={scramble} /></div>
 				)}
 				<div className={b('scramble-actions')}>
 					<CopyIconButton text={scramble || ''} label={t('solve_info.copy')} />

@@ -14,8 +14,14 @@ import { useScrambleForBucket } from './helpers/scramble_navigation';
 import { setTimerParams } from './helpers/params';
 import { hapticImpact } from '../../util/native-plugins';
 import { useBackdropClose } from '../../util/hooks/useBackdropClose';
+import ScrambleLines from '../common/scramble_lines/ScrambleLines';
 
 const b = block('mobile-timer-scramble');
+
+/** A 7x7 or Megaminx scramble asks for enough height to be drawn at this size (px). */
+const READABLE_SCRAMBLE_PX = 11;
+/** The box's floor in MobileTimerScramble.scss. A scramble that fits it asks for nothing. */
+const SCRAMBLE_BOX_FLOOR_PX = 60;
 
 /**
  * Simplified scramble component for mobile.
@@ -68,12 +74,14 @@ export default function MobileTimerScramble() {
     }
 
     // Auto-shrink font size if scramble doesn't fit the container (canvas-measured, no DOM flash)
-    const { containerRef, textRef, fontSize, overflowing } = useFitTextToBox({
+    const { containerRef, textRef, fontSize, overflowing, comfortHeight } = useFitTextToBox({
         text: scramble,
         maxFontSize: timerScrambleSize,
         minFontSize: 8,
         lineHeightRatio: 1.4,
         enabled: !!scramble,
+        comfortFontSize: isSmart ? undefined : READABLE_SCRAMBLE_PX,
+        comfortKey: `${cubeType}|${context.scrambleSubset || ''}`,
         // scrambleMonospace switches the typeface, and the fit is measured against
         // whichever one is live — without it here, changing the setting leaves the
         // size that was computed for the other font.
@@ -234,10 +242,10 @@ export default function MobileTimerScramble() {
                     />
                 ) : (
                     <div
-                        className={b('expanded-text', { megaminx: isMegaminx })}
+                        className={b('expanded-text', { megaminx: !!scramble && scramble.includes('\n') })}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {scramble}
+                        <ScrambleLines scramble={scramble} />
                     </div>
                 )}
                 <div className={b('expanded-actions')} onClick={(e) => e.stopPropagation()}>
@@ -277,7 +285,15 @@ export default function MobileTimerScramble() {
         : null;
 
     return (
-        <div className={b({ overflow: overflowing })} ref={containerRef}>
+        <div
+            className={b({ overflow: overflowing })}
+            ref={containerRef}
+            style={
+                comfortHeight > SCRAMBLE_BOX_FLOOR_PX
+                    ? ({ '--zt-scramble-room': `${comfortHeight}px` } as React.CSSProperties)
+                    : undefined
+            }
+        >
             <div
                 // Same reasoning as the smart-cube branch above: keyed by the scramble
                 // string so only a real replacement remounts and fades this in.
@@ -299,7 +315,7 @@ export default function MobileTimerScramble() {
                 onTouchCancel={handleTouchCancel}
                 title={t('mobile_scramble.tap_hint')}
             >
-                {scramble || t('mobile_scramble.loading_scramble')}
+                {scramble ? <ScrambleLines scramble={scramble} /> : t('mobile_scramble.loading_scramble')}
                 {copied && <Check className={b('copied-icon')} weight="bold" />}
             </div>
             {expandedOverlay}

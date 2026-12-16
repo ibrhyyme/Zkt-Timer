@@ -21,6 +21,8 @@ export interface FitTextSpacing {
 	rowGap?: number;
 	/** Horizontal space between items, replacing the width of a space character. */
 	itemGap?: number;
+	/** CSS word-spacing in px, added to the space between two words. */
+	wordSpacing?: number;
 }
 
 /**
@@ -100,13 +102,13 @@ function simulateWrappedLineCount(
 	text: string,
 	font: string,
 	maxWidth: number,
-	itemGap?: number,
+	{ itemGap, wordSpacing = 0 }: FitTextSpacing,
 ): number {
 	ctx.font = font;
 	// Items in a gapped flex row are separated by the gap, not by a rendered
 	// space character, and the two are not interchangeable: at 17px the gap here
 	// is 10.5px while a space is around 4px.
-	const separatorWidth = itemGap ?? ctx.measureText(' ').width;
+	const separatorWidth = itemGap ?? ctx.measureText(' ').width + wordSpacing;
 
 	return countWrappedLines(text, (token) => ctx.measureText(token).width, separatorWidth, maxWidth);
 }
@@ -127,8 +129,8 @@ export function measureWrappedHeight(
 	const ctx = getMeasureContext();
 	if (!ctx || !text || maxWidth <= 0) return null;
 
-	const { rowGap = 0, itemGap } = spacing;
-	const lines = simulateWrappedLineCount(ctx, text, `${fontWeight} ${fontSize}px ${fontFamily}`, maxWidth, itemGap);
+	const { rowGap = 0 } = spacing;
+	const lines = simulateWrappedLineCount(ctx, text, `${fontWeight} ${fontSize}px ${fontFamily}`, maxWidth, spacing);
 	return wrappedBlockHeight(lines, fontSize, lineHeightRatio, rowGap);
 }
 
@@ -158,11 +160,11 @@ export function findFitFontSize(
 		return { fontSize: maxFontSize, fits: true };
 	}
 
-	const { rowGap = 0, itemGap } = spacing;
+	const { rowGap = 0 } = spacing;
 
 	const fits = (size: number) => {
 		const font = `${fontWeight} ${size}px ${fontFamily}`;
-		const lines = simulateWrappedLineCount(ctx, text, font, maxWidth, itemGap);
+		const lines = simulateWrappedLineCount(ctx, text, font, maxWidth, spacing);
 		return wrappedBlockHeight(lines, size, lineHeightRatio, rowGap) <= maxHeight;
 	};
 

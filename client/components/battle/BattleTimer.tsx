@@ -4,6 +4,7 @@ import { useBattle, BattleSolve, BattleRound, displayPlayerName } from './Battle
 import { useBattleCubes } from './smart/BattleCubesProvider';
 import { SmartEngineEvent } from '../../util/smart_cube';
 import type { MatchStatus } from '../../util/smart_cube/solve_engine';
+import ScrambleLines from '../common/scramble_lines/ScrambleLines';
 import ScrambleMoveList, { isGreenBaseColor } from '../timer/time_display/timer_scramble/smart_scramble/ScrambleMoveList';
 import SmartCubeView, { SmartCubeViewHandle } from '../timer/smart_cube/cube_view/SmartCubeView';
 import { useSettings } from '../../util/hooks/useSettings';
@@ -657,7 +658,9 @@ export default function BattleTimer({ player, onSolve, layout = 'facing' }: Batt
 		status === 'RESTING' &&
 		(outOfSync || (undoMoves && undoMoves.length === 1 && undoMoves[0] === 'TOO_MANY'));
 
-	let scrambleBody: React.ReactNode = currentScramble;
+	// Megaminx comes in lines and keeps them, as on the timer page.
+	const scrambleInLines = !smartActive && currentScramble.includes('\n');
+	let scrambleBody: React.ReactNode = scrambleInLines ? <ScrambleLines scramble={currentScramble} /> : currentScramble;
 	if (smartActive) {
 		if (cubeMismatch) {
 			// Message only. "Mark as solved" lives in the cube button's settings panel, which is
@@ -841,7 +844,14 @@ export default function BattleTimer({ player, onSolve, layout = 'facing' }: Batt
 			{/* Scramble — hide when round is active (someone solving). With a cube connected
 			    this area doubles as the correction display: see scrambleBody above. */}
 			{settings.showScramble && !halfBusy && status !== 'TIMING' && !readyWithCube && (
-				<div className={b('scramble')}>{scrambleBody}</div>
+				<div
+					className={b('scramble', {
+						long: !smartActive && currentScramble.length > 150,
+						lines: scrambleInLines,
+					})}
+				>
+					{scrambleBody}
+				</div>
 			)}
 
 			{/* Stats */}

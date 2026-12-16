@@ -3,6 +3,7 @@ import {useTranslation} from 'react-i18next';
 import './TimerScramble.scss';
 import { ArrowClockwise, CaretLeft, CaretRight, Lock, LockSimple, PencilSimple } from 'phosphor-react';
 import TextareaAutosize from 'react-textarea-autosize';
+import ScrambleLines from '../../../common/scramble_lines/ScrambleLines';
 import CopyText, { copyText } from '../../../common/copy_text/CopyText';
 import { MOBILE_FONT_SIZE_MULTIPLIER } from '../../../../db/settings/update';
 import { useGeneral } from '../../../../util/hooks/useGeneral';
@@ -184,10 +185,13 @@ export default function TimerScramble() {
 		// The smart body is shrink-wrapped (`--smart`, width auto), so its own width is whatever
 		// it holds: a lone wrong-move hint or "Ready" made it narrow and the full scramble was
 		// then fitted into that, shrinking the hint. Its room is the block's width, capped.
+		// Megaminx lines never wrap (ScrambleLines), so only their height is fitted here.
 		const lineWidth =
 			lines === body && body.parentElement
 				? Math.min(body.parentElement.clientWidth, px(style.maxWidth) || Infinity)
-				: lines.offsetWidth;
+				: isField
+					? lines.offsetWidth
+					: Infinity;
 
 		// Everything is read before anything is written. Outside a React event handler,
 		// React 17 renders synchronously inside setFittedSize, the field remounts at the new
@@ -297,13 +301,12 @@ export default function TimerScramble() {
 
 	let scrambleBody: ReactNode;
 
-	// Megaminx: render each line as separate div (prevents wrap shift)
-	if (isMegaminx && !editScramble && scramble && scramble.includes('\n')) {
+	// Megaminx: a block of lines that start together. By the line breaks, not by the cube type:
+	// the WCA category's Megaminx has the type 'wca'.
+	if (!editScramble && scramble && scramble.includes('\n')) {
 		scrambleBody = (
 			<div className={b('megaminx-lines')}>
-				{scramble.split('\n').map((line, i) => (
-					<div key={i} className={b('megaminx-line')}>{line}</div>
-				))}
+				<ScrambleLines scramble={scramble} />
 			</div>
 		);
 	} else {

@@ -1117,6 +1117,79 @@ body.timer-immersive-bg {
 			}
 		}
 	}
+
+	// A phone turned sideways in the browser (the app keeps phones upright). One column does
+	// not fit in 320-430px of height, and the modules ended up below the screen. Two columns:
+	// scramble and time on the left; modules, action row and averages on the right.
+	// The width floor keeps an upright phone with its keyboard open on the one column layout.
+	@media (orientation: landscape) and (min-width: $bp-xs) and (max-height: $bp-short-height) {
+		&__mobile-container {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			// The time also has the rows beside the goal, the buttons and the averages, so most
+			// of the free height goes to the scramble: a 7x7 or Megaminx one needs about 110px.
+			grid-template-rows: auto minmax(0, 5fr) minmax(min-content, 1fr) repeat(4, auto);
+			grid-template-areas:
+				'banner banner'
+				'scramble modules'
+				'stage modules'
+				'stage phases'
+				'stage goal'
+				'stage controls'
+				'stage stats';
+			column-gap: $zt-space-1;
+			padding: calc(45px + #{sa(top)}) sa(right) 0 sa(left);
+
+			> .zt-stats-bar {
+				grid-area: stats;
+				margin-top: 0;
+				padding-top: $zt-space-1;
+				border-top: 0;
+				background: none;
+			}
+		}
+
+		// Its children take their places in the grid above.
+		&__mobile-layout {
+			display: contents;
+
+			> #{$self}__mobile-banner {
+				grid-area: banner;
+			}
+
+			> .zt-mobile-timer-scramble {
+				grid-area: scramble;
+				min-height: 0;
+			}
+
+			> #{$self}__mobile-stage {
+				grid-area: stage;
+				min-height: 0;
+				margin-bottom: max(#{$zt-space-3}, #{sa(bottom)});
+			}
+
+			> #mobile-smart-phases-container {
+				grid-area: phases;
+			}
+
+			> .zt-daily-goal-progress {
+				grid-area: goal;
+			}
+
+			> .zt-timer-controls {
+				grid-area: controls;
+			}
+
+			> .zt-timer-dashboard {
+				grid-area: modules;
+				// Takes the rows' height; a long solve list must not stretch them.
+				contain: size;
+				height: auto;
+				min-height: 0;
+				max-height: none;
+			}
+		}
+	}
 }
 
 // Reversed use for magnet lift-to-start (phone upside down on the table)

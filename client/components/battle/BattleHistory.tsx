@@ -1,4 +1,5 @@
 import React from 'react';
+import ScrambleLines from '../common/scramble_lines/ScrambleLines';
 import { useTranslation } from 'react-i18next';
 import { useBattle, displayPlayerName } from './BattleContext';
 import { getTimeString } from '../../util/time';
@@ -111,7 +112,9 @@ export default function BattleHistory() {
 
 						<div className={b('round-detail-scramble')}>
 							<div className={b('round-detail-label')}>{t('battle.scramble_label')}</div>
-							<div className={b('round-detail-scramble-text')}>{selectedRoundData.scramble}</div>
+							<div className={b('round-detail-scramble-text')}>
+								<ScrambleLines scramble={selectedRoundData.scramble} />
+							</div>
 						</div>
 
 						<div className={b('round-detail-players')}>

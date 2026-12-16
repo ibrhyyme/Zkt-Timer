@@ -1,0 +1,17 @@
+.zt-scramble-lines {
+	display: inline-block;
+	max-width: 100%;
+	text-align: left;
+	white-space: pre-wrap;
+	// The global reset gives every span its own face and weight; the columns need the
+	// monospace face of the text around it.
+	font-family: inherit;
+	font-weight: inherit;
+	// A wrapped line breaks inside a move ("R-" / "-"), so the text gives way instead: the size
+	// is capped at the width that holds the longest line. A monospace character is 0.6em, a
+	// little less per character with the tighter spaces. The width is that of the nearest
+	// `container-type: inline-size` box.
+	word-spacing: -0.2em;
+	font-size: min(1em, calc(100cqi / (var(--zt-line-chars) * 0.57)));
+	vertical-align: top;
+}

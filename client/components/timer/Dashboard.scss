@@ -26,8 +26,10 @@
         // Said once. This used to read calc(200px - 1.5cm) (~143px), which the base
         // min-height above silently overrode, so every phone drew the dashboard at 160px
         // (feedback E-17). 166 since the dots row grew; the time area above gives it up.
-        min-height: 0;
+        // On a phone too short for everything it shrinks, before the scramble does (the high
+        // shrink factor), down to 88px; it used to run under the averages bar instead.
+        min-height: 88px;
         height: 166px;
-        flex: 0 0 166px;
+        flex: 0 1000 166px;
     }
 }

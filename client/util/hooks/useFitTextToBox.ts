@@ -1,6 +1,6 @@
 import { DependencyList, RefObject, useCallback, useRef, useState } from 'react';
 import useIsomorphicLayoutEffect from './useIsomorphicLayoutEffect';
-import { findFitFontSize, FitTextSpacing } from '../text-fit';
+import { findFitFontSize, FitTextSpacing, measureWrappedHeight } from '../text-fit';
 
 interface UseFitTextToBoxOptions {
 	text: string;
@@ -8,6 +8,10 @@ interface UseFitTextToBoxOptions {
 	minFontSize?: number;
 	lineHeightRatio?: number;
 	enabled?: boolean;
+	/** Smallest size that is still comfortable to read; `comfortHeight` is worked out for it. */
+	comfortFontSize?: number;
+	/** What the text belongs to (the puzzle). `comfortHeight` only grows while it stays the same. */
+	comfortKey?: string;
 	deps?: DependencyList;
 }
 
@@ -16,6 +20,8 @@ interface UseFitTextToBoxResult {
 	textRef: RefObject<HTMLDivElement>;
 	fontSize: number;
 	overflowing: boolean;
+	/** Container height at which the text fits at `comfortFontSize`; 0 when not asked for. */
+	comfortHeight: number;
 }
 
 // Fits `text` to the available space of `containerRef` by shrinking font size,
@@ -29,6 +35,8 @@ export function useFitTextToBox(options: UseFitTextToBoxOptions): UseFitTextToBo
 		minFontSize = 8,
 		lineHeightRatio = 1.4,
 		enabled = true,
+		comfortFontSize,
+		comfortKey = '',
 		deps = [],
 	} = options;
 
@@ -37,6 +45,10 @@ export function useFitTextToBox(options: UseFitTextToBoxOptions): UseFitTextToBo
 
 	const [fontSize, setFontSize] = useState(maxFontSize);
 	const [overflowing, setOverflowing] = useState(false);
+	const [comfortHeight, setComfortHeight] = useState(0);
+	// The tallest need seen for this text's owner at this width: scrambles of one puzzle differ
+	// by a line, and the layout under the box would jump with every new one.
+	const tallestRef = useRef({ key: '', height: 0 });
 
 	const runFit = useCallback(() => {
 		const container = containerRef.current;
@@ -78,6 +90,8 @@ export function useFitTextToBox(options: UseFitTextToBoxOptions): UseFitTextToBo
 				: 0;
 			spacing.rowGap = parseFloat(computed.rowGap) || 0;
 			spacing.itemGap = (parseFloat(computed.columnGap) || 0) + itemMargin;
+		} else {
+			spacing.wordSpacing = parseFloat(computed.wordSpacing) || 0;
 		}
 
 		const result = findFitFontSize(
@@ -94,8 +108,25 @@ export function useFitTextToBox(options: UseFitTextToBoxOptions): UseFitTextToBo
 
 		setFontSize(result.fontSize);
 		setOverflowing(!result.fits);
+
+		if (comfortFontSize) {
+			const textHeight = measureWrappedHeight(
+				text,
+				computed.fontFamily,
+				computed.fontWeight,
+				Math.min(comfortFontSize, maxFontSize),
+				lineHeightRatio,
+				availableWidth,
+				spacing,
+			);
+			const key = `${comfortKey}|${availableWidth}|${maxFontSize}|${computed.fontFamily}`;
+			const tallest = tallestRef.current.key === key ? tallestRef.current.height : 0;
+			const height = Math.max(tallest, Math.ceil((textHeight || 0) + paddingY));
+			tallestRef.current = { key, height };
+			setComfortHeight(height);
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [text, maxFontSize, minFontSize, lineHeightRatio, enabled]);
+	}, [text, maxFontSize, minFontSize, lineHeightRatio, enabled, comfortFontSize, comfortKey]);
 
 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	useIsomorphicLayoutEffect(() => { runFit(); }, [runFit, ...deps]);
@@ -128,5 +159,5 @@ export function useFitTextToBox(options: UseFitTextToBoxOptions): UseFitTextToBo
 		};
 	}, [runFit]);
 
-	return { containerRef, textRef, fontSize, overflowing };
+	return { containerRef, textRef, fontSize, overflowing, comfortHeight };
 }

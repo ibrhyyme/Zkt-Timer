@@ -135,11 +135,23 @@
         padding: 0.5rem;
         box-sizing: border-box;
 
+        // The drawing follows the slot's height, as in the desktop tile (TimerTile.scss):
+        // sized by width alone, a wide phone or a tablet cut off its top and bottom rows.
         .zt-scramble-visual {
-            width: 150%;
             max-width: 220px;
             margin: 0 auto;
-            max-height: 150px;
+
+            > div,
+            > div > div {
+                height: 100%;
+                min-height: 0;
+            }
+
+            > div > div {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
 
             svg,
             canvas,
@@ -148,6 +160,7 @@
                 max-height: 100% !important;
                 border-radius: 4px;
                 height: auto !important;
+                object-fit: contain;
             }
         }
     }
@@ -176,6 +189,9 @@
         img {
             margin-top: 0;
             width: 64px;
+            // Gives way when the panel is short, so the text under it is not cut off.
+            min-height: 0;
+            object-fit: contain;
         }
 
         p {

@@ -262,6 +262,21 @@ $bottom-corner-clearance: 210px;
 		pointer-events: none;
 		touch-action: none;
 
+		// 6x6, 7x7, Megaminx on an upright phone: at the normal size they reached the cube button.
+		&--long {
+			font-size: clamp(11px, 3.2vw, 1rem);
+			line-height: 1.35;
+		}
+
+		// Megaminx: seven lines in columns (ScrambleLines, which caps its size by this width).
+		// Set tighter than running text, so it is no taller than that was.
+		&--lines {
+			container-type: inline-size;
+			width: 88%;
+			font-family: 'Roboto Mono', monospace;
+			line-height: 1.3;
+		}
+
 		// This area used to hold one text node; it now holds a per-move list, a correction
 		// sequence, an alert and a button. touch-action for those children is handled once on
 		// the half above; what is specific to this block is the line below.
@@ -976,6 +991,8 @@ $bottom-corner-clearance: 210px;
 	}
 
 	&__round-detail-scramble-text {
+		// What ScrambleLines caps its size by.
+		container-type: inline-size;
 		font-family: 'Roboto Mono', monospace;
 		font-size: 0.9rem;
 		line-height: 1.6;
@@ -1226,9 +1243,37 @@ $bottom-corner-clearance: 210px;
 			font-size: #{'clamp(39px, min(13vw, 10vh), 96px)'};
 		}
 
+		// Restated: the size above is for digits, and it would win over the prompt's own.
+		#{$self}__time--idle {
+			font-size: #{'clamp(15px, min(3vw, 3.4vh), 30px)'};
+		}
+
 		#{$self}__scramble {
 			font-size: #{'clamp(14px, min(2.2vw, 2vh), 22px)'};
 			margin-top: 12px;
+		}
+
+		// Seven lines of Megaminx need the height: a smaller time and tighter text make it.
+		#{$self}__scramble--lines {
+			font-size: 1.75vh;
+		}
+
+		#{$self}__timer:has(> #{$self}__scramble--lines) > #{$self}__time:not(#{$self}__time--idle) {
+			font-size: 8vh;
+		}
+
+		// And the cube button steps out from under them, to the corner the cube preview leaves
+		// empty (there are no lines while a cube is connected).
+		#{$self}__timer:not(#{$self}__timer--side-left, #{$self}__timer--side-right):has(> #{$self}__scramble--lines) > #{$self}__cube-btn {
+			left: auto;
+			right: 16px;
+			transform: none;
+		}
+
+		// The turned half has its stats on that side.
+		#{$self}__timer--rotated:has(> #{$self}__scramble--lines) > #{$self}__cube-btn#{$self}__cube-btn {
+			left: 16px;
+			right: auto;
 		}
 
 		#{$self}__stats {
@@ -1310,6 +1355,161 @@ $bottom-corner-clearance: 210px;
 			// child needs its own wrapper.
 			padding-left: #{'max(32px, calc((100% - 900px) / 2))'};
 			padding-right: #{'max(32px, calc((100% - 900px) / 2))'};
+		}
+	}
+
+	// =====================
+	// PHONE ON ITS SIDE
+	// =====================
+	// Only in a mobile browser (the app keeps phones upright). A half is 120-165px tall here and
+	// wide, so the one column did not fit: the scramble ran under the cube button and a 7x7 one
+	// was cut off. While a scramble is up the half splits in two: name and time on the left with
+	// the cube button under them, the scramble on the right. With no scramble on screen (a
+	// running solve) the time is centred as everywhere else.
+	@media (orientation: landscape) and (max-height: $bp-short-height) {
+		padding-left: sa(left);
+		padding-right: sa(right);
+
+		#{$self}__time {
+			font-size: #{'clamp(30px, 10vh, 46px)'};
+		}
+
+		#{$self}__time--idle {
+			font-size: 15px;
+			text-align: center;
+		}
+
+		// Wide enough for the tablet sizes above, far too short for them: the phone's own.
+		#{$self}__player-name {
+			font-size: 0.72rem;
+			margin-bottom: 6px;
+		}
+
+		#{$self}__stats {
+			font-size: 0.7rem;
+		}
+
+		#{$self}__score-badge,
+		#{$self}__penalty-btn {
+			height: 30px;
+			border-radius: $radius-ctrl;
+		}
+
+		#{$self}__score-badge {
+			padding: 0 11px;
+			font-size: 1rem;
+		}
+
+		#{$self}__penalty-btn {
+			font-size: 0.8rem;
+		}
+
+		#{$self}__cube-btn {
+			height: 32px;
+			padding: 0 12px;
+			gap: 7px;
+			font-size: 0.74rem;
+		}
+
+		// Opens upwards over a 130px half: four rows lost the first one off the screen.
+		#{$self}__cube-dropdown {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+			width: #{'min(560px, calc(100vw - 28px))'};
+		}
+
+		// Not in a desktop window this short: there the halves already stand side by side.
+		#{$self}__timer:not(#{$self}__timer--side-left, #{$self}__timer--side-right):has(> #{$self}__scramble) {
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-rows: auto auto;
+			align-content: center;
+			justify-items: center;
+			padding: 0;
+
+			> #{$self}__player-name,
+			> #{$self}__time {
+				grid-column: 1;
+				// Clear of the score and the stats in the corners.
+				margin-left: 88px;
+			}
+
+			// The button's strip under the time.
+			> #{$self}__time {
+				margin-bottom: 38px;
+			}
+
+			> #{$self}__scramble {
+				grid-column: 2;
+				grid-row: 1 / span 2;
+				align-self: center;
+				width: 100%;
+				max-width: none;
+				margin: 0;
+				padding: 0 $edge;
+				font-size: 15px;
+				line-height: 1.4;
+			}
+
+			// 6x6, 7x7, Megaminx: up to 320 characters. Follows the half's own two sides.
+			> #{$self}__scramble--long {
+				font-size: #{'calc(0.9vw + 1.5vh)'};
+			}
+
+			// Beside the stats in the corner, within the left column.
+			> #{$self}__cube-btn {
+				left: auto;
+				right: 60%;
+				bottom: 8px;
+				transform: none;
+				max-width: #{'calc(40% - 104px)'};
+			}
+
+			// One over the other at the edge, and the scramble keeps clear of them.
+			> #{$self}__penalties {
+				top: 50%;
+				right: 8px;
+				transform: translateY(-50%);
+				flex-direction: column;
+
+				#{$self}__penalty-btn {
+					padding: 0 9px;
+				}
+			}
+
+			&:has(> #{$self}__penalties) > #{$self}__scramble {
+				padding-right: 68px;
+			}
+
+			&:has(> #{$self}__penalties) > #{$self}__scramble--long {
+				font-size: #{'calc(0.8vw + 1.3vh)'};
+			}
+
+			// Score over stats down the left edge, on the turned half too: its right side holds
+			// the penalties. The streak is already written under the toolbar.
+			> #{$self}__top-left {
+				top: 8px;
+
+				#{$self}__streak-badge {
+					display: none;
+				}
+			}
+
+			> #{$self}__stats {
+				left: $edge;
+				right: auto;
+				bottom: 8px;
+				line-height: 1.4;
+				text-align: left;
+			}
+
+			> #{$self}__cube-preview {
+				left: auto;
+				right: $edge;
+			}
+
+			&:has(> #{$self}__cube-preview:not(#{$self}__cube-preview--hidden)) > #{$self}__scramble {
+				padding-right: 100px;
+			}
 		}
 	}
 
