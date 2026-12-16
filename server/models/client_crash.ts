@@ -1,6 +1,4 @@
 import {getPrisma} from '../database';
-import {logger} from '../services/logger';
-import {sendNewCrashAlert} from '../services/client_crash_alert';
 import {resolveStack} from '../util/client_crash/source_map';
 import {CrashReport, crashFingerprint, describeUserAgent, topFrameKey} from '../util/client_crash/stack';
 
@@ -24,8 +22,7 @@ export async function countClientSession(sessions: number, crashed: number): Pro
 
 /**
  * Stores one report into its group. One atomic upsert: count, fatal flag and the
- * per-browser / OS / platform counters move together, and `xmax = 0` tells a fresh
- * insert (new group, mail the owner) from an update.
+ * per-browser / OS / platform counters move together.
  *
  * The sample stack follows the newest report, except that a resolved sample is not
  * replaced by an unresolved one (a client still on an older build).
@@ -39,7 +36,7 @@ export async function recordClientCrash(report: CrashReport, userId: string | nu
 	const fatal = report.kind === 'boundary';
 	const componentStack = component?.text || report.componentStack;
 
-	const rows = await getPrisma().$queryRaw<Array<{id: string; inserted: boolean}>>`
+	const rows = await getPrisma().$queryRaw<Array<{id: string}>>`
 		INSERT INTO client_crash_group (
 			id, fingerprint, message, fatal, top_frame, sample_stack, resolved_stack, component_stack,
 			sample_path, sample_release, count, browsers, os, platforms, first_seen_at, last_seen_at
@@ -68,7 +65,7 @@ export async function recordClientCrash(report: CrashReport, userId: string | nu
 			platforms = jsonb_set(client_crash_group.platforms, ARRAY[${report.platform}::text],
 				to_jsonb(COALESCE((client_crash_group.platforms ->> ${report.platform}::text)::int, 0) + 1)),
 			last_seen_at = timezone('utc', now())
-		RETURNING id, (xmax = 0) AS inserted
+		RETURNING id
 	`;
 	const group = rows[0];
 	if (!group) return;
@@ -82,18 +79,5 @@ export async function recordClientCrash(report: CrashReport, userId: string | nu
 				last_seen_at = timezone('utc', now())
 		`;
 		await countClientSession(report.countSession ? 1 : 0, report.countCrash ? 1 : 0);
-	}
-
-	if (group.inserted) {
-		sendNewCrashAlert({
-			id: group.id,
-			message: report.message,
-			fatal,
-			topFrame: topKey,
-			browser,
-			os,
-			platform: report.platform,
-			path: report.path,
-		}).catch((e) => logger.error('[ClientCrash] alert mail failed', {error: e?.message}));
 	}
 }
