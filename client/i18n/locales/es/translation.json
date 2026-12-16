@@ -3274,6 +3274,14 @@
     "device_multiple": "Más de un dispositivo",
     "device_unknown": "Desconocido",
     "sources_title": "Cómo nos conocieron",
+    "visitors_title": "Visitantes sin cuenta",
+    "visitors_note": "Dispositivos que usan la aplicación sin cuenta. Cada dispositivo se cuenta una vez.",
+    "visitors_devices": "Dispositivos",
+    "visitors_solved": "Al menos {{n}} solves",
+    "visitors_returned": "Volvieron otro día",
+    "visitors_signup": "Abrieron la pantalla de registro",
+    "visitors_joined": "Pasaron a tener cuenta",
+    "visitors_pages": "Páginas que abrieron",
     "categories": {
       "timer": "Cronómetro",
       "trainer": "Entrenador de algoritmos",
@@ -4993,7 +5001,7 @@
     "section_2_item_8": "Ofrecer perfiles públicos, clasificaciones y funciones de comunidad (salas, Online Battle, amigos, mensajería).",
     "section_2_item_9": "Enviar correos electrónicos y notificaciones push.",
     "section_2_item_10": "Gestionar la membresía Pro y las compras dentro de la aplicación.",
-    "section_2_item_11": "Guardar un identificador aleatorio en su dispositivo para contar cuántas personas usan la aplicación. Este identificador no contiene información sobre usted; se envía a nuestro servidor una vez cada día que usa la aplicación y, si ha iniciado sesión, el registro de ese día se vincula a su cuenta. Los registros se eliminan a los 400 días y no se comparten con terceros.",
+    "section_2_item_11": "Guardar un identificador aleatorio en su dispositivo para contar cuántas personas usan la aplicación y cómo se usa sin cuenta. Este identificador no contiene información sobre usted y se envía a nuestro servidor los días que usa la aplicación. Si no ha iniciado sesión, se envían también el número de solves de ese día, las secciones que abrió (por ejemplo, el timer o el trainer) y si abrió la pantalla de registro. Si ha iniciado sesión, el registro de ese día se vincula a su cuenta. Los registros se eliminan a los 400 días y no se comparten con terceros.",
     "section_3_title": "3. Datos Personales Procesados",
     "section_3_text": "Las siguientes categorías de datos pueden ser recopiladas a través de la Plataforma:",
     "section_3_item_1": "<strong>Datos de identidad y perfil:</strong> Nombre, apellido, nombre de usuario; si decide añadirlos, foto de perfil, imagen de portada, fondo del cronómetro, biografía y enlaces a redes sociales.",
@@ -6950,7 +6958,8 @@
     "rooms": "Las salas sirven para resolver la misma mezcla que tus amigos. Los tiempos aparecen en la pantalla de los demás, por eso hace falta una identidad.",
     "trainer": "El entrenador guarda tiempos y aciertos por cada algoritmo, para que los casos flojos salgan a la superficie. Ese progreso necesita una cuenta donde vivir.",
     "trainer_sets": "Tus sets se guardan en tu cuenta y ves los mismos en todos tus dispositivos. Inicia sesión para crear y guardar sets.",
-    "competition_detail": "La página de una competición muestra el horario, los grupos, las asignaciones y los resultados en directo. Con tu cuenta WCA vinculada, también verás tus propios grupos y tareas."
+    "competition_detail": "Mira tu grupo, tus tareas y tus resultados, y recibe un aviso cuando termine la ronda.",
+    "competitor_limit": "Plazas: {{limit}}"
   },
   "colors": {
     "nxn": "Cubo (2x2 - 7x7)",
@@ -7062,7 +7071,9 @@
     "trainer_title": "Entrenador",
     "trainer": "Practica los algoritmos de OLL y PLL caso por caso, sin necesidad de cuenta.",
     "app_title": "ZKT Timer también está en el móvil",
-    "app": "La app para iPhone y Android funciona sin conexión a internet."
+    "app": "La app para iPhone y Android funciona sin conexión a internet.",
+    "returning_title": "Qué bien verte de nuevo",
+    "returning": "Tienes {{count}} solves en este dispositivo y ninguna copia en otro sitio. Si creas una cuenta, también se guardan en el servidor."
   },
   "admin_competition_gift": {
     "title": "Regalo de competición",

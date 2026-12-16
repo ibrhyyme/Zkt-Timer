@@ -18,6 +18,7 @@ import { APP_STORE_URL, PLAY_STORE_URL } from '../../../util/store-links';
 import {
 	WELCOME_CARDS,
 	WelcomeCard as WelcomeCardDef,
+	isReturningVisitor,
 	parseWelcomeCardsSeen,
 	pickWelcomeCard,
 } from '../../../lib/welcome_cards/welcome_cards';
@@ -31,6 +32,7 @@ import {
 const b = block('feature-tip');
 
 const SEEN_KEY = 'zt_welcome_cards';
+const FIRST_SOLVE_KEY = 'zt_visitor_first_solve_at';
 // The finished time is read first; the card comes a moment later.
 const SHOW_DELAY_MS = 1000;
 // Unanswered, it leaves on its own like a feature tip, and does not come back.
@@ -58,6 +60,18 @@ function markSeen(id: string) {
 	} catch {
 		// Storage refused: the card may show once more.
 	}
+}
+
+/** When this visitor's first solve was saved; noted now if it never was. */
+function firstSolveAt(): number | null {
+	try {
+		const at = parseInt(getLocalStorage(FIRST_SOLVE_KEY) || '', 10);
+		if (Number.isFinite(at)) return at;
+		setLocalStorage(FIRST_SOLVE_KEY, String(Date.now()));
+	} catch {
+		// Storage refused: never counted as coming back.
+	}
+	return null;
 }
 
 function appStripShown(): boolean {
@@ -120,6 +134,7 @@ export default function WelcomeCard({ blocked }: Props) {
 		lastCountRef.current = count;
 		// Only a new solve: an edit or a deletion leaves the count where it was or lowers it.
 		if (count <= before) return;
+		const returning = isReturningVisitor(firstSolveAt(), Date.now());
 		if (showTimerRef.current) clearTimeout(showTimerRef.current);
 		showTimerRef.current = setTimeout(() => {
 			showTimerRef.current = null;
@@ -130,6 +145,7 @@ export default function WelcomeCard({ blocked }: Props) {
 			const next = pickWelcomeCard(WELCOME_CARDS, getAnonSolveCount(), readSeen(), {
 				native: isNative(),
 				appStripShown: appStripShown(),
+				returning,
 			});
 			if (!next) return;
 			markSeen(next.id);
@@ -184,7 +200,7 @@ export default function WelcomeCard({ blocked }: Props) {
 		<div className={b()} role="status">
 			<div className={b('body')}>
 				<strong className={b('title')}>{t(card.titleKey)}</strong>
-				<span className={b('text')}>{t(card.textKey)}</span>
+				<span className={b('text')}>{t(card.textKey, { count: getAnonSolveCount() })}</span>
 				<div className={b('actions')}>{actions}</div>
 			</div>
 			<CloseButton size="sm" className={b('close')} onClick={close} />

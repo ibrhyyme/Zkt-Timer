@@ -3274,6 +3274,14 @@
     "device_multiple": "Higit sa isang device",
     "device_unknown": "Hindi alam",
     "sources_title": "Saan mo kami nalaman",
+    "visitors_title": "Mga bisitang walang account",
+    "visitors_note": "Mga device na gumagamit ng app nang walang account. Isang beses lang binibilang ang bawat device.",
+    "visitors_devices": "Mga device",
+    "visitors_solved": "Hindi bababa sa {{n}} solve",
+    "visitors_returned": "Bumalik sa ibang araw",
+    "visitors_signup": "Binuksan ang sign-up screen",
+    "visitors_joined": "Lumipat sa account",
+    "visitors_pages": "Mga page na binuksan",
     "categories": {
       "timer": "Timer",
       "trainer": "Algorithm trainer",
@@ -4993,7 +5001,7 @@
     "section_2_item_8": "Pagbibigay ng public profiles, rankings, at community features (mga room, Online Battle, friends, messaging).",
     "section_2_item_9": "Pagpapadala ng mga email at push notification.",
     "section_2_item_10": "Pamamahala ng Pro membership at mga in-app purchase.",
-    "section_2_item_11": "Pagtatago ng random ID sa device mo para mabilang kung ilang tao ang gumagamit ng app. Walang impormasyon tungkol sa iyo ang ID na ito; ipinapadala ito sa server namin nang isang beses sa bawat araw na ginagamit mo ang app, at kung naka-sign in ka, naka-link sa account mo ang record ng araw na iyon. Binubura ang records pagkatapos ng 400 araw at hindi ibinabahagi sa third parties.",
+    "section_2_item_11": "Pagtatago ng random ID sa device mo para mabilang kung ilang tao ang gumagamit ng app at kung paano ito ginagamit nang walang account. Walang impormasyon tungkol sa iyo ang ID na ito, at ipinapadala ito sa server namin sa mga araw na ginagamit mo ang app. Kung hindi ka naka-sign in, kasama ring ipinapadala ang bilang ng solve mo sa araw na iyon, ang mga section na binuksan mo (gaya ng timer o trainer), at kung binuksan mo ang sign-up screen. Kung naka-sign in ka, naka-link sa account mo ang record ng araw na iyon. Binubura ang records pagkatapos ng 400 araw at hindi ibinabahagi sa third parties.",
     "section_3_title": "3. Personal Data na Pinoproseso",
     "section_3_text": "Maaaring kolektahin ang mga sumusunod na kategorya ng data sa Platform:",
     "section_3_item_1": "<strong>Identity at Profile Data:</strong> Pangalan at apelyido, username; kung pipiliin mong ilagay, profile photo, cover image, timer background, bio, at social media links.",
@@ -6949,7 +6957,8 @@
     "rooms": "Para ang mga Room sa pag-solve ng parehong scramble kasabay ng iyong mga kaibigan. Lumalabas ang times sa screen ng lahat, kaya kailangan dito ng pagkakakilanlan.",
     "trainer": "Nagtatala ang trainer ng magkakahiwalay na time at success rate para sa bawat algorithm, kaya unang lumalabas ang mga case kung saan ka nahihirapan. Kailangan ng account para ma-save ang progress na iyon.",
     "trainer_sets": "Naka-save sa account mo ang mga set mo, kaya parehong sets ang makikita mo sa bawat device. Mag-sign in para makagawa at makapag-save ng sets.",
-    "competition_detail": "Ipinapakita sa competition page ang schedule, groups, assignments, at live results. Kapag naka-link ang WCA account mo, lalabas din dito ang sarili mong groups at tasks."
+    "competition_detail": "Tingnan ang group, tasks, at results mo, at makatanggap ng notification kapag tapos na ang round.",
+    "competitor_limit": "Limit ng competitors: {{limit}}"
   },
   "colors": {
     "nxn": "Cube (2x2 - 7x7)",
@@ -7061,7 +7070,9 @@
     "trainer_title": "Trainer",
     "trainer": "Mag-practice ng OLL at PLL algorithms bawat case, kahit walang account.",
     "app_title": "May ZKT Timer din sa mobile",
-    "app": "Gumagana ang iPhone at Android app kahit walang internet connection."
+    "app": "Gumagana ang iPhone at Android app kahit walang internet connection.",
+    "returning_title": "Welcome back",
+    "returning": "May {{count}} solve ka sa device na ito at wala itong kopya sa iba. Gumawa ng account para ma-back up din ang mga ito sa server namin."
   },
   "admin_competition_gift": {
     "title": "Competition gift",

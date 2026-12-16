@@ -93,7 +93,6 @@ export default function CubeStatsFeatured() {
 				icon={<Timer weight="bold" />}
 				title={t('stats_page.cubing_time')}
 				value={formatDurationText(timeSpentCubing, t)}
-				animateSeconds={timeSpentCubing}
 				color="#6D7D90"
 			/>
 		</div>

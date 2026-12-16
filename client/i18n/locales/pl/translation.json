@@ -3344,6 +3344,14 @@
     "device_multiple": "Więcej niż jedno urządzenie",
     "device_unknown": "Nieznane",
     "sources_title": "Skąd o nas wiesz?",
+    "visitors_title": "Odwiedzający bez konta",
+    "visitors_note": "Urządzenia, na których aplikacja jest używana bez konta. Każde urządzenie liczy się raz.",
+    "visitors_devices": "Urządzenia",
+    "visitors_solved": "Ułożenia: co najmniej {{n}}",
+    "visitors_returned": "Wrócili innego dnia",
+    "visitors_signup": "Otworzyli ekran rejestracji",
+    "visitors_joined": "Przeszli na konto",
+    "visitors_pages": "Otwarte strony",
     "categories": {
       "timer": "Timer",
       "trainer": "Trener algorytmów",
@@ -5065,7 +5073,7 @@
     "section_2_item_8": "Udostępnianie profili publicznych, rankingów i funkcji społecznościowych (pokoje, Online Battle, znajomi, wiadomości).",
     "section_2_item_9": "Wysyłanie wiadomości e-mail oraz powiadomień push.",
     "section_2_item_10": "Zarządzanie subskrypcją Pro i zakupami w aplikacji.",
-    "section_2_item_11": "Przechowywanie losowego identyfikatora na Twoim urządzeniu, aby policzyć, ile osób korzysta z aplikacji. Identyfikator nie zawiera żadnych informacji o Tobie; jest wysyłany na nasz serwer raz w każdym dniu, w którym korzystasz z aplikacji, a jeśli jesteś zalogowany, wpis z tego dnia jest powiązany z Twoim kontem. Wpisy są usuwane po 400 dniach i nie są udostępniane podmiotom trzecim.",
+    "section_2_item_11": "Przechowywanie losowego identyfikatora na Twoim urządzeniu, aby policzyć, ile osób korzysta z aplikacji i jak jest używana bez konta. Identyfikator nie zawiera żadnych informacji o Tobie i jest wysyłany na nasz serwer w dniach, w których korzystasz z aplikacji. Jeśli nie jesteś zalogowany, wysyłane są też liczba ułożeń z tego dnia, otwarte sekcje (na przykład timer lub trener) oraz informacja, czy otwarto ekran rejestracji. Jeśli jesteś zalogowany, wpis z tego dnia jest powiązany z Twoim kontem. Wpisy są usuwane po 400 dniach i nie są udostępniane podmiotom trzecim.",
     "section_3_title": "3. Przetwarzane dane osobowe",
     "section_3_text": "Za pośrednictwem Platformy mogą być zbierane następujące kategorie danych:",
     "section_3_item_1": "<strong>Dane tożsamości i profilu:</strong> imię i nazwisko, nazwa użytkownika; jeśli zdecydujesz się je dodać: zdjęcie profilowe, zdjęcie w tle, tło timera, biogram i linki do mediów społecznościowych.",
@@ -7027,7 +7035,8 @@
     "rooms": "Pokoje pozwalają układać ten sam scramble ze znajomymi. Wyniki pojawiają się na żywo u wszystkich, dlatego wymagane jest konto.",
     "trainer": "Trener śledzi osobne czasy i skuteczność dla każdego algorytmu, pomagając skupić się na najtrudniejszych przypadkach. Aby zapisywać postępy, potrzebujesz konta.",
     "trainer_sets": "Twoje zestawy są powiązane z kontem, dzięki czemu masz do nich dostęp na każdym urządzeniu. Zaloguj się, aby tworzyć i zapisywać zestawy.",
-    "competition_detail": "Strona zawodów pokazuje harmonogram, grupy, role organizacyjne i wyniki na żywo. Po połączeniu konta WCA zobaczysz tu także swoje grupy i zadania."
+    "competition_detail": "Zobacz swoją grupę, zadania i wyniki, a po zakończeniu rundy dostaniesz powiadomienie.",
+    "competitor_limit": "Limit zawodników: {{limit}}"
   },
   "colors": {
     "nxn": "Kostka (2x2 - 7x7)",
@@ -7141,7 +7150,9 @@
     "trainer_title": "Trener",
     "trainer": "Ćwicz algorytmy OLL i PLL przypadek po przypadku, bez zakładania konta.",
     "app_title": "ZKT Timer działa też na telefonach",
-    "app": "Aplikacja na iPhone'a i Androida działa bez połączenia z internetem."
+    "app": "Aplikacja na iPhone'a i Androida działa bez połączenia z internetem.",
+    "returning_title": "Witaj ponownie",
+    "returning": "Ułożenia na tym urządzeniu: {{count}}. Nigdzie indziej nie ma ich kopii. Załóż konto, a zapiszą się też na naszym serwerze."
   },
   "admin_competition_gift": {
     "title": "Prezent zawodowy",

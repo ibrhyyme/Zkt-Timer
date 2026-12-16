@@ -25,6 +25,19 @@ interface Analytics {
 	retention: RetentionRow[];
 	features: FeatureRow[];
 	devices: {kind: string; count: number}[];
+	visitors: VisitorStats[];
+}
+
+interface VisitorStats {
+	days: number;
+	devices: number;
+	solved_1: number;
+	solved_5: number;
+	solved_20: number;
+	returned: number;
+	opened_signup: number;
+	joined: number;
+	pages: {category: string; count: number}[];
 }
 
 interface WelcomeStats {
@@ -55,6 +68,20 @@ const ANALYTICS_QUERY = gql`
 			devices {
 				kind
 				count
+			}
+			visitors {
+				days
+				devices
+				solved_1
+				solved_5
+				solved_20
+				returned
+				opened_signup
+				joined
+				pages {
+					category
+					count
+				}
 			}
 		}
 	}
@@ -209,6 +236,67 @@ function Features({rows}: {rows: FeatureRow[]}) {
 	);
 }
 
+/** People without an account: how far they get, and which pages they open. */
+function Visitors({stats}: {stats: VisitorStats[]}) {
+	const {t} = useTranslation();
+	const f = useFormat();
+	const [period, setPeriod] = React.useState<FeaturePeriod>(7);
+	const s = stats.find((row) => row.days === period);
+	const row = (key: string, label: string, value: number) => ({
+		key,
+		label,
+		value,
+		figure: `${f.n(value)} · ${f.pct(shareOf(value, s.devices))}`,
+	});
+
+	return (
+		<section className="zt-admin-analytics__block">
+			<div className="zt-admin-analytics__block-head">
+				<h2 className="zt-admin-analytics__block-title">{t('admin_analytics.visitors_title')}</h2>
+				<ChoiceGroup<FeaturePeriod>
+					label={t('admin_analytics.period')}
+					value={period}
+					onChange={setPeriod}
+					options={[
+						{value: 7, label: t('admin_analytics.last_days', {n: 7})},
+						{value: 30, label: t('admin_analytics.last_days', {n: 30})},
+					]}
+				/>
+			</div>
+			<p className="zt-admin-analytics__note">{t('admin_analytics.visitors_note')}</p>
+			{!s || s.devices === 0 ? (
+				<div className="zt-admin-analytics__empty">{t('admin_analytics.no_data')}</div>
+			) : (
+				<>
+					<MeterList
+						ariaLabel={t('admin_analytics.visitors_title')}
+						items={[
+							row('devices', t('admin_analytics.visitors_devices'), s.devices),
+							row('solved_1', t('admin_analytics.visitors_solved', {n: 1}), s.solved_1),
+							row('solved_5', t('admin_analytics.visitors_solved', {n: 5}), s.solved_5),
+							row('solved_20', t('admin_analytics.visitors_solved', {n: 20}), s.solved_20),
+							row('returned', t('admin_analytics.visitors_returned'), s.returned),
+							row('opened_signup', t('admin_analytics.visitors_signup'), s.opened_signup),
+							row('joined', t('admin_analytics.visitors_joined'), s.joined),
+						]}
+					/>
+					{s.pages.length > 0 && (
+						<>
+							<h3 className="zt-admin-analytics__sub-title">{t('admin_analytics.visitors_pages')}</h3>
+							<MeterList
+								ariaLabel={t('admin_analytics.visitors_pages')}
+								items={s.pages.map((p) =>
+									row(p.category, t(`admin_analytics.categories.${p.category}`, {defaultValue: p.category}), p.count)
+								)}
+							/>
+						</>
+					)}
+				</>
+			)}
+		</section>
+	);
+}
+
 function Devices({rows}: {rows: {kind: string; count: number}[]}) {
 	const {t} = useTranslation();
 	const f = useFormat();
@@ -318,6 +406,7 @@ export default function AdminAnalytics() {
 				<>
 					<Retention rows={analytics.retention} />
 					<Features rows={analytics.features} />
+					<Visitors stats={analytics.visitors} />
 					<div className="zt-admin-analytics__pair">
 						<Devices rows={analytics.devices} />
 						<Sources stats={welcome} />

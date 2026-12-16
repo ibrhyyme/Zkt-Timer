@@ -3239,6 +3239,14 @@
     "device_multiple": "Nhiều thiết bị",
     "device_unknown": "Chưa rõ",
     "sources_title": "Nguồn biết đến trang",
+    "visitors_title": "Khách chưa có tài khoản",
+    "visitors_note": "Các thiết bị dùng ứng dụng mà không có tài khoản. Mỗi thiết bị tính một lần.",
+    "visitors_devices": "Thiết bị",
+    "visitors_solved": "Ít nhất {{n}} lượt giải",
+    "visitors_returned": "Quay lại vào ngày khác",
+    "visitors_signup": "Đã mở màn hình đăng ký",
+    "visitors_joined": "Đã chuyển sang tài khoản",
+    "visitors_pages": "Các trang đã mở",
     "categories": {
       "timer": "Timer",
       "trainer": "Trình luyện tập công thức",
@@ -4957,7 +4965,7 @@
     "section_2_item_8": "Cung cấp hồ sơ công khai, bảng xếp hạng và các tính năng cộng đồng (phòng đấu, Online Battle, bạn bè, nhắn tin).",
     "section_2_item_9": "Gửi email và thông báo đẩy.",
     "section_2_item_10": "Quản lý gói Pro và các giao dịch mua trong ứng dụng.",
-    "section_2_item_11": "Lưu một mã ngẫu nhiên trên thiết bị của bạn để đếm có bao nhiêu người dùng ứng dụng. Mã này không chứa thông tin nào về bạn; nó được gửi đến máy chủ của chúng tôi một lần vào mỗi ngày bạn dùng ứng dụng, và nếu bạn đã đăng nhập, bản ghi của ngày đó sẽ được liên kết với tài khoản của bạn. Các bản ghi sẽ bị xóa sau 400 ngày và không được chia sẻ với bên thứ ba.",
+    "section_2_item_11": "Lưu một mã ngẫu nhiên trên thiết bị của bạn để đếm có bao nhiêu người dùng ứng dụng và ứng dụng được dùng ra sao khi không có tài khoản. Mã này không chứa thông tin nào về bạn và được gửi đến máy chủ của chúng tôi vào những ngày bạn dùng ứng dụng. Nếu bạn chưa đăng nhập, số lượt giải trong ngày, các mục đã mở (chẳng hạn bộ đếm giờ hoặc trainer) và việc bạn có mở màn hình đăng ký hay không cũng được gửi kèm. Nếu bạn đã đăng nhập, bản ghi của ngày đó sẽ được liên kết với tài khoản của bạn. Các bản ghi sẽ bị xóa sau 400 ngày và không được chia sẻ với bên thứ ba.",
     "section_3_title": "3. Dữ liệu cá nhân được xử lý",
     "section_3_text": "Các danh mục dữ liệu sau có thể được thu thập thông qua Nền tảng:",
     "section_3_item_1": "<strong>Dữ liệu danh tính và hồ sơ:</strong> Tên và họ, tên người dùng; nếu bạn chọn thêm, ảnh đại diện, ảnh bìa, hình nền timer, tiểu sử và liên kết mạng xã hội.",
@@ -6910,7 +6918,8 @@
     "rooms": "Phòng đấu là nơi cùng giải chung scramble với bạn bè. Thời gian hiển thị trực tiếp cho mọi người cùng thấy, vì vậy bạn cần đăng nhập tài khoản.",
     "trainer": "Trình luyện tập theo dõi riêng thời gian và tỉ lệ thành công cho từng công thức, giúp các trường hợp bạn còn yếu nổi lên đầu. Tiến trình này cần một tài khoản để lưu lại.",
     "trainer_sets": "Các bộ công thức được lưu vào tài khoản để bạn có thể xem cùng một bộ trên mọi thiết bị. Hãy đăng nhập để tạo và lưu các bộ công thức.",
-    "competition_detail": "Trang giải đấu hiển thị lịch trình, nhóm thi đấu, phân công nhiệm vụ và kết quả trực tiếp. Khi liên kết tài khoản WCA, nhóm thi và nhiệm vụ của riêng bạn cũng sẽ xuất hiện ở đây."
+    "competition_detail": "Xem nhóm thi, nhiệm vụ và kết quả của bạn, nhận thông báo khi vòng thi kết thúc.",
+    "competitor_limit": "Giới hạn thí sinh: {{limit}}"
   },
   "colors": {
     "nxn": "Rubik (2x2 - 7x7)",
@@ -7021,7 +7030,9 @@
     "trainer_title": "Trình luyện tập",
     "trainer": "Luyện các công thức OLL và PLL theo từng trường hợp, không cần tài khoản.",
     "app_title": "ZKT Timer đã có trên điện thoại",
-    "app": "Ứng dụng cho iPhone và Android hoạt động không cần kết nối mạng."
+    "app": "Ứng dụng cho iPhone và Android hoạt động không cần kết nối mạng.",
+    "returning_title": "Mừng bạn quay lại",
+    "returning": "Bạn có {{count}} lượt giải trên thiết bị này và chưa có bản sao ở nơi nào khác. Tạo tài khoản để sao lưu cả lên máy chủ."
   },
   "admin_competition_gift": {
     "title": "Quà tặng giải đấu",

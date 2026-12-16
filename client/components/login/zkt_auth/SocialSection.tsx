@@ -29,6 +29,8 @@ interface Props {
 	mode: 'login' | 'signup';
 	onTrigger?: () => void;
 	onFailure: (code: SocialErrorCode, provider: SocialProvider) => void;
+	/** Where a signed-in member lands. Default: the page's own `?redirect=`. */
+	redirectTo?: string;
 }
 
 /**
@@ -41,7 +43,7 @@ interface Props {
  * ID token and the `socialSignIn` mutation answers like the WCA one does; the session
  * token in its result is stored by the Apollo fetch layer.
  */
-export default function SocialSection({ providers, mode, onTrigger, onFailure }: Props) {
+export default function SocialSection({ providers, mode, onTrigger, onFailure, redirectTo }: Props) {
 	const { t } = useTranslation();
 	const [busy, setBusy] = useState<SocialProvider | null>(null);
 
@@ -54,7 +56,7 @@ export default function SocialSection({ providers, mode, onTrigger, onFailure }:
 
 		const flow = getSocialLoginFlow(provider);
 		if (flow === 'web-redirect') {
-			window.location.href = socialStartUrl(provider, 'login', getRedirectLink());
+			window.location.href = socialStartUrl(provider, 'login', redirectTo || getRedirectLink());
 			return;
 		}
 
@@ -91,7 +93,7 @@ export default function SocialSection({ providers, mode, onTrigger, onFailure }:
 			const result = res?.data?.socialSignIn;
 			if (result?.success && !result.needsUsername) {
 				localStorage.setItem('zkt_has_auth', 'true');
-				window.location.href = getRedirectLink();
+				window.location.href = redirectTo || getRedirectLink();
 			} else if (result?.needsUsername) {
 				// iOS drops the pending cookie on cross-origin calls; the token rides in
 				// sessionStorage to the completion screen instead (see pending-signup.ts).

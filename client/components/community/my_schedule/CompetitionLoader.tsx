@@ -7,7 +7,7 @@ import {
 } from '../../../@types/generated/graphql';
 import {b} from './shared';
 import {resourceUri} from '../../../util/storage';
-import AccountRequired from '../../common/account_required/AccountRequired';
+import CompetitionAccountGate from './CompetitionAccountGate';
 import {CaretLeft, Info} from 'phosphor-react';
 import {useTranslation} from 'react-i18next';
 import {prefetchWcaLiveOverview} from './useLiveResults';
@@ -435,7 +435,7 @@ export default function CompetitionLoader({competitionId, children}: Competition
 	}
 
 	if (error === 'auth_required') {
-		return <AccountRequired descriptionKey="account_required.competition_detail" />;
+		return <CompetitionAccountGate competitionId={competitionId} />;
 	}
 
 	// Only reached with nothing to show: any data already on screen stays there

@@ -1,9 +1,9 @@
 import {Authorized, Query, Resolver} from 'type-graphql';
 import {Role} from '../middlewares/auth';
 import {getPrisma} from '../database';
-import {AdminAnalytics} from '../schemas/AdminAnalytics.schema';
+import {AdminAnalytics, AdminVisitorStats} from '../schemas/AdminAnalytics.schema';
 import {thisWeekBoundsIstanbul, dateToMinuteBucket} from '../util/calendar_window';
-import {istanbulDayKey} from '../util/dashboard_windows';
+import {istanbulDayKey, recentIstanbulDays} from '../util/dashboard_windows';
 import {buildRetention, cohortWeekKeys, deviceKind, RETENTION_OFFSETS, RETENTION_WEEKS, shapeDevices} from '../util/admin_analytics';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -11,6 +11,46 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 // Istanbul wall clock of a heartbeat minute and of a `timestamp` column holding UTC
 // (the growth report's conversion). date_trunc('week') starts on Monday.
 const HEARTBEAT_WEEK = `date_trunc('week', to_timestamp(h.minute_bucket * 60) AT TIME ZONE 'Europe/Istanbul')`;
+
+// Devices that used the app without an account on at least one day of the window. `joined`
+// looks at the same window: any of those days carrying an account.
+async function visitorStats(days: number, now: Date): Promise<AdminVisitorStats> {
+	const prisma = getPrisma();
+	const from = recentIstanbulDays(days, now).keys[0];
+	const [totals, pages] = await Promise.all([
+		prisma.$queryRaw<Array<Omit<AdminVisitorStats, 'days' | 'pages'>>>`
+			SELECT COUNT(*)::int AS devices,
+				(COUNT(*) FILTER (WHERE d.solves >= 1))::int AS solved_1,
+				(COUNT(*) FILTER (WHERE d.solves >= 5))::int AS solved_5,
+				(COUNT(*) FILTER (WHERE d.solves >= 20))::int AS solved_20,
+				(COUNT(*) FILTER (WHERE d.days > 1))::int AS returned,
+				(COUNT(*) FILTER (WHERE d.opened_signup))::int AS opened_signup,
+				(COUNT(*) FILTER (WHERE d.joined))::int AS joined
+			FROM (
+				SELECT SUM(v.solves) AS solves, COUNT(*) AS days,
+					bool_or(v.opened_signup) AS opened_signup, bool_or(v.user_id IS NOT NULL) AS joined
+				FROM daily_visitor v
+				LEFT JOIN user_account u ON u.id = v.user_id
+				WHERE v.day >= ${from}::date
+				GROUP BY v.visitor_id
+				HAVING bool_or(cardinality(v.pages) > 0 OR v.opened_signup) AND NOT bool_or(COALESCE(u.admin, false))
+			) d
+		`,
+		prisma.$queryRaw<Array<{category: string; count: number}>>`
+			SELECT p AS category, COUNT(DISTINCT v.visitor_id)::int AS count
+			FROM daily_visitor v
+			CROSS JOIN LATERAL unnest(v.pages) AS p
+			WHERE v.day >= ${from}::date
+				AND NOT EXISTS (
+					SELECT 1 FROM daily_visitor a JOIN user_account u ON u.id = a.user_id AND u.admin
+					WHERE a.visitor_id = v.visitor_id AND a.day >= ${from}::date
+				)
+			GROUP BY 1
+			ORDER BY 2 DESC, 1
+		`,
+	]);
+	return {days, ...totals[0], pages};
+}
 
 // Admin accounts are left out of every block: a handful of staff on the admin pages
 // would only add noise to the members' numbers.
@@ -30,7 +70,7 @@ export class AdminAnalyticsResolver {
 		const bucket7 = dateToMinuteBucket(new Date(now.getTime() - 7 * DAY_MS));
 		const offsets = [...RETENTION_OFFSETS];
 
-		const [sizes, active, features, devices] = await Promise.all([
+		const [sizes, active, features, devices, visitors] = await Promise.all([
 			prisma.$queryRawUnsafe<Array<{week: string; size: number}>>(
 				`SELECT to_char(date_trunc('week', (created_at AT TIME ZONE 'UTC') AT TIME ZONE 'Europe/Istanbul'), 'YYYY-MM-DD') AS week,
 					COUNT(*)::int AS size
@@ -87,6 +127,7 @@ export class AdminAnalyticsResolver {
 				WHERE u.admin = false
 					AND EXISTS (SELECT 1 FROM user_activity_heartbeat h WHERE h.user_id = u.id AND h.minute_bucket >= ${bucket30})
 			`,
+			Promise.all([visitorStats(7, now), visitorStats(30, now)]),
 		]);
 
 		return {
@@ -95,6 +136,7 @@ export class AdminAnalyticsResolver {
 				.filter((f) => f.minutes_30 > 0)
 				.sort((a, b) => b.minutes_30 - a.minutes_30),
 			devices: shapeDevices(devices.map((d) => ({kind: deviceKind(d.last_platform, d.platforms_seen), count: 1}))),
+			visitors,
 		};
 	}
 }

@@ -13,7 +13,6 @@ interface CountUpProps {
 	delay?: number;
 	separator?: string;
 	decimals?: number;
-	formatFn?: (value: number) => string;
 	className?: string;
 	startWhen?: boolean;
 	onEnd?: () => void;
@@ -26,7 +25,6 @@ export default function CountUp({
 	delay = 0,
 	separator = '',
 	decimals,
-	formatFn,
 	className = '',
 	startWhen = true,
 	onEnd,
@@ -45,10 +43,6 @@ export default function CountUp({
 
 	const formatValue = useCallback(
 		(latest: number) => {
-			if (formatFn) {
-				return formatFn(latest);
-			}
-
 			const options: Intl.NumberFormatOptions = {
 				useGrouping: !!separator,
 				minimumFractionDigits: maxDecimals,
@@ -58,7 +52,7 @@ export default function CountUp({
 			const formatted = Intl.NumberFormat('en-US', options).format(latest);
 			return separator ? formatted.replace(/,/g, separator) : formatted;
 		},
-		[maxDecimals, separator, formatFn]
+		[maxDecimals, separator]
 	);
 
 	// Set initial display value — only on mount. When formatValue changes inline,

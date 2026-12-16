@@ -84,6 +84,8 @@ export interface CompetitionCalendarMeta {
 	notes: string;
 	url: string;
 	cancelled: boolean;
+	/** WCA only; absent when the competition has no limit. */
+	competitorLimit?: number;
 }
 
 /** Event fields for a competition, from the same server loader the .ics uses. */

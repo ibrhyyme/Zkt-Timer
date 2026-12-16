@@ -1,13 +1,12 @@
-import React, { ReactNode, useCallback } from 'react';
+import React, { ReactNode } from 'react';
 import './NumberBlock.scss';
 import block from '../../../../styles/bem';
 import CSS from 'csstype';
 import StatModule from '../stat_module/StatModule';
 import { useMe } from '../../../../util/hooks/useMe';
 import { isNotPro } from '../../../../util/pro';
-import CountUp from '../count_up/CountUp';
 import { useTranslation } from 'react-i18next';
-import { formatDurationText, formatInteger } from '../../../../util/locale_format';
+import { formatInteger } from '../../../../util/locale_format';
 
 const b = block('number-block');
 
@@ -35,32 +34,6 @@ interface Props {
 	large?: boolean;
 	children?: ReactNode;
 	onClick?: () => void;
-	/** Raw seconds value for animated time display (e.g. cubing time) */
-	animateSeconds?: number;
-}
-
-/**
- * Checks if a value can be animated with CountUp.
- * Returns the numeric value and decimal count if animatable.
- */
-function parseAnimatableValue(value: string | number): { to: number; decimals: number } | null {
-	if (typeof value === 'number') {
-		return { to: value, decimals: 0 };
-	}
-
-	// Simple decimal number like "12.34" or "0.92": a solve time, which keeps its point
-	if (/^\d+\.\d+$/.test(value)) {
-		const decimals = value.split('.')[1].length;
-		return { to: parseFloat(value), decimals };
-	}
-
-	// Plain integer string like "1523"
-	if (/^\d+$/.test(value)) {
-		return { to: parseInt(value, 10), decimals: 0 };
-	}
-
-	// Non-animatable: "-", "DNF", "1:02.34", "5 days", etc.
-	return null;
 }
 
 export default function NumberBlock(props: Props) {
@@ -81,20 +54,14 @@ export default function NumberBlock(props: Props) {
 		small,
 		rowSpan,
 		colSpan,
-		animateSeconds,
 	} = props;
 
-	const { t, i18n } = useTranslation();
-	const language = i18n.language;
-
-	// Total cubing time reads as words ("1 gün 15 sa 37 dk"), not as a stopwatch ("1d 15:37")
-	const timeFormatter = useCallback((seconds: number) => formatDurationText(seconds, t), [t, language]);
-	// Counts are grouped in the app's language: "12.450" in Turkish, "12,450" in English
-	const integerFormatter = useCallback((value: number) => formatInteger(Math.round(value), language), [language]);
+	const { i18n } = useTranslation();
 
 	let displayValue: string;
 	if (typeof props.value === 'number') {
-		displayValue = formatInteger(props.value, language);
+		// Counts are grouped in the app's language: "12.450" in Turkish, "12,450" in English
+		displayValue = formatInteger(props.value, i18n.language);
 	} else {
 		displayValue = props.value;
 	}
@@ -115,9 +82,6 @@ export default function NumberBlock(props: Props) {
 		displayValue = '-';
 	}
 
-	const animatable = !isProGated ? parseAnimatableValue(props.value) : null;
-	const hasAnimateSeconds = !isProGated && animateSeconds != null && animateSeconds > 0;
-
 	return (
 		<StatModule className={b({ center, vertical, noPadding, large, small, button: !!onClick })} style={style}>
 			<div className={b('body')}>
@@ -128,22 +92,7 @@ export default function NumberBlock(props: Props) {
 						</div>
 						<p>{title}</p>
 					</div>
-					{hasAnimateSeconds ? (
-						<CountUp
-							to={animateSeconds}
-							formatFn={timeFormatter}
-							duration={0.5}
-						/>
-					) : animatable ? (
-						<CountUp
-							to={animatable.to}
-							decimals={animatable.decimals}
-							formatFn={animatable.decimals === 0 ? integerFormatter : undefined}
-							duration={0.5}
-						/>
-					) : (
-						<span>{displayValue}</span>
-					)}
+					<span>{displayValue}</span>
 				</button>
 			</div>
 			{children}

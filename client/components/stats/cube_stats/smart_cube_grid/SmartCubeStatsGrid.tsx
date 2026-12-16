@@ -12,7 +12,6 @@ import { getAveragePB } from '../../../../db/solves/stats/solves/average/average
 import { getBestAverageFromSolves } from '../../../../db/solves/stats/solves/average/best_in_list';
 import { getSmartCubeAvgTimes } from '../../../../db/solves/stats/smart_cube_avg_times';
 import Empty from '../../../common/empty/Empty';
-import CountUp from '../../common/count_up/CountUp';
 
 const b = block('smart-cube-stats-grid');
 
@@ -38,27 +37,18 @@ function formatTotalDuration(totalSeconds: number, t: (k: string) => string): st
 
 interface StatCell {
 	label: string;
-	// Numeric value to animate. null/0 -> '–'
+	// null/0 -> '–'
 	value: number | null;
-	// How to format the animated number for display
 	formatter: (v: number) => string;
 	// If value is null, show this static placeholder instead
 	placeholder?: string;
-	decimals?: number;
 }
 
 function renderValue(cell: StatCell): React.ReactNode {
 	if (cell.value == null || !isFinite(cell.value) || cell.value <= 0) {
 		return cell.placeholder ?? '–';
 	}
-	return (
-		<CountUp
-			to={cell.value}
-			decimals={cell.decimals}
-			separator=","
-			formatFn={cell.formatter}
-		/>
-	);
+	return cell.formatter(cell.value);
 }
 
 export default function SmartCubeStatsGrid({ filterOptions, lastN }: Props) {
@@ -158,9 +148,9 @@ export default function SmartCubeStatsGrid({ filterOptions, lastN }: Props) {
 		{ label: t('smart_cube_grid.avg_time'), value: avgSeconds, formatter: timeFormatter },
 		{ label: t('smart_cube_grid.best'), value: best?.time ?? null, formatter: timeFormatter },
 		{ label: t('smart_cube_grid.worst'), value: worst?.time ?? null, formatter: timeFormatter },
-		{ label: t('smart_cube_grid.solve_count'), value: count, formatter: intFormatter, decimals: 0 },
-		{ label: t('smart_cube_grid.avg_turns'), value: avgTurns, formatter: intFormatter, decimals: 0 },
-		{ label: t('smart_cube_grid.avg_tps'), value: avgTps, formatter: numFormatter, decimals: 2 },
+		{ label: t('smart_cube_grid.solve_count'), value: count, formatter: intFormatter },
+		{ label: t('smart_cube_grid.avg_turns'), value: avgTurns, formatter: intFormatter },
+		{ label: t('smart_cube_grid.avg_tps'), value: avgTps, formatter: numFormatter },
 		{ label: t('smart_cube_grid.best_ao5'), value: ao5?.time ?? null, formatter: timeFormatter },
 		{ label: t('smart_cube_grid.best_ao12'), value: ao12?.time ?? null, formatter: timeFormatter },
 		{ label: t('smart_cube_grid.best_ao100'), value: ao100?.time ?? null, formatter: timeFormatter },
@@ -170,7 +160,6 @@ export default function SmartCubeStatsGrid({ filterOptions, lastN }: Props) {
 		{
 			label: t('smart_cube_grid.total_time'),
 			value: totalSeconds,
-			// Total duration formatlamasi animasyonu kirmaz — ham saniyeden hesaplanir
 			formatter: (v) => formatTotalDuration(v, t),
 		},
 		{

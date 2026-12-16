@@ -3309,6 +3309,14 @@
     "device_multiple": "Plusieurs appareils",
     "device_unknown": "Inconnu",
     "sources_title": "Comment nous as-tu connus",
+    "visitors_title": "Visiteurs sans compte",
+    "visitors_note": "Appareils qui utilisent l'application sans compte. Chaque appareil compte une fois.",
+    "visitors_devices": "Appareils",
+    "visitors_solved": "Au moins {{n}} résolutions",
+    "visitors_returned": "Revenus un autre jour",
+    "visitors_signup": "Ont ouvert l'inscription",
+    "visitors_joined": "Passés à un compte",
+    "visitors_pages": "Pages ouvertes",
     "categories": {
       "timer": "Chrono",
       "trainer": "Entraîneur d'algorithmes",
@@ -5029,7 +5037,7 @@
     "section_2_item_8": "Mise à disposition des profils publics, des classements et des fonctionnalités communautaires (salons, Online Battle, amis, messagerie).",
     "section_2_item_9": "Envoi d'e-mails et de notifications push.",
     "section_2_item_10": "Gestion de l'abonnement Pro et des achats intégrés.",
-    "section_2_item_11": "Conservation d'un identifiant aléatoire sur ton appareil pour compter combien de personnes utilisent l'application. Cet identifiant ne contient aucune information sur toi ; il est envoyé à notre serveur une fois par jour d'utilisation et, si tu es connecté, l'enregistrement de ce jour est associé à ton compte. Les enregistrements sont supprimés après 400 jours et ne sont jamais partagés avec des tiers.",
+    "section_2_item_11": "Conservation d'un identifiant aléatoire sur ton appareil pour compter combien de personnes utilisent l'application et comment elle est utilisée sans compte. Cet identifiant ne contient aucune information sur toi et est envoyé à notre serveur les jours où tu utilises l'application. Si tu n'es pas connecté, le nombre de résolutions de la journée, les sections ouvertes (par exemple le timer ou le trainer) et le fait d'avoir ouvert ou non l'écran d'inscription sont envoyés avec lui. Si tu es connecté, l'enregistrement de ce jour est associé à ton compte. Les enregistrements sont supprimés après 400 jours et ne sont jamais partagés avec des tiers.",
     "section_3_title": "3. Données personnelles traitées",
     "section_3_text": "Les catégories de données suivantes peuvent être collectées via la plateforme :",
     "section_3_item_1": "<strong>Données d'identité et de profil :</strong> nom et prénom, nom d'utilisateur ; si tu choisis de les ajouter : photo de profil, image de couverture, fond d'écran du chrono, bio et liens vers tes réseaux sociaux.",
@@ -6988,7 +6996,8 @@
     "rooms": "Les salons permettent de résoudre le même mélange que tes amis. Les temps s'affichent sur l'écran de chacun, c'est pourquoi cette fonctionnalité requiert un compte.",
     "trainer": "L'entraîneur enregistre les temps et taux de réussite de chaque algorithme pour faire remonter les cas à travailler. Cette progression nécessite un compte pour être conservée.",
     "trainer_sets": "Tes listes sont sauvegardées sur ton compte pour que tu les retrouves sur tous tes appareils. Connecte-toi pour créer et enregistrer des listes.",
-    "competition_detail": "Une page de compétition affiche le planning, les groupes, les rôles et les résultats en direct. En associant ton compte WCA, tes propres groupes et missions s'affichent aussi ici."
+    "competition_detail": "Vois ton groupe, tes tâches et tes résultats, et reçois une notification à la fin de chaque tour.",
+    "competitor_limit": "Places : {{limit}}"
   },
   "colors": {
     "nxn": "Cube (2x2 - 7x7)",
@@ -7101,7 +7110,9 @@
     "trainer_title": "Trainer",
     "trainer": "Entraîne-toi sur les algorithmes OLL et PLL cas par cas, sans avoir besoin de compte.",
     "app_title": "ZKT Timer est aussi sur mobile",
-    "app": "L'app iPhone et Android fonctionne sans connexion Internet."
+    "app": "L'app iPhone et Android fonctionne sans connexion Internet.",
+    "returning_title": "Content de te revoir",
+    "returning": "Tu as {{count}} résolutions sur cet appareil et aucune copie ailleurs. Avec un compte, elles sont aussi sauvegardées sur notre serveur."
   },
   "admin_competition_gift": {
     "title": "Cadeau de compétition",

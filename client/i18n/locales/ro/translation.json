@@ -3309,6 +3309,14 @@
     "device_multiple": "Mai multe dispozitive",
     "device_unknown": "Necunoscut",
     "sources_title": "De unde ai auzit de noi",
+    "visitors_title": "Vizitatori fără cont",
+    "visitors_note": "Dispozitive care folosesc aplicația fără cont. Fiecare dispozitiv se numără o dată.",
+    "visitors_devices": "Dispozitive",
+    "visitors_solved": "Rezolvări: cel puțin {{n}}",
+    "visitors_returned": "Au revenit în altă zi",
+    "visitors_signup": "Au deschis înregistrarea",
+    "visitors_joined": "Au trecut la un cont",
+    "visitors_pages": "Pagini deschise",
     "categories": {
       "timer": "Timer",
       "trainer": "Trainer algoritmi",
@@ -5029,7 +5037,7 @@
     "section_2_item_8": "Furnizarea de profiluri publice, clasamente și funcții pentru comunitate (camere, Online Battle, prieteni, mesaje).",
     "section_2_item_9": "Trimiterea de e-mailuri și notificări push.",
     "section_2_item_10": "Gestionarea abonamentului Pro și a achizițiilor din aplicație.",
-    "section_2_item_11": "Păstrarea unui identificator aleatoriu pe dispozitivul tău, pentru a număra câte persoane folosesc aplicația. Identificatorul nu conține nicio informație despre tine; este trimis serverului nostru o dată în fiecare zi în care folosești aplicația, iar dacă ești conectat, înregistrarea acelei zile este asociată contului tău. Înregistrările sunt șterse după 400 de zile și nu sunt partajate cu terți.",
+    "section_2_item_11": "Păstrarea unui identificator aleatoriu pe dispozitivul tău, pentru a număra câte persoane folosesc aplicația și cum este folosită fără cont. Identificatorul nu conține nicio informație despre tine și este trimis serverului nostru în zilele în care folosești aplicația. Dacă nu ești conectat, se trimit și numărul de rezolvări din acea zi, secțiunile deschise (de exemplu cronometrul sau antrenorul) și dacă ai deschis ecranul de înregistrare. Dacă ești conectat, înregistrarea acelei zile este asociată contului tău. Înregistrările sunt șterse după 400 de zile și nu sunt partajate cu terți.",
     "section_3_title": "3. Date cu caracter personal prelucrate",
     "section_3_text": "Următoarele categorii de date pot fi colectate prin intermediul Platformei:",
     "section_3_item_1": "<strong>Date de identitate și de profil:</strong> Nume și prenume, nume de utilizator; dacă alegi să le adaugi, fotografia de profil, imaginea de copertă, fundalul pentru timer, biografia și linkurile către rețelele sociale.",
@@ -6988,7 +6996,8 @@
     "rooms": "Camerele sunt pentru a rezolva același scramble cu prietenii tăi. Timpii apar pe ecranul tuturor, motiv pentru care aici ai nevoie de un cont.",
     "trainer": "Trainerul ține timpi și rate de succes separate pentru fiecare algoritm, astfel încât cazurile la care ești mai lent să iasă în evidență. Progresul are nevoie de un cont pentru a fi salvat.",
     "trainer_sets": "Seturile tale sunt salvate în cont, astfel încât să ai aceleași seturi pe fiecare dispozitiv. Conectează-te pentru a crea și salva seturi.",
-    "competition_detail": "Pagina unei competiții arată programul, grupele, rolurile și rezultatele live. Conectându-ți contul WCA, îți vor apărea aici și grupele sau sarcinile tale."
+    "competition_detail": "Vezi grupa, sarcinile și rezultatele tale și primește o notificare când se termină runda.",
+    "competitor_limit": "Limită de concurenți: {{limit}}"
   },
   "colors": {
     "nxn": "Cub (2x2 - 7x7)",
@@ -7101,7 +7110,9 @@
     "trainer_title": "Trainer",
     "trainer": "Exersează algoritmi OLL și PLL caz cu caz, fără să ai nevoie de cont.",
     "app_title": "ZKT Timer este și pe telefon",
-    "app": "Aplicația pentru iPhone și Android funcționează și fără conexiune la internet."
+    "app": "Aplicația pentru iPhone și Android funcționează și fără conexiune la internet.",
+    "returning_title": "Bine ai revenit",
+    "returning": "Rezolvări pe acest dispozitiv: {{count}}, fără nicio copie în altă parte. Cu un cont, au backup și pe serverul nostru."
   },
   "admin_competition_gift": {
     "title": "Cadou competiție",

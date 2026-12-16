@@ -11,8 +11,10 @@
  * while everything else about a touch inside the timer subtree stays as it was.
  */
 
-// Interactive controls: a touch on them never reaches the timer, in any layout.
-const BLOCKED_TAGS = ['BUTTON', 'TEXTAREA', 'INPUT'];
+// Interactive controls: a touch on them never reaches the timer, in any layout. Links count:
+// priming calls preventDefault on touchstart, which cancels the click, so a link left out of
+// here looks fine and does nothing under a finger.
+const BLOCKED_TAGS = ['BUTTON', 'A', 'TEXTAREA', 'INPUT'];
 
 // Regions that own their touch behaviour and must never drive the timer.
 const BLOCKED_CLASSES = [
@@ -31,6 +33,8 @@ const BLOCKED_CLASSES = [
 	// label under the digits: a tap on them, padding included, never primes the timer.
 	'zt-magnet-guide',
 	'zt-timer-cube-label',
+	// The strip above the phone timer (Play app / sign up), its text and padding included.
+	'zt-anon-banner',
 ];
 
 // The timer's own touch surface. A press may only PRIME the timer from here.

@@ -3344,6 +3344,14 @@
     "device_multiple": "Více zařízení",
     "device_unknown": "Neznámé",
     "sources_title": "Odkud ses o nás dozvěděl",
+    "visitors_title": "Návštěvníci bez účtu",
+    "visitors_note": "Zařízení, která aplikaci používají bez účtu. Každé zařízení se počítá jednou.",
+    "visitors_devices": "Zařízení",
+    "visitors_solved": "Složení: alespoň {{n}}",
+    "visitors_returned": "Vrátili se jiný den",
+    "visitors_signup": "Otevřeli registraci",
+    "visitors_joined": "Přešli na účet",
+    "visitors_pages": "Otevřené stránky",
     "categories": {
       "timer": "Časovač",
       "trainer": "Trenažér algoritmů",
@@ -5065,7 +5073,7 @@
     "section_2_item_8": "Provoz veřejných profilů, žebříčků a komunitních funkcí (místnosti, Online Battle, přátelé, zprávy).",
     "section_2_item_9": "Odesílání e-mailů a push notifikací.",
     "section_2_item_10": "Správa Pro členství a nákupů v aplikaci.",
-    "section_2_item_11": "Uložení náhodného identifikátoru do tvého zařízení, abychom spočítali, kolik lidí aplikaci používá. Identifikátor o tobě nenese žádné informace; posílá se na náš server jednou za každý den, kdy aplikaci používáš, a pokud jsi přihlášený, záznam z toho dne se spojí s tvým účtem. Záznamy se po 400 dnech mažou a nejsou sdíleny se třetími stranami.",
+    "section_2_item_11": "Uložení náhodného identifikátoru do tvého zařízení, abychom spočítali, kolik lidí aplikaci používá a jak se používá bez účtu. Identifikátor o tobě nenese žádné informace a posílá se na náš server ve dnech, kdy aplikaci používáš. Pokud nejsi přihlášený, posílá se s ním i počet složení z toho dne, otevřené sekce (například časovač nebo trenér) a to, zda jsi otevřel registraci. Pokud jsi přihlášený, záznam z toho dne se spojí s tvým účtem. Záznamy se po 400 dnech mažou a nejsou sdíleny se třetími stranami.",
     "section_3_title": "3. Zpracovávané osobní údaje",
     "section_3_text": "Prostřednictvím platformy mohou být shromažďovány následující kategorie údajů:",
     "section_3_item_1": "<strong>Identifikační a profilové údaje:</strong> Jméno a příjmení, uživatelské jméno; pokud se je rozhodneš přidat, také profilová fotka, úvodní obrázek, pozadí timeru, bio a odkazy na sociální sítě.",
@@ -7027,7 +7035,8 @@
     "rooms": "V místnostech můžeš skládat stejný scramble s přáteli. Časy vidí všichni ostatní, a proto je potřeba mít účet.",
     "trainer": "Trenažér měří časy a úspěšnost pro každý algoritmus zvlášť, takže hned vidíš své slabiny. K ukládání tohoto postupu potřebuješ účet.",
     "trainer_sets": "Sady se ukládají k tvému účtu, takže je uvidíš na každém zařízení. Pro vytváření a ukládání sad se přihlas.",
-    "competition_detail": "Na stránce soutěže najdeš harmonogram, skupiny, rozpis úkolů a živé výsledky. Po propojení účtu WCA tu uvidíš i své vlastní skupiny a úkoly."
+    "competition_detail": "Podívej se na svou skupinu, úkoly a výsledky a dostaň upozornění, když kolo skončí.",
+    "competitor_limit": "Limit soutěžících: {{limit}}"
   },
   "colors": {
     "nxn": "Kostka (2x2 - 7x7)",
@@ -7141,7 +7150,9 @@
     "trainer_title": "Trainer",
     "trainer": "Trénuj OLL a PLL algoritmy případ po případu, účet k tomu nepotřebuješ.",
     "app_title": "ZKT Timer je i na mobilech",
-    "app": "Aplikace pro iPhone a Android funguje i bez připojení k internetu."
+    "app": "Aplikace pro iPhone a Android funguje i bez připojení k internetu.",
+    "returning_title": "Vítej zpátky",
+    "returning": "Složení na tomto zařízení: {{count}}. Nikde jinde jejich kopie není. S účtem se budou zálohovat i na náš server."
   },
   "admin_competition_gift": {
     "title": "Dárek ze soutěže",

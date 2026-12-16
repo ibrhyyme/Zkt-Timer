@@ -43,6 +43,7 @@ import {initRevenueCat, identifyUser as iapIdentifyUser, logoutRevenueCat} from 
 import {gqlMutate} from '../api';
 import {LinkRevenueCatUserDocument} from '../../@types/generated/graphql';
 import {notifyRouteChange} from '../../util/activity-heartbeat';
+import {trackVisitorPage} from '../../util/visitor-ping';
 import {saveCachedMe, getCachedMe, clearCachedMe} from '../../util/auth/cached-me';
 import {clearSessionToken} from '../../util/auth/session-token';
 import {isNetworkError} from '../../util/network-error';
@@ -155,6 +156,11 @@ export default function App(props: Props = {}) {
 		if (!me?.id) return;
 		notifyRouteChange();
 	}, [me?.id, location.pathname]);
+
+	// The same for a visitor without an account, as page groups only (admin analytics).
+	useEffect(() => {
+		trackVisitorPage(location.pathname);
+	}, [location.pathname]);
 
 	// Whether the user's theme applies depends on the page and on being signed in
 	// (util/themes/theme_lock.ts), so both re-evaluate it: logging in brings the theme back,

@@ -43,7 +43,6 @@ export default function AllStatsFeatured() {
 				icon={<Timer weight="bold" />}
 				title={t('stats_page.cubing_time')}
 				value={formatDurationText(timeSpentCubing, t)}
-				animateSeconds={timeSpentCubing}
 				color="#23C586"
 			/>
 			<NumberBlock

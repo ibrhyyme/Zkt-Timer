@@ -3274,6 +3274,14 @@
     "device_multiple": "Mehrere Geräte",
     "device_unknown": "Unbekannt",
     "sources_title": "Woher kennst du uns?",
+    "visitors_title": "Besucher ohne Account",
+    "visitors_note": "Geräte, die die App ohne Account nutzen. Jedes Gerät zählt einmal.",
+    "visitors_devices": "Geräte",
+    "visitors_solved": "Mindestens {{n}} Solves",
+    "visitors_returned": "An einem anderen Tag wiedergekommen",
+    "visitors_signup": "Registrierung geöffnet",
+    "visitors_joined": "Zu einem Account gewechselt",
+    "visitors_pages": "Geöffnete Seiten",
     "categories": {
       "timer": "Timer",
       "trainer": "Algorithmen-Trainer",
@@ -4993,7 +5001,7 @@
     "section_2_item_8": "Bereitstellung öffentlicher Profile, Ranglisten und Community-Funktionen (Räume, Online Battle, Freunde, Nachrichten).",
     "section_2_item_9": "Versand von E-Mails und Push-Benachrichtigungen.",
     "section_2_item_10": "Verwaltung von Pro-Mitgliedschaften und In-App-Käufen.",
-    "section_2_item_11": "Speichern einer zufälligen ID auf deinem Gerät, um zu zählen, wie viele Menschen die App nutzen. Die ID enthält keine Informationen über dich; sie wird an jedem Tag, an dem du die App nutzt, einmal an unseren Server gesendet, und wenn du angemeldet bist, wird der Eintrag dieses Tages mit deinem Account verknüpft. Die Einträge werden nach 400 Tagen gelöscht und nicht an Dritte weitergegeben.",
+    "section_2_item_11": "Speichern einer zufälligen ID auf deinem Gerät, um zu zählen, wie viele Menschen die App nutzen und wie sie ohne Account genutzt wird. Die ID enthält keine Informationen über dich und wird an den Tagen, an denen du die App nutzt, an unseren Server gesendet. Wenn du nicht angemeldet bist, werden auch die Zahl deiner Solves an diesem Tag, die geöffneten Bereiche (zum Beispiel Timer oder Trainer) und ob du die Registrierung geöffnet hast, mitgesendet. Wenn du angemeldet bist, wird der Eintrag dieses Tages mit deinem Account verknüpft. Die Einträge werden nach 400 Tagen gelöscht und nicht an Dritte weitergegeben.",
     "section_3_title": "3. Verarbeitete personenbezogene Daten",
     "section_3_text": "Die folgenden Datenkategorien können über die Plattform erfasst werden:",
     "section_3_item_1": "<strong>Identitäts- und Profildaten:</strong> Vor- und Nachname, Benutzername; falls du sie hinzufügst: Profilbild, Titelbild, Timer-Hintergrund, Biografie und Social-Media-Links.",
@@ -6949,7 +6957,8 @@
     "rooms": "In Räumen löst du denselben Scramble wie deine Freunde. Die Zeiten erscheinen live auf den Bildschirmen aller Teilnehmer, weshalb hierfür ein Profil nötig ist.",
     "trainer": "Der Trainer erfasst Zeiten und Erfolgsquoten für jeden Algorithmus einzeln, damit die Fälle ganz oben landen, bei denen du noch Schwächen hast. Dieser Fortschritt braucht einen Account.",
     "trainer_sets": "Deine Sets werden in deinem Account gespeichert, sodass du auf jedem Gerät dieselben Sets siehst. Melde dich an, um Sets zu erstellen und zu speichern.",
-    "competition_detail": "Eine Wettbewerbsseite zeigt Zeitplan, Gruppen, Einteilungen und Live-Ergebnisse. Mit verknüpftem WCA-Account siehst du hier auch direkt deine eigenen Gruppen und Aufgaben."
+    "competition_detail": "Sieh deine Gruppe, deine Aufgaben und deine Ergebnisse und erhalte eine Mitteilung, wenn eine Runde endet.",
+    "competitor_limit": "Teilnehmerlimit: {{limit}}"
   },
   "colors": {
     "nxn": "Cube (2x2 - 7x7)",
@@ -7061,7 +7070,9 @@
     "trainer_title": "Trainer",
     "trainer": "Übe OLL- und PLL-Algorithmen Fall für Fall, ganz ohne Account.",
     "app_title": "ZKT Timer gibt es auch fürs Smartphone",
-    "app": "Die App für iOS und Android funktioniert komplett offline."
+    "app": "Die App für iOS und Android funktioniert komplett offline.",
+    "returning_title": "Willkommen zurück",
+    "returning": "Du hast {{count}} Solves auf diesem Gerät und sonst nirgends eine Kopie. Mit einem Account werden sie auch auf unserem Server gesichert."
   },
   "admin_competition_gift": {
     "title": "Wettbewerbs-Geschenk",

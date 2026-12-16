@@ -7,6 +7,7 @@
 
 import React from 'react';
 import {Link, useRouteMatch} from 'react-router-dom';
+import {UserCirclePlus} from 'phosphor-react';
 import {useTranslation} from 'react-i18next';
 import EdgeDrawer from '../edge_drawer/EdgeDrawer';
 import {NAV_LINKS, visibleNavLinks} from '../nav_links';
@@ -46,6 +47,16 @@ export default function BottomSheetNav() {
 			// so the page draws its rows on arrival instead of filling in after.
 			onOpen={() => prefetchConversations(me?.id)}
 		>
+			{/* The header with its sign-up button is not drawn on a phone, so without an account
+			    this row is the only fixed way to one. */}
+			{!me && (
+				<Link to="/signup" className={b('item', {account: true})} onClick={() => hapticImpact('light')}>
+					<div className={b('item-icon')}>
+						<UserCirclePlus size={22} weight="regular" />
+					</div>
+					<span className={b('item-label')}>{t('anon.banner_cta')}</span>
+				</Link>
+			)}
 			{links.map((link) => {
 				const isActive = link.match.test(match.path);
 				const showCount = link.link === MESSAGES_LINK && unread > 0;

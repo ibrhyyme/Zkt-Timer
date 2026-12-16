@@ -58,6 +58,49 @@ export class AdminDeviceCount {
 }
 
 @ObjectType()
+export class AdminVisitorPage {
+	/** shared/util/activity_path.ts */
+	@Field()
+	category: string;
+
+	@Field(() => Int)
+	count: number;
+}
+
+/** Devices that used the app without an account in the last `days` Istanbul days. */
+@ObjectType()
+export class AdminVisitorStats {
+	@Field(() => Int)
+	days: number;
+
+	@Field(() => Int)
+	devices: number;
+
+	@Field(() => Int)
+	solved_1: number;
+
+	@Field(() => Int)
+	solved_5: number;
+
+	@Field(() => Int)
+	solved_20: number;
+
+	/** Seen on more than one day. */
+	@Field(() => Int)
+	returned: number;
+
+	@Field(() => Int)
+	opened_signup: number;
+
+	/** Signed up, or signed in, by the end of the window. */
+	@Field(() => Int)
+	joined: number;
+
+	@Field(() => [AdminVisitorPage])
+	pages: AdminVisitorPage[];
+}
+
+@ObjectType()
 export class AdminAnalytics {
 	@Field(() => [AdminRetentionRow])
 	retention: AdminRetentionRow[];
@@ -68,4 +111,7 @@ export class AdminAnalytics {
 	/** Members active in the last 30 days, by the devices they used. */
 	@Field(() => [AdminDeviceCount])
 	devices: AdminDeviceCount[];
+
+	@Field(() => [AdminVisitorStats])
+	visitors: AdminVisitorStats[];
 }

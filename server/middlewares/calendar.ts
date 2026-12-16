@@ -134,7 +134,10 @@ async function loadFederationEvent(
  * are addressed as `zkt-<slug>`, exactly as the competition page addresses them,
  * and are read from the federation API instead.
  */
-async function loadCompetitionEvent(req: any, id: string): Promise<{event: IcsEvent; name: string} | null> {
+async function loadCompetitionEvent(
+	req: any,
+	id: string
+): Promise<{event: IcsEvent; name: string; competitorLimit?: number} | null> {
 	if (isZktCompetitionId(id)) {
 		return loadFederationEvent(req, id);
 	}
@@ -157,6 +160,7 @@ async function loadCompetitionEvent(req: any, id: string): Promise<{event: IcsEv
 
 	return {
 		name: info.name || info.id,
+		competitorLimit: info.competitor_limit || undefined,
 		event: {
 			uid: `wca-competition-${info.id}@zktimer.app`,
 			summary: info.name || info.id,
@@ -174,7 +178,10 @@ async function loadCompetitionEvent(req: any, id: string): Promise<{event: IcsEv
 	};
 }
 
-type CalendarLoader = (req: any, id: string) => Promise<{event: IcsEvent; name: string} | null>;
+type CalendarLoader = (
+	req: any,
+	id: string
+) => Promise<{event: IcsEvent; name: string; competitorLimit?: number} | null>;
 
 function register(path: string, loader: CalendarLoader) {
 	global.app.get(`${path}.ics`, async (req, res) => {
@@ -196,7 +203,8 @@ function register(path: string, loader: CalendarLoader) {
 		}
 	});
 
-	// Plain event fields for the native calendar plugin. The plugin writes into the
+	// Plain event fields for the native calendar plugin and for the account gate a
+	// signed-out visitor sees on a competition page. The plugin writes into the
 	// phone's own calendar, so it needs the values, not a file: dates stay as a
 	// plain calendar day because each platform anchors an all-day event
 	// differently, and only the platform knows which anchor its calendar wants.
@@ -236,6 +244,7 @@ function register(path: string, loader: CalendarLoader) {
 				notes: event.description || '',
 				url: event.url || '',
 				cancelled: Boolean(event.cancelled),
+				competitorLimit: loaded.competitorLimit,
 			});
 		} catch (e) {
 			logger.warn('Calendar meta failed', {path, id, error: e?.message});

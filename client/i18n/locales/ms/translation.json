@@ -3239,6 +3239,14 @@
     "device_multiple": "Lebih daripada satu peranti",
     "device_unknown": "Tidak diketahui",
     "sources_title": "Dari mana anda tahu tentang kami",
+    "visitors_title": "Pelawat tanpa akaun",
+    "visitors_note": "Peranti yang menggunakan aplikasi tanpa akaun. Setiap peranti dikira sekali.",
+    "visitors_devices": "Peranti",
+    "visitors_solved": "Sekurang-kurangnya {{n}} solve",
+    "visitors_returned": "Kembali pada hari lain",
+    "visitors_signup": "Membuka skrin pendaftaran",
+    "visitors_joined": "Beralih ke akaun",
+    "visitors_pages": "Halaman yang dibuka",
     "categories": {
       "timer": "Timer",
       "trainer": "Trainer formula",
@@ -4957,7 +4965,7 @@
     "section_2_item_8": "Menyediakan profil awam, ranking dan ciri komuniti (bilik, Online Battle, rakan, mesej).",
     "section_2_item_9": "Menghantar e-mel dan pemberitahuan tolak (push notifications).",
     "section_2_item_10": "Mengurus keahlian Pro dan pembelian dalam aplikasi.",
-    "section_2_item_11": "Menyimpan ID rawak pada peranti anda untuk mengira bilangan orang yang menggunakan aplikasi. ID ini tidak mengandungi sebarang maklumat tentang anda; ia dihantar ke pelayan kami sekali pada setiap hari anda menggunakan aplikasi, dan jika anda log masuk, rekod hari itu dipautkan ke akaun anda. Rekod dipadamkan selepas 400 hari dan tidak dikongsi dengan pihak ketiga.",
+    "section_2_item_11": "Menyimpan ID rawak pada peranti anda untuk mengira bilangan orang yang menggunakan aplikasi dan cara ia digunakan tanpa akaun. ID ini tidak mengandungi sebarang maklumat tentang anda dan dihantar ke pelayan kami pada hari anda menggunakan aplikasi. Jika anda tidak log masuk, bilangan solve pada hari itu, bahagian yang dibuka (contohnya pemasa atau trainer) dan sama ada anda membuka skrin pendaftaran turut dihantar. Jika anda log masuk, rekod hari itu dipautkan ke akaun anda. Rekod dipadamkan selepas 400 hari dan tidak dikongsi dengan pihak ketiga.",
     "section_3_title": "3. Data Peribadi yang Diproses",
     "section_3_text": "Kategori data berikut mungkin dikumpulkan melalui Platform:",
     "section_3_item_1": "<strong>Data Identiti dan Profil:</strong> Nama pertama dan nama keluarga, nama pengguna; jika anda memilih untuk menambahkannya, gambar profil, gambar muka depan, latar belakang timer, bio dan pautan media sosial.",
@@ -6910,7 +6918,8 @@
     "rooms": "Bilik digunakan untuk menyelesaikan scramble yang sama bersama rakan anda. Masa terpapar pada skrin semua orang, sebab itu ciri ini memerlukan identiti akaun.",
     "trainer": "Trainer menyimpan catatan masa dan kadar kejayaan berasingan bagi setiap formula, jadi kes yang anda lemah akan dipaparkan di atas. Kemajuan tersebut memerlukan akaun untuk disimpan.",
     "trainer_sets": "Set anda disimpan ke akaun anda, jadi anda melihat set yang sama pada setiap peranti. Log masuk untuk membina dan menyimpan set.",
-    "competition_detail": "Halaman pertandingan menunjukkan jadual, kumpulan, tugasan dan keputusan langsung. Dengan memautkan akaun WCA anda, kumpulan dan tugasan anda sendiri turut dipaparkan di sini."
+    "competition_detail": "Lihat kumpulan, tugasan dan keputusan anda, dan terima pemberitahuan apabila pusingan tamat.",
+    "competitor_limit": "Had peserta: {{limit}}"
   },
   "colors": {
     "nxn": "Kiub (2x2 - 7x7)",
@@ -7021,7 +7030,9 @@
     "trainer_title": "Trainer",
     "trainer": "Latih formula OLL dan PLL kes demi kes, tanpa perlu akaun.",
     "app_title": "ZKT Timer juga ada di telefon",
-    "app": "Aplikasi iPhone dan Android boleh digunakan tanpa sambungan internet."
+    "app": "Aplikasi iPhone dan Android boleh digunakan tanpa sambungan internet.",
+    "returning_title": "Selamat kembali",
+    "returning": "Anda mempunyai {{count}} solve pada peranti ini dan tiada salinan di tempat lain. Cipta akaun dan ia turut disandarkan ke pelayan kami."
   },
   "admin_competition_gift": {
     "title": "Hadiah pertandingan",

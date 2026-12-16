@@ -3309,6 +3309,14 @@
     "device_multiple": "Mais de um dispositivo",
     "device_unknown": "Desconhecido",
     "sources_title": "Onde nos conheceu",
+    "visitors_title": "Visitantes sem conta",
+    "visitors_note": "Aparelhos que usam o app sem conta. Cada aparelho conta uma vez.",
+    "visitors_devices": "Aparelhos",
+    "visitors_solved": "Pelo menos {{n}} resoluções",
+    "visitors_returned": "Voltaram em outro dia",
+    "visitors_signup": "Abriram a tela de cadastro",
+    "visitors_joined": "Passaram a ter conta",
+    "visitors_pages": "Páginas abertas",
     "categories": {
       "timer": "Timer",
       "trainer": "Treinador de algoritmos",
@@ -5029,7 +5037,7 @@
     "section_2_item_8": "Fornecimento de perfis públicos, rankings e recursos da comunidade (salas, Online Battle, amigos, mensagens).",
     "section_2_item_9": "Envio de e-mails e notificações push.",
     "section_2_item_10": "Gerenciamento da assinatura Pro e de compras no app.",
-    "section_2_item_11": "Manter um identificador aleatório no seu dispositivo para contar quantas pessoas usam o app. Esse identificador não traz nenhuma informação sobre você; ele é enviado ao nosso servidor uma vez em cada dia em que você usa o app e, se você estiver conectado, o registro desse dia é vinculado à sua conta. Os registros são excluídos após 400 dias e não são compartilhados com terceiros.",
+    "section_2_item_11": "Manter um identificador aleatório no seu dispositivo para contar quantas pessoas usam o app e como ele é usado sem conta. Esse identificador não traz nenhuma informação sobre você e é enviado ao nosso servidor nos dias em que você usa o app. Se você não estiver conectado, também são enviados o número de resoluções do dia, as seções abertas (como o timer ou o trainer) e se você abriu a tela de cadastro. Se estiver conectado, o registro desse dia é vinculado à sua conta. Os registros são excluídos após 400 dias e não são compartilhados com terceiros.",
     "section_3_title": "3. Dados pessoais processados",
     "section_3_text": "As seguintes categorias de dados podem ser coletadas por meio da Plataforma:",
     "section_3_item_1": "<strong>Dados de identidade e perfil:</strong> nome, sobrenome, nome de usuário; se você optar por adicionar: foto de perfil, imagem de capa, plano de fundo do timer, biografia e links de redes sociais.",
@@ -6988,7 +6996,8 @@
     "rooms": "As salas servem para resolver o mesmo embaralhamento com seus amigos. Os tempos aparecem na tela de todo mundo, por isso é preciso ter uma conta.",
     "trainer": "O treinador registra tempos e taxas de acerto separados para cada algoritmo, destacando os casos em que você precisa melhorar. Esse progresso precisa de uma conta para ficar salvo.",
     "trainer_sets": "Seus conjuntos ficam salvos na sua conta para você ver os mesmos em qualquer aparelho. Entre para criar e salvar conjuntos.",
-    "competition_detail": "A página da competição mostra o cronograma, grupos, funções e resultados ao vivo. Com a sua conta da WCA vinculada, seus grupos e tarefas também aparecem aqui."
+    "competition_detail": "Veja seu grupo, suas tarefas e seus resultados e receba um aviso quando a rodada terminar.",
+    "competitor_limit": "Vagas: {{limit}}"
   },
   "colors": {
     "nxn": "Cubo (2x2 - 7x7)",
@@ -7101,7 +7110,9 @@
     "trainer_title": "Treinador",
     "trainer": "Pratique algoritmos de OLL e PLL caso a caso, sem precisar de conta.",
     "app_title": "O ZKT Timer também está no celular",
-    "app": "O app para iPhone e Android funciona sem conexão com a internet."
+    "app": "O app para iPhone e Android funciona sem conexão com a internet.",
+    "returning_title": "Bem-vindo de volta",
+    "returning": "Você tem {{count}} resoluções neste aparelho e nenhuma cópia em outro lugar. Com uma conta, elas também ficam salvas no nosso servidor."
   },
   "admin_competition_gift": {
     "title": "Presente de competição",

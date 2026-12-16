@@ -2029,6 +2029,11 @@ model DailyVisitor {
   // stretch of the previous one. timestamptz: raw SQL compares it with JS dates, which
   // must not depend on the database session's time zone.
   first_at   DateTime     @default(now()) @db.Timestamptz(3)
+  // What the device did that day without an account (shared/visitor_usage.ts). Empty pages
+  // and no sign-up screen = a member's day, or a client older than 2026-12-16.
+  solves     Int          @default(0)
+  pages      String[]     @default([])
+  opened_signup Boolean   @default(false)
   user       UserAccount? @relation("daily_visitor_user", fields: [user_id], references: [id], onDelete: SetNull)
 
   @@id([day, visitor_id])

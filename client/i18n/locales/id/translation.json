@@ -3239,6 +3239,14 @@
     "device_multiple": "Lebih dari satu perangkat",
     "device_unknown": "Tidak diketahui",
     "sources_title": "Dari mana kamu tahu tentang kami",
+    "visitors_title": "Pengunjung tanpa akun",
+    "visitors_note": "Perangkat yang memakai aplikasi tanpa akun. Setiap perangkat dihitung sekali.",
+    "visitors_devices": "Perangkat",
+    "visitors_solved": "Minimal {{n}} solve",
+    "visitors_returned": "Kembali di hari lain",
+    "visitors_signup": "Membuka layar pendaftaran",
+    "visitors_joined": "Beralih ke akun",
+    "visitors_pages": "Halaman yang dibuka",
     "categories": {
       "timer": "Timer",
       "trainer": "Trainer rumus",
@@ -4957,7 +4965,7 @@
     "section_2_item_8": "Menyediakan profil publik, peringkat, dan fitur komunitas (room, Online Battle, teman, perpesanan).",
     "section_2_item_9": "Mengirim email dan notifikasi push.",
     "section_2_item_10": "Mengelola langganan Pro dan pembelian dalam aplikasi.",
-    "section_2_item_11": "Menyimpan ID acak di perangkatmu untuk menghitung berapa banyak orang yang memakai aplikasi. ID ini tidak berisi informasi apa pun tentang kamu; ID dikirim ke server kami sekali pada setiap hari kamu memakai aplikasi, dan jika kamu sedang masuk, catatan hari itu terhubung ke akunmu. Catatan akan dihapus setelah 400 hari dan tidak dibagikan kepada pihak ketiga.",
+    "section_2_item_11": "Menyimpan ID acak di perangkatmu untuk menghitung berapa banyak orang yang memakai aplikasi dan bagaimana aplikasi dipakai tanpa akun. ID ini tidak berisi informasi apa pun tentang kamu dan dikirim ke server kami pada hari kamu memakai aplikasi. Jika kamu tidak masuk, jumlah solve hari itu, bagian yang dibuka (misalnya timer atau trainer), dan apakah kamu membuka layar pendaftaran juga ikut dikirim. Jika kamu sedang masuk, catatan hari itu terhubung ke akunmu. Catatan akan dihapus setelah 400 hari dan tidak dibagikan kepada pihak ketiga.",
     "section_3_title": "3. Data Pribadi yang Diproses",
     "section_3_text": "Kategori data berikut dapat dikumpulkan melalui Platform:",
     "section_3_item_1": "<strong>Data Identitas dan Profil:</strong> Nama depan dan belakang, username; jika kamu memilih untuk menambahkannya: foto profil, gambar sampul, latar belakang timer, bio, dan tautan media sosial.",
@@ -6910,7 +6918,8 @@
     "rooms": "Ruang digunakan untuk bermain dengan scramble yang sama bareng teman. Waktu tampil di layar semua orang, itulah mengapa fitur ini membutuhkan akun.",
     "trainer": "Trainer mencatat waktu dan tingkat keberhasilan terpisah untuk setiap rumus, jadi kasus yang belum kamu kuasai akan diprioritaskan. Progres ini membutuhkan akun.",
     "trainer_sets": "Set rumusmu disimpan ke akun, jadi kamu bisa melihat set yang sama di setiap perangkat. Masuk untuk membuat dan menyimpan set.",
-    "competition_detail": "Halaman kompetisi menampilkan jadwal, grup, tugas, dan hasil live. Dengan akun WCA tertaut, grup dan tugasmu juga akan muncul di sini."
+    "competition_detail": "Lihat grup, tugas, dan hasilmu, lalu dapatkan notifikasi saat babak selesai.",
+    "competitor_limit": "Batas peserta: {{limit}}"
   },
   "colors": {
     "nxn": "Kubus (2x2 - 7x7)",
@@ -7021,7 +7030,9 @@
     "trainer_title": "Trainer",
     "trainer": "Latih rumus OLL dan PLL tiap kasus, tanpa perlu akun.",
     "app_title": "ZKT Timer juga ada di HP",
-    "app": "Aplikasi iPhone dan Android bisa dipakai tanpa koneksi internet."
+    "app": "Aplikasi iPhone dan Android bisa dipakai tanpa koneksi internet.",
+    "returning_title": "Selamat datang kembali",
+    "returning": "Ada {{count}} solve di perangkat ini dan tidak ada salinannya di tempat lain. Buat akun agar dicadangkan juga ke server kami."
   },
   "admin_competition_gift": {
     "title": "Hadiah kompetisi",

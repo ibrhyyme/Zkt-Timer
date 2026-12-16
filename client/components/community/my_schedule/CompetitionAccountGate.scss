@@ -1,0 +1,78 @@
+@import '../../../styles/config';
+
+.#{$namespace}-competition-account-gate {
+	display: flex;
+	justify-content: center;
+	padding: $zt-space-5 $zt-space-4;
+	border: 1px solid $zt-card-border;
+	border-radius: $zt-radius-md;
+	background: $zt-card-bg;
+
+	&__card {
+		width: 100%;
+		max-width: 360px;
+		text-align: center;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 22px;
+		font-weight: 700;
+		line-height: 1.25;
+		color: rgb(var(--text-color));
+		overflow-wrap: anywhere;
+	}
+
+	&__facts {
+		margin: $zt-space-1 0 0;
+		font-size: 14px;
+		color: $zt-text-muted;
+	}
+
+	&__description {
+		margin: $zt-space-4 0 0;
+		font-size: 15px;
+		line-height: 1.5;
+		color: rgb(var(--text-color));
+	}
+
+	&__providers {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-3;
+		margin-top: $zt-space-5;
+	}
+
+	&__links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: $zt-space-2 $zt-space-5;
+		margin-top: $zt-space-4;
+		font-size: 14px;
+
+		a {
+			color: $zt-text-muted;
+			text-decoration: underline;
+			text-underline-offset: 3px;
+			border-radius: $zt-radius-sm;
+			@include zt-focus-ring;
+
+			&:hover {
+				color: rgb(var(--text-color));
+			}
+		}
+	}
+
+	// The ZKT mark carries its name around the cube; at the auth scene's 24px neither reads.
+	.#{$namespace}-zkt-auth__zkt-logo-img {
+		width: 40px;
+		height: 40px;
+	}
+}
+
+// The first-use menu hint floats at mid-screen on a phone, right over the sign-up
+// buttons, and stays until the menu is opened. Here the buttons come first.
+body:has(.#{$namespace}-competition-account-gate) .#{$namespace}-edge-drawer__notch-tooltip {
+	display: none;
+}

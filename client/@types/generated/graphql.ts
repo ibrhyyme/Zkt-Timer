@@ -159,6 +159,7 @@ export type AdminAnalytics = {
   devices?: Maybe<Array<Maybe<AdminDeviceCount>>>;
   features?: Maybe<Array<Maybe<AdminFeatureUsageRow>>>;
   retention?: Maybe<Array<Maybe<AdminRetentionRow>>>;
+  visitors?: Maybe<Array<Maybe<AdminVisitorStats>>>;
 };
 
 export type AdminAuditEntry = {
@@ -431,6 +432,25 @@ export enum AdminUserSortField {
 export type AdminUserSortInput = {
   direction?: InputMaybe<AdminUserSortDirection>;
   field?: InputMaybe<AdminUserSortField>;
+};
+
+export type AdminVisitorPage = {
+  __typename?: 'AdminVisitorPage';
+  category?: Maybe<Scalars['String']>;
+  count?: Maybe<Scalars['Int']>;
+};
+
+export type AdminVisitorStats = {
+  __typename?: 'AdminVisitorStats';
+  days?: Maybe<Scalars['Int']>;
+  devices?: Maybe<Scalars['Int']>;
+  joined?: Maybe<Scalars['Int']>;
+  opened_signup?: Maybe<Scalars['Int']>;
+  pages?: Maybe<Array<Maybe<AdminVisitorPage>>>;
+  returned?: Maybe<Scalars['Int']>;
+  solved_1?: Maybe<Scalars['Int']>;
+  solved_5?: Maybe<Scalars['Int']>;
+  solved_20?: Maybe<Scalars['Int']>;
 };
 
 export type AlgSet = {

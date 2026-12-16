@@ -3257,6 +3257,14 @@
     "device_multiple": "Birden fazla cihaz",
     "device_unknown": "Bilinmiyor",
     "sources_title": "Bizi nereden duydun",
+    "visitors_title": "Hesapsız ziyaretçiler",
+    "visitors_note": "Uygulamayı hesap açmadan kullanan cihazlar. Her cihaz bir kez sayılır.",
+    "visitors_devices": "Gelen cihaz",
+    "visitors_solved": "En az {{n}} çözüm yapan",
+    "visitors_returned": "Başka bir gün yine gelen",
+    "visitors_signup": "Kayıt ekranını açan",
+    "visitors_joined": "Hesaba geçen",
+    "visitors_pages": "Açtıkları sayfalar",
     "categories": {
       "timer": "Zamanlayıcı",
       "trainer": "Algoritma eğitimi",
@@ -4972,7 +4980,7 @@
     "section_2_item_8": "Herkese açık profil, sıralama ve topluluk özelliklerinin (odalar, Online Battle, arkadaşlar, mesajlaşma) sunulması.",
     "section_2_item_9": "E-posta ve anlık bildirimlerin gönderilmesi.",
     "section_2_item_10": "Pro üyeliğin ve uygulama içi satın alımların yönetilmesi.",
-    "section_2_item_11": "Uygulamayı kaç kişinin kullandığını saymak için cihazınızda rastgele bir kimlik tutulması. Bu kimlik sizinle ilgili bir bilgi taşımaz; uygulamayı kullandığınız her gün bir kez sunucumuza gönderilir ve giriş yapmışsanız o günün kaydı hesabınızla ilişkilendirilir. Kayıtlar 400 gün sonra silinir ve üçüncü taraflarla paylaşılmaz.",
+    "section_2_item_11": "Uygulamayı kaç kişinin kullandığını ve hesap açmadan nasıl kullanıldığını saymak için cihazınızda rastgele bir kimlik tutulması. Bu kimlik sizinle ilgili bir bilgi taşımaz ve uygulamayı kullandığınız günlerde sunucumuza gönderilir. Giriş yapmadıysanız o gün kaç çözüm yaptığınız, hangi bölümleri (örneğin zamanlayıcı ya da trainer) ve kayıt ekranını açıp açmadığınız da gönderilir. Giriş yapmışsanız o günün kaydı hesabınızla ilişkilendirilir. Kayıtlar 400 gün sonra silinir ve üçüncü taraflarla paylaşılmaz.",
     "section_3_title": "3. İşlenen Kişisel Verileriniz",
     "section_3_text": "Platform üzerinden aşağıdaki kategorilerde verileriniz toplanabilir:",
     "section_3_item_1": "<strong>Kimlik ve Profil Bilgileri:</strong> Ad, soyad, kullanıcı adı; eklemeyi seçerseniz profil fotoğrafı, kapak görseli, zamanlayıcı arka planı, biyografi ve sosyal medya bağlantıları.",
@@ -6927,7 +6935,8 @@
     "rooms": "Odalar arkadaşlarınla aynı karıştırmayı çözmek içindir. Süreler herkesin ekranında görünür, bu yüzden bir kimliğe ihtiyaç var.",
     "trainer": "Trainer her algoritma için ayrı süre ve başarı oranı tutar, zayıf kaldığın vakaları öne çıkarır. Bu ilerlemenin bir yere kaydedilmesi için hesap gerekiyor.",
     "trainer_sets": "Setlerin hesabına kaydedilir, her cihazda aynı setleri görürsün. Set kurmak ve kaydetmek için giriş yap.",
-    "competition_detail": "Yarışma detayında program, gruplar, atamalar ve canlı sonuçlar yer alır. WCA hesabını bağladığında kendi gruplarını ve görevlerini de burada görürsün."
+    "competition_detail": "Grubunu, görevlerini ve sonuçlarını gör, tur bitince bildirim al.",
+    "competitor_limit": "Kontenjan: {{limit}}"
   },
   "colors": {
     "nxn": "Küp (2x2 - 7x7)",
@@ -7039,7 +7048,9 @@
     "trainer_title": "Trainer",
     "trainer": "OLL ve PLL algoritmalarını vaka vaka çalışabilirsin, hesap gerekmiyor.",
     "app_title": "ZKT Timer telefonda da var",
-    "app": "iPhone ve Android uygulaması internet olmadan da çalışır."
+    "app": "iPhone ve Android uygulaması internet olmadan da çalışır.",
+    "returning_title": "Tekrar hoş geldin",
+    "returning": "Bu cihazda {{count}} çözümün var ve başka yerde kopyası yok. Hesap açarsan sunucuya da yedeklenir."
   },
   "admin_competition_gift": {
     "title": "Yarışma hediyesi",

@@ -3274,6 +3274,14 @@
     "device_multiple": "Több eszköz",
     "device_unknown": "Ismeretlen",
     "sources_title": "Honnan hallottál rólunk",
+    "visitors_title": "Fiók nélküli látogatók",
+    "visitors_note": "Eszközök, amelyeken fiók nélkül használják az alkalmazást. Minden eszköz egyszer számít.",
+    "visitors_devices": "Eszközök",
+    "visitors_solved": "Legalább {{n}} kirakás",
+    "visitors_returned": "Másik napon visszatért",
+    "visitors_signup": "Megnyitotta a regisztrációt",
+    "visitors_joined": "Fiókra váltott",
+    "visitors_pages": "Megnyitott oldalak",
     "categories": {
       "timer": "Időmérő",
       "trainer": "Algoritmusgyakorló",
@@ -4993,7 +5001,7 @@
     "section_2_item_8": "Nyilvános profilok, ranglisták és közösségi funkciók (szobák, Online Battle, barátok, üzenetküldés) biztosítása.",
     "section_2_item_9": "E-mailek és push értesítések küldése.",
     "section_2_item_10": "Pro tagság és alkalmazáson belüli vásárlások kezelése.",
-    "section_2_item_11": "Egy véletlenszerű azonosító tárolása az eszközödön, hogy megszámoljuk, hányan használják az alkalmazást. Az azonosító semmilyen információt nem hordoz rólad; minden olyan napon, amikor használod az alkalmazást, egyszer elküldjük a szerverünkre, és ha be vagy jelentkezve, az aznapi rekord a fiókodhoz kapcsolódik. A rekordok 400 nap után törlődnek, és harmadik féllel nem kerülnek megosztásra.",
+    "section_2_item_11": "Egy véletlenszerű azonosító tárolása az eszközödön, hogy megszámoljuk, hányan használják az alkalmazást, és hogyan használják fiók nélkül. Az azonosító semmilyen információt nem hordoz rólad, és azokon a napokon küldjük el a szerverünkre, amikor használod az alkalmazást. Ha nem vagy bejelentkezve, az aznapi kirakásaid száma, a megnyitott részek (például az időmérő vagy a tréner) és az is elküldésre kerül, hogy megnyitottad-e a regisztrációt. Ha be vagy jelentkezve, az aznapi rekord a fiókodhoz kapcsolódik. A rekordok 400 nap után törlődnek, és harmadik féllel nem kerülnek megosztásra.",
     "section_3_title": "3. Kezelt személyes adatok",
     "section_3_text": "A Platformon keresztül a következő adatkategóriák gyűjthetők:",
     "section_3_item_1": "<strong>Azonosító és profiladatok:</strong> Keresztnév, vezetéknév, felhasználónév; ha megadod: profilkép, borítókép, időmérő-háttérkép, bemutatkozás és közösségimédia-linkek.",
@@ -6949,7 +6957,8 @@
     "rooms": "A szobákban ugyanazt a keverést rakhatod ki a barátaiddal. Az idők mindenki kijelzőjén megjelennek, ezért azonosítóra van szükség.",
     "trainer": "A gyakorló külön méri az időket és a sikerrátát minden algoritmusnál, így a gyengébb esetek előre kerülnek. A haladás mentéséhez fiók szükséges.",
     "trainer_sets": "A készleteid a fiókodba mentődnek, így minden eszközön ugyanazokat látod. Jelentkezz be a készletek összeállításához és mentéséhez.",
-    "competition_detail": "A versenyoldal az időbeosztást, csoportokat, beosztásokat és élő eredményeket mutatja. WCA-fiókod összekapcsolásával a saját csoportjaid és feladataid is megjelennek."
+    "competition_detail": "Nézd meg a csoportodat, a feladataidat és az eredményeidet, és kapj értesítést, amikor véget ér egy kör.",
+    "competitor_limit": "Létszámkorlát: {{limit}}"
   },
   "colors": {
     "nxn": "Kocka (2x2 - 7x7)",
@@ -7061,7 +7070,9 @@
     "trainer_title": "Trainer",
     "trainer": "Gyakorold az OLL és PLL algoritmusokat esetenként, fiók nélkül is.",
     "app_title": "A ZKT Timer mobilon is elérhető",
-    "app": "Az iPhone és Android app internetkapcsolat nélkül is működik."
+    "app": "Az iPhone és Android app internetkapcsolat nélkül is működik.",
+    "returning_title": "Üdv újra",
+    "returning": "{{count}} kirakásod van ezen az eszközön, és máshol nincs róluk másolat. Ha fiókot hozol létre, a szerverünkre is mentjük őket."
   },
   "admin_competition_gift": {
     "title": "Versenyajándék",

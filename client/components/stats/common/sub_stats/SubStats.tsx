@@ -96,7 +96,7 @@ export default function SubStats(props: Props) {
 				center
 				icon={<Calculator weight="bold" />}
 				title={t('stats_page.avg_solves_per_session')}
-				value={String(avgSolvesPerSession)}
+				value={avgSolvesPerSession}
 				color={NEUTRAL}
 			/>
 			<NumberBlock

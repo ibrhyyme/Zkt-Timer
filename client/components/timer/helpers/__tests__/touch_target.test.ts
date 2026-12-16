@@ -109,6 +109,21 @@ describe('classifyTouchTarget', () => {
 		expect(label.blocked).toBe(true);
 	});
 
+	it('blocks the strip above the phone timer: its link, text and padding', () => {
+		const strip = ['zt-timer', 'zt-timer__mobile-layout', 'zt-timer__mobile-banner', 'zt-anon-banner zt-app-banner'];
+
+		expect(classifyTouchTarget(chain(...strip, 'a:zt-anon-banner__cta')).blocked).toBe(true);
+		expect(classifyTouchTarget(chain(...strip, 'span:zt-anon-banner__text')).blocked).toBe(true);
+		expect(classifyTouchTarget(chain(...strip)).blocked).toBe(true);
+	});
+
+	it('blocks a link anywhere in the timer, so its click survives', () => {
+		const info = classifyTouchTarget(chain(...desktopMain, 'a:', 'span:'));
+
+		expect(info.blocked).toBe(true);
+		expect(info.onStartSurface).toBe(false);
+	});
+
 	it('reports elements outside the timer as outside', () => {
 		const info = classifyTouchTarget(chain('zt-header-nav', 'zt-header-nav__link'));
 

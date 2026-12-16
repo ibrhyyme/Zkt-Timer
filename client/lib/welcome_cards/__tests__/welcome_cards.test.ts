@@ -2,9 +2,10 @@
 
 import fs from 'fs';
 import path from 'path';
-import { WELCOME_CARDS, parseWelcomeCardsSeen, pickWelcomeCard } from '../welcome_cards';
+import { WELCOME_CARDS, isReturningVisitor, parseWelcomeCardsSeen, pickWelcomeCard } from '../welcome_cards';
 
-const web = { native: false, appStripShown: false };
+const web = { native: false, appStripShown: false, returning: false };
+const back = { ...web, returning: true };
 const pick = (count: number, seen: string[] = [], ctx = web) => pickWelcomeCard(WELCOME_CARDS, count, seen, ctx)?.id ?? null;
 
 describe('pickWelcomeCard', () => {
@@ -32,13 +33,36 @@ describe('pickWelcomeCard', () => {
 	});
 
 	it('never shows the app card inside the app', () => {
-		const native = { native: true, appStripShown: false };
+		const native = { native: true, appStripShown: false, returning: false };
 		expect(pick(20, [], native)).toBe('trainer');
 		expect(pick(20, ['trainer'], native)).toBeNull();
 	});
 
 	it('leaves the app to the Play strip when that strip is up', () => {
-		expect(pick(20, ['trainer'], { native: false, appStripShown: true })).toBeNull();
+		expect(pick(20, ['trainer'], { native: false, appStripShown: true, returning: false })).toBeNull();
+	});
+});
+
+describe('a visitor who comes back', () => {
+	it('counts hours from the first solve, so a session past midnight is one visit', () => {
+		const first = new Date(2026, 11, 16, 23, 50).getTime();
+		const hour = 60 * 60 * 1000;
+		expect(isReturningVisitor(null, first)).toBe(false);
+		expect(isReturningVisitor(first, first + hour)).toBe(false);
+		expect(isReturningVisitor(first, first + 12 * hour)).toBe(true);
+	});
+
+	it('hears about their solves before any stage, once, and only with enough of them', () => {
+		expect(pick(4, ['saved_here'], back)).toBeNull();
+		expect(pick(21, ['saved_here', 'trainer'], back)).toBe('returning');
+		expect(pick(22, ['saved_here', 'trainer', 'returning'], back)).toBe('app');
+		expect(pick(22, ['app', 'returning'], back)).toBeNull();
+		expect(pick(30, ['app'])).toBeNull();
+	});
+
+	it('sees it in the app and under the Play strip too', () => {
+		expect(pick(9, [], { native: true, appStripShown: false, returning: true })).toBe('returning');
+		expect(pick(9, [], { native: false, appStripShown: true, returning: true })).toBe('returning');
 	});
 });
 
@@ -54,8 +78,9 @@ describe('parseWelcomeCardsSeen', () => {
 describe('registered cards', () => {
 	it('have unique ids and rising solve counts', () => {
 		expect(new Set(WELCOME_CARDS.map((c) => c.id)).size).toBe(WELCOME_CARDS.length);
-		for (let i = 1; i < WELCOME_CARDS.length; i++) {
-			expect(WELCOME_CARDS[i].atSolves).toBeGreaterThan(WELCOME_CARDS[i - 1].atSolves);
+		const stages = WELCOME_CARDS.filter((c) => !c.returning);
+		for (let i = 1; i < stages.length; i++) {
+			expect(stages[i].atSolves).toBeGreaterThan(stages[i - 1].atSolves);
 		}
 	});
 

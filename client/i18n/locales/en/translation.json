@@ -3274,6 +3274,14 @@
     "device_multiple": "More than one device",
     "device_unknown": "Unknown",
     "sources_title": "Where did you hear about us",
+    "visitors_title": "Visitors without an account",
+    "visitors_note": "Devices that use the app without an account. Each device is counted once.",
+    "visitors_devices": "Devices",
+    "visitors_solved": "At least {{n}} solves",
+    "visitors_returned": "Came back on another day",
+    "visitors_signup": "Opened the sign-up screen",
+    "visitors_joined": "Moved to an account",
+    "visitors_pages": "Pages they opened",
     "categories": {
       "timer": "Timer",
       "trainer": "Algorithm trainer",
@@ -4993,7 +5001,7 @@
     "section_2_item_8": "Providing public profiles, rankings and community features (rooms, Online Battle, friends, messaging).",
     "section_2_item_9": "Sending emails and push notifications.",
     "section_2_item_10": "Managing Pro membership and in-app purchases.",
-    "section_2_item_11": "Keeping a random ID on your device to count how many people use the app. The ID carries no information about you; it is sent to our server once on each day you use the app, and if you are signed in, that day's record is linked to your account. The records are deleted after 400 days and are not shared with third parties.",
+    "section_2_item_11": "Keeping a random ID on your device to count how many people use the app and how it is used without an account. The ID carries no information about you and is sent to our server on the days you use the app. If you are not signed in, the number of solves you did that day, the sections you opened (such as the timer or the trainer) and whether you opened the sign-up screen are sent with it. If you are signed in, that day's record is linked to your account. The records are deleted after 400 days and are not shared with third parties.",
     "section_3_title": "3. Personal Data Processed",
     "section_3_text": "The following categories of data may be collected through the Platform:",
     "section_3_item_1": "<strong>Identity and Profile Data:</strong> First and last name, username; if you choose to add them, profile photo, cover image, timer background, bio and social media links.",
@@ -6949,7 +6957,8 @@
     "rooms": "Rooms are for solving the same scramble as your friends. Times show up on everyone else's screen, which is why this one needs an identity.",
     "trainer": "The trainer keeps separate times and success rates for every algorithm, so the cases you are weak on rise to the top. That progress needs an account to live in.",
     "trainer_sets": "Your sets are saved to your account, so you see the same sets on every device. Sign in to build and save sets.",
-    "competition_detail": "A competition page shows the schedule, groups, assignments and live results. With your WCA account linked, your own groups and tasks appear here too."
+    "competition_detail": "See your group, your tasks and your results, and get notified when a round ends.",
+    "competitor_limit": "Competitor limit: {{limit}}"
   },
   "colors": {
     "nxn": "Cube (2x2 - 7x7)",
@@ -7061,7 +7070,9 @@
     "trainer_title": "Trainer",
     "trainer": "Practice OLL and PLL algorithms case by case, no account needed.",
     "app_title": "ZKT Timer is on phones too",
-    "app": "The iPhone and Android app works without an internet connection."
+    "app": "The iPhone and Android app works without an internet connection.",
+    "returning_title": "Welcome back",
+    "returning": "You have {{count}} solves on this device and no copy anywhere else. Create an account and they are backed up to our server too."
   },
   "admin_competition_gift": {
     "title": "Competition gift",

@@ -47,6 +47,13 @@
 		color: rgb(var(--text-color));
 	}
 
+	&__sub-title {
+		margin: $zt-space-4 0 $zt-space-2;
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: rgb(var(--text-color));
+	}
+
 	&__pair {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));

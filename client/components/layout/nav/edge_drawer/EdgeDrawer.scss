@@ -271,6 +271,24 @@ $edge-drawer-cell-h-left: 72px;
 			grid-column: 1 / -1;
 		}
 
+		// "Create account" above the links, signed out only: one low row across the panel, so the
+		// menu still fits a short phone. It takes a row of its own, which turns the odd/even
+		// count of the links under it around.
+		&--account {
+			grid-column: 1 / -1;
+			flex-direction: row;
+			min-height: $zt-control-h-lg;
+			color: rgb(var(--primary-color));
+		}
+
+		&--account ~ &:last-child:nth-child(odd) {
+			grid-column: auto;
+		}
+
+		&--account ~ &:last-child:nth-child(even) {
+			grid-column: 1 / -1;
+		}
+
 		&--active,
 		&--active:active {
 			background: rgb(var(--primary-color));

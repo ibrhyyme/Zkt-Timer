@@ -3274,6 +3274,14 @@
     "device_multiple": "Meerdere apparaten",
     "device_unknown": "Onbekend",
     "sources_title": "Hoe heb je ons gevonden?",
+    "visitors_title": "Bezoekers zonder account",
+    "visitors_note": "Apparaten die de app zonder account gebruiken. Elk apparaat telt één keer.",
+    "visitors_devices": "Apparaten",
+    "visitors_solved": "Minstens {{n}} solves",
+    "visitors_returned": "Kwamen op een andere dag terug",
+    "visitors_signup": "Openden het registratiescherm",
+    "visitors_joined": "Overgestapt op een account",
+    "visitors_pages": "Geopende pagina's",
     "categories": {
       "timer": "Timer",
       "trainer": "Algoritmetrainer",
@@ -4993,7 +5001,7 @@
     "section_2_item_8": "Het aanbieden van openbare profielen, ranglijsten en communityfuncties (kamers, Online Battle, vrienden, berichten).",
     "section_2_item_9": "Het versturen van e-mails en pushmeldingen.",
     "section_2_item_10": "Het beheren van het Pro-lidmaatschap en in-app aankopen.",
-    "section_2_item_11": "Het bewaren van een willekeurige ID op je apparaat om te tellen hoeveel mensen de app gebruiken. De ID bevat geen informatie over jou; hij wordt op elke dag dat je de app gebruikt één keer naar onze server gestuurd, en als je bent ingelogd, wordt het record van die dag aan je account gekoppeld. De gegevens worden na 400 dagen verwijderd en niet gedeeld met derden.",
+    "section_2_item_11": "Het bewaren van een willekeurige ID op je apparaat om te tellen hoeveel mensen de app gebruiken en hoe die zonder account wordt gebruikt. De ID bevat geen informatie over jou en wordt naar onze server gestuurd op de dagen dat je de app gebruikt. Als je niet bent ingelogd, sturen we ook het aantal solves van die dag mee, de onderdelen die je hebt geopend (zoals de timer of de trainer) en of je het registratiescherm hebt geopend. Als je bent ingelogd, wordt het record van die dag aan je account gekoppeld. De gegevens worden na 400 dagen verwijderd en niet gedeeld met derden.",
     "section_3_title": "3. Verwerkte persoonsgegevens",
     "section_3_text": "Via het platform kunnen de volgende categorieën gegevens worden verzameld:",
     "section_3_item_1": "<strong>Identiteits- en profielgegevens:</strong> voor- en achternaam, gebruikersnaam; en als je ervoor kiest om ze toe te voegen: profielfoto, omslagafbeelding, timerachtergrond, bio en links naar sociale media.",
@@ -6949,7 +6957,8 @@
     "rooms": "In rooms los je dezelfde scramble op als je vrienden. Tijden verschijnen direct bij iedereen op het scherm, daarom heb je hiervoor een account nodig.",
     "trainer": "De trainer houdt aparte tijden en succespercentages bij voor elk algoritme, zodat je zwakke gevallen vanzelf bovenaan komen. Voor die voortgang heb je een account nodig.",
     "trainer_sets": "Je sets worden opgeslagen in je account, zodat je op elk apparaat dezelfde sets ziet. Log in om sets te maken en op te slaan.",
-    "competition_detail": "Een wedstrijdpagina toont het schema, de groepen, taken en live uitslagen. Koppel je WCA-account om ook je eigen groepen en taken hier te zien."
+    "competition_detail": "Bekijk je groep, je taken en je resultaten, en krijg een melding als een ronde klaar is.",
+    "competitor_limit": "Deelnemerslimiet: {{limit}}"
   },
   "colors": {
     "nxn": "Kubus (2x2 - 7x7)",
@@ -7061,7 +7070,9 @@
     "trainer_title": "Trainer",
     "trainer": "Oefen OLL- en PLL-algoritmes per geval, zonder account.",
     "app_title": "ZKT Timer is er ook voor je telefoon",
-    "app": "De app voor iPhone en Android werkt ook zonder internetverbinding."
+    "app": "De app voor iPhone en Android werkt ook zonder internetverbinding.",
+    "returning_title": "Welkom terug",
+    "returning": "Je hebt {{count}} solves op dit apparaat en nergens anders een kopie. Met een account staan ze ook als back-up op onze server."
   },
   "admin_competition_gift": {
     "title": "Wedstrijdcadeau",

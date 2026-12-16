@@ -3303,10 +3303,28 @@ type AdminDeviceCount {
   count: Int
 }
 
+type AdminVisitorPage {
+  category: String
+  count: Int
+}
+
+type AdminVisitorStats {
+  days: Int
+  devices: Int
+  solved_1: Int
+  solved_5: Int
+  solved_20: Int
+  returned: Int
+  opened_signup: Int
+  joined: Int
+  pages: [AdminVisitorPage]
+}
+
 type AdminAnalytics {
   retention: [AdminRetentionRow]
   features: [AdminFeatureUsageRow]
   devices: [AdminDeviceCount]
+  visitors: [AdminVisitorStats]
 }
 
 type AdminUserMembership {

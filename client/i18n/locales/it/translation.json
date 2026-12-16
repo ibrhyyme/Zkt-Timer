@@ -3309,6 +3309,14 @@
     "device_multiple": "Più di un dispositivo",
     "device_unknown": "Sconosciuto",
     "sources_title": "Come ci hai conosciuto",
+    "visitors_title": "Visitatori senza account",
+    "visitors_note": "Dispositivi che usano l'app senza account. Ogni dispositivo conta una volta.",
+    "visitors_devices": "Dispositivi",
+    "visitors_solved": "Almeno {{n}} risoluzioni",
+    "visitors_returned": "Tornati un altro giorno",
+    "visitors_signup": "Hanno aperto la registrazione",
+    "visitors_joined": "Passati a un account",
+    "visitors_pages": "Pagine aperte",
     "categories": {
       "timer": "Timer",
       "trainer": "Trainer algoritmi",
@@ -5029,7 +5037,7 @@
     "section_2_item_8": "Fornitura di profili pubblici, classifiche e funzioni della community (stanze, Online Battle, amici, messaggi).",
     "section_2_item_9": "Invio di email e notifiche push.",
     "section_2_item_10": "Gestione dell'abbonamento Pro e degli acquisti in-app.",
-    "section_2_item_11": "Conservazione di un identificativo casuale sul tuo dispositivo per contare quante persone usano l'app. L'identificativo non contiene informazioni su di te; viene inviato al nostro server una volta per ogni giorno in cui usi l'app e, se hai effettuato l'accesso, il registro di quel giorno è collegato al tuo account. I registri vengono eliminati dopo 400 giorni e non sono condivisi con terze parti.",
+    "section_2_item_11": "Conservazione di un identificativo casuale sul tuo dispositivo per contare quante persone usano l'app e come viene usata senza account. L'identificativo non contiene informazioni su di te e viene inviato al nostro server nei giorni in cui usi l'app. Se non hai effettuato l'accesso, vengono inviati anche il numero di risoluzioni di quel giorno, le sezioni aperte (per esempio il timer o il trainer) e se hai aperto la schermata di registrazione. Se hai effettuato l'accesso, il registro di quel giorno è collegato al tuo account. I registri vengono eliminati dopo 400 giorni e non sono condivisi con terze parti.",
     "section_3_title": "3. Dati personali trattati",
     "section_3_text": "Attraverso la Piattaforma possono essere raccolte le seguenti categorie di dati:",
     "section_3_item_1": "<strong>Dati identificativi e del profilo:</strong> nome e cognome, nome utente; se decidi di aggiungerli, foto del profilo, immagine di copertina, sfondo del timer, bio e link ai social media.",
@@ -6988,7 +6996,8 @@
     "rooms": "Le stanze servono per risolvere lo stesso scramble insieme agli amici. I tempi appaiono sugli schermi di tutti, ed è per questo che serve un account.",
     "trainer": "Il trainer registra tempi e percentuali di successo per ciascun algoritmo, così i casi su cui sei più debole finiscono in cima. Per salvare questi progressi serve un account.",
     "trainer_sets": "I tuoi set vengono salvati sul tuo account, così li ritrovi su ogni dispositivo. Accedi per creare e salvare set.",
-    "competition_detail": "La pagina di una gara mostra programma, gruppi, ruoli e risultati in tempo reale. Collegando il tuo account WCA, vedrai anche i tuoi gruppi e compiti."
+    "competition_detail": "Vedi il tuo gruppo, i tuoi compiti e i tuoi risultati, e ricevi una notifica quando finisce un round.",
+    "competitor_limit": "Posti: {{limit}}"
   },
   "colors": {
     "nxn": "Cubo (2x2 - 7x7)",
@@ -7101,7 +7110,9 @@
     "trainer_title": "Trainer",
     "trainer": "Esercitati con gli algoritmi OLL e PLL caso per caso, non serve un account.",
     "app_title": "ZKT Timer c'è anche su smartphone",
-    "app": "L'app per iPhone e Android funziona anche senza connessione internet."
+    "app": "L'app per iPhone e Android funziona anche senza connessione internet.",
+    "returning_title": "Bentornato",
+    "returning": "Hai {{count}} risoluzioni su questo dispositivo e nessuna copia altrove. Con un account vengono salvate anche sul nostro server."
   },
   "admin_competition_gift": {
     "title": "Regalo gara",
