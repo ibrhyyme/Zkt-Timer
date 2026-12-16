@@ -3188,13 +3188,18 @@
     "os": "Sistemi operativi",
     "stack": "Stack",
     "unresolved": "Non mappato al codice sorgente: la segnalazione proviene da una build diversa da quella attualmente attiva.",
+    "steps": "Ultimi passaggi prima dell'errore",
+    "step_page": "Pagina",
+    "step_press": "Clic",
+    "step_request": "Richiesta non riuscita",
+    "step_network": "Connessione",
     "component_stack": "Stack del componente",
     "raw_stack": "Stack minificato",
     "users": "Utenti interessati",
     "member": "Utente",
     "no_users": "Ancora nessun utente registrato.",
     "delete": "Elimina gruppo",
-    "delete_description": "Usalo dopo aver corretto l'errore. Se si ripresenta, verrà creato un nuovo gruppo e riceverai un'altra email."
+    "delete_description": "Usalo dopo aver corretto l'errore. Se si ripresenta, verrà creato un nuovo gruppo."
   },
   "crash_fallback": {
     "title": "Qualcosa è andato storto",
@@ -5024,7 +5029,7 @@
   "privacy": {
     "title": "Informativa sulla privacy e protezione dei dati",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Sviluppatore: İbrahim Yıldız.",
-    "last_update": "Ultimo aggiornamento: 16 dicembre 2026",
+    "last_update": "Ultimo aggiornamento: 17 dicembre 2026",
     "intro_1": "Su ZKT Timer (\"Piattaforma\", \"Noi\"), diamo grande importanza alla sicurezza e alla privacy dei dati personali dei nostri utenti (\"Utente\", \"Tu\"). La presente informativa è stata redatta in conformità con la Legge turca sulla protezione dei dati personali n. 6698 (\"KVKK\") e la relativa normativa per informarti su elaborazione, conservazione e trasferimento dei tuoi dati personali.",
     "intro_2": "Questa informativa ha valore informativo. I tuoi dati personali sono trattati sulle basi giuridiche indicate di seguito; ove sia richiesto il tuo consenso esplicito, questo verrà richiesto separatamente e in modo chiaro.",
     "section_1_title": "1. Titolare del trattamento",
@@ -5053,7 +5058,7 @@
     "section_3_item_7": "<strong>Dati di acquisto:</strong> stato dell'abbonamento Pro e ID transazione. Non riceviamo mai i dati della tua carta di credito; i pagamenti vengono gestiti dall'app store tramite cui effettui l'acquisto.",
     "section_3_item_8": "<strong>Comunicazioni e contenuti della community:</strong> messaggi, chat delle stanze, segnalazioni, richieste di supporto ed eventuali foto e video allegati.",
     "section_3_item_9": "<strong>Autorizzazioni del dispositivo:</strong> Bluetooth (connessione a smart cube e timer; su Android 11 e versioni precedenti, la scansione Bluetooth richiede anche l'autorizzazione alla posizione, ma la tua posizione non viene raccolta), microfono (il segnale del timer Stackmat viene decodificato solo sul tuo dispositivo e non viene registrato; se alleghi un video a una richiesta di supporto, viene inviato anche l'audio), fotocamera (per allegare foto o video a una richiesta di supporto) e calendario (per aggiungere al calendario le gare che preferisci; i tuoi eventi esistenti non vengono letti) vengono richiesti solo all'uso della relativa funzione. L'autorizzazione per le notifiche viene richiesta dopo l'accesso; puoi rifiutarla o disattivarla nelle impostazioni del dispositivo.",
-    "section_3_item_10": "<strong>Segnalazioni di errore:</strong> quando si verifica un errore sul sito web o nell'app, viene inviato al nostro server un report tecnico (il messaggio di errore, il punto del codice in cui si è verificato, browser e sistema operativo, la pagina aperta, la versione dell'app e, se hai effettuato l'accesso, il tuo account). Viene utilizzato esclusivamente per individuare e risolvere gli errori e collegarli alle tue richieste di supporto, non viene condiviso con terzi ed è eliminato se l'errore non si ripresenta per 90 giorni.",
+    "section_3_item_10": "<strong>Segnalazioni di errore:</strong> quando si verifica un errore sul sito web o nell'app, viene inviato al nostro server un report tecnico (il messaggio di errore, il punto del codice in cui si è verificato, browser e sistema operativo, la pagina aperta, la versione dell'app, gli ultimi passaggi prima dell'errore (pagine aperte, quale pulsante o link è stato premuto, richieste non riuscite e interruzioni di connessione) e, se hai effettuato l'accesso, il tuo account). Viene utilizzato esclusivamente per individuare e risolvere gli errori e collegarli alle tue richieste di supporto, non viene condiviso con terzi ed è eliminato se l'errore non si ripresenta per 90 giorni. I passaggi non contengono ciò che scrivi né il contenuto dei tuoi messaggi.",
     "section_4_title": "4. Modalità e basi giuridiche del trattamento dei dati personali",
     "section_4_text": "I tuoi dati personali vengono raccolti automaticamente con strumenti elettronici tramite il nostro sito web, le app mobili o via email. Questi dati vengono trattati sulla base dei seguenti presupposti di legge previsti dall'articolo 5/2 della KVKK:",
     "section_4_item_1": "Espressamente previsto dalla legge,",

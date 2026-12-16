@@ -3156,13 +3156,18 @@
     "os": "Betriebssysteme",
     "stack": "Stack",
     "unresolved": "Nicht auf Quellcode abgebildet: Der Bericht stammt aus einem anderen Build als dem aktuell laufenden.",
+    "steps": "Letzte Schritte vor dem Fehler",
+    "step_page": "Seite",
+    "step_press": "Klick",
+    "step_request": "Fehlgeschlagene Anfrage",
+    "step_network": "Verbindung",
     "component_stack": "Component-Stack",
     "raw_stack": "Minifizierter Stack",
     "users": "Betroffene Mitglieder",
     "member": "Mitglied",
     "no_users": "Noch kein angemeldetes Mitglied.",
     "delete": "Gruppe löschen",
-    "delete_description": "Nutze dies nach einem Fix. Tritt der Fehler wieder auf, wird eine neue Gruppe erstellt und du erhältst erneut eine E-Mail."
+    "delete_description": "Nutze dies nach einem Fix. Tritt der Fehler wieder auf, wird eine neue Gruppe erstellt."
   },
   "crash_fallback": {
     "title": "Etwas ist schiefgelaufen",
@@ -4988,7 +4993,7 @@
   "privacy": {
     "title": "Datenschutzerklärung und Informationspflicht",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Entwickler: İbrahim Yıldız.",
-    "last_update": "Zuletzt aktualisiert: 16. Dezember 2026",
+    "last_update": "Zuletzt aktualisiert: 17. Dezember 2026",
     "intro_1": "Bei ZKT Timer (\"Plattform\", \"Wir\") legen wir großen Wert auf die Sicherheit und den Schutz der personenbezogenen Daten unserer Nutzer (\"Nutzer\", \"Du\"). Dieser Hinweis wurde gemäß dem türkischen Datenschutzgesetz Nr. 6698 (\"KVKK\") und den zugehörigen Rechtsvorschriften erstellt, um über die Verarbeitung, Speicherung und Übermittlung deiner personenbezogenen Daten zu informieren.",
     "intro_2": "Dieser Hinweis dient zur Information. Deine personenbezogenen Daten werden auf den unten genannten Rechtsgrundlagen verarbeitet; wo deine ausdrückliche Einwilligung erforderlich ist, wird diese gesondert und ausdrücklich eingeholt.",
     "section_1_title": "1. Verantwortlicher",
@@ -5017,7 +5022,7 @@
     "section_3_item_7": "<strong>Kaufdaten:</strong> Pro-Abonnementstatus und Transaktions-IDs. Deine Kartendaten erreichen uns nie; Zahlungen werden über den jeweiligen App Store abgewickelt.",
     "section_3_item_8": "<strong>Kommunikations- und Community-Inhalte:</strong> Nachrichten, Raum-Chats, Meldungen, Support-Anfragen sowie die von dir angehängten Fotos und Videos.",
     "section_3_item_9": "<strong>Geräteberechtigungen:</strong> Bluetooth (Verbindung zu Smart Cube und Timer; unter Android 11 und älter erfordert der Bluetooth-Scan zusätzlich die Standortberechtigung, dein Standort wird jedoch nicht erfasst), Mikrofon (das Signal des StackMat-Timers wird nur lokal auf deinem Gerät decodiert und nicht aufgezeichnet; wenn du ein Video an eine Support-Anfrage anhängst, wird auch der Ton übertragen), Kamera (zum Anhängen von Fotos oder Videos an eine Support-Anfrage) und Kalender (zum Eintragen ausgewählter Wettbewerbe in deinen Kalender; bestehende Termine werden nicht gelesen) werden bei Nutzung der jeweiligen Funktion angefordert. Die Benachrichtigungsberechtigung wird nach der Anmeldung angefragt; du kannst sie ablehnen oder in den Geräteeinstellungen deaktivieren.",
-    "section_3_item_10": "<strong>Fehlerberichte:</strong> Wenn auf der Website oder in der App ein Fehler auftritt, wird ein technischer Bericht (die Fehlermeldung und die Codestelle, Browser und Betriebssystem, die geöffnete Seite, die App-Version und, falls du angemeldet bist, dein Account) an unseren eigenen Server gesendet. Er wird ausschließlich zur Fehlersuche und -behebung sowie zum Abgleich mit deinen Supportanfragen verwendet, nicht an Dritte weitergegeben und gelöscht, sobald der Fehler 90 Tage lang nicht mehr aufgetreten ist.",
+    "section_3_item_10": "<strong>Fehlerberichte:</strong> Wenn auf der Website oder in der App ein Fehler auftritt, wird ein technischer Bericht (die Fehlermeldung und die Codestelle, Browser und Betriebssystem, die geöffnete Seite, die App-Version, die letzten Schritte vor dem Fehler (geöffnete Seiten, welcher Button oder Link gedrückt wurde, fehlgeschlagene Anfragen und Verbindungsabbrüche) und, falls du angemeldet bist, dein Account) an unseren eigenen Server gesendet. Er wird ausschließlich zur Fehlersuche und -behebung sowie zum Abgleich mit deinen Supportanfragen verwendet, nicht an Dritte weitergegeben und gelöscht, sobald der Fehler 90 Tage lang nicht mehr aufgetreten ist. Die Schritte enthalten weder deine Eingaben noch den Inhalt deiner Nachrichten.",
     "section_4_title": "4. Methode und Rechtsgrundlage der Datenerhebung",
     "section_4_text": "Deine personenbezogenen Daten werden automatisch auf elektronischem Weg über unsere Website, mobile Apps oder per E-Mail erhoben. Diese Daten werden auf Grundlage der folgenden Rechtsgrundlagen gemäß KVKK Artikel 5/2 verarbeitet:",
     "section_4_item_1": "Ausdrücklich gesetzlich vorgeschrieben,",

@@ -3220,13 +3220,18 @@
     "os": "Operační systémy",
     "stack": "Stack",
     "unresolved": "Nenamapováno na zdrojový kód: hlášení pochází z jiného buildu, než který právě běží.",
+    "steps": "Poslední kroky před chybou",
+    "step_page": "Stránka",
+    "step_press": "Stisk",
+    "step_request": "Neúspěšný požadavek",
+    "step_network": "Připojení",
     "component_stack": "Component stack",
     "raw_stack": "Minifikovaný stack",
     "users": "Zasažení členové",
     "member": "Člen",
     "no_users": "Zatím žádný přihlášený člen.",
     "delete": "Smazat skupinu",
-    "delete_description": "Použij po opravě. Pokud se chyba objeví znovu, založí se nová skupina a přijde ti další e-mail."
+    "delete_description": "Použij po opravě. Pokud se chyba objeví znovu, založí se nová skupina."
   },
   "crash_fallback": {
     "title": "Něco se pokazilo",
@@ -5060,7 +5065,7 @@
   "privacy": {
     "title": "Zásady ochrany osobních údajů a poučení o ochraně dat",
     "app_identity": "Aplikace: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Vývojář: İbrahim Yıldız.",
-    "last_update": "Poslední aktualizace: 16. prosince 2026",
+    "last_update": "Poslední aktualizace: 17. prosince 2026",
     "intro_1": "V ZKT Timer („platforma“, „my“) klademe velký důraz na bezpečnost a soukromí osobních údajů našich uživatelů („uživatel“, „ty“). Toto poučení bylo vypracováno v souladu s tureckým zákonem o ochraně osobních údajů č. 6698 („KVKK“) a souvisejícími právními předpisy, aby tě informovalo o zpracování, uchovávání a předávání tvých osobních údajů.",
     "intro_2": "Toto poučení má informační charakter. Tvé osobní údaje jsou zpracovávány na níže uvedených právních základech; pokud je vyžadován tvůj výslovný souhlas, je vyžádán samostatně a výslovně.",
     "section_1_title": "1. Správce osobních údajů",
@@ -5089,7 +5094,7 @@
     "section_3_item_7": "<strong>Údaje o nákupech:</strong> Stav Pro předplatného a ID transakcí. Údaje o tvé platební kartě k nám nikdy nedorazí; platby zpracovává příslušný obchod s aplikacemi, kde nákup proběhl.",
     "section_3_item_8": "<strong>Komunikace a komunitní obsah:</strong> Zprávy, chaty v místnostech, nahlášení, požadavky na podporu a přiložené fotky a videa.",
     "section_3_item_9": "<strong>Oprávnění zařízení:</strong> Bluetooth (připojení smart kostky a timeru; na Androidu 11 a starším vyžaduje vyhledávání Bluetooth také přístup k poloze, poloha se však neshromažďuje), mikrofon (signál ze Stackmat timeru se dekóduje pouze v zařízení a nenahrává se; pokud k žádosti o podporu přiložíš video, odešle se i se zvukem), fotoaparát (pro přiložení fotky nebo videa k žádosti o podporu) a kalendář (pro přidání vybraných soutěží do kalendáře; tvé stávající události se nečtou) jsou vyžadovány v okamžiku použití dané funkce. Oprávnění k notifikacím se vyžádá po přihlášení; můžeš ho odmítnout nebo kdykoli vypnout v nastavení zařízení.",
-    "section_3_item_10": "<strong>Hlášení o chybách:</strong> Když na webu nebo v aplikaci dojde k chybě, na náš vlastní server se odešle technické hlášení (chybová zpráva a místo v kódu, kde k ní došlo, prohlížeč a operační systém, otevřená stránka, verze aplikace a pokud jsi přihlášený, tak i tvůj účet). Slouží výhradně k nalezení a opravě chyb a k jejich spárování s tvými žádostmi o podporu, nesdílí se se třetími stranami a smaže se, jakmile se chyba neobjeví po dobu 90 dní.",
+    "section_3_item_10": "<strong>Hlášení o chybách:</strong> Když na webu nebo v aplikaci dojde k chybě, na náš vlastní server se odešle technické hlášení (chybová zpráva a místo v kódu, kde k ní došlo, prohlížeč a operační systém, otevřená stránka, verze aplikace, poslední kroky před chybou (otevřené stránky, které tlačítko nebo odkaz bylo stisknuto, neúspěšné požadavky a výpadky připojení) a pokud jsi přihlášený, tak i tvůj účet). Slouží výhradně k nalezení a opravě chyb a k jejich spárování s tvými žádostmi o podporu, nesdílí se se třetími stranami a smaže se, jakmile se chyba neobjeví po dobu 90 dní. Kroky neobsahují nic, co napíšeš, ani obsah tvých zpráv.",
     "section_4_title": "4. Způsob a právní základ shromažďování osobních údajů",
     "section_4_text": "Tvoje osobní údaje shromažďujeme automaticky elektronickou cestou prostřednictvím webu, mobilních aplikací nebo e-mailu. Tyto údaje jsou zpracovávány na základě následujících právních důvodů podle článku 5/2 KVKK:",
     "section_4_item_1": "výslovně stanoveno zákonem,",

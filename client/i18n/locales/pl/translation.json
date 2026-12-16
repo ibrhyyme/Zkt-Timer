@@ -3220,13 +3220,18 @@
     "os": "Systemy operacyjne",
     "stack": "Stos",
     "unresolved": "Brak mapowania do kodu źródłowego: zgłoszenie pochodzi z innej wersji niż aktualnie uruchomiona.",
+    "steps": "Ostatnie kroki przed błędem",
+    "step_page": "Strona",
+    "step_press": "Naciśnięcie",
+    "step_request": "Nieudane żądanie",
+    "step_network": "Połączenie",
     "component_stack": "Stos komponentów",
     "raw_stack": "Zminifikowany stos",
     "users": "Dotknięci użytkownicy",
     "member": "Użytkownik",
     "no_users": "Brak zalogowanych użytkowników.",
     "delete": "Usuń grupę",
-    "delete_description": "Użyj tego po naprawieniu błędu. Jeśli błąd pojawi się ponownie, utworzy nową grupę i otrzymasz kolejny e-mail."
+    "delete_description": "Użyj tego po naprawieniu błędu. Jeśli błąd pojawi się ponownie, utworzy nową grupę."
   },
   "crash_fallback": {
     "title": "Coś poszło nie tak",
@@ -5060,7 +5065,7 @@
   "privacy": {
     "title": "Polityka prywatności i ochrona danych osobowych",
     "app_identity": "Aplikacja: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Twórca: İbrahim Yıldız.",
-    "last_update": "Ostatnia aktualizacja: 16 grudnia 2026",
+    "last_update": "Ostatnia aktualizacja: 17 grudnia 2026",
     "intro_1": "W ZKT Timer („Platforma”, „My”) przywiązujemy ogromną wagę do bezpieczeństwa i prywatności danych osobowych naszych użytkowników („Użytkownik”, „Ty”). Niniejsza informacja została przygotowana zgodnie z turecką ustawą o ochronie danych osobowych nr 6698 („KVKK”) oraz powiązanymi przepisami, aby poinformować Cię o przetwarzaniu, przechowywaniu i przekazywaniu Twoich danych osobowych.",
     "intro_2": "Niniejsza informacja ma charakter wyłącznie informacyjny. Twoje dane osobowe są przetwarzane na podstawach prawnych określonych poniżej; w przypadkach, gdy wymagana jest wyraźna zgoda, prosimy o nią osobno i jednoznacznie.",
     "section_1_title": "1. Administrator danych",
@@ -5089,7 +5094,7 @@
     "section_3_item_7": "<strong>Dane zakupowe:</strong> status subskrypcji Pro i identyfikatory transakcji. Dane Twojej karty nigdy do nas nie trafiają; płatności są przetwarzane przez sklep z aplikacjami, w którym dokonujesz zakupu.",
     "section_3_item_8": "<strong>Treści komunikacji i społeczności:</strong> wiadomości, czaty w pokojach, zgłoszenia naruszeń, prośby o wsparcie oraz załączane do nich zdjęcia i filmy.",
     "section_3_item_9": "<strong>Uprawnienia urządzenia:</strong> Bluetooth (łączenie ze smart cube i timerem; na Androidzie 11 i starszych skanowanie Bluetooth wymaga także uprawnienia do lokalizacji, ale Twoja lokalizacja nie jest zbierana), mikrofon (sygnał timera Stackmat jest dekodowany wyłącznie na Twoim urządzeniu i nie jest nagrywany; jeśli załączysz film do prośby o wsparcie, przesyłany jest także jego dźwięk), aparat (do załączania zdjęć lub filmów do prośby o wsparcie) oraz kalendarz (do dodawania wybranych zawodów do kalendarza; Twoje istniejące wydarzenia nie są odczytywane) są wymagane tylko podczas korzystania z danej funkcji. Uprawnienie do powiadomień jest wymagane po zalogowaniu; możesz je odrzucić lub wyłączyć w ustawieniach urządzenia.",
-    "section_3_item_10": "<strong>Raporty o błędach:</strong> Gdy na stronie lub w aplikacji wystąpi błąd, na nasz własny serwer wysyłany jest raport techniczny (treść błędu, miejsce jego wystąpienia w kodzie, przeglądarka, system operacyjny, otwarta strona, wersja aplikacji oraz, jeśli jesteś zalogowany, Twoje konto). Jest on wykorzystywany wyłącznie do wykrywania i naprawiania błędów oraz powiązania ich z Twoimi zgłoszeniami do pomocy technicznej, nie jest udostępniany podmiotom trzecim i zostaje usunięty, jeśli błąd nie wystąpi przez 90 dni.",
+    "section_3_item_10": "<strong>Raporty o błędach:</strong> Gdy na stronie lub w aplikacji wystąpi błąd, na nasz własny serwer wysyłany jest raport techniczny (treść błędu, miejsce jego wystąpienia w kodzie, przeglądarka, system operacyjny, otwarta strona, wersja aplikacji, ostatnie kroki przed błędem (otwarte strony, który przycisk lub link został naciśnięty, nieudane żądania i utraty połączenia) oraz, jeśli jesteś zalogowany, Twoje konto). Jest on wykorzystywany wyłącznie do wykrywania i naprawiania błędów oraz powiązania ich z Twoimi zgłoszeniami do pomocy technicznej, nie jest udostępniany podmiotom trzecim i zostaje usunięty, jeśli błąd nie wystąpi przez 90 dni. Kroki nie zawierają tego, co wpisujesz, ani treści Twoich wiadomości.",
     "section_4_title": "4. Sposób i podstawa prawna zbierania danych osobowych",
     "section_4_text": "Twoje dane osobowe są zbierane automatycznie drogą elektroniczną za pośrednictwem naszej strony internetowej, aplikacji mobilnych lub poczty e-mail. Dane te są przetwarzane na następujących podstawach prawnych określonych w art. 5 ust. 2 KVKK:",
     "section_4_item_1": "wyraźny przepis prawa,",

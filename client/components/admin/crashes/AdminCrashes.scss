@@ -91,6 +91,12 @@
 			font-family: $zt-font-mono;
 		}
 
+		&--step {
+			width: 100%;
+			font-family: $zt-font-mono;
+			overflow-wrap: anywhere;
+		}
+
 		&--time {
 			white-space: nowrap;
 		}

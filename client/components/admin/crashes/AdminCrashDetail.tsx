@@ -24,6 +24,13 @@ function Counts({title, rows}: {title: string; rows: Array<{key?: string; count?
 	);
 }
 
+/** "-4.2 s", "-3 min": how long before the error. */
+function before(ms: number): string {
+	if (ms < 60_000) return `-${(ms / 1000).toFixed(1)} s`;
+	if (ms < 3_600_000) return `-${Math.round(ms / 60_000)} min`;
+	return `-${Math.round(ms / 3_600_000)} h`;
+}
+
 /** /admin/crashes/:groupId: one error group with its mapped stack and the members it reached. */
 export default function AdminCrashDetail() {
 	const {t} = useTranslation();
@@ -100,6 +107,28 @@ export default function AdminCrashDetail() {
 				<Counts title={t('admin_crashes.browsers')} rows={g.browsers} />
 				<Counts title={t('admin_crashes.os')} rows={g.os} />
 			</div>
+
+			{g.sample_steps?.length > 0 && (
+				<>
+					<h3 className={b('section')}>{t('admin_crashes.steps')}</h3>
+					<div className={b('table-wrap')}>
+						<table className={b('table')}>
+							<tbody>
+								{g.sample_steps.map((step, i) => (
+									<tr key={i} className={b('row')}>
+										<td className={b('cell', {num: true, time: true})}>{before(step.ms_before)}</td>
+										<td className={b('cell')}>{t(`admin_crashes.step_${step.type}`)}</td>
+										<td className={b('cell', {step: true})}>
+											{step.text}
+											{step.times > 1 && ` ×${step.times}`}
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				</>
+			)}
 
 			<h3 className={b('section')}>{t('admin_crashes.stack')}</h3>
 			{!g.resolved_stack && <p className={b('hint')}>{t('admin_crashes.unresolved')}</p>}

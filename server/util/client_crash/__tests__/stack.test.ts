@@ -4,6 +4,7 @@ import {
 	normalizeMessage,
 	parseStack,
 	sanitizeCrashReport,
+	sanitizeSteps,
 	topFrameKey,
 } from '../stack';
 
@@ -67,7 +68,61 @@ describe('sanitizeCrashReport', () => {
 	});
 });
 
+describe('sanitizeSteps', () => {
+	const step = (type: unknown, text: unknown, rest = {}) => ({type, text, ms_before: 10, times: 1, ...rest});
+
+	test('keeps the shapes the client sends', () => {
+		const steps = [
+			step('page', '/user/some%20one'),
+			step('press', 'button zt-solve-info__delete'),
+			step('press', 'button in zt-sessions__actions 2/3'),
+			step('press', 'menuitem'),
+			step('request', 'mutation setSetting 503 offline'),
+			step('request', 'GET /api/version TypeError'),
+			step('network', 'offline'),
+		];
+		expect(sanitizeSteps(steps)).toEqual(steps);
+	});
+
+	test('keeps the newest 15 and bounds text and numbers', () => {
+		const many = Array.from({length: 50}, (_, i) => step('page', `/p${i}`));
+		expect(sanitizeSteps(many)?.map((s) => s.text)).toEqual(many.slice(-15).map((s) => s.text));
+		const [long] = sanitizeSteps([step('page', '/' + 'a'.repeat(5000), {ms_before: -5, times: 1e12})]);
+		expect(long).toEqual({type: 'page', text: '/' + 'a'.repeat(159), ms_before: 0, times: 9999});
+		expect(sanitizeSteps([step('page', '/a', {ms_before: 'x', times: null})])[0]).toMatchObject({ms_before: 0, times: 1});
+	});
+
+	test('drops queries, unknown fields and anything that looks like text', () => {
+		expect(
+			sanitizeSteps([
+				step('page', '/oauth/wca/login?code=secret', {value: 'secret'}),
+				step('request', 'GET /api/yt-thumb?q=secret 500'),
+				step('press', 'button Send hello to Maria'),
+				step('press', 'button zt-chat__send hello'),
+				step('request', 'GraphQL error: Maria is taken'),
+				step('network', 'wifi Home'),
+				step('input', 'secret'),
+				step('page', {a: 1}),
+				null,
+			])
+		).toEqual([step('page', '/oauth/wca/login'), step('request', 'GET /api/yt-thumb 500')]);
+	});
+
+	test('an older client without steps gives null, and the report still stands', () => {
+		expect(sanitizeSteps(undefined)).toBeNull();
+		expect(sanitizeCrashReport({kind: 'error', message: 'boom', steps: 'x'})).toMatchObject({message: 'boom', steps: null});
+	});
+});
+
 describe('grouping', () => {
+	test('the recorder around fetch and pushState never names the group', () => {
+		const resolved = [
+			{fn: 'a', source: 'client/util/crash/breadcrumbs.ts', line: 1, column: 1, name: 'original'},
+			{fn: 'b', source: 'client/lib/klipy.ts', line: 9, column: 4, name: 'search'},
+		];
+		expect(topFrameKey(resolved, [])).toBe('client/lib/klipy.ts:search');
+	});
+
 	test('resolved key skips node_modules and ignores the line', () => {
 		const resolved = [
 			{fn: 'a', source: 'node_modules/react-dom/cjs/x.js', line: 1, column: 1, name: 'x'},

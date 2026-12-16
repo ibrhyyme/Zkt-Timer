@@ -5,6 +5,7 @@ import {
 	ClientCrashCount,
 	ClientCrashGroupDetail,
 	ClientCrashGroupRow,
+	ClientCrashStep,
 	ClientSessionDay,
 } from '../schemas/ClientCrash.schema';
 
@@ -84,6 +85,7 @@ export class ClientCrashResolver {
 			sample_stack: g.sample_stack,
 			resolved_stack: g.resolved_stack,
 			component_stack: g.component_stack,
+			sample_steps: g.sample_steps as unknown as ClientCrashStep[] | null,
 			sample_path: g.sample_path,
 			sample_release: g.sample_release,
 			browsers: toCounts(g.browsers),
@@ -108,7 +110,7 @@ export class ClientCrashResolver {
 		return getPrisma().clientSessionDaily.findMany({orderBy: {day: 'desc'}, take});
 	}
 
-	/** After a fix: the group goes, and comes back as new (with a mail) if the error returns. */
+	/** After a fix: the group goes, and comes back as new if the error returns. */
 	@Authorized([Role.ADMIN])
 	@Mutation(() => Boolean)
 	async adminDeleteClientCrashGroup(@Arg('id') id: string): Promise<boolean> {

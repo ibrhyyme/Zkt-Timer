@@ -60,6 +60,24 @@ export class ClientCrashUserRow {
 	last_seen_at: Date;
 }
 
+/** One thing that happened before the error; never page text, typed text or an address query. */
+@ObjectType()
+export class ClientCrashStep {
+	/** page, press, request or network. */
+	@Field()
+	type: string;
+
+	@Field()
+	text: string;
+
+	/** Milliseconds before the error. */
+	@Field(() => Int)
+	ms_before: number;
+
+	@Field(() => Int)
+	times: number;
+}
+
 @ObjectType()
 export class ClientCrashGroupDetail extends ClientCrashGroupRow {
 	@Field()
@@ -71,6 +89,10 @@ export class ClientCrashGroupDetail extends ClientCrashGroupRow {
 
 	@Field({nullable: true})
 	component_stack?: string;
+
+	/** From the same report as sample_stack; null when its build did not send them. */
+	@Field(() => [ClientCrashStep], {nullable: true})
+	sample_steps?: ClientCrashStep[];
 
 	@Field({nullable: true})
 	sample_path?: string;

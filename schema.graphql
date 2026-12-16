@@ -3002,6 +3002,13 @@ type ClientCrashUserRow {
   last_seen_at: DateTime
 }
 
+type ClientCrashStep {
+  type: String
+  text: String
+  ms_before: Int
+  times: Int
+}
+
 type ClientCrashGroupDetail {
   id: String
   message: String
@@ -3015,6 +3022,7 @@ type ClientCrashGroupDetail {
   sample_stack: String
   resolved_stack: String
   component_stack: String
+  sample_steps: [ClientCrashStep!]
   sample_path: String
   sample_release: String
   browsers: [ClientCrashCount]

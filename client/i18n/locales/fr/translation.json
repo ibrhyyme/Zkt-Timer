@@ -3188,13 +3188,18 @@
     "os": "Systèmes d'exploitation",
     "stack": "Stack",
     "unresolved": "Non relié au code source : le rapport provient d'une version différente de celle actuellement en ligne.",
+    "steps": "Dernières étapes avant l'erreur",
+    "step_page": "Page",
+    "step_press": "Clic",
+    "step_request": "Requête échouée",
+    "step_network": "Connexion",
     "component_stack": "Stack des composants",
     "raw_stack": "Stack minifiée",
     "users": "Membres concernés",
     "member": "Membre",
     "no_users": "Aucun membre connecté pour l'instant.",
     "delete": "Supprimer le groupe",
-    "delete_description": "À utiliser après un correctif. Si l'erreur se reproduit, un nouveau groupe sera créé et tu recevras un nouvel e-mail."
+    "delete_description": "À utiliser après un correctif. Si l'erreur se reproduit, un nouveau groupe sera créé."
   },
   "crash_fallback": {
     "title": "Un problème est survenu",
@@ -5024,7 +5029,7 @@
   "privacy": {
     "title": "Politique de confidentialité et avis sur la protection des données",
     "app_identity": "Application : ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Développeur : İbrahim Yıldız.",
-    "last_update": "Dernière mise à jour : 16 décembre 2026",
+    "last_update": "Dernière mise à jour : 17 décembre 2026",
     "intro_1": "Chez ZKT Timer (« la Plateforme », « Nous »), nous accordons une grande importance à la sécurité et à la confidentialité des données personnelles de nos utilisateurs (« l'Utilisateur », « Tu »). Cet avis a été rédigé conformément à la loi turque n° 6698 sur la protection des données personnelles (« KVKK ») et aux lois associées afin de t'informer sur le traitement, le stockage et le transfert de tes données personnelles.",
     "intro_2": "Cet avis est fourni à titre informatif. Tes données personnelles sont traitées sur les bases légales exposées ci-dessous ; lorsque ton consentement explicite est requis, il t'est demandé séparément et clairement.",
     "section_1_title": "1. Responsable du traitement",
@@ -5053,7 +5058,7 @@
     "section_3_item_7": "<strong>Données d'achat :</strong> statut de l'abonnement Pro et identifiants de transaction. Tes coordonnées bancaires ne nous parviennent jamais : les paiements sont traités directement par le magasin d'applications utilisé lors de l'achat.",
     "section_3_item_8": "<strong>Communications et contenus communautaires :</strong> messages privés, discussions dans les salons, signalements, demandes d'assistance ainsi que les photos et vidéos jointes.",
     "section_3_item_9": "<strong>Autorisations de l'appareil :</strong> Bluetooth (connexion au smart cube et au chrono ; sur Android 11 et versions antérieures, la recherche Bluetooth nécessite aussi l'autorisation de localisation, mais ta position n'est pas collectée), micro (le signal du chronomètre Stackmat est décodé uniquement sur ton appareil et n'est pas enregistré ; si tu ajoutes une vidéo à une demande d'assistance, le son est également transmis), appareil photo (pour joindre une photo ou vidéo à une demande d'assistance) et calendrier (pour ajouter les compétitions de ton choix à ton agenda ; tes événements existants ne sont pas lus) sont demandés lorsque tu utilises la fonctionnalité concernée. L'autorisation d'envoi de notifications est demandée après ta connexion ; tu peux la refuser ou la désactiver dans les réglages de ton appareil.",
-    "section_3_item_10": "<strong>Rapports d'erreur :</strong> en cas d'erreur sur le site ou dans l'application, un rapport technique (message d'erreur et emplacement dans le code, navigateur et système d'exploitation, page ouverte, version de l'application et, si tu es connecté, ton compte) est envoyé sur notre propre serveur. Il sert uniquement à identifier et corriger les erreurs ainsi qu'à traiter tes demandes d'assistance, n'est partagé avec aucun tiers et est supprimé dès que l'erreur n'est plus apparue depuis 90 jours.",
+    "section_3_item_10": "<strong>Rapports d'erreur :</strong> en cas d'erreur sur le site ou dans l'application, un rapport technique (message d'erreur et emplacement dans le code, navigateur et système d'exploitation, page ouverte, version de l'application, dernières étapes avant l'erreur (pages ouvertes, bouton ou lien utilisé, requêtes échouées et pertes de connexion) et, si tu es connecté, ton compte) est envoyé sur notre propre serveur. Il sert uniquement à identifier et corriger les erreurs ainsi qu'à traiter tes demandes d'assistance, n'est partagé avec aucun tiers et est supprimé dès que l'erreur n'est plus apparue depuis 90 jours. Ces étapes ne contiennent ni ce que tu écris ni le contenu de tes messages.",
     "section_4_title": "4. Méthode et base juridique de la collecte des données",
     "section_4_text": "Tes données personnelles sont collectées automatiquement par voie électronique via notre site web, nos applications mobiles ou par e-mail. Ces données sont traitées conformément aux bases légales suivantes prévues par l'article 5/2 de la KVKK :",
     "section_4_item_1": "Disposition expresse de la loi,",

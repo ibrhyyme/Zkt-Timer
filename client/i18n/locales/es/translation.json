@@ -3156,13 +3156,18 @@
     "os": "Sistemas operativos",
     "stack": "Stack",
     "unresolved": "No se pudo traducir al código fuente: el informe vino de una compilación distinta de la que está en marcha.",
+    "steps": "Últimos pasos antes del error",
+    "step_page": "Página",
+    "step_press": "Pulsación",
+    "step_request": "Solicitud fallida",
+    "step_network": "Conexión",
     "component_stack": "Pila de componentes",
     "raw_stack": "Stack minificado",
     "users": "Miembros afectados",
     "member": "Miembro",
     "no_users": "Todavía ningún miembro con sesión iniciada.",
     "delete": "Borrar grupo",
-    "delete_description": "Úsalo después de una corrección. Si el error vuelve, se abre como un grupo nuevo y llega otro correo."
+    "delete_description": "Úsalo después de una corrección. Si el error vuelve, se abre como un grupo nuevo."
   },
   "crash_fallback": {
     "title": "Algo salió mal",
@@ -4988,7 +4993,7 @@
   "privacy": {
     "title": "Política de Privacidad y Aviso de Protección de Datos",
     "app_identity": "Aplicación: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Desarrollador: İbrahim Yıldız.",
-    "last_update": "Última actualización: 16 de diciembre de 2026",
+    "last_update": "Última actualización: 17 de diciembre de 2026",
     "intro_1": "En ZKT Timer (\"Plataforma\", \"Nosotros\"), otorgamos gran importancia a la seguridad y privacidad de los datos personales de nuestros usuarios (\"Usuario\", \"Usted\"). Este aviso ha sido preparado de conformidad con la Ley de Protección de Datos Personales de Turquía N.° 6698 (\"KVKK\") y la legislación relacionada para informarle sobre el procesamiento, almacenamiento y transferencia de sus datos personales.",
     "intro_2": "Este texto tiene fines informativos. Sus datos personales se tratan sobre las bases jurídicas indicadas a continuación; cuando se requiere su consentimiento explícito, se le solicita por separado y de forma expresa.",
     "section_1_title": "1. Responsable del Tratamiento",
@@ -5017,7 +5022,7 @@
     "section_3_item_7": "<strong>Datos de compra:</strong> Estado de la suscripción Pro e identificadores de transacción. Los datos de su tarjeta nunca nos llegan; los pagos los procesa la tienda de aplicaciones en la que realiza la compra.",
     "section_3_item_8": "<strong>Comunicaciones y contenido de la comunidad:</strong> Mensajes, chats de salas, denuncias, solicitudes de soporte y las fotos y vídeos que adjunte a ellas.",
     "section_3_item_9": "<strong>Permisos del dispositivo:</strong> Bluetooth (conexión de cubos inteligentes y cronómetros; en Android 11 o anterior, la búsqueda por Bluetooth también requiere el permiso de ubicación, pero su ubicación no se recopila), micrófono (la señal del cronómetro StackMat se decodifica solo en su dispositivo y no se graba; si adjunta un vídeo a una solicitud de soporte, también se envía su sonido), cámara (para adjuntar una foto o un vídeo a una solicitud de soporte) y calendario (para añadir a su calendario las competiciones que elija; no se leen sus eventos existentes) se solicitan cuando usa la función correspondiente. El permiso de notificaciones se solicita después de iniciar sesión; puede rechazarlo o desactivarlo en los ajustes del dispositivo.",
-    "section_3_item_10": "<strong>Informes de errores:</strong> Cuando se produce un error en el sitio web o en la aplicación, se envía a nuestro propio servidor un informe técnico (el mensaje de error y el lugar del código donde ocurrió, el navegador y el sistema operativo, la página abierta, la versión de la aplicación y, si ha iniciado sesión, su cuenta). Se usa solo para encontrar y corregir errores y para relacionarlos con sus solicitudes de soporte, no se comparte con terceros y se elimina cuando el error lleva 90 días sin volver a aparecer.",
+    "section_3_item_10": "<strong>Informes de errores:</strong> Cuando se produce un error en el sitio web o en la aplicación, se envía a nuestro propio servidor un informe técnico (el mensaje de error y el lugar del código donde ocurrió, el navegador y el sistema operativo, la página abierta, la versión de la aplicación, los últimos pasos antes del error (páginas abiertas, qué botón o enlace se pulsó, solicitudes fallidas y cortes de conexión) y, si ha iniciado sesión, su cuenta). Se usa solo para encontrar y corregir errores y para relacionarlos con sus solicitudes de soporte, no se comparte con terceros y se elimina cuando el error lleva 90 días sin volver a aparecer. Los pasos no incluyen lo que escribe ni el contenido de sus mensajes.",
     "section_4_title": "4. Método y Base Legal para la Recopilación de Datos Personales",
     "section_4_text": "Sus datos personales se recopilan automáticamente por medios electrónicos a través de nuestro sitio web, aplicaciones móviles o correo electrónico. Estos datos se procesan con base en los siguientes fundamentos legales establecidos en el Artículo 5/2 de la KVKK:",
     "section_4_item_1": "Expresamente previsto por la ley,",

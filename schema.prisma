@@ -2468,6 +2468,9 @@ model ClientCrashGroup {
   sample_stack    String
   resolved_stack  String?
   component_stack String?
+  // What happened before the error, from the same report as sample_stack:
+  // [{type, text, ms_before, times}], oldest first (sanitizeSteps).
+  sample_steps    Json?
   sample_path     String?
   sample_release  String?
   count           Int               @default(0)

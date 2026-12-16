@@ -3188,13 +3188,18 @@
     "os": "Sisteme de operare",
     "stack": "Stack",
     "unresolved": "Neasociat cu sursa: raportul provine dintr-o versiune de build diferită de cea activă acum.",
+    "steps": "Ultimii pași dinaintea erorii",
+    "step_page": "Pagină",
+    "step_press": "Apăsare",
+    "step_request": "Cerere eșuată",
+    "step_network": "Conexiune",
     "component_stack": "Stack componente",
     "raw_stack": "Stack minificat",
     "users": "Membri afectați",
     "member": "Membru",
     "no_users": "Niciun membru autentificat încă.",
     "delete": "Șterge grupul",
-    "delete_description": "Folosește această opțiune după remediere. Dacă eroarea reapare, se va crea un grup nou și vei primi un alt e-mail."
+    "delete_description": "Folosește această opțiune după remediere. Dacă eroarea reapare, se va crea un grup nou."
   },
   "crash_fallback": {
     "title": "Ceva nu a funcționat",
@@ -5024,7 +5029,7 @@
   "privacy": {
     "title": "Politica de confidențialitate și protecția datelor",
     "app_identity": "Aplicație: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Dezvoltator: İbrahim Yıldız.",
-    "last_update": "Ultima actualizare: 16 decembrie 2026",
+    "last_update": "Ultima actualizare: 17 decembrie 2026",
     "intro_1": "La ZKT Timer („Platforma”, „Noi”), punem mare preț pe securitatea și confidențialitatea datelor personale ale utilizatorilor noștri („Utilizatorul”, „Tu”). Această notificare a fost întocmită conform Legii turce nr. 6698 privind protecția datelor cu caracter personal („KVKK”) și legislației conexe, pentru a te informa cu privire la prelucrarea, stocarea și transferul datelor tale personale.",
     "intro_2": "Această notificare are rol informativ. Datele tale personale sunt prelucrate pe temeiurile legale menționate mai jos; acolo unde este necesar acordul tău explicit, acesta este cerut separat și clar.",
     "section_1_title": "1. Operatorul de date",
@@ -5053,7 +5058,7 @@
     "section_3_item_7": "<strong>Date despre achiziții:</strong> Starea abonamentului Pro și ID-urile tranzacțiilor. Datele cardului tău nu ajung niciodată la noi; plățile sunt procesate de magazinul de aplicații prin care faci achiziția.",
     "section_3_item_8": "<strong>Comunicare și conținut comunitar:</strong> Mesaje, discuții din camere, raportări, solicitări de asistență și fotografiile sau clipurile video atașate acestora.",
     "section_3_item_9": "<strong>Permisiuni pe dispozitiv:</strong> Bluetooth (conectarea cuburilor smart și a timerelor; pe Android 11 și versiuni anterioare, scanarea Bluetooth necesită și permisiunea de localizare, însă locația ta nu este colectată), microfon (semnalul timerului Stackmat este decodat doar pe dispozitiv și nu este înregistrat; dacă atașezi un clip video la o cerere de asistență, este trimis și sunetul acestuia), cameră foto (pentru a atașa o poză sau un video la o cerere de asistență) și calendar (pentru a adăuga competițiile alese în calendarul tău; evenimentele tale existente nu sunt citite) sunt solicitate atunci când folosești funcția respectivă. Permisiunea pentru notificări este solicitată după ce te conectezi; o poți refuza sau dezactiva oricând din setările dispozitivului.",
-    "section_3_item_10": "<strong>Rapoarte de eroare:</strong> Când apare o eroare pe site sau în aplicație, un raport tehnic (mesajul de eroare și locul din cod unde a apărut, navigatorul și sistemul de operare, pagina deschisă, versiunea aplicației și, dacă ești conectat, contul tău) este trimis către propriul nostru server. Este folosit doar pentru a găsi și remedia erorile și pentru a le corela cu solicitările tale de asistență, nu este partajat cu terți și este șters dacă eroarea nu a mai apărut timp de 90 de zile.",
+    "section_3_item_10": "<strong>Rapoarte de eroare:</strong> Când apare o eroare pe site sau în aplicație, un raport tehnic (mesajul de eroare și locul din cod unde a apărut, navigatorul și sistemul de operare, pagina deschisă, versiunea aplicației, ultimii pași dinaintea erorii (paginile deschise, ce buton sau link a fost apăsat, cererile eșuate și întreruperile de conexiune) și, dacă ești conectat, contul tău) este trimis către propriul nostru server. Este folosit doar pentru a găsi și remedia erorile și pentru a le corela cu solicitările tale de asistență, nu este partajat cu terți și este șters dacă eroarea nu a mai apărut timp de 90 de zile. Pașii nu conțin ce scrii și nici conținutul mesajelor tale.",
     "section_4_title": "4. Metoda și temeiul legal pentru colectarea datelor cu caracter personal",
     "section_4_text": "Datele tale cu caracter personal sunt colectate automat prin mijloace electronice prin intermediul site-ului nostru, al aplicațiilor mobile sau prin e-mail. Aceste date sunt prelucrate pe baza următoarelor temeiuri legale prevăzute la Articolul 5/2 din KVKK:",
     "section_4_item_1": "Prevăzute în mod expres de lege,",

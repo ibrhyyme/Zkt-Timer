@@ -3124,13 +3124,18 @@
     "os": "Sistem operasi",
     "stack": "Stack",
     "unresolved": "Tidak dipetakan ke sumber: laporan berasal dari build yang berbeda dari yang berjalan saat ini.",
+    "steps": "Langkah terakhir sebelum error",
+    "step_page": "Halaman",
+    "step_press": "Tekan",
+    "step_request": "Permintaan gagal",
+    "step_network": "Koneksi",
     "component_stack": "Stack komponen",
     "raw_stack": "Stack minified",
     "users": "Member terdampak",
     "member": "Member",
     "no_users": "Belum ada member yang masuk.",
     "delete": "Hapus grup",
-    "delete_description": "Gunakan ini setelah diperbaiki. Jika error muncul lagi, ini akan dibuka sebagai grup baru dan kamu akan menerima email lagi."
+    "delete_description": "Gunakan ini setelah diperbaiki. Jika error muncul lagi, ini akan dibuka sebagai grup baru."
   },
   "crash_fallback": {
     "title": "Terjadi kesalahan",
@@ -4952,7 +4957,7 @@
   "privacy": {
     "title": "Kebijakan Privasi dan Pemberitahuan Perlindungan Data",
     "app_identity": "Aplikasi: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Pengembang: İbrahim Yıldız.",
-    "last_update": "Terakhir diperbarui: 16 Desember 2026",
+    "last_update": "Terakhir diperbarui: 17 Desember 2026",
     "intro_1": "Di ZKT Timer (\"Platform\", \"Kami\"), kami sangat mementingkan keamanan dan privasi data pribadi pengguna kami (\"Pengguna\", \"Kamu\"). Pemberitahuan ini disusun sesuai dengan Undang-Undang Perlindungan Data Pribadi Turki No. 6698 (\"KVKK\") dan peraturan terkait untuk menginformasikan pemrosesan, penyimpanan, dan transfer data pribadimu.",
     "intro_2": "Pemberitahuan ini hanya bersifat informatif. Data pribadimu diproses berdasarkan dasar hukum di bawah ini; jika persetujuan eksplisitmu diperlukan, persetujuan akan diminta secara terpisah dan jelas.",
     "section_1_title": "1. Pengendali Data",
@@ -4981,7 +4986,7 @@
     "section_3_item_7": "<strong>Data Pembelian:</strong> Status langganan Pro dan ID transaksi. Rincian kartumu tidak pernah sampai ke kami; pembayaran diproses oleh toko aplikasi tempat kamu membeli.",
     "section_3_item_8": "<strong>Komunikasi dan Konten Komunitas:</strong> Pesan, obrolan room, laporan, permintaan bantuan, serta foto dan video yang kamu lampirkan.",
     "section_3_item_9": "<strong>Izin Perangkat:</strong> Bluetooth (koneksi smart cube dan timer; di Android 11 ke bawah, pemindaian Bluetooth juga memerlukan izin lokasi, tetapi lokasimu tidak dikumpulkan), mikrofon (sinyal timer StackMat hanya didekodekan di perangkatmu dan tidak direkam; jika kamu melampirkan video ke permintaan bantuan, suaranya juga dikirimkan), kamera (untuk melampirkan foto atau video ke permintaan bantuan), dan kalender (untuk menambahkan kompetisi pilihanmu ke kalender; agenda acaramu yang sudah ada tidak dibaca) diminta saat kamu menggunakan fitur terkait. Izin notifikasi diminta setelah kamu masuk; kamu dapat menolaknya atau mematikannya di pengaturan perangkat.",
-    "section_3_item_10": "<strong>Laporan Error:</strong> Saat terjadi error di situs web atau aplikasi, laporan teknis (pesan error dan letak kemunculannya pada kode, browser serta sistem operasi, halaman yang dibuka, versi aplikasi, dan jika kamu sedang masuk, akun kamu) akan dikirim ke server kami sendiri. Data ini hanya digunakan untuk menemukan dan memperbaiki error serta mencocokkannya dengan permintaan bantuan kamu, tidak dibagikan kepada pihak ketiga, dan akan dihapus jika error tidak muncul lagi selama 90 hari.",
+    "section_3_item_10": "<strong>Laporan Error:</strong> Saat terjadi error di situs web atau aplikasi, laporan teknis (pesan error dan letak kemunculannya pada kode, browser serta sistem operasi, halaman yang dibuka, versi aplikasi, langkah terakhir sebelum error (halaman yang dibuka, tombol atau tautan yang ditekan, permintaan yang gagal, dan koneksi terputus), dan jika kamu sedang masuk, akun kamu) akan dikirim ke server kami sendiri. Data ini hanya digunakan untuk menemukan dan memperbaiki error serta mencocokkannya dengan permintaan bantuan kamu, tidak dibagikan kepada pihak ketiga, dan akan dihapus jika error tidak muncul lagi selama 90 hari. Langkah-langkah ini tidak memuat apa yang kamu ketik atau isi pesan kamu.",
     "section_4_title": "4. Metode dan Dasar Hukum Pengumpulan Data Pribadi",
     "section_4_text": "Data pribadimu dikumpulkan secara otomatis melalui sarana elektronik via situs web, aplikasi seluler, atau email kami. Data ini diproses berdasarkan dasar hukum berikut yang tercantum dalam Pasal 5/2 KVKK:",
     "section_4_item_1": "Dinyatakan secara tegas oleh undang-undang,",

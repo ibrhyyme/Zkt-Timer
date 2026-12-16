@@ -25,7 +25,8 @@ export async function countClientSession(sessions: number, crashed: number): Pro
  * per-browser / OS / platform counters move together.
  *
  * The sample stack follows the newest report, except that a resolved sample is not
- * replaced by an unresolved one (a client still on an older build).
+ * replaced by an unresolved one (a client still on an older build). The steps go with the
+ * stack, empty or not: steps of one report under the stack of another would mislead.
  */
 export async function recordClientCrash(report: CrashReport, userId: string | null, userAgent: string): Promise<void> {
 	const stack = resolveStack(report.stack, report.release);
@@ -35,14 +36,15 @@ export async function recordClientCrash(report: CrashReport, userId: string | nu
 	const {browser, os} = describeUserAgent(userAgent);
 	const fatal = report.kind === 'boundary';
 	const componentStack = component?.text || report.componentStack;
+	const steps = report.steps && JSON.stringify(report.steps);
 
 	const rows = await getPrisma().$queryRaw<Array<{id: string}>>`
 		INSERT INTO client_crash_group (
 			id, fingerprint, message, fatal, top_frame, sample_stack, resolved_stack, component_stack,
-			sample_path, sample_release, count, browsers, os, platforms, first_seen_at, last_seen_at
+			sample_steps, sample_path, sample_release, count, browsers, os, platforms, first_seen_at, last_seen_at
 		) VALUES (
 			gen_random_uuid(), ${fingerprint}, ${report.message}, ${fatal}, ${topKey}, ${report.stack},
-			${stack.text}, ${componentStack}, ${report.path}, ${report.release}, 1,
+			${stack.text}, ${componentStack}, ${steps}::text::jsonb, ${report.path}, ${report.release}, 1,
 			jsonb_build_object(${browser}::text, 1), jsonb_build_object(${os}::text, 1),
 			jsonb_build_object(${report.platform}::text, 1), timezone('utc', now()), timezone('utc', now())
 		)
@@ -51,6 +53,8 @@ export async function recordClientCrash(report: CrashReport, userId: string | nu
 			fatal = client_crash_group.fatal OR EXCLUDED.fatal,
 			sample_stack = CASE WHEN EXCLUDED.resolved_stack IS NOT NULL OR client_crash_group.resolved_stack IS NULL
 				THEN EXCLUDED.sample_stack ELSE client_crash_group.sample_stack END,
+			sample_steps = CASE WHEN EXCLUDED.resolved_stack IS NOT NULL OR client_crash_group.resolved_stack IS NULL
+				THEN EXCLUDED.sample_steps ELSE client_crash_group.sample_steps END,
 			resolved_stack = COALESCE(EXCLUDED.resolved_stack, client_crash_group.resolved_stack),
 			top_frame = CASE WHEN EXCLUDED.resolved_stack IS NOT NULL OR client_crash_group.resolved_stack IS NULL
 				THEN EXCLUDED.top_frame ELSE client_crash_group.top_frame END,

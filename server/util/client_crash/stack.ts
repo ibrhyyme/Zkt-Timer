@@ -16,6 +16,17 @@ const MAX_STACK = 16000;
 const MAX_COMPONENT_STACK = 8000;
 const MAX_PATH = 300;
 const MAX_RELEASE = 80;
+const MAX_STEPS = 15;
+const MAX_STEP_TEXT = 160;
+const DAY_MS = 24 * 3600 * 1000;
+
+/** One thing that happened before the error (client/util/crash/breadcrumbs.ts). */
+export interface CrashStep {
+	type: string;
+	text: string;
+	ms_before: number;
+	times: number;
+}
 
 export interface CrashReport {
 	kind: CrashKind;
@@ -25,6 +36,8 @@ export interface CrashReport {
 	path: string | null;
 	release: string | null;
 	platform: string;
+	/** Oldest first; null from a client that does not send them (an older build). */
+	steps: CrashStep[] | null;
 	/** The client has not counted this session yet (no heartbeat went out before the crash). */
 	countSession: boolean;
 	/** First fatal report of the session: counts one crashed session. */
@@ -33,6 +46,32 @@ export interface CrashReport {
 
 function str(value: unknown, max: number): string {
 	return typeof value === 'string' ? value.slice(0, max) : '';
+}
+
+// What each kind of step may look like. A page text, a typed value or a message does not fit
+// any of these, so it is dropped even if a client sends it by mistake.
+const STEP_SHAPES = new Map<unknown, RegExp>([
+	['page', /^\/\S*$/],
+	['press', /^[a-z][\w-]*( zt-[\w-]+)?( in zt-[\w-]+( \d+\/\d+)?)?$/],
+	['request', /^(query|mutation|subscription|[A-Z]+) \S+( [\w-]+){1,2}$/],
+	['network', /^(online|offline)$/],
+]);
+
+function count(value: unknown, min: number, max: number): number {
+	const n = Math.round(Number(value));
+	return Number.isFinite(n) ? Math.min(Math.max(n, min), max) : min;
+}
+
+export function sanitizeSteps(value: unknown): CrashStep[] | null {
+	if (!Array.isArray(value)) return null;
+	const steps: CrashStep[] = [];
+	for (const raw of value.slice(-MAX_STEPS)) {
+		// The client cuts queries too; here it also covers a fragment and an older bundle.
+		const text = str(raw?.text, MAX_STEP_TEXT).replace(/[?#]\S*/g, '');
+		if (!STEP_SHAPES.get(raw?.type)?.test(text)) continue;
+		steps.push({type: raw.type, text, ms_before: count(raw.ms_before, 0, DAY_MS), times: count(raw.times, 1, 9999)});
+	}
+	return steps;
 }
 
 /** Validates and trims a request body. Null means the report is not worth storing. */
@@ -55,6 +94,7 @@ export function sanitizeCrashReport(body: any): CrashReport | null {
 		path: str(body.path, MAX_PATH).split('?')[0] || null,
 		release: str(body.release, MAX_RELEASE) || null,
 		platform: CRASH_PLATFORMS.includes(body.platform) ? body.platform : 'web',
+		steps: sanitizeSteps(body.steps),
 		countSession: body.count_session === true,
 		countCrash: kind === 'boundary' && body.count_crash === true,
 	};
@@ -123,12 +163,12 @@ export function fileBaseName(url: string): string {
 
 /**
  * The frame that names the group. Resolved: the first frame in our own sources
- * (not node_modules), keyed by file and identifier, without the line, so the same bug
+ * (not node_modules, not the step recorder that wraps fetch and pushState), keyed by file and identifier, without the line, so the same bug
  * keeps its group across deploys that move it. Unresolved: the first frame's file
  * name and function, which is only stable within one build.
  */
 export function topFrameKey(resolved: Array<ResolvedFrame | null>, raw: StackFrame[]): string | null {
-	const own = resolved.find((f) => f && !f.source.includes('node_modules/'));
+	const own = resolved.find((f) => f && !/node_modules\/|util\/crash\/breadcrumbs/.test(f.source));
 	const pick = own || resolved.find((f) => f);
 	if (pick) return pick.name ? `${pick.source}:${pick.name}` : pick.source;
 	const first = raw[0];

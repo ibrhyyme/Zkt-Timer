@@ -15,6 +15,7 @@ import nodeFetch from 'node-fetch';
 import { MutationFetchPolicy } from '@apollo/client/core/watchQueryOptions';
 import { loadErrorMessages, loadDevMessages } from "@apollo/client/dev";
 import { createGraphqlHttpLink } from '../util/graphql_http_link';
+import { createGraphqlStepLink } from '../util/crash/graphql_steps';
 import { isNative } from '../util/platform';
 import { getApiBase } from '../util/api-base';
 import { getSessionToken, setSessionToken } from '../util/auth/session-token';
@@ -129,7 +130,7 @@ export function initApollo() {
 			})
 		);
 
-		link = ApolloLink.from([tokenCaptureLink, link]);
+		link = ApolloLink.from([tokenCaptureLink, createGraphqlStepLink(), link]);
 	}
 
 	client = new ApolloClient({

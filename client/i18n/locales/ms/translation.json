@@ -3124,13 +3124,18 @@
     "os": "Sistem pengendalian",
     "stack": "Stack",
     "unresolved": "Tidak dipetakan ke sumber: laporan ini datang daripada binaan yang berbeza daripada yang sedang dijalankan sekarang.",
+    "steps": "Langkah terakhir sebelum ralat",
+    "step_page": "Halaman",
+    "step_press": "Tekan",
+    "step_request": "Permintaan gagal",
+    "step_network": "Sambungan",
     "component_stack": "Stack komponen",
     "raw_stack": "Stack diminimumkan",
     "users": "Ahli terjejas",
     "member": "Ahli",
     "no_users": "Belum ada ahli log masuk.",
     "delete": "Padamkan kumpulan",
-    "delete_description": "Gunakan ini selepas pembetulan. Jika ralat berulang, ia akan dibuka sebagai kumpulan baharu dan anda akan menerima e-mel lain."
+    "delete_description": "Gunakan ini selepas pembetulan. Jika ralat berulang, ia akan dibuka sebagai kumpulan baharu."
   },
   "crash_fallback": {
     "title": "Sesuatu tidak kena",
@@ -4952,7 +4957,7 @@
   "privacy": {
     "title": "Dasar Privasi dan Notis Perlindungan Data",
     "app_identity": "Aplikasi: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Pembangun: İbrahim Yıldız.",
-    "last_update": "Kemas kini terakhir: 16 Disember 2026",
+    "last_update": "Kemas kini terakhir: 17 Disember 2026",
     "intro_1": "Di ZKT Timer (\"Platform\", \"Kami\"), kami amat mementingkan keselamatan dan privasi data peribadi pengguna kami (\"Pengguna\", \"Anda\"). Notis ini disediakan mengikut Undang-undang Perlindungan Data Peribadi Turki No. 6698 (\"KVKK\") dan undang-undang berkaitan untuk memaklumkan anda tentang pemprosesan, penyimpanan dan pemindahan data peribadi anda.",
     "intro_2": "Notis ini adalah untuk tujuan maklumat. Data peribadi anda diproses atas dasar undang-undang yang dinyatakan di bawah; sekiranya persetujuan nyata anda diperlukan, ia akan diminta secara berasingan dan jelas.",
     "section_1_title": "1. Pengawal Data",
@@ -4981,7 +4986,7 @@
     "section_3_item_7": "<strong>Data Pembelian:</strong> Status langganan Pro dan ID transaksi. Butiran kad anda tidak pernah sampai kepada kami; pembayaran diproses oleh gedung aplikasi yang anda gunakan untuk membeli.",
     "section_3_item_8": "<strong>Kandungan Komunikasi dan Komuniti:</strong> Mesej, sembang bilik, laporan, permintaan bantuan serta foto dan video yang anda lampirkan bersama.",
     "section_3_item_9": "<strong>Kebenaran Peranti:</strong> Bluetooth (sambungan smart cube dan timer; pada Android 11 dan ke bawah, imbasan Bluetooth juga memerlukan kebenaran lokasi, tetapi lokasi anda tidak dikumpulkan), mikrofon (isyarat Stackmat timer hanya dinyahkod pada peranti anda dan tidak dirakam; jika anda melampirkan video pada permintaan bantuan, bunyinya turut dihantar), kamera (untuk melampirkan foto atau video pada permintaan bantuan) dan kalendar (untuk menambahkan pertandingan yang anda pilih ke kalendar anda; acara sedia ada tidak dibaca) diminta apabila anda menggunakan ciri berkaitan. Kebenaran pemberitahuan diminta selepas anda log masuk; anda boleh menolaknya atau mematikannya dalam tetapan peranti anda.",
-    "section_3_item_10": "<strong>Laporan Ralat:</strong> Apabila berlaku ralat pada laman web atau dalam aplikasi, laporan teknikal (mesej ralat dan lokasi kod ralat berlaku, pelayar dan sistem pengendalian, halaman yang dibuka, versi aplikasi dan akaun anda jika anda telah log masuk) akan dihantar ke pelayan kami sendiri. Ia hanya digunakan untuk mengesan serta membetulkan ralat dan memadankannya dengan permintaan bantuan anda, tidak dikongsi dengan pihak ketiga, dan akan dipadamkan jika ralat tersebut tidak berulang dalam masa 90 hari.",
+    "section_3_item_10": "<strong>Laporan Ralat:</strong> Apabila berlaku ralat pada laman web atau dalam aplikasi, laporan teknikal (mesej ralat dan lokasi kod ralat berlaku, pelayar dan sistem pengendalian, halaman yang dibuka, versi aplikasi, langkah terakhir sebelum ralat (halaman yang dibuka, butang atau pautan yang ditekan, permintaan yang gagal dan sambungan terputus) dan akaun anda jika anda telah log masuk) akan dihantar ke pelayan kami sendiri. Ia hanya digunakan untuk mengesan serta membetulkan ralat dan memadankannya dengan permintaan bantuan anda, tidak dikongsi dengan pihak ketiga, dan akan dipadamkan jika ralat tersebut tidak berulang dalam masa 90 hari. Langkah ini tidak mengandungi apa yang anda taip atau kandungan mesej anda.",
     "section_4_title": "4. Kaedah dan Asas Undang-undang Pengumpulan Data Peribadi",
     "section_4_text": "Data peribadi anda dikumpulkan secara automatik melalui kaedah elektronik melalui laman web, aplikasi mudah alih atau e-mel kami. Data ini diproses berdasarkan asas undang-undang berikut yang dinyatakan dalam Perkara 5/2 KVKK:",
     "section_4_item_1": "Dinyatakan secara jelas oleh undang-undang,",

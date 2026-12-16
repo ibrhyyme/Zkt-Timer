@@ -32,6 +32,12 @@ query AdminClientCrashGroup($id: String!) {
 		sample_stack
 		resolved_stack
 		component_stack
+		sample_steps {
+			type
+			text
+			ms_before
+			times
+		}
 		sample_path
 		sample_release
 		browsers {

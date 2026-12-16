@@ -3139,13 +3139,18 @@
     "os": "İşletim sistemleri",
     "stack": "Stack",
     "unresolved": "Kaynak koda çevrilemedi: rapor, şu an çalışan sürümden farklı bir derlemeden geldi.",
+    "steps": "Hatadan önceki son adımlar",
+    "step_page": "Sayfa",
+    "step_press": "Basış",
+    "step_request": "Başarısız istek",
+    "step_network": "Bağlantı",
     "component_stack": "Bileşen zinciri",
     "raw_stack": "Küçültülmüş stack",
     "users": "Etkilenen üyeler",
     "member": "Üye",
     "no_users": "Henüz giriş yapmış bir üye yok.",
     "delete": "Grubu sil",
-    "delete_description": "Düzeltmeden sonra kullan. Hata geri gelirse yeni grup olarak açılır ve yine e-posta gelir."
+    "delete_description": "Düzeltmeden sonra kullan. Hata geri gelirse yeni grup olarak açılır."
   },
   "crash_fallback": {
     "title": "Bir hata oldu",
@@ -4967,7 +4972,7 @@
   "privacy": {
     "title": "Gizlilik Politikası ve KVKK Aydınlatma Metni",
     "app_identity": "Uygulama: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Geliştirici: İbrahim Yıldız.",
-    "last_update": "Son güncelleme: 16 Aralık 2026",
+    "last_update": "Son güncelleme: 17 Aralık 2026",
     "intro_1": "ZKT Timer (\"Platform\", \"Biz\") olarak, kullanıcılarımızın (\"Kullanıcı\", \"Siz\") kişisel verilerinin güvenliğine ve gizliliğine büyük önem veriyoruz. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") ve ilgili mevzuat uyarınca kişisel verilerinizin işlenmesi, saklanması ve aktarılması hakkında sizleri aydınlatmak amacıyla hazırlanmıştır.",
     "intro_2": "Bu metin bilgilendirme amaçlıdır. Kişisel verileriniz aşağıda belirtilen hukuki sebeplere dayanılarak işlenir; açık rızanızın gerektiği durumlarda bu rıza ayrıca ve açıkça alınır.",
     "section_1_title": "1. Veri Sorumlusu",
@@ -4996,7 +5001,7 @@
     "section_3_item_7": "<strong>Satın Alma Bilgileri:</strong> Pro abonelik durumu ve işlem kimlikleri. Kart bilgileriniz bize ulaşmaz; ödemeyi satın almayı yaptığınız uygulama mağazası işler.",
     "section_3_item_8": "<strong>İletişim ve Topluluk İçerikleri:</strong> Mesajlar, oda sohbetleri, şikâyetler, destek talepleri ve bunlara eklediğiniz fotoğraf ve videolar.",
     "section_3_item_9": "<strong>Cihaz İzinleri:</strong> Bluetooth (akıllı küp ve zamanlayıcı bağlantısı; Android 11 ve altında Bluetooth taraması konum izni de ister, konumunuz toplanmaz), mikrofon (StackMat zamanlayıcı sinyali yalnızca cihazınızda çözülür ve kaydedilmez; destek talebine video eklerseniz videonun sesi de gönderilir), kamera (destek talebine fotoğraf veya video eklemek için) ve takvim (seçtiğiniz yarışmaları takviminize eklemek için; mevcut etkinlikleriniz okunmaz) izinleri ilgili özelliği kullandığınızda istenir. Bildirim izni giriş yaptıktan sonra istenir; reddedebilir veya cihaz ayarlarından kapatabilirsiniz.",
-    "section_3_item_10": "<strong>Hata Kayıtları:</strong> Sitede ya da uygulamada bir hata oluştuğunda teknik bir kayıt (hata mesajı ve kodda nerede oluştuğu, tarayıcı ve işletim sistemi, açık olan sayfa, uygulama sürümü ve giriş yapmışsanız hesabınız) kendi sunucumuza gönderilir. Bu kayıt yalnız hataları bulup düzeltmek ve destek taleplerinizle eşleştirmek için kullanılır, üçüncü kişilerle paylaşılmaz ve hata 90 gün boyunca tekrar görülmezse silinir.",
+    "section_3_item_10": "<strong>Hata Kayıtları:</strong> Sitede ya da uygulamada bir hata oluştuğunda teknik bir kayıt (hata mesajı ve kodda nerede oluştuğu, tarayıcı ve işletim sistemi, açık olan sayfa, uygulama sürümü, hatadan önceki son adımlar (açılan sayfalar, hangi düğmeye ya da bağlantıya basıldığı, başarısız olan istekler ve bağlantı kopmaları) ve giriş yapmışsanız hesabınız) kendi sunucumuza gönderilir. Bu kayıt yalnız hataları bulup düzeltmek ve destek taleplerinizle eşleştirmek için kullanılır, üçüncü kişilerle paylaşılmaz ve hata 90 gün boyunca tekrar görülmezse silinir. Adımlarda yazdıklarınız ve mesajlarınızın içeriği yer almaz.",
     "section_4_title": "4. Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebebi",
     "section_4_text": "Kişisel verileriniz; web sitemiz, mobil uygulamalarımız veya e-posta yoluyla elektronik ortamda otomatik yollarla toplanmaktadır. Bu veriler KVKK m.5/2'de belirtilen;",
     "section_4_item_1": "Kanunlarda açıkça öngörülmesi,",

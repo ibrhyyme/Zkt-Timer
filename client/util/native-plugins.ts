@@ -1,5 +1,6 @@
 import { isNative } from './platform';
 import { getSetting } from '../db/settings/query';
+import { addStep } from './crash/breadcrumbs';
 
 // Keep Awake — keeps screen on during solve
 export async function keepScreenAwake(): Promise<void> {
@@ -144,6 +145,7 @@ export async function initNetworkListener(
 		const { Network } = await import('@capacitor/network');
 		const handle = await Network.addListener('networkStatusChange', (status) => {
 			console.log('[Native] Network status:', status.connected, status.connectionType);
+			addStep('network', status.connected ? 'online' : 'offline');
 			onStatusChange(status.connected);
 		});
 		return () => handle.remove();

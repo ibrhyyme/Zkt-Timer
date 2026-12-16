@@ -1,6 +1,7 @@
 import {getApiBase} from '../api-base';
 import {getSessionToken} from '../auth/session-token';
 import {isAndroidNative, isNative} from '../platform';
+import {stepsBeforeNow, watchSteps} from './breadcrumbs';
 
 /**
  * Our own client error reporting: POSTs to /api/client-crash on our server, nothing
@@ -101,6 +102,7 @@ export function reportClientError(kind: CrashKind, error: unknown, componentStac
 			platform: isNative() ? (isAndroidNative() ? 'android' : 'ios') : 'web',
 			count_session: takeSessionCount(),
 			count_crash: countCrash,
+			steps: stepsBeforeNow(),
 		});
 		void send(body);
 	} catch (e) {
@@ -135,6 +137,7 @@ let installed = false;
 export function installGlobalErrorHandlers(): void {
 	if (installed || typeof window === 'undefined') return;
 	installed = true;
+	watchSteps();
 	window.addEventListener('error', (event: ErrorEvent) => {
 		reportClientError('error', event.error ?? event.message);
 	});

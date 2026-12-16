@@ -3124,13 +3124,18 @@
     "os": "Hệ điều hành",
     "stack": "Stack",
     "unresolved": "Chưa ánh xạ nguồn: báo cáo đến từ bản dựng khác với bản đang chạy hiện tại.",
+    "steps": "Các bước cuối trước khi lỗi",
+    "step_page": "Trang",
+    "step_press": "Nhấn",
+    "step_request": "Yêu cầu thất bại",
+    "step_network": "Kết nối",
     "component_stack": "Component stack",
     "raw_stack": "Stack rút gọn (minified)",
     "users": "Thành viên bị ảnh hưởng",
     "member": "Thành viên",
     "no_users": "Chưa có thành viên đăng nhập nào.",
     "delete": "Xóa nhóm",
-    "delete_description": "Dùng tính năng này sau khi đã sửa lỗi. Nếu lỗi tái diễn, hệ thống sẽ tạo một nhóm mới và gửi email thông báo lại cho bạn."
+    "delete_description": "Dùng tính năng này sau khi đã sửa lỗi. Nếu lỗi tái diễn, hệ thống sẽ tạo một nhóm mới."
   },
   "crash_fallback": {
     "title": "Đã xảy ra lỗi",
@@ -4952,7 +4957,7 @@
   "privacy": {
     "title": "Chính sách Quyền riêng tư và Thông báo Bảo vệ Dữ liệu",
     "app_identity": "Ứng dụng: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Nhà phát triển: İbrahim Yıldız.",
-    "last_update": "Cập nhật lần cuối: Ngày 16 tháng 12 năm 2026",
+    "last_update": "Cập nhật lần cuối: Ngày 17 tháng 12 năm 2026",
     "intro_1": "Tại ZKT Timer (\"Nền tảng\", \"Chúng tôi\"), chúng tôi rất coi trọng tính bảo mật và quyền riêng tư đối với dữ liệu cá nhân của người dùng (\"Người dùng\", \"Bạn\"). Thông báo này được lập theo Luật Bảo vệ Dữ liệu Cá nhân Thổ Nhĩ Kỳ số 6698 (\"KVKK\") và các quy định pháp luật liên quan để thông tin cho bạn về việc xử lý, lưu trữ và chuyển giao dữ liệu cá nhân của bạn.",
     "intro_2": "Thông báo này mang tính chất thông tin. Dữ liệu cá nhân của bạn được xử lý dựa trên các căn cứ pháp lý nêu dưới đây; khi cần sự đồng ý rõ ràng của bạn, chúng tôi sẽ yêu cầu riêng và rõ ràng.",
     "section_1_title": "1. Bên kiểm soát dữ liệu",
@@ -4981,7 +4986,7 @@
     "section_3_item_7": "<strong>Dữ liệu mua hàng:</strong> Trạng thái gói đăng ký Pro và mã giao dịch. Thông tin thẻ của bạn không bao giờ gửi đến chúng tôi; các khoản thanh toán được xử lý bởi cửa hàng ứng dụng mà bạn thực hiện mua hàng.",
     "section_3_item_8": "<strong>Nội dung giao tiếp và cộng đồng:</strong> Tin nhắn, trò chuyện trong phòng, báo cáo, yêu cầu hỗ trợ cùng ảnh và video bạn đính kèm.",
     "section_3_item_9": "<strong>Quyền truy cập thiết bị:</strong> Bluetooth (kết nối smart cube và timer; trên Android 11 trở xuống, quét Bluetooth cũng yêu cầu quyền vị trí, nhưng vị trí của bạn không bị thu thập), micro (tín hiệu Stackmat timer chỉ được giải mã cục bộ trên thiết bị và không bị ghi âm; nếu bạn đính kèm video vào yêu cầu hỗ trợ, âm thanh của video cũng sẽ được gửi), máy ảnh (để đính kèm ảnh hoặc video vào yêu cầu hỗ trợ) và lịch (để thêm các giải đấu bạn chọn vào lịch; các sự kiện có sẵn của bạn không bị đọc) chỉ được yêu cầu khi bạn dùng tính năng tương ứng. Quyền thông báo được yêu cầu sau khi bạn đăng nhập; bạn có thể từ chối hoặc tắt quyền này trong cài đặt thiết bị.",
-    "section_3_item_10": "<strong>Báo cáo lỗi:</strong> Khi xảy ra lỗi trên trang web hoặc ứng dụng, một báo cáo kỹ thuật (thông báo lỗi và vị trí lỗi trong mã nguồn, trình duyệt và hệ điều hành, trang đang mở, phiên bản ứng dụng và tài khoản của bạn nếu đã đăng nhập) sẽ được gửi về máy chủ của chúng tôi. Dữ liệu này chỉ dùng để tìm và khắc phục sự cố cũng như đối chiếu khi bạn yêu cầu hỗ trợ, không chia sẻ với bên thứ ba và sẽ tự động xóa sau 90 ngày không còn xuất hiện.",
+    "section_3_item_10": "<strong>Báo cáo lỗi:</strong> Khi xảy ra lỗi trên trang web hoặc ứng dụng, một báo cáo kỹ thuật (thông báo lỗi và vị trí lỗi trong mã nguồn, trình duyệt và hệ điều hành, trang đang mở, phiên bản ứng dụng, các bước cuối trước khi xảy ra lỗi (trang đã mở, nút hoặc liên kết đã nhấn, yêu cầu thất bại và lúc mất kết nối) và tài khoản của bạn nếu đã đăng nhập) sẽ được gửi về máy chủ của chúng tôi. Dữ liệu này chỉ dùng để tìm và khắc phục sự cố cũng như đối chiếu khi bạn yêu cầu hỗ trợ, không chia sẻ với bên thứ ba và sẽ tự động xóa sau 90 ngày không còn xuất hiện. Các bước này không chứa nội dung bạn nhập hay nội dung tin nhắn của bạn.",
     "section_4_title": "4. Phương thức và cơ sở pháp lý thu thập dữ liệu cá nhân",
     "section_4_text": "Dữ liệu cá nhân của bạn được thu thập tự động qua phương thức điện tử thông qua trang web, ứng dụng di động hoặc email của chúng tôi. Dữ liệu này được xử lý dựa trên các cơ sở pháp lý sau được nêu tại Điều 5/2 của KVKK:",
     "section_4_item_1": "Được quy định rõ ràng bởi pháp luật,",
