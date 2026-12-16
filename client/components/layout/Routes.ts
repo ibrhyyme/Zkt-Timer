@@ -82,6 +82,7 @@ import AdminMedia from '../admin/media/AdminMedia';
 import Welcome from '../landing/welcome/Welcome';
 import RootRedirect from '../landing/root_redirect/RootRedirect';
 import ProPage from '../pro_page/ProPage';
+import RedeemPage from '../redeem/RedeemPage';
 import Battle from '../battle/Battle';
 import BattleLanding from '../battle/BattleLanding';
 import OnlineBattle from '../battle/online/OnlineBattle';
@@ -283,6 +284,9 @@ export const routes: (PageContext | RedirectPath)[] = [
 	// Pro — standalone page (not nested under Account). noPadding: ProPage manages its own
 	// safe-area in &__mobile-header; Wrapper padding would double-count the notch inset.
 	route('/pro', null, App, ProPage, false, false, false, false, true),
+
+	// Printed promo codes lead here (QR). Open to visitors: they sign up with the code in hand.
+	route('/redeem', null, App, RedeemPage, false),
 
 	// The year in review: a full-screen story over the app, own account only (restricted).
 	// No top nav and no padding: the story covers the screen itself.

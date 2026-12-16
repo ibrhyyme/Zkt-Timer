@@ -8,6 +8,8 @@ jest.mock('../../components/store', () => ({getStore: () => null}));
 
 const BACKUP_KEY = 'zkt_offline_queue_backup';
 
+export {};
+
 type Mode = 'ok' | 'dead';
 
 /** Just enough IndexedDB for the queue: one store, and a connection that can die. */

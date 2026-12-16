@@ -3814,7 +3814,8 @@
     "manage_title": "Inwisselingen",
     "manage_empty": "Niemand heeft deze code nog gebruikt",
     "tab_codes": "Codes",
-    "tab_competition": "Wedstrijd"
+    "tab_competition": "Wedstrijd",
+    "tab_wca": "WCA"
   },
   "admin_email": {
     "page_title": "E-mail sturen",
@@ -4771,7 +4772,10 @@
       "success_button": "Begrepen",
       "error_invalid": "Ongeldige of verlopen promotiecode",
       "error_used": "Je hebt deze code al gebruikt",
-      "error_max_uses": "Deze code heeft het maximale aantal gebruiken bereikt"
+      "error_max_uses": "Deze code heeft het maximale aantal gebruiken bereikt",
+      "error_rate_limited": "Te veel verkeerde codes. Probeer het over een uur opnieuw.",
+      "error_used_gift": "Je hebt al een kaartje van deze wedstrijd gebruikt. Geef dit aan iemand anders.",
+      "error_longer": "Je Pro loopt al langer dan deze code geeft. De code is nog niet gebruikt, dus je kunt hem doorgeven."
     }
   },
   "wca_integration": {
@@ -4984,7 +4988,7 @@
   "privacy": {
     "title": "Privacybeleid en gegevensbescherming",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Ontwikkelaar: İbrahim Yıldız.",
-    "last_update": "Laatst bijgewerkt: 15 december 2026",
+    "last_update": "Laatst bijgewerkt: 16 december 2026",
     "intro_1": "Bij ZKT Timer (\"Platform\", \"wij\") hechten we veel waarde aan de beveiliging en privacy van de persoonsgegevens van onze gebruikers (\"Gebruiker\", \"jij\"). Dit document is opgesteld conform de Turkse Wet bescherming persoonsgegevens nr. 6698 (\"KVKK\") en aanverwante wetgeving om je te informeren over de verwerking, opslag en doorgifte van je persoonsgegevens.",
     "intro_2": "Deze verklaring dient ter informatie. Je persoonsgegevens worden verwerkt op basis van de onderstaande wettelijke gronden; waar je uitdrukkelijke toestemming vereist is, wordt deze afzonderlijk en expliciet gevraagd.",
     "section_1_title": "1. Verwerkingsverantwoordelijke",
@@ -5000,7 +5004,7 @@
     "section_2_item_7": "Het bijhouden van sessieminuten en geopende pagina's, gekoppeld aan je account, voor statistieken over actieve gebruikers in het beheerpaneel. Beheerders kunnen dit per gebruiker inzien; de gegevens worden na 90 dagen verwijderd en niet gedeeld met derden.",
     "section_2_item_8": "Het aanbieden van openbare profielen, ranglijsten en communityfuncties (kamers, Online Battle, vrienden, berichten).",
     "section_2_item_9": "Het versturen van e-mails en pushmeldingen.",
-    "section_2_item_10": "Het beheren van het Pro-lidmaatschap en in-app aankopen.",
+    "section_2_item_10": "Het beheren van het Pro-lidmaatschap, in-app aankopen en Pro-cadeaus voor wedstrijden. Als je je WCA-account koppelt, wordt het vergeleken met de openbare inschrijflijst van WCA-wedstrijden met een cadeau. Krijg je een cadeau, dan bewaren we je WCA ID en WCA-accountnummer ook nadat je je account hebt verwijderd, zodat iedereen het maar één keer krijgt.",
     "section_2_item_11": "Het bewaren van een willekeurige ID op je apparaat om te tellen hoeveel mensen de app gebruiken en hoe die zonder account wordt gebruikt. De ID bevat geen informatie over jou en wordt naar onze server gestuurd op de dagen dat je de app gebruikt. Als je niet bent ingelogd, sturen we ook het aantal solves van die dag mee, de onderdelen die je hebt geopend (zoals de timer of de trainer) en of je het registratiescherm hebt geopend. Als je bent ingelogd, wordt het record van die dag aan je account gekoppeld. De gegevens worden na 400 dagen verwijderd en niet gedeeld met derden.",
     "section_3_title": "3. Verwerkte persoonsgegevens",
     "section_3_text": "Via het platform kunnen de volgende categorieën gegevens worden verzameld:",
@@ -5099,7 +5103,7 @@
     "deleted_title": "Wat er wordt verwijderd",
     "deleted_text": "Je solves, sessies, statistieken, berichten, profiel, geüploade bestanden en e-mailgeschiedenis worden permanent verwijderd. Verwijderde gegevens kunnen niet worden hersteld.",
     "kept_title": "Wat er bewaard blijft",
-    "kept_text": "Online Battle-potjes blijven in de geschiedenis van je tegenstander staan, maar de link naar jouw account verdwijnt. Serverlogs worden uiterlijk binnen 1 jaar gewist en back-ups na afloop van de back-upcyclus. Heb je een actief abonnement? Je account verwijderen zet dit niet stop; zeg het zelf op in de App Store of Google Play."
+    "kept_text": "Online Battle-potjes blijven in de geschiedenis van je tegenstander staan, maar de link naar jouw account verdwijnt. Serverlogs worden uiterlijk binnen 1 jaar gewist en back-ups na afloop van de back-upcyclus. Heb je een actief abonnement? Je account verwijderen zet dit niet stop; zeg het zelf op in de App Store of Google Play. Heb je een Pro-cadeau gekregen voor een WCA-wedstrijd, dan blijven je WCA ID en WCA-accountnummer in het cadeauregister staan, zodat iedereen het maar één keer krijgt."
   },
   "welcome_wca": {
     "eyebrow": "WCA-wedstrijden",
@@ -6042,6 +6046,8 @@
       "subject_expiry": "Gefeliciteerd! Je {{label}}-lidmaatschap is actief tot {{date}}",
       "message": "Gefeliciteerd! Je ZKT Timer {{label}}-lidmaatschap is succesvol geactiveerd. Je hebt onbeperkt toegang.",
       "message_expiry": "Gefeliciteerd! Je ZKT Timer {{label}}-lidmaatschap is succesvol geactiveerd. Je lidmaatschap is geldig tot {{date}}.",
+      "gift_subject": "Je Pro-cadeau staat klaar",
+      "gift_message": "Een cadeau van ZKT Timer voor je inschrijving bij {{competition}}: je hebt Pro tot {{date}}.",
       "link_text": "Bekijk je instellingen"
     },
     "subscription_changed": {
@@ -7073,6 +7079,51 @@
     "app": "De app voor iPhone en Android werkt ook zonder internetverbinding.",
     "returning_title": "Welkom terug",
     "returning": "Je hebt {{count}} solves op dit apparaat en nergens anders een kopie. Met een account staan ze ook als back-up op onze server."
+  },
+  "admin_wca_gift": {
+    "title": "Cadeau voor WCA-wedstrijden",
+    "subtitle": "Ingeschreven deelnemers krijgen Pro als ze hun WCA-account koppelen. Iedereen krijgt dit cadeau één keer in zijn leven.",
+    "competitors": "Deelnemers",
+    "family": "Familiekaartjes",
+    "staff": "Kaartjes voor de crew",
+    "table_given": "Gegeven / ingeschreven",
+    "status_open": "Open",
+    "status_closed": "Gesloten",
+    "manage_button": "Kaartjes en mensen",
+    "close_button": "Cadeau sluiten",
+    "open_button": "Cadeau openen",
+    "modal_title": "Pro-cadeau voor een WCA-wedstrijd",
+    "competition_label": "Link of ID van de WCA-wedstrijd",
+    "rule_now": "Ingeschreven leden die WCA al gekoppeld hebben, krijgen Pro zodra je opslaat. Hun dagen gaan dan in.",
+    "rule_longer": "Dagen worden niet opgeteld. Het langste lidmaatschap blijft.",
+    "rule_close": "Het cadeau en ongebruikte familiekaartjes sluiten de dag na de wedstrijd. Kaartjes voor de crew blijven werken.",
+    "delete_confirm_desc": "Het cadeau voor {{name}} verwijderen? De kaartjes werken dan niet meer.",
+    "pdf_button": "PDF downloaden ({{n}})",
+    "pdf_hint": "De PDF bevat alle ongebruikte kaartjes, ook die je al hebt geprint.",
+    "used_of": "{{used}} van {{total}} gebruikt",
+    "count_label": "Aantal",
+    "add_button": "Kaartjes toevoegen",
+    "add_success": "Kaartjes toegevoegd",
+    "people_title": "Wie het kreeg",
+    "people_count": "{{given}} van {{registered}} deelnemers",
+    "people_empty": "Nog niemand.",
+    "skip_longer": "Heeft al langer Pro",
+    "error_invalid_count": "Het aantal kaartjes moet tussen 0 en 200 liggen.",
+    "error_competition_not_found": "Deze wedstrijd is niet gevonden bij de WCA.",
+    "error_competition_over": "Deze wedstrijd is voorbij.",
+    "error_gift_closed": "Het cadeau is gesloten. Open het eerst.",
+    "error_gift_in_use": "Iemand heeft dit cadeau al gekregen, dus het kan niet worden verwijderd. Je kunt het wel sluiten."
+  },
+  "redeem_page": {
+    "title": "Code activeren",
+    "member_heading": "Pro activeren",
+    "member_text": "Pro komt op het account {{username}}.",
+    "activate": "Activeren",
+    "guest_heading": "Meld je aan voor je Pro",
+    "guest_text": "Je code blijft hier staan terwijl je je aanmeldt, je hoeft hem niet opnieuw te typen.",
+    "follow_hint": "Open je wedstrijd en tik op het belletje naast een deelnemer. Je krijgt een melding zodra de resultaten binnen zijn.",
+    "see_competitions": "Bekijk wedstrijden",
+    "error_network": "Geen verbinding. Controleer je internet en probeer het opnieuw."
   },
   "admin_competition_gift": {
     "title": "Wedstrijdcadeau",

@@ -45,6 +45,24 @@ export async function peekRateLimit(key: string, options?: RateLimitOptions): Pr
 	}
 }
 
+// Gives back one unit taken by checkRateLimit, for budgets that only count wrong
+// guesses: take first, return it when the guess was right. Peeking first and counting
+// later would let a burst of parallel guesses all pass before the first one is counted.
+// Never creates the key: a counter without a TTL would stay negative forever.
+export async function refundRateLimit(key: string): Promise<void> {
+	try {
+		const client = getRedisPubClient();
+		if (!client) return;
+		await client.eval(
+			"if redis.call('exists', KEYS[1]) == 1 then return redis.call('decr', KEYS[1]) end return 0",
+			1,
+			`cd:ratelimit:${key}`
+		);
+	} catch (e) {
+		logger.warn('Rate limit refund failed', {key, error: e});
+	}
+}
+
 export async function checkRateLimit(
 	key: string,
 	max: number,

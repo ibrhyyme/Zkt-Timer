@@ -3779,7 +3779,8 @@
     "manage_title": "Lượt kích hoạt",
     "manage_empty": "Chưa có ai sử dụng mã này",
     "tab_codes": "Mã",
-    "tab_competition": "Giải đấu"
+    "tab_competition": "Giải đấu",
+    "tab_wca": "WCA"
   },
   "admin_email": {
     "page_title": "Gửi email",
@@ -4735,7 +4736,10 @@
       "success_button": "Đã hiểu",
       "error_invalid": "Mã khuyến mãi không hợp lệ hoặc đã hết hạn",
       "error_used": "Bạn đã dùng mã này rồi",
-      "error_max_uses": "Mã này đã đạt giới hạn lượt dùng"
+      "error_max_uses": "Mã này đã đạt giới hạn lượt dùng",
+      "error_rate_limited": "Nhập sai mã quá nhiều lần. Hãy thử lại sau một giờ.",
+      "error_used_gift": "Bạn đã dùng một thẻ của giải đấu này rồi. Hãy tặng thẻ này cho người khác.",
+      "error_longer": "Pro của bạn vốn đã dài hơn thời gian mà mã này cho. Mã chưa bị dùng nên bạn có thể tặng người khác."
     }
   },
   "wca_integration": {
@@ -4948,7 +4952,7 @@
   "privacy": {
     "title": "Chính sách Quyền riêng tư và Thông báo Bảo vệ Dữ liệu",
     "app_identity": "Ứng dụng: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Nhà phát triển: İbrahim Yıldız.",
-    "last_update": "Cập nhật lần cuối: Ngày 15 tháng 12 năm 2026",
+    "last_update": "Cập nhật lần cuối: Ngày 16 tháng 12 năm 2026",
     "intro_1": "Tại ZKT Timer (\"Nền tảng\", \"Chúng tôi\"), chúng tôi rất coi trọng tính bảo mật và quyền riêng tư đối với dữ liệu cá nhân của người dùng (\"Người dùng\", \"Bạn\"). Thông báo này được lập theo Luật Bảo vệ Dữ liệu Cá nhân Thổ Nhĩ Kỳ số 6698 (\"KVKK\") và các quy định pháp luật liên quan để thông tin cho bạn về việc xử lý, lưu trữ và chuyển giao dữ liệu cá nhân của bạn.",
     "intro_2": "Thông báo này mang tính chất thông tin. Dữ liệu cá nhân của bạn được xử lý dựa trên các căn cứ pháp lý nêu dưới đây; khi cần sự đồng ý rõ ràng của bạn, chúng tôi sẽ yêu cầu riêng và rõ ràng.",
     "section_1_title": "1. Bên kiểm soát dữ liệu",
@@ -4964,7 +4968,7 @@
     "section_2_item_7": "Ghi lại số phút phiên hoạt động và các trang bạn mở, liên kết với tài khoản của bạn, nhằm thống kê người dùng hoạt động trong trang quản trị. Quản trị viên có thể xem dữ liệu này theo từng người dùng; các bản ghi sẽ bị xóa sau 90 ngày và không được chia sẻ với bên thứ ba.",
     "section_2_item_8": "Cung cấp hồ sơ công khai, bảng xếp hạng và các tính năng cộng đồng (phòng đấu, Online Battle, bạn bè, nhắn tin).",
     "section_2_item_9": "Gửi email và thông báo đẩy.",
-    "section_2_item_10": "Quản lý gói Pro và các giao dịch mua trong ứng dụng.",
+    "section_2_item_10": "Quản lý gói Pro, các giao dịch mua trong ứng dụng và quà Pro cho giải đấu. Nếu bạn liên kết tài khoản WCA, tài khoản đó sẽ được đối chiếu với danh sách đăng ký công khai của các giải đấu WCA có quà tặng. Nếu bạn nhận quà, WCA ID và số tài khoản WCA của bạn vẫn được lưu kể cả sau khi bạn xóa tài khoản, để mỗi người chỉ nhận một lần.",
     "section_2_item_11": "Lưu một mã ngẫu nhiên trên thiết bị của bạn để đếm có bao nhiêu người dùng ứng dụng và ứng dụng được dùng ra sao khi không có tài khoản. Mã này không chứa thông tin nào về bạn và được gửi đến máy chủ của chúng tôi vào những ngày bạn dùng ứng dụng. Nếu bạn chưa đăng nhập, số lượt giải trong ngày, các mục đã mở (chẳng hạn bộ đếm giờ hoặc trainer) và việc bạn có mở màn hình đăng ký hay không cũng được gửi kèm. Nếu bạn đã đăng nhập, bản ghi của ngày đó sẽ được liên kết với tài khoản của bạn. Các bản ghi sẽ bị xóa sau 400 ngày và không được chia sẻ với bên thứ ba.",
     "section_3_title": "3. Dữ liệu cá nhân được xử lý",
     "section_3_text": "Các danh mục dữ liệu sau có thể được thu thập thông qua Nền tảng:",
@@ -5063,7 +5067,7 @@
     "deleted_title": "Những dữ liệu sẽ bị xóa",
     "deleted_text": "Các lượt giải, phiên, số liệu thống kê, tin nhắn, hồ sơ cá nhân, tệp đã tải lên và nhật ký gửi email của bạn sẽ bị xóa vĩnh viễn. Dữ liệu đã xóa không thể khôi phục.",
     "kept_title": "Những dữ liệu được giữ lại",
-    "kept_text": "Các trận Online Battle vẫn được lưu trong lịch sử của đối thủ, nhưng liên kết đến tài khoản của bạn sẽ bị gỡ bỏ. Nhật ký máy chủ sẽ bị xóa muộn nhất trong vòng 1 năm, và các bản sao lưu sẽ được xóa khi hết chu kỳ sao lưu. Nếu bạn đang có gói đăng ký đang hoạt động, việc xóa tài khoản sẽ không tự hủy gói; bạn cần hủy gói trên App Store hoặc Google Play."
+    "kept_text": "Các trận Online Battle vẫn được lưu trong lịch sử của đối thủ, nhưng liên kết đến tài khoản của bạn sẽ bị gỡ bỏ. Nhật ký máy chủ sẽ bị xóa muộn nhất trong vòng 1 năm, và các bản sao lưu sẽ được xóa khi hết chu kỳ sao lưu. Nếu bạn đang có gói đăng ký đang hoạt động, việc xóa tài khoản sẽ không tự hủy gói; bạn cần hủy gói trên App Store hoặc Google Play. Nếu bạn đã nhận quà Pro cho một giải đấu WCA, WCA ID và số tài khoản WCA của bạn vẫn nằm trong bản ghi quà tặng, để mỗi người chỉ nhận một lần."
   },
   "welcome_wca": {
     "eyebrow": "Giải đấu WCA",
@@ -6005,6 +6009,8 @@
       "subject_expiry": "Chúc mừng! Gói hội viên {{label}} của bạn có hiệu lực đến {{date}}",
       "message": "Chúc mừng! Gói hội viên ZKT Timer {{label}} của bạn đã được kích hoạt thành công. Gói hội viên của bạn là không giới hạn thời gian.",
       "message_expiry": "Chúc mừng! Gói hội viên ZKT Timer {{label}} của bạn đã được kích hoạt thành công. Gói hội viên của bạn có hiệu lực đến ngày {{date}}.",
+      "gift_subject": "Quà Pro của bạn đã sẵn sàng",
+      "gift_message": "Quà từ ZKT Timer vì bạn đã đăng ký {{competition}}: bạn có Pro đến ngày {{date}}.",
       "link_text": "Xem cài đặt của bạn"
     },
     "subscription_changed": {
@@ -7033,6 +7039,51 @@
     "app": "Ứng dụng cho iPhone và Android hoạt động không cần kết nối mạng.",
     "returning_title": "Mừng bạn quay lại",
     "returning": "Bạn có {{count}} lượt giải trên thiết bị này và chưa có bản sao ở nơi nào khác. Tạo tài khoản để sao lưu cả lên máy chủ."
+  },
+  "admin_wca_gift": {
+    "title": "Quà cho giải đấu WCA",
+    "subtitle": "Thí sinh đã đăng ký sẽ nhận Pro khi liên kết tài khoản WCA. Mỗi người chỉ nhận quà này một lần trong đời.",
+    "competitors": "Thí sinh",
+    "family": "Thẻ cho gia đình",
+    "staff": "Thẻ cho ban tổ chức",
+    "table_given": "Đã tặng / đã đăng ký",
+    "status_open": "Đang mở",
+    "status_closed": "Đã đóng",
+    "manage_button": "Thẻ và người nhận",
+    "close_button": "Đóng quà tặng",
+    "open_button": "Mở quà tặng",
+    "modal_title": "Quà Pro cho một giải đấu WCA",
+    "competition_label": "Liên kết hoặc ID của giải đấu WCA",
+    "rule_now": "Thí sinh đã đăng ký và đã liên kết WCA sẽ nhận Pro ngay khi bạn lưu, và số ngày được tính từ lúc đó.",
+    "rule_longer": "Số ngày không cộng dồn. Gói dài hơn được giữ lại.",
+    "rule_close": "Quà tặng và các thẻ gia đình chưa dùng sẽ đóng vào ngày sau giải đấu. Thẻ cho ban tổ chức vẫn dùng được.",
+    "delete_confirm_desc": "Xóa quà tặng cho {{name}}? Các thẻ của quà này sẽ không dùng được nữa.",
+    "pdf_button": "Tải PDF ({{n}})",
+    "pdf_hint": "PDF gồm tất cả thẻ chưa dùng, kể cả những thẻ bạn đã in trước đó.",
+    "used_of": "Đã dùng {{used}}/{{total}}",
+    "count_label": "Số lượng",
+    "add_button": "Thêm thẻ",
+    "add_success": "Đã thêm thẻ",
+    "people_title": "Ai đã nhận",
+    "people_count": "{{given}} trong {{registered}} thí sinh",
+    "people_empty": "Chưa có ai.",
+    "skip_longer": "Đã có Pro dài hơn",
+    "error_invalid_count": "Số thẻ phải từ 0 đến 200.",
+    "error_competition_not_found": "Không tìm thấy giải đấu này trên WCA.",
+    "error_competition_over": "Giải đấu này đã kết thúc.",
+    "error_gift_closed": "Quà tặng đang đóng. Hãy mở lại trước.",
+    "error_gift_in_use": "Đã có người nhận quà này nên không thể xóa. Bạn có thể đóng lại."
+  },
+  "redeem_page": {
+    "title": "Kích hoạt mã",
+    "member_heading": "Kích hoạt Pro",
+    "member_text": "Pro sẽ được thêm vào tài khoản {{username}}.",
+    "activate": "Kích hoạt",
+    "guest_heading": "Đăng ký để nhận Pro",
+    "guest_text": "Mã vẫn được giữ ở đây trong lúc bạn đăng ký, không cần nhập lại.",
+    "follow_hint": "Mở giải đấu của bạn và chạm vào biểu tượng chuông cạnh một thí sinh. Bạn sẽ nhận thông báo khi có kết quả của họ.",
+    "see_competitions": "Xem các giải đấu",
+    "error_network": "Không có kết nối. Hãy kiểm tra mạng rồi thử lại."
   },
   "admin_competition_gift": {
     "title": "Quà tặng giải đấu",

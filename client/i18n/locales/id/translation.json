@@ -3779,7 +3779,8 @@
     "manage_title": "Penukaran",
     "manage_empty": "Belum ada yang menggunakan kode ini",
     "tab_codes": "Kode",
-    "tab_competition": "Kompetisi"
+    "tab_competition": "Kompetisi",
+    "tab_wca": "WCA"
   },
   "admin_email": {
     "page_title": "Kirim Email",
@@ -4735,7 +4736,10 @@
       "success_button": "Mengerti",
       "error_invalid": "Kode promo tidak valid atau sudah kedaluwarsa",
       "error_used": "Kamu sudah pernah menggunakan kode ini",
-      "error_max_uses": "Kode ini sudah mencapai batas penggunaan"
+      "error_max_uses": "Kode ini sudah mencapai batas penggunaan",
+      "error_rate_limited": "Terlalu banyak kode salah. Coba lagi dalam satu jam.",
+      "error_used_gift": "Kamu sudah memakai kartu dari kompetisi ini. Berikan yang ini ke orang lain.",
+      "error_longer": "Pro kamu sudah lebih lama daripada yang diberikan kode ini. Kodenya belum terpakai, jadi bisa kamu berikan ke orang lain."
     }
   },
   "wca_integration": {
@@ -4948,7 +4952,7 @@
   "privacy": {
     "title": "Kebijakan Privasi dan Pemberitahuan Perlindungan Data",
     "app_identity": "Aplikasi: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Pengembang: İbrahim Yıldız.",
-    "last_update": "Terakhir diperbarui: 15 Desember 2026",
+    "last_update": "Terakhir diperbarui: 16 Desember 2026",
     "intro_1": "Di ZKT Timer (\"Platform\", \"Kami\"), kami sangat mementingkan keamanan dan privasi data pribadi pengguna kami (\"Pengguna\", \"Kamu\"). Pemberitahuan ini disusun sesuai dengan Undang-Undang Perlindungan Data Pribadi Turki No. 6698 (\"KVKK\") dan peraturan terkait untuk menginformasikan pemrosesan, penyimpanan, dan transfer data pribadimu.",
     "intro_2": "Pemberitahuan ini hanya bersifat informatif. Data pribadimu diproses berdasarkan dasar hukum di bawah ini; jika persetujuan eksplisitmu diperlukan, persetujuan akan diminta secara terpisah dan jelas.",
     "section_1_title": "1. Pengendali Data",
@@ -4964,7 +4968,7 @@
     "section_2_item_7": "Mencatat durasi sesi dan halaman yang kamu buka, terhubung ke akunmu, untuk statistik pengguna aktif di panel admin. Pengurus dapat melihat data ini per pengguna; catatan akan dihapus setelah 90 hari dan tidak dibagikan kepada pihak ketiga.",
     "section_2_item_8": "Menyediakan profil publik, peringkat, dan fitur komunitas (room, Online Battle, teman, perpesanan).",
     "section_2_item_9": "Mengirim email dan notifikasi push.",
-    "section_2_item_10": "Mengelola langganan Pro dan pembelian dalam aplikasi.",
+    "section_2_item_10": "Mengelola langganan Pro, pembelian dalam aplikasi, dan hadiah Pro untuk kompetisi. Jika kamu menautkan akun WCA, akun itu dicocokkan dengan daftar pendaftaran publik kompetisi WCA yang punya hadiah. Jika kamu menerima hadiah, WCA ID dan nomor akun WCA kamu tetap disimpan meskipun akunmu dihapus, agar setiap orang hanya menerimanya sekali.",
     "section_2_item_11": "Menyimpan ID acak di perangkatmu untuk menghitung berapa banyak orang yang memakai aplikasi dan bagaimana aplikasi dipakai tanpa akun. ID ini tidak berisi informasi apa pun tentang kamu dan dikirim ke server kami pada hari kamu memakai aplikasi. Jika kamu tidak masuk, jumlah solve hari itu, bagian yang dibuka (misalnya timer atau trainer), dan apakah kamu membuka layar pendaftaran juga ikut dikirim. Jika kamu sedang masuk, catatan hari itu terhubung ke akunmu. Catatan akan dihapus setelah 400 hari dan tidak dibagikan kepada pihak ketiga.",
     "section_3_title": "3. Data Pribadi yang Diproses",
     "section_3_text": "Kategori data berikut dapat dikumpulkan melalui Platform:",
@@ -5063,7 +5067,7 @@
     "deleted_title": "Apa saja yang dihapus",
     "deleted_text": "Solve, sesi, statistik, pesan, profil, file yang diunggah, dan riwayat pengiriman email akan dihapus permanen. Data yang dihapus tidak bisa dipulihkan.",
     "kept_title": "Apa yang tetap tersimpan",
-    "kept_text": "Pertandingan Online Battle tetap ada di riwayat lawan, tanpa tautan ke akunmu. Catatan server dihapus paling lambat dalam 1 tahun, dan cadangan data dihapus di akhir siklus pencadangan. Jika kamu punya langganan aktif, menghapus akun tidak membatalkannya; kamu harus membatalkannya lewat App Store atau Google Play."
+    "kept_text": "Pertandingan Online Battle tetap ada di riwayat lawan, tanpa tautan ke akunmu. Catatan server dihapus paling lambat dalam 1 tahun, dan cadangan data dihapus di akhir siklus pencadangan. Jika kamu punya langganan aktif, menghapus akun tidak membatalkannya; kamu harus membatalkannya lewat App Store atau Google Play. Jika kamu pernah menerima hadiah Pro untuk kompetisi WCA, WCA ID dan nomor akun WCA kamu tetap ada di catatan hadiah, agar setiap orang hanya menerimanya sekali."
   },
   "welcome_wca": {
     "eyebrow": "Kompetisi WCA",
@@ -6005,6 +6009,8 @@
       "subject_expiry": "Selamat! Keanggotaan {{label}} kamu aktif sampai {{date}}",
       "message": "Selamat! Keanggotaan ZKT Timer {{label}} kamu berhasil diaktifkan. Keanggotaanmu tidak berbatas waktu.",
       "message_expiry": "Selamat! Keanggotaan ZKT Timer {{label}} kamu berhasil diaktifkan. Keanggotaanmu berlaku sampai {{date}}.",
+      "gift_subject": "Hadiah Pro kamu sudah siap",
+      "gift_message": "Hadiah dari ZKT Timer karena kamu terdaftar di {{competition}}: kamu punya Pro sampai {{date}}.",
       "link_text": "Lihat pengaturanmu"
     },
     "subscription_changed": {
@@ -7033,6 +7039,51 @@
     "app": "Aplikasi iPhone dan Android bisa dipakai tanpa koneksi internet.",
     "returning_title": "Selamat datang kembali",
     "returning": "Ada {{count}} solve di perangkat ini dan tidak ada salinannya di tempat lain. Buat akun agar dicadangkan juga ke server kami."
+  },
+  "admin_wca_gift": {
+    "title": "Hadiah kompetisi WCA",
+    "subtitle": "Peserta terdaftar mendapat Pro saat menautkan akun WCA. Setiap orang mendapat hadiah ini sekali seumur hidup.",
+    "competitors": "Peserta",
+    "family": "Kartu keluarga",
+    "staff": "Kartu panitia",
+    "table_given": "Diberikan / terdaftar",
+    "status_open": "Dibuka",
+    "status_closed": "Ditutup",
+    "manage_button": "Kartu dan orang",
+    "close_button": "Tutup hadiah",
+    "open_button": "Buka hadiah",
+    "modal_title": "Hadiah Pro untuk kompetisi WCA",
+    "competition_label": "Tautan atau ID kompetisi WCA",
+    "rule_now": "Peserta terdaftar yang sudah menautkan WCA langsung mendapat Pro begitu kamu menyimpan, dan harinya mulai dihitung saat itu.",
+    "rule_longer": "Hari tidak dijumlahkan. Keanggotaan yang lebih lama tetap berlaku.",
+    "rule_close": "Hadiah dan kartu keluarga yang belum terpakai ditutup sehari setelah kompetisi. Kartu panitia tetap berlaku.",
+    "delete_confirm_desc": "Hapus hadiah untuk {{name}}? Kartunya tidak akan berfungsi lagi.",
+    "pdf_button": "Unduh PDF ({{n}})",
+    "pdf_hint": "PDF berisi semua kartu yang belum terpakai, termasuk yang sudah pernah kamu cetak.",
+    "used_of": "{{used}} dari {{total}} terpakai",
+    "count_label": "Jumlah",
+    "add_button": "Tambah kartu",
+    "add_success": "Kartu ditambahkan",
+    "people_title": "Siapa yang dapat",
+    "people_count": "{{given}} dari {{registered}} peserta",
+    "people_empty": "Belum ada.",
+    "skip_longer": "Sudah punya Pro lebih lama",
+    "error_invalid_count": "Jumlah kartu harus antara 0 dan 200.",
+    "error_competition_not_found": "Kompetisi ini tidak ditemukan di WCA.",
+    "error_competition_over": "Kompetisi ini sudah selesai.",
+    "error_gift_closed": "Hadiah ditutup. Buka dulu.",
+    "error_gift_in_use": "Sudah ada yang mendapat hadiah ini, jadi tidak bisa dihapus. Kamu bisa menutupnya."
+  },
+  "redeem_page": {
+    "title": "Aktifkan kode",
+    "member_heading": "Aktifkan Pro",
+    "member_text": "Pro akan masuk ke akun {{username}}.",
+    "activate": "Aktifkan",
+    "guest_heading": "Daftar untuk mendapatkan Pro",
+    "guest_text": "Kodemu tetap tersimpan di sini selama kamu mendaftar, jadi tidak perlu diketik lagi.",
+    "follow_hint": "Buka kompetisimu dan ketuk ikon lonceng di samping peserta. Kamu dapat notifikasi saat hasilnya masuk.",
+    "see_competitions": "Lihat kompetisi",
+    "error_network": "Tidak ada koneksi. Periksa internetmu lalu coba lagi."
   },
   "admin_competition_gift": {
     "title": "Hadiah kompetisi",

@@ -193,6 +193,7 @@ export class AdminReportResolver {
 					where: {status: 'granted'},
 					select: {granted_at: true, pro_until: true},
 				},
+				wca_pro_gift: {select: {granted_at: true, pro_until: true}},
 			},
 			orderBy: {created_at: 'desc'},
 		});
@@ -200,10 +201,14 @@ export class AdminReportResolver {
 		const now = new Date();
 		return users.map((u) => {
 			const info = classifyMembership(
-				{...u, redemptions: u.promo_code_redemptions, competition_gifts: u.competition_pro_gifts},
+				{
+					...u,
+					redemptions: u.promo_code_redemptions,
+					competition_gifts: [...u.competition_pro_gifts, ...(u.wca_pro_gift ? [u.wca_pro_gift] : [])],
+				},
 				now
 			);
-			const {promo_code_redemptions, competition_pro_gifts, ...user} = u;
+			const {promo_code_redemptions, competition_pro_gifts, wca_pro_gift, ...user} = u;
 			return {
 				user: user as any,
 				tier: info.tier,

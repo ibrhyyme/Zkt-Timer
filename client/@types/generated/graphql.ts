@@ -1635,6 +1635,7 @@ export type Mutation = {
   addNewSmartDevice?: Maybe<SmartDevice>;
   addSupportTicketMessage?: Maybe<SupportTicketMessage>;
   addWarmupSolves?: Maybe<Scalars['Boolean']>;
+  addWcaProGiftCodes?: Maybe<Scalars['Boolean']>;
   adminDeleteClientCrashGroup?: Maybe<Scalars['Boolean']>;
   adminDeleteTrainerAlternative?: Maybe<TrainerAlternative>;
   adminDeleteUserAccount?: Maybe<UserAccount>;
@@ -1675,6 +1676,7 @@ export type Mutation = {
   createSolve?: Maybe<Solve>;
   createSupportTicket?: Maybe<SupportTicket>;
   createUserAccount?: Maybe<PublicUserAccount>;
+  createWcaProGift?: Maybe<Scalars['Boolean']>;
   deleteAlgSet?: Maybe<Scalars['Boolean']>;
   deleteAlgorithmOverride?: Maybe<AlgorithmOverride>;
   deleteAllNotifications?: Maybe<Scalars['Int']>;
@@ -1703,6 +1705,7 @@ export type Mutation = {
   deleteTopSolve?: Maybe<TopSolve>;
   deleteTrainingSolves?: Maybe<Scalars['Void']>;
   deleteUserAccount?: Maybe<PublicUserAccount>;
+  deleteWcaProGift?: Maybe<Scalars['Boolean']>;
   editBadgeType?: Maybe<BadgeType>;
   editMessage?: Maybe<Message>;
   ensureSmartCube?: Maybe<Cube>;
@@ -1770,6 +1773,7 @@ export type Mutation = {
   setTyping?: Maybe<Scalars['Boolean']>;
   setUserPassword?: Maybe<PublicUserAccount>;
   setVerifiedStatus?: Maybe<UserAccount>;
+  setWcaProGiftOpen?: Maybe<Scalars['Boolean']>;
   socialSignIn?: Maybe<SocialSignInResult>;
   splitSession?: Maybe<Session>;
   togglePromoCodeActive?: Maybe<PromoCode>;
@@ -1851,6 +1855,14 @@ export type MutationAddSupportTicketMessageArgs = {
 
 export type MutationAddWarmupSolvesArgs = {
   solves?: InputMaybe<Array<InputMaybe<WarmupSolveInput>>>;
+};
+
+
+export type MutationAddWcaProGiftCodesArgs = {
+  audience?: InputMaybe<Scalars['String']>;
+  campaignId?: InputMaybe<Scalars['String']>;
+  count?: InputMaybe<Scalars['Int']>;
+  days?: InputMaybe<Scalars['Int']>;
 };
 
 
@@ -2070,6 +2082,11 @@ export type MutationCreateUserAccountArgs = {
 };
 
 
+export type MutationCreateWcaProGiftArgs = {
+  input?: InputMaybe<WcaProGiftInput>;
+};
+
+
 export type MutationDeleteAlgSetArgs = {
   id?: InputMaybe<Scalars['String']>;
 };
@@ -2188,6 +2205,11 @@ export type MutationDeleteTopSolveArgs = {
 
 export type MutationDeleteTrainingSolvesArgs = {
   id?: InputMaybe<Scalars['String']>;
+};
+
+
+export type MutationDeleteWcaProGiftArgs = {
+  campaignId?: InputMaybe<Scalars['String']>;
 };
 
 
@@ -2537,6 +2559,12 @@ export type MutationSetUserPasswordArgs = {
 export type MutationSetVerifiedStatusArgs = {
   userId?: InputMaybe<Scalars['String']>;
   verified?: InputMaybe<Scalars['Boolean']>;
+};
+
+
+export type MutationSetWcaProGiftOpenArgs = {
+  campaignId?: InputMaybe<Scalars['String']>;
+  open?: InputMaybe<Scalars['Boolean']>;
 };
 
 
@@ -3194,6 +3222,9 @@ export type Query = {
   wcaLiveCompetitorResults?: Maybe<WcaLiveCompetitorResults>;
   wcaLiveRoundResults?: Maybe<WcaLiveRoundResults>;
   wcaMe?: Maybe<WcaAccount>;
+  wcaProGiftCampaigns?: Maybe<Array<Maybe<WcaProGiftCampaignInfo>>>;
+  wcaProGiftCodes?: Maybe<Array<Maybe<WcaProGiftCode>>>;
+  wcaProGifts?: Maybe<Array<Maybe<WcaProGiftInfo>>>;
   wcaRecentRecords?: Maybe<Array<Maybe<WcaRecentRecord>>>;
   wcaRecords?: Maybe<Array<Maybe<WcaRecord>>>;
   wcaResults?: Maybe<Array<Maybe<WcaResult>>>;
@@ -3630,6 +3661,16 @@ export type QueryWcaLiveCompetitorResultsArgs = {
 
 export type QueryWcaLiveRoundResultsArgs = {
   input?: InputMaybe<WcaLiveRoundInput>;
+};
+
+
+export type QueryWcaProGiftCodesArgs = {
+  campaignId?: InputMaybe<Scalars['String']>;
+};
+
+
+export type QueryWcaProGiftsArgs = {
+  campaignId?: InputMaybe<Scalars['String']>;
 };
 
 
@@ -4998,6 +5039,57 @@ export type WcaPersonalBest = {
   nationalRanking?: Maybe<Scalars['Int']>;
   type?: Maybe<Scalars['String']>;
   worldRanking?: Maybe<Scalars['Int']>;
+};
+
+export type WcaProGiftCampaignInfo = {
+  __typename?: 'WcaProGiftCampaignInfo';
+  closed_by_hand?: Maybe<Scalars['Boolean']>;
+  closes_at?: Maybe<Scalars['DateTime']>;
+  competition_id?: Maybe<Scalars['String']>;
+  competition_name?: Maybe<Scalars['String']>;
+  days?: Maybe<Scalars['Int']>;
+  end_date?: Maybe<Scalars['DateTime']>;
+  family_codes?: Maybe<Scalars['Int']>;
+  family_used?: Maybe<Scalars['Int']>;
+  granted_count?: Maybe<Scalars['Int']>;
+  id?: Maybe<Scalars['String']>;
+  is_open?: Maybe<Scalars['Boolean']>;
+  registered_count?: Maybe<Scalars['Int']>;
+  roster_synced_at?: Maybe<Scalars['DateTime']>;
+  skipped_count?: Maybe<Scalars['Int']>;
+  staff_codes?: Maybe<Scalars['Int']>;
+  staff_used?: Maybe<Scalars['Int']>;
+  start_date?: Maybe<Scalars['DateTime']>;
+  waiting_count?: Maybe<Scalars['Int']>;
+};
+
+export type WcaProGiftCode = {
+  __typename?: 'WcaProGiftCode';
+  audience?: Maybe<Scalars['String']>;
+  code?: Maybe<Scalars['String']>;
+  days?: Maybe<Scalars['Int']>;
+  expires_at?: Maybe<Scalars['DateTime']>;
+  used?: Maybe<Scalars['Boolean']>;
+  used_by?: Maybe<Scalars['String']>;
+};
+
+export type WcaProGiftInfo = {
+  __typename?: 'WcaProGiftInfo';
+  id?: Maybe<Scalars['String']>;
+  pro_until?: Maybe<Scalars['DateTime']>;
+  skip_reason?: Maybe<Scalars['String']>;
+  status?: Maybe<Scalars['String']>;
+  username?: Maybe<Scalars['String']>;
+  wca_id?: Maybe<Scalars['String']>;
+};
+
+export type WcaProGiftInput = {
+  competition?: InputMaybe<Scalars['String']>;
+  days?: InputMaybe<Scalars['Int']>;
+  family_count?: InputMaybe<Scalars['Int']>;
+  family_days?: InputMaybe<Scalars['Int']>;
+  staff_count?: InputMaybe<Scalars['Int']>;
+  staff_days?: InputMaybe<Scalars['Int']>;
 };
 
 export type WcaRankingRow = {

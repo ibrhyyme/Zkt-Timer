@@ -44,6 +44,7 @@ export * from './WcaResult.schema';
 export * from './WcaSchedule.schema';
 export * from './PromoCode.schema';
 export * from './CompetitionProGift.schema';
+export * from './WcaProGift.schema';
 export * from './ZktPublic.schema';
 export * from './ZktJudge.schema';
 export * from './IAP.schema';

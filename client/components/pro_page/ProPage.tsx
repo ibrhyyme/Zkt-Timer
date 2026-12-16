@@ -6,13 +6,14 @@ import {
 } from 'phosphor-react';
 import CountUp from '../stats/common/count_up/CountUp';
 import {useDispatch} from 'react-redux';
-import {gql, useQuery} from '@apollo/client';
+import {useQuery} from '@apollo/client';
 import block from '../../styles/bem';
 import {gqlMutate} from '../api';
 import {openModal} from '../../actions/general';
 import {getMe} from '../../actions/account';
 import {toastError, toastSuccess} from '../../util/toast';
 import PromoSuccessModal from './PromoSuccessModal';
+import {promoErrorKey, REDEEM_PROMO} from './redeem_promo';
 import {useMe} from '../../util/hooks/useMe';
 import {isPro} from '../../lib/pro';
 import {PRO_FEATURE_GROUPS, PRO_FEATURES, ProFeature} from '../../lib/pro_features';
@@ -130,16 +131,6 @@ function FeatureRow({feature, index}: {feature: ProFeature; index: number}) {
 	);
 }
 
-const REDEEM_PROMO = gql`
-	mutation RedeemPromo($code: String!) {
-		redeemPromoCode(code: $code) {
-			success
-			membership_type
-			expires_at
-		}
-	}
-`;
-
 interface IapOfferings {
 	monthly?: any;
 	yearly?: any;
@@ -237,14 +228,7 @@ function ProPageContent() {
 				));
 			}
 		} catch (e: any) {
-			const msg = e?.message || '';
-			if (msg.includes('already_used')) {
-				toastError(t('pro_page.promo.error_used'));
-			} else if (msg.includes('max_uses')) {
-				toastError(t('pro_page.promo.error_max_uses'));
-			} else {
-				toastError(t('pro_page.promo.error_invalid'));
-			}
+			toastError(t(promoErrorKey(e)));
 		} finally {
 			setRedeeming(false);
 		}

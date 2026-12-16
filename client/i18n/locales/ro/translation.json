@@ -3849,7 +3849,8 @@
     "manage_title": "Revendicări",
     "manage_empty": "Nimeni nu a folosit acest cod încă",
     "tab_codes": "Coduri",
-    "tab_competition": "Competiție"
+    "tab_competition": "Competiție",
+    "tab_wca": "WCA"
   },
   "admin_email": {
     "page_title": "Trimite email",
@@ -4807,7 +4808,10 @@
       "success_button": "Am înțeles",
       "error_invalid": "Cod promoțional invalid sau expirat",
       "error_used": "Ai folosit deja acest cod",
-      "error_max_uses": "Acest cod a atins limita maximă de utilizări"
+      "error_max_uses": "Acest cod a atins limita maximă de utilizări",
+      "error_rate_limited": "Prea multe coduri greșite. Încearcă din nou peste o oră.",
+      "error_used_gift": "Ai folosit deja un card de la această competiție. Dă-l pe acesta altcuiva.",
+      "error_longer": "Pro-ul tău durează deja mai mult decât oferă acest cod. Codul a rămas nefolosit, așa că îl poți da altcuiva."
     }
   },
   "wca_integration": {
@@ -5020,7 +5024,7 @@
   "privacy": {
     "title": "Politica de confidențialitate și protecția datelor",
     "app_identity": "Aplicație: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Dezvoltator: İbrahim Yıldız.",
-    "last_update": "Ultima actualizare: 15 decembrie 2026",
+    "last_update": "Ultima actualizare: 16 decembrie 2026",
     "intro_1": "La ZKT Timer („Platforma”, „Noi”), punem mare preț pe securitatea și confidențialitatea datelor personale ale utilizatorilor noștri („Utilizatorul”, „Tu”). Această notificare a fost întocmită conform Legii turce nr. 6698 privind protecția datelor cu caracter personal („KVKK”) și legislației conexe, pentru a te informa cu privire la prelucrarea, stocarea și transferul datelor tale personale.",
     "intro_2": "Această notificare are rol informativ. Datele tale personale sunt prelucrate pe temeiurile legale menționate mai jos; acolo unde este necesar acordul tău explicit, acesta este cerut separat și clar.",
     "section_1_title": "1. Operatorul de date",
@@ -5036,7 +5040,7 @@
     "section_2_item_7": "Înregistrarea minutelor de sesiune și a paginilor pe care le deschizi, asociate contului tău, pentru statistici despre utilizatorii activi în panoul de administrare. Administratorii pot vedea aceste date per utilizator; înregistrările sunt șterse după 90 de zile și nu sunt partajate cu terți.",
     "section_2_item_8": "Furnizarea de profiluri publice, clasamente și funcții pentru comunitate (camere, Online Battle, prieteni, mesaje).",
     "section_2_item_9": "Trimiterea de e-mailuri și notificări push.",
-    "section_2_item_10": "Gestionarea abonamentului Pro și a achizițiilor din aplicație.",
+    "section_2_item_10": "Gestionarea abonamentului Pro, a achizițiilor din aplicație și a cadourilor Pro pentru competiții. Dacă îți conectezi contul WCA, acesta este comparat cu lista publică de înscrieri a competițiilor WCA care au un cadou. Dacă primești un cadou, WCA ID-ul și numărul contului tău WCA se păstrează și după ce îți ștergi contul, pentru ca fiecare persoană să îl primească o singură dată.",
     "section_2_item_11": "Păstrarea unui identificator aleatoriu pe dispozitivul tău, pentru a număra câte persoane folosesc aplicația și cum este folosită fără cont. Identificatorul nu conține nicio informație despre tine și este trimis serverului nostru în zilele în care folosești aplicația. Dacă nu ești conectat, se trimit și numărul de rezolvări din acea zi, secțiunile deschise (de exemplu cronometrul sau antrenorul) și dacă ai deschis ecranul de înregistrare. Dacă ești conectat, înregistrarea acelei zile este asociată contului tău. Înregistrările sunt șterse după 400 de zile și nu sunt partajate cu terți.",
     "section_3_title": "3. Date cu caracter personal prelucrate",
     "section_3_text": "Următoarele categorii de date pot fi colectate prin intermediul Platformei:",
@@ -5135,7 +5139,7 @@
     "deleted_title": "Ce se șterge",
     "deleted_text": "Rezolvările, sesiunile, statisticile, mesajele, profilul, fișierele încărcate și istoricul de e-mailuri sunt șterse definitiv. Datele șterse nu mai pot fi recuperate.",
     "kept_title": "Ce se păstrează",
-    "kept_text": "Meciurile Online Battle rămân în istoricul adversarului tău, dar asocierea cu contul tău este eliminată. Înregistrările de pe server sunt șterse în cel mult 1 an, iar copiile de rezervă la finalul ciclului de backup. Dacă ai un abonament activ, ștergerea contului nu îl anulează; trebuie să-l anulezi din App Store sau Google Play."
+    "kept_text": "Meciurile Online Battle rămân în istoricul adversarului tău, dar asocierea cu contul tău este eliminată. Înregistrările de pe server sunt șterse în cel mult 1 an, iar copiile de rezervă la finalul ciclului de backup. Dacă ai un abonament activ, ștergerea contului nu îl anulează; trebuie să-l anulezi din App Store sau Google Play. Dacă ai primit un cadou Pro pentru o competiție WCA, WCA ID-ul și numărul contului tău WCA rămân în evidența cadoului, pentru ca fiecare persoană să îl primească o singură dată."
   },
   "welcome_wca": {
     "eyebrow": "Competiții WCA",
@@ -6079,6 +6083,8 @@
       "subject_expiry": "Felicitări! Abonamentul tău {{label}} este activ până la {{date}}",
       "message": "Felicitări! Abonamentul tău ZKT Timer {{label}} a fost activat cu succes. Abonamentul tău este nelimitat.",
       "message_expiry": "Felicitări! Abonamentul tău ZKT Timer {{label}} a fost activat cu succes. Abonamentul tău este valabil până la {{date}}.",
+      "gift_subject": "Cadoul tău Pro este gata",
+      "gift_message": "Un cadou de la ZKT Timer pentru înscrierea ta la {{competition}}: ai Pro până la {{date}}.",
       "link_text": "Vezi setările tale"
     },
     "subscription_changed": {
@@ -7113,6 +7119,51 @@
     "app": "Aplicația pentru iPhone și Android funcționează și fără conexiune la internet.",
     "returning_title": "Bine ai revenit",
     "returning": "Rezolvări pe acest dispozitiv: {{count}}, fără nicio copie în altă parte. Cu un cont, au backup și pe serverul nostru."
+  },
+  "admin_wca_gift": {
+    "title": "Cadou pentru competiții WCA",
+    "subtitle": "Concurenții înscriși primesc Pro când își conectează contul WCA. Fiecare persoană primește acest cadou o singură dată în viață.",
+    "competitors": "Concurenți",
+    "family": "Carduri pentru familii",
+    "staff": "Carduri pentru echipă",
+    "table_given": "Oferite / înscriși",
+    "status_open": "Deschis",
+    "status_closed": "Închis",
+    "manage_button": "Carduri și persoane",
+    "close_button": "Închide cadoul",
+    "open_button": "Deschide cadoul",
+    "modal_title": "Cadou Pro pentru o competiție WCA",
+    "competition_label": "Linkul sau ID-ul competiției WCA",
+    "rule_now": "Membrii înscriși care și-au conectat deja contul WCA primesc Pro imediat ce salvezi, iar zilele lor încep atunci.",
+    "rule_longer": "Zilele nu se adună. Rămâne abonamentul mai lung.",
+    "rule_close": "Cadoul și cardurile de familie nefolosite se închid a doua zi după competiție. Cardurile pentru echipă rămân valabile.",
+    "delete_confirm_desc": "Ștergi cadoul pentru {{name}}? Cardurile lui nu vor mai funcționa.",
+    "pdf_button": "Descarcă PDF ({{n}})",
+    "pdf_hint": "PDF-ul conține toate cardurile nefolosite, inclusiv pe cele printate deja.",
+    "used_of": "{{used}} din {{total}} folosite",
+    "count_label": "Număr",
+    "add_button": "Adaugă carduri",
+    "add_success": "Carduri adăugate",
+    "people_title": "Cine l-a primit",
+    "people_count": "{{given}} din {{registered}} concurenți",
+    "people_empty": "Încă nimeni.",
+    "skip_longer": "Are deja un Pro mai lung",
+    "error_invalid_count": "Numărul de carduri trebuie să fie între 0 și 200.",
+    "error_competition_not_found": "Competiția nu a fost găsită pe WCA.",
+    "error_competition_over": "Această competiție s-a încheiat.",
+    "error_gift_closed": "Cadoul este închis. Deschide-l mai întâi.",
+    "error_gift_in_use": "Cineva a primit deja acest cadou, așa că nu poate fi șters. Îl poți închide."
+  },
+  "redeem_page": {
+    "title": "Activează un cod",
+    "member_heading": "Activează Pro",
+    "member_text": "Pro se adaugă la contul {{username}}.",
+    "activate": "Activează",
+    "guest_heading": "Înregistrează-te ca să primești Pro",
+    "guest_text": "Codul rămâne aici cât te înregistrezi, nu trebuie să-l scrii din nou.",
+    "follow_hint": "Deschide competiția ta și apasă pe clopoțelul de lângă un concurent. Primești o notificare când îi apar rezultatele.",
+    "see_competitions": "Vezi competițiile",
+    "error_network": "Nu există conexiune. Verifică internetul și încearcă din nou."
   },
   "admin_competition_gift": {
     "title": "Cadou competiție",

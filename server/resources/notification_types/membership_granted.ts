@@ -21,12 +21,20 @@ export default class MembershipGrantedNotification extends Notification {
 		this.i18n = createI18nInstance(this.locale);
 	}
 
-	private t(key: string, vars?: Record<string, string>): string {
+	protected t(key: string, vars?: Record<string, string>): string {
 		return this.i18n.t(`notifications.membership_granted.${key}`, vars as any) as string;
 	}
 
 	private get label(): string {
 		return this.membershipType === 'premium' ? 'Premium' : 'Pro';
+	}
+
+	protected formatDate(date: Date): string {
+		return date.toLocaleDateString(LANGUAGE_INFO[this.locale as SupportedLanguage]?.locale || 'en-US', {
+			day: 'numeric',
+			month: 'long',
+			year: 'numeric',
+		});
 	}
 
 	private formatDateTime(date: Date): string {

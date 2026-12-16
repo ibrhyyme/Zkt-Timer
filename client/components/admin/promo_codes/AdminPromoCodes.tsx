@@ -14,10 +14,11 @@ import CreatePromoCodeModal from './CreatePromoCodeModal';
 import ManagePromoCodeModal from './ManagePromoCodeModal';
 import TabBar from '../../common/tab_bar/TabBar';
 import CompetitionProGifts from './CompetitionProGifts';
+import WcaProGifts from './WcaProGifts';
 
 const b = block('admin-promo-codes');
 
-type PromoTab = 'codes' | 'competition';
+type PromoTab = 'codes' | 'competition' | 'wca';
 
 const GET_PROMO_CODES = gql`
 	query GetPromoCodes {
@@ -149,15 +150,16 @@ export default function AdminPromoCodes() {
 			tabs={[
 				{id: 'codes', label: t('tab_codes')},
 				{id: 'competition', label: t('tab_competition')},
+				{id: 'wca', label: t('tab_wca')},
 			]}
 		/>
 	);
 
-	if (tab === 'competition') {
+	if (tab !== 'codes') {
 		return (
 			<div className={b()}>
 				{tabs}
-				<CompetitionProGifts />
+				{tab === 'wca' ? <WcaProGifts /> : <CompetitionProGifts />}
 			</div>
 		);
 	}

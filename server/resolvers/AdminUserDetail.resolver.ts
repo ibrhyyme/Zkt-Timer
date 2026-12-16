@@ -38,6 +38,7 @@ export class AdminUserDetailResolver {
 					where: {status: 'granted'},
 					select: {granted_at: true, pro_until: true},
 				},
+				wca_pro_gift: {select: {granted_at: true, pro_until: true}},
 				pushTokens: {select: {platform: true, updatedAt: true}},
 			},
 		});
@@ -51,7 +52,7 @@ export class AdminUserDetailResolver {
 			const info = classifyMembership({
 				...user,
 				redemptions: user.promo_code_redemptions,
-				competition_gifts: user.competition_pro_gifts,
+				competition_gifts: [...user.competition_pro_gifts, ...(user.wca_pro_gift ? [user.wca_pro_gift] : [])],
 			});
 			membership = {
 				tier: info.tier,

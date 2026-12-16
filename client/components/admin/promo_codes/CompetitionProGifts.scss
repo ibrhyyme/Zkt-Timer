@@ -1,6 +1,6 @@
 @import '../../../styles/config';
 
-// Admin > Promo > Competition (CompetitionProGifts.tsx) and its two modals. Flat:
+// Admin > Promo > Competition and WCA (CompetitionProGifts.tsx, WcaProGifts.tsx) and their modals. Flat:
 // hairlines and text, no fills or shadows, like the codes table next to it.
 
 .#{$namespace}-competition-pro-gifts {
@@ -128,6 +128,143 @@
 				display: none;
 			}
 		}
+
+		// The numbers are what this table is for, so a phone drops the date and the status.
+		&__row--wca {
+			grid-template-columns: 1.6fr 0.8fr 0.8fr 0.8fr auto;
+			padding: 12px 10px;
+
+			span:nth-child(5),
+			span:nth-child(6) {
+				display: inline;
+			}
+
+			span:nth-child(3) {
+				display: none;
+			}
+		}
+
+		&__row--wca &__actions {
+			flex-direction: column;
+		}
+	}
+}
+
+.#{$namespace}-wca-gift-manage {
+	max-height: 65vh;
+	overflow-y: auto;
+	scrollbar-gutter: stable;
+
+	&__note {
+		margin: 0;
+		font-size: 0.85rem;
+		color: $zt-text-muted;
+	}
+
+	&__section {
+		margin-top: $zt-space-4;
+		padding-top: $zt-space-4;
+		border-top: 1px solid $zt-divider;
+	}
+
+	&__section-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: $zt-space-2 $zt-space-3;
+
+		> :last-child:not(:nth-child(2)) {
+			margin-left: auto;
+		}
+	}
+
+	&__section-title {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 700;
+		color: rgb(var(--text-color));
+	}
+
+	&__codes {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+		gap: $zt-space-1 $zt-space-4;
+		margin: $zt-space-3 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__code {
+		display: flex;
+		gap: $zt-space-2;
+		font-size: 0.85rem;
+		color: $zt-text-muted;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+
+		&--used .#{$namespace}-wca-gift-manage__code-text {
+			text-decoration: line-through;
+			color: $zt-text-muted;
+		}
+	}
+
+	&__code-text {
+		font-family: $zt-font-mono;
+		color: rgb(var(--text-color));
+	}
+
+	&__add {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: $zt-space-3;
+		margin-top: $zt-space-3;
+	}
+
+	&__add-field {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-1;
+		font-size: 0.78rem;
+		color: $zt-text-muted;
+	}
+
+	&__input {
+		width: 88px;
+		height: $zt-control-h-md;
+		padding: 0 $zt-space-3;
+		border: 1px solid $zt-control-border;
+		border-radius: $zt-radius-md;
+		background: $zt-control-bg;
+		color: rgb(var(--text-color));
+		font-family: inherit;
+		font-size: 0.95rem;
+
+		@include zt-focus-ring;
+	}
+
+	&__person {
+		display: grid;
+		grid-template-columns: 1.4fr 1fr 1.6fr 1fr;
+		gap: $zt-space-2;
+		padding: $zt-space-2 0;
+		border-bottom: 1px solid $zt-divider;
+		font-size: 0.85rem;
+		color: rgb(var(--text-color));
+
+		@include bp-down($bp-md) {
+			grid-template-columns: 1.4fr 1fr 1.4fr;
+
+			span:nth-child(4) {
+				display: none;
+			}
+		}
+	}
+
+	&__person-name {
+		font-weight: 600;
+		overflow-wrap: anywhere;
 	}
 }
 

@@ -332,6 +332,8 @@ const NO_INDEX_PATHS = [
 	'/solves',
 	// Link-in-bio page: reached from a social profile, never from search.
 	'/links',
+	// Carries somebody's promo code in the address.
+	'/redeem',
 	// Judge approval tool for competition helpers; nothing for a searcher.
 	'/judge/approve',
 	// One-time data bridge the native app opens in its WebView.

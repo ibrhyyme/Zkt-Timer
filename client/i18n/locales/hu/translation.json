@@ -3814,7 +3814,8 @@
     "manage_title": "Beváltások",
     "manage_empty": "Még senki sem használta ezt a kódot",
     "tab_codes": "Kódok",
-    "tab_competition": "Verseny"
+    "tab_competition": "Verseny",
+    "tab_wca": "WCA"
   },
   "admin_email": {
     "page_title": "E-mail küldése",
@@ -4771,7 +4772,10 @@
       "success_button": "Értem",
       "error_invalid": "Érvénytelen vagy lejárt promóciós kód",
       "error_used": "Már felhasználtad ezt a kódot",
-      "error_max_uses": "Ez a kód elérte a felhasználási korlátját"
+      "error_max_uses": "Ez a kód elérte a felhasználási korlátját",
+      "error_rate_limited": "Túl sok hibás kód. Próbáld újra egy óra múlva.",
+      "error_used_gift": "Erről a versenyről már felhasználtál egy kártyát. Ezt add oda valaki másnak.",
+      "error_longer": "A Pro tagságod már így is tovább tart, mint amennyit ez a kód ad. A kód nem lett felhasználva, továbbadhatod."
     }
   },
   "wca_integration": {
@@ -4984,7 +4988,7 @@
   "privacy": {
     "title": "Adatvédelmi tájékoztató",
     "app_identity": "Alkalmazás: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Fejlesztő: İbrahim Yıldız.",
-    "last_update": "Utolsó frissítés: 2026. december 15.",
+    "last_update": "Utolsó frissítés: 2026. december 16.",
     "intro_1": "A ZKT Timer (\"Platform\", \"Mi\") kiemelt figyelmet fordít felhasználói (\"Felhasználó\", \"Te\") személyes adatainak biztonságára és védelmére. Jelen tájékoztató a török személyes adatok védelméről szóló 6698. számú törvénynek (\"KVKK\") és a kapcsolódó jogszabályoknak megfelelően készült, hogy tájékoztasson a személyes adataid kezeléséről, tárolásáról és továbbításáról.",
     "intro_2": "Ez a tájékoztató információs jellegű. Személyes adataidat az alábbiakban meghatározott jogalapokon kezeljük; amennyiben kifejezett hozzájárulásodra van szükség, azt külön és kifejezetten kérjük.",
     "section_1_title": "1. Adatkezelő",
@@ -5000,7 +5004,7 @@
     "section_2_item_7": "Munkamenetpercek és megnyitott oldalak rögzítése a fiókodhoz társítva, az admin felület aktív felhasználói statisztikáihoz. Az adminisztrátorok ezt felhasználónként látják; a rekordok 90 nap után törlődnek, és harmadik féllel nem kerülnek megosztásra.",
     "section_2_item_8": "Nyilvános profilok, ranglisták és közösségi funkciók (szobák, Online Battle, barátok, üzenetküldés) biztosítása.",
     "section_2_item_9": "E-mailek és push értesítések küldése.",
-    "section_2_item_10": "Pro tagság és alkalmazáson belüli vásárlások kezelése.",
+    "section_2_item_10": "Pro tagság, alkalmazáson belüli vásárlások és versenyekhez járó Pro ajándékok kezelése. Ha összekapcsolod a WCA-fiókodat, összevetjük az ajándékkal rendelkező WCA-versenyek nyilvános regisztrációs listájával. Ha ajándékot kapsz, a WCA ID-d és a WCA-fiókod száma a fiókod törlése után is megmarad, hogy mindenki csak egyszer kaphassa meg.",
     "section_2_item_11": "Egy véletlenszerű azonosító tárolása az eszközödön, hogy megszámoljuk, hányan használják az alkalmazást, és hogyan használják fiók nélkül. Az azonosító semmilyen információt nem hordoz rólad, és azokon a napokon küldjük el a szerverünkre, amikor használod az alkalmazást. Ha nem vagy bejelentkezve, az aznapi kirakásaid száma, a megnyitott részek (például az időmérő vagy a tréner) és az is elküldésre kerül, hogy megnyitottad-e a regisztrációt. Ha be vagy jelentkezve, az aznapi rekord a fiókodhoz kapcsolódik. A rekordok 400 nap után törlődnek, és harmadik féllel nem kerülnek megosztásra.",
     "section_3_title": "3. Kezelt személyes adatok",
     "section_3_text": "A Platformon keresztül a következő adatkategóriák gyűjthetők:",
@@ -5099,7 +5103,7 @@
     "deleted_title": "Mi törlődik",
     "deleted_text": "A kirakásaid, munkameneteid, statisztikáid, üzeneteid, a profilod, a feltöltött fájlok és az email-kézbesítési naplók végleg törlődnek. A törölt adatokat nem lehet visszaállítani.",
     "kept_title": "Mi marad meg",
-    "kept_text": "Az Online Battle meccsek megmaradnak az ellenfeled előzményeiben, de a fiókodhoz fűződő kapcsolat megszűnik. A szervernaplók legfeljebb 1 éven belül, a biztonsági mentések pedig a mentési ciklus végén törlődnek. Ha aktív előfizetésed van, a fiók törlése nem mondja le automatikusan: azt az App Store-ban vagy a Google Playen kell lemondanod."
+    "kept_text": "Az Online Battle meccsek megmaradnak az ellenfeled előzményeiben, de a fiókodhoz fűződő kapcsolat megszűnik. A szervernaplók legfeljebb 1 éven belül, a biztonsági mentések pedig a mentési ciklus végén törlődnek. Ha aktív előfizetésed van, a fiók törlése nem mondja le automatikusan: azt az App Store-ban vagy a Google Playen kell lemondanod. Ha Pro ajándékot kaptál egy WCA-versenyért, a WCA ID-d és a WCA-fiókod száma az ajándék nyilvántartásában marad, hogy mindenki csak egyszer kaphassa meg."
   },
   "welcome_wca": {
     "eyebrow": "WCA-versenyek",
@@ -6042,6 +6046,8 @@
       "subject_expiry": "Gratulálunk! A {{label}} tagságod érvényes eddig: {{date}}",
       "message": "Gratulálunk! A ZKT Timer {{label}} tagságod sikeresen aktiválva lett. A tagságod korlátlan ideig érvényes.",
       "message_expiry": "Gratulálunk! A ZKT Timer {{label}} tagságod sikeresen aktiválva lett. A tagságod érvényes eddig: {{date}}.",
+      "gift_subject": "Megérkezett a Pro ajándékod",
+      "gift_message": "A ZKT Timer ajándéka, mert regisztráltál a következő versenyre: {{competition}}. A Pro eddig érvényes: {{date}}.",
       "link_text": "Beállítások megtekintése"
     },
     "subscription_changed": {
@@ -7073,6 +7079,51 @@
     "app": "Az iPhone és Android app internetkapcsolat nélkül is működik.",
     "returning_title": "Üdv újra",
     "returning": "{{count}} kirakásod van ezen az eszközön, és máshol nincs róluk másolat. Ha fiókot hozol létre, a szerverünkre is mentjük őket."
+  },
+  "admin_wca_gift": {
+    "title": "WCA versenyajándék",
+    "subtitle": "A regisztrált versenyzők Pro tagságot kapnak, amikor összekapcsolják a WCA-fiókjukat. Mindenki csak egyszer kaphatja meg az életében.",
+    "competitors": "Versenyzők",
+    "family": "Családi kártyák",
+    "staff": "Segítői kártyák",
+    "table_given": "Kiosztva / regisztrált",
+    "status_open": "Nyitva",
+    "status_closed": "Lezárva",
+    "manage_button": "Kártyák és emberek",
+    "close_button": "Ajándék lezárása",
+    "open_button": "Ajándék megnyitása",
+    "modal_title": "Pro ajándék egy WCA-versenyhez",
+    "competition_label": "A WCA-verseny linkje vagy ID-je",
+    "rule_now": "Akik regisztráltak, és már összekapcsolták a WCA-fiókjukat, mentéskor azonnal megkapják a Pro tagságot, és onnan számítanak a napjaik.",
+    "rule_longer": "A napok nem adódnak össze. A hosszabb tagság marad.",
+    "rule_close": "Az ajándék és a fel nem használt családi kártyák a verseny utáni napon lezárulnak. A segítői kártyák tovább működnek.",
+    "delete_confirm_desc": "Törlöd az ajándékot ehhez: {{name}}? A kártyái nem működnek tovább.",
+    "pdf_button": "PDF letöltése ({{n}})",
+    "pdf_hint": "A PDF-ben minden fel nem használt kártya benne van, a már kinyomtatottak is.",
+    "used_of": "{{total}} kártyából {{used}} felhasználva",
+    "count_label": "Darab",
+    "add_button": "Kártyák hozzáadása",
+    "add_success": "Kártyák hozzáadva",
+    "people_title": "Ki kapta meg",
+    "people_count": "{{registered}} versenyzőből {{given}}",
+    "people_empty": "Még senki.",
+    "skip_longer": "Már hosszabb Pro tagsága van",
+    "error_invalid_count": "A kártyák száma 0 és 200 között lehet.",
+    "error_competition_not_found": "Ez a verseny nem található a WCA-n.",
+    "error_competition_over": "Ez a verseny már véget ért.",
+    "error_gift_closed": "Az ajándék le van zárva. Előbb nyisd meg.",
+    "error_gift_in_use": "Valaki már megkapta ezt az ajándékot, ezért nem törölhető. Lezárni viszont lehet."
+  },
+  "redeem_page": {
+    "title": "Kód aktiválása",
+    "member_heading": "Pro aktiválása",
+    "member_text": "A Pro ehhez a fiókhoz kerül: {{username}}.",
+    "activate": "Aktiválás",
+    "guest_heading": "Regisztrálj, és tiéd a Pro",
+    "guest_text": "A kódod itt marad, amíg regisztrálsz, nem kell újra beírnod.",
+    "follow_hint": "Nyisd meg a versenyedet, és koppints a csengőre egy versenyző mellett. Értesítést kapsz, amikor megjön az eredménye.",
+    "see_competitions": "Versenyek megnyitása",
+    "error_network": "Nincs kapcsolat. Ellenőrizd az internetet, és próbáld újra."
   },
   "admin_competition_gift": {
     "title": "Versenyajándék",

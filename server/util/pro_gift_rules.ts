@@ -37,6 +37,26 @@ export function decideCompetitionGift(a: GiftAccount, days: number, now: Date = 
 	return {action: 'grant', until: new Date(base.getTime() + days * DAY_MS)};
 }
 
+export type WcaGiftDecision =
+	| {action: 'grant'; until: Date}
+	/** A paying store subscriber: the gift waits until the subscription ends. */
+	| {action: 'defer'}
+	| {action: 'skip'; reason: 'lifetime' | 'premium' | 'longer'};
+
+/**
+ * A WCA competition gift of `days` days. Unlike the ZKT gift above it never stacks:
+ * the days run from today, and when the member already has Pro that lasts at least
+ * as long (a one-year staff code), that Pro stays as it is.
+ */
+export function decideWcaGift(a: GiftAccount, days: number, now: Date = new Date()): WcaGiftDecision {
+	if (isPremiumActive(a, now)) return {action: 'skip', reason: 'premium'};
+	if (a.is_pro && a.pro_expires_at === null) return {action: 'skip', reason: 'lifetime'};
+	if (a.iap_product_id && isProActive(a, now)) return {action: 'defer'};
+	const until = new Date(now.getTime() + days * DAY_MS);
+	if (isProActive(a, now) && a.pro_expires_at && a.pro_expires_at >= until) return {action: 'skip', reason: 'longer'};
+	return {action: 'grant', until};
+}
+
 /**
  * The end date a promo code leaves behind: the later of what the member already
  * has and what the code gives. A code never shortens a membership, and a

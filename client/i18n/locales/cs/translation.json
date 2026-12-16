@@ -3884,7 +3884,8 @@
     "manage_title": "Uplatnění",
     "manage_empty": "Tento kód zatím nikdo nepoužil",
     "tab_codes": "Kódy",
-    "tab_competition": "Soutěž"
+    "tab_competition": "Soutěž",
+    "tab_wca": "WCA"
   },
   "admin_email": {
     "page_title": "Odeslat e-mail",
@@ -4843,7 +4844,10 @@
       "success_button": "Rozumím",
       "error_invalid": "Neplatný nebo prošlý promo kód",
       "error_used": "Tento kód už jsi využil",
-      "error_max_uses": "Tento kód dosáhl limitu využití"
+      "error_max_uses": "Tento kód dosáhl limitu využití",
+      "error_rate_limited": "Příliš mnoho špatných kódů. Zkus to znovu za hodinu.",
+      "error_used_gift": "Kartičku z této soutěže už máš použitou. Tuhle dej někomu jinému.",
+      "error_longer": "Tvé Pro už teď trvá déle, než kolik dává tento kód. Kód zůstal nepoužitý, můžeš ho dát někomu dalšímu."
     }
   },
   "wca_integration": {
@@ -5056,7 +5060,7 @@
   "privacy": {
     "title": "Zásady ochrany osobních údajů a poučení o ochraně dat",
     "app_identity": "Aplikace: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Vývojář: İbrahim Yıldız.",
-    "last_update": "Poslední aktualizace: 15. prosince 2026",
+    "last_update": "Poslední aktualizace: 16. prosince 2026",
     "intro_1": "V ZKT Timer („platforma“, „my“) klademe velký důraz na bezpečnost a soukromí osobních údajů našich uživatelů („uživatel“, „ty“). Toto poučení bylo vypracováno v souladu s tureckým zákonem o ochraně osobních údajů č. 6698 („KVKK“) a souvisejícími právními předpisy, aby tě informovalo o zpracování, uchovávání a předávání tvých osobních údajů.",
     "intro_2": "Toto poučení má informační charakter. Tvé osobní údaje jsou zpracovávány na níže uvedených právních základech; pokud je vyžadován tvůj výslovný souhlas, je vyžádán samostatně a výslovně.",
     "section_1_title": "1. Správce osobních údajů",
@@ -5072,7 +5076,7 @@
     "section_2_item_7": "Zaznamenávání minut v session a otevřených stránek spojených s tvým účtem pro statistiky aktivních uživatelů v administraci. Administrátoři tato data vidí u jednotlivých uživatelů; záznamy se po 90 dnech mažou a nejsou sdíleny se třetími stranami.",
     "section_2_item_8": "Provoz veřejných profilů, žebříčků a komunitních funkcí (místnosti, Online Battle, přátelé, zprávy).",
     "section_2_item_9": "Odesílání e-mailů a push notifikací.",
-    "section_2_item_10": "Správa Pro členství a nákupů v aplikaci.",
+    "section_2_item_10": "Správa Pro členství, nákupů v aplikaci a dárků Pro k soutěžím. Když si propojíš účet WCA, porovná se s veřejným seznamem registrací soutěží WCA, ke kterým je dárek. Pokud dárek dostaneš, tvoje WCA ID a číslo účtu WCA zůstanou uložené i po smazání účtu, aby ho každý dostal jen jednou.",
     "section_2_item_11": "Uložení náhodného identifikátoru do tvého zařízení, abychom spočítali, kolik lidí aplikaci používá a jak se používá bez účtu. Identifikátor o tobě nenese žádné informace a posílá se na náš server ve dnech, kdy aplikaci používáš. Pokud nejsi přihlášený, posílá se s ním i počet složení z toho dne, otevřené sekce (například časovač nebo trenér) a to, zda jsi otevřel registraci. Pokud jsi přihlášený, záznam z toho dne se spojí s tvým účtem. Záznamy se po 400 dnech mažou a nejsou sdíleny se třetími stranami.",
     "section_3_title": "3. Zpracovávané osobní údaje",
     "section_3_text": "Prostřednictvím platformy mohou být shromažďovány následující kategorie údajů:",
@@ -5171,7 +5175,7 @@
     "deleted_title": "Co se smaže",
     "deleted_text": "Tvá složení, session, statistiky, zprávy, profil, nahrané soubory a záznamy o odeslaných e-mailech budou trvale smazány. Smazaná data nelze obnovit.",
     "kept_title": "Co zůstane",
-    "kept_text": "Zápasy z Online Battle zůstanou v historii tvých soupeřů, jen se z nich odstraní odkaz na tvůj účet. Záznamy na serveru se smažou nejpozději do 1 roku a zálohy po skončení zálohovacího cyklu. Pokud máš aktivní předplatné, smazáním účtu se nezruší; musíš ho zrušit v App Store nebo Google Play."
+    "kept_text": "Zápasy z Online Battle zůstanou v historii tvých soupeřů, jen se z nich odstraní odkaz na tvůj účet. Záznamy na serveru se smažou nejpozději do 1 roku a zálohy po skončení zálohovacího cyklu. Pokud máš aktivní předplatné, smazáním účtu se nezruší; musíš ho zrušit v App Store nebo Google Play. Pokud ti přišel dárek Pro k soutěži WCA, tvoje WCA ID a číslo účtu WCA zůstanou v záznamu o dárku, aby ho každý dostal jen jednou."
   },
   "welcome_wca": {
     "eyebrow": "Soutěže WCA",
@@ -6116,6 +6120,8 @@
       "subject_expiry": "Gratulujeme! Tvé členství {{label}} je aktivní do {{date}}",
       "message": "Gratulujeme! Tvé členství ZKT Timer {{label}} bylo úspěšně aktivováno. Tvé členství je neomezené.",
       "message_expiry": "Gratulujeme! Tvé členství ZKT Timer {{label}} bylo úspěšně aktivováno. Tvé členství platí do {{date}}.",
+      "gift_subject": "Tvůj dárek Pro je připravený",
+      "gift_message": "Dárek od ZKT Timer za registraci na {{competition}}: máš Pro do {{date}}.",
       "link_text": "Zobrazit nastavení"
     },
     "subscription_changed": {
@@ -7153,6 +7159,51 @@
     "app": "Aplikace pro iPhone a Android funguje i bez připojení k internetu.",
     "returning_title": "Vítej zpátky",
     "returning": "Složení na tomto zařízení: {{count}}. Nikde jinde jejich kopie není. S účtem se budou zálohovat i na náš server."
+  },
+  "admin_wca_gift": {
+    "title": "Dárek k soutěži WCA",
+    "subtitle": "Registrovaní soutěžící dostanou Pro, když si propojí účet WCA. Každý dostane tento dárek jednou za život.",
+    "competitors": "Soutěžící",
+    "family": "Kartičky pro rodiny",
+    "staff": "Kartičky pro tým",
+    "table_given": "Rozdáno / registrováno",
+    "status_open": "Otevřený",
+    "status_closed": "Zavřený",
+    "manage_button": "Kartičky a lidé",
+    "close_button": "Zavřít dárek",
+    "open_button": "Otevřít dárek",
+    "modal_title": "Dárek Pro k soutěži WCA",
+    "competition_label": "Odkaz nebo ID soutěže WCA",
+    "rule_now": "Registrovaní s propojeným účtem WCA dostanou Pro hned po uložení a od té chvíle jim běží dny.",
+    "rule_longer": "Dny se nesčítají. Zůstane delší členství.",
+    "rule_close": "Dárek a nepoužité rodinné kartičky se zavřou den po soutěži. Kartičky pro tým platí dál.",
+    "delete_confirm_desc": "Smazat dárek pro {{name}}? Jeho kartičky přestanou fungovat.",
+    "pdf_button": "Stáhnout PDF ({{n}})",
+    "pdf_hint": "V PDF jsou všechny nepoužité kartičky, i ty už vytištěné.",
+    "used_of": "Použito {{used}} z {{total}}",
+    "count_label": "Počet",
+    "add_button": "Přidat kartičky",
+    "add_success": "Kartičky přidány",
+    "people_title": "Kdo ho dostal",
+    "people_count": "{{given}} z {{registered}} soutěžících",
+    "people_empty": "Zatím nikdo.",
+    "skip_longer": "Má delší Pro",
+    "error_invalid_count": "Počet kartiček musí být od 0 do 200.",
+    "error_competition_not_found": "Tuto soutěž se na WCA nepodařilo najít.",
+    "error_competition_over": "Tato soutěž už skončila.",
+    "error_gift_closed": "Dárek je zavřený. Nejdřív ho otevři.",
+    "error_gift_in_use": "Někdo už tento dárek dostal, takže ho nejde smazat. Můžeš ho zavřít."
+  },
+  "redeem_page": {
+    "title": "Aktivovat kód",
+    "member_heading": "Aktivovat Pro",
+    "member_text": "Pro se přidá k účtu {{username}}.",
+    "activate": "Aktivovat",
+    "guest_heading": "Zaregistruj se a získej Pro",
+    "guest_text": "Kód tu během registrace zůstane, nebudeš ho muset psát znovu.",
+    "follow_hint": "Otevři svou soutěž a klepni na zvoneček vedle soutěžícího. Až dorazí jeho výsledky, přijde ti upozornění.",
+    "see_competitions": "Zobrazit soutěže",
+    "error_network": "Žádné připojení. Zkontroluj internet a zkus to znovu."
   },
   "admin_competition_gift": {
     "title": "Dárek ze soutěže",

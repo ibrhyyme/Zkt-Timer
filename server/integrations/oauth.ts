@@ -6,6 +6,7 @@ import { IntegrationType, LINKED_SERVICES, LinkedServiceData, getWcaRedirectUri,
 import { Integration } from '../schemas/Integration.schema';
 import { updateUserProfile } from '../models/profile';
 import { getUserById } from '../models/user_account';
+import { claimWcaProGift } from '../services/wca_pro_gift';
 
 // WCA /me response shape — single source of truth for sync across all OAuth paths
 // Each path should use this instead of its own field-by-field updateIntegration calls.
@@ -45,7 +46,11 @@ export async function syncWcaProfileToIntegration(
 	// last_synced_at is set after every successful sync (schema must include this field)
 	update.last_synced_at = new Date();
 
-	return await updateIntegration(integration, update);
+	const synced = await updateIntegration(integration, update);
+	// Every WCA sign-in, sign-up and link passes here, so this is where a registered
+	// competitor's Pro gift lands right away.
+	await claimWcaProGift(synced.user_id, {wcaId: synced.wca_id, wcaUserId: synced.wca_user_id});
+	return synced;
 }
 
 

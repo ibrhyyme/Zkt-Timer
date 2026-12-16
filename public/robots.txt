@@ -69,6 +69,7 @@ Disallow: /oauth/
 Disallow: /force-log-out
 Disallow: /forgot
 Disallow: /unsub-emails
+Disallow: /redeem
 Disallow: /verify-email
 Disallow: /wca-signup
 Disallow: /zkt-signup

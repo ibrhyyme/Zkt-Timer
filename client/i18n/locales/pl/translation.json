@@ -3884,7 +3884,8 @@
     "manage_title": "Wykorzystania",
     "manage_empty": "Nikt jeszcze nie użył tego kodu",
     "tab_codes": "Kody",
-    "tab_competition": "Zawody"
+    "tab_competition": "Zawody",
+    "tab_wca": "WCA"
   },
   "admin_email": {
     "page_title": "Wyślij email",
@@ -4843,7 +4844,10 @@
       "success_button": "Rozumiem",
       "error_invalid": "Nieprawidłowy lub wygasły kod",
       "error_used": "Ten kod został już przez ciebie wykorzystany",
-      "error_max_uses": "Ten kod osiągnął limit użyć"
+      "error_max_uses": "Ten kod osiągnął limit użyć",
+      "error_rate_limited": "Za dużo błędnych kodów. Spróbuj ponownie za godzinę.",
+      "error_used_gift": "Masz już wykorzystaną kartę z tych zawodów. Daj tę komuś innemu.",
+      "error_longer": "Twoje Pro i tak trwa dłużej, niż daje ten kod. Kod nie został zużyty, możesz go komuś przekazać."
     }
   },
   "wca_integration": {
@@ -5056,7 +5060,7 @@
   "privacy": {
     "title": "Polityka prywatności i ochrona danych osobowych",
     "app_identity": "Aplikacja: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Twórca: İbrahim Yıldız.",
-    "last_update": "Ostatnia aktualizacja: 15 grudnia 2026",
+    "last_update": "Ostatnia aktualizacja: 16 grudnia 2026",
     "intro_1": "W ZKT Timer („Platforma”, „My”) przywiązujemy ogromną wagę do bezpieczeństwa i prywatności danych osobowych naszych użytkowników („Użytkownik”, „Ty”). Niniejsza informacja została przygotowana zgodnie z turecką ustawą o ochronie danych osobowych nr 6698 („KVKK”) oraz powiązanymi przepisami, aby poinformować Cię o przetwarzaniu, przechowywaniu i przekazywaniu Twoich danych osobowych.",
     "intro_2": "Niniejsza informacja ma charakter wyłącznie informacyjny. Twoje dane osobowe są przetwarzane na podstawach prawnych określonych poniżej; w przypadkach, gdy wymagana jest wyraźna zgoda, prosimy o nią osobno i jednoznacznie.",
     "section_1_title": "1. Administrator danych",
@@ -5072,7 +5076,7 @@
     "section_2_item_7": "Rejestrowanie czasu trwania sesji i otwieranych stron powiązanych z Twoim kontem na potrzeby statystyk aktywnych użytkowników w panelu administratora. Administratorzy widzą te dane w podziale na użytkowników; wpisy są usuwane po 90 dniach i nie są udostępniane podmiotom trzecim.",
     "section_2_item_8": "Udostępnianie profili publicznych, rankingów i funkcji społecznościowych (pokoje, Online Battle, znajomi, wiadomości).",
     "section_2_item_9": "Wysyłanie wiadomości e-mail oraz powiadomień push.",
-    "section_2_item_10": "Zarządzanie subskrypcją Pro i zakupami w aplikacji.",
+    "section_2_item_10": "Zarządzanie subskrypcją Pro, zakupami w aplikacji i prezentami Pro na zawody. Jeśli połączysz konto WCA, jest ono porównywane z publiczną listą zarejestrowanych na zawody WCA, które mają prezent. Jeśli dostaniesz prezent, Twój WCA ID i numer konta WCA zostają zachowane także po usunięciu konta, żeby każdy dostał go tylko raz.",
     "section_2_item_11": "Przechowywanie losowego identyfikatora na Twoim urządzeniu, aby policzyć, ile osób korzysta z aplikacji i jak jest używana bez konta. Identyfikator nie zawiera żadnych informacji o Tobie i jest wysyłany na nasz serwer w dniach, w których korzystasz z aplikacji. Jeśli nie jesteś zalogowany, wysyłane są też liczba ułożeń z tego dnia, otwarte sekcje (na przykład timer lub trener) oraz informacja, czy otwarto ekran rejestracji. Jeśli jesteś zalogowany, wpis z tego dnia jest powiązany z Twoim kontem. Wpisy są usuwane po 400 dniach i nie są udostępniane podmiotom trzecim.",
     "section_3_title": "3. Przetwarzane dane osobowe",
     "section_3_text": "Za pośrednictwem Platformy mogą być zbierane następujące kategorie danych:",
@@ -5171,7 +5175,7 @@
     "deleted_title": "Co zostaje usunięte",
     "deleted_text": "Twoje ułożenia, sesje, statystyki, wiadomości, profil, przesłane pliki oraz rejestry wysyłki e-maili zostają bezpowrotnie usunięte. Usuniętych danych nie da się przywrócić.",
     "kept_title": "Co zostaje zachowane",
-    "kept_text": "Pojedynki Online Battle pozostają w historii Twoich przeciwników, ale powiązanie z Twoim kontem zostaje usunięte. Logi serwera są usuwane najpóźniej w ciągu roku, a kopie zapasowe po zakończeniu ich cyklu retencji. Jeśli masz aktywną subskrypcję, usunięcie konta jej nie anuluje; musisz ją anulować w App Store lub Google Play."
+    "kept_text": "Pojedynki Online Battle pozostają w historii Twoich przeciwników, ale powiązanie z Twoim kontem zostaje usunięte. Logi serwera są usuwane najpóźniej w ciągu roku, a kopie zapasowe po zakończeniu ich cyklu retencji. Jeśli masz aktywną subskrypcję, usunięcie konta jej nie anuluje; musisz ją anulować w App Store lub Google Play. W przypadku prezentu Pro za zawody WCA Twój WCA ID i numer konta WCA zostają w zapisie prezentu, żeby każdy dostał go tylko raz."
   },
   "welcome_wca": {
     "eyebrow": "Zawody WCA",
@@ -6116,6 +6120,8 @@
       "subject_expiry": "Gratulacje! Twoje członkostwo {{label}} jest aktywne do {{date}}",
       "message": "Gratulacje! Twoje członkostwo ZKT Timer {{label}} zostało pomyślnie aktywowane. Twoje członkostwo jest bezterminowe.",
       "message_expiry": "Gratulacje! Twoje członkostwo ZKT Timer {{label}} zostało pomyślnie aktywowane. Twoje członkostwo jest ważne do {{date}}.",
+      "gift_subject": "Twój prezent Pro jest gotowy",
+      "gift_message": "Prezent od ZKT Timer za rejestrację na {{competition}}: masz Pro do {{date}}.",
       "link_text": "Zobacz ustawienia"
     },
     "subscription_changed": {
@@ -7153,6 +7159,51 @@
     "app": "Aplikacja na iPhone'a i Androida działa bez połączenia z internetem.",
     "returning_title": "Witaj ponownie",
     "returning": "Ułożenia na tym urządzeniu: {{count}}. Nigdzie indziej nie ma ich kopii. Załóż konto, a zapiszą się też na naszym serwerze."
+  },
+  "admin_wca_gift": {
+    "title": "Prezent na zawody WCA",
+    "subtitle": "Zarejestrowani zawodnicy dostają Pro po połączeniu konta WCA. Każdy dostaje ten prezent raz w życiu.",
+    "competitors": "Zawodnicy",
+    "family": "Karty dla rodzin",
+    "staff": "Karty dla obsługi",
+    "table_given": "Przyznane / zarejestrowani",
+    "status_open": "Otwarty",
+    "status_closed": "Zamknięty",
+    "manage_button": "Karty i osoby",
+    "close_button": "Zamknij prezent",
+    "open_button": "Otwórz prezent",
+    "modal_title": "Prezent Pro na zawody WCA",
+    "competition_label": "Link lub ID zawodów WCA",
+    "rule_now": "Zarejestrowani z połączonym kontem WCA dostają Pro od razu po zapisaniu i od tej chwili liczą się ich dni.",
+    "rule_longer": "Dni się nie sumują. Zostaje dłuższe członkostwo.",
+    "rule_close": "Prezent i niewykorzystane karty rodzinne wygasają dzień po zawodach. Karty dla obsługi działają dalej.",
+    "delete_confirm_desc": "Usunąć prezent dla {{name}}? Jego karty przestaną działać.",
+    "pdf_button": "Pobierz PDF ({{n}})",
+    "pdf_hint": "PDF zawiera wszystkie niewykorzystane karty, także te już wydrukowane.",
+    "used_of": "Wykorzystano {{used}} z {{total}}",
+    "count_label": "Liczba",
+    "add_button": "Dodaj karty",
+    "add_success": "Dodano karty",
+    "people_title": "Kto dostał",
+    "people_count": "{{given}} z {{registered}} zawodników",
+    "people_empty": "Na razie nikt.",
+    "skip_longer": "Ma dłuższe Pro",
+    "error_invalid_count": "Liczba kart musi być między 0 a 200.",
+    "error_competition_not_found": "Nie znaleziono tych zawodów na WCA.",
+    "error_competition_over": "Te zawody już się skończyły.",
+    "error_gift_closed": "Prezent jest zamknięty. Najpierw go otwórz.",
+    "error_gift_in_use": "Ktoś już dostał ten prezent, więc nie można go usunąć. Można go zamknąć."
+  },
+  "redeem_page": {
+    "title": "Aktywuj kod",
+    "member_heading": "Aktywuj Pro",
+    "member_text": "Pro trafi na konto {{username}}.",
+    "activate": "Aktywuj",
+    "guest_heading": "Załóż konto i odbierz Pro",
+    "guest_text": "Kod poczeka tu podczas rejestracji, nie trzeba go wpisywać ponownie.",
+    "follow_hint": "Otwórz swoje zawody i dotknij dzwonka obok zawodnika. Dostaniesz powiadomienie, gdy pojawią się jego wyniki.",
+    "see_competitions": "Zobacz zawody",
+    "error_network": "Brak połączenia. Sprawdź internet i spróbuj ponownie."
   },
   "admin_competition_gift": {
     "title": "Prezent zawodowy",

@@ -1,4 +1,4 @@
-import {decideCompetitionGift, expiryAtLeast, GiftAccount} from '../pro_gift_rules';
+import {decideCompetitionGift, decideWcaGift, expiryAtLeast, GiftAccount} from '../pro_gift_rules';
 
 const NOW = new Date('2026-11-16T12:00:00Z');
 const DAY = 24 * 60 * 60 * 1000;
@@ -47,6 +47,35 @@ describe('decideCompetitionGift', () => {
 	it('does not skip a Premium that has already expired', () => {
 		const oldPremium = {...free, is_premium: true, premium_expires_at: at(-1)};
 		expect(decideCompetitionGift(oldPremium, 30, NOW)).toEqual({action: 'grant', until: at(30)});
+	});
+});
+
+describe('decideWcaGift', () => {
+	it('gives a member without Pro the days from today', () => {
+		expect(decideWcaGift(free, 90, NOW)).toEqual({action: 'grant', until: at(90)});
+	});
+
+	it('never stacks: shorter running Pro is stretched to the gift, not added to it', () => {
+		const promo = {...free, is_pro: true, pro_expires_at: at(40)};
+		expect(decideWcaGift(promo, 90, NOW)).toEqual({action: 'grant', until: at(90)});
+	});
+
+	it('leaves a one-year staff code at one year', () => {
+		const staff = {...free, is_pro: true, pro_expires_at: at(365)};
+		expect(decideWcaGift(staff, 90, NOW)).toEqual({action: 'skip', reason: 'longer'});
+	});
+
+	it('holds the gift for a store subscriber, even one with a longer code on top', () => {
+		const monthly = {...free, is_pro: true, pro_expires_at: at(20), iap_product_id: 'zkt_pro_monthly'};
+		expect(decideWcaGift(monthly, 90, NOW)).toEqual({action: 'defer'});
+		expect(decideWcaGift({...monthly, pro_expires_at: at(365)}, 90, NOW)).toEqual({action: 'defer'});
+	});
+
+	it('skips Premium and Pro that never ends', () => {
+		const lifetime = {...free, is_pro: true, pro_expires_at: null, iap_product_id: 'zkt_pro_lifetime'};
+		expect(decideWcaGift(lifetime, 90, NOW)).toEqual({action: 'skip', reason: 'lifetime'});
+		const premium = {...free, is_premium: true, premium_expires_at: at(5)};
+		expect(decideWcaGift(premium, 90, NOW)).toEqual({action: 'skip', reason: 'premium'});
 	});
 });
 

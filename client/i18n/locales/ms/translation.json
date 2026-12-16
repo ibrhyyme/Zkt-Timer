@@ -3779,7 +3779,8 @@
     "manage_title": "Penebusan",
     "manage_empty": "Belum ada yang menggunakan kod ini",
     "tab_codes": "Kod",
-    "tab_competition": "Pertandingan"
+    "tab_competition": "Pertandingan",
+    "tab_wca": "WCA"
   },
   "admin_email": {
     "page_title": "Hantar Emel",
@@ -4735,7 +4736,10 @@
       "success_button": "Faham",
       "error_invalid": "Kod promo tidak sah atau telah tamat tempoh",
       "error_used": "Anda telah menggunakan kod ini",
-      "error_max_uses": "Kod ini telah mencapai had penggunaan"
+      "error_max_uses": "Kod ini telah mencapai had penggunaan",
+      "error_rate_limited": "Terlalu banyak kod salah. Cuba lagi dalam masa sejam.",
+      "error_used_gift": "Anda sudah menggunakan kad daripada pertandingan ini. Berikan yang ini kepada orang lain.",
+      "error_longer": "Pro anda sudah lebih lama daripada tempoh kod ini. Kod ini belum digunakan, jadi anda boleh berikan kepada orang lain."
     }
   },
   "wca_integration": {
@@ -4948,7 +4952,7 @@
   "privacy": {
     "title": "Dasar Privasi dan Notis Perlindungan Data",
     "app_identity": "Aplikasi: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Pembangun: İbrahim Yıldız.",
-    "last_update": "Kemas kini terakhir: 15 Disember 2026",
+    "last_update": "Kemas kini terakhir: 16 Disember 2026",
     "intro_1": "Di ZKT Timer (\"Platform\", \"Kami\"), kami amat mementingkan keselamatan dan privasi data peribadi pengguna kami (\"Pengguna\", \"Anda\"). Notis ini disediakan mengikut Undang-undang Perlindungan Data Peribadi Turki No. 6698 (\"KVKK\") dan undang-undang berkaitan untuk memaklumkan anda tentang pemprosesan, penyimpanan dan pemindahan data peribadi anda.",
     "intro_2": "Notis ini adalah untuk tujuan maklumat. Data peribadi anda diproses atas dasar undang-undang yang dinyatakan di bawah; sekiranya persetujuan nyata anda diperlukan, ia akan diminta secara berasingan dan jelas.",
     "section_1_title": "1. Pengawal Data",
@@ -4964,7 +4968,7 @@
     "section_2_item_7": "Merekod minit sesi dan halaman yang anda buka, dipautkan ke akaun anda, untuk statistik pengguna aktif dalam panel pentadbir. Pentadbir boleh melihat data ini bagi setiap pengguna; rekod ini dipadamkan selepas 90 hari dan tidak dikongsi dengan pihak ketiga.",
     "section_2_item_8": "Menyediakan profil awam, ranking dan ciri komuniti (bilik, Online Battle, rakan, mesej).",
     "section_2_item_9": "Menghantar e-mel dan pemberitahuan tolak (push notifications).",
-    "section_2_item_10": "Mengurus keahlian Pro dan pembelian dalam aplikasi.",
+    "section_2_item_10": "Mengurus keahlian Pro, pembelian dalam aplikasi dan hadiah Pro untuk pertandingan. Jika anda memautkan akaun WCA, akaun itu dibandingkan dengan senarai pendaftaran awam pertandingan WCA yang mempunyai hadiah. Jika anda menerima hadiah, WCA ID dan nombor akaun WCA anda disimpan walaupun selepas anda memadam akaun, supaya setiap orang menerimanya sekali sahaja.",
     "section_2_item_11": "Menyimpan ID rawak pada peranti anda untuk mengira bilangan orang yang menggunakan aplikasi dan cara ia digunakan tanpa akaun. ID ini tidak mengandungi sebarang maklumat tentang anda dan dihantar ke pelayan kami pada hari anda menggunakan aplikasi. Jika anda tidak log masuk, bilangan solve pada hari itu, bahagian yang dibuka (contohnya pemasa atau trainer) dan sama ada anda membuka skrin pendaftaran turut dihantar. Jika anda log masuk, rekod hari itu dipautkan ke akaun anda. Rekod dipadamkan selepas 400 hari dan tidak dikongsi dengan pihak ketiga.",
     "section_3_title": "3. Data Peribadi yang Diproses",
     "section_3_text": "Kategori data berikut mungkin dikumpulkan melalui Platform:",
@@ -5063,7 +5067,7 @@
     "deleted_title": "Perkara yang dipadamkan",
     "deleted_text": "Solve, sesi, statistik, mesej, profil, fail yang dimuat naik dan rekod penghantaran e-mel anda akan dipadamkan secara kekal. Data yang dipadam tidak boleh dipulihkan.",
     "kept_title": "Perkara yang disimpan",
-    "kept_text": "Perlawanan Online Battle kekal dalam sejarah lawan anda, dengan pautan ke akaun anda dialih keluar. Rekod pelayan dipadamkan dalam tempoh paling lewat 1 tahun, dan sandaran pada akhir kitaran sandaran. Jika anda mempunyai langganan aktif, memadam akaun anda tidak membatalkannya; anda perlu membatalkannya di App Store atau Google Play."
+    "kept_text": "Perlawanan Online Battle kekal dalam sejarah lawan anda, dengan pautan ke akaun anda dialih keluar. Rekod pelayan dipadamkan dalam tempoh paling lewat 1 tahun, dan sandaran pada akhir kitaran sandaran. Jika anda mempunyai langganan aktif, memadam akaun anda tidak membatalkannya; anda perlu membatalkannya di App Store atau Google Play. Jika anda pernah menerima hadiah Pro untuk pertandingan WCA, WCA ID dan nombor akaun WCA anda kekal dalam rekod hadiah, supaya setiap orang menerimanya sekali sahaja."
   },
   "welcome_wca": {
     "eyebrow": "Pertandingan WCA",
@@ -6005,6 +6009,8 @@
       "subject_expiry": "Tahniah! Keahlian {{label}} anda aktif sehingga {{date}}",
       "message": "Tahniah! Keahlian {{label}} ZKT Timer anda berjaya diaktifkan. Keahlian anda adalah tanpa had.",
       "message_expiry": "Tahniah! Keahlian {{label}} ZKT Timer anda berjaya diaktifkan. Keahlian anda sah sehingga {{date}}.",
+      "gift_subject": "Hadiah Pro anda sudah sedia",
+      "gift_message": "Hadiah daripada ZKT Timer kerana anda berdaftar untuk {{competition}}: anda ada Pro sehingga {{date}}.",
       "link_text": "Lihat tetapan anda"
     },
     "subscription_changed": {
@@ -7033,6 +7039,51 @@
     "app": "Aplikasi iPhone dan Android boleh digunakan tanpa sambungan internet.",
     "returning_title": "Selamat kembali",
     "returning": "Anda mempunyai {{count}} solve pada peranti ini dan tiada salinan di tempat lain. Cipta akaun dan ia turut disandarkan ke pelayan kami."
+  },
+  "admin_wca_gift": {
+    "title": "Hadiah pertandingan WCA",
+    "subtitle": "Peserta berdaftar mendapat Pro apabila memautkan akaun WCA. Setiap orang mendapat hadiah ini sekali seumur hidup.",
+    "competitors": "Peserta",
+    "family": "Kad keluarga",
+    "staff": "Kad petugas",
+    "table_given": "Diberi / berdaftar",
+    "status_open": "Dibuka",
+    "status_closed": "Ditutup",
+    "manage_button": "Kad dan orang",
+    "close_button": "Tutup hadiah",
+    "open_button": "Buka hadiah",
+    "modal_title": "Hadiah Pro untuk pertandingan WCA",
+    "competition_label": "Pautan atau ID pertandingan WCA",
+    "rule_now": "Peserta berdaftar yang sudah memautkan WCA mendapat Pro sebaik sahaja anda simpan, dan hari mereka bermula ketika itu.",
+    "rule_longer": "Hari tidak ditambah. Keahlian yang lebih panjang kekal.",
+    "rule_close": "Hadiah dan kad keluarga yang belum digunakan ditutup sehari selepas pertandingan. Kad petugas terus berfungsi.",
+    "delete_confirm_desc": "Padam hadiah untuk {{name}}? Kadnya tidak akan berfungsi lagi.",
+    "pdf_button": "Muat turun PDF ({{n}})",
+    "pdf_hint": "PDF mengandungi semua kad yang belum digunakan, termasuk yang pernah anda cetak.",
+    "used_of": "{{used}} daripada {{total}} digunakan",
+    "count_label": "Bilangan",
+    "add_button": "Tambah kad",
+    "add_success": "Kad ditambah",
+    "people_title": "Siapa yang dapat",
+    "people_count": "{{given}} daripada {{registered}} peserta",
+    "people_empty": "Belum ada sesiapa.",
+    "skip_longer": "Sudah ada Pro lebih lama",
+    "error_invalid_count": "Bilangan kad mesti antara 0 dan 200.",
+    "error_competition_not_found": "Pertandingan ini tidak ditemui di WCA.",
+    "error_competition_over": "Pertandingan ini sudah tamat.",
+    "error_gift_closed": "Hadiah ditutup. Buka dahulu.",
+    "error_gift_in_use": "Sudah ada yang menerima hadiah ini, jadi ia tidak boleh dipadam. Anda boleh menutupnya."
+  },
+  "redeem_page": {
+    "title": "Aktifkan kod",
+    "member_heading": "Aktifkan Pro",
+    "member_text": "Pro akan dimasukkan ke akaun {{username}}.",
+    "activate": "Aktifkan",
+    "guest_heading": "Daftar untuk dapatkan Pro",
+    "guest_text": "Kod anda kekal di sini semasa anda mendaftar, jadi tidak perlu ditaip semula.",
+    "follow_hint": "Buka pertandingan anda dan ketik ikon loceng di sebelah peserta. Anda akan menerima pemberitahuan apabila keputusannya masuk.",
+    "see_competitions": "Lihat pertandingan",
+    "error_network": "Tiada sambungan. Semak internet anda dan cuba lagi."
   },
   "admin_competition_gift": {
     "title": "Hadiah pertandingan",

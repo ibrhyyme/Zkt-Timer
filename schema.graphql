@@ -331,6 +331,9 @@ type Query {
   proGiftCompetitions: [ProGiftCompetitionOption]
   competitionProCampaigns: [CompetitionProCampaignInfo]
   competitionProGifts(campaignId: String): [CompetitionProGiftInfo]
+  wcaProGiftCampaigns: [WcaProGiftCampaignInfo]
+  wcaProGifts(campaignId: String): [WcaProGiftInfo]
+  wcaProGiftCodes(campaignId: String): [WcaProGiftCode]
   siteConfig: SiteConfig
   zktPublicCompetitions(q: String, pageSize: Int, page: Int): ZktPublicCompetitionList
   zktPublicMyCompetitions: [ZktPublicMyListItem]
@@ -522,6 +525,10 @@ type Mutation {
   createCompetitionProCampaign(input: CompetitionProCampaignInput): Boolean
   updateCompetitionProCampaign(returningDays: Int, newcomerDays: Int, id: String): Boolean
   deleteCompetitionProCampaign(id: String): Boolean
+  createWcaProGift(input: WcaProGiftInput): Boolean
+  addWcaProGiftCodes(days: Int, count: Int, audience: String, campaignId: String): Boolean
+  setWcaProGiftOpen(open: Boolean, campaignId: String): Boolean
+  deleteWcaProGift(campaignId: String): Boolean
   updateSiteConfig(input: UpdateSiteConfigInput): SiteConfig
   linkRevenueCatUser: Boolean
   followCompetitor(input: FollowCompetitorInput): CompetitionFollow
@@ -2273,6 +2280,45 @@ type CompetitionProGiftInfo {
   pro_until: DateTime
 }
 
+type WcaProGiftCampaignInfo {
+  id: String
+  competition_id: String
+  competition_name: String
+  start_date: DateTime
+  end_date: DateTime
+  closes_at: DateTime
+  closed_by_hand: Boolean
+  is_open: Boolean
+  days: Int
+  registered_count: Int
+  roster_synced_at: DateTime
+  granted_count: Int
+  waiting_count: Int
+  skipped_count: Int
+  family_codes: Int
+  family_used: Int
+  staff_codes: Int
+  staff_used: Int
+}
+
+type WcaProGiftInfo {
+  id: String
+  username: String
+  wca_id: String
+  status: String
+  skip_reason: String
+  pro_until: DateTime
+}
+
+type WcaProGiftCode {
+  code: String
+  audience: String
+  days: Int
+  expires_at: DateTime
+  used: Boolean
+  used_by: String
+}
+
 type ZktRankPosition {
   rank: Int
   total: Int
@@ -3644,6 +3690,15 @@ input CompetitionProCampaignInput {
   zkt_competition_id: String
   newcomer_days: Int
   returning_days: Int
+}
+
+input WcaProGiftInput {
+  competition: String
+  days: Int
+  family_count: Int
+  family_days: Int
+  staff_count: Int
+  staff_days: Int
 }
 
 input FollowCompetitorInput {

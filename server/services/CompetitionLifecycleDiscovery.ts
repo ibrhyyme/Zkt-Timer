@@ -142,7 +142,7 @@ function seedData(args: {
 }
 
 /** Every linked identity the registrants of this WCIF could be matched by, grouped per user. */
-async function identitiesFor(persons: WcifPerson[]): Promise<Map<string, WcifIdentity>> {
+export async function identitiesFor(persons: WcifPerson[]): Promise<Map<string, WcifIdentity>> {
 	const wcaIds = new Set<string>();
 	const wcaUserIds = new Set<string>();
 	const zktUserIds = new Set<string>();

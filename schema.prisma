@@ -158,6 +158,8 @@ model UserAccount {
   promo_code_redemptions        PromoCodeRedemption[]   @relation("promo_redemption_user")
   competition_pro_campaigns     CompetitionProCampaign[] @relation("competition_pro_campaign_creator")
   competition_pro_gifts         CompetitionProGift[]     @relation("competition_pro_gift_user")
+  wca_pro_gift_campaigns        WcaProGiftCampaign[]     @relation("wca_pro_gift_campaign_creator")
+  wca_pro_gift                  WcaProGift?              @relation("wca_pro_gift_user")
   zkt_judge_helper_invites      ZktJudgeHelperInvite[]   @relation("zkt_judge_helper_invitee")
   zkt_judge_helper_invited      ZktJudgeHelperInvite[]   @relation("zkt_judge_helper_inviter")
 
@@ -1927,8 +1929,13 @@ model PromoCode {
   created_by_id    String
   created_by       UserAccount          @relation("promo_code_creator", fields: [created_by_id], references: [id], onDelete: Cascade)
   redemptions      PromoCodeRedemption[]
+  // Set on the single-use codes made for a WCA competition gift (WcaProGiftCampaign).
+  wca_gift_campaign_id String?
+  wca_gift_audience    String? // family | staff
+  wca_gift_campaign    WcaProGiftCampaign? @relation(fields: [wca_gift_campaign_id], references: [id], onDelete: Cascade)
 
   @@index([code])
+  @@index([wca_gift_campaign_id])
   @@map("promo_code")
 }
 
@@ -1997,6 +2004,59 @@ model CompetitionProGift {
   @@index([status])
   @@index([user_id])
   @@map("competition_pro_gift")
+}
+
+// WCA competition Pro gift (admin > Promo > WCA): Pro for everyone with an accepted
+// registration at one WCA competition, plus single-use codes (PromoCode) for families
+// and staff. server/services/wca_pro_gift.ts hands it out.
+model WcaProGiftCampaign {
+  id               String       @id @default(uuid())
+  competition_id   String       @unique
+  competition_name String
+  start_date       DateTime     @db.Date
+  end_date         DateTime     @db.Date
+  // Nobody new gets the gift from here on; follows end_date.
+  closes_at        DateTime
+  // Closed by hand before closes_at.
+  closed_at        DateTime?
+  days             Int
+  // Accepted registrants from the last public WCIF read: [{registrantId, wcaId, wcaUserId}].
+  // A sign-in is matched against this copy, never against a fresh WCA request.
+  roster           Json?
+  roster_count     Int          @default(0)
+  roster_synced_at DateTime?
+  created_at       DateTime     @default(now())
+  created_by_id    String?
+  created_by       UserAccount? @relation("wca_pro_gift_campaign_creator", fields: [created_by_id], references: [id], onDelete: SetNull)
+  gifts            WcaProGift[]
+  codes            PromoCode[]
+
+  @@index([closes_at])
+  @@map("wca_pro_gift_campaign")
+}
+
+// One row per person who met the gift. The three uniques are the once-in-a-life rule:
+// the WCA account, the WCA ID and the Timer account. The row outlives a deleted
+// account (user_id goes null), so signing up again does not earn a second gift.
+model WcaProGift {
+  id          String             @id @default(uuid())
+  campaign_id String
+  wca_user_id String             @unique
+  wca_id      String?            @unique
+  user_id     String?            @unique
+  days        Int
+  // deferred_store: paying store subscriber, starts when the subscription ends. granted. skipped.
+  status      String
+  skip_reason String? // lifetime | premium | longer
+  granted_at  DateTime?
+  pro_until   DateTime?
+  created_at  DateTime           @default(now())
+  campaign    WcaProGiftCampaign @relation(fields: [campaign_id], references: [id], onDelete: Restrict)
+  user        UserAccount?       @relation("wca_pro_gift_user", fields: [user_id], references: [id], onDelete: SetNull)
+
+  @@index([campaign_id])
+  @@index([status])
+  @@map("wca_pro_gift")
 }
 
 // Kullanici basina dakika bucket'i: idempotent heartbeat. Ayni dakika 1 satir.

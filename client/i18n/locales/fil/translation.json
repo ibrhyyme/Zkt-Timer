@@ -3814,7 +3814,8 @@
     "manage_title": "Mga Paggamit",
     "manage_empty": "Wala pang gumagamit ng code na ito",
     "tab_codes": "Mga Code",
-    "tab_competition": "Competition"
+    "tab_competition": "Competition",
+    "tab_wca": "WCA"
   },
   "admin_email": {
     "page_title": "Magpadala ng Email",
@@ -4771,7 +4772,10 @@
       "success_button": "Nakuha ko",
       "error_invalid": "Invalid o expired na ang promo code",
       "error_used": "Nagamit mo na ang code na ito",
-      "error_max_uses": "Naabot na ng code na ito ang limit sa paggamit"
+      "error_max_uses": "Naabot na ng code na ito ang limit sa paggamit",
+      "error_rate_limited": "Masyadong maraming maling code. Subukan ulit pagkalipas ng isang oras.",
+      "error_used_gift": "Nagamit mo na ang isang card mula sa competition na ito. Ibigay mo ito sa iba.",
+      "error_longer": "Mas matagal na ang Pro mo kaysa sa ibinibigay ng code na ito. Hindi pa nagagamit ang code, kaya puwede mo itong ibigay sa iba."
     }
   },
   "wca_integration": {
@@ -4984,7 +4988,7 @@
   "privacy": {
     "title": "Patakaran sa Privacy at Paunawa sa Proteksyon ng Data",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Developer: İbrahim Yıldız.",
-    "last_update": "Huling na-update: Disyembre 15, 2026",
+    "last_update": "Huling na-update: Disyembre 16, 2026",
     "intro_1": "Sa ZKT Timer (\"Platform\", \"Kami\"), pinapahalagahan namin ang seguridad at privacy ng personal na data ng aming mga user (\"User\", \"Ikaw\"). Inihanda ang paunawang ito alinsunod sa Turkish Personal Data Protection Law No. 6698 (\"KVKK\") at mga kaugnay na batas upang ipaalam sa iyo ang tungkol sa pagproseso, pag-imbak, at paglipat ng iyong personal na data.",
     "intro_2": "Ang paunawang ito ay para sa impormasyon lamang. Pinoproseso ang iyong personal na data batay sa mga legal na batayang nakasaad sa ibaba; kung kinakailangan ang iyong tahasang pahintulot, hiwalay at tahasan itong hihingin.",
     "section_1_title": "1. Data Controller",
@@ -5000,7 +5004,7 @@
     "section_2_item_7": "Pag-record ng mga session minute at mga binuksang page, na naka-link sa account mo, para sa active-user statistics sa admin panel. Makikita ito ng mga administrator kada user; binubura ang records pagkatapos ng 90 araw at hindi ibinabahagi sa third parties.",
     "section_2_item_8": "Pagbibigay ng public profiles, rankings, at community features (mga room, Online Battle, friends, messaging).",
     "section_2_item_9": "Pagpapadala ng mga email at push notification.",
-    "section_2_item_10": "Pamamahala ng Pro membership at mga in-app purchase.",
+    "section_2_item_10": "Pamamahala ng Pro membership, mga in-app purchase at Pro gifts para sa competitions. Kapag ni-link mo ang WCA account mo, ikinukumpara ito sa public registration list ng WCA competitions na may gift. Kapag nakatanggap ka ng gift, itinatago ang WCA ID at WCA account number mo kahit i-delete mo ang account mo, para minsan lang ito makuha ng bawat tao.",
     "section_2_item_11": "Pagtatago ng random ID sa device mo para mabilang kung ilang tao ang gumagamit ng app at kung paano ito ginagamit nang walang account. Walang impormasyon tungkol sa iyo ang ID na ito, at ipinapadala ito sa server namin sa mga araw na ginagamit mo ang app. Kung hindi ka naka-sign in, kasama ring ipinapadala ang bilang ng solve mo sa araw na iyon, ang mga section na binuksan mo (gaya ng timer o trainer), at kung binuksan mo ang sign-up screen. Kung naka-sign in ka, naka-link sa account mo ang record ng araw na iyon. Binubura ang records pagkatapos ng 400 araw at hindi ibinabahagi sa third parties.",
     "section_3_title": "3. Personal Data na Pinoproseso",
     "section_3_text": "Maaaring kolektahin ang mga sumusunod na kategorya ng data sa Platform:",
@@ -5099,7 +5103,7 @@
     "deleted_title": "Ang mga mabubura",
     "deleted_text": "Permanenteng mabubura ang iyong solves, sessions, statistics, messages, profile, uploaded files, at email delivery records. Hindi na pwedeng i-restore ang naburang data.",
     "kept_title": "Ang mga maiiwan",
-    "kept_text": "Mananatili ang Online Battle matches sa history ng kalaban mo nang walang link sa account mo. Ang server records ay binubura sa loob ng 1 taon, at ang backups pagkatapos ng backup cycle. Kung may active subscription ka, hindi ito makhakansela sa pag-delete ng account; kailangan mo itong i-cancel sa App Store o Google Play."
+    "kept_text": "Mananatili ang Online Battle matches sa history ng kalaban mo nang walang link sa account mo. Ang server records ay binubura sa loob ng 1 taon, at ang backups pagkatapos ng backup cycle. Kung may active subscription ka, hindi ito makhakansela sa pag-delete ng account; kailangan mo itong i-cancel sa App Store o Google Play. Kung nakatanggap ka ng Pro gift para sa WCA competition, mananatili ang WCA ID at WCA account number mo sa record ng gift, para minsan lang ito makuha ng bawat tao."
   },
   "welcome_wca": {
     "eyebrow": "WCA Competitions",
@@ -6042,6 +6046,8 @@
       "subject_expiry": "Maligayang bati! Aktibo ang iyong {{label}} membership hanggang {{date}}",
       "message": "Maligayang bati! Matagumpay na na-activate ang iyong ZKT Timer {{label}} membership. Walang limitasyon ang iyong membership.",
       "message_expiry": "Maligayang bati! Matagumpay na na-activate ang iyong ZKT Timer {{label}} membership. Valid ang membership mo hanggang {{date}}.",
+      "gift_subject": "Handa na ang Pro gift mo",
+      "gift_message": "Gift mula sa ZKT Timer dahil registered ka sa {{competition}}: may Pro ka hanggang {{date}}.",
       "link_text": "Tingnan ang iyong settings"
     },
     "subscription_changed": {
@@ -7073,6 +7079,51 @@
     "app": "Gumagana ang iPhone at Android app kahit walang internet connection.",
     "returning_title": "Welcome back",
     "returning": "May {{count}} solve ka sa device na ito at wala itong kopya sa iba. Gumawa ng account para ma-back up din ang mga ito sa server namin."
+  },
+  "admin_wca_gift": {
+    "title": "WCA competition gift",
+    "subtitle": "Nakakakuha ng Pro ang registered competitors kapag ni-link nila ang WCA account nila. Minsan lang sa buhay makukuha ng bawat tao ang gift na ito.",
+    "competitors": "Competitors",
+    "family": "Family cards",
+    "staff": "Staff cards",
+    "table_given": "Naibigay / registered",
+    "status_open": "Bukas",
+    "status_closed": "Sarado",
+    "manage_button": "Cards at mga tao",
+    "close_button": "Isara ang gift",
+    "open_button": "Buksan ang gift",
+    "modal_title": "Pro gift para sa WCA competition",
+    "competition_label": "Link o ID ng WCA competition",
+    "rule_now": "Ang registered members na naka-link na sa WCA ay may Pro agad pagka-save mo, at doon magsisimula ang mga araw nila.",
+    "rule_longer": "Hindi nagdaragdagan ang mga araw. Mananatili ang mas mahabang membership.",
+    "rule_close": "Magsasara ang gift at ang hindi nagamit na family cards sa araw pagkatapos ng competition. Gagana pa rin ang staff cards.",
+    "delete_confirm_desc": "Alisin ang gift para sa {{name}}? Hindi na gagana ang cards nito.",
+    "pdf_button": "I-download ang PDF ({{n}})",
+    "pdf_hint": "Nasa PDF ang lahat ng hindi pa nagagamit na cards, pati ang mga na-print mo na.",
+    "used_of": "{{used}} sa {{total}} ang nagamit",
+    "count_label": "Bilang",
+    "add_button": "Magdagdag ng cards",
+    "add_success": "Naidagdag ang cards",
+    "people_title": "Sino ang nakakuha",
+    "people_count": "{{given}} sa {{registered}} competitors",
+    "people_empty": "Wala pa.",
+    "skip_longer": "May mas mahabang Pro",
+    "error_invalid_count": "Dapat nasa pagitan ng 0 at 200 ang bilang ng cards.",
+    "error_competition_not_found": "Hindi nahanap ang competition na ito sa WCA.",
+    "error_competition_over": "Tapos na ang competition na ito.",
+    "error_gift_closed": "Sarado ang gift. Buksan muna ito.",
+    "error_gift_in_use": "May nakakuha na ng gift na ito kaya hindi na ito maaalis. Puwede mo itong isara."
+  },
+  "redeem_page": {
+    "title": "I-activate ang code",
+    "member_heading": "I-activate ang Pro",
+    "member_text": "Mapupunta ang Pro sa account na {{username}}.",
+    "activate": "I-activate",
+    "guest_heading": "Mag-sign up para makuha ang Pro mo",
+    "guest_text": "Mananatili rito ang code habang nagsa-sign up ka, kaya hindi mo na ito kailangang i-type ulit.",
+    "follow_hint": "Buksan ang competition mo at i-tap ang bell sa tabi ng competitor. Makakatanggap ka ng notification kapag pumasok ang results niya.",
+    "see_competitions": "Tingnan ang competitions",
+    "error_network": "Walang connection. I-check ang internet mo at subukan ulit."
   },
   "admin_competition_gift": {
     "title": "Competition gift",

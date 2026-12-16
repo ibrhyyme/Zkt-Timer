@@ -3814,7 +3814,8 @@
     "manage_title": "Redemptions",
     "manage_empty": "No one has used this code yet",
     "tab_codes": "Codes",
-    "tab_competition": "Competition"
+    "tab_competition": "Competition",
+    "tab_wca": "WCA"
   },
   "admin_email": {
     "page_title": "Send Email",
@@ -4771,7 +4772,10 @@
       "success_button": "Got it",
       "error_invalid": "Invalid or expired promo code",
       "error_used": "You've already used this code",
-      "error_max_uses": "This code has reached its usage limit"
+      "error_max_uses": "This code has reached its usage limit",
+      "error_rate_limited": "Too many wrong codes. Try again in an hour.",
+      "error_used_gift": "You already used a card from this competition. Give this one to someone else.",
+      "error_longer": "Your Pro already lasts longer than this code gives. The code is still unused, so you can pass it on."
     }
   },
   "wca_integration": {
@@ -4984,7 +4988,7 @@
   "privacy": {
     "title": "Privacy Policy and Data Protection Notice",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Developer: İbrahim Yıldız.",
-    "last_update": "Last updated: December 15, 2026",
+    "last_update": "Last updated: December 16, 2026",
     "intro_1": "At ZKT Timer (\"Platform\", \"We\"), we place great importance on the security and privacy of our users' (\"User\", \"You\") personal data. This notice has been prepared in accordance with the Turkish Personal Data Protection Law No. 6698 (\"KVKK\") and related legislation to inform you about the processing, storage, and transfer of your personal data.",
     "intro_2": "This notice is for information. Your personal data is processed on the legal grounds set out below; where your explicit consent is required, it is asked for separately and explicitly.",
     "section_1_title": "1. Data Controller",
@@ -5000,7 +5004,7 @@
     "section_2_item_7": "Recording session minutes and the pages you open, linked to your account, for active-user statistics in the admin panel. Administrators can see this per user; the records are deleted after 90 days and are not shared with third parties.",
     "section_2_item_8": "Providing public profiles, rankings and community features (rooms, Online Battle, friends, messaging).",
     "section_2_item_9": "Sending emails and push notifications.",
-    "section_2_item_10": "Managing Pro membership and in-app purchases.",
+    "section_2_item_10": "Managing Pro membership, in-app purchases and Pro gifts for competitions. If you link your WCA account, it is compared with the public registration list of WCA competitions that have a gift. If you receive a gift, your WCA ID and WCA account number are kept even after you delete your account, so that each person gets the gift only once.",
     "section_2_item_11": "Keeping a random ID on your device to count how many people use the app and how it is used without an account. The ID carries no information about you and is sent to our server on the days you use the app. If you are not signed in, the number of solves you did that day, the sections you opened (such as the timer or the trainer) and whether you opened the sign-up screen are sent with it. If you are signed in, that day's record is linked to your account. The records are deleted after 400 days and are not shared with third parties.",
     "section_3_title": "3. Personal Data Processed",
     "section_3_text": "The following categories of data may be collected through the Platform:",
@@ -5099,7 +5103,7 @@
     "deleted_title": "What is deleted",
     "deleted_text": "Your solves, sessions, statistics, messages, profile, uploaded files and email delivery records are permanently deleted. Deleted data cannot be restored.",
     "kept_title": "What stays",
-    "kept_text": "Online Battle matches stay in your opponent's history, with the link to your account removed. Server records are deleted within 1 year at the latest, and backups at the end of the backup cycle. If you have an active subscription, deleting your account does not cancel it; you need to cancel it in the App Store or Google Play."
+    "kept_text": "Online Battle matches stay in your opponent's history, with the link to your account removed. Server records are deleted within 1 year at the latest, and backups at the end of the backup cycle. If you have an active subscription, deleting your account does not cancel it; you need to cancel it in the App Store or Google Play. If you received a Pro gift for a WCA competition, your WCA ID and WCA account number stay in the gift record, so that each person gets the gift only once."
   },
   "welcome_wca": {
     "eyebrow": "WCA Competitions",
@@ -6042,6 +6046,8 @@
       "subject_expiry": "Congratulations! Your {{label}} membership is active until {{date}}",
       "message": "Congratulations! Your ZKT Timer {{label}} membership has been successfully activated. Your membership is unlimited.",
       "message_expiry": "Congratulations! Your ZKT Timer {{label}} membership has been successfully activated. Your membership is valid until {{date}}.",
+      "gift_subject": "Your Pro gift is ready",
+      "gift_message": "A gift from ZKT Timer for your registration at {{competition}}: you have Pro until {{date}}.",
       "link_text": "View your settings"
     },
     "subscription_changed": {
@@ -7073,6 +7079,51 @@
     "app": "The iPhone and Android app works without an internet connection.",
     "returning_title": "Welcome back",
     "returning": "You have {{count}} solves on this device and no copy anywhere else. Create an account and they are backed up to our server too."
+  },
+  "admin_wca_gift": {
+    "title": "WCA competition gift",
+    "subtitle": "Registered competitors get Pro when they link their WCA account. Each person gets this gift once in their life.",
+    "competitors": "Competitors",
+    "family": "Family cards",
+    "staff": "Staff cards",
+    "table_given": "Given / registered",
+    "status_open": "Open",
+    "status_closed": "Closed",
+    "manage_button": "Cards and people",
+    "close_button": "Close the gift",
+    "open_button": "Open the gift",
+    "modal_title": "Pro gift for a WCA competition",
+    "competition_label": "WCA competition link or ID",
+    "rule_now": "Registered members who already linked WCA get Pro as soon as you save, and their days start then.",
+    "rule_longer": "Days do not add up. The longer membership stays.",
+    "rule_close": "The gift and the unused family cards close the day after the competition. Staff cards keep working.",
+    "delete_confirm_desc": "Remove the gift for {{name}}? Its cards stop working.",
+    "pdf_button": "Download PDF ({{n}})",
+    "pdf_hint": "The PDF has every unused card, including ones you printed before.",
+    "used_of": "{{used}} of {{total}} used",
+    "count_label": "Count",
+    "add_button": "Add cards",
+    "add_success": "Cards added",
+    "people_title": "Who got it",
+    "people_count": "{{given}} of {{registered}} competitors",
+    "people_empty": "Nobody yet.",
+    "skip_longer": "Has longer Pro",
+    "error_invalid_count": "The number of cards must be between 0 and 200.",
+    "error_competition_not_found": "Could not find this competition on WCA.",
+    "error_competition_over": "This competition is over.",
+    "error_gift_closed": "The gift is closed. Open it first.",
+    "error_gift_in_use": "Somebody already got this gift, so it cannot be removed. You can close it."
+  },
+  "redeem_page": {
+    "title": "Activate a code",
+    "member_heading": "Activate Pro",
+    "member_text": "Pro goes to the account {{username}}.",
+    "activate": "Activate",
+    "guest_heading": "Sign up to get your Pro",
+    "guest_text": "Your code stays here while you sign up, so you won't have to type it again.",
+    "follow_hint": "Open your competition and tap the bell next to a competitor. You get a notification when their results come in.",
+    "see_competitions": "See competitions",
+    "error_network": "No connection. Check your internet and try again."
   },
   "admin_competition_gift": {
     "title": "Competition gift",

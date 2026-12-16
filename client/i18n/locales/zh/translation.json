@@ -3780,7 +3780,8 @@
     "manage_title": "兑换记录",
     "manage_empty": "暂无人使用此推广码",
     "tab_codes": "兑换码",
-    "tab_competition": "比赛"
+    "tab_competition": "比赛",
+    "tab_wca": "WCA"
   },
   "admin_email": {
     "page_title": "发送邮件",
@@ -4736,7 +4737,10 @@
       "success_button": "知道了",
       "error_invalid": "促销代码无效或已过期",
       "error_used": "你已使用过此代码",
-      "error_max_uses": "此代码已达到使用上限"
+      "error_max_uses": "此代码已达到使用上限",
+      "error_rate_limited": "错误代码输入次数过多，请一小时后再试。",
+      "error_used_gift": "你已经用过这场比赛的一张卡片，把这张送给别人吧。",
+      "error_longer": "你的 Pro 有效期已经比这个代码更长。代码没有被使用，你可以转送给别人。"
     }
   },
   "wca_integration": {
@@ -4949,7 +4953,7 @@
   "privacy": {
     "title": "隐私政策和数据保护声明",
     "app_identity": "应用：ZKT Timer Rubik's Timer & WCA (com.zktimer.app)。开发者：İbrahim Yıldız。",
-    "last_update": "最后更新：2026年12月15日",
+    "last_update": "最后更新：2026年12月16日",
     "intro_1": "在ZKT Timer（“平台”，“我们”）中，我们高度重视用户（“用户”，“您”）个人数据的安全和隐私。本声明已根据土耳其第6698号个人数据保护法（“KVKK”）及相关法规准备，旨在告知您关于您的个人数据的处理、存储和传输。",
     "intro_2": "本文仅供告知之用。您的个人数据依据下文所列的法律依据进行处理；凡需要您明确同意的情形，均会另行明确征得您的同意。",
     "section_1_title": "1. 数据控制者",
@@ -4965,7 +4969,7 @@
     "section_2_item_7": "为管理面板的活跃用户统计，记录与您账户关联的会话分钟数和打开的页面。管理员可按用户查看；记录在90天后删除，不与第三方共享。",
     "section_2_item_8": "提供公开个人资料、排名及社区功能（房间、Online Battle、好友、私信）。",
     "section_2_item_9": "发送电子邮件和推送通知。",
-    "section_2_item_10": "管理 Pro 会员及应用内购买。",
+    "section_2_item_10": "管理 Pro 会员、应用内购买及比赛 Pro 赠礼。如果你关联 WCA 账号，我们会将其与设有赠礼的 WCA 比赛的公开报名名单进行比对。如果你获得赠礼，即使删除账户，你的 WCA ID 和 WCA 账号编号也会保留，以确保每人只获得一次。",
     "section_2_item_11": "在您的设备上保存一个随机标识符，用于统计有多少人使用本应用，以及未登录时的使用情况。该标识符不包含任何关于您的信息，在您使用应用的日子会发送到我们的服务器。如果您未登录，还会一并发送当天的还原次数、打开过的版块（例如计时器或训练器）以及是否打开过注册页面。如果您已登录，当天的记录会与您的账户关联。记录在400天后删除，不与第三方共享。",
     "section_3_title": "3. 处理的个人数据",
     "section_3_text": "通过平台可能收集以下类别的数据：",
@@ -5064,7 +5068,7 @@
     "deleted_title": "哪些内容会被删除",
     "deleted_text": "你的还原记录、会话、统计、私信、个人资料、上传的文件和邮件发送记录将被永久删除。已删除的数据无法恢复。",
     "kept_title": "哪些内容会保留",
-    "kept_text": "Online Battle 对局保留在对手的历史记录中，但与你账户的关联已被移除。服务器记录最迟在1年内删除，备份在备份周期结束后删除。如果你有有效订阅，删除账户不会取消订阅；你需要在 App Store 或 Google Play 中取消。"
+    "kept_text": "Online Battle 对局保留在对手的历史记录中，但与你账户的关联已被移除。服务器记录最迟在1年内删除，备份在备份周期结束后删除。如果你有有效订阅，删除账户不会取消订阅；你需要在 App Store 或 Google Play 中取消。如果你曾获得 WCA 比赛的 Pro 赠礼，你的 WCA ID 和 WCA 账号编号会保留在赠礼记录中，以确保每人只获得一次。"
   },
   "welcome_wca": {
     "eyebrow": "WCA比赛",
@@ -6006,6 +6010,8 @@
       "subject_expiry": "恭喜！你的 {{label}} 会员资格有效期至 {{date}}",
       "message": "恭喜！你的 ZKT Timer {{label}} 会员资格已成功激活。你的会员资格为永久有效。",
       "message_expiry": "恭喜！你的 ZKT Timer {{label}} 会员资格已成功激活。会员资格有效期至 {{date}}。",
+      "gift_subject": "你的 Pro 赠礼已到账",
+      "gift_message": "感谢你报名 {{competition}}，ZKT Timer 送你 Pro，有效期至 {{date}}。",
       "link_text": "查看设置"
     },
     "subscription_changed": {
@@ -7035,6 +7041,51 @@
     "app": "iPhone 和 Android 应用无需联网也能使用。",
     "returning_title": "欢迎回来",
     "returning": "这台设备上有 {{count}} 次还原记录，别处没有备份。注册账号后，还会备份到服务器。"
+  },
+  "admin_wca_gift": {
+    "title": "WCA 比赛赠礼",
+    "subtitle": "已报名的选手关联 WCA 账号后即可获得 Pro。每人一生只能获得一次此赠礼。",
+    "competitors": "选手",
+    "family": "家属卡片",
+    "staff": "工作人员卡片",
+    "table_given": "已发放 / 已报名",
+    "status_open": "开放中",
+    "status_closed": "已关闭",
+    "manage_button": "卡片与人员",
+    "close_button": "关闭赠礼",
+    "open_button": "开放赠礼",
+    "modal_title": "为 WCA 比赛设置 Pro 赠礼",
+    "competition_label": "WCA 比赛链接或 ID",
+    "rule_now": "已报名且已关联 WCA 的会员会在你保存后立即获得 Pro，天数从那时开始计算。",
+    "rule_longer": "天数不叠加，保留较长的会员期。",
+    "rule_close": "赠礼和未使用的家属卡片在比赛结束后次日关闭，工作人员卡片仍然有效。",
+    "delete_confirm_desc": "移除 {{name}} 的赠礼？其卡片将失效。",
+    "pdf_button": "下载 PDF（{{n}}）",
+    "pdf_hint": "PDF 包含所有未使用的卡片，包括之前打印过的。",
+    "used_of": "已使用 {{used}} / {{total}}",
+    "count_label": "数量",
+    "add_button": "添加卡片",
+    "add_success": "卡片已添加",
+    "people_title": "领取名单",
+    "people_count": "{{registered}} 名选手中的 {{given}} 名",
+    "people_empty": "暂时没有人。",
+    "skip_longer": "已有更长的 Pro",
+    "error_invalid_count": "卡片数量必须在 0 到 200 之间。",
+    "error_competition_not_found": "在 WCA 上找不到这场比赛。",
+    "error_competition_over": "这场比赛已经结束。",
+    "error_gift_closed": "赠礼已关闭，请先开放。",
+    "error_gift_in_use": "已经有人领取了此赠礼，因此无法移除。你可以将其关闭。"
+  },
+  "redeem_page": {
+    "title": "激活代码",
+    "member_heading": "激活 Pro",
+    "member_text": "Pro 将开通到账号 {{username}}。",
+    "activate": "激活",
+    "guest_heading": "注册即可领取 Pro",
+    "guest_text": "注册期间代码会保留在这里，无需再次输入。",
+    "follow_hint": "打开你的比赛，点选手旁边的铃铛，成绩出来时你会收到通知。",
+    "see_competitions": "查看比赛",
+    "error_network": "没有网络连接，请检查网络后重试。"
   },
   "admin_competition_gift": {
     "title": "比赛赠礼",

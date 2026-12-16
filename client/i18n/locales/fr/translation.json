@@ -3849,7 +3849,8 @@
     "manage_title": "Utilisations",
     "manage_empty": "Personne n'a encore utilisé ce code",
     "tab_codes": "Codes",
-    "tab_competition": "Compétition"
+    "tab_competition": "Compétition",
+    "tab_wca": "WCA"
   },
   "admin_email": {
     "page_title": "Envoyer un email",
@@ -4807,7 +4808,10 @@
       "success_button": "Compris",
       "error_invalid": "Code promo invalide ou expiré",
       "error_used": "Tu as déjà utilisé ce code",
-      "error_max_uses": "Ce code a atteint sa limite d'utilisation"
+      "error_max_uses": "Ce code a atteint sa limite d'utilisation",
+      "error_rate_limited": "Trop de codes incorrects. Réessaie dans une heure.",
+      "error_used_gift": "Tu as déjà utilisé une carte de cette compétition. Donne celle-ci à quelqu'un d'autre.",
+      "error_longer": "Ton Pro dure déjà plus longtemps que ce que donne ce code. Le code n'a pas été utilisé, tu peux le donner à quelqu'un d'autre."
     }
   },
   "wca_integration": {
@@ -5020,7 +5024,7 @@
   "privacy": {
     "title": "Politique de confidentialité et avis sur la protection des données",
     "app_identity": "Application : ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Développeur : İbrahim Yıldız.",
-    "last_update": "Dernière mise à jour : 15 décembre 2026",
+    "last_update": "Dernière mise à jour : 16 décembre 2026",
     "intro_1": "Chez ZKT Timer (« la Plateforme », « Nous »), nous accordons une grande importance à la sécurité et à la confidentialité des données personnelles de nos utilisateurs (« l'Utilisateur », « Tu »). Cet avis a été rédigé conformément à la loi turque n° 6698 sur la protection des données personnelles (« KVKK ») et aux lois associées afin de t'informer sur le traitement, le stockage et le transfert de tes données personnelles.",
     "intro_2": "Cet avis est fourni à titre informatif. Tes données personnelles sont traitées sur les bases légales exposées ci-dessous ; lorsque ton consentement explicite est requis, il t'est demandé séparément et clairement.",
     "section_1_title": "1. Responsable du traitement",
@@ -5036,7 +5040,7 @@
     "section_2_item_7": "Enregistrement du temps de session et des pages consultées, associés à ton compte, pour les statistiques d'utilisateurs actifs dans le panneau d'administration. Les administrateurs peuvent voir ces données par utilisateur ; elles sont supprimées après 90 jours et ne sont jamais partagées avec des tiers.",
     "section_2_item_8": "Mise à disposition des profils publics, des classements et des fonctionnalités communautaires (salons, Online Battle, amis, messagerie).",
     "section_2_item_9": "Envoi d'e-mails et de notifications push.",
-    "section_2_item_10": "Gestion de l'abonnement Pro et des achats intégrés.",
+    "section_2_item_10": "Gestion de l'abonnement Pro, des achats intégrés et des cadeaux Pro liés aux compétitions. Si tu lies ton compte WCA, il est comparé à la liste publique des inscrits des compétitions WCA qui ont un cadeau. Si tu reçois un cadeau, ton WCA ID et ton numéro de compte WCA sont conservés même après la suppression de ton compte, pour que chaque personne ne le reçoive qu'une fois.",
     "section_2_item_11": "Conservation d'un identifiant aléatoire sur ton appareil pour compter combien de personnes utilisent l'application et comment elle est utilisée sans compte. Cet identifiant ne contient aucune information sur toi et est envoyé à notre serveur les jours où tu utilises l'application. Si tu n'es pas connecté, le nombre de résolutions de la journée, les sections ouvertes (par exemple le timer ou le trainer) et le fait d'avoir ouvert ou non l'écran d'inscription sont envoyés avec lui. Si tu es connecté, l'enregistrement de ce jour est associé à ton compte. Les enregistrements sont supprimés après 400 jours et ne sont jamais partagés avec des tiers.",
     "section_3_title": "3. Données personnelles traitées",
     "section_3_text": "Les catégories de données suivantes peuvent être collectées via la plateforme :",
@@ -5135,7 +5139,7 @@
     "deleted_title": "Ce qui est supprimé",
     "deleted_text": "Tes résolutions, sessions, statistiques, messages, profil, fichiers téléversés et historiques d'envois d'emails sont définitivement supprimés. Les données supprimées ne peuvent pas être récupérées.",
     "kept_title": "Ce qui est conservé",
-    "kept_text": "Les matchs de Battle en ligne restent dans l'historique de tes adversaires, sans lien avec ton compte. Les journaux de serveur sont supprimés sous 1 an au plus tard, et les sauvegardes à la fin de leur cycle. Si tu as un abonnement actif, supprimer ton compte ne l'annule pas : tu dois le résilier sur l'App Store ou Google Play."
+    "kept_text": "Les matchs de Battle en ligne restent dans l'historique de tes adversaires, sans lien avec ton compte. Les journaux de serveur sont supprimés sous 1 an au plus tard, et les sauvegardes à la fin de leur cycle. Si tu as un abonnement actif, supprimer ton compte ne l'annule pas : tu dois le résilier sur l'App Store ou Google Play. Si tu as reçu un cadeau Pro pour une compétition WCA, ton WCA ID et ton numéro de compte WCA restent dans l'enregistrement du cadeau, pour que chaque personne ne le reçoive qu'une fois."
   },
   "welcome_wca": {
     "eyebrow": "Compétitions WCA",
@@ -6079,6 +6083,8 @@
       "subject_expiry": "Félicitations ! Ton abonnement {{label}} est actif jusqu'au {{date}}",
       "message": "Félicitations ! Ton abonnement ZKT Timer {{label}} a bien été activé. Ton abonnement est illimité.",
       "message_expiry": "Félicitations ! Ton abonnement ZKT Timer {{label}} a bien été activé. Ton abonnement est valable jusqu'au {{date}}.",
+      "gift_subject": "Ton cadeau Pro est prêt",
+      "gift_message": "Un cadeau de ZKT Timer pour ton inscription à {{competition}} : tu as Pro jusqu'au {{date}}.",
       "link_text": "Voir tes paramètres"
     },
     "subscription_changed": {
@@ -7113,6 +7119,51 @@
     "app": "L'app iPhone et Android fonctionne sans connexion Internet.",
     "returning_title": "Content de te revoir",
     "returning": "Tu as {{count}} résolutions sur cet appareil et aucune copie ailleurs. Avec un compte, elles sont aussi sauvegardées sur notre serveur."
+  },
+  "admin_wca_gift": {
+    "title": "Cadeau pour compétition WCA",
+    "subtitle": "Les compétiteurs inscrits reçoivent Pro en liant leur compte WCA. Chaque personne reçoit ce cadeau une seule fois dans sa vie.",
+    "competitors": "Compétiteurs",
+    "family": "Cartes famille",
+    "staff": "Cartes équipe",
+    "table_given": "Donnés / inscrits",
+    "status_open": "Ouvert",
+    "status_closed": "Fermé",
+    "manage_button": "Cartes et personnes",
+    "close_button": "Fermer le cadeau",
+    "open_button": "Ouvrir le cadeau",
+    "modal_title": "Cadeau Pro pour une compétition WCA",
+    "competition_label": "Lien ou ID de la compétition WCA",
+    "rule_now": "Les inscrits qui ont déjà lié leur compte WCA reçoivent Pro dès que tu enregistres, et leurs jours démarrent à ce moment-là.",
+    "rule_longer": "Les jours ne s'additionnent pas. L'abonnement le plus long reste.",
+    "rule_close": "Le cadeau et les cartes famille non utilisées ferment le lendemain de la compétition. Les cartes équipe restent valables.",
+    "delete_confirm_desc": "Supprimer le cadeau pour {{name}} ? Ses cartes ne fonctionneront plus.",
+    "pdf_button": "Télécharger le PDF ({{n}})",
+    "pdf_hint": "Le PDF contient toutes les cartes non utilisées, y compris celles déjà imprimées.",
+    "used_of": "{{used}} sur {{total}} utilisées",
+    "count_label": "Nombre",
+    "add_button": "Ajouter des cartes",
+    "add_success": "Cartes ajoutées",
+    "people_title": "Qui l'a reçu",
+    "people_count": "{{given}} compétiteurs sur {{registered}}",
+    "people_empty": "Personne pour l'instant.",
+    "skip_longer": "A déjà un Pro plus long",
+    "error_invalid_count": "Le nombre de cartes doit être compris entre 0 et 200.",
+    "error_competition_not_found": "Compétition introuvable sur le site de la WCA.",
+    "error_competition_over": "Cette compétition est terminée.",
+    "error_gift_closed": "Le cadeau est fermé. Ouvre-le d'abord.",
+    "error_gift_in_use": "Quelqu'un a déjà reçu ce cadeau, il ne peut donc pas être supprimé. Tu peux le fermer."
+  },
+  "redeem_page": {
+    "title": "Activer un code",
+    "member_heading": "Activer Pro",
+    "member_text": "Pro sera activé sur le compte {{username}}.",
+    "activate": "Activer",
+    "guest_heading": "Inscris-toi pour recevoir ton Pro",
+    "guest_text": "Ton code reste ici pendant l'inscription, tu n'auras pas à le retaper.",
+    "follow_hint": "Ouvre ta compétition et touche la cloche à côté d'un compétiteur. Tu reçois une notification quand ses résultats arrivent.",
+    "see_competitions": "Voir les compétitions",
+    "error_network": "Pas de connexion. Vérifie ton internet et réessaie."
   },
   "admin_competition_gift": {
     "title": "Cadeau de compétition",
