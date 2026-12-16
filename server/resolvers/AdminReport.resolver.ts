@@ -224,7 +224,9 @@ export class AdminReportResolver {
 	/**
 	 * Members who solve nearly every day: the days of the last 30 with a timer solve,
 	 * most first, then the solve count. A day is when the solve was done (ended_at,
-	 * Istanbul calendar), so an import of old solves adds no days; created_at only
+	 * Istanbul calendar), and only solves done after signing up count: solves made
+	 * before that (timed without an account, or imported from another timer) arrive
+	 * with their own dates and gave a days-old member 15 days. s.created_at only
 	 * narrows the scan to rows written inside the window (its index). Only members with
 	 * at least REGULAR_SOLVER_MIN_DAYS solving days are listed. Admins are left out, and
 	 * with hidePro so is anyone holding Pro or Premium.
@@ -248,6 +250,7 @@ export class AdminReportResolver {
 					COUNT(*)::int AS solve_count,
 					MAX(t.at) AS last_solve_at
 				FROM solve s
+				JOIN user_account m ON m.id = s.user_id
 				CROSS JOIN bounds b
 				CROSS JOIN LATERAL (
 					SELECT COALESCE(to_timestamp(s.ended_at / 1000.0), s.created_at AT TIME ZONE 'UTC') AS at
@@ -255,6 +258,7 @@ export class AdminReportResolver {
 				WHERE ${TIMER_SOLVE}
 					AND s.created_at >= (b.since AT TIME ZONE 'UTC')
 					AND t.at >= b.since
+					AND t.at >= (m.created_at AT TIME ZONE 'UTC')
 					AND t.at < now() + interval '1 hour'
 				GROUP BY s.user_id
 				HAVING COUNT(DISTINCT (t.at AT TIME ZONE 'Europe/Istanbul')::date) >= ${REGULAR_SOLVER_MIN_DAYS}::int
