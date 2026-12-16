@@ -87,7 +87,9 @@ function HistorySolveRow(props: Props) {
 			<span className={b('cell', { index: true })}>{formatSolveNumber(index + 1, solveNumberGroupSeparator(i18n.language))}</span>
 
 			<span className={b('cell', { time: true })} title={timeTitle}>
-				<span className={b('time', { plusTwo, dnf, pbColor, pbBold })}>
+				{/* translate="no": browser translation swaps the text node, and a +2 or DNF given later
+				    then left the old time on the page (TimeDisplay has the crash version). */}
+				<span translate="no" className={b('time', { plusTwo, dnf, pbColor, pbBold })}>
 					{time}
 					{plusTwo && <span className={b('penalty')}>+</span>}
 				</span>

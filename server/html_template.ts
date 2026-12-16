@@ -28,11 +28,15 @@ export default (payload: HtmlPagePayload) => {
 
 	// data-lang and data-path say what this HTML was rendered for; the client hydrates it only
 	// when both fit (components/App.tsx). Encoded, so a path cannot break out of the attribute.
+	//
+	// translate="no" + the google meta: browser translation is off on the whole site. It replaces the
+	// text nodes React holds, which crashes the page or leaves old times on it; we ship 23 languages.
 	return `
 		<!DOCTYPE html>
-		<html lang="${lang}">
+		<html lang="${lang}" translate="no">
 			<head>
 				<meta charset="UTF-8" />
+				<meta name="google" content="notranslate">
 				<meta http-equiv="X-UA-Compatible" content="ie=edge" />
 				<script>try{var _t=JSON.parse(localStorage.getItem('zkt_theme')),_p=location.pathname.split('/')[1];if(_t&&['login','signup','wca-signup','zkt-signup','social-signup','welcome','links'].indexOf(_p)<0){var _h=document.documentElement,_s=_h.style;if(_t.bg)_s.setProperty('--background-color',_t.bg);if(_t.mod)_s.setProperty('--module-color',_t.mod);if(_t.btn)_s.setProperty('--button-color',_t.btn);if(_t.txt)_s.setProperty('--text-color',_t.txt);if(_t.pri)_s.setProperty('--primary-color',_t.pri);if(_t.sec)_s.setProperty('--secondary-color',_t.sec);_h.classList.add(_t.light?'theme-light':'theme-dark');}}catch(e){}</script>
 				<link rel="stylesheet" href="${distBase}/${cssFileName}?v=${version}">

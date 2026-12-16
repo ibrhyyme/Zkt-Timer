@@ -92,7 +92,7 @@ function copyDir(src, dest, excludes) {
 // avoid, and the plugin's own 10 s auto-hide still caps it. The spin restarts at the hide so
 // its delay again matches the fade.
 const INDEX_HTML = `<!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" translate="no">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=overlays-content">

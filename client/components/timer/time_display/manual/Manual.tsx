@@ -206,8 +206,10 @@ export default function Manual({ cubeLabel }: Props) {
 		input = null;
 	}
 
+	// translate="no" for the reason given in TimeDisplay, which returns this component before its
+	// own root: a translated page crashed here when the diff was replaced (a DNF entry).
 	return (
-		<div className={b('wrapper')} onClick={(e) => {
+		<div translate="no" className={b('wrapper')} onClick={(e) => {
 			const target = e.target as HTMLElement;
 			if (mobileMode && !disabled && !target.closest('button') && manualInput.current) {
 				manualInput.current.focus();
