@@ -10,11 +10,11 @@ import {
 } from '@apollo/client';
 import _ from 'lodash';
 import { TypedDocumentNode } from '@graphql-typed-document-node/core';
-import { createUploadLink } from 'apollo-upload-client';
 import nodeFetch from 'node-fetch';
 // process.env variables are defined by esbuild, no need to import process
 import { MutationFetchPolicy } from '@apollo/client/core/watchQueryOptions';
 import { loadErrorMessages, loadDevMessages } from "@apollo/client/dev";
+import { createGraphqlHttpLink } from '../util/graphql_http_link';
 import { isNative } from '../util/platform';
 import { getApiBase } from '../util/api-base';
 import { getSessionToken, setSessionToken } from '../util/auth/session-token';
@@ -93,7 +93,7 @@ export function initApollo() {
 	// cookie-based session-carryover attempt (and behaves like 'same-origin' on old
 	// remote-loading binaries, where the request IS same-origin). Web stays strict.
 	const credentials = typeof window !== 'undefined' && isNative() ? 'include' : 'same-origin';
-	const uploadLink = createUploadLink({
+	let link: ApolloLink = createGraphqlHttpLink({
 		credentials,
 		uri,
 		fetch: fetchType,
@@ -103,7 +103,6 @@ export function initApollo() {
 		headers: {'Apollo-Require-Preflight': 'true'},
 	});
 
-	let link: ApolloLink = uploadLink as unknown as ApolloLink;
 	// Only a response-side link now: the REQUEST-side auth (Bearer + X-ZKT-Native) is
 	// injected at the fetch layer above, which is bypass-proof. This link just captures
 	// the session token from login responses. No-ops on web / when no token present.
