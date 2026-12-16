@@ -50,11 +50,9 @@ function catalogProblem(): Promise<Error | null> {
 }
 
 export default class SafeLokiAdapter extends LokiIndexDbAdaptor {
-	// Set by the adapter's constructor, missing from LokiJS's types.
-	declare catalog: {db: IDBDatabase | null} | null;
-
 	private whenOpen(run: () => void, fail: (error: Error) => void) {
-		if (this.catalog?.db) {
+		// `catalog` is missing from LokiJS's types. Not a `declare` field: babel (server compile) rejects it.
+		if ((this as any).catalog?.db) {
 			run();
 			return;
 		}
