@@ -22,7 +22,8 @@ import { Session } from '../../../server/schemas/Session.schema';
 import { Setting } from '../../../server/schemas/Setting.schema';
 import { UserAccount } from '../../../server/schemas/UserAccount.schema';
 import { applyVisitorFirstLook, getAllLocalSettings } from '../../db/settings/local';
-import { syncPlatformPrefs } from '../../db/settings/update';
+import { resendUnsentSettings, syncPlatformPrefs } from '../../db/settings/update';
+import { getUnsentSettings } from '../../db/settings/unsent';
 import { deleteLocalStorage, getLocalStorage, setLocalStorage, setLocalStorageObject } from '../../util/data/local_storage';
 import { getStore } from '../store';
 import { setGeneral } from '../../actions/general';
@@ -1208,6 +1209,7 @@ async function getAllSettings(userId: string) {
 	initSettingsDb(settings);
 	if (backendSettings) {
 		rememberResolvedSettings(userId, settings, sourced);
+		sendUnsentSettings(userId);
 	}
 
 	// First-time platform migration: seed this platform's prefs on the server
@@ -1243,9 +1245,15 @@ async function fetchBackendSettings(): Promise<Record<string, any> | null> {
 	}
 }
 
+/** Behind the launch. After the server's values are in, since the prefs blob goes out whole. */
+function sendUnsentSettings(userId: string) {
+	resendUnsentSettings(userId).catch((e) => console.error('[Boot] unsent settings failed:', e));
+}
+
 /**
  * Every setting's value for this launch: server first (global columns, then this
- * platform's prefs blob), then what this device stored, then the default.
+ * platform's prefs blob), then what this device stored, then the default. A setting whose
+ * last change never reached the server keeps this device's value (db/settings/unsent.ts).
  * `sourced` holds the keys that did not fall through to the default.
  */
 function resolveSettings(userId: string, backendSettings: Record<string, any>) {
@@ -1267,6 +1275,7 @@ function resolveSettings(userId: string, backendSettings: Record<string, any>) {
 	const settings: SettingValue[] = [];
 	const sourced = new Set<string>();
 	const localSettings = getAllLocalSettings(userId);
+	const unsent = new Set(getUnsentSettings(userId));
 	const defaultSettings = { ...getDefaultSettings() };
 
 	for (const key of Object.keys(defaultSettings)) {
@@ -1282,6 +1291,8 @@ function resolveSettings(userId: string, backendSettings: Record<string, any>) {
 		if (isLocalOnlySetting(k)) {
 			// Device-only transient state — never synced.
 			if (hasLocal) setting.value = localSettings[key];
+		} else if (unsent.has(key)) {
+			setting.value = localSettings[key];
 		} else if (isGlobalSetting(k)) {
 			// Shared across all devices — from backend column.
 			if (hasBackendCol) {
@@ -1363,6 +1374,7 @@ async function refreshSettingsAfterBoot(userId: string, bootSettings: SettingVal
 	}
 
 	rememberResolvedSettings(userId, toRemember, sourced);
+	sendUnsentSettings(userId);
 
 	if (needsPlatformMigration) {
 		try {

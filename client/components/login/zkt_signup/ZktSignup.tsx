@@ -4,6 +4,7 @@ import {useMutation} from '@apollo/client';
 import {Trans, useTranslation} from 'react-i18next';
 import {Link} from 'react-router-dom';
 import {useInput} from '../../../util/hooks/useInput';
+import {useAddressParams} from '../../../util/hooks/useAddressParams';
 import {UserAccount} from '../../../@types/generated/graphql';
 import {resourceUri} from '../../../util/storage';
 import {ZKT_BADGE_ON_DARK} from '../../../util/hooks/useZktBadge';
@@ -55,7 +56,7 @@ export default function ZktSignup() {
 		shakeTimer.current = window.setTimeout(() => setShake(false), 500);
 	}
 
-	const urlParams = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
+	const urlParams = useAddressParams();
 	const zktName = urlParams.get('name') || '';
 	const zktEmail = urlParams.get('email') || '';
 	const zktId = urlParams.get('zktId') || '';

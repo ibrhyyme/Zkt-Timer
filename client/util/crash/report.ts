@@ -49,6 +49,16 @@ function describeEvent(event: Event): string {
 	].filter(Boolean).join(' ');
 }
 
+/**
+ * An object whose fields JSON does not see: an Error made in another frame (instanceof fails
+ * on it) or a browser's own error object. A report that said only `{}` named nothing.
+ */
+function describeOpaque(error: any): {message: string; stack: string} {
+	const type = error.name || error.constructor?.name || 'Object';
+	const detail = error.message || (error.code !== undefined ? `code ${error.code}` : '{}');
+	return {message: `${type}: ${detail}`.slice(0, 500), stack: typeof error.stack === 'string' ? error.stack : ''};
+}
+
 export function describe(error: unknown): {message: string; stack: string} {
 	if (error instanceof Error) {
 		return {message: `${error.name}: ${error.message}`, stack: error.stack || ''};
@@ -56,7 +66,9 @@ export function describe(error: unknown): {message: string; stack: string} {
 	if (typeof error === 'string') return {message: error, stack: ''};
 	if (typeof Event !== 'undefined' && error instanceof Event) return {message: describeEvent(error).slice(0, 500), stack: ''};
 	try {
-		return {message: JSON.stringify(error)?.slice(0, 500) || String(error), stack: ''};
+		const json = JSON.stringify(error);
+		if (json === '{}') return describeOpaque(error as any);
+		return {message: json?.slice(0, 500) || String(error), stack: ''};
 	} catch (e) {
 		return {message: String(error), stack: ''};
 	}
@@ -66,7 +78,8 @@ export function reportClientError(kind: CrashKind, error: unknown, componentStac
 	if (typeof window === 'undefined') return;
 	try {
 		const {message, stack} = describe(error);
-		const bare = error instanceof Error ? error.message : message;
+		// Not only `instanceof Error`: one made in another frame carries the same message.
+		const bare = typeof (error as any)?.message === 'string' ? (error as any).message : message;
 		if (NOISE.test(bare.trim()) || /-extension:\/\//.test(stack.split('\n').slice(0, 3).join('\n'))) return;
 
 		const key = `${message}|${stack.split('\n')[1] || ''}`;

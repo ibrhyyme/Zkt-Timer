@@ -4,6 +4,7 @@ import {useMutation} from '@apollo/client';
 import {Trans, useTranslation} from 'react-i18next';
 import {Link} from 'react-router-dom';
 import {useInput} from '../../../util/hooks/useInput';
+import {useAddressParams} from '../../../util/hooks/useAddressParams';
 import {UserAccount} from '../../../@types/generated/graphql';
 import {resourceUri} from '../../../util/storage';
 import block from '../../../styles/bem';
@@ -52,7 +53,7 @@ export default function WcaSignup() {
 		shakeTimer.current = window.setTimeout(() => setShake(false), 500);
 	}
 
-	const urlParams = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
+	const urlParams = useAddressParams();
 	const wcaName = urlParams.get('name') || '';
 	const wcaEmail = urlParams.get('email') || '';
 	const wcaId = urlParams.get('wcaId') || '';

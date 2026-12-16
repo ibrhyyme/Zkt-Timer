@@ -75,7 +75,8 @@ export default function ReviewImport() {
 	async function applyMainSession() {
 		if (!makeMain || !mainSuggestion) return;
 		try {
-			await setSettings({ session_id: mainSuggestion.id });
+			const saved = await setSettings({ session_id: mainSuggestion.id });
+			if (!saved) throw new Error('The server could not be reached');
 		} catch (e) {
 			console.error('[Import] Could not set the main session:', e);
 			toastWarning(t('data_settings.import_main_session_failed'));

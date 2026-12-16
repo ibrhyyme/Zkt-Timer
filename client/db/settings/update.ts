@@ -18,6 +18,8 @@ import {requestPersist} from '../persist';
 import {emitEvent} from '../../util/event_handler';
 import {setLocalSettingValue} from './local';
 import {clearTimerSession} from '../sessions/active';
+import {isConnectivityError} from '../../util/offline-replay';
+import {getUnsentSettings, markSettingsSent, markSettingsUnsent} from './unsent';
 
 export const MOBILE_FONT_SIZE_MULTIPLIER = 0.75;
 export const MIN_MOBILE_FREEZE_TIME = 0.45;
@@ -62,6 +64,7 @@ export async function refreshSettings() {
 	const settingsDb = getSettingsDb();
 	const res = await gqlQuery<SettingsData>(query);
 	const backend: any = res.data.settings;
+	const unsent = getUnsentSettings(getMe()?.id);
 
 	// Parse the active platform's prefs blob (desktop_prefs / mobile_prefs)
 	let platformPrefs: Record<string, any> = {};
@@ -76,6 +79,7 @@ export async function refreshSettings() {
 
 	function applyValue(key: string, value: any) {
 		if (isLocalOnlySetting(key as keyof AllSettings)) return; // never overwrite device-local state
+		if (unsent.includes(key)) return; // the server has not seen this device's change yet
 		const setVal = settingsDb.findOne({id: key});
 		if (!setVal) return;
 		setVal.value = value;
@@ -113,13 +117,14 @@ export function setSetting<T extends keyof AllSettings>(key: T, value: AllSettin
 // without merging, so N separate setSetting calls are N racing whole-blob writes and
 // whichever lands last wins. Any caller changing more than one setting at a time
 // (theme presets, resets) must go through here so the blob is written exactly once.
-export async function setSettings(payload: Partial<AllSettings>) {
+//
+// Resolves to whether the server has the change. False means the connection failed: the
+// setting holds on this device and goes out with the next write or launch (unsent.ts). A
+// refusal by the server still rejects.
+export async function setSettings(payload: Partial<AllSettings>): Promise<boolean> {
 	const settingsDb = getSettingsDb();
 
 	const localSettingUpdates: SettingValue[] = [];
-	const globalPayload: Record<string, any> = {};
-	let platformChanged = false;
-
 	for (const key of Object.keys(payload)) {
 		const value = payload[key];
 
@@ -129,26 +134,11 @@ export async function setSettings(payload: Partial<AllSettings>) {
 		const newVal: SettingValue = setVal ? {...setVal} : {id: key, local: true, value};
 		newVal.value = value;
 		localSettingUpdates.push(newVal);
-
-		if (isLocalOnlySetting(key as keyof AllSettings)) {
-			// device-only — never synced
-			continue;
-		}
-		if (isGlobalSetting(key as keyof AllSettings)) {
-			globalPayload[snakeCase(key)] = value;
-		} else {
-			// platform setting — sent as a prefs blob (collected after LokiJS update)
-			platformChanged = true;
-		}
 	}
 
 	// Update local store first so collectPlatformPrefs() sees the new values.
 	setSettingLocal(localSettingUpdates);
 	emitSettingUpdateEvent(localSettingUpdates);
-
-	if (platformChanged) {
-		globalPayload[getPlatformPrefsKey()] = JSON.stringify(collectPlatformPrefs());
-	}
 
 	// Anonymous visitors have nothing to write to: the mutation is [LOGGED_IN] gated and
 	// the offline hash it schedules belongs to an account too. Their settings live in
@@ -156,9 +146,49 @@ export async function setSettings(payload: Partial<AllSettings>) {
 	// from, so skipping the server round trip costs them nothing.
 	// Awaited so a caller that reloads right after (the data import) can wait for the server
 	// copy; everyone else ignores the promise, as before.
-	if (Object.keys(globalPayload).length && getMe()) {
-		await setSettingApi(globalPayload);
+	const me = getMe();
+	if (!me) return true;
+	return sendSettings(me.id, Object.keys(payload));
+}
+
+/** Sends the current values of these settings, with any an earlier failed write left behind. */
+async function sendSettings(userId: string, changed: string[]): Promise<boolean> {
+	// Device-only settings are never synced.
+	const synced = changed.filter((key) => !isLocalOnlySetting(key as keyof AllSettings));
+	if (!synced.length) return true;
+
+	const keys = Array.from(new Set([...synced, ...getUnsentSettings(userId)]));
+	const apiPayload: Record<string, any> = {};
+	for (const key of keys) {
+		if (isGlobalSetting(key as keyof AllSettings)) {
+			// The stored row, not getSetting: that one reads some values as what they mean
+			// on this device.
+			apiPayload[snakeCase(key)] = getSettingsDb().findOne({id: key})?.value;
+		} else {
+			// Platform settings travel as one prefs blob.
+			apiPayload[getPlatformPrefsKey()] = JSON.stringify(collectPlatformPrefs());
+		}
 	}
+
+	try {
+		await setSettingApi(apiPayload);
+		markSettingsSent(userId, keys);
+		return true;
+	} catch (e) {
+		if (!isConnectivityError(e)) {
+			// The server's answer would not change on a retry, and an old key it refuses must
+			// not take every later write down with it.
+			markSettingsSent(userId, keys);
+			throw e;
+		}
+		markSettingsUnsent(userId, keys);
+		return false;
+	}
+}
+
+/** At launch, once the settings rows hold this device's values for the unsent ones. */
+export async function resendUnsentSettings(userId: string): Promise<void> {
+	await sendSettings(userId, getUnsentSettings(userId));
 }
 
 function setSettingLocal(setVals: SettingValue[]) {

@@ -6,6 +6,7 @@ import {useTranslation} from 'react-i18next';
 import block from '../../../styles/bem';
 import NeonOtpInput, {OtpStatus} from '../neon_auth/NeonOtpInput';
 import NeonSuccessCheck from '../neon_auth/NeonSuccessCheck';
+import {useAddressParams} from '../../../util/hooks/useAddressParams';
 
 const z = block('zkt-auth');
 const n = block('neon-auth');
@@ -51,8 +52,7 @@ export default function EmailVerification() {
 		mountedRef.current = false;
 	}, []);
 
-	const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
-	const email = urlParams?.get('email') || '';
+	const email = useAddressParams().get('email') || '';
 
 	const [verifyCode] = useMutation<{verifyEmailCode: UserAccount}, {email: string; code: string; language: string}>(
 		VERIFY_EMAIL_CODE_MUTATION

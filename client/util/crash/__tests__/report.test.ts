@@ -17,4 +17,16 @@ describe('crash report text', () => {
 		expect(describeError('plain').message).toBe('plain');
 		expect(describeError({code: 1}).message).toBe('{"code":1}');
 	});
+
+	it('names an object whose fields JSON does not see instead of {}', () => {
+		// An Error made in another frame: instanceof fails on it and it stringifies to {}.
+		const foreign = require('vm').runInNewContext('new TypeError("from another frame")');
+		expect(foreign instanceof Error).toBe(false);
+		const told = describeError(foreign);
+		expect(told.message).toBe('TypeError: from another frame');
+		expect(told.stack).toContain('from another frame');
+		class PositionError {}
+		expect(describeError(new PositionError()).message).toBe('PositionError: {}');
+		expect(describeError({}).message).toBe('Object: {}');
+	});
 });

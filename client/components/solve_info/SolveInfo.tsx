@@ -124,12 +124,22 @@ export default function SolveInfo(props: Props) {
 				if (localSolve) {
 					setDbSolve(localSolve);
 					setSolve(localSolve);
+				} else if (!solve) {
+					// A card on a profile: the solve is someone else's, so it was never on this
+					// device, and the card handed over only its id. Drawing without it took the
+					// whole page down. Reading a public solve is open to everyone.
+					fetchFromServer(id);
+					return;
 				}
 				setLoading(false);
 			});
 			return;
 		}
 
+		fetchFromServer(id);
+	}
+
+	function fetchFromServer(id: string) {
 		const query = gql`
 			${SOLVE_WITH_USER_FRAGMENT}
 
