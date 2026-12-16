@@ -903,9 +903,11 @@ function FriendlyRoomContent() {
             inactivityTimerRef.current = null;
         }
 
+        // Only when set: this runs on every scramble turn, and a state write after each one
+        // made React count a backlog of turns as an endless loop (#185).
         if (!smartTiming || !smartTimerStartedAt) {
-            setSmartAbortVisible(false);
-            setShowAbortDialog(false);
+            if (smartAbortVisible) setSmartAbortVisible(false);
+            if (showAbortDialog) setShowAbortDialog(false);
             return;
         }
 

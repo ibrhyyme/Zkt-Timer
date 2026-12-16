@@ -10,6 +10,7 @@
 import {useEffect, useRef} from 'react';
 import {useHistory, useLocation} from 'react-router-dom';
 import {useRecognitionContext} from './RecognitionContext';
+import {useUrlLeads} from '../hooks/useUrlLeads';
 import {parseTrainerPath, recognitionSubToView, recognitionViewToSub} from '../../../util/trainer/url/trainer_url';
 
 export function useRecognitionUrlSync() {
@@ -22,6 +23,7 @@ export function useRecognitionUrlSync() {
 	const locRef = useRef(location);
 	locRef.current = location;
 	const writeMountRef = useRef(false);
+	const urlLeads = useUrlLeads();
 
 	// ── URL → view ──────────────────────────────────────────────────
 	useEffect(() => {
@@ -43,11 +45,15 @@ export function useRecognitionUrlSync() {
 			if (locRef.current.pathname !== '/trainer/recognition') history.replace('/trainer/recognition');
 			return;
 		}
-		if (s.view !== desired) setRecognitionView(desired);
+		if (s.view !== desired) {
+			urlLeads.current = true;
+			setRecognitionView(desired);
+		}
 	}, [location.pathname, history, setRecognitionView]);
 
 	// ── view → URL ──────────────────────────────────────────────────
 	useEffect(() => {
+		if (urlLeads.current) return;
 		const sub = recognitionViewToSub(state.view);
 		const target = sub ? `/trainer/recognition/${sub}` : '/trainer/recognition';
 		if (target !== locRef.current.pathname) {

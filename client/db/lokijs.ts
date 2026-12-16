@@ -1,6 +1,6 @@
 import Loki from 'lokijs';
 import _ from 'lodash';
-import LokiIndexDbAdaptor from 'lokijs/src/loki-indexed-adapter.js';
+import SafeLokiAdapter from './loki_adapter';
 
 export interface LokiFetchOptions {
 	sortBy?: string;
@@ -35,7 +35,7 @@ export function initLokiDb(op?: ExtendedLokiConfigOptions, dbName: string = MAIN
 	if (op?.disableAdapter) {
 		adapter = null;
 	} else if (typeof indexedDB !== 'undefined') {
-		adapter = new LokiIndexDbAdaptor();
+		adapter = new SafeLokiAdapter();
 	}
 
 	if (typeof localStorage !== 'undefined') {

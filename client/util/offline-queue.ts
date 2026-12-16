@@ -89,6 +89,21 @@ async function openDB(): Promise<IDBDatabase> {
 }
 
 /**
+ * iOS kills the connection while the app sits in the background, and a dead one fails every
+ * later call. Forget it so the next call opens a new one, and merge the backup again: what
+ * was queued meanwhile is only there.
+ */
+function dropConnection(): void {
+    try {
+        dbInstance?.close();
+    } catch {
+        // already closed
+    }
+    dbInstance = null;
+    backupMerged = false;
+}
+
+/**
  * A record that only made it into the localStorage backup (IndexedDB refused the write)
  * used to be lost at the next successful write, which rewrites the backup from IndexedDB,
  * and nothing ever read it while IndexedDB worked. Move such records into IndexedDB once
@@ -173,6 +188,7 @@ export async function addToQueue(
         await backupToLocalStorage();
     } catch (error) {
         console.error('Queue\'ya eklenemedi:', error);
+        dropConnection();
         // Fallback: localStorage'a direkt ekle
         addToLocalStorageBackup(mutation);
     }
@@ -190,12 +206,14 @@ export async function getAllQueued(): Promise<QueuedMutation[]> {
         const store = tx.objectStore(STORE_NAME);
         const request = store.getAll();
 
-        return new Promise((resolve, reject) => {
+        // Awaited here, or a failed read skips the catch below and the backup with it.
+        return await new Promise<QueuedMutation[]>((resolve, reject) => {
             request.onsuccess = () => resolve(request.result || []);
             request.onerror = () => reject(request.error);
         });
     } catch (error) {
         console.error('Queue okunamadı:', error);
+        dropConnection();
         return getLocalStorageBackup();
     }
 }
@@ -218,6 +236,7 @@ export async function removeFromQueue(id: string): Promise<void> {
         await backupToLocalStorage();
     } catch (error) {
         console.error('Queue\'dan silinemedi:', error);
+        dropConnection();
     }
 }
 
@@ -236,6 +255,7 @@ export async function putQueued(mutation: QueuedMutation): Promise<void> {
         await backupToLocalStorage();
     } catch (error) {
         console.error('Queue kaydı güncellenemedi:', error);
+        dropConnection();
     }
 }
 

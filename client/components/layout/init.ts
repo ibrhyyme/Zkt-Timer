@@ -12,6 +12,7 @@ import { clearOfflineData, initOfflineData, saveLokiDb, setDbLoadDegraded, updat
 import { getSettingsDb, initSettingsDb, SettingValue } from '../../db/settings/init';
 import { getDefaultSettings, isMobileViewport, AllSettings, isGlobalSetting, isLocalOnlySetting } from '../../db/settings/query';
 import { ANON_DB_NAME, getLokiDb, initLokiDb } from '../../db/lokijs';
+import { StorageRefusedError } from '../../db/loki_adapter';
 import { appendSolvesToDb, getSolveDb, initSolveDb, initSolvesCollection } from '../../db/solves/init';
 import { getNewScrambleAsync } from '../timer/helpers/scramble';
 import { Solve } from '../../../server/schemas/Solve.schema';
@@ -164,6 +165,9 @@ export function initAnonymousAppData(callback) {
 		clearTimeout(timeout);
 		if (err) {
 			console.error('[Anon] loadDatabase error:', err);
+			// Earlier solves may still be in there: a database that opens later in this visit
+			// must not be overwritten with the empty one the visit started from.
+			if (err instanceof StorageRefusedError) setDbLoadDegraded(true);
 		}
 		finish();
 	});

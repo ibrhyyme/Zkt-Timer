@@ -43,7 +43,7 @@ function safeStringify(object) {
 		.replace(/\u2029/g, '\\u2029');
 }
 
-function renderFullPage(html, helmet, preloadedState, lang: string = 'en') {
+function renderFullPage(html, helmet, preloadedState, path: string, lang: string = 'en') {
 	let cleanState = JSON.stringify(preloadedState).replace(/</g, '\\u003c');
 	cleanState = safeStringify(cleanState);
 
@@ -58,6 +58,7 @@ function renderFullPage(html, helmet, preloadedState, lang: string = 'en') {
 		jsFileName: `${deploymentId}.min.js`,
 		cssFileName: `${deploymentId}.min.css`,
 		lang,
+		path,
 	};
 
 	return htmlTemplate(payload);
@@ -152,7 +153,7 @@ function createComponents(req, store, route?: PageContext) {
 	// (`rect(0, 0, 0, 0)` -> `rect(0,0,0,0)`), which no longer matches what React
 	// renders on the client. Every SSR'd component with an inline style then fails
 	// hydration with a "Prop `style` did not match" warning and gets re-rendered.
-	const fullHtml = renderFullPage(markup, helmet, preloaded, lng);
+	const fullHtml = renderFullPage(markup, helmet, preloaded, req.url.split('?')[0], lng);
 	return minify(fullHtml, { collapseWhitespace: true, minifyJS: true, minifyCSS: false });
 }
 

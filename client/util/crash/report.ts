@@ -37,11 +37,24 @@ export function releaseSessionCount(): void {
 // without detail, ResizeObserver's harmless loop warning. Server filters the same.
 const NOISE = /^(Script error\.?|ResizeObserver loop.*|Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?|The network connection was lost\.?)$/i;
 
-function describe(error: unknown): {message: string; stack: string} {
+/** A promise rejected with a DOM event (a script or image that failed) stringifies to {"isTrusted":true}. */
+function describeEvent(event: Event): string {
+	const target = event.target as any;
+	const url = target?.src || target?.href || target?.url;
+	return [
+		`${event.constructor.name} "${event.type}"`,
+		target?.constructor?.name,
+		typeof url === 'string' ? url.split('?')[0] : null,
+		target?.error ? `${target.error.name}: ${target.error.message}` : null,
+	].filter(Boolean).join(' ');
+}
+
+export function describe(error: unknown): {message: string; stack: string} {
 	if (error instanceof Error) {
 		return {message: `${error.name}: ${error.message}`, stack: error.stack || ''};
 	}
 	if (typeof error === 'string') return {message: error, stack: ''};
+	if (typeof Event !== 'undefined' && error instanceof Event) return {message: describeEvent(error).slice(0, 500), stack: ''};
 	try {
 		return {message: JSON.stringify(error)?.slice(0, 500) || String(error), stack: ''};
 	} catch (e) {

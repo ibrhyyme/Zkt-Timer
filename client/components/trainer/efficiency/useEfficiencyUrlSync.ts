@@ -9,6 +9,7 @@
 import {useEffect, useRef} from 'react';
 import {useHistory, useLocation} from 'react-router-dom';
 import {useEfficiencyContext} from './EfficiencyContext';
+import {useUrlLeads} from '../hooks/useUrlLeads';
 import {
 	parseTrainerPath,
 	efficiencySubToView,
@@ -26,6 +27,7 @@ export function useEfficiencyUrlSync() {
 	const locRef = useRef(location);
 	locRef.current = location;
 	const writeMountRef = useRef(false);
+	const urlLeads = useUrlLeads();
 
 	// ── URL → view + config ─────────────────────────────────────────
 	useEffect(() => {
@@ -37,7 +39,10 @@ export function useEfficiencyUrlSync() {
 			history.replace('/trainer/efficiency'); // bilinmeyen sub → trainer
 			return;
 		}
-		if (stateRef.current.view !== desired) setEfficiencyView(desired);
+		if (stateRef.current.view !== desired) {
+			urlLeads.current = true;
+			setEfficiencyView(desired);
+		}
 
 		// Config hidrasyonu sadece trainer view'da ve URL'de config varsa
 		if (desired === 'trainer') {
@@ -45,6 +50,7 @@ export function useEfficiencyUrlSync() {
 			const s = stateRef.current.session;
 			const stateSearch = buildEfficiencySearch(s.type, s.rotation, s.eoAxis, s.targetLength, s.xcrossSlot);
 			if (q.type && location.search !== stateSearch) {
+				urlLeads.current = true;
 				dispatch({
 					type: 'HYDRATE_CONFIG',
 					payload: {
@@ -61,6 +67,7 @@ export function useEfficiencyUrlSync() {
 
 	// ── view + config → URL ─────────────────────────────────────────
 	useEffect(() => {
+		if (urlLeads.current) return;
 		const {view, session} = state;
 		const targetPath = view === 'settings' ? '/trainer/efficiency/settings' : '/trainer/efficiency';
 		const targetSearch =

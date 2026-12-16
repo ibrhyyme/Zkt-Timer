@@ -109,7 +109,11 @@ export default function LiveAnalysisOverlay({
     // Running it on scramble moves too re-analysed every turn for nothing.
     const shouldRun = analysisMode !== 'none' && !!timeStartedAt && is3x3;
 
-    const [cachedAnalysis, setCachedAnalysis] = React.useState<any>(null);
+    // A ref, not state: it is only read once the timer stops, and that renders anyway. As state
+    // it was written after every turn, and when a slow phone worked through a backlog of cube
+    // packets React counted 50 such writes in a row as an endless loop and threw (#185) inside
+    // the cube's packet handler, cutting that packet short.
+    const cachedAnalysisRef = React.useRef<any>(null);
 
     // STICKY HISTORY: Keep completed phases visible even if user breaks them temporarily.
     // Moved to top-level to avoid "Rendered more hooks" error.
@@ -203,7 +207,7 @@ export default function LiveAnalysisOverlay({
     // Clear cache on new start (history is reset during render above)
     React.useEffect(() => {
         if (timeStartedAt) {
-            setCachedAnalysis(null);
+            cachedAnalysisRef.current = null;
         }
     }, [timeStartedAt]);
 
@@ -211,16 +215,10 @@ export default function LiveAnalysisOverlay({
 
     // Persist logic
     React.useEffect(() => {
-        // Only update cache if we have turns and it's different from current cache
         // CRITICAL: Only update while timer is RUNNING (timeStartedAt).
         // If we update during scrambling (timeStartedAt is null), we overwrite the previous result with empty scramble data.
         if (shouldRun && timeStartedAt && analysis.steps) {
-            setCachedAnalysis(prev => {
-                if (JSON.stringify(prev) !== JSON.stringify(analysis)) {
-                    return analysis;
-                }
-                return prev;
-            });
+            cachedAnalysisRef.current = analysis;
         }
     }, [analysis, timeStartedAt, shouldRun]);
 
@@ -232,7 +230,7 @@ export default function LiveAnalysisOverlay({
     // cachedAnalysis = the last live result, from raw BLE timestamps, until one of those lands
     const displayAnalysis = timeStartedAt && shouldRun
         ? analysis
-        : (storedAnalysis || lastSmartSolveStats?.correctedAnalysis || cachedAnalysis);
+        : (storedAnalysis || lastSmartSolveStats?.correctedAnalysis || cachedAnalysisRef.current);
 
     if (!displayAnalysis || analysisMode === 'none' || !is3x3) return null;
 

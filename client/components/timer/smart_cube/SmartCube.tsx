@@ -616,7 +616,9 @@ export default function SmartCube() {
 			if (smartAbortVisible) {
 				setTimerParams({ smartAbortVisible: false });
 			}
-			setShowAbortDialog(false);
+			// Only when open: this runs on every scramble turn, and a state write after each one
+			// made React count a backlog of turns as an endless loop (#185, see LiveAnalysisOverlay).
+			if (showAbortDialog) setShowAbortDialog(false);
 			return;
 		}
 

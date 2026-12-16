@@ -10,10 +10,11 @@ export interface HtmlPagePayload {
 	cssFileName: string;
 	jsFileName: string;
 	lang: string;
+	path: string;
 }
 
 export default (payload: HtmlPagePayload) => {
-	const { html, cleanState, helmet, distBase, resourceBase, cssFileName, jsFileName, lang } = payload;
+	const { html, cleanState, helmet, distBase, resourceBase, cssFileName, jsFileName, lang, path } = payload;
 
 	// Cache-busting: Browsers download new files at each deployment
 	const version = process.env.RELEASE_NAME || Date.now().toString();
@@ -25,6 +26,8 @@ export default (payload: HtmlPagePayload) => {
 		? `<link rel="preload" href="${localeFileUrl(pageLang, version)}" as="fetch" crossorigin="anonymous">`
 		: '';
 
+	// data-lang and data-path say what this HTML was rendered for; the client hydrates it only
+	// when both fit (components/App.tsx). Encoded, so a path cannot break out of the attribute.
 	return `
 		<!DOCTYPE html>
 		<html lang="${lang}">
@@ -68,7 +71,7 @@ export default (payload: HtmlPagePayload) => {
 			</head>
 
 			<body>
-				<div id="app">${html}</div>
+				<div id="app" data-lang="${lang}" data-path="${encodeURIComponent(path)}">${html}</div>
 			</body>
 			<script type="text/javascript">
 				window.__STORE__ = ${cleanState};

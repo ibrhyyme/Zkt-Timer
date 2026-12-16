@@ -26,7 +26,8 @@
  * cannot be opened sends the user to its page, which says why.
  *
  * OWNERSHIP: while the mode is recognition / efficiency / ollcp this hook writes no URL (their
- * own hooks do); it still reads the entry segment. Anti-echo: idempotent diffs.
+ * own hooks do); it still reads the entry segment. Anti-echo: idempotent diffs, and the address
+ * wins when both sides change at once (useUrlLeads).
  */
 import {useEffect, useRef} from 'react';
 import {useHistory, useLocation} from 'react-router-dom';
@@ -52,7 +53,8 @@ import {loadSetForStudy} from '../../../lib/alg_sets/types';
 import {readSetSelection} from '../../../lib/alg_sets/selection';
 import {useMe} from '../../../util/hooks/useMe';
 import {isPro, isProEnabled} from '../../../lib/pro';
-import type {StudyMode, TrainerSessionState} from '../types';
+import {useUrlLeads} from './useUrlLeads';
+import type {StudyMode, TrainerAction, TrainerSessionState} from '../types';
 
 function isStudyModeState(mode: TrainerSessionState['mode']): mode is StudyMode {
 	return mode === 'standard' || mode === 'smart';
@@ -73,6 +75,7 @@ export function useTrainerUrlSync() {
 	const catsRef = useRef(categories);
 	catsRef.current = categories;
 	const reducerMountRef = useRef(false);
+	const urlLeads = useUrlLeads();
 	/** Code of the set whose load is in flight (one at a time; a newer one supersedes it). */
 	const loadingSetRef = useRef<string | null>(null);
 	const unmountedRef = useRef(false);
@@ -87,6 +90,10 @@ export function useTrainerUrlSync() {
 	// ── URL → reducer ────────────────────────────────────────────────
 	useEffect(() => {
 		const s = stateRef.current;
+		const follow = (action: TrainerAction) => {
+			urlLeads.current = true;
+			dispatch(action);
+		};
 		const parsed = parseTrainerPath(location.pathname);
 
 		if (parsed.unknownMode) {
@@ -95,18 +102,18 @@ export function useTrainerUrlSync() {
 		}
 
 		if (!parsed.entry) {
-			if (s.view !== 'landing') dispatch({type: 'SET_VIEW', payload: 'landing'});
+			if (s.view !== 'landing') follow({type: 'SET_VIEW', payload: 'landing'});
 			return;
 		}
 
 		if (parsed.entry === 'modes') {
-			if (s.view !== 'modes') dispatch({type: 'SET_VIEW', payload: 'modes'});
+			if (s.view !== 'modes') follow({type: 'SET_VIEW', payload: 'modes'});
 			return;
 		}
 
 		// recognition / efficiency / ollcp: their sub-views belong to their own hooks
 		if (parsed.mode) {
-			if (s.mode !== parsed.mode) dispatch({type: 'SET_MODE', payload: parsed.mode});
+			if (s.mode !== parsed.mode) follow({type: 'SET_MODE', payload: parsed.mode});
 			return;
 		}
 
@@ -132,11 +139,11 @@ export function useTrainerUrlSync() {
 		let currentView = s.view;
 		if (!inAlgorithms) {
 			// Entering from the hub or another trainer.
-			dispatch({type: 'SET_MODE', payload: mode});
+			follow({type: 'SET_MODE', payload: mode});
 			currentView = 'catalog';
 		} else if (s.mode !== mode) {
 			// A link or history entry asked for the other mode: follow it, without changing lastMode.
-			dispatch({type: 'SET_STUDY_MODE', payload: mode, remember: false});
+			follow({type: 'SET_STUDY_MODE', payload: mode, remember: false});
 		}
 
 		// ── Category: the path on a category page, `?cat=` in category training ──
@@ -156,7 +163,7 @@ export function useTrainerUrlSync() {
 				return;
 			}
 			// ONLY when it really differs (SET_CATEGORY resets subsets and checks)
-			if (s.selectedCategory !== category) dispatch({type: 'SET_CATEGORY', payload: category});
+			if (s.selectedCategory !== category) follow({type: 'SET_CATEGORY', payload: category});
 		}
 
 		// ── View ──
@@ -164,7 +171,7 @@ export function useTrainerUrlSync() {
 			if (query.set) {
 				const code = query.set;
 				if (s.activeSet && s.activeSet.code === code) {
-					if (currentView !== 'training') dispatch({type: 'SET_VIEW', payload: 'training'});
+					if (currentView !== 'training') follow({type: 'SET_VIEW', payload: 'training'});
 				} else if (loadingSetRef.current !== code) {
 					startSetLoad(code);
 				}
@@ -176,16 +183,16 @@ export function useTrainerUrlSync() {
 				const cat = category || s.selectedCategory;
 				history.replace(buildAlgorithmsPath(null, {cat: cat ? categoryToSlug(cat) : null, mode}));
 			} else if (currentView !== 'training') {
-				dispatch({type: 'SET_VIEW', payload: 'training'});
+				follow({type: 'SET_VIEW', payload: 'training'});
 			}
 			return;
 		}
 
-		if (currentView !== view) dispatch({type: 'SET_VIEW', payload: view});
+		if (currentView !== view) follow({type: 'SET_VIEW', payload: view});
 
 		function startSetLoad(code: string) {
 			loadingSetRef.current = code;
-			if (stateRef.current.pendingSetCode !== code) dispatch({type: 'SET_PENDING_SET', payload: code});
+			if (stateRef.current.pendingSetCode !== code) follow({type: 'SET_PENDING_SET', payload: code});
 
 			const finish = (set: Awaited<ReturnType<typeof loadSetForStudy>>) => {
 				if (loadingSetRef.current !== code) return; // superseded by another set
@@ -217,6 +224,8 @@ export function useTrainerUrlSync() {
 			reducerMountRef.current = true;
 			return;
 		}
+		// The address moved in this commit too: the view is on its way to it, see useUrlLeads.
+		if (urlLeads.current) return;
 		const s = state;
 		if (s.mode === 'recognition' || s.mode === 'efficiency' || s.mode === 'ollcp' || s.mode === 'csp-trace') return;
 

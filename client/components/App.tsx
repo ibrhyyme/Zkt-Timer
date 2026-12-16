@@ -1,6 +1,6 @@
 // First: blocked site data would make every later localStorage read throw.
 import '../util/storage-fallback';
-import { i18nReady } from '../i18n/i18n';
+import i18n, { i18nReady } from '../i18n/i18n';
 import React from 'react';
 import 'seedrandom';
 import thunk from 'redux-thunk';
@@ -19,7 +19,7 @@ import { routes } from './layout/Routes';
 import reducers from '../reducers/reducers';
 import { setStore } from './store';
 import { initApollo } from './api';
-import { installGlobalErrorHandlers } from '../util/crash/report';
+import { installGlobalErrorHandlers, reportClientError } from '../util/crash/report';
 import CrashBoundary from './common/crash_boundary/CrashBoundary';
 
 import 'react-toastify/dist/ReactToastify.css';
@@ -73,10 +73,28 @@ const tree = (
 // the English fallback would not match its markup.
 i18nReady.then(mount);
 
+// The HTML can be someone else's: offline, the service worker answers any address with the
+// cached /timer, and a browser that lost the language cookie (Safari drops it after 7 days)
+// gets the page in another language than the one it has saved. Hydrating those throws #418 and
+// React draws the page again anyway, so draw it fresh from the start.
+function htmlFitsThisPage(container: HTMLElement): boolean {
+	return (
+		container.hasChildNodes() &&
+		container.dataset.lang === i18n.resolvedLanguage &&
+		container.dataset.path === encodeURIComponent(window.location.pathname)
+	);
+}
+
 function mount() {
 	const container = document.getElementById('app');
-	if (container.hasChildNodes()) {
-		hydrateRoot(container, tree);
+	if (htmlFitsThisPage(container)) {
+		hydrateRoot(container, tree, {
+			// React's own reporting (window.reportError) leaves out which component it was.
+			onRecoverableError: (error, info) => {
+				console.error(error);
+				reportClientError('error', error, info.componentStack);
+			},
+		});
 	} else {
 		const root = createRoot(container);
 		flushSync(() => root.render(tree));
