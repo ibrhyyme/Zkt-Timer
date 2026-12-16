@@ -186,10 +186,14 @@
     "messages": "Nachrichten",
     "collapse": "Einklappen",
     "login": "Anmelden",
-    "signup": "Registrieren",
-    "notch_swipe": "Wischen, um Menü zu öffnen",
-    "notch_settings_swipe": "Nach rechts wischen für Schnelleinstellungen",
-    "notch_hold": "Gedrückt halten zum Verschieben"
+    "signup": "Registrieren"
+  },
+  "first_run": {
+    "hold": "Gedrückt halten",
+    "release": "Loslassen zum Starten",
+    "stop": "Tippen zum Stoppen",
+    "menu": "Menü",
+    "timer_types": "Timer-Typen"
   },
   "account_dropdown": {
     "account": "Konto",
@@ -6949,8 +6953,8 @@
     "text": "ZKT Timer gibt es auch für Android"
   },
   "anon": {
-    "banner_text": "Deine Solves werden auf diesem Gerät gespeichert. Erstelle einen Account, um sie auch auf unserem Server zu sichern.",
-    "banner_text_with_count": "Du hast {{count}} Solves auf diesem Gerät. Erstelle einen Account, damit du sie nicht verlierst.",
+    "banner_text_with_count_one": "Du hast {{count}} Solve auf diesem Gerät. Erstelle einen Account, damit du ihn nicht verlierst.",
+    "banner_text_with_count_other": "Du hast {{count}} Solves auf diesem Gerät. Erstelle einen Account, damit du sie nicht verlierst.",
     "banner_cta": "Account erstellen",
     "banner_dismiss": "Schließen",
     "transfer_title": "Solves auf deinen Account übertragen",

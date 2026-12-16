@@ -182,10 +182,14 @@
     "messages": "消息",
     "collapse": "折叠",
     "login": "登录",
-    "signup": "注册",
-    "notch_swipe": "滑动打开菜单",
-    "notch_settings_swipe": "向右滑动打开快速设置",
-    "notch_hold": "长按移动位置"
+    "signup": "注册"
+  },
+  "first_run": {
+    "hold": "按住屏幕",
+    "release": "松开开始",
+    "stop": "点按停止",
+    "menu": "菜单",
+    "timer_types": "计时器类型"
   },
   "account_dropdown": {
     "account": "账户",
@@ -6912,8 +6916,7 @@
     "text": "ZKT Timer 有 Android 应用"
   },
   "anon": {
-    "banner_text": "你的还原记录保存在这台设备上。注册账号后，还会备份到服务器。",
-    "banner_text_with_count": "这台设备上有 {{count}} 次还原记录。注册账号，别弄丢它们。",
+    "banner_text_with_count_other": "这台设备上有 {{count}} 次还原记录。注册账号，别弄丢它们。",
     "banner_cta": "注册账号",
     "banner_dismiss": "关闭",
     "transfer_title": "把还原记录转入账号",

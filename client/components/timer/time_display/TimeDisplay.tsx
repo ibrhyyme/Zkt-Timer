@@ -18,6 +18,7 @@ import { useTimerStore } from '../../../util/hooks/useTimerStore';
 import LiveTime from '../../common/live_time/LiveTime';
 import { TIMER_RUNNING_SCALE, timeWidthEm } from '../../common/live_time/time_shape';
 import StartInstructions from './start_instructions/StartInstructions';
+import TouchStartLine from '../first_run/TouchStartLine';
 import StackMat from './stackmat/StackMat';
 import GanTimer from './gantimer/GanTimer';
 import QiyiTimer from './qiyitimer/QiyiTimer';
@@ -409,6 +410,9 @@ export default function TimeDisplay() {
 						landed: landedRef.current,
 					})}
 				/>
+
+				{/* A newcomer's first touch solve: hold, let go, tap to stop. */}
+				{mobileLayout && !matchMode && !context.onSolve && <TouchStartLine />}
 
 				{/* Magnet Timer: live field bar while idle and inspecting (keeps its height
 				    during the solve, so the digits do not move). */}

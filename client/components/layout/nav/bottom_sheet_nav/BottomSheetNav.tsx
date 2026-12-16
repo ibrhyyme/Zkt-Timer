@@ -7,7 +7,7 @@
 
 import React from 'react';
 import {Link, useRouteMatch} from 'react-router-dom';
-import {UserCirclePlus} from 'phosphor-react';
+import {List, UserCirclePlus} from 'phosphor-react';
 import {useTranslation} from 'react-i18next';
 import EdgeDrawer from '../edge_drawer/EdgeDrawer';
 import {NAV_LINKS, visibleNavLinks} from '../nav_links';
@@ -39,9 +39,8 @@ export default function BottomSheetNav() {
 		<EdgeDrawer
 			side="right"
 			storageKeyY="zkt_notch_y"
-			storageKeyUsed="zkt_notch_used"
-			notchHintText={t('nav.notch_swipe')}
-			notchHintSubText={t('nav.notch_hold')}
+			tabIcon={<List size={18} weight="bold" />}
+			labelText={t('first_run.menu')}
 			notchBadge={unread > 0}
 			// The messages link is one tap away: its lists load while the finger travels,
 			// so the page draws its rows on arrival instead of filling in after.

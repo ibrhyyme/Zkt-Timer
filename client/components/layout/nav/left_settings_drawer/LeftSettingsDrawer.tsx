@@ -8,6 +8,7 @@
 // Pro gerekli degil, ExtrasTab tum satirlari (mobile module slot dahil) gosterir.
 
 import React from 'react';
+import {Timer} from 'phosphor-react';
 import {useTranslation} from 'react-i18next';
 import EdgeDrawer from '../edge_drawer/EdgeDrawer';
 import TimerTypeGrid from './TimerTypeGrid';
@@ -31,9 +32,8 @@ export default function LeftSettingsDrawer(props: Props) {
 		<EdgeDrawer
 			side="left"
 			storageKeyY="zkt_notch_left_y"
-			storageKeyUsed="zkt_notch_left_used"
-			notchHintText={t('nav.notch_settings_swipe')}
-			notchHintSubText={t('nav.notch_hold')}
+			tabIcon={<Timer size={18} weight="bold" />}
+			labelText={t('first_run.timer_types')}
 		>
 			<TimerTypeGrid {...props} />
 		</EdgeDrawer>

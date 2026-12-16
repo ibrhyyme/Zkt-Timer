@@ -194,10 +194,14 @@
     "messages": "Zprávy",
     "collapse": "Sbalit",
     "login": "Přihlásit se",
-    "signup": "Zaregistrovat se",
-    "notch_swipe": "Přejetím otevři menu",
-    "notch_settings_swipe": "Přejetím doprava otevři rychlé nastavení",
-    "notch_hold": "Podržením změň polohu"
+    "signup": "Zaregistrovat se"
+  },
+  "first_run": {
+    "hold": "Podrž prst",
+    "release": "Pusť pro start",
+    "stop": "Klepnutím zastavíš",
+    "menu": "Menu",
+    "timer_types": "Typy časovače"
   },
   "account_dropdown": {
     "account": "Účet",
@@ -7027,8 +7031,10 @@
     "text": "ZKT Timer má aplikaci pro Android"
   },
   "anon": {
-    "banner_text": "Tvá složení se ukládají do tohoto zařízení. Vytvoř si účet a budou se zálohovat i na náš server.",
-    "banner_text_with_count": "Na tomto zařízení máš {{count}} složení. Vytvoř si účet, ať o ně nepřijdeš.",
+    "banner_text_with_count_one": "Na tomto zařízení máš {{count}} složení. Vytvoř si účet, ať o něj nepřijdeš.",
+    "banner_text_with_count_few": "Na tomto zařízení máš {{count}} složení. Vytvoř si účet, ať o ně nepřijdeš.",
+    "banner_text_with_count_many": "Na tomto zařízení máš {{count}} složení. Vytvoř si účet, ať o ně nepřijdeš.",
+    "banner_text_with_count_other": "Na tomto zařízení máš {{count}} složení. Vytvoř si účet, ať o ně nepřijdeš.",
     "banner_cta": "Vytvořit účet",
     "banner_dismiss": "Zavřít",
     "transfer_title": "Převést složení na účet",

@@ -1,0 +1,23 @@
+@import '../../../styles/config';
+
+// Zero height in the flow, so the digits stay where they are when the line leaves after the
+// first solve. Touches go through it to the timer.
+.#{$namespace}-touch-start-line {
+	position: relative;
+	width: 100%;
+	height: 0;
+	pointer-events: none;
+
+	&__text {
+		position: absolute;
+		top: $zt-space-3;
+		// Wider than the digits it hangs under, clear of the two edge tabs.
+		left: 50%;
+		transform: translateX(-50%);
+		width: max-content;
+		max-width: calc(100vw - 72px);
+		text-align: center;
+		font-size: 1.0625rem;
+		color: $zt-text-muted;
+	}
+}

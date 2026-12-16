@@ -182,10 +182,14 @@
     "messages": "メッセージ",
     "collapse": "折りたたむ",
     "login": "ログイン",
-    "signup": "新規登録",
-    "notch_swipe": "スワイプしてメニューを開く",
-    "notch_settings_swipe": "右スワイプでクイック設定",
-    "notch_hold": "長押しで位置を調整"
+    "signup": "新規登録"
+  },
+  "first_run": {
+    "hold": "長押し",
+    "release": "離してスタート",
+    "stop": "タップでストップ",
+    "menu": "メニュー",
+    "timer_types": "タイマータイプ"
   },
   "account_dropdown": {
     "account": "アカウント",
@@ -6910,8 +6914,7 @@
     "text": "ZKT TimerのAndroidアプリが登場"
   },
   "anon": {
-    "banner_text": "ソルブはこの端末に保存されています。アカウントを作成するとサーバーにもバックアップされます。",
-    "banner_text_with_count": "この端末に{{count}}件のソルブがあります。消えてしまわないようアカウントを作成しましょう。",
+    "banner_text_with_count_other": "この端末に{{count}}件のソルブがあります。消えてしまわないようアカウントを作成しましょう。",
     "banner_cta": "アカウント作成",
     "banner_dismiss": "閉じる",
     "transfer_title": "ソルブをアカウントに移行",

@@ -194,10 +194,14 @@
     "messages": "Wiadomości",
     "collapse": "Zwiń",
     "login": "Zaloguj się",
-    "signup": "Zarejestruj się",
-    "notch_swipe": "Przesuń, aby otworzyć menu",
-    "notch_settings_swipe": "Przesuń w prawo, aby otworzyć szybkie ustawienia",
-    "notch_hold": "Przytrzymaj, aby zmienić pozycję"
+    "signup": "Zarejestruj się"
+  },
+  "first_run": {
+    "hold": "Przytrzymaj",
+    "release": "Puść, aby zacząć",
+    "stop": "Dotknij, aby zatrzymać",
+    "menu": "Menu",
+    "timer_types": "Typy timera"
   },
   "account_dropdown": {
     "account": "Konto",
@@ -7027,8 +7031,10 @@
     "text": "ZKT Timer jest dostępny na Androida"
   },
   "anon": {
-    "banner_text": "Twoje ułożenia są zapisane na tym urządzeniu. Załóż konto, aby tworzyć ich kopię zapasową w chmurze.",
-    "banner_text_with_count": "Masz {{count}} ułożeń na tym urządzeniu. Załóż konto, aby ich nie stracić.",
+    "banner_text_with_count_one": "Masz {{count}} ułożenie na tym urządzeniu. Załóż konto, aby go nie stracić.",
+    "banner_text_with_count_few": "Masz {{count}} ułożenia na tym urządzeniu. Załóż konto, aby ich nie stracić.",
+    "banner_text_with_count_many": "Masz {{count}} ułożeń na tym urządzeniu. Załóż konto, aby ich nie stracić.",
+    "banner_text_with_count_other": "Masz {{count}} ułożenia na tym urządzeniu. Załóż konto, aby ich nie stracić.",
     "banner_cta": "Załóż konto",
     "banner_dismiss": "Odrzuć",
     "transfer_title": "Przenieś ułożenia na konto",

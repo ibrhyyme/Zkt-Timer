@@ -186,10 +186,14 @@
     "messages": "Üzenetek",
     "collapse": "Összecsukás",
     "login": "Bejelentkezés",
-    "signup": "Regisztráció",
-    "notch_swipe": "Csúsztasd el a menü megnyitásához",
-    "notch_settings_swipe": "Csúsztasd jobbra a gyorsbeállításokhoz",
-    "notch_hold": "Tartsd lenyomva az áthelyezéshez"
+    "signup": "Regisztráció"
+  },
+  "first_run": {
+    "hold": "Tartsd lenyomva",
+    "release": "Engedd fel az indításhoz",
+    "stop": "Koppints a megállításhoz",
+    "menu": "Menü",
+    "timer_types": "Időmérő típusok"
   },
   "account_dropdown": {
     "account": "Fiók",
@@ -6949,8 +6953,8 @@
     "text": "A ZKT Timer Androidra is elérhető"
   },
   "anon": {
-    "banner_text": "A kirakásaid ezen az eszközön vannak mentve. Hozz létre egy fiókot, és a szerverre is mentjük őket.",
-    "banner_text_with_count": "{{count}} kirakásod van ezen az eszközön. Hozz létre egy fiókot, hogy ne veszítsd el őket.",
+    "banner_text_with_count_one": "{{count}} kirakásod van ezen az eszközön. Hozz létre egy fiókot, hogy ne veszítsd el.",
+    "banner_text_with_count_other": "{{count}} kirakásod van ezen az eszközön. Hozz létre egy fiókot, hogy ne veszítsd el őket.",
     "banner_cta": "Fiók létrehozása",
     "banner_dismiss": "Elrejtés",
     "transfer_title": "Kirakások áthelyezése a fiókodba",

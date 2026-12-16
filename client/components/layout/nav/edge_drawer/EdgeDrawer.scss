@@ -54,14 +54,44 @@ $edge-drawer-cell-h-left: 72px;
 			pointer-events: none;
 		}
 
-		&--hint {
-			// Sag/sol icin ayri keyframe (asagida)
+		// Until the drawer has been opened once: wide enough for an icon that says what is
+		// behind it, and shorter, so two of them stay light. The touch area stays the thin notch's.
+		&--tab {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 24px;
+			height: 72px;
+			padding-top: 52px;
+			padding-bottom: 52px;
+			color: rgb(var(--text-color));
+
 			&.#{$namespace}-edge-drawer__notch--right {
-				animation: edgeDrawerNotchHintRight 3s ease-in-out infinite;
+				padding-left: 6px;
 			}
+
 			&.#{$namespace}-edge-drawer__notch--left {
-				animation: edgeDrawerNotchHintLeft 3s ease-in-out infinite;
+				padding-right: 6px;
 			}
+
+			&:active,
+			&.#{$namespace}-edge-drawer__notch--repositioning {
+				width: 24px;
+			}
+
+			// The unread dot hangs on the tab's inner corner, off the icon.
+			.#{$namespace}-edge-drawer__notch-dot {
+				top: 56px;
+			}
+
+			.#{$namespace}-edge-drawer__notch-dot--right {
+				right: 19px;
+			}
+		}
+
+		&-icon {
+			display: flex;
+			pointer-events: none;
 		}
 
 		&--repositioning {
@@ -94,72 +124,33 @@ $edge-drawer-cell-h-left: 72px;
 			}
 		}
 
-		&-tooltip {
+		// The drawer's name, for a few seconds, clear of the digits (`top` from labelOffset). Part
+		// of the notch, so a tap on it opens the drawer.
+		&-label {
 			position: absolute;
-			background: rgb(var(--background-color));
-			border: 1px solid rgba(var(--text-color), 0.15);
-			border-radius: 12px;
-			padding: 10px 14px;
-			// Both tooltips can be visible at once on first launch. Keep each one
-			// inside the viewport instead of letting nowrap push it off-screen.
-			max-width: calc(100vw - 90px);
-			// Without this the shrink-to-fit width is derived from the notch (8px of
-			// content), so every tooltip collapsed to its longest word and rendered as
-			// a ~78px wide, 200px tall vertical strip. max-content sizes to the text;
-			// max-width above still keeps it on screen.
-			width: max-content;
-			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-			display: flex;
-			flex-direction: column;
-			gap: 4px;
-			pointer-events: none;
+			transform: translateY(-50%);
+			box-sizing: border-box;
+			height: 34px; // LABEL_HEIGHT_PX in lib/first_run
+			padding: $zt-space-2 $zt-space-3;
+			border-radius: $zt-radius-md;
+			background: rgb(var(--primary-color));
+			color: rgb(var(--theme-primary-opposite));
+			font-size: 0.9375rem;
+			font-weight: 600;
+			line-height: 1.2;
+			white-space: nowrap;
+			animation: edgeDrawerLabelIn $motion-fast $ease-standard;
 
-			// Vertical split: the right tooltip sits above the notch center, the left
-			// one below it. Without this they share the same row and overlap in the
-			// middle of the screen on narrow devices.
 			&--right {
-				right: calc(100% + 10px);
-				bottom: calc(50% + 8px);
-				text-align: right;
+				right: 32px;
 			}
 
 			&--left {
-				left: calc(100% + 10px);
-				top: calc(50% + 8px);
+				left: 32px;
 			}
 
-			span {
-				color: rgb(var(--text-color));
-				font-size: 0.88rem;
-				font-weight: 500;
-			}
-
-			// Short phone (E-50): one line each, and the two hints stack in the gap
-			// between the timer digits and the button row instead of covering them.
-			// Offsets measured at 375x667 and 360x740: the stack (2 x 24px + 2px) fits
-			// that gap at both heights only when it starts 2px above the notch centre.
-			@media (max-height: $bp-short-phone-height) and (orientation: portrait) {
-				padding: 4px 10px;
-				border-radius: 8px;
-				white-space: nowrap;
-
-				&--right {
-					bottom: auto;
-					top: calc(50% - 2px);
-				}
-
-				&--left {
-					top: calc(50% + 24px);
-				}
-
-				span {
-					font-size: 0.75rem;
-					line-height: 1.2;
-				}
-
-				.#{$namespace}-edge-drawer__notch-tooltip-sub {
-					display: none;
-				}
+			@include reduced-motion {
+				animation: none;
 			}
 		}
 	}
@@ -210,12 +201,6 @@ $edge-drawer-cell-h-left: 72px;
 		&--no-transition {
 			transition: none !important;
 		}
-
-		// The first-run peek is a hint, not an interaction. The sliver that pokes
-		// out must not swallow taps aimed at the page behind it.
-		&--peeking .#{$namespace}-edge-drawer__grid {
-			pointer-events: none;
-		}
 	}
 
 	// Cells sit edge to edge, split by hairlines. The panel clips what falls outside it: the
@@ -232,11 +217,16 @@ $edge-drawer-cell-h-left: 72px;
 		pointer-events: auto;
 		position: relative;
 
-		// Shadow yonu drawer side'ine gore
-		.#{$namespace}-edge-drawer__drawer--right & {
+		// Shadow yonu drawer side'ine gore. Only while open or under the finger: a closed panel
+		// sits just off the screen and its shadow reached back in as a grey band on both edges.
+		transition: box-shadow 0.3s;
+
+		.#{$namespace}-edge-drawer__drawer--right.#{$namespace}-edge-drawer__drawer--open &,
+		.#{$namespace}-edge-drawer__drawer--right.#{$namespace}-edge-drawer__drawer--no-transition & {
 			box-shadow: -8px 0 32px rgba(0, 0, 0, 0.3);
 		}
-		.#{$namespace}-edge-drawer__drawer--left & {
+		.#{$namespace}-edge-drawer__drawer--left.#{$namespace}-edge-drawer__drawer--open &,
+		.#{$namespace}-edge-drawer__drawer--left.#{$namespace}-edge-drawer__drawer--no-transition & {
 			box-shadow: 8px 0 32px rgba(0, 0, 0, 0.3);
 		}
 	}
@@ -396,30 +386,6 @@ body.#{$namespace}-reversed .#{$namespace}-edge-drawer {
 	}
 }
 
-@keyframes edgeDrawerNotchHintRight {
-	0%, 50% { transform: translateY(-50%) translateX(0); }
-	55% { transform: translateY(-50%) translateX(-14px); }
-	60% { transform: translateY(-50%) translateX(0); }
-	65% { transform: translateY(-50%) translateX(-14px); }
-	70% { transform: translateY(-50%) translateX(0); }
-	75% { transform: translateY(-50%) translateX(-12px); }
-	80% { transform: translateY(-50%) translateX(0); }
-	85% { transform: translateY(-50%) translateX(-10px); }
-	90% { transform: translateY(-50%) translateX(0); }
-	95% { transform: translateY(-50%) translateX(-8px); }
-	100% { transform: translateY(-50%) translateX(0); }
-}
-
-@keyframes edgeDrawerNotchHintLeft {
-	0%, 50% { transform: translateY(-50%) translateX(0); }
-	55% { transform: translateY(-50%) translateX(14px); }
-	60% { transform: translateY(-50%) translateX(0); }
-	65% { transform: translateY(-50%) translateX(14px); }
-	70% { transform: translateY(-50%) translateX(0); }
-	75% { transform: translateY(-50%) translateX(12px); }
-	80% { transform: translateY(-50%) translateX(0); }
-	85% { transform: translateY(-50%) translateX(10px); }
-	90% { transform: translateY(-50%) translateX(0); }
-	95% { transform: translateY(-50%) translateX(8px); }
-	100% { transform: translateY(-50%) translateX(0); }
+@keyframes edgeDrawerLabelIn {
+	from { opacity: 0; }
 }

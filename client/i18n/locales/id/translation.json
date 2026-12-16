@@ -182,10 +182,14 @@
     "messages": "Pesan",
     "collapse": "Ciutkan",
     "login": "Masuk",
-    "signup": "Daftar",
-    "notch_swipe": "Geser untuk membuka menu",
-    "notch_settings_swipe": "Geser ke kanan untuk pengaturan cepat",
-    "notch_hold": "Tahan untuk memindahkan"
+    "signup": "Daftar"
+  },
+  "first_run": {
+    "hold": "Tekan dan tahan",
+    "release": "Lepas untuk mulai",
+    "stop": "Ketuk untuk berhenti",
+    "menu": "Menu",
+    "timer_types": "Tipe timer"
   },
   "account_dropdown": {
     "account": "Akun",
@@ -6910,8 +6914,7 @@
     "text": "ZKT Timer tersedia untuk Android"
   },
   "anon": {
-    "banner_text": "Solve kamu tersimpan di perangkat ini. Buat akun agar datamu juga dicadangkan ke server kami.",
-    "banner_text_with_count": "Ada {{count}} solve di perangkat ini. Buat akun agar tidak hilang.",
+    "banner_text_with_count_other": "Ada {{count}} solve di perangkat ini. Buat akun agar tidak hilang.",
     "banner_cta": "Buat akun",
     "banner_dismiss": "Tutup",
     "transfer_title": "Pindahkan solve ke akunmu",

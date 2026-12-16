@@ -190,10 +190,14 @@
     "messages": "Messaggi",
     "collapse": "Comprimi",
     "login": "Accedi",
-    "signup": "Registrati",
-    "notch_swipe": "Scorri per aprire il menu",
-    "notch_settings_swipe": "Scorri a destra per le impostazioni rapide",
-    "notch_hold": "Tieni premuto per riposizionare"
+    "signup": "Registrati"
+  },
+  "first_run": {
+    "hold": "Tieni premuto",
+    "release": "Rilascia per iniziare",
+    "stop": "Tocca per fermare",
+    "menu": "Menu",
+    "timer_types": "Tipi di timer"
   },
   "account_dropdown": {
     "account": "Account",
@@ -6988,8 +6992,9 @@
     "text": "ZKT Timer è disponibile per Android"
   },
   "anon": {
-    "banner_text": "Le tue risoluzioni sono salvate su questo dispositivo. Crea un account per salvarle anche sul nostro server.",
-    "banner_text_with_count": "Hai {{count}} risoluzioni su questo dispositivo. Crea un account per non perderle.",
+    "banner_text_with_count_one": "Hai {{count}} risoluzione su questo dispositivo. Crea un account per non perderla.",
+    "banner_text_with_count_many": "Hai {{count}} risoluzioni su questo dispositivo. Crea un account per non perderle.",
+    "banner_text_with_count_other": "Hai {{count}} risoluzioni su questo dispositivo. Crea un account per non perderle.",
     "banner_cta": "Crea account",
     "banner_dismiss": "Ignora",
     "transfer_title": "Sposta le risoluzioni sul tuo account",

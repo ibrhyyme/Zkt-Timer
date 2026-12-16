@@ -186,10 +186,14 @@
     "messages": "Berichten",
     "collapse": "Inklappen",
     "login": "Inloggen",
-    "signup": "Aanmelden",
-    "notch_swipe": "Veeg om menu te openen",
-    "notch_settings_swipe": "Veeg naar rechts voor snelle instellingen",
-    "notch_hold": "Ingedrukt houden om te verplaatsen"
+    "signup": "Aanmelden"
+  },
+  "first_run": {
+    "hold": "Houd ingedrukt",
+    "release": "Laat los om te starten",
+    "stop": "Tik om te stoppen",
+    "menu": "Menu",
+    "timer_types": "Timertypes"
   },
   "account_dropdown": {
     "account": "Account",
@@ -6949,8 +6953,8 @@
     "text": "ZKT Timer heeft een Android-app"
   },
   "anon": {
-    "banner_text": "Je solves worden op dit apparaat opgeslagen. Maak een account aan om ook een back-up op onze server te bewaren.",
-    "banner_text_with_count": "Je hebt {{count}} solves op dit apparaat. Maak een account aan zodat je ze niet kwijtraakt.",
+    "banner_text_with_count_one": "Je hebt {{count}} solve op dit apparaat. Maak een account aan zodat je hem niet kwijtraakt.",
+    "banner_text_with_count_other": "Je hebt {{count}} solves op dit apparaat. Maak een account aan zodat je ze niet kwijtraakt.",
     "banner_cta": "Account aanmaken",
     "banner_dismiss": "Sluiten",
     "transfer_title": "Verplaats je solves naar je account",

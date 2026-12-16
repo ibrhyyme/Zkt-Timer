@@ -3,9 +3,9 @@
 //
 // Architecture: BottomSheetNav (right) ve LeftSettingsDrawer (left) bu component'i
 // thin wrapper olarak sarmalar. Sign-flip noktalari `side` prop'una gore branch'lenir
-// (notch open-swipe dx, drawer close-swipe dx, translateX yonu, notchHint keyframe).
+// (notch open-swipe dx, drawer close-swipe dx, translateX yonu).
 //
-// Bagimsiz localStorage: her side kendi `storageKeyY` + `storageKeyUsed` ile gelir.
+// Bagimsiz localStorage: her side kendi `storageKeyY`'si ve DRAWER_USED_KEYS kaydi ile gelir.
 // __notchTouchingLeft / __notchTouchingRight globalleri ayri tutulur (Android back).
 
 import React, {useState, useEffect, useRef} from 'react';
@@ -16,39 +16,29 @@ import {useGeneral} from '../../../../util/hooks/useGeneral';
 import {isNative} from '../../../../util/platform';
 import {isUiReversed, toReaderPoint} from '../../../../util/reversed-ui';
 import {setEdgeNotch} from './gesture_exclusion';
+import {EdgeSide, labelOffset} from '../../../../lib/first_run/first_run';
+import {
+	DRAWER_USED_KEYS,
+	EDGE_LABEL_EVENT,
+	EdgeLabelDetail,
+	isDrawerUsed,
+	noteDrawerOpen,
+} from '../../../../lib/first_run/store';
 import block from '../../../../styles/bem';
 import './EdgeDrawer.scss';
 
 const b = block('edge-drawer');
 
-// First-run peek. The notch tooltip already says what the drawer is, but a
-// static hint does not make anyone look — motion does. The panel slides out a
-// sliver once so the edge reads as "there is a menu here", then retracts.
-const PEEK_DISTANCE_PX = 44;
-// Right plays first and announces when it is done; left waits for that signal so the
-// two panels never move at the same time (two-way motion is just noise). Sequencing on
-// wall-clock delays alone does not hold: a stalled thread lets both timers come due and
-// they then fire back to back — measured 49ms apart where 1500ms was intended.
-const PEEK_START_EVENT = 'edgeDrawerPeekStart';
-const PEEK_DONE_EVENT = 'edgeDrawerPeekDone';
-const RIGHT_PEEK_DELAY_MS = 600;
-const LEFT_PEEK_GAP_MS = 400;
-// Left cannot wait forever: right stays silent when it has already been used, when its
-// play count is spent, or when it is not mounted at all. Falls back to its own timer.
-const LEFT_PEEK_FALLBACK_MS = 2100;
-const PEEK_HOLD_MS = 800;
-// Give up after a few sessions even if the drawer was never opened; an
-// animation that replays forever stops being a hint and becomes an annoyance.
-const PEEK_MAX_PLAYS = 3;
-
-type Side = 'left' | 'right';
+// How long the drawer's name stays beside the notch (lib/first_run decides when).
+const LABEL_MS = 4000;
 
 interface Props {
-	side: Side;
+	side: EdgeSide;
 	storageKeyY: string;
-	storageKeyUsed: string;
-	notchHintText: string;
-	notchHintSubText: string;
+	/** Drawn on the notch, which is a wider tab until the drawer has been opened once. */
+	tabIcon: React.ReactNode;
+	/** The drawer's name, shown beside the notch once to a newcomer. */
+	labelText: string;
 	// Centige "iceride yeni bir sey var" noktasi koyar. Centik 8px genisliginde,
 	// oraya rakam sigmaz; sayi cekmece acildiginda ilgili oge uzerinde gosterilir.
 	notchBadge?: boolean;
@@ -71,27 +61,19 @@ function loadNotchY(key: string): number {
 }
 
 export default function EdgeDrawer(props: Props) {
-	const {side, storageKeyY, storageKeyUsed, notchHintText, notchHintSubText, notchBadge, children} = props;
+	const {side, storageKeyY, tabIcon, labelText, notchBadge, children} = props;
 	const isLeft = side === 'left';
 
 	const [open, setOpen] = useState(false);
 	const [swipeOffset, setSwipeOffset] = useState<number | null>(null);
 	const [notchY, setNotchY] = useState(() => loadNotchY(storageKeyY));
 	const [repositioning, setRepositioning] = useState(false);
-	// The tooltip used to persist forever for anyone who never opened the drawer, and
-	// it floats over the page — on a long reading page (help) it covered the content.
-	// It now retires on the same counter as the peek: shown for a few sessions, then
-	// the notch is left to speak for itself.
-	const [showHint, setShowHint] = useState(() => {
-		try {
-			if (localStorage.getItem(storageKeyUsed)) return false;
-			const played = parseInt(localStorage.getItem(`${storageKeyUsed}_peeks`) || '0', 10) || 0;
-			return played < PEEK_MAX_PLAYS;
-		} catch {
-			return true;
-		}
-	});
-	const [peeking, setPeeking] = useState(false);
+	// Until the drawer has been opened once, the notch is a tab with an icon: a thin bare bar
+	// told a newcomer nothing, and the text boxes and wobble that made up for it covered the
+	// digits (owner, 2026-12-17). Never opened = still a tab, however long that takes.
+	const [used, setUsed] = useState(() => isDrawerUsed(side));
+	// The label's distance from the notch's middle in px, null while it is not shown.
+	const [labelAt, setLabelAt] = useState<number | null>(null);
 
 	// Drawer acikken dikey pozisyonu (spacer yuksekligi) sabitlenir. Boylece
 	// icerik degisince (ornek: Hizli Ayarlar'da toggle on/off → ExtrasTab yuksekligi
@@ -99,14 +81,12 @@ export default function EdgeDrawer(props: Props) {
 	const [lockedTop, setLockedTop] = useState<number | null>(null);
 
 	function markNotchUsed() {
-		if (showHint) {
-			setShowHint(false);
-			try { localStorage.setItem(storageKeyUsed, '1'); } catch {}
-		}
+		if (used) return;
+		setUsed(true);
+		try { localStorage.setItem(DRAWER_USED_KEYS[side], '1'); } catch {}
 	}
 
 	const mobileMode = useGeneral('mobile_mode');
-	const appLoaded = useGeneral('app_loaded');
 
 	// Timer calisirken (sure baslamis) notch'lari gizle — solve sirasinda dikkat
 	// dagitmasin / yanlislikla tutulmasin. Inspection dahil DEGIL (sadece solving).
@@ -119,7 +99,6 @@ export default function EdgeDrawer(props: Props) {
 	const locked = useRef(false);
 	const horizontal = useRef(false);
 	const longPressTimer = useRef<any>(null);
-	const peekEndTimer = useRef<any>(null);
 	const openedBySwipe = useRef(false);
 	// Reversed use (util/reversed-ui.ts) draws the notch and the panel rotated 180°. Read once
 	// per gesture so a gesture's start and moves are in the same frame.
@@ -220,102 +199,31 @@ export default function EdgeDrawer(props: Props) {
 		}
 	}, [open, side]);
 
-	// --- First-run peek ---
-	// Gated on the same `storageKeyUsed` flag as the tooltip: opening the drawer even
-	// once kills both for good. The extra `_peeks` counter only caps how many times the
-	// animation replays for a user who keeps ignoring it.
-	//
-	// Waits for `app_loaded` on purpose. Boot blocks the main thread for seconds, and
-	// timers armed during it queue up and fire back to back once it clears — measured:
-	// the retract landed 16ms after the extend, so the panel flashed for a single frame
-	// instead of holding. The delays below only mean anything on an idle thread.
+	// --- First-run label ---
 	useEffect(() => {
-		if (!appLoaded || !showHint || solving) return;
-		if (!isNative() && !mobileMode) return;
-		if (typeof window === 'undefined') return;
+		const show = (e: Event) => {
+			const {side: wanted, digits} = (e as CustomEvent<EdgeLabelDetail>).detail;
+			if (wanted === side) setLabelAt(labelOffset((notchY / 100) * window.innerHeight, digits));
+		};
+		window.addEventListener(EDGE_LABEL_EVENT, show);
+		return () => window.removeEventListener(EDGE_LABEL_EVENT, show);
+	}, [side, notchY]);
 
-		const peekCountKey = `${storageKeyUsed}_peeks`;
-		let played = 0;
-		try {
-			played = parseInt(localStorage.getItem(peekCountKey) || '0', 10) || 0;
-		} catch {}
-		if (played >= PEEK_MAX_PLAYS) return;
-
-		// Reduced motion skips the animation but still spends a session: the tooltip
-		// retires on this same counter, and it must not outlive its welcome merely
-		// because the reader turned animation off.
-		if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
-			try { localStorage.setItem(peekCountKey, String(played + 1)); } catch {}
+	useEffect(() => {
+		if (labelAt === null) return;
+		// Opening the drawer or starting a solve takes the screen back at once.
+		if (open || solving) {
+			setLabelAt(null);
 			return;
 		}
+		const timer = setTimeout(() => setLabelAt(null), LABEL_MS);
+		return () => clearTimeout(timer);
+	}, [labelAt, open, solving]);
 
-		let startTimer: any = null;
-		let fallbackTimer: any = null;
-		let armed = false;
-
-		function armPeek(delay: number) {
-			if (armed) return;
-			armed = true;
-			if (fallbackTimer) {
-				clearTimeout(fallbackTimer);
-				fallbackTimer = null;
-			}
-			startTimer = setTimeout(() => {
-				setPeeking(true);
-				try { localStorage.setItem(peekCountKey, String(played + 1)); } catch {}
-				if (!isLeft) {
-					// Fires synchronously, and right's timer always comes due before
-					// left's fallback, so left drops its fallback before it can run.
-					window.dispatchEvent(new CustomEvent(PEEK_START_EVENT));
-				}
-				// Chained off the extend rather than armed alongside it, so a stalled
-				// thread can delay the whole peek but never collapse its duration.
-				peekEndTimer.current = setTimeout(() => {
-					setPeeking(false);
-					if (!isLeft) {
-						window.dispatchEvent(new CustomEvent(PEEK_DONE_EVENT));
-					}
-				}, PEEK_HOLD_MS);
-			}, delay);
-		}
-
-		const onRightDone = () => armPeek(LEFT_PEEK_GAP_MS);
-		// Right is playing: drop the fallback and wait for its done signal instead.
-		const onRightStart = () => {
-			if (fallbackTimer) {
-				clearTimeout(fallbackTimer);
-				fallbackTimer = null;
-			}
-		};
-
-		if (isLeft) {
-			window.addEventListener(PEEK_START_EVENT, onRightStart);
-			window.addEventListener(PEEK_DONE_EVENT, onRightDone);
-			fallbackTimer = setTimeout(() => armPeek(0), LEFT_PEEK_FALLBACK_MS);
-		} else {
-			armPeek(RIGHT_PEEK_DELAY_MS);
-		}
-
-		return () => {
-			window.removeEventListener(PEEK_START_EVENT, onRightStart);
-			window.removeEventListener(PEEK_DONE_EVENT, onRightDone);
-			if (startTimer) clearTimeout(startTimer);
-			if (fallbackTimer) clearTimeout(fallbackTimer);
-			if (peekEndTimer.current) {
-				clearTimeout(peekEndTimer.current);
-				peekEndTimer.current = null;
-			}
-		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [appLoaded, mobileMode, showHint]);
-
-	// Any real interaction outranks the hint: opening the drawer (tap or swipe) or
-	// starting a solve retracts the peek immediately instead of letting it play out.
 	useEffect(() => {
-		if (peeking && (open || solving)) {
-			setPeeking(false);
-		}
-	}, [peeking, open, solving]);
+		noteDrawerOpen(side, open);
+		return () => noteDrawerOpen(side, false);
+	}, [side, open]);
 
 	// --- Android gesture exclusion: centik bolgesini geri hareketinden muaf tut ---
 	// Maps the notch to its physical edge, which swaps in reversed use (gesture_exclusion.ts).
@@ -581,11 +489,6 @@ export default function EdgeDrawer(props: Props) {
 		}
 	} else if (open) {
 		transform = 'translateX(0)';
-	} else if (peeking) {
-		// Sliver only — enough edge to read as a panel, not enough to cover content.
-		transform = isLeft
-			? `translateX(calc(-100% + ${PEEK_DISTANCE_PX}px))`
-			: `translateX(calc(100% - ${PEEK_DISTANCE_PX}px))`;
 	} else {
 		transform = isLeft ? 'translateX(-100%)' : 'translateX(100%)';
 	}
@@ -607,7 +510,7 @@ export default function EdgeDrawer(props: Props) {
 				<>
 					<div
 						ref={notchRef}
-						className={b('notch', {hidden: open || solving, repositioning, hint: showHint && !open && !solving, [sideMod]: true})}
+						className={b('notch', {hidden: open || solving, repositioning, tab: !used, [sideMod]: true})}
 						style={{'--zt-notch-y': `${notchY}%`} as React.CSSProperties}
 						onClick={() => {
 							if (repositioning) return;
@@ -616,11 +519,11 @@ export default function EdgeDrawer(props: Props) {
 						}}
 					>
 						{notchBadge && <span className={b('notch-dot', {[sideMod]: true})} />}
-						{showHint && !open && (
-							<div className={b('notch-tooltip', {[sideMod]: true})}>
-								<span>{notchHintText}</span>
-								<span className={b('notch-tooltip-sub')}>{notchHintSubText}</span>
-							</div>
+						{!used && <span className={b('notch-icon')}>{tabIcon}</span>}
+						{labelAt !== null && !open && (
+							<span className={b('notch-label', {[sideMod]: true})} style={{top: `calc(50% + ${labelAt}px)`}}>
+								{labelText}
+							</span>
 						)}
 					</div>
 
@@ -631,8 +534,8 @@ export default function EdgeDrawer(props: Props) {
 
 					<div
 						ref={drawerRef}
-						className={b('drawer', {open: open && !swiping, peeking, 'no-transition': noTransition, [sideMod]: true})}
-						style={swiping || peeking ? {transform} : undefined}
+						className={b('drawer', {open: open && !swiping, 'no-transition': noTransition, [sideMod]: true})}
+						style={swiping ? {transform} : undefined}
 					>
 						{/* No height transition — the drawer must open directly at its final
 					    position. A transition makes content/view changes (e.g. switching to

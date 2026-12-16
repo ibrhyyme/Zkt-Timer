@@ -24,6 +24,11 @@ const DISMISSED_AT_KEY = 'zkt_anon_banner_dismissed_at';
 // at stake.
 const REMIND_AFTER_SOLVES = 10;
 
+// Solves already here when the app was opened. The strip is for someone who came back to them:
+// on a first visit there is nothing to lose yet, the welcome card does the asking after the
+// first solve, and a strip arriving between solves would push the timer down (2026-12-17).
+const SOLVES_AT_OPEN = typeof window === 'undefined' ? 0 : getAnonSolveCount();
+
 // Pages that show someone else's solve or profile. "Your solves are on this device"
 // means nothing to a visitor who arrived from a shared link.
 const FOREIGN_CONTENT_PATHS = ['/solve/', '/user/'];
@@ -60,7 +65,7 @@ export default function AnonBanner() {
 
 	const dismissed = dismissedAt >= 0 && count < dismissedAt + REMIND_AFTER_SOLVES;
 	const onForeignContent = FOREIGN_CONTENT_PATHS.some((p) => pathname.startsWith(p));
-	const visible = !me && !dismissed && !onForeignContent;
+	const visible = !me && SOLVES_AT_OPEN > 0 && count > 0 && !dismissed && !onForeignContent;
 
 	const ref = useRef<HTMLDivElement>(null);
 
@@ -80,7 +85,7 @@ export default function AnonBanner() {
 	return (
 		<div className={b()} ref={ref}>
 			<span className={b('text')}>
-				{count > 0 ? t('anon.banner_text_with_count', {count}) : t('anon.banner_text')}
+				{t('anon.banner_text_with_count', {count})}
 			</span>
 			<Link to="/signup" className={b('cta')}>
 				{t('anon.banner_cta')}

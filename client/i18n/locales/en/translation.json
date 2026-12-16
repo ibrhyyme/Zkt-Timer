@@ -186,10 +186,14 @@
     "messages": "Messages",
     "collapse": "Collapse",
     "login": "Log in",
-    "signup": "Sign up",
-    "notch_swipe": "Swipe to open menu",
-    "notch_settings_swipe": "Swipe right for quick settings",
-    "notch_hold": "Hold to reposition"
+    "signup": "Sign up"
+  },
+  "first_run": {
+    "hold": "Press and hold",
+    "release": "Let go to start",
+    "stop": "Tap to stop",
+    "menu": "Menu",
+    "timer_types": "Timer types"
   },
   "account_dropdown": {
     "account": "Account",
@@ -6949,8 +6953,8 @@
     "text": "ZKT Timer has an Android app"
   },
   "anon": {
-    "banner_text": "Your solves are saved on this device. Create an account and they are backed up to our server too.",
-    "banner_text_with_count": "You have {{count}} solves on this device. Create an account so you do not lose them.",
+    "banner_text_with_count_one": "You have {{count}} solve on this device. Create an account so you do not lose it.",
+    "banner_text_with_count_other": "You have {{count}} solves on this device. Create an account so you do not lose them.",
     "banner_cta": "Create account",
     "banner_dismiss": "Dismiss",
     "transfer_title": "Move your solves to your account",

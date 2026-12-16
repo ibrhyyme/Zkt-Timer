@@ -182,10 +182,14 @@
     "messages": "메시지",
     "collapse": "접기",
     "login": "로그인",
-    "signup": "회원가입",
-    "notch_swipe": "스와이프하여 메뉴 열기",
-    "notch_settings_swipe": "오른쪽으로 스와이프하여 빠른 설정 열기",
-    "notch_hold": "길게 눌러 위치 변경"
+    "signup": "회원가입"
+  },
+  "first_run": {
+    "hold": "길게 누르세요",
+    "release": "떼면 시작해요",
+    "stop": "탭하면 멈춰요",
+    "menu": "메뉴",
+    "timer_types": "타이머 유형"
   },
   "account_dropdown": {
     "account": "계정",
@@ -6910,8 +6914,7 @@
     "text": "ZKT Timer Android 앱이 출시되었어요"
   },
   "anon": {
-    "banner_text": "솔빙 기록이 이 기기에 저장되어 있어요. 계정을 만들면 서버에도 안전하게 백업돼요.",
-    "banner_text_with_count": "이 기기에 {{count}}개의 솔빙 기록이 있어요. 기록을 잃어버리지 않도록 계정을 만들어보세요.",
+    "banner_text_with_count_other": "이 기기에 {{count}}개의 솔빙 기록이 있어요. 기록을 잃어버리지 않도록 계정을 만들어보세요.",
     "banner_cta": "계정 만들기",
     "banner_dismiss": "닫기",
     "transfer_title": "솔빙 기록을 계정으로 이동",

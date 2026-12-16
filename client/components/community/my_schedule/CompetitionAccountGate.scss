@@ -70,9 +70,3 @@
 		height: 40px;
 	}
 }
-
-// The first-use menu hint floats at mid-screen on a phone, right over the sign-up
-// buttons, and stays until the menu is opened. Here the buttons come first.
-body:has(.#{$namespace}-competition-account-gate) .#{$namespace}-edge-drawer__notch-tooltip {
-	display: none;
-}

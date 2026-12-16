@@ -186,10 +186,14 @@
     "messages": "Mga Mensahe",
     "collapse": "I-collapse",
     "login": "Mag-log in",
-    "signup": "Mag-sign up",
-    "notch_swipe": "Mag-swipe para buksan ang menu",
-    "notch_settings_swipe": "Mag-swipe pakanan para sa quick settings",
-    "notch_hold": "Pindutin nang matagal para ilipat"
+    "signup": "Mag-sign up"
+  },
+  "first_run": {
+    "hold": "Pindutin nang matagal",
+    "release": "Bitawan para magsimula",
+    "stop": "I-tap para i-stop",
+    "menu": "Menu",
+    "timer_types": "Mga uri ng timer"
   },
   "account_dropdown": {
     "account": "Account",
@@ -6949,8 +6953,8 @@
     "text": "May Android app ang ZKT Timer"
   },
   "anon": {
-    "banner_text": "Naka-save ang mga solve mo sa device na ito. Gumawa ng account para mai-backup din ang mga ito sa aming server.",
-    "banner_text_with_count": "May {{count}} solve ka sa device na ito. Gumawa ng account para hindi mawala ang mga ito.",
+    "banner_text_with_count_one": "May {{count}} solve ka sa device na ito. Gumawa ng account para hindi ito mawala.",
+    "banner_text_with_count_other": "May {{count}} solve ka sa device na ito. Gumawa ng account para hindi mawala ang mga ito.",
     "banner_cta": "Gumawa ng account",
     "banner_dismiss": "I-dismiss",
     "transfer_title": "Ilipat ang mga solve sa iyong account",

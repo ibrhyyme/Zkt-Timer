@@ -112,8 +112,3 @@
 		}
 	}
 }
-
-// Same as the competition gate: the first-use menu hint would sit on the sign-up buttons.
-body:has(.#{$namespace}-redeem-page) .#{$namespace}-edge-drawer__notch-tooltip {
-	display: none;
-}

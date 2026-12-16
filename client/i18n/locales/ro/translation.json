@@ -190,10 +190,14 @@
     "messages": "Mesaje",
     "collapse": "Restrânge",
     "login": "Autentificare",
-    "signup": "Înregistrare",
-    "notch_swipe": "Glisează pentru a deschide meniul",
-    "notch_settings_swipe": "Glisează spre dreapta pentru setări rapide",
-    "notch_hold": "Ține apăsat pentru a repoziționa"
+    "signup": "Înregistrare"
+  },
+  "first_run": {
+    "hold": "Ține apăsat",
+    "release": "Eliberează pentru start",
+    "stop": "Atinge pentru stop",
+    "menu": "Meniu",
+    "timer_types": "Tipuri de timer"
   },
   "account_dropdown": {
     "account": "Cont",
@@ -6988,8 +6992,9 @@
     "text": "ZKT Timer are aplicație de Android"
   },
   "anon": {
-    "banner_text": "Rezolvările tale sunt salvate pe acest dispozitiv. Creează un cont și vor avea backup și pe serverul nostru.",
-    "banner_text_with_count": "Ai {{count}} rezolvări pe acest dispozitiv. Creează un cont ca să nu le pierzi.",
+    "banner_text_with_count_one": "Ai {{count}} rezolvare pe acest dispozitiv. Creează un cont ca să nu o pierzi.",
+    "banner_text_with_count_few": "Ai {{count}} rezolvări pe acest dispozitiv. Creează un cont ca să nu le pierzi.",
+    "banner_text_with_count_other": "Ai {{count}} de rezolvări pe acest dispozitiv. Creează un cont ca să nu le pierzi.",
     "banner_cta": "Creează cont",
     "banner_dismiss": "Închide",
     "transfer_title": "Mută rezolvările în contul tău",

@@ -182,10 +182,14 @@
     "messages": "Tin nhắn",
     "collapse": "Thu gọn",
     "login": "Đăng nhập",
-    "signup": "Đăng ký",
-    "notch_swipe": "Vuốt để mở menu",
-    "notch_settings_swipe": "Vuốt sang phải để mở cài đặt nhanh",
-    "notch_hold": "Nhấn giữ để đổi vị trí"
+    "signup": "Đăng ký"
+  },
+  "first_run": {
+    "hold": "Nhấn giữ",
+    "release": "Thả để bắt đầu",
+    "stop": "Chạm để dừng",
+    "menu": "Menu",
+    "timer_types": "Các kiểu timer"
   },
   "account_dropdown": {
     "account": "Tài khoản",
@@ -6910,8 +6914,7 @@
     "text": "ZKT Timer đã có ứng dụng Android"
   },
   "anon": {
-    "banner_text": "Các lượt giải của bạn được lưu trên thiết bị này. Hãy tạo tài khoản để sao lưu dữ liệu lên máy chủ.",
-    "banner_text_with_count": "Bạn có {{count}} lượt giải trên thiết bị này. Hãy tạo tài khoản để không làm mất chúng.",
+    "banner_text_with_count_other": "Bạn có {{count}} lượt giải trên thiết bị này. Hãy tạo tài khoản để không làm mất chúng.",
     "banner_cta": "Tạo tài khoản",
     "banner_dismiss": "Bỏ qua",
     "transfer_title": "Chuyển lượt giải vào tài khoản",

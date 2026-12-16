@@ -186,10 +186,14 @@
     "messages": "Mesajlar",
     "collapse": "Daralt",
     "login": "Giriş yap",
-    "signup": "Kayıt ol",
-    "notch_swipe": "Menüyü açmak için kaydır",
-    "notch_settings_swipe": "Hızlı ayarlar için sağa kaydır",
-    "notch_hold": "Hareket ettirmek için basılı tut"
+    "signup": "Kayıt ol"
+  },
+  "first_run": {
+    "hold": "Basılı tut",
+    "release": "Bırak, başlasın",
+    "stop": "Durdurmak için dokun",
+    "menu": "Menü",
+    "timer_types": "Timer türleri"
   },
   "account_dropdown": {
     "account": "Hesap",
@@ -6927,8 +6931,8 @@
     "text": "ZKT Timer'ın Android uygulaması var"
   },
   "anon": {
-    "banner_text": "Çözümlerin bu cihazda saklanıyor. Hesap açarsan sunucuya da yedeklenir.",
-    "banner_text_with_count": "Bu cihazda {{count}} çözümün var. Hesap aç, kaybetme.",
+    "banner_text_with_count_one": "Bu cihazda {{count}} çözümün var. Hesap aç, kaybetme.",
+    "banner_text_with_count_other": "Bu cihazda {{count}} çözümün var. Hesap aç, kaybetme.",
     "banner_cta": "Hesap aç",
     "banner_dismiss": "Kapat",
     "transfer_title": "Çözümlerini hesabına aktar",
