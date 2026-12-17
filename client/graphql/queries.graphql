@@ -351,6 +351,7 @@ query wcaCompetitions($filter: WcaCompetitionFilterInput) {
 		url
 		competitor_limit
 	}
+	viewerCountry
 }
 
 query wcaSearchCompetitions($query: String!) {

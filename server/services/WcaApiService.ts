@@ -148,7 +148,9 @@ export class WcaApiService {
 			const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().split('T')[0];
 
 			const PER_PAGE = 100;
-			const MAX_PAGES = 5;
+			// 483 competitions were announced worldwide on 2026-12-17; at 5 pages a busy
+			// season cut the latest ones off without a sign, which a country filter shows.
+			const MAX_PAGES = 8;
 
 			const baseParams: Record<string, any> = {
 				ongoing_and_future: yesterday,

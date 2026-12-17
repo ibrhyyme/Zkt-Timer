@@ -51,7 +51,7 @@ export function markHydrated(): void {
 	hydrated = true;
 }
 
-function canReadPersistedSync(): boolean {
+export function canReadPersistedSync(): boolean {
 	return typeof window !== 'undefined' && (!serverMarkupAtBoot || hydrated);
 }
 

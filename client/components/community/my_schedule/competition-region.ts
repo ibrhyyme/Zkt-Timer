@@ -1,0 +1,64 @@
+import {COUNTRY_TO_CONTINENT} from '../../../../shared/wca_geo';
+
+// Where the competition list looks. A region is '' (the whole world), a WCA
+// continent id ('_Europe') or a country code ('DE'). The home country is the one
+// whose competitions lead the list: Cloudflare's guess from the address, unless
+// the viewer picked another. Both stay on the device: a preference for this list,
+// not account data.
+
+const REGION_KEY = 'wca_comp_region_filter';
+const HOME_KEY = 'wca_comp_home_country';
+
+// WCA's multi-location competitions (FMC held in several cities at once) carry a
+// made-up country per continent. XM (Americas) and XW (world) span continents
+// and only appear when the whole world is shown.
+const MULTI_COUNTRY_CONTINENT: Record<string, string> = {
+	XA: '_Asia',
+	XE: '_Europe',
+	XF: '_Africa',
+	XN: '_North America',
+	XO: '_Oceania',
+	XS: '_South America',
+};
+
+export function isCountry(code: string): boolean {
+	return !!COUNTRY_TO_CONTINENT[code];
+}
+
+function isRegion(value: string): boolean {
+	return value === '' || isCountry(value) || Object.values(COUNTRY_TO_CONTINENT).includes(value);
+}
+
+export function matchesRegion(countryIso2: string | null | undefined, region: string): boolean {
+	if (!region) return true;
+	const code = (countryIso2 || '').toUpperCase();
+	if (region.startsWith('_')) {
+		return (COUNTRY_TO_CONTINENT[code] || MULTI_COUNTRY_CONTINENT[code]) === region;
+	}
+	return code === region;
+}
+
+function read(key: string, valid: (value: string) => boolean): string {
+	if (typeof window === 'undefined') return '';
+	try {
+		const value = localStorage.getItem(key) || '';
+		return valid(value) ? value : '';
+	} catch {
+		return '';
+	}
+}
+
+function write(key: string, value: string): void {
+	if (typeof window === 'undefined') return;
+	try {
+		if (value) localStorage.setItem(key, value);
+		else localStorage.removeItem(key);
+	} catch {
+		// Storage full or disabled: the choice lasts for this visit only.
+	}
+}
+
+export const getRegionFilter = () => read(REGION_KEY, isRegion);
+export const setRegionFilter = (region: string) => write(REGION_KEY, region);
+export const getHomeCountry = () => read(HOME_KEY, isCountry);
+export const setHomeCountry = (country: string) => write(HOME_KEY, country);

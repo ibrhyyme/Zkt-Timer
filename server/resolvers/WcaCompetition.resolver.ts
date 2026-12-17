@@ -5,7 +5,7 @@ import {createRedisKey, RedisNamespace, getValueFromRedis, setKeyInRedis} from '
 import {GraphQLContext} from '../@types/interfaces/server.interface';
 import {getAuthToken} from '../integrations/oauth';
 import {checkRateLimit} from '../services/rate_limit';
-import {extractIp} from '../util/request';
+import {extractCountry, extractIp} from '../util/request';
 import GraphQLError from '../util/graphql_error';
 import {ErrorCode} from '../constants/errors';
 import {rememberWcaCompetitions} from '../services/CompetitionLifecycleDiscovery';
@@ -80,6 +80,17 @@ export class WcaCompetitionResolver {
 		}
 
 		return dropFinished(mapped);
+	}
+
+	// The viewer's country from Cloudflare's CF-IPCountry, so the list can lead with
+	// the competitions they can actually travel to. Asked in the same request as the
+	// list, never put into server-rendered HTML: an anonymous page can be served from
+	// the edge cache, and one visitor's country would then reach everyone. Null when
+	// Cloudflare could not place the address (Tor, unknown) or in local development.
+	@Query(() => String, {nullable: true})
+	viewerCountry(@Ctx() ctx: GraphQLContext): string | null {
+		const country = extractCountry(ctx.req);
+		return country === 'NONE' ? null : country;
 	}
 
 	@Query(() => [WcaCompetition])

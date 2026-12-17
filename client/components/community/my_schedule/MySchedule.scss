@@ -106,6 +106,15 @@
 		}
 	}
 
+	// The home-country heading carries its picker at the far end.
+	&__section-head--picker {
+		align-items: center;
+	}
+
+	&__home-picker {
+		margin-left: auto;
+	}
+
 	&__section-count {
 		font-size: 0.8rem;
 		color: $zt-text-muted;
@@ -905,6 +914,13 @@
 		svg {
 			color: rgb(var(--primary-color));
 		}
+	}
+
+	&__region-filter {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-top: 0.75rem;
 	}
 
 	&__event-filter-chips {

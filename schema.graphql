@@ -318,6 +318,7 @@ type Query {
   myWarmupSolveEntries(sinceDays: Int): [WarmupSolveEntry]
   myOllcpStats: [OllcpStatType]
   wcaCompetitions(filter: WcaCompetitionFilterInput): [WcaCompetition]
+  viewerCountry: String
   wcaSearchCompetitions(query: String): [WcaCompetition]
   myWcaCompetitions: [WcaCompetition]
   mySocialIdentities: [SocialIdentityView]

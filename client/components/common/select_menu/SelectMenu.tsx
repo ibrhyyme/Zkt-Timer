@@ -2,7 +2,7 @@
 // The browser draws a native list itself, so it can never match the rest of the app.
 
 import React from 'react';
-import FancyDropdown, {FancyDropdownOption} from '../../timer/header_control/FancyDropdown';
+import FancyDropdown, {FancyDropdownGroup, FancyDropdownOption} from '../../timer/header_control/FancyDropdown';
 import block from '../../../styles/bem';
 import './SelectMenu.scss';
 
@@ -11,7 +11,9 @@ const b = block('select-menu');
 interface Props {
 	value: string | number | null | undefined;
 	onChange: (value: string) => void;
-	options: FancyDropdownOption[];
+	options?: FancyDropdownOption[];
+	/** In place of options: the list in headed sections. */
+	groups?: FancyDropdownGroup[];
 	/** The list has no text of its own to name it, so a screen reader needs this. */
 	ariaLabel: string;
 	/** Shown when the value matches no option. */
@@ -24,16 +26,17 @@ interface Props {
 }
 
 export default function SelectMenu(props: Props) {
-	const {value, onChange, options, ariaLabel, placeholder, disabled, fullWidth, className, align} = props;
+	const {value, onChange, options, groups, ariaLabel, placeholder, disabled, fullWidth, className, align} = props;
 
 	const current = value === null || value === undefined ? '' : String(value);
-	const selected = options.find((option) => option.value === current);
+	const selected = (options || groups?.flatMap((group) => group.options) || []).find((option) => option.value === current);
 
 	return (
 		<FancyDropdown
 			value={current}
 			onValueChange={onChange}
 			options={options}
+			groups={groups}
 			triggerLabel={selected ? selected.label : placeholder ?? current}
 			ariaLabel={ariaLabel}
 			disabled={disabled}

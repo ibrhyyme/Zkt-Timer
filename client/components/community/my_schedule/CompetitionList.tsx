@@ -11,13 +11,17 @@ import {MagnifyingGlass, Trophy, Bell, CaretRight} from 'phosphor-react';
 import {resourceUri} from '../../../util/storage';
 import {LINKED_SERVICES} from '../../../../shared/integration';
 import {oauthRedirectUri, openOAuthAuthorize, markNativeOAuthState} from '../../../util/oauth-native';
-import {b, I18N_LOCALE_MAP, formatDateRange} from './shared';
+import {b, I18N_LOCALE_MAP, formatDateRange, countryFlag} from './shared';
 import {displayZktStatus, isPastCompetition, localTodayStr} from './competition-past';
 import CompEventFilter from './CompEventFilter';
 import {getEventFilter, setEventFilter} from './eventFilterStorage';
+import {getHomeCountry, getRegionFilter, isCountry, matchesRegion, setHomeCountry, setRegionFilter} from './competition-region';
+import SelectMenu from '../../common/select_menu/SelectMenu';
+import {WCA_CONTINENTS, WCA_COUNTRIES} from '../../../../shared/wca_geo';
+import {countryName} from '../../../util/country-name';
 import {prefetchCompetitionDetail} from './CompetitionLoader';
 import {retryDelayMs} from './fetch-error';
-import {peekCached, storeCached, isOlderThan, userScoped, markHydrated} from '../competition-cache';
+import {peekCached, storeCached, isOlderThan, userScoped, markHydrated, canReadPersistedSync} from '../competition-cache';
 
 // ZKT competitions are owned by the Zeka Kupu Turkiye federation; Zkt-Timer reads
 // them (view-only) through the federation public API proxied by ZktPublic.resolver.
@@ -67,6 +71,8 @@ const ZKT_MY_COMPETITIONS_QUERY = gql`
 // ZKT card pops in a second later.
 const ZKT_LIST_KEY = 'list:zkt';
 const WCA_LIST_KEY = 'list:wca';
+// The country Cloudflare placed the viewer in, kept with the WCA list it came with.
+const VIEWER_COUNTRY_KEY = 'viewer-country';
 const myZktKey = () => userScoped('list:my-zkt');
 const myWcaKey = () => userScoped('list:my-wca');
 // How old a copy may be and still be drawn while the fresh one loads.
@@ -134,6 +140,34 @@ export default function CompetitionList() {
 	// The ZKT list failed and there is nothing cached to show in its place.
 	const [zktError, setZktError] = useState(false);
 	const [eventFilter, setEventFilterState] = useState<string[]>(() => getEventFilter());
+	// Device preferences read before hydration would not match the server markup;
+	// the mount effect fills them in on the web.
+	const [region, setRegionState] = useState<string>(() => (canReadPersistedSync() ? getRegionFilter() : ''));
+	const [homePick, setHomePick] = useState<string>(() => (canReadPersistedSync() ? getHomeCountry() : ''));
+	const [detectedCountry, setDetectedCountry] = useState<string>(() => peekCached<string>(VIEWER_COUNTRY_KEY)?.data || '');
+	// Countries with a WCA competition still ahead.
+	const countriesAhead = useMemo(
+		() => new Set<string>((competitions || []).map((c: any) => c.country_iso2)),
+		[competitions]
+	);
+	// A pick whose competitions have all passed falls back to the detected country:
+	// its section would be empty, and the picker that could change it hides with it.
+	const homeCountry =
+		homePick && countriesAhead.has(homePick) ? homePick : isCountry(detectedCountry) ? detectedCountry : '';
+
+	function inRegion(comp: any): boolean {
+		return matchesRegion(comp.country_iso2, region);
+	}
+
+	function changeRegion(next: string) {
+		setRegionState(next);
+		setRegionFilter(next);
+	}
+
+	function changeHomeCountry(next: string) {
+		setHomePick(next);
+		setHomeCountry(next);
+	}
 
 	// Union match: a comp passes when it holds at least one of the selected events.
 	// Empty selection means no filtering.
@@ -170,6 +204,9 @@ export default function CompetitionList() {
 		if (eventFilter.length > 0) {
 			list = list.filter(matchesEventFilter);
 		}
+		if (region) {
+			list = list.filter(inRegion);
+		}
 		// The WCA feed starts at the first of the current month, so early in a
 		// month it carries competitions that are already over. This section is
 		// headed "upcoming", so they have no place in it.
@@ -178,7 +215,7 @@ export default function CompetitionList() {
 		const ongoing = list.filter((c: any) => c.start_date <= todayStr && c.end_date >= todayStr);
 		const rest = list.filter((c: any) => !(c.start_date <= todayStr && c.end_date >= todayStr));
 		return [...ongoing, ...rest];
-	}, [competitions, compSearch, eventFilter, todayStr]);
+	}, [competitions, compSearch, eventFilter, region, todayStr]);
 
 	// "My competitions" is one list across both federations: a WCA registration
 	// and a ZKT registration are the same thing to the person reading it. Sorted
@@ -230,6 +267,9 @@ export default function CompetitionList() {
 		markHydrated();
 		setCompetitions((prev) => prev ?? shownList(WCA_LIST_KEY));
 		setZktComps((prev) => prev ?? shownList(ZKT_LIST_KEY));
+		setRegionState((prev) => prev || getRegionFilter());
+		setHomePick((prev) => prev || getHomeCountry());
+		setDetectedCountry((prev) => prev || peekCached<string>(VIEWER_COUNTRY_KEY)?.data || '');
 		if (isOlderThan(peekCached(WCA_LIST_KEY), RESUME_REFRESH_MS)) fetchCompetitions();
 		// ZKT competitions are published/updated often, and an empty cache (from a
 		// visit before any comp existed, or a transient error) would otherwise stay
@@ -330,19 +370,6 @@ export default function CompetitionList() {
 		return () => timers.forEach(clearTimeout);
 	}, [myPrefetchKey]);
 
-	const listPrefetchKey = (competitions || [])
-		.slice(0, 3)
-		.map((c: any) => c.id)
-		.join('|');
-	useEffect(() => {
-		if (!listPrefetchKey) return;
-		// Prefetch first 3 from general list (usually the nearest upcoming)
-		const timers = listPrefetchKey.split('|').map((id, i) =>
-			setTimeout(() => prefetchCompetitionDetail(id), 1500 + i * 300)
-		);
-		return () => timers.forEach(clearTimeout);
-	}, [listPrefetchKey]);
-
 	// On hover, prefetch competition detail after 200ms
 	const hoverTimerRef = useRef<any>(null);
 	function handleHoverPrefetch(competitionId: string) {
@@ -376,6 +403,9 @@ export default function CompetitionList() {
 		try {
 			const res = await gqlQueryTyped(WcaCompetitionsDocument, {filter: {}}, {fetchPolicy: 'no-cache'});
 			const data = res.data?.wcaCompetitions || [];
+			const country = res.data?.viewerCountry || '';
+			storeCached(VIEWER_COUNTRY_KEY, country, 'local');
+			if (mountedRef.current) setDetectedCountry(country);
 			if (data.length > 0) {
 				// Only cache data with results — if empty, don't cache to avoid showing
 				// "no competitions found" for 30 minutes when user force-refreshes
@@ -463,7 +493,7 @@ export default function CompetitionList() {
 	// ZKT section. Normalized to the WCA card fields so both sections share cards.
 	const zktList = useMemo(() => {
 		if (showSearchResults) {
-			return searchOrder(searchResults.filter((c: any) => c.__zkt).filter(matchesEventFilter));
+			return searchOrder(searchResults.filter((c: any) => c.__zkt).filter(matchesEventFilter).filter(inRegion));
 		}
 		// A competition the viewer is registered for already has its own card in My
 		// Competitions above, with their day and countdown on it. While a search is
@@ -482,11 +512,12 @@ export default function CompetitionList() {
 				.filter((c: any) => !isPastCompetition(c, todayStr))
 				.filter((c: any) => !q || c.name.toLowerCase().includes(q) || c.city?.toLowerCase().includes(q))
 				.filter(matchesEventFilter)
+				.filter(inRegion)
 				// Soonest first — the next competition is the one people look for.
 				.sort((a: any, b: any) => (a.start_date || '').localeCompare(b.start_date || ''))
 		);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [showSearchResults, searchResults, searchActive, query, zktComps, myZktComps, todayStr, eventFilter]);
+	}, [showSearchResults, searchResults, searchActive, query, zktComps, myZktComps, todayStr, eventFilter, region]);
 
 	// Upcoming ZKT competitions before the event filter: tells "the filter hid
 	// them" apart from "there are none".
@@ -495,10 +526,53 @@ export default function CompetitionList() {
 		[zktComps, todayStr]
 	);
 
+	// The region filter can leave Turkey out, and with it every ZKT competition:
+	// then the ZKT section has nothing to explain and stays away.
+	const zktInRegion = matchesRegion('TR', region);
+
 	// WCA section.
 	const wcaList = showSearchResults
-		? searchOrder(searchResults.filter((c: any) => !c.__zkt).filter(matchesEventFilter))
+		? searchOrder(searchResults.filter((c: any) => !c.__zkt).filter(matchesEventFilter).filter(inRegion))
 		: filteredCompetitions;
+
+	// The viewer's country leads, under its own heading so the order explains
+	// itself. Not while searching: results keep their own order. A country with
+	// nothing ahead gets no section at all.
+	const homeList = !searchActive && homeCountry ? wcaList.filter((c: any) => c.country_iso2 === homeCountry) : [];
+	const restList = homeList.length > 0 ? wcaList.filter((c: any) => c.country_iso2 !== homeCountry) : wcaList;
+	// A Turkish viewer keeps the ZKT section first (2026-11-09 layout); anyone
+	// else sees their own country before the Turkish federation's competitions.
+	const homeFirst = homeCountry !== 'TR';
+
+	const listPrefetchKey = (homeList.length > 0 ? homeList : competitions || [])
+		.slice(0, 3)
+		.map((c: any) => c.id)
+		.join('|');
+	useEffect(() => {
+		if (!listPrefetchKey) return;
+		// Prefetch first 3 from general list (usually the nearest upcoming)
+		const timers = listPrefetchKey.split('|').map((id, i) =>
+			setTimeout(() => prefetchCompetitionDetail(id), 1500 + i * 300)
+		);
+		return () => timers.forEach(clearTimeout);
+	}, [listPrefetchKey]);
+
+	// Country names in the reader's language, sorted the way that language sorts.
+	const countryOptions = useMemo(
+		() =>
+			WCA_COUNTRIES.map((c) => ({iso2: c.iso2, name: countryName(c.iso2, locale)}))
+				.sort((x, y) => x.name.localeCompare(y.name, locale))
+				.map((c) => ({value: c.iso2, label: `${countryFlag(c.iso2)} ${c.name}`})),
+		[locale]
+	);
+	// The home picker offers only countries with something ahead: picking one with
+	// nothing would empty the section, and the picker goes with it, leaving no way
+	// back (Turkey has no upcoming WCA competition while ZKT runs them).
+	const homeOptions = useMemo(
+		() => countryOptions.filter((o) => countriesAhead.has(o.value)),
+		[countryOptions, countriesAhead]
+	);
+	const continentKey = (id: string) => `my_schedule.continent_${id.slice(1).toLowerCase().replace(' ', '_')}`;
 
 	// Compact row for the long discovery lists (upcoming + search results), where
 	// dozens of competitions have to stay scannable. Cards the viewer has a stake
@@ -664,6 +738,25 @@ export default function CompetitionList() {
 		);
 	}
 
+	// The viewer's country, with the picker that corrects a wrong guess (a VPN,
+	// a trip abroad) right where the guess shows.
+	const homeSection = homeList.length > 0 && (
+		<div className={b('wca-competitions')}>
+			<div className={b('section-head', {picker: true})}>
+				<h3 className={b('section-title')}>{t('my_schedule.home_competitions')}</h3>
+				<SelectMenu
+					value={homeCountry}
+					onChange={changeHomeCountry}
+					ariaLabel={t('my_schedule.home_country_change')}
+					options={homeOptions}
+					align="end"
+					className={b('home-picker')}
+				/>
+			</div>
+			<div className={b('comp-list')}>{homeList.map((comp: any) => renderCompCard(comp))}</div>
+		</div>
+	);
+
 	const hasWcaLink = !!me?.integrations?.some((i: any) => i.service_name === 'wca');
 	const hasZktLink = !!me?.integrations?.some((i: any) => i.service_name === 'zkt');
 
@@ -781,7 +874,25 @@ export default function CompetitionList() {
 					onToggle={toggleEventFilter}
 					onClear={clearEventFilter}
 				/>
+				<div className={b('region-filter')}>
+					<span className={b('event-filter-label')}>{t('my_schedule.filter_by_region')}</span>
+					<SelectMenu
+						value={region}
+						onChange={changeRegion}
+						ariaLabel={t('my_schedule.filter_by_region')}
+						groups={[
+							{options: [{value: '', label: t('my_schedule.region_world')}]},
+							{
+								header: t('my_schedule.region_continents'),
+								options: WCA_CONTINENTS.map((c) => ({value: c.id, label: t(continentKey(c.id))})),
+							},
+							{header: t('my_schedule.region_countries'), options: countryOptions},
+						]}
+					/>
+				</div>
 			</div>
+
+			{homeFirst && homeSection}
 
 			{/* ZKT first: a Turkish competitor is far more likely to mean the ZKT
 			    competition. Upcoming ones use the showcase card; search results use
@@ -791,7 +902,7 @@ export default function CompetitionList() {
 			    was unreachable with nothing cached), say so in place instead of
 			    leaving the section out: an absent section reads as "no ZKT
 			    competitions", which on competition day is the wrong message. */}
-			{!searchActive && zktList.length === 0 && (zktComps === null || zktError) && (
+			{zktInRegion && !searchActive && zktList.length === 0 && (zktComps === null || zktError) && (
 				<div className={b('zkt-competitions')}>
 					<h3 className={b('section-title')}>{t('my_schedule.zkt_competitions')}</h3>
 					<p className={b('my-competitions-empty')}>
@@ -802,7 +913,7 @@ export default function CompetitionList() {
 
 			{/* The filter hid every upcoming ZKT competition: say so, or the section
 			    simply vanishing reads as "the federation has nothing planned". */}
-			{!searchActive && zktList.length === 0 && zktComps !== null && !zktError && eventFilter.length > 0 && zktUpcomingCount > 0 && (
+			{zktInRegion && !searchActive && zktList.length === 0 && zktComps !== null && !zktError && eventFilter.length > 0 && zktUpcomingCount > 0 && (
 				<div className={b('zkt-competitions')}>
 					<h3 className={b('section-title')}>{t('my_schedule.zkt_competitions')}</h3>
 					<p className={b('my-competitions-empty')}>{t('my_schedule.zkt_filter_empty')}</p>
@@ -826,6 +937,8 @@ export default function CompetitionList() {
 					</div>
 				</div>
 			)}
+
+			{!homeFirst && homeSection}
 
 			{competitions === null && !searching && !loadError && (
 				<div className={b('wca-loading')}>
@@ -857,16 +970,16 @@ export default function CompetitionList() {
 				<p className={b('empty')}>{t('my_schedule.no_competitions')}</p>
 			)}
 
-			{wcaList.length > 0 && (
+			{restList.length > 0 && (
 				<div className={b('wca-competitions')}>
 					<div className={b('section-head')}>
 						<h3 className={b('section-title')}>{t('my_schedule.wca_competitions')}</h3>
 						<span className={b('section-count')}>
-							{t('my_schedule.competition_count', {count: wcaList.length})}
+							{t('my_schedule.competition_count', {count: restList.length})}
 						</span>
 					</div>
 					<div className={b('comp-list')}>
-						{wcaList.map((comp: any) => renderCompCard(comp))}
+						{restList.map((comp: any) => renderCompCard(comp))}
 					</div>
 				</div>
 			)}
