@@ -8,7 +8,7 @@ import {
 import { gqlMutate, gqlQuery, removeTypename } from '../api';
 import { ensureLocalDefaultSession, initSessionCollection, initSessionDb, reconcileSessionDb } from '../../db/sessions/init';
 import { Dispatch } from 'redux';
-import { clearOfflineData, initOfflineData, saveLokiDb, setDbLoadDegraded, updateOfflineHash } from './offline';
+import { clearOfflineData, initOfflineData, saveLokiDb, setDbLoadDegraded } from './offline';
 import { getSettingsDb, initSettingsDb, SettingValue } from '../../db/settings/init';
 import { getDefaultSettings, isMobileViewport, AllSettings, isGlobalSetting, isLocalOnlySetting } from '../../db/settings/query';
 import { ANON_DB_NAME, getLokiDb, initLokiDb } from '../../db/lokijs';
@@ -47,7 +47,7 @@ import { isSuspiciousMassDeletion, planDeltaSync } from '../../util/sync-plan';
 import { applyServerDeletions } from '../../util/server-deletions';
 import { toSessionInput, toSolveInput } from '../../db/solves/solve-input';
 import { initNetworkListener } from '../../util/native-plugins';
-import { requestPersist } from '../../db/persist';
+import { persistWithHash, requestPersist } from '../../db/persist';
 import { fetchSiteConfig } from '../../util/hooks/useSiteConfig';
 import { backfillLocalStepRows } from '../../db/solves/local-analysis';
 import { refreshCubes } from '../../lib/cubes/sync';
@@ -415,7 +415,7 @@ async function loadNonCriticalData(
 		await Promise.all(bgPromises);
 
 		if (canSyncUser) {
-			await updateOfflineHash();
+			await persistWithHash();
 		}
 	} catch (e) {
 		console.error(e);
@@ -637,7 +637,7 @@ async function runDeferredBootReconcile(): Promise<void> {
 		if (solvesOk) {
 			pendingBootReconcile = false;
 			lastReconcileTime = Date.now();
-			await updateOfflineHash();
+			await persistWithHash();
 		}
 	} catch (e) {
 		console.error('[Sync] deferred reconcile failed', e);

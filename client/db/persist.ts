@@ -70,6 +70,17 @@ export function requestPersist(opts: {destructive?: boolean} = {}): Promise<void
 	return getScheduler().request(opts);
 }
 
+/**
+ * Write now and send a new offline hash (Pro), through the scheduler, so a save it already
+ * has pending is folded into this one. The boot called updateOfflineHash() directly and wrote
+ * the whole database twice within half a second; with a large history (38k solves, 86 MB)
+ * that spike passed the 2 GB an iPhone gives the app's web view, which killed and reloaded it
+ * in a loop (2026-12-18).
+ */
+export function persistWithHash(): Promise<void> {
+	return requestPersist({destructive: true});
+}
+
 /** Write whatever is pending now (before a reload, when the page is hidden). */
 export function flushPersist(): Promise<void> {
 	if (!scheduler) {

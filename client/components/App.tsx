@@ -11,6 +11,7 @@ import { Capacitor } from '@capacitor/core';
 import { initCrashlytics, lockTextZoom } from '../util/native-plugins';
 import { initDeepLinkHandler } from '../util/deep-link';
 import { initIosSafeArea } from '../util/ios-safe-area';
+import { clearAbandonedDownloads } from '../util/ota-abandoned-downloads';
 import promise from 'redux-promise-middleware';
 import { applyMiddleware, createStore } from 'redux';
 import { Provider } from 'react-redux';
@@ -107,7 +108,11 @@ function mount() {
 		// session that stayed on /welcome past appReadyTimeout had its fresh OTA rolled back.
 		if (Capacitor.isPluginAvailable('CapacitorUpdater')) {
 			import('@capgo/capacitor-updater')
-				.then(({ CapacitorUpdater }) => CapacitorUpdater.notifyAppReady())
+				.then(async ({ CapacitorUpdater }) => {
+					await CapacitorUpdater.notifyAppReady();
+					// iOS only: that is where the stuck download was seen (see the helper).
+					if (Capacitor.getPlatform() === 'ios') await clearAbandonedDownloads(CapacitorUpdater);
+				})
 				.catch(() => {});
 		}
 	}
