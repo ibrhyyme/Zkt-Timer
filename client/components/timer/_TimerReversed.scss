@@ -16,7 +16,7 @@ body.#{$namespace}-reversed {
 	--zt-sa-right: var(--safe-area-inset-left, 0px);
 }
 
-// The mobile root is sized by --stable-vh, which only ever grows. Rotation pivots on the
+// The mobile root is sized by --stable-vh, which ignores the keyboard. Rotation pivots on the
 // box centre, so the box is pinned to the real viewport to make it map onto itself.
 .#{$namespace}-timer--mobile.#{$namespace}-timer--reversed {
 	top: 0;

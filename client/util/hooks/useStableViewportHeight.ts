@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react';
  */
 export function useStableViewportHeight() {
 	const stableHeight = useRef<number>(0);
+	const stableWidth = useRef<number>(0);
 
 	useEffect(() => {
 		function getViewportHeight(): number {
@@ -15,6 +16,7 @@ export function useStableViewportHeight() {
 
 		function setStableHeight(h: number) {
 			stableHeight.current = h;
+			stableWidth.current = window.innerWidth;
 			document.documentElement.style.setProperty('--stable-vh', `${h}px`);
 		}
 
@@ -22,9 +24,10 @@ export function useStableViewportHeight() {
 
 		function onResize() {
 			const currentHeight = getViewportHeight();
-			// Only accept growing resize — Android WebView can shrink when keyboard opens,
-			// which would incorrectly lower --stable-vh and leave black space after keyboard closes.
-			if (currentHeight > stableHeight.current) {
+			// A shrink at the same width is the keyboard (Android WebView shrinks for it), which
+			// must not lower --stable-vh or black space is left after it closes. A width change
+			// is the screen itself: a foldable opened or closed, split screen, a window resize.
+			if (currentHeight > stableHeight.current || window.innerWidth !== stableWidth.current) {
 				setStableHeight(currentHeight);
 			}
 		}
