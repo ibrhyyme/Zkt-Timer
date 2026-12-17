@@ -6679,7 +6679,7 @@
       "getting-started": {
         "title": "Bien démarrer",
         "body": [
-          "Tu peux utiliser ZKT Timer dans un navigateur ou via les applis iOS et Android. Avec un compte, tes résolutions sont sauvegardées sur le serveur pour ne rien perdre en cas de changement d'appareil. Retrouver cet historique sur tous tes appareils connectés fait partie de Pro ; sans ça, tes résolutions restent sur l'appareil utilisé.",
+          "Tu peux utiliser ZKT Timer dans un navigateur ou via les applis iOS et Android. Avec un compte, tes résolutions sont sauvegardées sur le serveur ; si un appareil est perdu ou réinitialisé, elles sont toujours là et tu peux les déplacer sur ton nouvel appareil. Retrouver ton historique en même temps sur tous tes appareils connectés, ainsi que l'analyse pour smart cube, fait partie de Pro.",
           "Tu peux aussi l'essayer sans compte. Déconnecté, le chrono, tes résolutions et l'entraîneur fonctionnent tous ; les temps restent simplement sur cet appareil. Si tu crées un compte plus tard, l'appli te proposera d'y transférer ces résolutions.",
           "Sur ordinateur, le chrono est au centre de l'écran : trois menus en haut (session, type de puzzle et type de chrono), avec le mélange et le temps juste en dessous. Par défaut, la liste des résolutions et les modules de stats sont dans les colonnes de chaque côté, et tu peux réorganiser les modules comme tu veux.",
           "Les réglages sont répartis en huit sections : Chrono, Saisie & Appareils, Smart cube, Mélange, Apparence, Couleurs, Données et Langue. Si tu ne trouves pas un réglage, utilise le champ de recherche dans les paramètres."
@@ -7404,5 +7404,20 @@
     "card_calendar": "Calendrier {{year}}",
     "card_no_room": "Plus de place sur l'image pour : {{list}}. Désactive une autre section pour l'ajouter.",
     "card_full": "L'image est pleine. Désactive une section pour en ajouter une autre."
+  },
+  "other_devices": {
+    "title": "Tes résolutions sont en sécurité",
+    "text_one": "Tu as encore {{count}} résolution sur tes autres appareils. Avec Pro, tu la vois sur chaque appareil, ou tu peux la déplacer sur celui-ci.",
+    "text_many": "Tu as encore {{count}} résolutions sur tes autres appareils. Avec Pro, tu les vois toutes sur chaque appareil, ou tu peux toutes les déplacer sur celui-ci.",
+    "text_other": "Tu as encore {{count}} résolutions sur tes autres appareils. Avec Pro, tu les vois toutes sur chaque appareil, ou tu peux toutes les déplacer sur celui-ci.",
+    "see_everywhere": "Les voir partout (Pro)",
+    "move_here": "Déplacer ici",
+    "next_move": "Prochain déplacement possible le {{date}}.",
+    "confirm_text": "Les résolutions de tes autres appareils passent sur celui-ci. Tu peux le faire une fois tous les 30 jours.",
+    "confirm_move": "Déplacer",
+    "cancel": "Annuler",
+    "done_title": "Tes résolutions sont ici",
+    "done_text": "Les résolutions de tes autres appareils sont maintenant sur celui-ci.",
+    "move_failed": "Le déplacement n'a pas marché. Vérifie ta connexion et réessaie."
   }
 }

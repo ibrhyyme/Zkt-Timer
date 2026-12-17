@@ -9,15 +9,19 @@ import LokiIndexDbAdaptor from 'lokijs/src/loki-indexed-adapter.js';
  *
  * Here both become an ordinary error passed to the callback. Loki's callers already treat that as
  * "no saved data": the session runs from memory.
+ *
+ * A read that fails on an open database (iOS WebKit drops its IndexedDB connection now and then)
+ * is an error too. The stock adapter answered it with "nothing saved" in loadDatabase, and with
+ * `null` in getDatabaseList, which then read `null.length` (the `o.length` crash group, 2026-12-17).
  */
 
 const CATALOG_DB = 'LokiCatalog'; // the adapter's own database name and version
 const CATALOG_VERSION = 1;
 
-/** The database could not be opened. What it holds is unknown, so nothing may be written over it. */
+/** The database could not be opened or read. What it holds is unknown, so nothing may be written over it. */
 export class StorageRefusedError extends Error {
 	constructor(reason: unknown) {
-		super(`IndexedDB refused to open: ${reason}`);
+		super(`IndexedDB refused: ${reason}`);
 		this.name = 'StorageRefusedError';
 	}
 }
@@ -59,8 +63,37 @@ export default class SafeLokiAdapter extends LokiIndexDbAdaptor {
 		void catalogProblem().then((problem) => (problem ? fail(problem) : run()));
 	}
 
+	/** The catalog once it is open; until then the stock method opens it and calls ours again. */
+	private openCatalog(): any {
+		const catalog = (this as any).catalog;
+		return catalog?.db ? catalog : null;
+	}
+
 	loadDatabase(dbname: string, callback: (value: any) => void) {
-		this.whenOpen(() => super.loadDatabase(dbname, callback), callback);
+		this.whenOpen(() => {
+			const catalog = this.openCatalog();
+			if (!catalog) {
+				super.loadDatabase(dbname, callback);
+				return;
+			}
+			// The stock getAppKey answers a failed read like a missing key: a saved database that
+			// could not be read would load as an empty one and be saved over.
+			const refused = (reason: unknown) => callback(new StorageRefusedError(reason));
+			try {
+				const request = catalog.db
+					.transaction(['LokiAKV'], 'readonly')
+					.objectStore('LokiAKV')
+					.index('appkey')
+					.get(`${(this as any).app},${dbname}`);
+				request.onsuccess = () => callback(request.result ? request.result.val : null);
+				request.onerror = (event: Event) => {
+					event.preventDefault();
+					refused(request.error);
+				};
+			} catch (e) {
+				refused(e); // the connection is closing or gone
+			}
+		}, callback);
 	}
 
 	saveDatabase(dbname: string, dbstring: string, callback: (error: any) => void) {
@@ -72,6 +105,18 @@ export default class SafeLokiAdapter extends LokiIndexDbAdaptor {
 	}
 
 	getDatabaseList(callback: (names: string[]) => void) {
-		this.whenOpen(() => super.getDatabaseList(callback), () => callback([]));
+		this.whenOpen(() => {
+			const catalog = this.openCatalog();
+			if (!catalog) {
+				super.getDatabaseList(callback);
+				return;
+			}
+			try {
+				// A failed cursor answers null.
+				catalog.getAppKeys((this as any).app, (rows: {key: string}[] | null) => callback(rows ? rows.map((r) => r.key) : []));
+			} catch {
+				callback([]); // the connection is closing or gone
+			}
+		}, () => callback([]));
 	}
 }

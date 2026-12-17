@@ -16,6 +16,7 @@ import {
 	languageSwitchCardShownThisLoad,
 	markFeatureTipSeen,
 	noteFeatureTipShown,
+	otherDevicesCardShownThisLoad,
 	readFeatureTipPreview,
 	readFeatureTipState,
 	welcomeCardShownThisLoad,
@@ -80,7 +81,8 @@ export default function FeatureTip({ blocked }: Props) {
 				featureTipShownThisLoad() ||
 				announcementShownThisLoad() ||
 				welcomeCardShownThisLoad() ||
-				languageSwitchCardShownThisLoad()
+				languageSwitchCardShownThisLoad() ||
+				otherDevicesCardShownThisLoad()
 			)
 				return;
 			const startedAt = firstSolveTime();

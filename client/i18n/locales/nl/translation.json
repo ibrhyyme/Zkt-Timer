@@ -6640,7 +6640,7 @@
       "getting-started": {
         "title": "Aan de slag",
         "body": [
-          "Je kunt ZKT Timer in de browser gebruiken of via de iOS- en Android-apps. Met een account worden je solves opgeslagen op de server, zodat je gegevens bewaard blijven als je je apparaat verliest. Die geschiedenis bekijken op elk apparaat waarop je inlogt is onderdeel van Pro; zonder Pro blijven je solves alleen op het apparaat waarmee je ze deed.",
+          "Je kunt ZKT Timer in de browser gebruiken of via de iOS- en Android-apps. Met een account worden je solves opgeslagen op de server; raak je een apparaat kwijt of reset je het, dan staan je solves er nog en kun je ze naar je nieuwe apparaat overzetten. Je geschiedenis tegelijk op elk apparaat waarop je inlogt en de smart cube-analyse horen bij Pro.",
           "Je kunt de app ook zonder account uitproberen. Uitgelogd werken de timer, je solves en de trainer gewoon; de tijden blijven alleen op dat apparaat bewaard. Als je later een account aanmaakt, kun je die solves direct overzetten.",
           "Op desktop staat de timer in het midden van het scherm: drie menu's bovenaan (sessie, puzzle en timertype), met daaronder de scramble en de tijd. In de standaardweergave staan je solvelijst en statistiekmodules aan weerszijden in kolommen, en je kunt de modules indelen zoals je wilt.",
           "Instellingen zijn verdeeld over acht onderdelen: Timer, Invoer & apparaten, Smart cube, Scramble, Weergave, Kleuren, Gegevens en Taal. Weet je niet zeker waar een instelling staat, gebruik dan het zoekvak in de instellingen."
@@ -7363,5 +7363,19 @@
     "card_calendar": "Kalender {{year}}",
     "card_no_room": "Geen ruimte meer op de afbeelding voor: {{list}}. Zet iets anders uit om het te laten passen.",
     "card_full": "De afbeelding is vol. Zet een onderdeel uit om een ander toe te voegen."
+  },
+  "other_devices": {
+    "title": "Je solves zijn veilig",
+    "text_one": "Op je andere apparaten heb je nog {{count}} solve. Met Pro zie je hem op elk apparaat, of je zet hem over naar dit apparaat.",
+    "text_other": "Op je andere apparaten heb je nog {{count}} solves. Met Pro zie je ze allemaal op elk apparaat, of je zet ze allemaal over naar dit apparaat.",
+    "see_everywhere": "Overal zien (Pro)",
+    "move_here": "Hierheen zetten",
+    "next_move": "Je kunt weer overzetten op {{date}}.",
+    "confirm_text": "De solves van je andere apparaten gaan naar dit apparaat. Dit kan één keer per 30 dagen.",
+    "confirm_move": "Overzetten",
+    "cancel": "Annuleren",
+    "done_title": "Je solves staan hier",
+    "done_text": "De solves van je andere apparaten staan nu op dit apparaat.",
+    "move_failed": "Overzetten is niet gelukt. Check je verbinding en probeer het opnieuw."
   }
 }

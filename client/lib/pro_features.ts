@@ -72,7 +72,9 @@ function feature(key: string, icon: ElementType, group: ProFeatureGroup): ProFea
 export const PRO_FEATURES: readonly ProFeature[] = [
 	// Gate: server Solve.resolver.ts `solves` / `solvesByIds` @Authorized([LOGGED_IN, PRO]),
 	// client sync-gate.ts canReadSync(). WRITE stays open to every logged-in user, only
-	// READ is Pro, so this line sells history and cross-device restore, nothing else.
+	// READ is Pro, so this line sells history and cross-device restore, nothing else. Basic
+	// restore (`recoverMySolves`) is scoped to the device that made the solves
+	// (server/util/device_scope.ts).
 	feature('sync', CloudArrowUp, 'analysis'),
 	// Gate: client SmartSolveLayout `showProOverlay` (plus PhaseAnalysis, PhaseSplits,
 	// SessionStepsTable, ReplayPlayer), server CaseStats.resolver.ts @Authorized([LOGGED_IN, PRO]).

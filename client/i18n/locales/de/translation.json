@@ -6640,7 +6640,7 @@
       "getting-started": {
         "title": "Erste Schritte",
         "body": [
-          "Du kannst ZKT Timer im Browser oder als App für iOS und Android nutzen. Mit einem Account werden deine Solves auf dem Server gesichert, sodass deine Daten beim Gerätewechsel erhalten bleiben. Den gesamten Verlauf auf jedem angemeldeten Gerät zu sehen, erfordert Pro; ohne Pro bleiben deine Solves auf dem jeweiligen Gerät.",
+          "Du kannst ZKT Timer im Browser oder als App für iOS und Android nutzen. Mit einem Account werden deine Solves auf dem Server gesichert; geht ein Gerät verloren oder wird es zurückgesetzt, sind deine Solves noch da und du kannst sie auf dein neues Gerät holen. Den Verlauf auf allen angemeldeten Geräten gleichzeitig zu sehen und die Smart Cube-Analyse gibt es mit Pro.",
           "Du kannst die App auch ohne Account testen. Auch abgemeldet funktionieren Timer, Solves und Trainer ganz normal; die Zeiten bleiben dann nur auf diesem Gerät. Wenn du dich später registrierst, kannst du diese Solves direkt in deinen Account übernehmen.",
           "Am Desktop befindet sich der Timer in der Bildschirmmitte: oben drei Menüs (Session, Puzzle und Timer-Typ), darunter Scramble und Zeit. Im Standardlayout liegen Solve-Liste und Statistikmodule in den Spalten links und rechts; du kannst die Module ganz nach Wunsch anordnen.",
           "Die Einstellungen sind in acht Bereiche unterteilt: Timer, Eingabe & Geräte, Smart Cube, Scramble, Erscheinungsbild, Farben, Daten und Sprache. Wenn du eine Option suchst, nutze einfach das Suchfeld in den Einstellungen."
@@ -7363,5 +7363,19 @@
     "card_calendar": "Kalender {{year}}",
     "card_no_room": "Kein Platz mehr im Bild für: {{list}}. Schalte etwas anderes aus, damit es passt.",
     "card_full": "Das Bild ist voll. Schalte einen Bereich aus, um einen anderen hinzuzufügen."
+  },
+  "other_devices": {
+    "title": "Deine Solves sind sicher",
+    "text_one": "Auf deinen anderen Geräten hast du noch {{count}} Solve. Mit Pro siehst du ihn auf jedem Gerät, oder du holst ihn auf dieses.",
+    "text_other": "Auf deinen anderen Geräten hast du noch {{count}} Solves. Mit Pro siehst du alle auf jedem Gerät, oder du holst alle auf dieses.",
+    "see_everywhere": "Überall sehen (Pro)",
+    "move_here": "Hierher holen",
+    "next_move": "Das nächste Mal holen kannst du am {{date}}.",
+    "confirm_text": "Die Solves deiner anderen Geräte wandern auf dieses. Das geht einmal alle 30 Tage.",
+    "confirm_move": "Holen",
+    "cancel": "Abbrechen",
+    "done_title": "Deine Solves sind hier",
+    "done_text": "Die Solves deiner anderen Geräte sind jetzt auf diesem.",
+    "move_failed": "Das hat nicht geklappt. Prüf deine Verbindung und versuch es noch einmal."
   }
 }

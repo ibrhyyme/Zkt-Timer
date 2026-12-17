@@ -18,6 +18,7 @@ import {
 	toSessionInput,
 	toSolveInput,
 } from '../../db/solves/solve-input';
+import {getDeviceId} from '../device-id';
 
 /** Field names declared on a GraphQL `input` block in schema.graphql. */
 function readInputFields(inputName: string): string[] {
@@ -53,12 +54,14 @@ describe('anonymous transfer payload shape', () => {
 		expect(missing).toEqual([]);
 	});
 
-	it('carries every solve field the schema accepts, except analysis_method', () => {
+	it('carries every solve field the schema accepts, except analysis_method and device_id', () => {
 		// analysis_method is an instruction to the resolver rather than a stored column, and
-		// sanitizeSolve strips it on the normal save path too.
+		// sanitizeSolve strips it on the normal save path too. device_id is never on a local row:
+		// the device sending a create stamps its own (toCreateSolveInput, importSolvesInChunks).
 		const declared = readInputFields('SolveInput');
 		const missing = declared.filter(
-			(field) => field !== 'analysis_method' && !SOLVE_INPUT_FIELDS.includes(field as any)
+			(field) =>
+				field !== 'analysis_method' && field !== 'device_id' && !SOLVE_INPUT_FIELDS.includes(field as any)
 		);
 		expect(missing).toEqual([]);
 	});
@@ -105,8 +108,17 @@ describe('anonymous transfer payload shape', () => {
 		// The method travels beside the row; dropping it with the row is what sent every
 		// smart solve to the server as CFOP.
 		const row = {id: 'a', time: 1, analysis_method: 'stale-from-row', $loki: 1};
-		expect(toCreateSolveInput(row, 'roux')).toEqual({id: 'a', time: 1, analysis_method: 'roux'});
-		expect(toCreateSolveInput(row)).toEqual({id: 'a', time: 1});
+		const device_id = getDeviceId();
+		expect(toCreateSolveInput(row, 'roux')).toEqual({id: 'a', time: 1, device_id, analysis_method: 'roux'});
+		expect(toCreateSolveInput(row)).toEqual({id: 'a', time: 1, device_id});
 		expect(toSolveInput({...row, analysis_method: 'roux'})).toEqual({id: 'a', time: 1});
+	});
+
+	it('tags a create with this device, never an update', () => {
+		// server/util/device_scope.ts: a Basic restore brings a device its own solves. An update
+		// payload (toSolveInput) must not carry it, or an edit would retag the solve.
+		const row = {id: 'a', time: 1, device_id: 'from-another-device'};
+		expect(toCreateSolveInput(row).device_id).toBe(getDeviceId());
+		expect(toSolveInput(row)).toEqual({id: 'a', time: 1});
 	});
 });

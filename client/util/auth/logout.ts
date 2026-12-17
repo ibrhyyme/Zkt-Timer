@@ -27,7 +27,13 @@ export async function logOut() {
 		}
 	`;
 
-	await gqlMutate(query);
+	try {
+		await gqlMutate(query);
+	} catch (e) {
+		// No connection, or a session the server no longer accepts: the device still signs out.
+		// Stopping here left the user looking signed in, with no way out but clearing site data.
+		console.error('[logout] server sign-out failed, signing out on this device', e);
+	}
 
 	// Offline auth flag'ini temizle
 	localStorage.removeItem('zkt_has_auth');

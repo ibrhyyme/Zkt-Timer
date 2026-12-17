@@ -6718,7 +6718,7 @@
       "getting-started": {
         "title": "Začínáme",
         "body": [
-          "ZKT Timer můžeš používat v prohlížeči nebo v aplikacích pro iOS a Android. S účtem se tvá složení zálohují na server, takže o data nepřijdeš ani při ztrátě zařízení. Přístup k celé historii na všech zařízeních, kde se přihlásíš, získáš s verzí Pro; bez ní zůstávají složení jen v zařízení, na kterém vznikla.",
+          "ZKT Timer můžeš používat v prohlížeči nebo v aplikacích pro iOS a Android. S účtem se tvá složení zálohují na server; když zařízení ztratíš nebo resetuješ, složení zůstanou a můžeš je přesunout na nové zařízení. Celou historii současně na všech zařízeních, kde se přihlásíš, a analýzu smart kostky získáš s verzí Pro.",
           "Aplikaci si můžeš vyzkoušet i bez účtu. I bez přihlášení funguje časovač, ukládání složení i trenažér; časy ale zůstanou pouze v daném zařízení. Pokud se zaregistruješ později, aplikace ti nabídne přesun těchto složení do účtu.",
           "Na počítači je časovač uprostřed obrazovky: nahoře jsou tři nabídky (session, typ hlavolamu a typ časovače), pod nimi scramble a čas. Ve výchozím rozvržení najdeš seznam složení a moduly statistik ve sloupcích po stranách a moduly si můžeš přeskládat podle sebe.",
           "Nastavení je rozděleno do osmi sekcí: Časovač, Vstup a zařízení, Smart kostka, Scramble, Vzhled, Barvy, Data a Jazyk. Pokud nevíš, kde hledat konkrétní volbu, použij vyhledávání přímo v nastavení."
@@ -7445,5 +7445,21 @@
     "card_calendar": "Kalendář {{year}}",
     "card_no_room": "Na obrázku už není místo pro: {{list}}. Vypni jinou sekci, aby se vešla.",
     "card_full": "Obrázek je plný. Pro přidání další sekce nějakou vypni."
+  },
+  "other_devices": {
+    "title": "Tvá složení jsou v bezpečí",
+    "text_one": "Na dalších zařízeních máš ještě {{count}} složení. S Pro ho vidíš na každém zařízení, nebo ho můžeš přesunout sem.",
+    "text_few": "Na dalších zařízeních máš ještě {{count}} složení. S Pro je vidíš všechna na každém zařízení, nebo je můžeš všechna přesunout sem.",
+    "text_many": "Na dalších zařízeních máš ještě {{count}} složení. S Pro je vidíš všechna na každém zařízení, nebo je můžeš všechna přesunout sem.",
+    "text_other": "Na dalších zařízeních máš ještě {{count}} složení. S Pro je vidíš všechna na každém zařízení, nebo je můžeš všechna přesunout sem.",
+    "see_everywhere": "Vidět všude (Pro)",
+    "move_here": "Přesunout sem",
+    "next_move": "Další přesun bude možný {{date}}.",
+    "confirm_text": "Složení z tvých dalších zařízení se přesunou na toto. Jde to jednou za 30 dní.",
+    "confirm_move": "Přesunout",
+    "cancel": "Zrušit",
+    "done_title": "Tvá složení jsou tady",
+    "done_text": "Složení z tvých dalších zařízení jsou teď na tomto.",
+    "move_failed": "Přesun se nepovedl. Zkontroluj připojení a zkus to znovu."
   }
 }

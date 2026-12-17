@@ -6640,7 +6640,7 @@
       "getting-started": {
         "title": "Pagsisimula",
         "body": [
-          "Puwede mong gamitin ang ZKT Timer sa browser o gamit ang iOS at Android apps. Kapag may account, naka-back up ang solves mo sa server, kaya ligtas ang data mo kahit mawala ang device. Kasama sa Pro ang pagtingin sa history sa bawat device kung saan ka naka-sign in; kung wala ito, mananatili ang mga solve sa device kung saan ginawa ang mga ito.",
+          "Puwede mong gamitin ang ZKT Timer sa browser o gamit ang iOS at Android apps. Kapag may account, naka-back up ang solves mo sa server; kahit mawala o ma-reset ang device, nandiyan pa rin ang solves mo at puwede mo silang ilipat sa bagong device. Kasama sa Pro ang pagtingin sa history nang sabay sa bawat device kung saan ka naka-sign in, pati ang smart cube analysis.",
           "Puwede mo rin itong subukan nang walang account. Kahit naka-sign out, gagana ang timer, solves mo, at ang trainer; mananatili lang ang mga oras sa device na iyon. Kapag nag-sign up ka sa huli, iaalok ng app na ilipat ang mga solve na iyon sa account mo.",
           "Sa desktop, nasa gitna ng screen ang timer: tatlong menu sa itaas (session, uri ng cube, at uri ng timer), at nasa ilalim ang scramble at oras. Sa default layout, nasa mga column sa magkabilang gilid ang solve list at stat modules, at puwede mong ilipat ang modules saan mo gusto.",
           "Nahahati sa walong section ang settings: Timer, Input & Devices, Smart Cube, Scramble, Appearance, Colors, Data, at Language. Kung hindi ka sigurado kung saang section ang setting na hanap mo, gamitin ang search box sa loob ng settings."
@@ -7363,5 +7363,19 @@
     "card_calendar": "{{year}} calendar",
     "card_no_room": "Wala nang puwang sa larawan para sa: {{list}}. Patayin ang ibang bahagi para magkasya.",
     "card_full": "Puno na ang larawan. Patayin ang isang seksyon para makapagdagdag ng iba."
+  },
+  "other_devices": {
+    "title": "Ligtas ang solves mo",
+    "text_one": "May {{count}} pang solve ka sa iba mong devices. Sa Pro, makikita mo ito sa bawat device, o puwede mo itong ilipat dito.",
+    "text_other": "May {{count}} pang solve ka sa iba mong devices. Sa Pro, makikita mo lahat sa bawat device, o puwede mong ilipat lahat dito.",
+    "see_everywhere": "Makita kahit saan (Pro)",
+    "move_here": "Ilipat dito",
+    "next_move": "Puwede kang maglipat ulit sa {{date}}.",
+    "confirm_text": "Mapupunta sa device na ito ang solves mula sa iba mong devices. Puwede mo itong gawin minsan kada 30 araw.",
+    "confirm_move": "Ilipat",
+    "cancel": "Kanselahin",
+    "done_title": "Nandito na ang solves mo",
+    "done_text": "Nasa device na ito na ang solves mula sa iba mong devices.",
+    "move_failed": "Hindi nailipat. I-check ang connection mo at subukan ulit."
   }
 }

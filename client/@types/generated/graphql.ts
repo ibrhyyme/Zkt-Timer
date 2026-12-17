@@ -1117,6 +1117,13 @@ export type DeletedRecords = {
   solve_ids?: Maybe<Array<Maybe<Scalars['String']>>>;
 };
 
+export type DeviceMoveResult = {
+  __typename?: 'DeviceMoveResult';
+  moved?: Maybe<Scalars['Int']>;
+  next_move_at?: Maybe<Scalars['DateTime']>;
+  ok?: Maybe<Scalars['Boolean']>;
+};
+
 /** Who may start a new conversation with this user */
 export enum DmPolicy {
   Everyone = 'EVERYONE',
@@ -1722,13 +1729,14 @@ export type Mutation = {
   followCompetitor?: Maybe<CompetitionFollow>;
   linkRevenueCatUser?: Maybe<Scalars['Boolean']>;
   linkSocialAccount?: Maybe<SocialSignInResult>;
-  logOut: PublicUserAccount;
+  logOut?: Maybe<PublicUserAccount>;
   markAnnouncementAsViewed?: Maybe<Scalars['Boolean']>;
   markConversationRead?: Maybe<Scalars['Boolean']>;
   markNotificationAsRead?: Maybe<Notification>;
   markSupportTicketRead?: Maybe<SupportTicket>;
   mergeOllcpStats?: Maybe<Scalars['Boolean']>;
   mergeSessions?: Maybe<Session>;
+  moveSolvesToThisDevice?: Maybe<DeviceMoveResult>;
   publishTopAverages?: Maybe<TopAverage>;
   publishTopSolve?: Maybe<TopSolve>;
   publishWcaRecord?: Maybe<WcaRecord>;
@@ -2283,6 +2291,11 @@ export type MutationMergeOllcpStatsArgs = {
 export type MutationMergeSessionsArgs = {
   newSessionId?: InputMaybe<Scalars['String']>;
   oldSessionId?: InputMaybe<Scalars['String']>;
+};
+
+
+export type MutationMoveSolvesToThisDeviceArgs = {
+  deviceId?: InputMaybe<Scalars['String']>;
 };
 
 
@@ -2926,6 +2939,12 @@ export type OllcpStatType = {
   total?: Maybe<Scalars['Int']>;
 };
 
+export type OtherDeviceSolves = {
+  __typename?: 'OtherDeviceSolves';
+  count?: Maybe<Scalars['Int']>;
+  next_move_at?: Maybe<Scalars['DateTime']>;
+};
+
 export type PaginatedAdminAuditEntries = {
   __typename?: 'PaginatedAdminAuditEntries';
   hasMore?: Maybe<Scalars['Boolean']>;
@@ -3193,6 +3212,7 @@ export type Query = {
   myZktProfile?: Maybe<PublicZktProfile>;
   notificationPreferences?: Maybe<NotificationPreference>;
   notifications?: Maybe<Array<Maybe<Notification>>>;
+  otherDeviceSolves?: Maybe<OtherDeviceSolves>;
   proGiftCompetitions?: Maybe<Array<Maybe<ProGiftCompetitionOption>>>;
   profile: Profile;
   publicWcaProfile?: Maybe<PublicWcaProfile>;
@@ -3520,6 +3540,11 @@ export type QueryNotificationsArgs = {
 };
 
 
+export type QueryOtherDeviceSolvesArgs = {
+  deviceId?: InputMaybe<Scalars['String']>;
+};
+
+
 export type QueryProfileArgs = {
   username?: InputMaybe<Scalars['String']>;
 };
@@ -3541,6 +3566,7 @@ export type QueryPublicZktResultsArgs = {
 
 
 export type QueryRecoverMySolvesArgs = {
+  deviceId?: InputMaybe<Scalars['String']>;
   skip?: InputMaybe<Scalars['Int']>;
   take?: InputMaybe<Scalars['Int']>;
 };
@@ -4173,6 +4199,7 @@ export type SolveInput = {
   bulk?: InputMaybe<Scalars['Boolean']>;
   cube_id?: InputMaybe<Scalars['String']>;
   cube_type?: InputMaybe<Scalars['String']>;
+  device_id?: InputMaybe<Scalars['String']>;
   dnf?: InputMaybe<Scalars['Boolean']>;
   ended_at?: InputMaybe<Scalars['BigInt']>;
   from_timer?: InputMaybe<Scalars['Boolean']>;

@@ -6640,7 +6640,7 @@
       "getting-started": {
         "title": "Első lépések",
         "body": [
-          "A ZKT Timer használható böngészőben, valamint iOS és Android appként is. Fiókkal a kirakásaid mentődnek a szerverre, így a készülék elvesztésekor sem tűnnek el. Az előzmények elérése minden bejelentkezett eszközön a Pro része; enélkül a kirakásaid azon az eszközön maradnak, amelyen készültek.",
+          "A ZKT Timer használható böngészőben, valamint iOS és Android appként is. Fiókkal a kirakásaid mentődnek a szerverre; ha elveszíted vagy visszaállítod az eszközt, a kirakásaid megmaradnak, és átteheted őket az új eszközödre. Az előzmények egyidejű elérése minden bejelentkezett eszközön és az okoskocka-elemzés a Pro része.",
           "Fiók nélkül is kipróbálhatod. Kijelentkezve is működik az időmérő, a kirakások mentése és a gyakorló; az idők viszont csak azon az eszközön maradnak meg. Ha később regisztrálsz, az app felajánlja a kirakások áthelyezését a fiókodba.",
           "Asztali nézetben az időmérő a képernyő közepén helyezkedik el: felül három menü (munkamenet, kockatípus és időmérő típusa), alattuk a keverés és az idő. Az alapértelmezett elrendezésben a kirakáslista és a statisztikai modulok a két oldalsó oszlopban találhatók, és a modulokat szabadon átrendezheted.",
           "A beállítások nyolc részre oszlanak: Időmérő, Bemenet és eszközök, Okoskocka, Keverés, Megjelenés, Színek, Adatok és Nyelv. Ha nem tudod, melyik részben van a keresett beállítás, használd a keresőt a beállításokban."
@@ -7363,5 +7363,19 @@
     "card_calendar": "Naptár {{year}}",
     "card_no_room": "A képen nincs több hely ehhez: {{list}}. Kapcsolj ki egy másik részt, hogy elférjen.",
     "card_full": "A kép megtelt. Kapcsolj ki egy részt, hogy másikat adhass hozzá."
+  },
+  "other_devices": {
+    "title": "A kirakásaid biztonságban vannak",
+    "text_one": "A többi eszközödön még {{count}} kirakásod van. Pro-val minden eszközön látod, vagy átteheted erre.",
+    "text_other": "A többi eszközödön még {{count}} kirakásod van. Pro-val mindet látod minden eszközön, vagy mindet átteheted erre.",
+    "see_everywhere": "Lásd mindenhol (Pro)",
+    "move_here": "Áthozás ide",
+    "next_move": "Legközelebb {{date}} napján hozhatod át őket.",
+    "confirm_text": "A többi eszközöd kirakásai erre az eszközre kerülnek. Ezt 30 naponta egyszer teheted meg.",
+    "confirm_move": "Áthozás",
+    "cancel": "Mégse",
+    "done_title": "A kirakásaid itt vannak",
+    "done_text": "A többi eszközöd kirakásai most már ezen az eszközön vannak.",
+    "move_failed": "Az áthozás nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra."
   }
 }

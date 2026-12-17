@@ -9,8 +9,10 @@ import { logger } from '../services/logger';
 import { ErrorCode } from '../constants/errors';
 import { disconnectUserSockets } from '../services/socket_util';
 
+// logOut is nullable: signing out with a session the server no longer accepts (expired,
+// revoked) answers null. As non-null it answered an error, and the client stopped there.
 const gqlMutation = `
-	logOut: PublicUserAccount!
+	logOut: PublicUserAccount
 authenticateUser(email: String!, password: String!, remember: Boolean): PublicUserAccount!
 `;
 

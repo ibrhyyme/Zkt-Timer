@@ -1,4 +1,5 @@
 import type {SessionInput, SolveInput} from '../../@types/generated/graphql';
+import {getDeviceId} from '../../util/device-id';
 
 // A local row is not a GraphQL input, and the difference is not cosmetic: graphql-js
 // rejects an input object carrying a field the schema does not declare, and it does so
@@ -52,6 +53,8 @@ export const SOLVE_INPUT_FIELDS: (keyof SolveInput)[] = [
 	// `analysis_method` is deliberately absent. The schema accepts it, but it is an
 	// instruction to the resolver rather than a stored column, and `sanitizeSolve` strips
 	// it on the normal save path too.
+	// `device_id` is absent too: it is never on a local row. The device sending a create
+	// stamps its own id (toCreateSolveInput, importSolvesInChunks); an update never carries it.
 ];
 
 export function pickFields<T>(row: any, fields: (keyof T)[]): T {
@@ -69,8 +72,9 @@ export function toSolveInput(row: any): SolveInput {
 }
 
 /**
- * The createSolve payload: the stored fields plus `analysis_method`, the instruction that
- * tells the resolver which method to break a smart/virtual cube solve down with.
+ * The createSolve payload: the stored fields, this device's id (server/util/device_scope.ts),
+ * plus `analysis_method`, the instruction that tells the resolver which method to break a
+ * smart/virtual cube solve down with.
  *
  * It is not a column, so it never goes into the local row, the whitelist above or the
  * bulk paths. It is carried beside the row instead and added only here. When it went
@@ -79,6 +83,7 @@ export function toSolveInput(row: any): SolveInput {
  */
 export function toCreateSolveInput(row: any, analysisMethod?: string | null): SolveInput {
 	const input = toSolveInput(row);
+	input.device_id = getDeviceId();
 	if (analysisMethod) {
 		(input as any).analysis_method = analysisMethod;
 	}

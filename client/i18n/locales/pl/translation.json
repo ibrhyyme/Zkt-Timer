@@ -6718,7 +6718,7 @@
       "getting-started": {
         "title": "Pierwsze kroki",
         "body": [
-          "Możesz używać ZKT Timer w przeglądarce lub w aplikacji na iOS i Androida. Po założeniu konta twoje ułożenia są zapisywane na serwerze, więc nie stracisz danych po zmianie urządzenia. Dostęp do pełnej historii na każdym urządzeniu wymaga wersji Pro; bez niej ułożenia zostają na urządzeniu, na którym powstały.",
+          "Możesz używać ZKT Timer w przeglądarce lub w aplikacji na iOS i Androida. Po założeniu konta twoje ułożenia są zapisywane na serwerze; jeśli zgubisz lub zresetujesz urządzenie, nadal tam są i możesz przenieść je na nowe. Pełna historia jednocześnie na każdym urządzeniu, na którym się logujesz, oraz analiza smart cube są w wersji Pro.",
           "Możesz też korzystać z aplikacji bez konta. Bez logowania timer, ułożenia i trener działają normalnie; czasy zostają tylko na tym urządzeniu. Jeśli zarejestrujesz się później, aplikacja zaproponuje przeniesienie tych ułożeń na konto.",
           "Na komputerze timer znajduje się na środku ekranu: trzy menu u góry (sesja, kostka i typ timera), a pod nimi scramble i czas. W domyślnym układzie lista ułożeń i moduły statystyk są w kolumnach po bokach; moduły możesz przestawiać według uznania.",
           "Ustawienia dzielą się na osiem sekcji: Timer, Sterowanie i urządzenia, Smart cube, Scramble, Wygląd, Kolory, Dane i Język. Jeśli nie wiesz, gdzie znaleźć daną opcję, użyj wyszukiwarki w ustawieniach."
@@ -7445,5 +7445,21 @@
     "card_calendar": "Kalendarz {{year}}",
     "card_no_room": "Na obrazku zabrakło miejsca na: {{list}}. Wyłącz inną sekcję, żeby się zmieściło.",
     "card_full": "Obraz jest pełny. Wyłącz jedną sekcję, aby dodać inną."
+  },
+  "other_devices": {
+    "title": "Twoje ułożenia są bezpieczne",
+    "text_one": "Na innych urządzeniach masz jeszcze {{count}} ułożenie. Z Pro widzisz je na każdym urządzeniu, albo możesz przenieść je na to.",
+    "text_few": "Na innych urządzeniach masz jeszcze {{count}} ułożenia. Z Pro widzisz wszystkie na każdym urządzeniu, albo możesz przenieść wszystkie na to.",
+    "text_many": "Na innych urządzeniach masz jeszcze {{count}} ułożeń. Z Pro widzisz wszystkie na każdym urządzeniu, albo możesz przenieść wszystkie na to.",
+    "text_other": "Na innych urządzeniach masz jeszcze {{count}} ułożenia. Z Pro widzisz wszystkie na każdym urządzeniu, albo możesz przenieść wszystkie na to.",
+    "see_everywhere": "Zobacz wszędzie (Pro)",
+    "move_here": "Przenieś tutaj",
+    "next_move": "Następne przeniesienie będzie możliwe {{date}}.",
+    "confirm_text": "Ułożenia z innych urządzeń przejdą na to. Możesz to zrobić raz na 30 dni.",
+    "confirm_move": "Przenieś",
+    "cancel": "Anuluj",
+    "done_title": "Twoje ułożenia są tutaj",
+    "done_text": "Ułożenia z innych urządzeń są teraz na tym.",
+    "move_failed": "Nie udało się przenieść. Sprawdź połączenie i spróbuj ponownie."
   }
 }

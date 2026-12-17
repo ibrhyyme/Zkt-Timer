@@ -6640,7 +6640,7 @@
       "getting-started": {
         "title": "Getting started",
         "body": [
-          "You can use ZKT Timer in a browser or through the iOS and Android apps. With an account your solves are backed up to the server, so your data survives losing the device. Seeing that history on every device you sign in on comes with Pro; without it, your solves stay on the device that made them.",
+          "You can use ZKT Timer in a browser or through the iOS and Android apps. With an account your solves are backed up to the server; if a device is lost or reset, your solves are still there and you can move them to your new device. Having your history on every device you sign in on at once, plus smart cube analysis, comes with Pro.",
           "You can also try it without an account. Signed out, the timer, your solves and the trainer all work; the times stay on that device only. If you sign up later, the app offers to move those solves into your account.",
           "On desktop the timer sits in the middle of the screen: three menus at the top (session, cube type and timer type), with the scramble and the time below them. In the default layout your solve list and stat modules sit in the columns on either side, and you can move the modules wherever you like.",
           "Settings are split into eight sections: Timer, Input & Devices, Smart Cube, Scramble, Appearance, Colors, Data and Language. If you are not sure which section holds the setting you want, use the search box inside settings."
@@ -7363,5 +7363,19 @@
     "card_calendar": "{{year}} calendar",
     "card_no_room": "No room left on the picture for: {{list}}. Turn something else off to fit it.",
     "card_full": "The picture is full. Turn a section off to add another."
+  },
+  "other_devices": {
+    "title": "Your solves are safe",
+    "text_one": "You have {{count}} more solve on your other devices. With Pro you see it on every device, or you can move it to this one.",
+    "text_other": "You have {{count}} more solves on your other devices. With Pro you see them all on every device, or you can move them all to this one.",
+    "see_everywhere": "See them everywhere (Pro)",
+    "move_here": "Move here",
+    "next_move": "You can move solves here again on {{date}}.",
+    "confirm_text": "The solves on your other devices will move to this one. You can do this once every 30 days.",
+    "confirm_move": "Move",
+    "cancel": "Cancel",
+    "done_title": "Your solves are here",
+    "done_text": "The solves from your other devices are now on this one.",
+    "move_failed": "The move didn't go through. Check your connection and try again."
   }
 }

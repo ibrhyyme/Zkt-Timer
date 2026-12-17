@@ -6679,7 +6679,7 @@
       "getting-started": {
         "title": "Per iniziare",
         "body": [
-          "Puoi usare ZKT Timer nel browser o tramite le app iOS e Android. Creando un account, le tue risoluzioni vengono salvate sul server, così non perdi i dati se cambi dispositivo. La sincronizzazione della cronologia su tutti i tuoi dispositivi richiede Pro; senza di esso, le risoluzioni rimangono sul dispositivo usato.",
+          "Puoi usare ZKT Timer nel browser o tramite le app iOS e Android. Con un account le tue risoluzioni vengono salvate sul server; se perdi o resetti un dispositivo restano lì e puoi spostarle sul nuovo. Vedere la cronologia contemporaneamente su tutti i dispositivi in cui accedi e l'analisi smart cube fanno parte di Pro.",
           "Puoi anche provarlo senza account. Da disconnesso, il timer, le risoluzioni e il trainer funzionano tutti; i tempi restano salvati solo su quel dispositivo. Se decidi di registrarti più tardi, l'app ti permetterà di trasferire le risoluzioni sul tuo account.",
           "Su computer il timer è al centro dello schermo: tre menu in alto (sessione, puzzle e tipo di timer), con scramble e tempo subito sotto. Nella vista predefinita, l'elenco delle risoluzioni e le statistiche sono nelle colonne laterali; puoi spostare i moduli dove preferisci.",
           "Le impostazioni sono divise in otto sezioni: Timer, Input e dispositivi, Smart cube, Scramble, Aspetto, Colori, Dati e Lingua. Se non sai dove trovare un'opzione, usa la barra di ricerca interna."
@@ -7404,5 +7404,20 @@
     "card_calendar": "Calendario {{year}}",
     "card_no_room": "Nell'immagine non c'è più spazio per: {{list}}. Disattiva un'altra sezione per farla entrare.",
     "card_full": "L'immagine è piena. Disattiva una sezione per aggiungerne un'altra."
+  },
+  "other_devices": {
+    "title": "Le tue risoluzioni sono al sicuro",
+    "text_one": "Hai ancora {{count}} risoluzione sugli altri tuoi dispositivi. Con Pro la vedi su ogni dispositivo, oppure puoi spostarla su questo.",
+    "text_many": "Hai ancora {{count}} risoluzioni sugli altri tuoi dispositivi. Con Pro le vedi tutte su ogni dispositivo, oppure puoi spostarle tutte su questo.",
+    "text_other": "Hai ancora {{count}} risoluzioni sugli altri tuoi dispositivi. Con Pro le vedi tutte su ogni dispositivo, oppure puoi spostarle tutte su questo.",
+    "see_everywhere": "Vedile ovunque (Pro)",
+    "move_here": "Sposta qui",
+    "next_move": "Il prossimo spostamento sarà possibile il {{date}}.",
+    "confirm_text": "Le risoluzioni degli altri tuoi dispositivi passano su questo. Puoi farlo una volta ogni 30 giorni.",
+    "confirm_move": "Sposta",
+    "cancel": "Annulla",
+    "done_title": "Le tue risoluzioni sono qui",
+    "done_text": "Le risoluzioni degli altri tuoi dispositivi ora sono su questo.",
+    "move_failed": "Lo spostamento non è riuscito. Controlla la connessione e riprova."
   }
 }

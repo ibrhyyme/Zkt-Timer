@@ -44,6 +44,10 @@ model UserAccount {
   offline_hash       String?
   unsub_id           String?     @default(uuid())
   last_solve_at              DateTime?
+  /// Last time this Basic member moved the solves of their other devices onto one device
+  /// ("Buraya taşı"). Limits the move to once per DEVICE_MOVE_INTERVAL_DAYS (server/util/device_scope.ts):
+  /// moving again and again would be manual sync, which is Pro.
+  last_device_move_at        DateTime?
   last_seen_at               DateTime?
   /// Device type of the latest activity heartbeat: 'web' | 'android' | 'ios'.
   /// Written only when it changes (Activity.resolver recordActivityHeartbeat).
@@ -570,6 +574,11 @@ model Solve {
   /// Integrity is kept by the write paths (server/util/solve_links.ts): an unknown id, another
   /// account's cube or a cube of a different puzzle is stored as null.
   cube_id              String?
+  /// The device the solve was made on (client/util/device-id.ts). Basic restore brings a device
+  /// only its own solves plus the untagged ones (server/util/device_scope.ts); every device sees
+  /// everything with Pro. Null = made before tagging or by an older app: shown on every device,
+  /// never hidden. No index: reads always filter by user_id first, which is indexed.
+  device_id            String?
   share_code           String?           @unique
   from_timer           Boolean           @default(true)
   // Manual multi-phase splits: "<method>:<ms>,<ms>,..." cumulative from timer start.

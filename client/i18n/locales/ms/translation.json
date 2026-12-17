@@ -6601,7 +6601,7 @@
       "getting-started": {
         "title": "Langkah permulaan",
         "body": [
-          "Anda boleh guna ZKT Timer dalam pelayar web atau melalui aplikasi iOS dan Android. Dengan akaun, solve anda disandarkan ke pelayan, jadi data anda selamat jika peranti hilang. Akses sejarah solve pada setiap peranti yang anda log masuk disertakan dengan Pro; tanpanya, solve kekal pada peranti yang merekodkannya sahaja.",
+          "Anda boleh guna ZKT Timer dalam pelayar web atau melalui aplikasi iOS dan Android. Dengan akaun, solve anda disandarkan ke pelayan; jika peranti hilang atau ditetapkan semula, solve anda masih ada dan anda boleh pindahkannya ke peranti baharu. Melihat sejarah serentak pada setiap peranti yang anda log masuk dan analisis smart cube disertakan dengan Pro.",
           "Anda juga boleh mencubanya tanpa akaun. Tanpa log masuk, pemasa, solve dan trainer tetap berfungsi; catatan masa kekal pada peranti itu sahaja. Jika anda mendaftar kemudian, aplikasi akan menawarkan pilihan untuk memindahkan solve tersebut ke akaun anda.",
           "Pada komputer, pemasa berada di tengah skrin: tiga menu di bahagian atas (sesi, jenis kiub dan jenis pemasa), dengan scramble dan masa di bawahnya. Dalam susun atur lalai, senarai solve dan modul statistik berada di lajur kiri dan kanan, dan anda boleh alihkan modul ini mengikut kehendak anda.",
           "Tetapan dibahagikan kepada lapan bahagian: Pemasa, Input & Peranti, Smart Cube, Scramble, Rupa Bentuk, Warna, Data dan Bahasa. Jika tidak pasti tetapan yang dicari berada di mana, gunakan kotak carian dalam tetapan."
@@ -7322,5 +7322,18 @@
     "card_calendar": "Kalendar {{year}}",
     "card_no_room": "Tiada ruang lagi dalam gambar untuk: {{list}}. Matikan bahagian lain supaya muat.",
     "card_full": "Gambar sudah penuh. Matikan satu bahagian untuk menambah yang lain."
+  },
+  "other_devices": {
+    "title": "Solve anda selamat",
+    "text_other": "Anda ada {{count}} lagi solve pada peranti lain. Dengan Pro anda boleh lihat semuanya pada setiap peranti, atau anda boleh pindahkan semuanya ke peranti ini.",
+    "see_everywhere": "Lihat di mana-mana (Pro)",
+    "move_here": "Pindahkan ke sini",
+    "next_move": "Anda boleh pindahkan lagi pada {{date}}.",
+    "confirm_text": "Solve daripada peranti anda yang lain akan berpindah ke peranti ini. Anda boleh lakukan ini sekali setiap 30 hari.",
+    "confirm_move": "Pindahkan",
+    "cancel": "Batal",
+    "done_title": "Solve anda ada di sini",
+    "done_text": "Solve daripada peranti anda yang lain kini ada pada peranti ini.",
+    "move_failed": "Gagal dipindahkan. Semak sambungan anda dan cuba lagi."
   }
 }

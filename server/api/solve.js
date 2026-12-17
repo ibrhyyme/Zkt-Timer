@@ -328,6 +328,9 @@ export const mutateActions = {
 		input.from_timer = solve.from_timer;
 		delete input.smart_rotations;
 		delete input.smart_gyro;
+		// The device tag is written at create and moved only by moveSolvesToThisDevice
+		// (server/util/device_scope.ts). An edit from another device must not retag the solve.
+		delete input.device_id;
 
 		return await updateSolve(id, {
 			...solve,

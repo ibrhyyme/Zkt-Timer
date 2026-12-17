@@ -72,6 +72,13 @@ export class SolveInput {
 	@Field({ nullable: true })
 	cube_id?: string;
 
+	/**
+	 * The device the solve is made on (client/util/device-id.ts). Create only: updates keep the
+	 * stored value. A malformed id is stored as null, never refused (server/util/device_scope.ts).
+	 */
+	@Field({ nullable: true })
+	device_id?: string;
+
 	@Field(() => Int)
 	smart_turn_count?: number;
 
@@ -273,4 +280,30 @@ export class DeletedRecords {
 
 	@Field(() => Float)
 	cursor: number;
+}
+
+/**
+ * Solves of this account made on other devices, which a Basic restore does not bring here
+ * (server/util/device_scope.ts). `next_move_at` is set while a move is not allowed yet.
+ */
+@ObjectType()
+export class OtherDeviceSolves {
+	@Field(() => Int)
+	count: number;
+
+	@Field(() => Date, { nullable: true })
+	next_move_at: Date | null;
+}
+
+/** Answer to moveSolvesToThisDevice. `ok` false: the interval has not passed, nothing moved. */
+@ObjectType()
+export class DeviceMoveResult {
+	@Field()
+	ok: boolean;
+
+	@Field(() => Int)
+	moved: number;
+
+	@Field(() => Date, { nullable: true })
+	next_move_at: Date | null;
 }

@@ -6601,7 +6601,7 @@
       "getting-started": {
         "title": "Memulai",
         "body": [
-          "Kamu bisa menggunakan ZKT Timer di browser atau lewat aplikasi iOS dan Android. Dengan akun, solve kamu dicadangkan ke server, jadi datamu tetap aman jika perangkat hilang. Melihat riwayat di setiap perangkat yang kamu masuki tersedia di Pro; tanpanya, solve tetap tersimpan di perangkat pembuatnya.",
+          "Kamu bisa menggunakan ZKT Timer di browser atau lewat aplikasi iOS dan Android. Dengan akun, solve kamu dicadangkan ke server; kalau perangkat hilang atau di-reset, solve kamu tetap ada dan bisa kamu pindahkan ke perangkat baru. Melihat riwayat sekaligus di setiap perangkat yang kamu masuki dan analisis smart cube tersedia di Pro.",
           "Kamu juga bisa mencobanya tanpa akun. Saat keluar akun, timer, solve, dan trainer tetap berfungsi; catatan waktu hanya tersimpan di perangkat tersebut. Jika kamu mendaftar nanti, aplikasi akan menawarkan untuk memindahkan solve tersebut ke akunmu.",
           "Di desktop, timer berada di tengah layar: tiga menu di atas (sesi, jenis puzzle, dan tipe timer), dengan scramble dan waktu di bawahnya. Pada tata letak default, daftar solve dan modul statistik berada di kolom samping, dan kamu bisa memindahkan modul ke mana pun kamu suka.",
           "Pengaturan dibagi menjadi delapan bagian: Timer, Input & Perangkat, Smart Cube, Scramble, Tampilan, Warna, Data, dan Bahasa. Jika tidak yakin di mana letak pengaturan yang dicari, gunakan kotak pencarian di dalam pengaturan."
@@ -7322,5 +7322,18 @@
     "card_calendar": "Kalender {{year}}",
     "card_no_room": "Tidak ada ruang lagi di gambar untuk: {{list}}. Matikan bagian lain agar muat.",
     "card_full": "Gambar sudah penuh. Matikan satu bagian untuk menambahkan yang lain."
+  },
+  "other_devices": {
+    "title": "Solve kamu aman",
+    "text_other": "Masih ada {{count}} solve kamu di perangkat lain. Dengan Pro kamu bisa melihat semuanya di setiap perangkat, atau kamu bisa memindahkan semuanya ke perangkat ini.",
+    "see_everywhere": "Lihat di mana saja (Pro)",
+    "move_here": "Pindahkan ke sini",
+    "next_move": "Kamu bisa memindahkan lagi pada {{date}}.",
+    "confirm_text": "Solve dari perangkatmu yang lain akan pindah ke perangkat ini. Kamu bisa melakukannya sekali tiap 30 hari.",
+    "confirm_move": "Pindahkan",
+    "cancel": "Batal",
+    "done_title": "Solve kamu sudah di sini",
+    "done_text": "Solve dari perangkatmu yang lain sekarang ada di perangkat ini.",
+    "move_failed": "Gagal memindahkan. Cek koneksimu lalu coba lagi."
   }
 }

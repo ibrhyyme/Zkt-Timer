@@ -1,7 +1,14 @@
 import { Arg, Authorized, Ctx, Mutation, Query, Resolver, Int, Float } from 'type-graphql';
 import { GraphQLContext } from '../@types/interfaces/server.interface';
 import { Role } from '../middlewares/auth';
-import { DeletedRecords, Solve, SolveInput, SolveReplayData } from '../schemas/Solve.schema';
+import {
+	DeletedRecords,
+	DeviceMoveResult,
+	OtherDeviceSolves,
+	Solve,
+	SolveInput,
+	SolveReplayData,
+} from '../schemas/Solve.schema';
 import { bulkCreateSolves, createSolve, updateSolve } from '../models/solve';
 import { getSolveSteps, bucketHasMethodSteps } from '../util/solve/solve_method';
 import { createSolveMethodSteps, replaceSolveMethodSteps } from '../models/solve_method_step';
@@ -25,6 +32,13 @@ import { SYNC_SOLVE_SCALARS } from '../util/solve/sync_select';
 import { isValidGyroPayload } from '../../shared/smart_cube/gyro_codec';
 import { checkRateLimit } from '../services/rate_limit';
 import { extractIp } from '../util/request';
+import {
+	cleanDeviceId,
+	DEVICE_MOVE_INTERVAL_DAYS,
+	deviceScopeWhere,
+	nextDeviceMoveAt,
+	restoreIsDeviceScoped,
+} from '../util/device_scope';
 
 function getSolvesByUserId(context: GraphQLContext, userId: string) {
 	const { prisma } = context;
@@ -145,14 +159,20 @@ export class SolveResolver {
 	// (see client init.ts recoverBasicDataFromServer). `solves` stays Pro-gated so
 	// the live cross-device sync experience remains a Pro feature; this is the narrow
 	// recovery door only.
+	//
+	// For Basic it is also scoped to the device asking (server/util/device_scope.ts): that
+	// device's solves plus every untagged one. Signing out and in again used to hand a Basic
+	// account the history of all its devices, which is what Pro sells.
 	@Authorized([Role.LOGGED_IN])
 	@Query(() => [Solve])
 	async recoverMySolves(
 		@Ctx() context: GraphQLContext,
 		@Arg('take', () => Int, { nullable: true }) take?: number,
-		@Arg('skip', () => Int, { nullable: true }) skip?: number
+		@Arg('skip', () => Int, { nullable: true }) skip?: number,
+		@Arg('deviceId', { nullable: true }) deviceId?: string
 	) {
 		const { prisma } = context;
+		const scoped = restoreIsDeviceScoped(isProEnabled(), isPro(context.user));
 
 		// The step breakdown IS the smart cube analysis, which is sold as Pro. This door is
 		// open to every logged-in user, so without this a Basic account (one whose Pro
@@ -165,6 +185,7 @@ export class SolveResolver {
 		return prisma.solve.findMany({
 			where: {
 				user_id: context.user.id,
+				...(scoped ? deviceScopeWhere(cleanDeviceId(deviceId)) : {}),
 			},
 			select: {
 				// Shared by the three sync reads (server/util/solve/sync_select.ts)
@@ -305,6 +326,85 @@ export class SolveResolver {
 		return listDeletedSince(context.prisma, context.user.id, since ?? null);
 	}
 
+	/**
+	 * How many of the caller's solves were made on other devices, i.e. are not brought to this
+	 * one by a Basic restore. Untagged solves are not counted: every device already has them.
+	 * A count only, no content, so it is open to every signed-in user like mySolveIds.
+	 */
+	@Authorized([Role.LOGGED_IN])
+	@Query(() => OtherDeviceSolves)
+	async otherDeviceSolves(
+		@Ctx() context: GraphQLContext,
+		@Arg('deviceId') deviceId: string
+	): Promise<OtherDeviceSolves> {
+		const { prisma, user } = context;
+		const id = cleanDeviceId(deviceId);
+		const [count, account] = await Promise.all([
+			prisma.solve.count({
+				where: {
+					user_id: user.id,
+					AND: [{ device_id: { not: null } }, ...(id ? [{ device_id: { not: id } }] : [])],
+				},
+			}),
+			prisma.userAccount.findUnique({ where: { id: user.id }, select: { last_device_move_at: true } }),
+		]);
+		return { count, next_move_at: nextDeviceMoveAt(account?.last_device_move_at) };
+	}
+
+	/**
+	 * "Buraya taşı": the solves the caller made on other devices are tagged with this device, so
+	 * a Basic restore here brings them. Moved, not copied, and nothing is deleted: the other
+	 * device keeps what it holds locally, and untagged solves stay untagged (visible everywhere).
+	 *
+	 * Once per DEVICE_MOVE_INTERVAL_DAYS: moving back and forth would be manual sync, which is Pro.
+	 * The interval is claimed with a conditional update in the same transaction as the move, so
+	 * two requests at once cannot both pass.
+	 */
+	@Authorized([Role.LOGGED_IN])
+	@Mutation(() => DeviceMoveResult)
+	async moveSolvesToThisDevice(
+		@Ctx() context: GraphQLContext,
+		@Arg('deviceId') deviceId: string
+	): Promise<DeviceMoveResult> {
+		const { prisma, user } = context;
+		const id = cleanDeviceId(deviceId);
+		// Moving onto no device would untag the solves and show them everywhere.
+		if (!id) {
+			throw new GraphQLError(ErrorCode.BAD_INPUT, 'Invalid device id');
+		}
+
+		const elsewhere = {
+			user_id: user.id,
+			AND: [{ device_id: { not: null } }, { device_id: { not: id } }],
+		};
+		const now = new Date();
+		const cutoff = new Date(now.getTime() - DEVICE_MOVE_INTERVAL_DAYS * 24 * 60 * 60 * 1000);
+
+		const moved = await prisma.$transaction(async (tx) => {
+			// Nothing to move does not use up the interval.
+			if (!(await tx.solve.count({ where: elsewhere }))) return 0;
+			const claimed = await tx.userAccount.updateMany({
+				where: {
+					id: user.id,
+					OR: [{ last_device_move_at: null }, { last_device_move_at: { lte: cutoff } }],
+				},
+				data: { last_device_move_at: now },
+			});
+			if (!claimed.count) return null;
+			return (await tx.solve.updateMany({ where: elsewhere, data: { device_id: id } })).count;
+		});
+
+		if (moved === null) {
+			const account = await prisma.userAccount.findUnique({
+				where: { id: user.id },
+				select: { last_device_move_at: true },
+			});
+			return { ok: false, moved: 0, next_move_at: nextDeviceMoveAt(account?.last_device_move_at, now) };
+		}
+		logger.info('Moved solves to one device', { userId: user.id, moved });
+		return { ok: true, moved, next_move_at: moved ? nextDeviceMoveAt(now, now) : null };
+	}
+
 	// Content fingerprints of the caller's own solves, used by the importer to skip
 	// rows that are already stored. Import gives every parsed row a fresh id, so an
 	// id-based check (mySolveIds above) cannot recognise a re-imported backup — that
@@ -330,6 +430,8 @@ export class SolveResolver {
 		const { user } = context;
 
 		assertValidSolveTimes(input);
+		// Corrected, never refused: a bad tag only leaves the solve visible on every device.
+		input.device_id = cleanDeviceId(input.device_id);
 
 		// Deleted on some device: a device that has not caught up is putting it back.
 		if (input.id && (await isTombstoned(context.prisma, user.id, 'solve', input.id))) {
@@ -604,8 +706,11 @@ export class SolveResolver {
 		// the right puzzle (server/util/solve_links.ts). One more query, not one per row.
 		await resolveOwnedLinks(context.prisma, user.id, accepted, 'bulkCreateSolves');
 
-		// Same rule as createSolve for the gyro fields.
-		for (const s of accepted) gateGyroFields(s, user);
+		// Same rules as createSolve for the gyro fields and the device tag.
+		for (const s of accepted) {
+			gateGyroFields(s, user);
+			s.device_id = cleanDeviceId(s.device_id);
+		}
 
 		// Use existing model function
 		await bulkCreateSolves(user, accepted);

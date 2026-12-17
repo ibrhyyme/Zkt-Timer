@@ -6,7 +6,7 @@ import { applyMiddleware, createStore, Store } from 'redux';
 import type { Request } from 'express';
 import { Provider } from 'react-redux';
 import { StaticRouter, Switch } from 'react-router-dom';
-import { minify } from 'html-minifier';
+import { minifyPage } from './util/minify_page';
 import { PageContext, routes, SsrMeta } from '../client/components/layout/Routes';
 import htmlTemplate, { HtmlPagePayload } from './html_template';
 import reducers from '../client/reducers/reducers';
@@ -148,13 +148,8 @@ function createComponents(req, store, route?: PageContext) {
 	const helmet = Helmet.renderStatic();
 	const preloaded = store.getState();
 
-	// Get html and minify it.
-	// minifyCSS stays OFF on purpose: it rewrites inline `style` attributes too
-	// (`rect(0, 0, 0, 0)` -> `rect(0,0,0,0)`), which no longer matches what React
-	// renders on the client. Every SSR'd component with an inline style then fails
-	// hydration with a "Prop `style` did not match" warning and gets re-rendered.
-	const fullHtml = renderFullPage(markup, helmet, preloaded, req.url.split('?')[0], lng);
-	return minify(fullHtml, { collapseWhitespace: true, minifyJS: true, minifyCSS: false });
+	// The page shell is minified, React's markup goes in untouched (see minify_page.ts).
+	return minifyPage((appMarkup) => renderFullPage(appMarkup, helmet, preloaded, req.url.split('?')[0], lng), markup);
 }
 
 function appUseRouteForPage(routePath, route: PageContext) {

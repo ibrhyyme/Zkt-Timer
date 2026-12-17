@@ -6601,7 +6601,7 @@
       "getting-started": {
         "title": "Bắt đầu",
         "body": [
-          "Bạn có thể dùng ZKT Timer trên trình duyệt hoặc qua app iOS và Android. Khi có tài khoản, các lượt giải được sao lưu lên máy chủ nên dữ liệu không bị mất khi đổi máy. Tính năng xem lại lịch sử trên mọi thiết bị bạn đăng nhập có trong gói Pro; nếu không có, các lượt giải chỉ lưu trên thiết bị đã giải.",
+          "Bạn có thể dùng ZKT Timer trên trình duyệt hoặc qua app iOS và Android. Khi có tài khoản, các lượt giải được sao lưu lên máy chủ; nếu mất hoặc đặt lại thiết bị, các lượt giải vẫn còn và bạn có thể chuyển chúng sang thiết bị mới. Xem lịch sử cùng lúc trên mọi thiết bị bạn đăng nhập và tính năng phân tích Rubik thông minh có trong gói Pro.",
           "Bạn cũng có thể trải nghiệm mà không cần tài khoản. Khi chưa đăng nhập, timer, các lượt giải và trình luyện tập vẫn hoạt động bình thường; thời gian chỉ lưu trên thiết bị đó. Nếu đăng ký tài khoản sau, ứng dụng sẽ gợi ý chuyển các lượt giải đó vào tài khoản của bạn.",
           "Trên máy tính, timer nằm ở giữa màn hình: ba menu ở trên cùng (phiên, loại Rubik và kiểu timer), bên dưới là scramble và thời gian. Ở bố cục mặc định, danh sách lượt giải và các khối thống kê nằm ở hai cột bên cạnh, bạn có thể chuyển vị trí các khối tùy ý.",
           "Cài đặt được chia thành tám mục: Timer, Đầu vào & Thiết bị, Smart Cube, Scramble, Giao diện, Màu sắc, Dữ liệu và Ngôn ngữ. Nếu không rõ cài đặt cần tìm nằm ở mục nào, hãy dùng ô tìm kiếm trong cài đặt."
@@ -7322,5 +7322,18 @@
     "card_calendar": "Lịch {{year}}",
     "card_no_room": "Ảnh không còn chỗ cho: {{list}}. Tắt phần khác để thêm vào.",
     "card_full": "Ảnh đã đầy. Tắt một mục để thêm mục khác."
+  },
+  "other_devices": {
+    "title": "Các lượt giải của bạn vẫn an toàn",
+    "text_other": "Bạn còn {{count}} lượt giải trên các thiết bị khác. Với Pro, bạn xem được tất cả trên mọi thiết bị, hoặc bạn có thể chuyển tất cả sang thiết bị này.",
+    "see_everywhere": "Xem ở mọi nơi (Pro)",
+    "move_here": "Chuyển về đây",
+    "next_move": "Bạn có thể chuyển lần nữa vào {{date}}.",
+    "confirm_text": "Các lượt giải trên thiết bị khác của bạn sẽ chuyển sang thiết bị này. Bạn có thể làm việc này 30 ngày một lần.",
+    "confirm_move": "Chuyển",
+    "cancel": "Hủy",
+    "done_title": "Các lượt giải đã ở đây",
+    "done_text": "Các lượt giải từ thiết bị khác của bạn đã chuyển sang thiết bị này.",
+    "move_failed": "Chuyển chưa thành công. Hãy kiểm tra kết nối rồi thử lại."
   }
 }

@@ -6641,7 +6641,7 @@
       "getting-started": {
         "title": "Primeros pasos",
         "body": [
-          "Puedes usar ZKT Timer desde el navegador o con las apps de iOS y Android. Con una cuenta tus resuelves se respaldan en el servidor, así que tus datos sobreviven a la pérdida del dispositivo. Ver ese historial en cada dispositivo donde inicies sesión viene con Pro; sin Pro, tus resuelves se quedan en el dispositivo que los hizo.",
+          "Puedes usar ZKT Timer desde el navegador o con las apps de iOS y Android. Con una cuenta tus resoluciones se respaldan en el servidor; si pierdes o reinicias un dispositivo, siguen ahí y puedes pasarlas al nuevo. Tener tu historial a la vez en cada dispositivo donde inicias sesión y el análisis de cubo inteligente vienen con Pro.",
           "También puedes probarlo sin cuenta. Sin sesión iniciada funcionan el cronómetro, tus resuelves y el entrenador; los tiempos se quedan solo en ese dispositivo. Si te registras más tarde, la aplicación te ofrece pasar esos resuelves a tu cuenta.",
           "En el ordenador el cronómetro queda en el centro de la pantalla: arriba hay tres menús (sesión, tipo de cubo y tipo de cronómetro) y debajo el scramble y el tiempo. En la disposición por defecto, tu lista de resuelves y los módulos de estadísticas están en las columnas de los lados, y puedes mover los módulos donde quieras.",
           "Los ajustes se reparten en ocho secciones: Timer, Entrada y dispositivos, Cubo inteligente, Mezcla, Apariencia, Colores, Datos e Idioma. Si no sabes en qué sección está el ajuste que buscas, usa el buscador dentro de los ajustes."
@@ -7365,5 +7365,20 @@
     "card_calendar": "Calendario {{year}}",
     "card_no_room": "No queda espacio en la imagen para: {{list}}. Desactiva otra sección para que quepa.",
     "card_full": "La imagen está llena. Desactiva una sección para añadir otra."
+  },
+  "other_devices": {
+    "title": "Tus resoluciones están a salvo",
+    "text_one": "Tienes {{count}} resolución más en tus otros dispositivos. Con Pro la ves en todos tus dispositivos, o puedes traerla a este.",
+    "text_many": "Tienes {{count}} resoluciones más en tus otros dispositivos. Con Pro las ves todas en cada dispositivo, o puedes traerlas todas a este.",
+    "text_other": "Tienes {{count}} resoluciones más en tus otros dispositivos. Con Pro las ves todas en cada dispositivo, o puedes traerlas todas a este.",
+    "see_everywhere": "Verlas en todas partes (Pro)",
+    "move_here": "Traer aquí",
+    "next_move": "Podrás volver a traerlas el {{date}}.",
+    "confirm_text": "Las resoluciones de tus otros dispositivos pasarán a este. Puedes hacerlo una vez cada 30 días.",
+    "confirm_move": "Traer",
+    "cancel": "Cancelar",
+    "done_title": "Tus resoluciones están aquí",
+    "done_text": "Las resoluciones de tus otros dispositivos ya están en este.",
+    "move_failed": "No se pudieron traer. Revisa tu conexión e inténtalo de nuevo."
   }
 }

@@ -23,6 +23,7 @@ import PresetBackground from './timer_background/presets/PresetBackground';
 import FeatureTip from './feature_tip/FeatureTip';
 import WelcomeCard from './welcome_card/WelcomeCard';
 import LanguageSwitchCard from './language_switch_card/LanguageSwitchCard';
+import OtherDevicesCard from './other_devices_card/OtherDevicesCard';
 import FirstRunLabels from './first_run/FirstRunLabels';
 import { isPresetBackgroundId } from './timer_background/presets/preset_shaders';
 import { resolveTimerBackground } from '../../../shared/timer_background';
@@ -454,6 +455,12 @@ export default function Timer(props: TimerProps) {
 						    (shared/language_switch.ts): same spot, never with the cards above. */}
 						{!props.inModal && (
 							<LanguageSwitchCard blocked={!!context.timeStartedAt || !!context.inInspection || isStreamer} />
+						)}
+						{/* A Basic device that started from nothing: what stayed on the other devices,
+						    with Pro or a move (server/util/device_scope.ts). Same spot, never with the
+						    cards above. */}
+						{!props.inModal && (
+							<OtherDevicesCard blocked={!!context.timeStartedAt || !!context.inInspection || isStreamer} />
 						)}
 						{/* Names the two edge menus to a newcomer, one at a time (lib/first_run). */}
 						{mobileMode && !props.inModal && !props.onSolve && (

@@ -52,6 +52,8 @@ import { fetchSiteConfig } from '../../util/hooks/useSiteConfig';
 import { backfillLocalStepRows } from '../../db/solves/local-analysis';
 import { refreshCubes } from '../../lib/cubes/sync';
 import { migrateCubeLink } from '../../db/solves/migrate_cube_link';
+import { getDeviceId, initDeviceId } from '../../util/device-id';
+import { markOtherDevicesCheck } from '../timer/other_devices_card/other_devices';
 
 // Every boot fetcher below already falls back to local data when its request
 // FAILS. What none of them survive is a request that never settles at all: a
@@ -181,6 +183,9 @@ export async function initAppData(me: UserAccount, dispatch: Dispatch<any>, call
 
 	const canSyncUser = !isProEnabled() || isPro(me);
 
+	// Before anything can be saved or restored: every solve is tagged with it.
+	await initDeviceId();
+
 	await initOfflineData(me, async (passed) => {
 		// Basic → Pro migration: upload local data to server.
 		// Data loss prevention: don't delete flag before migration SUCCESS,
@@ -306,6 +311,9 @@ export async function initAppData(me: UserAccount, dispatch: Dispatch<any>, call
 				const marker = getLocalStorage(BASIC_RECOVERY_KEY);
 
 				if (localEmpty || marker === BASIC_RECOVERY_IN_PROGRESS) {
+					// A device starting from nothing: once restored, the timer tells the user
+					// about solves made on their other devices (OtherDevicesCard).
+					markOtherDevicesCheck();
 					await recoverBasicDataFromServer();
 				} else if (!marker) {
 					// Healthy existing account with local data and no marker: nothing to
@@ -1042,14 +1050,16 @@ export async function initAllSolves() {
 }
 
 /**
- * Basic-tier recovery: repopulate local from the server when local is empty.
+ * Basic-tier recovery: repopulate local from the server when local is empty, and after the
+ * user moved their other devices' solves here (OtherDevicesCard).
  * Basic users write to the server (canWriteSync) but the READ path is Pro-gated, so
  * a wiped local IndexedDB shows nothing even though the data is safe server-side.
  * Sessions use the [LOGGED_IN] `sessions` query; solves use the [LOGGED_IN]
  * `recoverMySolves` query (`solves` stays Pro-gated for the live cross-device
- * feature). Only ever invoked when local has 0 solves, so no overwrite/duplication.
+ * feature). Scoped to this device for Basic (server/util/device_scope.ts): its own solves
+ * plus the untagged ones. Re-running is safe: appendSolvesToDb skips ids already present.
  */
-async function recoverBasicDataFromServer() {
+export async function recoverBasicDataFromServer(): Promise<void> {
 	try {
 		await getAllSessions();
 	} catch (e) {
@@ -1059,8 +1069,8 @@ async function recoverBasicDataFromServer() {
 	const query = gql`
 		${MICRO_SOLVE_FRAGMENT}
 
-		query Query($take: Int, $skip: Int) {
-			recoverMySolves(take: $take, skip: $skip) {
+		query Query($take: Int, $skip: Int, $deviceId: String) {
+			recoverMySolves(take: $take, skip: $skip, deviceId: $deviceId) {
 				...MicroSolveFragment
 			}
 		}
@@ -1076,7 +1086,11 @@ async function recoverBasicDataFromServer() {
 	try {
 		for (let page = 0; page < MAX_SOLVE_PAGES; page++) {
 			const res = await withBootTimeout(
-				gqlQuery<{ recoverMySolves: Solve[] }>(query, { take: SOLVE_PAGE_SIZE, skip: page * SOLVE_PAGE_SIZE }),
+				gqlQuery<{ recoverMySolves: Solve[] }>(query, {
+					take: SOLVE_PAGE_SIZE,
+					skip: page * SOLVE_PAGE_SIZE,
+					deviceId: getDeviceId(),
+				}),
 				'basic_recovery',
 				BOOT_BULK_TIMEOUT_MS
 			);

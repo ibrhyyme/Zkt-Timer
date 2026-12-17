@@ -6618,7 +6618,7 @@
       "getting-started": {
         "title": "Başlarken",
         "body": [
-          "ZKT Timer'ı tarayıcıdan, iOS ya da Android uygulamasından kullanabilirsin. Hesap açtığında çözümlerin sunucuya yedeklenir, cihazın kaybolsa da verin durur. Geçmişini girdiğin her cihazda görmek Pro üyelikle gelir. Pro olmadan çözümlerin onları yaptığın cihazda kalır.",
+          "ZKT Timer'ı tarayıcıdan, iOS ya da Android uygulamasından kullanabilirsin. Hesap açtığında çözümlerin sunucuya yedeklenir; cihazın kaybolsa ya da sıfırlansa da çözümlerin durur ve onları yeni cihazına taşıyabilirsin. Geçmişinin girdiğin her cihazda aynı anda görünmesi ve smart küp analizi Pro üyelikle gelir.",
           "Hesap açmadan da deneyebilirsin. Kayıtsızken timer, çözümlerin ve trainer çalışır, süreler sadece o cihazda durur. Sonradan hesap açarsan uygulama bu çözümleri hesabına taşımayı önerir.",
           "Masaüstünde timer ekranın ortasında durur: üstte üç menü (oturum, küp tipi ve timer tipi), altında karıştırma ve süre. Varsayılan düzende çözüm listen ve istatistik modülleri iki yandaki sütunlardadır, modülleri istediğin yere taşıyabilirsin.",
           "Ayarlar sekiz bölüme ayrılır: Timer, Girdi ve Cihazlar, Smart Küp, Karıştırma, Görünüm, Renkler, Veri ve Dil. Aradığın ayarın hangi bölümde olduğunu bilmiyorsan ayarların içindeki arama kutusunu kullan."
@@ -7341,5 +7341,19 @@
     "card_calendar": "{{year}} takvimi",
     "card_no_room": "Görselde yer kalmadı: {{list}}. Sığması için başka bir bölümü kapat.",
     "card_full": "Görsel doldu. Başka bir bölüm eklemek için açık olanlardan birini kapat."
+  },
+  "other_devices": {
+    "title": "Çözümlerin güvende",
+    "text_one": "Diğer cihazlarında {{count}} çözümün daha var. Pro ile onu her cihazında görürsün ya da bu cihaza taşıyabilirsin.",
+    "text_other": "Diğer cihazlarında {{count}} çözümün daha var. Pro ile hepsini her cihazında görürsün ya da hepsini bu cihaza taşıyabilirsin.",
+    "see_everywhere": "Hepsini her yerde gör (Pro)",
+    "move_here": "Buraya taşı",
+    "next_move": "Bir sonraki taşıma {{date}} tarihinde açılır.",
+    "confirm_text": "Diğer cihazlarındaki çözümler bu cihaza geçer. Taşımayı 30 günde bir yapabilirsin.",
+    "confirm_move": "Taşı",
+    "cancel": "Vazgeç",
+    "done_title": "Çözümlerin burada",
+    "done_text": "Diğer cihazlarındaki çözümler bu cihaza taşındı.",
+    "move_failed": "Taşıma olmadı. Bağlantını kontrol edip tekrar dene."
   }
 }

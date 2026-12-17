@@ -2,6 +2,7 @@ import { gql } from '@apollo/client';
 import { SessionInput, SolveInput } from '../../../../../@types/generated/graphql';
 import { gqlMutate, gqlQuery } from '../../../../api';
 import { invalidSolveTimeFields } from '../../../../../../shared/solve';
+import { getDeviceId } from '../../../../../util/device-id';
 
 /**
  * Content fingerprints of everything already stored server-side, so the importer
@@ -180,7 +181,11 @@ export async function importSolvesInChunks(
 		console.log(`[Solves] Processing chunk ${i + 1}/${totalChunks} (items ${startIdx + 1}-${endIdx})`);
 
 		try {
-			const response = await gqlMutate(query, { solves: chunk });
+			// Imported, migrated and transferred solves belong to the device that uploads them
+			// (server/util/device_scope.ts). A row the server already has keeps its tag
+			// (skipDuplicates).
+			const deviceId = getDeviceId();
+			const response = await gqlMutate(query, { solves: chunk.map((s) => ({ ...s, device_id: deviceId })) });
 			console.log(`[Solves] Chunk ${i + 1} response:`, response);
 			result.successCount++;
 

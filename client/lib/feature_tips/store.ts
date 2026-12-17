@@ -25,6 +25,8 @@ let announcementShown = false;
 let welcomeCardShown = false;
 // The card that tells a visitor their language was switched (LanguageSwitchCard), same spot.
 let languageSwitchCardShown = false;
+// The other-devices card (timer/other_devices_card) took this app open.
+let otherDevicesCardShown = false;
 
 export function readFeatureTipState(): FeatureTipState {
 	try {
@@ -87,4 +89,12 @@ export function noteLanguageSwitchCardShown() {
 
 export function languageSwitchCardShownThisLoad(): boolean {
 	return languageSwitchCardShown;
+}
+
+export function noteOtherDevicesCardShown() {
+	otherDevicesCardShown = true;
+}
+
+export function otherDevicesCardShownThisLoad(): boolean {
+	return otherDevicesCardShown;
 }

@@ -40,3 +40,41 @@ describe.each(Object.entries(refusals))('%s', (_name, open) => {
 		expect(await new Promise((r) => adapter.getDatabaseList(r))).toEqual([]);
 	});
 });
+
+/** The database opens, then every read fails: iOS WebKit losing its IndexedDB connection. */
+describe('a read that fails on an open database', () => {
+	beforeEach(() => {
+		const failing = () => {
+			const request: any = {error: new Error('Connection to Indexed Database server lost')};
+			setTimeout(() => request.onerror({target: request, preventDefault() {}}), 0);
+			return request;
+		};
+		const index = {get: failing, openCursor: failing};
+		const db = {close() {}, transaction: () => ({objectStore: () => ({index: () => index})})};
+		(global as any).indexedDB = {
+			open: () => {
+				const request: any = {result: db};
+				setTimeout(() => request.onsuccess({target: request}), 0);
+				return request;
+			},
+		};
+		(global as any).IDBKeyRange = {only: (v: unknown) => v};
+	});
+
+	afterEach(() => {
+		delete (global as any).IDBKeyRange;
+	});
+
+	it('loadDatabase reports it instead of loading an empty database', async () => {
+		const db = new Loki('t.db', {adapter: new SafeLokiAdapter(), autosave: false} as any);
+		const err = await new Promise((resolve) => db.loadDatabase(undefined, resolve));
+		expect(err).toBeInstanceOf(StorageRefusedError);
+	});
+
+	it('getDatabaseList answers an empty list (the stock one read null.length)', async () => {
+		const adapter = new SafeLokiAdapter();
+		expect(await new Promise((r) => adapter.getDatabaseList(r))).toEqual([]);
+		// Again with the catalog already open.
+		expect(await new Promise((r) => adapter.getDatabaseList(r))).toEqual([]);
+	});
+});

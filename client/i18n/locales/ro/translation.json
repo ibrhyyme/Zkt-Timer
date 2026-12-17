@@ -6679,7 +6679,7 @@
       "getting-started": {
         "title": "Ghid introductiv",
         "body": [
-          "Poți folosi ZKT Timer în browser sau prin aplicațiile iOS și Android. Cu un cont, rezolvările tale sunt salvate pe server, așa că nu pierzi nimic dacă schimbi dispozitivul. Sincronizarea istoricului pe toate dispozitivele pe care te conectezi necesită Pro; altfel, rezolvările rămân pe dispozitivul pe care au fost făcute.",
+          "Poți folosi ZKT Timer în browser sau prin aplicațiile iOS și Android. Cu un cont, rezolvările tale sunt salvate pe server; dacă pierzi sau resetezi un dispozitiv, ele rămân acolo și le poți muta pe noul dispozitiv. Istoricul vizibil în același timp pe toate dispozitivele pe care te conectezi și analiza smart cube vin cu Pro.",
           "Poți încerca aplicația și fără cont. Neconectat, timerul, rezolvările și trainerul funcționează normal; timpii rămân doar pe acel dispozitiv. Dacă îți faci cont mai târziu, aplicația te întreabă dacă vrei să transferi acele rezolvări în cont.",
           "Pe desktop, timerul se află în centrul ecranului: trei meniuri sus (sesiune, tip de puzzle și tip de timer), cu amestecarea și timpul dedesubt. În aspectul standard, lista de rezolvări și modulele de statistici sunt în coloanele laterale, iar tu poți muta modulele unde vrei.",
           "Setările sunt împărțite în opt secțiuni: Timer, Control și dispozitive, Smart cube, Scramble, Aspect, Culori, Date și Limbă. Dacă nu găsești o setare, folosește căsuța de căutare din ecranul de setări."
@@ -7404,5 +7404,20 @@
     "card_calendar": "Calendar {{year}}",
     "card_no_room": "Nu mai e loc în imagine pentru: {{list}}. Dezactivează altă secțiune ca să încapă.",
     "card_full": "Imaginea este plină. Dezactivează o secțiune ca să adaugi alta."
+  },
+  "other_devices": {
+    "title": "Rezolvările tale sunt în siguranță",
+    "text_one": "Mai ai {{count}} rezolvare pe celelalte dispozitive. Cu Pro o vezi pe fiecare dispozitiv sau o poți muta pe acesta.",
+    "text_few": "Mai ai {{count}} rezolvări pe celelalte dispozitive. Cu Pro le vezi pe toate pe fiecare dispozitiv sau le poți muta pe toate pe acesta.",
+    "text_other": "Mai ai {{count}} de rezolvări pe celelalte dispozitive. Cu Pro le vezi pe toate pe fiecare dispozitiv sau le poți muta pe toate pe acesta.",
+    "see_everywhere": "Vezi-le peste tot (Pro)",
+    "move_here": "Mută aici",
+    "next_move": "Următoarea mutare va fi posibilă pe {{date}}.",
+    "confirm_text": "Rezolvările de pe celelalte dispozitive trec pe acesta. Poți face asta o dată la 30 de zile.",
+    "confirm_move": "Mută",
+    "cancel": "Anulează",
+    "done_title": "Rezolvările tale sunt aici",
+    "done_text": "Rezolvările de pe celelalte dispozitive sunt acum pe acesta.",
+    "move_failed": "Mutarea nu a reușit. Verifică conexiunea și încearcă din nou."
   }
 }

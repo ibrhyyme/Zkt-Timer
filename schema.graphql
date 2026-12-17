@@ -266,11 +266,12 @@ type Query {
   badgeTypes: [BadgeType]
   userSearch(pageArgs: PaginationArgsInput): PaginatedUserAccounts
   solves(skip: Int, take: Int): [Solve]
-  recoverMySolves(skip: Int, take: Int): [Solve]
+  recoverMySolves(deviceId: String, skip: Int, take: Int): [Solve]
   solvesByIds(ids: [String]): [Solve]
   solveReplayData(shareCode: String, id: String): SolveReplayData
   mySolveIds: [String]
   myDeletedRecords(since: Float): DeletedRecords
+  otherDeviceSolves(deviceId: String): OtherDeviceSolves
   mySolveFingerprints: [String]
   sessions: [Session]
   mySessionIds: [String]
@@ -408,7 +409,7 @@ type Mutation {
   updateUserPassword(old_password: String!, new_password: String!): PublicUserAccount
   setUserPassword(new_password: String!): PublicUserAccount
   deleteUserAccount: PublicUserAccount
-  logOut: PublicUserAccount!
+  logOut: PublicUserAccount
   authenticateUser(email: String!, password: String!, remember: Boolean): PublicUserAccount!
   uploadProfileHeader(file: Upload): Image!
   uploadProfilePicture(file: Upload): Image!
@@ -435,6 +436,7 @@ type Mutation {
   verifyEmailCode(email: String!, code: String!, language: String): PublicUserAccount
   confirmEmailChange(code: String!): PublicUserAccount
   voteReconstruction(vote: Int, id: String): Boolean
+  moveSolvesToThisDevice(deviceId: String): DeviceMoveResult
   createSolve(input: SolveInput): Solve
   deleteAllSolvesInSession(sessionId: String): Void
   deleteSolves(ids: [String]): Boolean
@@ -685,6 +687,17 @@ type DeletedRecords {
   solve_ids: [String]
   session_ids: [String]
   cursor: Float
+}
+
+type OtherDeviceSolves {
+  count: Int
+  next_move_at: DateTime
+}
+
+type DeviceMoveResult {
+  ok: Boolean
+  moved: Int
+  next_move_at: DateTime
 }
 
 type Profile {
@@ -3477,6 +3490,7 @@ input SolveInput {
   training_session_id: String
   smart_device_id: String
   cube_id: String
+  device_id: String
   smart_turn_count: Int
   smart_turns: String
   smart_rotations: String
