@@ -778,3 +778,26 @@ describe('My Cubes registration', () => {
 		expect(mockEnsureSmartCube).toHaveBeenCalledTimes(1);
 	});
 });
+
+describe('the battery poll on a link that just dropped', () => {
+	it('keeps a refused request out of the window', async () => {
+		// MoYu32's updateBattery is a GATT write; Chrome refuses it once the link is gone and the
+		// rejection reached the window (crash group 2026-12-17, "GATT Server is disconnected").
+		const unhandled: unknown[] = [];
+		const onUnhandled = (reason: unknown) => unhandled.push(reason);
+		process.on('unhandledRejection', onUnhandled);
+		try {
+			const manager = getSmartCubeManager();
+			await manager.connect();
+			(currentCube() as any).updateBattery = jest.fn(async () => {
+				throw new Error('GATT Server is disconnected.');
+			});
+			(manager as any).pollBattery();
+			await new Promise((resolve) => jest.requireActual('timers').setImmediate(resolve));
+			expect((currentCube() as any).updateBattery).toHaveBeenCalled();
+			expect(unhandled).toEqual([]);
+		} finally {
+			process.off('unhandledRejection', onUnhandled);
+		}
+	});
+});

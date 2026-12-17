@@ -1,1 +1,1 @@
-Nouvel écran de démarrage : fond bleu marine, le même logo et plus de scintillement à l'ouverture. Les changements de page sont plus fluides, et la page de profil s'affiche d'un seul coup.
+Le chrono Apple Watch est de retour. Si ZKT Timer a disparu de votre montre après la dernière mise à jour, cette version le rétablit. S'il n'apparaît pas tout seul, installez-le depuis l'app Watch de votre iPhone. Les smart cubes se rétablissent aussi mieux après une coupure de connexion.

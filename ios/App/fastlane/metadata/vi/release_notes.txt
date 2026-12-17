@@ -1,1 +1,1 @@
-Màn hình khởi động mới: nền xanh navy, vẫn là logo cũ và không còn nháy khi mở app. Chuyển trang mượt hơn, và trang hồ sơ giờ hiện ra trọn vẹn ngay một lần.
+Bộ hẹn giờ trên Apple Watch đã trở lại. Nếu ZKT Timer biến mất khỏi đồng hồ sau bản cập nhật trước, phiên bản này sẽ mang nó trở lại. Nếu ứng dụng không tự xuất hiện, hãy cài đặt từ ứng dụng Watch trên iPhone. Khối Rubik thông minh cũng phục hồi tốt hơn khi mất kết nối.

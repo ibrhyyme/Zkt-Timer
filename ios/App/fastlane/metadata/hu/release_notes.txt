@@ -1,1 +1,1 @@
-Új nyitóképernyő: sötétkék háttér, ugyanaz a logó, és megnyitáskor nincs többé villogás. Simábbak az oldalváltások, a profiloldal pedig most egyben töltődik be.
+Visszatért az Apple Watch időmérő. Ha a ZKT Timer eltűnt az órádról a legutóbbi frissítés után, ez a verzió visszahozza. Ha nem jelenik meg magától, telepítsd az iPhone Watch appjából. Az okoskockák is jobban helyreállnak, ha megszakad a kapcsolat.

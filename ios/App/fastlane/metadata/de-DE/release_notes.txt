@@ -1,1 +1,1 @@
-Neuer Startbildschirm: dunkelblauer Hintergrund, dasselbe Logo und kein Flackern mehr beim Öffnen. Seitenwechsel laufen flüssiger, und die Profilseite lädt jetzt in einem Rutsch.
+Der Apple-Watch-Timer ist zurück. Falls ZKT Timer nach dem letzten Update von deiner Uhr verschwunden ist, bringt diese Version ihn zurück. Erscheint er nicht von selbst, installiere ihn über die Watch-App auf deinem iPhone. Smart Cubes erholen sich außerdem besser, wenn die Verbindung abbricht.

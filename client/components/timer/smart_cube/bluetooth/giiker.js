@@ -66,8 +66,12 @@ export default class Giiker extends SmartCube {
 	};
 
 	updateBattery = async () => {
-		const level = await this.giiker.getBatteryLevel();
-		this.alertBatteryLevel(level);
+		try {
+			const level = await this.giiker.getBatteryLevel();
+			this.alertBatteryLevel(level);
+		} catch (e) {
+			// The link dropped mid-read; the disconnect path handles that, the next poll retries.
+		}
 	};
 
 	// Tell the cube its current position is solved, so its state packets agree with the app.

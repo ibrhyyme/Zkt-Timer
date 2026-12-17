@@ -1,1 +1,1 @@
-Nowy ekran startowy: granatowe tło, to samo logo i koniec z miganiem przy otwieraniu. Przejścia między stronami są płynniejsze, a strona profilu ładuje się od razu w całości.
+Timer na Apple Watch wrócił. Jeśli ZKT Timer zniknął z zegarka po ostatniej aktualizacji, ta wersja go przywraca. Jeśli nie pojawi się sam, zainstaluj go z aplikacji Watch na iPhonie. Inteligentne kostki lepiej radzą sobie też z zerwanym połączeniem.

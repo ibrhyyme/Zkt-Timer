@@ -1,1 +1,1 @@
-Nuova schermata di avvio: sfondo blu notte, lo stesso logo e niente sfarfallio all'apertura. Il passaggio tra le pagine è più fluido, e la pagina del profilo si carica tutta in una volta.
+Il timer per Apple Watch è tornato. Se ZKT Timer è sparito dal tuo orologio dopo l'ultimo aggiornamento, questa versione lo riporta. Se non compare da solo, installalo dall'app Watch sul tuo iPhone. Anche gli smart cube si riprendono meglio quando la connessione cade.

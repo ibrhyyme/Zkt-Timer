@@ -186,7 +186,7 @@ export default class GiikerUtil extends EventEmitter {
 	}
 
 	async getBatteryLevel() {
-		return new Promise((resolve) => {
+		return new Promise((resolve, reject) => {
 			const listener = (value) => {
 				this._adapter.stopNotifications(this._device, SYSTEM_SERVICE_UUID, SYSTEM_READ_UUID);
 				resolve(value.getUint8(1));
@@ -199,13 +199,13 @@ export default class GiikerUtil extends EventEmitter {
 				listener
 			).then(() => {
 				const data = new Uint8Array([0xb5]).buffer;
-				this._adapter.writeCharacteristic(
+				return this._adapter.writeCharacteristic(
 					this._device,
 					SYSTEM_SERVICE_UUID,
 					SYSTEM_WRITE_UUID,
 					data
 				);
-			});
+			}).catch(reject); // a dropped link refuses the request; the answer would never come
 		});
 	}
 

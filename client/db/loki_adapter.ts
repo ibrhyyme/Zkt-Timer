@@ -112,8 +112,11 @@ export default class SafeLokiAdapter extends LokiIndexDbAdaptor {
 				return;
 			}
 			try {
-				// A failed cursor answers null.
-				catalog.getAppKeys((this as any).app, (rows: {key: string}[] | null) => callback(rows ? rows.map((r) => r.key) : []));
+				// A failed cursor answers null, and a damaged store can hand over a null row (Opera,
+				// 2026-12-17): the adapter never writes one. The list only opens the catalog at boot.
+				catalog.getAppKeys((this as any).app, (rows: ({key: string} | null)[] | null) =>
+					callback(rows ? rows.flatMap((r) => (r ? [r.key] : [])) : [])
+				);
 			} catch {
 				callback([]); // the connection is closing or gone
 			}

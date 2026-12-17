@@ -208,7 +208,7 @@ export default class Particula extends SmartCube {
 			if (!this.batteryIntervalStarted) {
 				this.getBatteryLevel().then((level) => {
 					this.alertBatteryLevel(level);
-				});
+				}).catch(() => { /* a dropped link; the disconnect path handles it */ });
 			}
 		} else if (msgType === 3) {
 			// Orientation: ASCII "x#y#z#w" between byte 3 and the checksum.
@@ -255,11 +255,12 @@ export default class Particula extends SmartCube {
 			Particula.SERVICE_UUID,
 			this.CHRCT_UUID_WRITE,
 			new Uint8Array([this.WRITE_STATE]).buffer
-		);
+		).catch(() => { /* a dropped link; the disconnect path handles it */ });
 	};
 
 	getBatteryLevel = async () => {
-		this.adapter.writeCharacteristic(
+		// Awaited: a refused request gets no answer, and its resolver would wait forever.
+		await this.adapter.writeCharacteristic(
 			this.device,
 			Particula.SERVICE_UUID,
 			this.CHRCT_UUID_WRITE,

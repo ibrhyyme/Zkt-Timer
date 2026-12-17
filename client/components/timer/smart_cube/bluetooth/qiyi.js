@@ -186,6 +186,11 @@ export default class QiYi extends SmartCube {
 		);
 	}
 
+	/** Not awaited: a link that drops refuses the write, and the disconnect path handles the drop. */
+	ack(msg) {
+		this.sendMessage(msg.slice(2, 7)).catch(() => {});
+	}
+
 	// cstimer sendHello() — 1:1 port
 	async sendHello(mac) {
 		if (!mac) {
@@ -412,7 +417,7 @@ export default class QiYi extends SmartCube {
 
 		if (opcode === 0x2) { // cube hello
 			this.batteryLevel = msg[35];
-			this.sendMessage(msg.slice(2, 7));
+			this.ack(msg);
 			const newFacelet = this.parseFacelet(msg.slice(7, 34));
 			this.prevCube = Cube.fromString(newFacelet);
 			this.alertCubeState(newFacelet);
@@ -423,7 +428,7 @@ export default class QiYi extends SmartCube {
 			// traffic one packet in thirty asks for it, and the cube carries on without the
 			// rest (smartcube-web-bluetooth captures, QY-QYSC-S and Tornado V4 i).
 			if (msg.length > 91 && msg[91] !== 0) {
-				this.sendMessage(msg.slice(2, 7));
+				this.ack(msg);
 			}
 
 			// History moves recovery: the primary move plus every history slot newer than the

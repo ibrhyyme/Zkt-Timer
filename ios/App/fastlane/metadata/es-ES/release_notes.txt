@@ -1,1 +1,1 @@
-Nueva pantalla de inicio: la app ahora se abre sobre su propio fondo azul marino, con el mismo logo y sin parpadeos. Las transiciones entre páginas y la página de perfil son más fluidas.
+El cronómetro de Apple Watch ha vuelto. Si ZKT Timer desapareció de tu reloj tras la última actualización, esta versión lo recupera. Si no aparece solo, instálalo desde la app Watch de tu iPhone. Los cubos inteligentes también se recuperan mejor cuando se corta la conexión.

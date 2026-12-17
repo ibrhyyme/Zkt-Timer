@@ -1,1 +1,1 @@
-Nieuw startscherm: donkerblauwe achtergrond, hetzelfde logo en geen geflikker meer bij het openen. Wisselen tussen pagina's gaat soepeler, en de profielpagina laadt nu in één keer.
+De Apple Watch-timer is terug. Is ZKT Timer na de laatste update van je horloge verdwenen, dan brengt deze versie hem terug. Verschijnt hij niet vanzelf, installeer hem dan via de Watch-app op je iPhone. Slimme kubussen herstellen ook beter als de verbinding wegvalt.

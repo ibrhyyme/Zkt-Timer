@@ -1,1 +1,1 @@
-Nova tela de abertura: fundo azul-marinho, o mesmo logo e nada de piscar ao abrir. A troca entre páginas ficou mais suave, e a página de perfil agora carrega de uma vez.
+O timer do Apple Watch está de volta. Se o ZKT Timer sumiu do seu relógio depois da última atualização, esta versão o traz de volta. Se ele não aparecer sozinho, instale pelo app Watch no seu iPhone. Os cubos inteligentes também se recuperam melhor quando a conexão cai.

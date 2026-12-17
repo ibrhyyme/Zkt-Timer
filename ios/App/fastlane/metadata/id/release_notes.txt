@@ -1,1 +1,1 @@
-Layar pembuka baru: latar biru navy, logo yang sama, dan tidak berkedip lagi saat dibuka. Pindah halaman jadi lebih mulus, dan halaman profil sekarang langsung tampil utuh.
+Timer Apple Watch sudah kembali. Jika ZKT Timer hilang dari jam tangan Anda setelah pembaruan terakhir, versi ini mengembalikannya. Jika tidak muncul sendiri, instal dari app Watch di iPhone Anda. Kubus pintar juga pulih lebih baik saat koneksi terputus.

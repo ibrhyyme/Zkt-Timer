@@ -1,1 +1,1 @@
-New launch screen: the app now opens on its own navy background, with the same logo and no flicker. Page transitions and the profile page are smoother.
+The Apple Watch timer is back. If ZKT Timer disappeared from your watch after the last update, this version brings it back. If it does not show up on its own, install it from the Watch app on your iPhone. Smart cubes also recover better when the connection drops.

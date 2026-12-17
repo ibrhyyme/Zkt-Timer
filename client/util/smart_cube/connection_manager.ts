@@ -915,7 +915,8 @@ class SmartCubeConnectionManager implements SmartCubeDriverSink {
 		if (!cube) return;
 		try {
 			if (typeof cube.updateBattery === 'function') {
-				void cube.updateBattery();
+				// A link that drops refuses the request (MoYu32 writes it); the next tick retries.
+				Promise.resolve(cube.updateBattery()).catch(() => {});
 			} else if (typeof cube.getBatteryLevel === 'function') {
 				Promise.resolve(cube.getBatteryLevel())
 					.then((level: number) => this.handleBattery(level))
