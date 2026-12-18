@@ -58,7 +58,6 @@ jest.mock('../../models/profile', () => ({getOrCreateUserProfile: jest.fn()}));
 jest.mock('../../models/ban_log', () => ({deactivateAllBanLogs: jest.fn()}));
 jest.mock('../../database', () => ({getPrisma: () => ({userAccount: {update: jest.fn(async () => undefined)}})}));
 jest.mock('../../services/redis', () => ({getRedisPubClient: jest.fn()}));
-jest.mock('../../services/admin_notification', () => ({notifyAdminsOfNewUser: jest.fn(async () => undefined)}));
 jest.mock('../../services/rate_limit', () => ({checkRateLimit: jest.fn(async () => ({allowed: true, count: 1}))}));
 jest.mock('../../services/logger', () => ({logger: {warn: jest.fn(), info: jest.fn(), error: jest.fn()}}));
 

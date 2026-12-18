@@ -56,7 +56,6 @@ const prisma = {
 };
 
 const sendSocialLinkedEmail = jest.fn(async () => undefined);
-const notifyAdminsOfNewUser = jest.fn(async () => undefined);
 const logInfo = jest.fn();
 const axiosPost = jest.fn();
 
@@ -76,7 +75,6 @@ jest.mock('../../models/user_account', () => ({
 	sanitizeUser: (u: any) => ({...u}),
 }));
 jest.mock('../social_link_mail', () => ({sendSocialLinkedEmail: (...a: any[]) => (sendSocialLinkedEmail as any)(...a)}));
-jest.mock('../admin_notification', () => ({notifyAdminsOfNewUser: (...a: any[]) => (notifyAdminsOfNewUser as any)(...a)}));
 jest.mock('../rate_limit', () => ({checkRateLimit: jest.fn(async () => ({allowed: true, count: 1}))}));
 jest.mock('../logger', () => ({logger: {warn: jest.fn(), info: (...a: any[]) => logInfo(...a), error: jest.fn()}}));
 jest.mock('../redis', () => ({getRedisPubClient: jest.fn()}));
@@ -384,7 +382,6 @@ describe('completeSocialSignup', () => {
 		expect(db.users[0]).toMatchObject({username: 'ayse_y', password: null, email_verified: true, first_name: 'Ayşe'});
 		expect(db.identities).toEqual([expect.objectContaining({user_id: user.id, provider: 'google', subject: 'g-sub'})]);
 		expect(logInfo).toHaveBeenCalledWith('[Signup] method=google', {userId: user.id});
-		expect(notifyAdminsOfNewUser).toHaveBeenCalledWith(expect.anything(), 'google');
 		expect(sendSocialLinkedEmail).not.toHaveBeenCalled();
 		expect(c.res.clearCookie).toHaveBeenCalledWith('social_pending', expect.any(Object));
 		expect(sessionCookieSet(c)).toBe(true);

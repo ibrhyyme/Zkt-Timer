@@ -31,7 +31,6 @@ import {
 import GraphQLError from '../util/graphql_error';
 import {ErrorCode} from '../constants/errors';
 import {getPrisma} from '../database';
-import {notifyAdminsOfNewUser} from '../services/admin_notification';
 import {checkRateLimit} from '../services/rate_limit';
 import {extractIp, extractCountry} from '../util/request';
 import {logger} from '../services/logger';
@@ -359,10 +358,6 @@ export class ZktAuthResolver {
 
 		const jwtToken = getJwtString(user);
 		setSessionCookie(req, res, jwtToken);
-
-		notifyAdminsOfNewUser(user, 'zkt').catch((err) =>
-			logger.warn('[ZktAuth] admin signup notification failed', {message: err?.message})
-		);
 
 		return {...sanitizeUser(user), session_token: sessionTokenForBody(req, jwtToken)} as PublicUserAccount;
 	}

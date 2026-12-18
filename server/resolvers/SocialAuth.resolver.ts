@@ -27,7 +27,6 @@ import {getJwtString, readPendingSignupToken, setSessionCookie, sessionTokenForB
 import GraphQLError from '../util/graphql_error';
 import {ErrorCode} from '../constants/errors';
 import {getPrisma} from '../database';
-import {notifyAdminsOfNewUser} from '../services/admin_notification';
 import {checkRateLimit} from '../services/rate_limit';
 import {extractCountry, extractIp} from '../util/request';
 import {logger} from '../services/logger';
@@ -222,9 +221,6 @@ export class SocialAuthResolver {
 		setSessionCookie(req, res, jwtToken);
 
 		logger.info(`[Signup] method=${payload.provider}`, {userId: user.id});
-		notifyAdminsOfNewUser(user, payload.provider).catch((err) =>
-			logger.warn('[SocialAuth] admin signup notification failed', {message: err?.message})
-		);
 
 		return {...sanitizeUser(user), session_token: sessionTokenForBody(req, jwtToken)} as PublicUserAccount;
 	}

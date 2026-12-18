@@ -15,7 +15,6 @@ import {checkLoggedIn} from '../util/auth';
 import {ErrorCode} from '../constants/errors';
 import {GraphQLContext} from '../@types/interfaces/server.interface';
 import {getEmailStrings, buildVerificationEmailData} from '../util/email_translations';
-import {notifyAdminsOfNewUser} from '../services/admin_notification';
 import {checkRateLimit, peekRateLimit} from '../services/rate_limit';
 import {extractIp} from '../util/request';
 import {logger} from '../services/logger';
@@ -120,10 +119,6 @@ export const mutateActions = {
 
 		await claimEmailVerification(ev);
 		await updateUserAccountWithParams(user.id, {email_verified: true});
-
-		notifyAdminsOfNewUser(user, 'local').catch(err =>
-			console.error('[AdminNotification] Local signup notification failed:', err)
-		);
 
 		const jwt = getJwtString(user);
 		setSessionCookie(req, res, jwt);

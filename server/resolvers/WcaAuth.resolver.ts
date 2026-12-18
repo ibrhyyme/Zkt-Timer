@@ -19,7 +19,6 @@ import {
 import GraphQLError from '../util/graphql_error';
 import {ErrorCode} from '../constants/errors';
 import {getPrisma} from '../database';
-import {notifyAdminsOfNewUser} from '../services/admin_notification';
 import {fetchAndSaveWcaRecords} from '../models/wca_record';
 import {checkRateLimit} from '../services/rate_limit';
 import {extractIp, extractCountry} from '../util/request';
@@ -360,10 +359,6 @@ export class WcaAuthResolver {
 
 		const jwtToken = getJwtString(user);
 		setSessionCookie(req, res, jwtToken);
-
-		notifyAdminsOfNewUser(user, 'wca').catch(err =>
-			console.error('[AdminNotification] WCA signup notification failed:', err)
-		);
 
 		return {...sanitizeUser(user), session_token: sessionTokenForBody(req, jwtToken)} as PublicUserAccount;
 	}

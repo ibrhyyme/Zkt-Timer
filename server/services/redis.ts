@@ -49,6 +49,8 @@ export enum RedisNamespace {
 	ZKT_JUDGE_REQUEST = 'cd:zktjudge:request',
 	// Competition Pro gift (cron_competition_pro_gift.ts): the tick lock only.
 	COMPETITION_PRO_GIFT = 'cd:compprogift',
+	// Admin signup digest (cron_signup_digest.ts): the tick lock only.
+	SIGNUP_DIGEST = 'cd:signupdigest',
 	// WCA competition Pro gift (cron_wca_pro_gift.ts): the tick lock only.
 	WCA_PRO_GIFT = 'cd:wcaprogift',
 	// Competition lifecycle notifications: cron locks, discovery gates and the

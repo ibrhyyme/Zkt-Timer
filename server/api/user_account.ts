@@ -26,7 +26,6 @@ import { validateName } from '../util/name_validation';
 import { checkRateLimit } from '../services/rate_limit';
 import { logger } from '../services/logger';
 import { deleteAccountCompletely } from '../services/account_deletion';
-import { notifyAdminsOfNewUser } from '../services/admin_notification';
 
 export const gqlQuery = `
 	me: UserAccount!
@@ -195,10 +194,6 @@ export const mutateActions = {
 		).catch(error => {
 			console.error('Verification email could not be sent:', error);
 		});
-
-		notifyAdminsOfNewUser(user as any, 'local', true).catch(err =>
-			console.error('[AdminNotification] Pending signup notification failed:', err)
-		);
 
 		return sanitizeUser(user);
 	},

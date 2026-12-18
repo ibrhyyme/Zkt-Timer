@@ -1,5 +1,6 @@
 export enum NotificationType {
-	NEW_USER_SIGNUP = 'new_user_signup',
+	// Signup totals, three times a day (admins only).
+	ADMIN_SIGNUP_DIGEST = 'admin_signup_digest',
 	MEMBERSHIP_GRANTED = 'membership_granted',
 	ADMIN_PRO_PURCHASE = 'admin_pro_purchase',
 	ADMIN_PRO_CANCELLATION = 'admin_pro_cancellation',
