@@ -16,8 +16,12 @@ import { formatSolveNumber, solveNumberColumnWidth, solveNumberGroupSeparator } 
 import { openModal } from '../../../actions/general';
 import SessionStepsTable from '../../sessions/smart_cube_steps_table/SessionStepsTable';
 import ProBlurOverlay from '../../common/pro_blur_overlay/ProBlurOverlay';
+import { solveStepRows } from '../../../db/solves/stats/step_rows';
 
 type StepType = NonNullable<Solve['solve_method_steps']>[number];
+
+// The full rows of a recent solve, the light summary's rows of an older one (step_rows.ts).
+const stepsOf = (solve: Solve | null | undefined): StepType[] => solveStepRows<StepType>(solve);
 
 const PHASES = ['cross', 'f2l_1', 'f2l_2', 'f2l_3', 'f2l_4', 'oll', 'pll'];
 // The table's columns. 'f2l' is the sum of the pairs: every row carries both, and
@@ -88,7 +92,7 @@ function f2lPairCount(steps: StepType[]): number {
 function phaseAvg(solves: Solve[], phase: string): number | null {
 	const vals: number[] = [];
 	for (const solve of solves) {
-		const v = phaseTime(solve.solve_method_steps || [], phase);
+		const v = phaseTime(stepsOf(solve), phase);
 		if (v != null && v >= 0) vals.push(v);
 	}
 	if (!vals.length) return null;
@@ -114,7 +118,7 @@ function solveTurns(solve: Solve): number | null {
 	if (solve.smart_turn_count != null) return solve.smart_turn_count;
 	let sum = 0, found = false;
 	for (const phase of PHASES) {
-		const s = (solve.solve_method_steps || []).find((x) => x.step_name === phase);
+		const s = stepsOf(solve).find((x) => x.step_name === phase);
 		if (s?.turn_count != null) { sum += s.turn_count; found = true; }
 	}
 	return found ? sum : null;
@@ -126,7 +130,7 @@ function solveTurns(solve: Solve): number | null {
 function solveStepTurns(solve: Solve): number | null {
 	let sum = 0, found = false;
 	for (const phase of PHASES) {
-		const s = (solve.solve_method_steps || []).find((x) => x.step_name === phase);
+		const s = stepsOf(solve).find((x) => x.step_name === phase);
 		if (s?.turn_count != null) { sum += s.turn_count; found = true; }
 	}
 	return found ? sum : solveTurns(solve);
@@ -134,7 +138,7 @@ function solveStepTurns(solve: Solve): number | null {
 
 function solveTps(solve: Solve): string {
 	const turns = solveStepTurns(solve);
-	const time = solveTotalStepTime(solve.solve_method_steps || []);
+	const time = solveTotalStepTime(stepsOf(solve));
 	if (!turns || time === 0) return '-';
 	return (turns / time).toFixed(2);
 }
@@ -153,7 +157,7 @@ function avgTps(solves: Solve[]): string {
 	let time = 0, turns = 0, found = false;
 	for (const solve of solves) {
 		const t = solveStepTurns(solve);
-		const stepTime = solveTotalStepTime(solve.solve_method_steps || []);
+		const stepTime = solveTotalStepTime(stepsOf(solve));
 		if (t != null && stepTime > 0) {
 			time += stepTime;
 			turns += t;
@@ -238,7 +242,7 @@ export default function PhaseAnalysis(props: Props) {
 	function renderRow(index: number) {
 		const solve = solves[index];
 		const displayIndex = solves.length - index - 1;
-		const steps = solve.solve_method_steps || [];
+		const steps = stepsOf(solve);
 
 		return (
 			<div className="zt-phase-analysis__row" key={solve.id} onClick={() => openSessionStats(solve.session_id)}>
@@ -324,8 +328,8 @@ function MobileView({ solves }: { solves: Solve[] }) {
 		);
 	}
 
-	const currentSteps = current.solve_method_steps || [];
-	const prevSteps = previous?.solve_method_steps || [];
+	const currentSteps = stepsOf(current);
+	const prevSteps = stepsOf(previous);
 
 	const rows = MOBILE_PHASES.map((phase, i) => {
 		const val = phaseTime(currentSteps, phase);

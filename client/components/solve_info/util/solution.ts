@@ -2,6 +2,7 @@ import {SolveMethodStep} from '../../../@types/generated/graphql';
 import {Solve} from '../../../../server/schemas/Solve.schema';
 import {getTimeString} from '../../../util/time';
 import {STEP_NAME_MAP} from './consts';
+import {solveStepRows} from '../../../db/solves/stats/step_rows';
 
 export interface SolveStepWithChildren {
 	step: SolveMethodStep;
@@ -12,7 +13,7 @@ export function getSolveStepsWithChildren(solve: Solve): SolveStepWithChildren[]
 	const steps = [];
 	const children = [];
 
-	for (const step of (solve.solve_method_steps || [])) {
+	for (const step of solveStepRows<SolveMethodStep>(solve)) {
 		if (step.parent_name) {
 			children.push(step);
 		} else {

@@ -2526,6 +2526,7 @@
     "overview_tab": "Resumen",
     "time_label": "Tiempo",
     "deleted_from_other_device": "Esta solución fue eliminada desde otro dispositivo",
+    "moves_need_connection": "Los giros de las soluciones antiguas se guardan en el servidor, no en este dispositivo. Vuelve a abrir esta solución cuando tengas conexión.",
     "copy": "Copiar",
     "share": "Compartir",
     "average_copied": "Promedio copiado",

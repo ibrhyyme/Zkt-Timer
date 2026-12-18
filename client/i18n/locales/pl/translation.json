@@ -2576,6 +2576,7 @@
     "overview_tab": "Przegląd",
     "time_label": "Czas",
     "deleted_from_other_device": "To ułożenie zostało usunięte z innego urządzenia",
+    "moves_need_connection": "Ruchy starszych ułożeń są przechowywane na serwerze, nie na tym urządzeniu. Otwórz to ułożenie ponownie, gdy będziesz online.",
     "copy": "Kopiuj",
     "share": "Udostępnij",
     "average_copied": "Skopiowano średnią",

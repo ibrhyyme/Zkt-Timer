@@ -2,6 +2,7 @@ import {fetchSolves, FilterSolvesOptions} from '../query';
 import {Solve} from '../../../../server/schemas/Solve.schema';
 import {getMethod} from '../../../../shared/util/solve/methods';
 import {SolveMethod} from '../../../../shared/util/solve/types';
+import {solveStepRows} from './step_rows';
 
 export type PhaseKey = string;
 
@@ -55,8 +56,8 @@ export function getAveragePhaseSplits(
 
 	let matchedCount = 0;
 	for (const solve of solves) {
-		const steps = solve.solve_method_steps;
-		if (!steps || !steps.length) continue;
+		const steps = solveStepRows<any>(solve);
+		if (!steps.length) continue;
 
 		// A solve was performed with one method; that is a fact about the solve,
 		// not a viewing preference. Re-reading a CFOP solve through the Roux ladder

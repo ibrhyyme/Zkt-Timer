@@ -2551,6 +2551,7 @@
     "overview_tab": "Visão geral",
     "time_label": "Tempo",
     "deleted_from_other_device": "Esta resolução foi excluída de outro dispositivo",
+    "moves_need_connection": "Os movimentos das resoluções mais antigas ficam no servidor, não neste dispositivo. Abra esta resolução de novo quando estiver online.",
     "copy": "Copiar",
     "share": "Compartilhar",
     "average_copied": "Média copiada",

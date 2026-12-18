@@ -9,6 +9,7 @@ import { getCubeTypeInfoById } from '../../../util/cubes/util';
 import { toastError } from '../../../util/toast';
 import { averageLabel, ShareCardSource } from '../../../lib/pb_share/source';
 import { averagePhases, phaseLabel, sharedCubeId, smartStats, solvePhases } from '../../../lib/pb_share/solve_data';
+import { solveStepRows } from '../../../db/solves/stats/step_rows';
 import { cubeById } from '../../../lib/cubes/active_cube';
 import { getCubeState } from '../../../lib/cubes/store';
 import { getStepDisplayName, STEP_NAME_MAP } from '../../solve_info/util/consts';
@@ -75,7 +76,7 @@ export default function PbShareSheet({ sources }: Props) {
 		const cubeName = cubeId ? cubeById(getCubeState(), cubeId)?.name || null : null;
 		const counted = average ? countedSolves(solves) : solves;
 		const stats = smartStats(counted);
-		const phases = average ? averagePhases(counted)?.phases || [] : solvePhases(solves[0]?.solve_method_steps);
+		const phases = average ? averagePhases(counted)?.phases || [] : solvePhases(solveStepRows(solves[0]));
 		return { cubeName, stats, phases };
 	}, [source]);
 	const showCube = style.showCube !== false && !!facts.cubeName;

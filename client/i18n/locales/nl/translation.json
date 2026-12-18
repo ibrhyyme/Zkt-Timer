@@ -2526,6 +2526,7 @@
     "overview_tab": "Overzicht",
     "time_label": "Tijd",
     "deleted_from_other_device": "Deze solve is verwijderd vanaf een ander apparaat",
+    "moves_need_connection": "De draaiingen van oudere solves staan op de server, niet op dit apparaat. Open deze solve opnieuw als je online bent.",
     "copy": "Kopiëren",
     "share": "Delen",
     "average_copied": "Gemiddelde gekopieerd",

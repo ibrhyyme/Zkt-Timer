@@ -4179,6 +4179,7 @@ export type Solve = {
   solve_method_steps?: Maybe<Array<Maybe<SolveMethodStep>>>;
   solve_views?: Maybe<Array<Maybe<SolveView>>>;
   started_at?: Maybe<Scalars['BigInt']>;
+  step_summary?: Maybe<Scalars['String']>;
   time?: Maybe<Scalars['Float']>;
   trainer_name?: Maybe<Scalars['String']>;
   training_session_id?: Maybe<Scalars['String']>;

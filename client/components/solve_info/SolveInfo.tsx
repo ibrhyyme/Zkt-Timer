@@ -29,6 +29,7 @@ import { canReadSync } from '../../lib/sync-gate';
 import { isNetworkError } from '../../util/network-error';
 import { isSolvePendingSync } from '../../util/offline-queue';
 import { ensureLocalStepRows, queuedAnalysisMethod, solveReadyToShow } from '../../db/solves/local-analysis';
+import { cardSource, DetailState, detailStateForDeviceRow } from './util/card_source';
 
 const b = block('solve-info');
 
@@ -71,6 +72,8 @@ export interface SolveLayoutProps {
 	initialTab?: SmartSolveTab;
 	/** The line under the time (SolveStanding), null for a solve not on this device. */
 	standing: React.ReactNode;
+	/** The moves of a light device row: being fetched, or out of reach offline (card_source.ts). */
+	detailState: DetailState;
 }
 
 export type SmartSolveTab = 'overview' | 'stats' | 'solution';
@@ -100,6 +103,8 @@ export default function SolveInfo(props: Props) {
 	const [solve, setSolve] = useState<Solve>(deviceSolve || props.solve);
 	const [editMode, setEditMode] = useState(false);
 	const [dbSolve, setDbSolve] = useState<Solve>(deviceSolve);
+	// The device's row is drawn first; a light one waits for the server for its moves.
+	const [detailState, setDetailState] = useState<DetailState>(() => detailStateForDeviceRow(deviceSolve, true));
 
 	// The card can be used before an answer arrives, so an answer may be out of date by then.
 	const shownIdRef = useRef(solveId);
@@ -117,13 +122,21 @@ export default function SolveInfo(props: Props) {
 		const id = targetSolveId || shownIdRef.current;
 		shownIdRef.current = id;
 
-		// Basic user: do not fetch from server, show directly from local storage
+		// Basic user: the device's row. The server is asked only for what that row does not
+		// keep (an older smart solve's moves), or for a solve that is not on this device.
 		if (!canReadSync()) {
 			void fetchLocalSolveWithSteps(id).then((localSolve) => {
 				if (shownIdRef.current !== id) return;
 				if (localSolve) {
 					setDbSolve(localSolve);
 					setSolve(localSolve);
+					if (cardSource(false, localSolve) === 'device-then-server') {
+						setDetailState('loading');
+						setLoading(false);
+						fetchFromServer(id, true);
+						return;
+					}
+					setDetailState(null);
 				} else if (!solve) {
 					// A card on a profile: the solve is someone else's, so it was never on this
 					// device, and the card handed over only its id. Drawing without it took the
@@ -139,7 +152,11 @@ export default function SolveInfo(props: Props) {
 		fetchFromServer(id);
 	}
 
-	function fetchFromServer(id: string) {
+	/**
+	 * `keepDevice`: the device's row is already shown and only its moves are asked for. A
+	 * failure of any kind leaves it shown: a Basic member's solve can be on this device alone.
+	 */
+	function fetchFromServer(id: string, keepDevice = false) {
 		const query = gql`
 			${SOLVE_WITH_USER_FRAGMENT}
 
@@ -163,6 +180,7 @@ export default function SolveInfo(props: Props) {
 			setDbSolve(fetchSolve(id));
 			// An edit begun before this answer keeps what was typed; Done fetches again.
 			if (!editModeRef.current) setSolve(res.data.solve);
+			setDetailState(null);
 			setLoading(false);
 		}).catch(async (err) => {
 			if (shownIdRef.current !== id) return;
@@ -177,11 +195,19 @@ export default function SolveInfo(props: Props) {
 				!isNetworkError(err) &&
 				(err?.graphQLErrors || []).some((e: any) => e?.extensions?.code === 'NOT_FOUND');
 
+			// Only the moves were asked for: the row stays, and the tab says they could not be
+			// fetched (a server that does not have the solve has no moves to give either).
+			if (keepDevice) {
+				setDetailState(isNotFoundVerdict ? null : 'offline');
+				return;
+			}
+
 			if (!isNotFoundVerdict) {
 				const localSolve = await fetchLocalSolveWithSteps(id);
 				if (localSolve) {
 					setDbSolve(localSolve);
 					setSolve(localSolve);
+					setDetailState(detailStateForDeviceRow(localSolve, false));
 					setLoading(false);
 					return;
 				}
@@ -201,6 +227,7 @@ export default function SolveInfo(props: Props) {
 				if (localSolve) {
 					setDbSolve(localSolve);
 					setSolve(localSolve);
+					setDetailState(detailStateForDeviceRow(localSolve, false));
 				}
 				setLoading(false);
 				return;
@@ -246,6 +273,7 @@ export default function SolveInfo(props: Props) {
 			if (ready) {
 				setSolve(ready);
 				setDbSolve(ready);
+				setDetailState(detailStateForDeviceRow(ready, true));
 			} else {
 				setLoading(true);
 			}
@@ -355,6 +383,7 @@ export default function SolveInfo(props: Props) {
 		cubeTag,
 		initialTab,
 		standing,
+		detailState,
 	};
 
 	// Every tab of the smart layout is a method breakdown, and only 3x3 solves get one. A 2x2

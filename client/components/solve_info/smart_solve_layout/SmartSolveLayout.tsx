@@ -13,13 +13,16 @@ import { canSeeSmartAnalysis, isPro, isProEnabled } from '../../../lib/pro';
 import ProBlurOverlay from '../../common/pro_blur_overlay/ProBlurOverlay';
 import SolveCardHeader from '../solve_card/SolveCardHeader';
 import SolveScramble from '../solve_card/SolveScramble';
+import Empty from '../../common/empty/Empty';
+import Loading from '../../common/loading/Loading';
+import { solveTurns } from '../../../lib/pb_share/solve_data';
 import './SmartSolveLayout.scss';
 
 const b = block('solve-info');
 const bs = block('solve-info-smart');
 
 export default function SmartSolveLayout(props: SolveLayoutProps) {
-	const { solve, user, mobileMode, handleDone, initialTab } = props;
+	const { solve, user, mobileMode, handleDone, initialTab, detailState } = props;
 
 	const { t } = useTranslation();
 	const me = useMe();
@@ -29,7 +32,9 @@ export default function SmartSolveLayout(props: SolveLayoutProps) {
 	const showProOverlay = !canSeeSmartAnalysis(me, user);
 	const canShare = !isProEnabled() || isPro(me);
 
-	const tpsValue = getSmartSolveTps(solve);
+	// A synced or light row has no smart_turn_count; its steps' moves add up to the same.
+	const turnCount = solve.smart_turn_count ?? (solveTurns(solve) || null);
+	const tpsValue = getSmartSolveTps({ smart_turn_count: turnCount, raw_time: solve.raw_time });
 	// Recognition and execution are part of the analysis, so behind the same lock as the tabs.
 	const split = showProOverlay ? null : getRecognitionExecution(solve);
 
@@ -43,14 +48,23 @@ export default function SmartSolveLayout(props: SolveLayoutProps) {
 		);
 	}
 	stats.push(
-		{ label: t('solve_info.turns'), value: solve.smart_turn_count ?? '-' },
+		{ label: t('solve_info.turns'), value: turnCount ?? '-' },
 		{ label: t('solve_info.tps'), value: tpsValue === null ? '-' : tpsValue.toFixed(2) }
 	);
 
 	const pageMap: Record<SmartSolveTab, React.ReactNode> = {
 		overview: <SmartOverviewTab solve={solve} />,
 		stats: <StepsTable solve={solve} />,
-		solution: <SolutionInfo solve={solve} />,
+		// An older solve's moves are not kept on the device (step_rows.ts); its steps and
+		// times still show on the other tabs.
+		solution:
+			detailState === 'loading' ? (
+				<Loading />
+			) : detailState === 'offline' ? (
+				<Empty text={t('solve_info.moves_need_connection')} />
+			) : (
+				<SolutionInfo solve={solve} />
+			),
 	};
 
 	const tabs: TabBarTab<SmartSolveTab>[] = [

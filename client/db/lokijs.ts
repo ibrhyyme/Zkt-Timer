@@ -1,6 +1,6 @@
 import Loki from 'lokijs';
 import _ from 'lodash';
-import SafeLokiAdapter from './loki_adapter';
+import ZktLokiAdapter from './incremental_adapter';
 
 export interface LokiFetchOptions {
 	sortBy?: string;
@@ -32,10 +32,11 @@ export function initLokiDb(op?: ExtendedLokiConfigOptions, dbName: string = MAIN
 
 	let options = undefined;
 	let adapter = null;
+	let legacyLoaded = false;
 	if (op?.disableAdapter) {
 		adapter = null;
 	} else if (typeof indexedDB !== 'undefined') {
-		adapter = new SafeLokiAdapter();
+		adapter = new ZktLokiAdapter({onLegacyLoaded: () => (legacyLoaded = true)});
 	}
 
 	if (typeof localStorage !== 'undefined') {
@@ -51,6 +52,21 @@ export function initLokiDb(op?: ExtendedLokiConfigOptions, dbName: string = MAIN
 
 	// Ensure options is an object if it was undefined to avoid passing undefined to Loki constructor if it expects optional
 	db = new Loki(dbName, options || {});
+
+	// A database read from the old single-string store is written once to the new one; until
+	// then every launch moves it again (incremental_adapter.ts).
+	db.on('loaded', () => {
+		if (!legacyLoaded) return;
+		legacyLoaded = false;
+		onLegacyStoreLoaded?.();
+	});
+}
+
+let onLegacyStoreLoaded: (() => void) | null = null;
+
+/** persist.ts registers the save that finishes the move to the new store. */
+export function setLegacyStoreLoadedHandler(fn: () => void) {
+	onLegacyStoreLoaded = fn;
 }
 
 export function getLokiDb() {

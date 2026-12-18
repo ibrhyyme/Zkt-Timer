@@ -38,3 +38,16 @@ export const SYNC_SOLVE_SCALARS = {
 	ended_at: true,
 	phase_splits: true,
 } as const;
+
+/**
+ * Fields of the sync fragment that are no column: the server works them out from what the
+ * sync reads load (step_summary from solve_method_steps, SolveStepSummaryResolver).
+ */
+export const SYNC_SOLVE_COMPUTED = ['step_summary'] as const;
+
+/**
+ * What the sync fragment must never ask for: the step rows, the move lists and the gyro data.
+ * A whole history of them on the device passed the iPhone web view's 2048 MB (member
+ * algomert, 38k solves, 2026-12-18). A solve card fetches them for the one solve it opens.
+ */
+export const SYNC_SOLVE_NEVER = ['solve_method_steps', 'smart_turns', 'smart_rotations', 'smart_gyro'] as const;

@@ -2526,6 +2526,7 @@
     "overview_tab": "Übersicht",
     "time_label": "Zeit",
     "deleted_from_other_device": "Dieser Solve wurde auf einem anderen Gerät gelöscht",
+    "moves_need_connection": "Die Züge älterer Solves liegen auf dem Server, nicht auf diesem Gerät. Öffne diesen Solve noch einmal, wenn du online bist.",
     "copy": "Kopieren",
     "share": "Teilen",
     "average_copied": "Average kopiert",

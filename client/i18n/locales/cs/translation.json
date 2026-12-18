@@ -2576,6 +2576,7 @@
     "overview_tab": "Přehled",
     "time_label": "Čas",
     "deleted_from_other_device": "Toto složení bylo smazáno z jiného zařízení",
+    "moves_need_connection": "Tahy starších složení jsou uložené na serveru, ne v tomto zařízení. Otevři toto složení znovu, až budeš online.",
     "copy": "Kopírovat",
     "share": "Sdílet",
     "average_copied": "Průměr zkopírován",

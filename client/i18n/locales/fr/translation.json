@@ -2551,6 +2551,7 @@
     "overview_tab": "Aperçu",
     "time_label": "Temps",
     "deleted_from_other_device": "Cette résolution a été supprimée depuis un autre appareil",
+    "moves_need_connection": "Les mouvements des anciennes résolutions sont gardés sur le serveur, pas sur cet appareil. Rouvre cette résolution quand tu es connecté.",
     "copy": "Copier",
     "share": "Partager",
     "average_copied": "Moyenne copiée",

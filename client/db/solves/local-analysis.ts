@@ -4,7 +4,8 @@ import { requestPersist } from '../persist';
 import { getStore } from '../../components/store';
 import { isPro, isProEnabled } from '../../lib/pro';
 import { getAllQueued } from '../../util/offline-queue';
-import { solveNeedsStepRows, stepRowsForStoredSolve } from '../../../shared/util/solve/solve_steps';
+import { bucketHasMethodSteps, solveNeedsStepRows, stepRowsForStoredSolve } from '../../../shared/util/solve/solve_steps';
+import { encodeStepSummary } from '../../../shared/util/solve/step_summary';
 import { Solve } from '../../../server/schemas/Solve.schema';
 
 /**
@@ -46,6 +47,21 @@ export function solveReadyToShow(solveId: string): Solve | null {
 }
 
 /**
+ * A smart cube solve whose stored row is the light one: its step summary is on the device,
+ * its moves are not (only the most recent solves keep them; solve-sync skill, "Planned
+ * permanent change"). The card asks the server for it, Basic members included: reading one
+ * solve is open to everyone. A Basic member's smart solve has no moves anywhere (the timer
+ * does not record them without Pro), so there is nothing to ask for.
+ */
+export function solveNeedsServerDetail(
+	row: Pick<Solve, 'is_smart_cube' | 'smart_turns' | 'cube_type' | 'scramble_subset'> | null | undefined
+): boolean {
+	if (!row || !row.is_smart_cube || row.smart_turns) return false;
+	if (!bucketHasMethodSteps(row.cube_type, row.scramble_subset)) return false;
+	return canUseSmartAnalysis();
+}
+
+/**
  * Works out and stores the breakdown of a stored solve that has moves but no steps.
  * Returns the stored row (updated or not), or null when the solve is not stored here.
  */
@@ -70,6 +86,8 @@ export function ensureLocalStepRows(solveId: string, method?: string | null, opt
 	if (Array.isArray(row.solve_method_steps) && row.solve_method_steps.length > 0) return row;
 
 	row.solve_method_steps = rows as any;
+	// The light form the row keeps once it is no longer recent (stats/step_rows.ts).
+	(row as any).step_summary = encodeStepSummary(rows);
 	db.update(row);
 	if (!opts.silent) {
 		emitEvent('solveDbUpdatedEvent', row);

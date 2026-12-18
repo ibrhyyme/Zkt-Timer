@@ -2501,6 +2501,7 @@
     "overview_tab": "Tổng quan",
     "time_label": "Thời gian",
     "deleted_from_other_device": "Lượt giải này đã bị xóa từ thiết bị khác",
+    "moves_need_connection": "Các bước quay của lượt giải cũ được lưu trên máy chủ, không có trên thiết bị này. Hãy mở lại lượt giải này khi bạn có mạng.",
     "copy": "Sao chép",
     "share": "Chia sẻ",
     "average_copied": "Đã sao chép trung bình",

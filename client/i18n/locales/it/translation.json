@@ -2551,6 +2551,7 @@
     "overview_tab": "Panoramica",
     "time_label": "Tempo",
     "deleted_from_other_device": "Questa risoluzione è stata eliminata da un altro dispositivo",
+    "moves_need_connection": "Le mosse delle risoluzioni più vecchie sono salvate sul server, non su questo dispositivo. Riapri questa risoluzione quando sei online.",
     "copy": "Copia",
     "share": "Condividi",
     "average_copied": "Media copiata",

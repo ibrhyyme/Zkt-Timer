@@ -2526,6 +2526,7 @@
     "overview_tab": "Overview",
     "time_label": "Oras",
     "deleted_from_other_device": "Na-delete ang solve na ito mula sa ibang device",
+    "moves_need_connection": "Nasa server ang turns ng mga lumang solve, wala sa device na ito. Buksan ulit ang solve na ito kapag online ka na.",
     "copy": "Kopyahin",
     "share": "I-share",
     "average_copied": "Na-copy ang average",

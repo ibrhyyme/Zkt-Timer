@@ -50,7 +50,7 @@ export const SOLVING_RECHECK_MS = 1000;
 export const HASH_QUIET_MS = 60_000;
 
 export interface PersistScheduler {
-	request: (opts?: {destructive?: boolean}) => Promise<void>;
+	request: (opts?: {destructive?: boolean; localOnly?: boolean}) => Promise<void>;
 	flush: () => Promise<void>;
 	cancel: () => void;
 }
@@ -145,8 +145,10 @@ export function createPersistScheduler(deps: PersistDeps): PersistScheduler {
 	}
 
 	return {
-		request({destructive = false} = {}) {
-			const wantsHash = deps.wantsHash();
+		request({destructive = false, localOnly = false} = {}) {
+			// localOnly: the data did not change, only where it is kept (the move to the
+			// chunked store). Other devices have nothing to hear about.
+			const wantsHash = !localOnly && deps.wantsHash();
 
 			if (destructive && wantsHash) {
 				// At once, but after the deletion is on screen. The write serialises the

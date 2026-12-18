@@ -187,6 +187,15 @@ describe('offline hash', () => {
 		expect(h.saveAndHash).not.toHaveBeenCalled();
 		expect(h.save).toHaveBeenCalled();
 	});
+
+	it('is not sent for a local-only save (the move to the chunked store)', async () => {
+		const h = harness({wantsHash: true});
+		h.scheduler.request({localOnly: true});
+		await h.advance(HASH_QUIET_MS * 2);
+		await h.scheduler.flush();
+		expect(h.save).toHaveBeenCalledTimes(1);
+		expect(h.saveAndHash).not.toHaveBeenCalled();
+	});
 });
 
 describe('flush and cancel', () => {

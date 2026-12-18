@@ -6,7 +6,7 @@ import { serializeSmartTurnsCompact } from '../../../../shared/smart_cube/parse_
 
 const mockRows: Record<string, any> = {};
 jest.mock('../init', () => ({
-	getSolveDb: () => ({ findOne: ({ id }: { id: string }) => mockRows[id] || null }),
+	getSolveDb: () => ({ findOne: ({ id }: { id: string }) => mockRows[id] || null, update: jest.fn() }),
 }));
 jest.mock('../../../util/event_handler', () => ({ emitEvent: jest.fn() }));
 jest.mock('../../persist', () => ({ requestPersist: jest.fn() }));
@@ -27,7 +27,8 @@ jest.mock('../../../../shared/util/solve/solve_steps', () => {
 	};
 });
 
-import { localStepRowsForNewSolve, prepareLocalStepRows, solveReadyToShow } from '../local-analysis';
+import { ensureLocalStepRows, localStepRowsForNewSolve, prepareLocalStepRows, solveReadyToShow } from '../local-analysis';
+import { decodeStepSummary } from '../../../../shared/util/solve/step_summary';
 
 const mv = (a: string) => a.trim().split(/\s+/).filter(Boolean);
 const inv = (a: string) =>
@@ -103,5 +104,17 @@ describe('solveReadyToShow', () => {
 
 	it('has nothing for a solve that is not on this device', () => {
 		expect(solveReadyToShow('elsewhere')).toBeNull();
+	});
+});
+
+// The row keeps the light summary beside the rows, so it reads the same once trimmed.
+describe('ensureLocalStepRows', () => {
+	it('stores the step summary with the rows it works out', () => {
+		mockRows.offline = { ...solveInput('offline'), is_smart_cube: true, solve_method_steps: [] };
+		const row: any = ensureLocalStepRows('offline', 'cfop', { silent: true });
+		expect(row.solve_method_steps.length).toBeGreaterThan(0);
+		expect(decodeStepSummary(row.step_summary).map((r) => r.step_name)).toEqual(
+			row.solve_method_steps.map((r: any) => r.step_name)
+		);
 	});
 });

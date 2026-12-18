@@ -2501,6 +2501,7 @@
     "overview_tab": "概要",
     "time_label": "タイム",
     "deleted_from_other_device": "このソルブは別の端末から削除されました",
+    "moves_need_connection": "古いソルブの手順は、この端末ではなくサーバーに保存されています。オンラインのときにもう一度このソルブを開いてください。",
     "copy": "コピー",
     "share": "共有",
     "average_copied": "平均をコピーしました",

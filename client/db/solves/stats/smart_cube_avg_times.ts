@@ -1,5 +1,6 @@
 import {fetchSolves, FilterSolvesOptions} from '../query';
 import {Solve} from '../../../../server/schemas/Solve.schema';
+import {solveStepRows} from './step_rows';
 
 /**
  * Opening step of each method. Their recognition time is always 0 for the
@@ -36,8 +37,8 @@ export function getSmartCubeAvgTimes(filter: FilterSolvesOptions, lastN?: number
 			inspectionCount++;
 		}
 
-		const steps = solve.solve_method_steps;
-		if (steps && steps.length) {
+		const steps = solveStepRows<any>(solve);
+		if (steps.length) {
 			let recog = 0;
 			let exec = 0;
 			for (const step of steps) {

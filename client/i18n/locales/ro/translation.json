@@ -2551,6 +2551,7 @@
     "overview_tab": "Prezentare generală",
     "time_label": "Timp",
     "deleted_from_other_device": "Această rezolvare a fost ștearsă de pe alt dispozitiv",
+    "moves_need_connection": "Mișcările rezolvărilor mai vechi sunt păstrate pe server, nu pe acest dispozitiv. Deschide din nou această rezolvare când ești online.",
     "copy": "Copiază",
     "share": "Distribuie",
     "average_copied": "Medie copiată",

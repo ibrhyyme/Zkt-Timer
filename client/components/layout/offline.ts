@@ -91,6 +91,8 @@ export function setDbLoadDegraded(value: boolean) {
 	dbLoadDegraded = value;
 }
 
+const SAVE_TIMEOUT_MS = 30_000;
+
 /**
  * Save LokiJS DB to IndexedDB.
  * Should work for both Basic and Pro users.
@@ -114,11 +116,14 @@ export async function saveLokiDb(): Promise<boolean> {
 			const origThrottled = db.throttledSaves;
 			db.throttledSaves = false;
 
+			// A ceiling for a store that never answers, not an expected duration: a full save
+			// (first write, the move from the old store) of 38k solves took 6.4 s in WebKit on a
+			// desktop, and a 5 s ceiling skipped the offline hash on that launch.
 			const timeout = setTimeout(() => {
-				console.warn('[Offline] DB save timed out after 5s');
+				console.warn(`[Offline] DB save timed out after ${SAVE_TIMEOUT_MS / 1000}s`);
 				db.throttledSaves = origThrottled;
 				resolve(false);
-			}, 5000);
+			}, SAVE_TIMEOUT_MS);
 
 			db.saveDatabase((err) => {
 				clearTimeout(timeout);

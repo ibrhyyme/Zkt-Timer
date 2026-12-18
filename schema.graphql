@@ -638,6 +638,7 @@ type Solve {
   solve_views: [SolveView]
   smart_device: SmartDevice
   user: PublicUserAccount
+  step_summary: String
   cube: SolveCube
 }
 

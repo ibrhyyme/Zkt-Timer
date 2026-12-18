@@ -2526,6 +2526,7 @@
     "overview_tab": "Áttekintés",
     "time_label": "Idő",
     "deleted_from_other_device": "Ezt a kirakást egy másik eszközről törölték",
+    "moves_need_connection": "A régebbi kirakások forgatásai a szerveren vannak, nem ezen az eszközön. Nyisd meg újra ezt a kirakást, amikor online vagy.",
     "copy": "Másolás",
     "share": "Megosztás",
     "average_copied": "Átlag másolva",

@@ -2501,6 +2501,7 @@
     "overview_tab": "Ringkasan",
     "time_label": "Waktu",
     "deleted_from_other_device": "Solve ini telah dihapus dari perangkat lain",
+    "moves_need_connection": "Gerakan solve lama disimpan di server, bukan di perangkat ini. Buka lagi solve ini saat kamu online.",
     "copy": "Salin",
     "share": "Bagikan",
     "average_copied": "Rata-rata disalin",

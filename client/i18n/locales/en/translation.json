@@ -2526,6 +2526,7 @@
     "overview_tab": "Overview",
     "time_label": "Time",
     "deleted_from_other_device": "This solve was deleted from another device",
+    "moves_need_connection": "Moves of older solves are kept on the server, not on this device. Open this solve again when you're online.",
     "copy": "Copy",
     "share": "Share",
     "average_copied": "Average copied",

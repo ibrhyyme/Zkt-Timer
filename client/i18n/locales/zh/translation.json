@@ -2501,6 +2501,7 @@
     "overview_tab": "概览",
     "time_label": "时间",
     "deleted_from_other_device": "此还原已从其他设备删除",
+    "moves_need_connection": "较早还原的步骤保存在服务器上，不在此设备中。联网后请重新打开此还原。",
     "copy": "复制",
     "share": "分享",
     "average_copied": "平均成绩已复制",

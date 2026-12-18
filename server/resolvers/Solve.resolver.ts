@@ -1,4 +1,4 @@
-import { Arg, Authorized, Ctx, Mutation, Query, Resolver, Int, Float } from 'type-graphql';
+import { Arg, Authorized, Ctx, FieldResolver, Mutation, Query, Resolver, Root, Int, Float } from 'type-graphql';
 import { GraphQLContext } from '../@types/interfaces/server.interface';
 import { Role } from '../middlewares/auth';
 import {
@@ -29,6 +29,7 @@ import { findTombstoned, isTombstoned, listDeletedSince, tombstoneWrites } from 
 import { isPro, isProEnabled } from '../lib/pro';
 import { resolveOwnedLinks } from '../util/solve_links';
 import { SYNC_SOLVE_SCALARS } from '../util/solve/sync_select';
+import { encodeStepSummary } from '../../shared/util/solve/step_summary';
 import { isValidGyroPayload } from '../../shared/smart_cube/gyro_codec';
 import { checkRateLimit } from '../services/rate_limit';
 import { extractIp } from '../util/request';
@@ -771,5 +772,21 @@ export class SolveResolver {
 		await updateUserAccountWithParams(user.id, {
 			last_solve_at: new Date(),
 		});
+	}
+}
+
+/**
+ * Solve.step_summary: the step breakdown as one short string (shared/util/solve/step_summary.ts),
+ * which is what the sync fragment carries to a device instead of the step rows: about 190
+ * bytes against ~2 KB a smart solve. Worked out from the rows the query already loaded, so
+ * there is no column to fill and no old solve to backfill; a query that did not load the rows
+ * (Basic restore, any non-sync read) answers null. The full rows stay on solve_method_steps
+ * for the solve card and older app versions.
+ */
+@Resolver(() => Solve)
+export class SolveStepSummaryResolver {
+	@FieldResolver(() => String, { nullable: true })
+	step_summary(@Root() solve: Solve): string | null {
+		return encodeStepSummary(solve?.solve_method_steps);
 	}
 }

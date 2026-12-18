@@ -281,6 +281,7 @@
 		"esbuild-sass-plugin": "^2.6.0",
 		"esbuild-style-plugin": "^1.6.3",
 		"eslint": "7.14.0",
+		"fake-indexeddb": "6.2.8",
 		"jest": "^28.1.0",
 		"jest-mock-extended": "^2.0.6",
 		"mini-css-extract-plugin": "^2.10.2",

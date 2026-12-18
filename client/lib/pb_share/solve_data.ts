@@ -5,6 +5,8 @@
  * one tested place.
  */
 
+import { solveStepRows } from '../../db/solves/stats/step_rows';
+
 interface StepLike {
 	step_name?: string | null;
 	parent_name?: string | null;
@@ -21,6 +23,8 @@ export interface SolveLike {
 	is_smart_cube?: boolean | null;
 	smart_turn_count?: number | null;
 	solve_method_steps?: StepLike[] | null;
+	/** The light form an older solve keeps on the device (step_rows.ts). */
+	step_summary?: string | null;
 }
 
 /** The cube every solve was stamped with; null when any differs or has none. */
@@ -47,7 +51,7 @@ export interface SmartStats {
  */
 export function solveTurns(s: SolveLike): number {
 	if ((s.smart_turn_count || 0) > 0) return s.smart_turn_count as number;
-	const steps = (s.solve_method_steps || []).filter((x) => x.step_name !== 'inspection' && x.step_name !== 'full');
+	const steps = solveStepRows<StepLike>(s).filter((x) => x.step_name !== 'inspection' && x.step_name !== 'full');
 	const parents = new Set(steps.map((x) => x.parent_name).filter(Boolean));
 	return steps.filter((x) => !parents.has(x.step_name)).reduce((a, x) => a + Math.max(0, x.turn_count || 0), 0);
 }
@@ -139,7 +143,7 @@ export function solvePhases(steps: StepLike[] | null | undefined): CardPhase[] {
 export function averagePhases(solves: SolveLike[]): { phases: CardPhase[]; count: number } | null {
 	const breakdowns = solves
 		.filter((s) => s.is_smart_cube && !s.dnf)
-		.map((s) => solvePhases(s.solve_method_steps))
+		.map((s) => solvePhases(solveStepRows<StepLike>(s)))
 		.filter((p) => p.length);
 	if (!breakdowns.length) return null;
 	const bySignature = new Map<string, CardPhase[][]>();

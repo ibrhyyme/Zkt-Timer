@@ -4,6 +4,7 @@ import { canReadSync } from '../lib/sync-gate';
 import { getStore } from '../components/store';
 import { onVisibilityChange } from '../util/app-visibility';
 import { afterNextPaint } from '../util/after-paint';
+import { setLegacyStoreLoadedHandler } from './lokijs';
 
 // The one way a data change gets written to IndexedDB (and, for Pro, announced to other
 // devices through the offline hash). Timing rules and the reasons for them are in
@@ -62,7 +63,7 @@ function bindLifecycle() {
 }
 
 /** A change was made to local data. `destructive` for deletions and merges. */
-export function requestPersist(opts: {destructive?: boolean} = {}): Promise<void> {
+export function requestPersist(opts: {destructive?: boolean; localOnly?: boolean} = {}): Promise<void> {
 	if (typeof window === 'undefined') {
 		return Promise.resolve();
 	}
@@ -80,6 +81,10 @@ export function requestPersist(opts: {destructive?: boolean} = {}): Promise<void
 export function persistWithHash(): Promise<void> {
 	return requestPersist({destructive: true});
 }
+
+// A database loaded from the old single-string store is written to the chunked one at the
+// next quiet moment; until that save completes, each launch reads the old copy again.
+setLegacyStoreLoadedHandler(() => void requestPersist({localOnly: true}));
 
 /** Write whatever is pending now (before a reload, when the page is hidden). */
 export function flushPersist(): Promise<void> {

@@ -39,7 +39,7 @@ import {
 	importSessionsInChunks,
 	importSolvesInChunks,
 } from '../settings/data/import_data/review_import/chunked_import';
-import { getAllQueued, getPendingSessionCreateIds } from '../../util/offline-queue';
+import { getAllQueued, getInFlightIds, getPendingSessionCreateIds } from '../../util/offline-queue';
 import { getSolveTombstones } from '../../util/solve-tombstones';
 import { requestQueueFlush } from '../../util/offline-sync';
 import { isConnectivityError } from '../../util/offline-replay';
@@ -50,6 +50,7 @@ import { initNetworkListener } from '../../util/native-plugins';
 import { persistWithHash, requestPersist } from '../../db/persist';
 import { fetchSiteConfig } from '../../util/hooks/useSiteConfig';
 import { backfillLocalStepRows } from '../../db/solves/local-analysis';
+import { trimHeavyFields } from '../../db/solves/trim_heavy';
 import { refreshCubes } from '../../lib/cubes/sync';
 import { migrateCubeLink } from '../../db/solves/migrate_cube_link';
 import { getDeviceId, initDeviceId } from '../../util/device-id';
@@ -253,7 +254,6 @@ export async function initAppData(me: UserAccount, dispatch: Dispatch<any>, call
 				initLokiDb({
 					autoload: false,
 				});
-				await initAdapterCatalog();
 			}
 		}
 
@@ -423,8 +423,11 @@ async function loadNonCriticalData(
 
 	// Full-sync backfill: push local solves/sessions not yet on the server.
 	// Runs for every logged-in user (Basic included), idempotent via id-diff + skipDuplicates.
+	// Then, with the server's id list in hand, older solves go down to their light row.
 	if (canWriteSync()) {
-		backfillLocalDataToServer().catch((e) => console.error('[Backfill] failed:', e));
+		backfillLocalDataToServer()
+			.then((serverSolveIds) => (serverSolveIds ? trimLocalHeavyFields(serverSolveIds, _me) : undefined))
+			.catch((e) => console.error('[Backfill] failed:', e));
 	}
 
 	// Clean up stale solves when tab becomes visible
@@ -644,27 +647,6 @@ async function runDeferredBootReconcile(): Promise<void> {
 	} finally {
 		deferredReconcileRunning = false;
 	}
-}
-
-/**
- * Pre-initialize LokiJS IndexedDB adapter catalog.
- * The adapter's saveDatabase method does lazy-init when catalog is null, but
- * due to callback wrapping bug in recursive calls, save always fails.
- */
-async function initAdapterCatalog(): Promise<void> {
-	await new Promise<void>((resolve) => {
-		const adapter = getLokiDb().persistenceAdapter as any;
-		const timeout = setTimeout(() => resolve(), 3000);
-		if (adapter?.getDatabaseList) {
-			adapter.getDatabaseList(() => {
-				clearTimeout(timeout);
-				resolve();
-			});
-		} else {
-			clearTimeout(timeout);
-			resolve();
-		}
-	});
 }
 
 let visibilityListenerRegistered = false;
@@ -903,7 +885,7 @@ async function backfillMissingMethodSteps(): Promise<void> {
 
 	const smartSolves = db.find({ is_smart_cube: true });
 	const missingIds = smartSolves
-		.filter((s) => !s.solve_method_steps || s.solve_method_steps.length === 0)
+		.filter((s) => !(s as any).step_summary && (!s.solve_method_steps || s.solve_method_steps.length === 0))
 		.map((s) => s.id);
 
 	if (!missingIds.length) return;
@@ -977,8 +959,12 @@ async function refetchMethodSteps(ids: string[]): Promise<boolean> {
 				if (typeof fetched.is_smart_cube === 'boolean' && fetched.is_smart_cube !== existing.is_smart_cube) {
 					existing.is_smart_cube = fetched.is_smart_cube;
 				}
-				if (fetched.solve_method_steps && fetched.solve_method_steps.length) {
-					existing.solve_method_steps = fetched.solve_method_steps;
+				// The sync fragment brings the summary, not the rows. Rows left on the row would
+				// be read before it (solveStepRows) and hide the server's newer breakdown.
+				const summary = (fetched as any).step_summary;
+				if (summary) {
+					(existing as any).step_summary = summary;
+					delete existing.solve_method_steps;
 				}
 				db.update(existing);
 				updated++;
@@ -1501,13 +1487,14 @@ async function migrateLocalDataToServer(): Promise<boolean> {
  * Sessions go first (solve FK depends on session_id); on session failure, solve backfill
  * is skipped to avoid orphan FK violations.
  */
-async function backfillLocalDataToServer(): Promise<void> {
+/** Answers the ids the server held before the upload, or null when they could not be read. */
+async function backfillLocalDataToServer(): Promise<Set<string> | null> {
 	const sessionCollection = getLokiDb().getCollection('sessions');
 	const solveCollection = getLokiDb().getCollection('solves');
 
 	const localSessions = sessionCollection ? sessionCollection.find() : [];
 	const localSolves = solveCollection ? solveCollection.find() : [];
-	if (!localSessions.length && !localSolves.length) return;
+	if (!localSessions.length && !localSolves.length) return null;
 
 	// Fetch server-side ids (lightweight, id-only, LOGGED_IN-gated — no content exposure)
 	let serverSessionIds: Set<string>;
@@ -1529,7 +1516,7 @@ async function backfillLocalDataToServer(): Promise<void> {
 		serverSolveIds = new Set(solRes.data.mySolveIds || []);
 	} catch (e) {
 		console.error('[Backfill] Could not fetch server ids, skipping:', e);
-		return;
+		return null;
 	}
 
 	// Upload missing sessions first (FK dependency)
@@ -1543,7 +1530,7 @@ async function backfillLocalDataToServer(): Promise<void> {
 		const result = await importSessionsInChunks(sessionInputs, () => {});
 		if (result.failureCount > 0) {
 			console.error('[Backfill] Session chunks failed, skipping solve backfill', result.errors);
-			return;
+			return serverSolveIds;
 		}
 	}
 
@@ -1581,6 +1568,38 @@ async function backfillLocalDataToServer(): Promise<void> {
 			`[Backfill] Uploaded ${missingSessions.length} sessions, ${uploadedSolves}/${missingSolves.length} solves` +
 				(solveResult?.skippedCount ? ` (${solveResult.skippedCount} unstorable, skipped)` : '')
 		);
+	}
+	return serverSolveIds;
+}
+
+/**
+ * Older solves keep only their light row on the device (db/solves/trim_heavy.ts): the step
+ * rows and move lists of a whole history passed the iPhone web view's memory limit. Only
+ * solves the server already holds, none with a queued create or update.
+ */
+async function trimLocalHeavyFields(serverSolveIds: Set<string>, me: UserAccount): Promise<void> {
+	const db = getSolveDb();
+	if (!db) return;
+
+	const pending = new Set<string>(getInFlightIds());
+	try {
+		for (const m of await getAllQueued()) {
+			if (m.mutationName === 'createSolve' && m.variables?.input?.id) pending.add(m.variables.input.id);
+			if (m.mutationName === 'updateSolve' && m.variables?.id) pending.add(m.variables.id);
+		}
+	} catch {
+		return; // an unreadable queue gives no protection: leave everything as it is
+	}
+
+	const proNow = isProEnabled() && isPro(me);
+	const changed = trimHeavyFields(db, {
+		onServer: serverSolveIds,
+		pending,
+		movesOnServer: (s) => !!s.is_virtual_cube || proNow,
+	});
+	if (changed > 0) {
+		console.log(`[Trim] ${changed} older solves kept as light rows`);
+		void requestPersist();
 	}
 }
 

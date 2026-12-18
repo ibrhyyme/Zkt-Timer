@@ -2512,6 +2512,7 @@
     "overview_tab": "Genel Bakış",
     "time_label": "Süre",
     "deleted_from_other_device": "Bu çözüm başka bir cihazdan silinmiş",
+    "moves_need_connection": "Eski çözümlerin hamleleri cihazında değil, sunucuda durur. İnternete bağlıyken bu çözümü yeniden aç.",
     "copy": "Kopyala",
     "share": "Paylaş",
     "average_copied": "Average kopyalandı",

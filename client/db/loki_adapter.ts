@@ -26,10 +26,17 @@ export class StorageRefusedError extends Error {
 	}
 }
 
-/** Opens the catalog once and closes it: null when the adapter can go ahead, else the reason. */
-function catalogProblem(): Promise<Error | null> {
+interface CatalogProbe {
+	/** Why the catalog cannot be used, or null. */
+	problem: Error | null;
+	/** There was no catalog (first visit); the probe did not create one. */
+	isNew: boolean;
+}
+
+/** Opens the catalog once and closes it, creating nothing. */
+function probeCatalog(): Promise<CatalogProbe> {
 	return new Promise((resolve) => {
-		const refused = (reason: unknown) => resolve(new StorageRefusedError(reason));
+		const refused = (reason: unknown) => resolve({problem: new StorageRefusedError(reason), isNew: false});
 		try {
 			const request = indexedDB.open(CATALOG_DB, CATALOG_VERSION);
 			let isNew = false;
@@ -40,15 +47,58 @@ function catalogProblem(): Promise<Error | null> {
 			};
 			request.onsuccess = () => {
 				request.result.close();
-				resolve(null);
+				resolve({problem: null, isNew: false});
 			};
 			request.onerror = (event) => {
 				event.preventDefault();
-				if (isNew) resolve(null);
+				if (isNew) resolve({problem: null, isNew: true});
 				else refused(request.error);
 			};
 		} catch (e) {
 			refused(e);
+		}
+	});
+}
+
+/** Null when the adapter can go ahead, else the reason. */
+function catalogProblem(): Promise<Error | null> {
+	return probeCatalog().then((probe) => probe.problem);
+}
+
+/**
+ * The database as the old adapter saved it (one string), for the move to the chunked store
+ * (incremental_adapter.ts). Answers null when there is none, without creating the catalog on a
+ * device that never had one; a StorageRefusedError when it is there but cannot be read.
+ */
+export function readLegacyDatabase(dbname: string, callback: (value: string | null | Error) => void) {
+	void probeCatalog().then(({problem, isNew}) => {
+		if (problem) callback(problem);
+		else if (isNew) callback(null);
+		else {
+			const adapter = new SafeLokiAdapter();
+			adapter.loadDatabase(dbname, (value) => {
+				(adapter as any).closeDatabase();
+				callback(value instanceof Error || typeof value === 'string' ? value : null);
+			});
+		}
+	});
+}
+
+/** Removes the old adapter's copy of a database. Always answers; there may be nothing to remove. */
+export function deleteLegacyDatabase(dbname: string, callback: () => void) {
+	void probeCatalog().then(({problem, isNew}) => {
+		if (problem || isNew) {
+			callback();
+			return;
+		}
+		const adapter = new SafeLokiAdapter();
+		try {
+			adapter.deleteDatabase(dbname, () => {
+				(adapter as any).closeDatabase();
+				callback();
+			});
+		} catch {
+			callback();
 		}
 	});
 }

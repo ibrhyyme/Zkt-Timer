@@ -2501,6 +2501,7 @@
     "overview_tab": "개요",
     "time_label": "기록",
     "deleted_from_other_device": "다른 기기에서 삭제된 솔빙이에요",
+    "moves_need_connection": "오래된 솔빙의 회전 기록은 이 기기가 아니라 서버에 있어요. 온라인일 때 이 솔빙을 다시 열어 주세요.",
     "copy": "복사",
     "share": "공유",
     "average_copied": "평균 복사됨",

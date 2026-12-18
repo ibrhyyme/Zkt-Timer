@@ -3,6 +3,7 @@ import { gql } from '@apollo/client';
 // What every sync read brings to this device (delta sync, reconciliation, Basic restore).
 // Each scalar here must also be in the server's select, SYNC_SOLVE_SCALARS in
 // server/util/solve/sync_select.ts, or it arrives as null; sync_solve_select.test.ts checks it.
+// step_summary is the exception: worked out from the step rows the select loads.
 export const MICRO_SOLVE_FRAGMENT = gql`
 	fragment MicroSolveFragment on Solve {
 		id
@@ -26,20 +27,11 @@ export const MICRO_SOLVE_FRAGMENT = gql`
 		started_at
 		ended_at
 		phase_splits
-		solve_method_steps {
-			step_name
-			total_time
-			recognition_time
-			turn_count
-			tps
-			oll_case_key
-			pll_case_key
-			case_key
-			case_set
-			skipped
-			parent_name
-			step_index
-		}
+		# The step breakdown as one short string, not the rows (~190 bytes against ~2 KB a
+		# smart solve): the rows of a large history passed the iPhone web view's memory limit.
+		# Readers go through solveStepRows (client/db/solves/stats/step_rows.ts); the card
+		# fetches a solve's full rows and moves from the server when it is opened.
+		step_summary
 	}
 `;
 

@@ -6,7 +6,7 @@
 // something on this device worth offering to move.
 
 import Loki from 'lokijs';
-import SafeLokiAdapter from '../db/loki_adapter';
+import ZktLokiAdapter from '../db/incremental_adapter';
 import {getLocalStorage, setLocalStorage, deleteLocalStorage} from './data/local_storage';
 import {getSolveDb} from '../db/solves/init';
 import {ANON_DB_NAME, stripLokiJsMetadata} from '../db/lokijs';
@@ -78,7 +78,7 @@ function openAnonDbStandalone(): Promise<Loki | null> {
 
 		try {
 			const db = new Loki(ANON_DB_NAME, {
-				adapter: new SafeLokiAdapter(),
+				adapter: new ZktLokiAdapter(),
 				autosave: false,
 				autoload: false,
 			} as any);
