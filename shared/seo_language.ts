@@ -28,6 +28,17 @@ export function localizedPath(path: string, lang: SupportedLanguage): string {
 	return lang === FALLBACK_LANGUAGE ? target : `${target}?${LANGUAGE_QUERY_PARAM}=${lang}`;
 }
 
+/**
+ * Pages whose body is one person's or one competition's data, the same in every language:
+ * a cuber profile and a WCA competition's main page. They keep one address (the bare path)
+ * as canonical and get no hreflang. With 23 language links each, every profile and
+ * competition was 23 URLs to Google, which crawled the copies, indexed none of them and spent
+ * its crawl time there instead of on the trainer and timer translations.
+ */
+export function isSingleLanguagePath(path: string): boolean {
+	return /^\/user\/[^/]+\/?$/.test(path) || /^\/competitions\/(?!records\/?$)[^/]+\/?$/.test(path);
+}
+
 export interface LanguageAlternate {
 	hrefLang: string;
 	path: string;

@@ -41,6 +41,7 @@ import {
 	MY_SETS_PATH,
 	buildAlgorithmsPath,
 	buildSetPath,
+	keepLanguageParam,
 	legacyAlgorithmsTarget,
 	parseTrainerPath,
 	parseTrainerSearch,
@@ -268,6 +269,7 @@ export function useTrainerUrlSync() {
 			}
 		}
 
+		target = keepLanguageParam(target, loc.search);
 		const [targetPath] = target.split('?');
 		const current = loc.pathname + loc.search;
 		if (target !== current) {

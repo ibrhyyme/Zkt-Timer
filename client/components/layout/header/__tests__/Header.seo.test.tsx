@@ -40,6 +40,15 @@ describe('Header language URLs', () => {
 	it('leaves hreflang off noindex pages', () => {
 		expect(headLinks('/settings', 'tr')).not.toContain('hrefLang');
 	});
+
+	it('gives profiles and competitions one address in every language', () => {
+		for (const path of ['/user/ibrhyyme', '/competitions/WC2025']) {
+			const links = headLinks(path, 'tr');
+			expect(links).toContain(`rel="canonical" href="https://zktimer.app${path}"`);
+			expect(links).not.toContain('hrefLang');
+		}
+		expect(headLinks('/competitions/records', 'tr')).toContain('rel="canonical" href="https://zktimer.app/competitions/records?lang=tr"');
+	});
 });
 
 /** The <title>, meta tags and link tags react-helmet produces for `path` in `lang`. */

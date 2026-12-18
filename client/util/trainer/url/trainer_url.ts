@@ -30,6 +30,7 @@ import type {StudyMode, TrainerMode, TrainerView} from '../../../components/trai
 import type {RecognitionView} from '../../../components/trainer/recognition/types';
 import type {EfficiencyView} from '../../../components/trainer/efficiency/types';
 import {idFromSlugWithId, slugWithId} from '../../../../shared/url_slug';
+import {LANGUAGE_QUERY_PARAM} from '../../../../shared/seo_language';
 
 export type TrainerEntry = 'modes' | 'algorithms' | 'sets' | 'community' | 'recognition' | 'efficiency' | 'ollcp' | 'csp-trace';
 
@@ -235,6 +236,21 @@ export function buildAlgorithmsPath(
 	else if (query.cat) parts.push('cat=' + encodeURIComponent(query.cat));
 	if (query.mode === 'smart') parts.push('mode=smart');
 	return parts.length ? `${path}?${parts.join('&')}` : path;
+}
+
+/**
+ * `target` with the current address's `?lang=` carried over. A translated page (`?lang=de`) is
+ * its own canonical URL; dropping the parameter while the page loads reads to Google as a
+ * redirect to the English page, and the translation is never indexed.
+ */
+export function keepLanguageParam(target: string, currentSearch: string | null | undefined): string {
+	const lang = new URLSearchParams(currentSearch || '').get(LANGUAGE_QUERY_PARAM);
+	if (!lang) return target;
+	const [path, qs = ''] = target.split('?');
+	const params = new URLSearchParams(qs);
+	if (params.has(LANGUAGE_QUERY_PARAM)) return target;
+	params.set(LANGUAGE_QUERY_PARAM, lang);
+	return `${path}?${params.toString()}`;
 }
 
 /**

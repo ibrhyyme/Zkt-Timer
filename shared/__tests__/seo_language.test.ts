@@ -1,4 +1,4 @@
-import {languageAlternates, languageFromQuery, localizedPath} from '../seo_language';
+import {isSingleLanguagePath, languageAlternates, languageFromQuery, localizedPath} from '../seo_language';
 
 describe('localizedPath', () => {
 	it('keeps the bare path for the fallback language', () => {
@@ -39,5 +39,18 @@ describe('languageFromQuery', () => {
 		expect(languageFromQuery('sv')).toBeNull();
 		expect(languageFromQuery(['tr', 'en'])).toBeNull();
 		expect(languageFromQuery(undefined)).toBeNull();
+	});
+});
+
+describe('isSingleLanguagePath', () => {
+	it('covers a profile and a competition main page', () => {
+		expect(isSingleLanguagePath('/user/ibrhyyme')).toBe(true);
+		expect(isSingleLanguagePath('/competitions/WC2025')).toBe(true);
+	});
+
+	it('keeps lists and every other page translated', () => {
+		for (const path of ['/competitions', '/competitions/records', '/timer', '/trainer/algorithms/oll', '/user']) {
+			expect(isSingleLanguagePath(path)).toBe(false);
+		}
 	});
 });

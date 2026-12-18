@@ -6,7 +6,7 @@ import { resourceUri } from '../../../util/storage';
 import { useBattleLaunch } from '../../battle/useBattleLaunch';
 import { battleCanonicalPath, isLaunchNoIndexPath } from '../../battle/battle_landing_modes';
 import { FALLBACK_LANGUAGE, LANGUAGE_INFO, SUPPORTED_LANGUAGES, matchSupportedLanguage } from '../../../../shared/i18n_language';
-import { languageAlternates, localizedPath } from '../../../../shared/seo_language';
+import { isSingleLanguagePath, languageAlternates, localizedPath } from '../../../../shared/seo_language';
 import { TrainerCategorySeo, trainerCategoryCopy } from '../../../util/trainer/category_seo';
 import { useTrainerCategorySeo } from '../../../util/trainer/useTrainerCategorySeo';
 // process.env variables are defined by esbuild, no need to import process
@@ -501,8 +501,10 @@ export default function Header(props: Props) {
 	const trainerCategory = useTrainerCategorySeo(currentPath);
 	const canonicalPath = battleCanonicalPath(currentPath, launched);
 	// Each translation is its own canonical page (?lang=tr), or Google folds it into the
-	// English one and the hreflang links below are ignored.
-	const fullUrl = `${SITE_URL}${localizedPath(canonicalPath, lang)}`;
+	// English one and the hreflang links below are ignored. Profiles and competitions are
+	// the same data in every language: one address, no hreflang.
+	const singleLanguage = isSingleLanguagePath(canonicalPath);
+	const fullUrl = `${SITE_URL}${localizedPath(canonicalPath, singleLanguage ? FALLBACK_LANGUAGE : lang)}`;
 
 	// Page-specific default SEO metadata
 	let pageTitle = props.title;
@@ -536,7 +538,7 @@ export default function Header(props: Props) {
 			<link rel="icon" type="image/png" href="/public/images/zkt-logo.png?v=2" />
 
 			{shouldNoIndex && <meta name="robots" content="noindex, nofollow" />}
-			{!shouldNoIndex && renderLanguageAlternates(canonicalPath)}
+			{!shouldNoIndex && !singleLanguage && renderLanguageAlternates(canonicalPath)}
 
 			<meta name="description" content={finalDesc} />
 			<meta name="keywords" content={pageKeywords} />

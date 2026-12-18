@@ -2,9 +2,6 @@ import React, {useEffect} from 'react';
 import './Trainer.scss';
 import PageTitle from '../common/page_title/PageTitle';
 import block from '../../styles/bem';
-import Header from '../layout/header/Header';
-import {useLocation} from 'react-router-dom';
-import {useTranslation} from 'react-i18next';
 import {TrainerProvider, useTrainerContext} from './TrainerContext';
 import {useTrainerUrlSync} from './hooks/useTrainerUrlSync';
 import AlgorithmSelector from './panels/algorithm_selector/AlgorithmSelector';
@@ -176,9 +173,6 @@ function TrainerContent() {
 }
 
 export default function Trainer() {
-	const {t} = useTranslation();
-	const location = useLocation();
-
 	useEffect(() => {
 		ensureCubingReady();
 		ensureKPuzzleReady();
@@ -209,7 +203,6 @@ export default function Trainer() {
 		<FeatureGuard feature="trainer_enabled" pageNameKey="nav.trainer">
 		<TrainerProvider>
 			<div className={b()}>
-				<Header title={t('trainer.page_title')} path={location.pathname} />
 				<PageTitle pageName="Trainer" />
 				<TrainerContent />
 			</div>

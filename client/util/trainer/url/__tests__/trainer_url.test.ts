@@ -8,6 +8,7 @@ import {
 	buildSetPath,
 	setPathSegment,
 	legacyAlgorithmsTarget,
+	keepLanguageParam,
 	recognitionSubToView,
 	recognitionViewToSub,
 	efficiencySubToView,
@@ -315,5 +316,21 @@ describe('efficiency sub ↔ view', () => {
 	});
 	it('bilinmeyen sub → null', () => {
 		expect(efficiencySubToView('bogus')).toBeNull();
+	});
+});
+
+describe('keepLanguageParam', () => {
+	it('carries ?lang= from the current address onto a category page', () => {
+		expect(keepLanguageParam('/trainer/algorithms/pll', '?lang=tr')).toBe('/trainer/algorithms/pll?lang=tr');
+	});
+
+	it('adds it next to the address\'s own query', () => {
+		expect(keepLanguageParam(buildAlgorithmsPath(null, {cat: 'oll', mode: 'smart'}), '?lang=de&mode=smart')).toBe('/trainer/algorithms/oll?mode=smart&lang=de');
+	});
+
+	it('leaves the target alone without ?lang= or when it already has one', () => {
+		expect(keepLanguageParam('/trainer/algorithms/pll', '')).toBe('/trainer/algorithms/pll');
+		expect(keepLanguageParam('/trainer/algorithms/pll', '?mode=smart')).toBe('/trainer/algorithms/pll');
+		expect(keepLanguageParam('/trainer/community?lang=ja&q=x', '?lang=ja&q=x')).toBe('/trainer/community?lang=ja&q=x');
 	});
 });
