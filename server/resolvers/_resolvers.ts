@@ -55,6 +55,7 @@ export * from './AlgSet.resolver';
 export * from './Battle.resolver';
 export * from './AdminReport.resolver';
 export * from './AdminAnalytics.resolver';
+export * from './AdminActivityReport.resolver';
 export * from './AdminUserDetail.resolver';
 export * from './AdminAudit.resolver';
 export * from './ZktJudge.resolver';

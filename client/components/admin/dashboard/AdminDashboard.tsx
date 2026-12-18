@@ -1,12 +1,11 @@
 import React from 'react';
-import SelectMenu from '../../common/select_menu/SelectMenu';
 import {gql} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
+import {useDispatch} from 'react-redux';
 import {Link, useHistory} from 'react-router-dom';
 import {
 	ArrowClockwise,
-	CaretDown,
-	CaretUp,
+	CaretRight,
 	ChatCircleText,
 	ChatsCircle,
 	CheckCircle,
@@ -26,31 +25,37 @@ import {
 import {gqlQuery} from '../../api';
 import AvatarImage from '../../common/avatar/avatar_image/AvatarImage';
 import {socketClient} from '../../../util/socket/socketio';
-import GrowthReportPanel from './GrowthReportPanel';
+import GrowthReportModal from './GrowthReportModal';
+import ActivityReportModal from './ActivityReportModal';
 import DauSparkline, {DailyCount} from './DauSparkline';
 import IconButton from '../../common/icon_button/IconButton';
 import Button from '../../common/button/Button';
 import {openDirectMessage} from '../../../util/chat-bubbles';
 import {computeDelta} from './dashboard_delta';
 import {openManageUser} from '../manage_user/manage_user_util';
+import {closeModal, openModal} from '../../../actions/general';
+import {ReportPeriod} from '../../../../shared/util/report_period';
+import {istanbulTodayKey} from './report_format';
+import {rowLinkProps} from './row_link';
 import './AdminDashboard.scss';
 
 // Loaded once on open, again from the Refresh button, and when the tab comes back into
 // view after this long. Nothing runs while the page sits idle (owner's battery rule).
 const REFRESH_ON_RETURN_MS = 60_000;
 
-type ActivityPanel = 'day' | 'week' | 'month' | 'online';
-// The signup and solve cards open the growth report in place. A total starts on the
-// all-years table; a "today"/"this week" card starts on this month's days. "Total users"
-// keeps its link to /admin/users: the report is one card away.
-type ReportPanel = 'signups_today' | 'signups_week' | 'solves_today' | 'solves_week' | 'solves_total';
-type ExpandedPanel = ActivityPanel | ReportPanel;
+// The report modals: wide enough for a day table's seven columns on a desktop.
+const MODAL_WIDTH = 1040;
 
-const REPORT_PRESET: Record<ReportPanel, {metric: 'signups' | 'solves'; thisMonth: boolean}> = {
+// The signup and solve cards open the growth report in a modal. A total starts on the
+// all-years table; a "today"/"this week" card starts on this month's days, its list of
+// who solved on today or this week. "Total users" keeps its link to /admin/users.
+type ReportPanel = 'signups_today' | 'signups_week' | 'solves_today' | 'solves_week' | 'solves_total';
+
+const REPORT_PRESET: Record<ReportPanel, {metric: 'signups' | 'solves'; thisMonth: boolean; solvers?: 'day' | 'week'}> = {
 	signups_today: {metric: 'signups', thisMonth: true},
 	signups_week: {metric: 'signups', thisMonth: true},
-	solves_today: {metric: 'solves', thisMonth: true},
-	solves_week: {metric: 'solves', thisMonth: true},
+	solves_today: {metric: 'solves', thisMonth: true, solvers: 'day'},
+	solves_week: {metric: 'solves', thisMonth: true, solvers: 'week'},
 	solves_total: {metric: 'solves', thisMonth: false},
 };
 
@@ -148,32 +153,6 @@ const STATS_QUERY = gql`
 	}
 `;
 
-const ACTIVE_USERS_QUERY = gql`
-	query AdminActiveUsers($period: String!, $monthYear: String) {
-		adminActiveUsers(period: $period, monthYear: $monthYear) {
-			rows {
-				user {
-					id
-					username
-					is_pro
-					profile {
-						pfp_image {
-							id
-							user_id
-							storage_path
-						}
-					}
-				}
-				active_minutes
-				last_seen_at
-			}
-			total_active_users
-			total_active_minutes
-			available_months
-		}
-	}
-`;
-
 interface RowUser {
 	id: string;
 	username: string;
@@ -186,19 +165,6 @@ interface RowUser {
 interface OnlineUserRow {
 	tabCount: number;
 	user: RowUser;
-}
-
-interface ActiveUserRow {
-	user: RowUser;
-	active_minutes: number;
-	last_seen_at?: string | null;
-}
-
-interface AdminActiveUsersResult {
-	rows: ActiveUserRow[];
-	total_active_users: number;
-	total_active_minutes: number;
-	available_months: string[];
 }
 
 function useNumberFormat() {
@@ -228,21 +194,20 @@ interface CardProps {
 	/** Something here needs a look (a failed payment). */
 	attention?: boolean;
 	to?: string;
+	/** Opens the card's report in a modal. */
 	onClick?: () => void;
-	expanded?: boolean;
 }
 
-function StatCard({icon, label, value, sub, compare, attention, to, onClick, expanded}: CardProps) {
+function StatCard({icon, label, value, sub, compare, attention, to, onClick}: CardProps) {
 	const fmt = useNumberFormat();
 	const delta = compare ? computeDelta(compare.current, compare.previous) : null;
-	const expandable = !!onClick;
+	const opens = !!onClick;
 
 	const content = (
 		<div
 			className={[
 				'zt-admin-dashboard__card',
 				attention ? 'zt-admin-dashboard__card--attention' : '',
-				expanded ? 'zt-admin-dashboard__card--expanded' : '',
 			].join(' ')}
 		>
 			<div className="zt-admin-dashboard__card-label">
@@ -259,9 +224,9 @@ function StatCard({icon, label, value, sub, compare, attention, to, onClick, exp
 				</div>
 			)}
 			{sub && <div className="zt-admin-dashboard__card-sub">{sub}</div>}
-			{expandable && (
+			{opens && (
 				<span className="zt-admin-dashboard__card-caret" aria-hidden="true">
-					{expanded ? <CaretUp size={16} weight="bold" /> : <CaretDown size={16} weight="bold" />}
+					<CaretRight size={16} weight="bold" />
 				</span>
 			)}
 		</div>
@@ -276,43 +241,12 @@ function StatCard({icon, label, value, sub, compare, attention, to, onClick, exp
 	}
 	if (onClick) {
 		return (
-			<button type="button" onClick={onClick} aria-expanded={!!expanded} className="zt-admin-dashboard__card-button">
+			<button type="button" onClick={onClick} aria-haspopup="dialog" className="zt-admin-dashboard__card-button">
 				{content}
 			</button>
 		);
 	}
 	return content;
-}
-
-function formatDuration(minutes: number, t: (k: string) => string): string {
-	const h = Math.floor(minutes / 60);
-	const m = minutes % 60;
-	if (h === 0) return `${m} ${t('admin_dashboard.duration_min')}`;
-	if (m === 0) return `${h} ${t('admin_dashboard.duration_hour')}`;
-	return `${h} ${t('admin_dashboard.duration_hour')} ${m} ${t('admin_dashboard.duration_min')}`;
-}
-
-function formatRelative(iso: string | null | undefined, t: (k: string, opts?: any) => string): string {
-	if (!iso) return '-';
-	const ms = Date.now() - new Date(iso).getTime();
-	const min = Math.floor(ms / 60000);
-	if (min < 1) return t('admin_dashboard.just_now');
-	if (min < 60) return t('admin_dashboard.min_ago', {count: min});
-	const h = Math.floor(min / 60);
-	if (h < 24) return t('admin_dashboard.hour_ago', {count: h});
-	const d = Math.floor(h / 24);
-	return t('admin_dashboard.day_ago', {count: d});
-}
-
-function formatMonthLabel(ym: string, locale: string): string {
-	const m = /^(\d{4})-(\d{2})$/.exec(ym);
-	if (!m) return ym;
-	const date = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, 1));
-	try {
-		return new Intl.DateTimeFormat(locale, {month: 'long', year: 'numeric'}).format(date);
-	} catch {
-		return ym;
-	}
 }
 
 function formatClock(d: Date, locale: string): string {
@@ -321,158 +255,6 @@ function formatClock(d: Date, locale: string): string {
 	} catch {
 		return d.toTimeString().slice(0, 5);
 	}
-}
-
-function getCurrentIstanbulMonthYear(): string {
-	const parts = new Intl.DateTimeFormat('en-GB', {
-		timeZone: 'Europe/Istanbul',
-		year: 'numeric',
-		month: '2-digit',
-	}).formatToParts(new Date());
-	const year = parts.find((p) => p.type === 'year')?.value || '';
-	const month = parts.find((p) => p.type === 'month')?.value || '';
-	return `${year}-${month}`;
-}
-
-/** A row that opens the member's admin page, by mouse or keyboard. */
-function rowLinkProps(open: () => void) {
-	return {
-		role: 'link' as const,
-		tabIndex: 0,
-		onClick: open,
-		onKeyDown: (e: React.KeyboardEvent) => {
-			if (e.key === 'Enter' || e.key === ' ') {
-				e.preventDefault();
-				open();
-			}
-		},
-	};
-}
-
-function ActiveUsersPanel({period}: {period: 'day' | 'week' | 'month'}) {
-	const {t, i18n} = useTranslation();
-	const history = useHistory();
-	const [result, setResult] = React.useState<AdminActiveUsersResult | null>(null);
-	const [loading, setLoading] = React.useState(true);
-	const [failed, setFailed] = React.useState(false);
-	const [attempt, setAttempt] = React.useState(0);
-	const [selectedMonth, setSelectedMonth] = React.useState<string | null>(null);
-
-	const currentMonth = React.useMemo(() => getCurrentIstanbulMonthYear(), []);
-	const effectiveMonth = period === 'month' ? selectedMonth ?? currentMonth : null;
-
-	React.useEffect(() => {
-		let cancelled = false;
-		setLoading(true);
-		setFailed(false);
-		const variables: {period: string; monthYear?: string} = {period};
-		if (period === 'month' && selectedMonth && selectedMonth !== currentMonth) {
-			variables.monthYear = selectedMonth;
-		}
-		gqlQuery<{adminActiveUsers: AdminActiveUsersResult}>(ACTIVE_USERS_QUERY, variables, 'no-cache')
-			.then((res) => {
-				if (!cancelled) setResult(res.data.adminActiveUsers || null);
-			})
-			.catch(() => {
-				// A failed request is not an empty week: say so, or the card's count and an
-				// empty list contradict each other.
-				if (!cancelled) {
-					setResult(null);
-					setFailed(true);
-				}
-			})
-			.finally(() => {
-				if (!cancelled) setLoading(false);
-			});
-		return () => {
-			cancelled = true;
-		};
-	}, [period, selectedMonth, currentMonth, attempt]);
-
-	const monthOptions = React.useMemo(() => {
-		if (period !== 'month') return [];
-		const fromServer = result?.available_months ?? [];
-		const merged = Array.from(new Set([currentMonth, ...fromServer]));
-		merged.sort((a, b) => (a < b ? 1 : -1));
-		return merged;
-	}, [period, result?.available_months, currentMonth]);
-
-	return (
-		<div className="zt-admin-dashboard__expand-panel">
-			{period === 'month' && monthOptions.length > 0 && (
-				<div className="zt-admin-dashboard__month-controls">
-					<span className="zt-admin-dashboard__month-label">{t('admin_dashboard.select_month')}</span>
-					<SelectMenu
-						value={effectiveMonth ?? currentMonth}
-						onChange={(value) => setSelectedMonth(value === currentMonth ? null : value)}
-						ariaLabel={t('admin_dashboard.select_month')}
-						options={monthOptions.map((ym) => ({
-							value: ym,
-							label: ym === currentMonth ? t('admin_dashboard.this_month') : formatMonthLabel(ym, i18n.language),
-						}))}
-					/>
-				</div>
-			)}
-
-			{!loading && result && result.rows.length > 0 && (
-				<div className="zt-admin-dashboard__panel-summary">
-					{t('admin_dashboard.month_summary', {
-						users: result.total_active_users,
-						duration: formatDuration(result.total_active_minutes, t),
-					})}
-					{/* The totals count the whole window; the table stops at the server's
-					    row limit. Say so rather than letting the two numbers disagree. */}
-					{result.rows.length < result.total_active_users && (
-						<span className="zt-admin-dashboard__panel-summary-note">
-							{t('admin_dashboard.rows_truncated', {count: result.rows.length})}
-						</span>
-					)}
-				</div>
-			)}
-
-			{loading && <div className="zt-admin-dashboard__table-loading">{t('admin_dashboard.loading')}</div>}
-
-			{!loading && failed && (
-				<div className="zt-admin-dashboard__table-empty">
-					<p>{t('admin_dashboard.load_failed')}</p>
-					<Button
-						text={t('admin_dashboard.refresh')}
-						icon={<ArrowClockwise weight="bold" />}
-						small
-						onClick={() => setAttempt((n) => n + 1)}
-					/>
-				</div>
-			)}
-
-			{!loading && !failed && (!result || result.rows.length === 0) && (
-				<div className="zt-admin-dashboard__table-empty">{t('admin_dashboard.no_active_users')}</div>
-			)}
-
-			{!loading && result && result.rows.length > 0 && (
-				<div className="zt-admin-dashboard__table">
-					<div className="zt-admin-dashboard__table-header">
-						<span>{t('admin_dashboard.tbl_user')}</span>
-						<span>{t('admin_dashboard.tbl_active_time')}</span>
-						<span>{t('admin_dashboard.tbl_last_seen')}</span>
-					</div>
-					{result.rows.map((row) => (
-						<div
-							key={row.user.id}
-							className="zt-admin-dashboard__table-row zt-admin-dashboard__table-row--clickable"
-							{...rowLinkProps(() => openManageUser(history, row.user.id))}
-						>
-							<span className="zt-admin-dashboard__table-user">
-								<AvatarImage user={row.user as any} tiny />
-								<span className="zt-admin-dashboard__table-username">{row.user.username}</span>
-							</span>
-							<span className="zt-admin-dashboard__table-time">{formatDuration(row.active_minutes, t)}</span>
-							<span className="zt-admin-dashboard__table-last">{formatRelative(row.last_seen_at, t)}</span>
-						</div>
-					))}
-				</div>
-			)}
-		</div>
-	);
 }
 
 function sortOnlineUsers(users: OnlineUserRow[] | null | undefined): OnlineUserRow[] {
@@ -485,15 +267,37 @@ function sortOnlineUsers(users: OnlineUserRow[] | null | undefined): OnlineUserR
  * so the card and the list it opens can never disagree. The server pushes a new list
  * only when a member connects or leaves; nothing is polled.
  */
-function useOnlineUsers(): OnlineUserRow[] | null {
-	const [rows, setRows] = React.useState<OnlineUserRow[] | null>(null);
+// The list lives outside React state: the card and the modal it opens (rendered in the
+// app's modal layer, outside the dashboard) read the same rows.
+const onlineStore = (() => {
+	let rows: OnlineUserRow[] | null = null;
+	const listeners = new Set<() => void>();
+	return {
+		get: () => rows,
+		set(next: OnlineUserRow[] | null) {
+			rows = next;
+			listeners.forEach((l) => l());
+		},
+		subscribe(listener: () => void) {
+			listeners.add(listener);
+			return () => {
+				listeners.delete(listener);
+			};
+		},
+	};
+})();
 
+function useOnlineRows(): OnlineUserRow[] | null {
+	return React.useSyncExternalStore(onlineStore.subscribe, onlineStore.get, () => null);
+}
+
+function useOnlineUsers(): OnlineUserRow[] | null {
 	React.useEffect(() => {
 		const socket = socketClient();
 		let cancelled = false;
 
 		function apply(users: OnlineUserRow[]) {
-			if (!cancelled) setRows(sortOnlineUsers(users));
+			if (!cancelled) onlineStore.set(sortOnlineUsers(users));
 		}
 
 		function startWatch() {
@@ -512,18 +316,26 @@ function useOnlineUsers(): OnlineUserRow[] | null {
 			if (socket.connected) {
 				socket.emit('admin:unwatch_online');
 			}
+			onlineStore.set(null);
 		};
 	}, []);
 
-	return rows;
+	return useOnlineRows();
 }
 
-function OnlineUsersPanel({rows}: {rows: OnlineUserRow[] | null}) {
+function OnlineUsersModal() {
+	const rows = useOnlineRows();
 	const history = useHistory();
+	const dispatch = useDispatch();
 	const {t} = useTranslation();
 
+	function openUser(id: string) {
+		dispatch(closeModal());
+		openManageUser(history, id);
+	}
+
 	return (
-		<div className="zt-admin-dashboard__expand-panel">
+		<div className="zt-admin-dashboard__modal">
 			{rows === null && <div className="zt-admin-dashboard__table-loading">{t('admin_dashboard.loading')}</div>}
 
 			{rows !== null && rows.length === 0 && (
@@ -541,7 +353,7 @@ function OnlineUsersPanel({rows}: {rows: OnlineUserRow[] | null}) {
 						<div
 							key={row.user.id}
 							className="zt-admin-dashboard__table-row zt-admin-dashboard__table-row--clickable"
-							{...rowLinkProps(() => openManageUser(history, row.user.id))}
+							{...rowLinkProps(() => openUser(row.user.id))}
 						>
 							<span className="zt-admin-dashboard__table-user">
 								<AvatarImage user={row.user as any} tiny />
@@ -555,6 +367,7 @@ function OnlineUsersPanel({rows}: {rows: OnlineUserRow[] | null}) {
 								variant="ghost"
 								onClick={(e) => {
 									e.stopPropagation();
+									dispatch(closeModal());
 									openDirectMessage(history, row.user);
 								}}
 							/>
@@ -632,7 +445,7 @@ export default function AdminDashboard() {
 	const [loading, setLoading] = React.useState(false);
 	const [failed, setFailed] = React.useState(false);
 	const [loadedAt, setLoadedAt] = React.useState<Date | null>(null);
-	const [expanded, setExpanded] = React.useState<ExpandedPanel | null>(null);
+	const dispatch = useDispatch();
 	const onlineRows = useOnlineUsers();
 
 	const lastLoadRef = React.useRef(0);
@@ -667,23 +480,36 @@ export default function AdminDashboard() {
 		return () => document.removeEventListener('visibilitychange', onVisible);
 	}, [load]);
 
-	function toggle(panel: ExpandedPanel) {
-		return {onClick: () => setExpanded((prev) => (prev === panel ? null : panel)), expanded: expanded === panel};
+	function openActivity(period: ReportPeriod) {
+		return {
+			onClick: () =>
+				dispatch(openModal(<ActivityReportModal initialPeriod={period} />, {title: t('admin_dashboard.report_activity_title'), width: MODAL_WIDTH})),
+		};
 	}
 
-	function renderReport(metric: 'signups' | 'solves') {
-		if (!expanded || !(expanded in REPORT_PRESET)) return null;
-		const preset = REPORT_PRESET[expanded as ReportPanel];
-		if (preset.metric !== metric) return null;
-		const [y, m] = getCurrentIstanbulMonthYear().split('-').map(Number);
-		return (
-			<GrowthReportPanel
-				key={expanded}
-				metric={metric}
-				initialYear={preset.thisMonth ? y : null}
-				initialMonth={preset.thisMonth ? m : null}
-			/>
-		);
+	function openReport(panel: ReportPanel) {
+		const preset = REPORT_PRESET[panel];
+		const today = istanbulTodayKey();
+		const [y, m] = today.split('-').map(Number);
+		const title = t(preset.metric === 'signups' ? 'admin_dashboard.report_signups_title' : 'admin_dashboard.report_solves_title');
+		return {
+			onClick: () =>
+				dispatch(
+					openModal(
+						<GrowthReportModal
+							metric={preset.metric}
+							initialYear={preset.thisMonth ? y : null}
+							initialMonth={preset.thisMonth ? m : null}
+							initialScope={preset.solvers ? {period: preset.solvers, date: today} : undefined}
+						/>,
+						{title, width: MODAL_WIDTH}
+					)
+				),
+		};
+	}
+
+	function openOnline() {
+		return {onClick: () => dispatch(openModal(<OnlineUsersModal />, {title: t('admin_dashboard.online_members'), width: 640}))};
 	}
 
 	if (!stats) {
@@ -761,7 +587,7 @@ export default function AdminDashboard() {
 							label={t('admin_dashboard.online_members')}
 							value={onlineRows === null ? '-' : onlineRows.length}
 							sub={t('admin_dashboard.online_live')}
-							{...toggle('online')}
+							{...openOnline()}
 						/>
 						<StatCard
 							icon={<Eye size={16} weight="bold" />}
@@ -770,7 +596,6 @@ export default function AdminDashboard() {
 							sub={loadedAt ? t('admin_dashboard.as_of', {time: formatClock(loadedAt, i18n.language)}) : undefined}
 						/>
 					</div>
-					{expanded === 'online' && <OnlineUsersPanel rows={onlineRows} />}
 				</section>
 
 				<section className="zt-admin-dashboard__section">
@@ -781,24 +606,25 @@ export default function AdminDashboard() {
 								icon={<UsersThree size={16} weight="bold" />}
 								label={t('admin_dashboard.dau')}
 								{...activity(stats.dau, stats.anon_dau, stats.dau_prev, stats.anon_dau_prev, vsDay)}
-								{...toggle('day')}
+								{...openActivity('day')}
 							/>
 							<StatCard
 								icon={<UsersThree size={16} weight="bold" />}
 								label={t('admin_dashboard.wau')}
 								{...activity(stats.wau, stats.anon_wau, stats.wau_prev, stats.anon_wau_prev, vsWeek)}
-								{...toggle('week')}
+								{...openActivity('week')}
 							/>
 							<StatCard
 								icon={<UsersThree size={16} weight="bold" />}
 								label={t('admin_dashboard.mau')}
 								{...activity(stats.mau, stats.anon_mau, stats.mau_prev, stats.anon_mau_prev, vsMonth)}
-								{...toggle('month')}
+								{...openActivity('month')}
 							/>
 							<StatCard
 								icon={<UsersThree size={16} weight="bold" />}
 								label={t('admin_dashboard.yau')}
 								{...activity(stats.yau, stats.anon_yau, null, null)}
+								{...openActivity('year')}
 							/>
 						</div>
 						<DauSparkline series={stats.dau_series} anonSeries={stats.anon_series} />
@@ -812,7 +638,6 @@ export default function AdminDashboard() {
 								: t('admin_dashboard.anon_not_started')}
 						</p>
 					)}
-					{(expanded === 'day' || expanded === 'week' || expanded === 'month') && <ActiveUsersPanel period={expanded} />}
 				</section>
 
 				<section className="zt-admin-dashboard__section">
@@ -833,39 +658,37 @@ export default function AdminDashboard() {
 							label={t('admin_dashboard.signups_today')}
 							value={stats.signups_today}
 							compare={vsDay(stats.signups_today, stats.signups_today_prev)}
-							{...toggle('signups_today')}
+							{...openReport('signups_today')}
 						/>
 						<StatCard
 							icon={<UserPlus size={16} weight="bold" />}
 							label={t('admin_dashboard.signups_week')}
 							value={stats.signups_week}
 							compare={vsWeek(stats.signups_week, stats.signups_week_prev)}
-							{...toggle('signups_week')}
+							{...openReport('signups_week')}
 						/>
 						<StatCard
 							icon={<Cube size={16} weight="bold" />}
 							label={t('admin_dashboard.solves_today')}
 							value={stats.solves_today}
 							compare={vsDay(stats.solves_today, stats.solves_today_prev)}
-							{...toggle('solves_today')}
+							{...openReport('solves_today')}
 						/>
 						<StatCard
 							icon={<Cube size={16} weight="bold" />}
 							label={t('admin_dashboard.solves_week')}
 							value={stats.solves_week}
 							compare={vsWeek(stats.solves_week, stats.solves_week_prev)}
-							{...toggle('solves_week')}
+							{...openReport('solves_week')}
 						/>
 						<StatCard
 							icon={<Cube size={16} weight="bold" />}
 							label={t('admin_dashboard.solves_total')}
 							value={stats.solves_total}
 							sub={t('admin_dashboard.solves_total_sub')}
-							{...toggle('solves_total')}
+							{...openReport('solves_total')}
 						/>
 					</div>
-					{renderReport('signups')}
-					{renderReport('solves')}
 				</section>
 
 				<section className="zt-admin-dashboard__section">

@@ -201,12 +201,6 @@
 		border: 1px solid $zt-card-border;
 		border-radius: $zt-radius-lg;
 
-		// The card whose list is open below: the selectable-card mark.
-		&--expanded {
-			border-color: rgb(var(--primary-color));
-			background: rgba(var(--primary-color), 0.08);
-		}
-
 		&--attention {
 			border-left: 2px solid rgb(var(--warning-color));
 		}
@@ -422,22 +416,120 @@
 		}
 	}
 
-	&__expand-panel {
-		@include zt-card($zt-space-3);
-		margin-top: $zt-space-3;
+	// Report modals (activity, growth, online). The shared Modal draws the frame and the
+	// title; this is only the content. On a desktop the body keeps one height whatever
+	// the period or tab, and only the part under the period controls scrolls.
+	&__modal {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-3;
+		min-width: 0;
+		font-variant-numeric: tabular-nums;
+
+		@include bp-up($bp-md) {
+			height: min(760px, 76vh);
+		}
 	}
 
-	&__month-controls {
+	&__modal-nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: $zt-space-2 $zt-space-3;
+		padding-bottom: $zt-space-3;
+		border-bottom: 1px solid $zt-card-border;
+	}
+
+	&__modal-stepper {
 		display: flex;
 		align-items: center;
 		gap: $zt-space-2;
-		margin-bottom: $zt-space-3;
 	}
 
-	&__month-label {
-		font-size: 0.85rem;
+	&__modal-period {
+		min-width: 13em;
+		text-align: center;
+		font-weight: 700;
+		color: rgb(var(--text-color));
+	}
+
+	&__modal-body {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-5;
+		min-height: 0;
+		flex: 1;
+		overflow-y: auto;
+		scrollbar-gutter: stable;
+	}
+
+	&__modal-tiles {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: $zt-space-3;
+
+		@include bp-down($bp-md) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	&__modal-tile {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding-top: $zt-space-2;
+		border-top: 1px solid $zt-card-border;
+	}
+
+	&__modal-tile-label {
+		@include zt-eyebrow;
+	}
+
+	&__modal-tile-value {
+		font-family: $zt-font-mono;
+		font-size: 1.5rem;
+		font-weight: 700;
+		color: rgb(var(--text-color));
+	}
+
+	&__modal-tile-sub {
+		font-size: 0.8rem;
+		color: $zt-text-muted;
+	}
+
+	&__report-block {
+		min-width: 0;
+	}
+
+	&__report-lead {
+		margin: 0 0 $zt-space-2;
+		font-size: 0.875rem;
 		font-weight: 600;
 		color: rgb(var(--text-color));
+	}
+
+	&__report-subtitle-scope {
+		margin-left: $zt-space-2;
+		text-transform: none;
+		letter-spacing: normal;
+		font-weight: 500;
+		color: rgb(var(--text-color));
+	}
+
+	&__report-row--link {
+		cursor: pointer;
+		transition: background-color $zt-transition;
+
+		&:hover {
+			background-color: $zt-control-bg;
+		}
+
+		@include zt-focus-ring;
+	}
+
+	&__report-row--selected {
+		background-color: rgba(var(--primary-color), 0.08);
 	}
 
 	&__panel-summary {
@@ -542,7 +634,7 @@
 		}
 	}
 
-	// Growth report (signups / solves), opened in place from the users and solve cards.
+	// Growth report (signups / solves), opened in a modal from the signup and solve cards.
 	&__report-head {
 		display: flex;
 		align-items: flex-end;
@@ -550,13 +642,6 @@
 		flex-wrap: wrap;
 		gap: $zt-space-3;
 		margin-bottom: $zt-space-3;
-	}
-
-	&__report-title {
-		margin: 0;
-		font-size: 1rem;
-		font-weight: 700;
-		color: rgb(var(--text-color));
 	}
 
 	&__report-controls {
@@ -619,6 +704,12 @@
 		.#{$namespace}-admin-dashboard__report-cell--wide {
 			width: 40%;
 			min-width: 180px;
+		}
+
+		.#{$namespace}-admin-dashboard__report-cell--rank {
+			width: 2.5em;
+			font-family: $zt-font-mono;
+			color: $zt-text-muted;
 		}
 
 		&--matrix th,

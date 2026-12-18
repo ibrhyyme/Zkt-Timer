@@ -63,4 +63,5 @@ export * from './AlgSet.schema';
 export * from './Battle.schema';
 export * from './AdminReport.schema';
 export * from './AdminAnalytics.schema';
+export * from './AdminActivityReport.schema';
 export * from './AdminUserDetail.schema';

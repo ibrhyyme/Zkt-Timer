@@ -51,6 +51,12 @@ function utcDateForIstanbulMidnight(year: number, month: number, day: number): D
 	return new Date(candidate.getTime() - offsetMs);
 }
 
+/** The instant an Istanbul calendar day (YYYY-MM-DD) begins. */
+export function istanbulDayStart(dayKey: string): Date {
+	const [year, month, day] = dayKey.split('-').map(Number);
+	return utcDateForIstanbulMidnight(year, month, day);
+}
+
 export function todayBoundsIstanbul(now: Date = new Date()): {start: Date; end: Date} {
 	const p = getIstanbulParts(now);
 	const start = utcDateForIstanbulMidnight(p.year, p.month, p.day);
@@ -79,15 +85,6 @@ export function monthBoundsIstanbul(year: number, month: number): {start: Date; 
 	const nextYear = month === 12 ? year + 1 : year;
 	const end = utcDateForIstanbulMidnight(nextYear, nextMonth, 1);
 	return {start, end};
-}
-
-export function parseMonthYear(s: string): {year: number; month: number} | null {
-	const m = /^(\d{4})-(\d{2})$/.exec(s);
-	if (!m) return null;
-	const year = Number(m[1]);
-	const month = Number(m[2]);
-	if (year < 2000 || year > 2100 || month < 1 || month > 12) return null;
-	return {year, month};
 }
 
 export function dateToMinuteBucket(d: Date): bigint {

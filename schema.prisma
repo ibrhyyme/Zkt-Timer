@@ -169,6 +169,7 @@ model UserAccount {
 
   // Activity heartbeats — admin gorunurlugu icin dakika bucket'lari
   activity_heartbeats           UserActivityHeartbeat[] @relation("activity_heartbeat_user")
+  daily_activity                UserDailyActivity[]     @relation("daily_activity_user")
   daily_visits                  DailyVisitor[]          @relation("daily_visitor_user")
   client_crashes                ClientCrashUser[]
 
@@ -2083,6 +2084,21 @@ model UserActivityHeartbeat {
   @@unique([user_id, minute_bucket])
   @@index([minute_bucket])
   @@map("user_activity_heartbeat")
+}
+
+// Active minutes per member per Istanbul day, rolled up from UserActivityHeartbeat
+// (server/services/activity_rollup.ts) for every finished day. Heartbeats are kept 90
+// days; these rows are kept for good, so the admin activity report can open any past
+// day, week, month or year.
+model UserDailyActivity {
+  day     DateTime    @db.Date
+  user_id String
+  minutes Int
+  user    UserAccount @relation("daily_activity_user", fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@id([day, user_id])
+  @@index([user_id])
+  @@map("user_daily_activity")
 }
 
 // One row per device per Istanbul day, from POST /api/visit (server/api/visit.ts).

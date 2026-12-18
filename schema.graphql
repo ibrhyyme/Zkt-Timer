@@ -352,7 +352,6 @@ type Query {
   myCompetitionFollows(competitionId: String): [CompetitionFollow]
   myRecordWatches: [RecordWatch]
   adminUserDailyActivity(userId: String): UserDailyActivityResult
-  adminActiveUsers(monthYear: String, period: String): AdminActiveUsersResult
   conversations(requests: Boolean, page: Int): ConversationList
   messageRecipientSearch(query: String): [PublicUserAccount]
   inboxSummary: InboxSummary
@@ -388,6 +387,8 @@ type Query {
   adminProUsers: [AdminProUserRow]
   adminRegularSolvers(hidePro: Boolean = true): [AdminRegularSolverRow]
   adminAnalytics: AdminAnalytics
+  adminActivityReport(date: String, period: String): AdminActivityReport
+  adminTopSolvers(to: String, from: String): AdminTopSolvers
   adminUserDetail(userId: String): AdminUserDetail
   adminAuditLog(page: Int = 0, action: String, actorId: String, targetUserId: String): PaginatedAdminAuditEntries
   zktJudgeMe(jti: String, competitionId: String): JSON
@@ -2733,21 +2734,8 @@ type RecordWatch {
   created_at: DateTime
 }
 
-type ActiveUserRow {
-  user: PublicUserAccount
-  active_minutes: Int
-  last_seen_at: DateTime
-}
-
 type ActivityHeartbeatResult {
   success: Boolean
-}
-
-type AdminActiveUsersResult {
-  rows: [ActiveUserRow]
-  total_active_users: Int
-  total_active_minutes: Int
-  available_months: [String]
 }
 
 type UserPageActivityRow {
@@ -3394,6 +3382,48 @@ type AdminAnalytics {
   features: [AdminFeatureUsageRow]
   devices: [AdminDeviceCount]
   visitors: [AdminVisitorStats]
+}
+
+type AdminActivityBucket {
+  key: String
+  members: Int
+  anon: Int
+  member_minutes: Int
+  solves: Int
+  signups: Int
+}
+
+type AdminActivityMemberRow {
+  user: PublicUserAccount
+  active_minutes: Int
+  active_days: Int
+  last_seen_at: DateTime
+}
+
+type AdminActivityReport {
+  period: String
+  from: String
+  to: String
+  members: Int
+  anon: Int
+  member_minutes: Int
+  solves: Int
+  signups: Int
+  buckets: [AdminActivityBucket]
+  top_members: [AdminActivityMemberRow]
+  anon_since: String
+}
+
+type AdminTopSolverRow {
+  user: PublicUserAccount
+  solves: Int
+  done_in_range: Int
+}
+
+type AdminTopSolvers {
+  rows: [AdminTopSolverRow]
+  total_solvers: Int
+  total_solves: Int
 }
 
 type AdminUserMembership {

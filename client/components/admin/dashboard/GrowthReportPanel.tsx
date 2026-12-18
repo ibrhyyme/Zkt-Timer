@@ -2,6 +2,7 @@ import React from 'react';
 import {gql} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
 import SelectMenu from '../../common/select_menu/SelectMenu';
+import {rowLinkProps} from './row_link';
 import {gqlQuery} from '../../api';
 import {
 	GrowthBucketData,
@@ -141,9 +142,15 @@ interface Props {
 	metric: GrowthMetric;
 	initialYear?: number | null;
 	initialMonth?: number | null;
+	/** The year or month picked by hand (not the initial one). */
+	onSelectionChange?: (year: number | null, month: number | null) => void;
+	/** Makes the rows of a month's days pickable; `selectedDay` is marked. */
+	onDayClick?: (dayKey: string) => void;
+	selectedDay?: string | null;
 }
 
-export default function GrowthReportPanel({metric, initialYear = null, initialMonth = null}: Props) {
+export default function GrowthReportPanel(props: Props) {
+	const {metric, initialYear = null, initialMonth = null, onSelectionChange, onDayClick, selectedDay = null} = props;
 	const {t, i18n} = useTranslation();
 	const f = useFormatters(i18n.language);
 	const today = React.useMemo(() => istanbulToday(), []);
@@ -208,7 +215,6 @@ export default function GrowthReportPanel({metric, initialYear = null, initialMo
 		...Array.from({length: 12}, (_, i) => ({value: String(i + 1), label: f.monthLong(i + 1)})),
 	];
 
-	const title = t(metric === 'signups' ? 'admin_dashboard.report_signups_title' : 'admin_dashboard.report_solves_title');
 	const countLabel = t(metric === 'signups' ? 'admin_dashboard.report_col_signups' : 'admin_dashboard.report_col_solves');
 
 	let body: React.ReactNode = null;
@@ -232,20 +238,25 @@ export default function GrowthReportPanel({metric, initialYear = null, initialMo
 				f={f}
 				countLabel={countLabel}
 				cohort={cohort}
+				onDayClick={onDayClick}
+				selectedDay={selectedDay}
 			/>
 		);
 	}
 
 	return (
-		<div className="zt-admin-dashboard__expand-panel zt-admin-dashboard__report">
+		<div className="zt-admin-dashboard__report">
 			<div className="zt-admin-dashboard__report-head">
-				<h3 className="zt-admin-dashboard__report-title">{title}</h3>
 				<div className="zt-admin-dashboard__report-controls">
 					<div className="zt-admin-dashboard__report-field">
 						<span className="zt-admin-dashboard__report-field-label">{t('admin_dashboard.report_year')}</span>
 						<SelectMenu
 							value={year === null ? ALL : String(year)}
-							onChange={(v) => setYear(v === ALL ? null : Number(v))}
+							onChange={(v) => {
+								const next = v === ALL ? null : Number(v);
+								setYear(next);
+								onSelectionChange?.(next, month);
+							}}
 							options={yearOptions}
 							ariaLabel={t('admin_dashboard.report_year')}
 						/>
@@ -254,7 +265,11 @@ export default function GrowthReportPanel({metric, initialYear = null, initialMo
 						<span className="zt-admin-dashboard__report-field-label">{t('admin_dashboard.report_month')}</span>
 						<SelectMenu
 							value={month === null ? ALL : String(month)}
-							onChange={(v) => setMonth(v === ALL ? null : Number(v))}
+							onChange={(v) => {
+								const next = v === ALL ? null : Number(v);
+								setMonth(next);
+								onSelectionChange?.(year, next);
+							}}
 							options={monthOptions}
 							ariaLabel={t('admin_dashboard.report_month')}
 						/>
@@ -346,10 +361,12 @@ interface ListViewProps {
 	f: Formatters;
 	countLabel: string;
 	cohort: boolean;
+	onDayClick?: (dayKey: string) => void;
+	selectedDay: string | null;
 }
 
 function ListView(props: ListViewProps) {
-	const {metric, months, detail, detailLoading, year, month, today, now, f, countLabel, cohort} = props;
+	const {metric, months, detail, detailLoading, year, month, today, now, f, countLabel, cohort, onDayClick, selectedDay} = props;
 	const {t} = useTranslation();
 
 	const mode: 'year' | 'month_all_years' | 'days' =
@@ -430,8 +447,18 @@ function ListView(props: ListViewProps) {
 						</tr>
 					</thead>
 					<tbody>
-						{rows.map((r) => (
-							<tr key={r.key}>
+						{rows.map((r) => {
+							const dayKey = mode === 'days' ? r.key : null;
+							const pickable = !!onDayClick && !!dayKey;
+							return (
+							<tr
+								key={r.key}
+								className={[
+									pickable ? 'zt-admin-dashboard__report-row--link' : '',
+									pickable && dayKey === selectedDay ? 'zt-admin-dashboard__report-row--selected' : '',
+								].join(' ')}
+								{...(pickable ? rowLinkProps(() => onDayClick(dayKey as string)) : {})}
+							>
 								<th scope="row">
 									{label(r)}
 									{r.partial && <span className="zt-admin-dashboard__report-tag">{t('admin_dashboard.report_in_progress')}</span>}
@@ -462,7 +489,8 @@ function ListView(props: ListViewProps) {
 									</td>
 								)}
 							</tr>
-						))}
+							);
+						})}
 					</tbody>
 					<tfoot>
 						<tr>
@@ -501,10 +529,11 @@ function ListView(props: ListViewProps) {
 				</table>
 			</div>
 
-			{(hasPartial || cohort) && (
+			{(hasPartial || cohort || (onDayClick && mode === 'days')) && (
 				<div className="zt-admin-dashboard__report-notes">
 					{hasPartial && <p>{t('admin_dashboard.report_partial_note')}</p>}
 					{cohort && <p>{t('admin_dashboard.report_cohort_note')}</p>}
+					{onDayClick && mode === 'days' && <p>{t('admin_dashboard.report_pick_day_solvers')}</p>}
 				</div>
 			)}
 

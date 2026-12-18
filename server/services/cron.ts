@@ -20,6 +20,7 @@ import {initLogRetentionCronJob} from './cron_log_retention';
 import {initMessageRetentionCronJob} from './cron_message_retention';
 import {freezeOldArchives} from './CompetitionArchiveService';
 import {getBucketEventKey, WARMUP_SOLVE_RETENTION_DAYS} from '../../shared/solve';
+import {rollupDailyActivity} from './activity_rollup';
 
 const CUBE_NAMES: Record<string, string> = {
 	'222': '2x2', '333': '3x3', '444': '4x4', '555': '5x5',
@@ -49,6 +50,7 @@ export function initCronJobs() {
 	initWcaProGiftCronJob();
 	initCompetitionFollowCleanupCronJob();
 	initArchiveFreezeCronJob();
+	initActivityRollupCronJob();
 	initActivityHeartbeatCleanupCronJob();
 	initClientCrashRetentionCronJob();
 	initWarmupSolveCleanupCronJob();
@@ -80,12 +82,32 @@ function initClientCrashRetentionCronJob() {
 	logger.debug('Initiated cron job for client crash retention.', {running: job.running});
 }
 
+async function runActivityRollup(): Promise<void> {
+	try {
+		const rows = await rollupDailyActivity();
+		if (rows > 0) logger.info(`[ActivityRollup] Wrote ${rows} member-day row(s)`);
+	} catch (e) {
+		logger.error('[ActivityRollup] failed', {error: e});
+	}
+}
+
+function initActivityRollupCronJob() {
+	// Daily 00:05 Istanbul: yesterday's heartbeats into user_daily_activity, which the
+	// admin activity report reads for every finished day. Once after boot as well, so a
+	// deploy across midnight or a fresh table does not wait a day.
+	const job = new CronJob('0 5 0 * * *', runActivityRollup, null, true, 'Europe/Istanbul');
+	setTimeout(runActivityRollup, 60 * 1000);
+	logger.debug('Initiated cron job for daily activity rollup.', {running: job.running});
+}
+
 function initActivityHeartbeatCleanupCronJob() {
 	// Her gun 03:45 LA — 90 gun once heartbeat'leri sil. Tablonun sismesini onler.
 	const job = new CronJob(
 		'0 45 3 * * *',
 		async () => {
 			try {
+				// Never delete a day the rollup has not kept yet.
+				await rollupDailyActivity();
 				const ninetyDaysAgo = BigInt(Math.floor((Date.now() - 90 * 24 * 60 * 60 * 1000) / 60000));
 				const result = await getPrisma().userActivityHeartbeat.deleteMany({
 					where: {minute_bucket: {lt: ninetyDaysAgo}},

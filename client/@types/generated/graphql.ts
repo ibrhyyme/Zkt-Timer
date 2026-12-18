@@ -134,24 +134,42 @@ export type AcquisitionSourceCount = {
   source?: Maybe<Scalars['String']>;
 };
 
-export type ActiveUserRow = {
-  __typename?: 'ActiveUserRow';
-  active_minutes?: Maybe<Scalars['Int']>;
-  last_seen_at?: Maybe<Scalars['DateTime']>;
-  user?: Maybe<PublicUserAccount>;
-};
-
 export type ActivityHeartbeatResult = {
   __typename?: 'ActivityHeartbeatResult';
   success?: Maybe<Scalars['Boolean']>;
 };
 
-export type AdminActiveUsersResult = {
-  __typename?: 'AdminActiveUsersResult';
-  available_months?: Maybe<Array<Maybe<Scalars['String']>>>;
-  rows?: Maybe<Array<Maybe<ActiveUserRow>>>;
-  total_active_minutes?: Maybe<Scalars['Int']>;
-  total_active_users?: Maybe<Scalars['Int']>;
+export type AdminActivityBucket = {
+  __typename?: 'AdminActivityBucket';
+  anon?: Maybe<Scalars['Int']>;
+  key?: Maybe<Scalars['String']>;
+  member_minutes?: Maybe<Scalars['Int']>;
+  members?: Maybe<Scalars['Int']>;
+  signups?: Maybe<Scalars['Int']>;
+  solves?: Maybe<Scalars['Int']>;
+};
+
+export type AdminActivityMemberRow = {
+  __typename?: 'AdminActivityMemberRow';
+  active_days?: Maybe<Scalars['Int']>;
+  active_minutes?: Maybe<Scalars['Int']>;
+  last_seen_at?: Maybe<Scalars['DateTime']>;
+  user?: Maybe<PublicUserAccount>;
+};
+
+export type AdminActivityReport = {
+  __typename?: 'AdminActivityReport';
+  anon?: Maybe<Scalars['Int']>;
+  anon_since?: Maybe<Scalars['String']>;
+  buckets?: Maybe<Array<Maybe<AdminActivityBucket>>>;
+  from?: Maybe<Scalars['String']>;
+  member_minutes?: Maybe<Scalars['Int']>;
+  members?: Maybe<Scalars['Int']>;
+  period?: Maybe<Scalars['String']>;
+  signups?: Maybe<Scalars['Int']>;
+  solves?: Maybe<Scalars['Int']>;
+  to?: Maybe<Scalars['String']>;
+  top_members?: Maybe<Array<Maybe<AdminActivityMemberRow>>>;
 };
 
 export type AdminAnalytics = {
@@ -368,6 +386,20 @@ export type AdminSocialIdentity = {
   __typename?: 'AdminSocialIdentity';
   created_at?: Maybe<Scalars['DateTime']>;
   provider?: Maybe<Scalars['String']>;
+};
+
+export type AdminTopSolverRow = {
+  __typename?: 'AdminTopSolverRow';
+  done_in_range?: Maybe<Scalars['Int']>;
+  solves?: Maybe<Scalars['Int']>;
+  user?: Maybe<PublicUserAccount>;
+};
+
+export type AdminTopSolvers = {
+  __typename?: 'AdminTopSolvers';
+  rows?: Maybe<Array<Maybe<AdminTopSolverRow>>>;
+  total_solvers?: Maybe<Scalars['Int']>;
+  total_solves?: Maybe<Scalars['Int']>;
 };
 
 export type AdminUserDetail = {
@@ -3133,7 +3165,7 @@ export type PushTokenResult = {
 
 export type Query = {
   __typename?: 'Query';
-  adminActiveUsers?: Maybe<AdminActiveUsersResult>;
+  adminActivityReport?: Maybe<AdminActivityReport>;
   adminAnalytics?: Maybe<AdminAnalytics>;
   adminAuditLog?: Maybe<PaginatedAdminAuditEntries>;
   adminClientCrashGroup?: Maybe<ClientCrashGroupDetail>;
@@ -3147,6 +3179,7 @@ export type Query = {
   adminGrowthReport?: Maybe<AdminGrowthReport>;
   adminProUsers?: Maybe<Array<Maybe<AdminProUserRow>>>;
   adminRegularSolvers?: Maybe<Array<Maybe<AdminRegularSolverRow>>>;
+  adminTopSolvers?: Maybe<AdminTopSolvers>;
   adminTrainerAlternatives?: Maybe<PaginatedTrainerAlternatives>;
   adminUserDailyActivity?: Maybe<UserDailyActivityResult>;
   adminUserDetail?: Maybe<AdminUserDetail>;
@@ -3276,8 +3309,8 @@ export type Query = {
 };
 
 
-export type QueryAdminActiveUsersArgs = {
-  monthYear?: InputMaybe<Scalars['String']>;
+export type QueryAdminActivityReportArgs = {
+  date?: InputMaybe<Scalars['String']>;
   period?: InputMaybe<Scalars['String']>;
 };
 
@@ -3335,6 +3368,12 @@ export type QueryAdminGrowthReportArgs = {
 
 export type QueryAdminRegularSolversArgs = {
   hidePro?: InputMaybe<Scalars['Boolean']>;
+};
+
+
+export type QueryAdminTopSolversArgs = {
+  from?: InputMaybe<Scalars['String']>;
+  to?: InputMaybe<Scalars['String']>;
 };
 
 
@@ -6786,14 +6825,6 @@ export type CaseStatsQueryVariables = Exact<{
 
 export type CaseStatsQuery = { __typename?: 'Query', caseStats?: Array<{ __typename?: 'CaseStat', caseKey?: string | null, caseName?: string | null, caseType?: string | null, count?: number | null, averageTime?: number | null, bestTime?: number | null, avgRecognition?: number | null, avgExecution?: number | null, avgTps?: number | null, avgTurns?: number | null, lastSeenAt?: number | null } | null> | null };
 
-export type AdminActiveUsersQueryVariables = Exact<{
-  period: Scalars['String'];
-  monthYear?: InputMaybe<Scalars['String']>;
-}>;
-
-
-export type AdminActiveUsersQuery = { __typename?: 'Query', adminActiveUsers?: { __typename?: 'AdminActiveUsersResult', total_active_users?: number | null, total_active_minutes?: number | null, available_months?: Array<string | null> | null, rows?: Array<{ __typename?: 'ActiveUserRow', active_minutes?: number | null, last_seen_at?: any | null, user?: { __typename?: 'PublicUserAccount', id?: string | null, username?: string | null, verified?: boolean | null, created_at?: any | null, banned_forever?: boolean | null, is_pro?: boolean | null, is_premium?: boolean | null, banned_until?: any | null, admin?: boolean | null, mod?: boolean | null, integrations?: Array<{ __typename?: 'Integration', id?: string | null, service_name?: IntegrationType | null, wca_country_iso2?: string | null, zkt_country_iso2?: string | null } | null> | null, profile?: { __typename?: 'Profile', pfp_image?: { __typename?: 'Image', id?: string | null, user_id?: string | null, storage_path?: string | null } | null } | null } | null } | null> | null } | null };
-
 export type ConversationsQueryVariables = Exact<{
   page?: InputMaybe<Scalars['Int']>;
   requests?: InputMaybe<Scalars['Boolean']>;
@@ -7216,7 +7247,6 @@ export const AdminTrainerAlternativesDocument = {"kind":"Document","definitions"
 export const LandingStatsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"landingStats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"landingStats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"upcoming_wca_competition_count"}},{"kind":"Field","name":{"kind":"Name","value":"total_competitor_capacity"}},{"kind":"Field","name":{"kind":"Name","value":"supported_event_count"}},{"kind":"Field","name":{"kind":"Name","value":"supported_language_count"}},{"kind":"Field","name":{"kind":"Name","value":"cuber_count"}},{"kind":"Field","name":{"kind":"Name","value":"solve_count"}}]}}]}}]} as unknown as DocumentNode<LandingStatsQuery, LandingStatsQueryVariables>;
 export const MyCompetitionFollowsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"myCompetitionFollows"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"competitionId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"myCompetitionFollows"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"competitionId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"competitionId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"competition_id"}},{"kind":"Field","name":{"kind":"Name","value":"followed_registrant_id"}},{"kind":"Field","name":{"kind":"Name","value":"followed_wca_id"}},{"kind":"Field","name":{"kind":"Name","value":"followed_name"}},{"kind":"Field","name":{"kind":"Name","value":"created_at"}}]}}]}}]} as unknown as DocumentNode<MyCompetitionFollowsQuery, MyCompetitionFollowsQueryVariables>;
 export const CaseStatsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"caseStats"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"type"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"cubeType"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"subset"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"sessionId"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"lastN"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"caseStats"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"type"},"value":{"kind":"Variable","name":{"kind":"Name","value":"type"}}},{"kind":"Argument","name":{"kind":"Name","value":"cubeType"},"value":{"kind":"Variable","name":{"kind":"Name","value":"cubeType"}}},{"kind":"Argument","name":{"kind":"Name","value":"subset"},"value":{"kind":"Variable","name":{"kind":"Name","value":"subset"}}},{"kind":"Argument","name":{"kind":"Name","value":"sessionId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"sessionId"}}},{"kind":"Argument","name":{"kind":"Name","value":"lastN"},"value":{"kind":"Variable","name":{"kind":"Name","value":"lastN"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"caseKey"}},{"kind":"Field","name":{"kind":"Name","value":"caseName"}},{"kind":"Field","name":{"kind":"Name","value":"caseType"}},{"kind":"Field","name":{"kind":"Name","value":"count"}},{"kind":"Field","name":{"kind":"Name","value":"averageTime"}},{"kind":"Field","name":{"kind":"Name","value":"bestTime"}},{"kind":"Field","name":{"kind":"Name","value":"avgRecognition"}},{"kind":"Field","name":{"kind":"Name","value":"avgExecution"}},{"kind":"Field","name":{"kind":"Name","value":"avgTps"}},{"kind":"Field","name":{"kind":"Name","value":"avgTurns"}},{"kind":"Field","name":{"kind":"Name","value":"lastSeenAt"}}]}}]}}]} as unknown as DocumentNode<CaseStatsQuery, CaseStatsQueryVariables>;
-export const AdminActiveUsersDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"adminActiveUsers"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"period"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"monthYear"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"adminActiveUsers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"period"},"value":{"kind":"Variable","name":{"kind":"Name","value":"period"}}},{"kind":"Argument","name":{"kind":"Name","value":"monthYear"},"value":{"kind":"Variable","name":{"kind":"Name","value":"monthYear"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"rows"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"user"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"PublicUserFragment"}}]}},{"kind":"Field","name":{"kind":"Name","value":"active_minutes"}},{"kind":"Field","name":{"kind":"Name","value":"last_seen_at"}}]}},{"kind":"Field","name":{"kind":"Name","value":"total_active_users"}},{"kind":"Field","name":{"kind":"Name","value":"total_active_minutes"}},{"kind":"Field","name":{"kind":"Name","value":"available_months"}}]}}]}},...PublicUserFragmentFragmentDoc.definitions,...ImageFragmentFragmentDoc.definitions]} as unknown as DocumentNode<AdminActiveUsersQuery, AdminActiveUsersQueryVariables>;
 export const ConversationsDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"conversations"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"page"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"requests"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"Boolean"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"conversations"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"page"},"value":{"kind":"Variable","name":{"kind":"Name","value":"page"}}},{"kind":"Argument","name":{"kind":"Name","value":"requests"},"value":{"kind":"Variable","name":{"kind":"Name","value":"requests"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"conversations"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"ConversationViewFragment"}}]}},{"kind":"Field","name":{"kind":"Name","value":"more_results"}}]}}]}},...ConversationViewFragmentFragmentDoc.definitions,...PublicUserFragmentFragmentDoc.definitions,...ImageFragmentFragmentDoc.definitions,...MessageFragmentFragmentDoc.definitions,...DmSolveFragmentFragmentDoc.definitions]} as unknown as DocumentNode<ConversationsQuery, ConversationsQueryVariables>;
 export const DmMessagesDocument = {"kind":"Document", "definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"dmMessages"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"conversationId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"before"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"DateTime"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"messages"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"conversationId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"conversationId"}}},{"kind":"Argument","name":{"kind":"Name","value":"before"},"value":{"kind":"Variable","name":{"kind":"Name","value":"before"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"messages"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"MessageFragment"}}]}},{"kind":"Field","name":{"kind":"Name","value":"more_results"}},{"kind":"Field","name":{"kind":"Name","value":"accepted"}},{"kind":"Field","name":{"kind":"Name","value":"awaiting_accept"}},{"kind":"Field","name":{"kind":"Name","value":"muted"}},{"kind":"Field","name":{"kind":"Name","value":"reply_locked"}},{"kind":"Field","name":{"kind":"Name","value":"closed_by_admin"}},{"kind":"Field","name":{"kind":"Name","value":"other_read_at"}}]}}]}},...MessageFragmentFragmentDoc.definitions,...PublicUserFragmentFragmentDoc.definitions,...ImageFragmentFragmentDoc.definitions,...DmSolveFragmentFragmentDoc.definitions]} as unknown as DocumentNode<DmMessagesQuery, DmMessagesQueryVariables>;
 export const DmPresenceDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"dmPresence"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"userIds"}},"type":{"kind":"NonNullType","type":{"kind":"ListType","type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"dmPresence"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"userIds"},"value":{"kind":"Variable","name":{"kind":"Name","value":"userIds"}}}]}]}}]} as unknown as DocumentNode<DmPresenceQuery, DmPresenceQueryVariables>;
