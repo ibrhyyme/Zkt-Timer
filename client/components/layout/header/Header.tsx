@@ -69,7 +69,7 @@ export interface SiteNavItem {
  */
 export function getSiteNavItems(t: TFunction, rankingsLaunched: boolean): SiteNavItem[] {
 	return [
-		{ name: 'Timer', description: t('seo.nav_timer_desc'), path: '/timer' },
+		{ name: 'Timer', description: t('seo.nav_timer_desc'), path: '/' },
 		{ name: t('seo.nav_competitions_name'), description: t('seo.nav_competitions_desc'), path: '/competitions' },
 		{ name: t('seo.nav_rooms_name'), description: t('seo.nav_rooms_desc'), path: '/rooms' },
 		{ name: t('seo.nav_trainer_name'), description: t('seo.nav_trainer_desc'), path: '/trainer' },

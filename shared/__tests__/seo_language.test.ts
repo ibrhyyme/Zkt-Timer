@@ -2,17 +2,19 @@ import {isSingleLanguagePath, languageAlternates, languageFromQuery, localizedPa
 
 describe('localizedPath', () => {
 	it('keeps the bare path for the fallback language', () => {
-		expect(localizedPath('/timer', 'en')).toBe('/timer');
+		expect(localizedPath('/trainer', 'en')).toBe('/trainer');
 	});
 
 	it('pins other languages with ?lang=', () => {
-		expect(localizedPath('/timer', 'tr')).toBe('/timer?lang=tr');
+		expect(localizedPath('/trainer', 'tr')).toBe('/trainer?lang=tr');
 		expect(localizedPath('/trainer/algorithms', 'zh')).toBe('/trainer/algorithms?lang=zh');
 	});
 
-	it('points the root at the timer it redirects to, and keeps /welcome its own page', () => {
-		expect(localizedPath('/', 'en')).toBe('/timer');
-		expect(localizedPath('/', 'tr')).toBe('/timer?lang=tr');
+	it('gives the timer the root as its address (/timer 301s there), and keeps /welcome its own page', () => {
+		expect(localizedPath('/', 'en')).toBe('/');
+		expect(localizedPath('/', 'tr')).toBe('/?lang=tr');
+		expect(localizedPath('/timer', 'en')).toBe('/');
+		expect(localizedPath('/timer', 'tr')).toBe('/?lang=tr');
 		expect(localizedPath('/welcome', 'en')).toBe('/welcome');
 		expect(localizedPath('/welcome', 'tr')).toBe('/welcome?lang=tr');
 	});
@@ -26,8 +28,8 @@ describe('languageAlternates', () => {
 			'de', 'fr', 'it', 'pt', 'pl', 'nl', 'uk', 'vi', 'id', 'ms', 'th', 'ja', 'ko', 'hi', 'tl', 'cs', 'ro', 'hu',
 			'x-default',
 		]);
-		expect(alternates.find((a) => a.hrefLang === 'x-default')?.path).toBe('/timer');
-		expect(alternates.find((a) => a.hrefLang === 'tr')?.path).toBe('/timer?lang=tr');
+		expect(alternates.find((a) => a.hrefLang === 'x-default')?.path).toBe('/');
+		expect(alternates.find((a) => a.hrefLang === 'tr')?.path).toBe('/?lang=tr');
 	});
 });
 

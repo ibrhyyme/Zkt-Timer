@@ -13,8 +13,7 @@
 
 ## Key pages
 
-- [Home](https://zktimer.app/): overview of the features
-- [Timer](https://zktimer.app/timer): the cube timer, usable without an account
+- [Timer](https://zktimer.app/): the cube timer, usable without an account (the home page)
 - [Trainer](https://zktimer.app/trainer): algorithm, PLL recognition and cross trainers
 - [Algorithms](https://zktimer.app/trainer/algorithms): every algorithm category
 - [Live Rooms](https://zktimer.app/rooms): real-time race rooms with chat

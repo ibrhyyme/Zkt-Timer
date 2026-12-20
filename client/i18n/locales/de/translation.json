@@ -1436,7 +1436,8 @@
     "attachment_open": "Anhang öffnen",
     "mark_solved": "Mein Problem ist gelöst",
     "reopen": "Erneut öffnen",
-    "attach_hint": "Nach dem Absenden des Tickets kannst du im Chat Screenshots oder Videos anhängen."
+    "attach_hint": "Nach dem Absenden des Tickets kannst du im Chat Screenshots oder Videos anhängen.",
+    "auto_reply": "Hallo, danke, dass du dich an den Support wendest. Wir haben deine Anfrage erhalten und antworten so schnell wie möglich. Unsere Antwort erscheint hier in diesem Gespräch."
   },
   "admin_reports": {
     "tab_reports": "Nutzermeldungen",

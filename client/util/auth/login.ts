@@ -1,3 +1,4 @@
+import {timerPath} from '../timer_path';
 const LOGIN_PATH = '/login';
 const SIGN_UP_PATH = '/signup';
 const REDIRECT_PARAM_NAME = 'redirect';
@@ -42,14 +43,14 @@ export function getSignUpLink() {
 // Blocks cross-origin redirects like "//evil.com" (protocol-relative) and "https://evil.com".
 export function getRedirectLink() {
 	if (typeof window === 'undefined') {
-		return '/timer';
+		return timerPath();
 	}
 
 	const urlParams = new URLSearchParams(window.location.search);
 	const redirect = urlParams.get(REDIRECT_PARAM_NAME);
 
 	if (!redirect) {
-		return '/timer';
+		return timerPath();
 	}
 
 	try {
@@ -57,10 +58,10 @@ export function getRedirectLink() {
 		const decoded = decodeURIComponent(redirect);
 		const url = new URL(decoded, window.location.origin);
 		if (url.origin !== window.location.origin) {
-			return '/timer';
+			return timerPath();
 		}
 		return url.pathname + url.search + url.hash;
 	} catch {
-		return '/timer';
+		return timerPath();
 	}
 }

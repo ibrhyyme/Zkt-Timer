@@ -280,10 +280,10 @@ describe('Google callback', () => {
 		expect(res.cleared).toContain('social_oauth_google');
 	});
 
-	it('defaults to /timer', async () => {
+	it('defaults to the timer at the root', async () => {
 		const {cookie, state} = await startedFlow('google');
 		const res = await googleCallback({code: 'c', state}, {social_oauth_google: cookie});
-		expect(res.location).toBe('/timer');
+		expect(res.location).toBe('/');
 	});
 
 	it('refuses a state that does not match the cookie', async () => {
@@ -337,7 +337,7 @@ describe('Google callback', () => {
 		expect(res1.statusCode).toBe(404);
 
 		const res2 = await googleCallback({code: 'c', state: admin.state}, {social_oauth_google: admin.cookie});
-		expect(res2.location).toBe('/timer');
+		expect(res2.location).toBe('/');
 	});
 });
 
@@ -374,7 +374,7 @@ describe('Apple callback', () => {
 		const [, , passedIdentity, opts] = services.completeSocialSignIn.mock.calls[0];
 		expect(passedIdentity).toMatchObject({firstName: 'Ada', lastName: 'L'});
 		expect(opts).toEqual({loggedInUser: null, appleRefreshToken: 'apple-rt', appleClientId: 'app.zktimer.web'});
-		expect(res.location).toBe('/timer');
+		expect(res.location).toBe('/');
 	});
 
 	it('refuses a code whose card names another Apple user', async () => {

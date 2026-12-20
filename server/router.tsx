@@ -191,21 +191,19 @@ function appUseRouteForPage(routePath, route: PageContext) {
 		const promises: ((store: Store<any>, req: Request) => Promise<any>)[] = route.prefetchData || [];
 		const me = await initUserAccount(store, req);
 
-		// The root opens the timer for everyone: a visitor from a "cube timer" search
-		// wants to time a solve, not read the landing. The query travels along, so
-		// /?lang=tr still opens the Turkish page.
-		const rootSearch = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
-		if (routePath === '/') {
-			res.status(302).redirect(mergeRedirectQuery('/timer', rootSearch));
-			return;
-		}
-
-		// The landing is gone from the web (owner, 2026-12-14): Google kept /welcome?lang=tr as
-		// the brand result. 301 so search engines move it to the timer. Only the native app,
-		// which renders without this server, still shows the landing.
+		// The root IS the timer on the web (Routes.ts, client/util/timer_path.ts): a visitor from
+		// a "cube timer" search lands on it with a 200, no redirect. Until 2026-12-14 "/" 302'd to
+		// the landing; then it 302'd to /timer, Google moved its rankings from "/" to /timer on
+		// 12-18 and the new address ranked ~3 places lower. /timer is a routeRedirect (301) to "/".
+		//
+		// The landing is gone from the web (2026-12-14): Google kept /welcome?lang=tr as the
+		// brand result. 301 so search engines move it to the timer. Only the native app, which
+		// renders without this server, still shows the landing. The query travels along, so
+		// /welcome?lang=tr opens the Turkish timer.
 		if (routePath === '/welcome') {
+			const search = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
 			// res.redirect(url) alone resets the status to 302: pass it as the first argument.
-			res.redirect(301, mergeRedirectQuery('/timer', rootSearch));
+			res.redirect(301, mergeRedirectQuery('/', search));
 			return;
 		}
 
@@ -226,7 +224,7 @@ function appUseRouteForPage(routePath, route: PageContext) {
 
 		// Redirect to home page if user is logged in and on login page
 		if (me && (routePath === '/login' || routePath === '/signup' || routePath === '/wca-signup' || routePath === '/social-signup')) {
-			res.status(302).redirect('/timer');
+			res.status(302).redirect('/');
 			return;
 		}
 

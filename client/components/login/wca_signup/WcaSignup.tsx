@@ -10,6 +10,7 @@ import {resourceUri} from '../../../util/storage';
 import block from '../../../styles/bem';
 import {clearPendingSignupToken, readPendingSignupToken} from '../../../util/auth/pending-signup';
 import {getGqlErrorMessage} from '../../../util/gql-error';
+import {timerPath} from '../../../util/timer_path';
 
 // WcaSignup renders inside the .zt-zkt-auth scope (ZktAuthScene legacyChild),
 // so it can reuse the shared zkt-auth consent style.
@@ -109,7 +110,7 @@ export default function WcaSignup() {
 			clearPendingSignupToken('wca');
 			localStorage.setItem('zkt_has_auth', 'true');
 			setRedirecting(true);
-			window.location.href = '/timer';
+			window.location.href = timerPath();
 		} catch (e) {
 			flashError(getGqlErrorMessage(e, t, 'wca_signup.session_expired'));
 		}

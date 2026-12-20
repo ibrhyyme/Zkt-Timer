@@ -972,6 +972,9 @@ model SupportTicketMessage {
   sender_id   String
   body        String
   is_admin    Boolean                   @default(false)
+  // The acknowledgement posted when a ticket is opened (services/support_auto_reply.ts).
+  // Staff side, but not an answer: the admin list keeps the ticket as awaiting a reply.
+  auto        Boolean                   @default(false)
   created_at  DateTime                  @default(now())
   ticket      SupportTicket             @relation(fields: [ticket_id], references: [id], onDelete: Cascade)
   sender      UserAccount               @relation("support_ticket_message_sender", fields: [sender_id], references: [id], onDelete: Cascade)

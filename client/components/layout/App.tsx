@@ -77,26 +77,34 @@ let pushInitUserId: string | null = null;
 let bootedUserId: string | null = null;
 
 /**
- * Native local shell, launch from the stored identity: the server check runs behind the
- * open app instead of in front of it. A network failure keeps the identity, as an offline
- * launch always has. A real rejection (password changed elsewhere, ban, expired session)
- * clears it and goes to login, the same handling as a rejection at launch.
+ * Checks the identity the page is showing against the server: behind the open app on a native
+ * launch from the stored identity, and whenever the app comes back to the foreground. A network
+ * failure keeps the identity, as an offline launch always has. A real rejection (password
+ * changed elsewhere, ban, expired session) clears it and goes to login, the same handling as a
+ * rejection at launch.
  */
 async function verifyCachedIdentity(dispatch: any): Promise<void> {
-	let fresh: UserAccount | null;
-	try {
-		fresh = await withBootAuthTimeout(Promise.resolve(dispatch(getMe({keepOnReject: true}) as any)));
-	} catch (err) {
-		// Offline, timed out or an unclear failure: keep the identity, the next launch asks again.
-		return;
+	// Asked twice before signing out: the server also answers "nobody" when its account lookup
+	// fails for a moment (util/auth.ts getMe), and this runs on every return to the app.
+	for (let attempt = 0; attempt < 2; attempt++) {
+		if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, IDENTITY_RECHECK_MS));
+		let fresh: UserAccount | null;
+		try {
+			fresh = await withBootAuthTimeout(Promise.resolve(dispatch(getMe({keepOnReject: true}) as any)));
+		} catch (err) {
+			// Offline, timed out or an unclear failure: keep the identity, the next launch asks again.
+			return;
+		}
+		if (fresh) return;
 	}
-	if (fresh) return;
 
 	localStorage.removeItem('zkt_has_auth');
 	clearCachedMe();
 	await clearSessionToken();
 	window.location.href = '/login?redirect=' + encodeURIComponent(window.location.pathname);
 }
+
+const IDENTITY_RECHECK_MS = 3000;
 
 // The native local shell has no SSR, so launch waits on this request before anything shows.
 // On a connection that accepts the socket and never answers (wifi without internet) it could
@@ -427,8 +435,9 @@ export default function App(props: Props = {}) {
 	useEffect(() => {
 		if (!me?.id) return;
 
-		// Offline on return is fine: the next foreground or page load tries again.
-		const refreshMe = () => { Promise.resolve(dispatch(getMe() as any)).catch(() => {}); };
+		// Offline on return is fine: the next foreground or page load tries again. A session that
+		// ended meanwhile goes to login: kept, every save and sync failed behind a signed-in page.
+		const refreshMe = () => { void verifyCachedIdentity(dispatch); };
 
 		let nativeListener: {remove: () => void} | null = null;
 		const onVisibilityChange = () => { if (!document.hidden) refreshMe(); };

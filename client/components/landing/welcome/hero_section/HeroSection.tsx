@@ -14,6 +14,7 @@ import { useMagnetic } from '../hooks/useMagnetic';
 import { APP_STORE_URL, PLAY_STORE_URL } from '../../../../util/store-links';
 import { isNative } from '../../../../util/platform';
 import { STORE_RATINGS } from '../landing-data';
+import {timerPath} from '../../../../util/timer_path';
 
 const b = block('welcome-hero');
 
@@ -77,7 +78,7 @@ export default function HeroSection() {
 				<Button
 					primary
 					large
-					onClick={() => (window.location.href = '/timer')}
+					onClick={() => (window.location.href = timerPath())}
 				>
 					{t('welcome_hero.cta_try')}
 				</Button>

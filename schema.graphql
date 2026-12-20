@@ -258,7 +258,7 @@ type Query {
   solve(id: String): Solve
   solveList(cubeType: String, filters: [SolvesFilter], sortBy: SolvesSortBy, page: Int, includeAll: Boolean): SolveList
   solveByShareCode(shareCode: String): Solve
-  me: UserAccount!
+  me: UserAccount
   profile(username: String): Profile!
   smartDevices: [SmartDevice]
   unreadNotificationCount: Int
@@ -1418,6 +1418,7 @@ type SupportTicketMessage {
   sender_id: String
   body: String
   is_admin: Boolean
+  auto: Boolean
   created_at: DateTime
   sender: PublicUserAccount
   attachments: [SupportTicketAttachment!]

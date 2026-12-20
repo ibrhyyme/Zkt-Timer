@@ -28,7 +28,8 @@ import { logger } from '../services/logger';
 import { deleteAccountCompletely } from '../services/account_deletion';
 
 export const gqlQuery = `
-	me: UserAccount!
+	# Null for a visitor without a valid session: the client reads that as signed out.
+	me: UserAccount
 `;
 
 export const gqlMutation = `
@@ -41,6 +42,9 @@ export const gqlMutation = `
 
 export const queryActions = {
 	me: async (a: any, b: any, { user }: GraphQLContext) => {
+		// A session that expired or was revoked arrives here as no user. Answering with an
+		// error made it look like a server fault, which the client keeps the cached identity on.
+		if (!user) return null;
 		const fullUser = await getUserByIdWithProfile(user.id);
 		return sanitizeUser(fullUser);
 	},

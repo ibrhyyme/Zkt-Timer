@@ -1436,7 +1436,8 @@
     "attachment_open": "Abrir adjunto",
     "mark_solved": "Mi problema está resuelto",
     "reopen": "Reabrir",
-    "attach_hint": "Después de enviar el ticket puedes adjuntar una captura o un vídeo en la conversación."
+    "attach_hint": "Después de enviar el ticket puedes adjuntar una captura o un vídeo en la conversación.",
+    "auto_reply": "Hola, gracias por escribir a soporte. Hemos recibido tu solicitud y te responderemos lo antes posible. Verás nuestra respuesta aquí, en esta conversación."
   },
   "admin_reports": {
     "tab_reports": "Reportes de usuarios",

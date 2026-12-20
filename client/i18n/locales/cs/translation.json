@@ -1478,7 +1478,8 @@
     "attachment_open": "Otevřít přílohu",
     "mark_solved": "Můj problém je vyřešen",
     "reopen": "Znovu otevřít",
-    "attach_hint": "Po odeslání požadavku můžeš v konverzaci přiložit snímek obrazovky nebo video."
+    "attach_hint": "Po odeslání požadavku můžeš v konverzaci přiložit snímek obrazovky nebo video.",
+    "auto_reply": "Ahoj, díky za zprávu podpoře. Tvůj požadavek jsme přijali a odpovíme ti hned, jak to půjde. Odpověď najdeš přímo tady v této konverzaci."
   },
   "admin_reports": {
     "tab_reports": "Hlášení uživatelů",

@@ -1436,7 +1436,8 @@
     "attachment_open": "Buksan ang attachment",
     "mark_solved": "Ayos Na ang Problema Ko",
     "reopen": "Buksan Ulit",
-    "attach_hint": "Pagkatapos ipadala ang ticket, pwede kang mag-attach ng screenshot o video sa usapan."
+    "attach_hint": "Pagkatapos ipadala ang ticket, pwede kang mag-attach ng screenshot o video sa usapan.",
+    "auto_reply": "Hi, salamat sa pagsulat sa Support. Natanggap na namin ang iyong request at sasagutin ka namin sa lalong madaling panahon. Makikita mo ang sagot namin dito mismo sa usapang ito."
   },
   "admin_reports": {
     "tab_reports": "User Reports",

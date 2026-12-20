@@ -1415,7 +1415,8 @@
     "attachment_open": "Buka lampiran",
     "mark_solved": "Masalah Saya Selesai",
     "reopen": "Buka Kembali",
-    "attach_hint": "Setelah mengirim tiket, kamu bisa melampirkan screenshot atau video di dalam percakapan."
+    "attach_hint": "Setelah mengirim tiket, kamu bisa melampirkan screenshot atau video di dalam percakapan.",
+    "auto_reply": "Halo, terima kasih sudah menghubungi tim dukungan. Kami sudah menerima permintaanmu dan akan membalas secepatnya. Balasan kami akan muncul di percakapan ini."
   },
   "admin_reports": {
     "tab_reports": "Laporan Pengguna",

@@ -3220,7 +3220,7 @@ export type Query = {
   magnetTelemetryRows?: Maybe<Array<Maybe<MagnetTelemetryRow>>>;
   magnetTelemetrySamples?: Maybe<Scalars['String']>;
   magnetTelemetrySummary?: Maybe<Array<Maybe<MagnetTelemetrySummary>>>;
-  me: UserAccount;
+  me?: Maybe<UserAccount>;
   mediaAssets?: Maybe<MediaAssetPage>;
   messageRecipientSearch?: Maybe<Array<Maybe<PublicUserAccount>>>;
   messageReports?: Maybe<MessageReportList>;
@@ -4402,6 +4402,7 @@ export type SupportTicketInput = {
 export type SupportTicketMessage = {
   __typename?: 'SupportTicketMessage';
   attachments?: Maybe<Array<SupportTicketAttachment>>;
+  auto?: Maybe<Scalars['Boolean']>;
   body?: Maybe<Scalars['String']>;
   created_at?: Maybe<Scalars['DateTime']>;
   id?: Maybe<Scalars['String']>;

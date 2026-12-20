@@ -5,6 +5,7 @@ import React, {useContext, useEffect, useRef, useState} from 'react';
 import {ITimerContext, TimerContext} from '../../Timer';
 import {startTimer, endTimer, startInspection, cancelInspection} from '../../helpers/events';
 import {setTimerParams} from '../../helpers/params';
+import {setHardwareTimerHoldsTime} from '../../helpers/hardware_timer_space';
 import {useSettings} from '../../../../util/hooks/useSettings';
 import {getTimerStore} from '../../../../util/store/getTimer';
 import {useDispatch} from 'react-redux';
@@ -113,6 +114,7 @@ export default function QiyiTimer() {
 					break;
 				}
 				if (event.recordedTime) {
+					setHardwareTimerHoldsTime(true);
 					// In cstimer record-time event, QiYi sends both solveTime and inspectTime
 					// (qiyitimer.js:143-150, dpId=1 dpType=1). cstimer uses its own local inspection
 					// counter, keeps hardware inspectTime for reference only —
@@ -128,6 +130,7 @@ export default function QiyiTimer() {
 				//   - qiyi_auto_inspection OFF: just time to zero, inspection started manually
 				// Default ON; setting toggled in TimerSettings.
 				cancelledRef.current = false;  // yeni dongu
+				setHardwareTimerHoldsTime(false);
 
 				// Read LIVE state from Redux via getTimerStore (contextRef may be stale)
 				const finalTime = getTimerStore('finalTime') ?? 0;
@@ -163,6 +166,7 @@ export default function QiyiTimer() {
 				// Ignore in Zkt-Timer — only our 2-tick logic starts inspection.
 				break;
 			case QiyiTimerState.DISCONNECT:
+				setHardwareTimerHoldsTime(false);
 				setConnected(false);
 				conn = null;
 				break;
@@ -201,6 +205,7 @@ export default function QiyiTimer() {
 				}
 				try {
 					conn = await connectQiyiTimer();
+					setHardwareTimerHoldsTime(false);
 					if (isNative()) {
 						dispatch(closeModal());
 					}

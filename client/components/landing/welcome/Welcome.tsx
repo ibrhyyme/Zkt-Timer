@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { getStructuredData, SITE_URL, getPageKeywords, OG_LOCALE_MAP, renderLanguageAlternates } from '../../layout/header/Header';
 import { FALLBACK_LANGUAGE, matchSupportedLanguage } from '../../../../shared/i18n_language';
 import { localizedPath } from '../../../../shared/seo_language';
+import {timerPath} from '../../../util/timer_path';
 
 export default function Welcome() {
 	const me = useMe();
@@ -24,7 +25,7 @@ export default function Welcome() {
 
 	useEffect(() => {
 		if (me) {
-			history.replace('/timer');
+			history.replace(timerPath());
 		}
 	}, [me, history]);
 

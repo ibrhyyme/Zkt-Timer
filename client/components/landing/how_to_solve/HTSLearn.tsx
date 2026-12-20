@@ -3,6 +3,7 @@ import {ArrowRight} from 'phosphor-react';
 import HTSNav from './hts_nav/HTSNav';
 import HTSContent from './hts_content/HTSContent';
 import Button from '../../common/button/Button';
+import {timerPath} from '../../../util/timer_path';
 
 export default function HTSLearn() {
 	return (
@@ -14,7 +15,7 @@ export default function HTSLearn() {
 						<h2 className="text-lg text-slate-400">By ZKT Timer</h2>
 					</div>
 					<div>
-						<Button primary large text="Next Step" icon={<ArrowRight />} to="/timer" />
+						<Button primary large text="Next Step" icon={<ArrowRight />} to={timerPath()} />
 					</div>
 				</div>
 				<div className="flex w-full flex-row gap-8">

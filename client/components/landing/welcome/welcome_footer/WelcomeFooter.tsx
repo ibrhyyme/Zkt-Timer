@@ -8,6 +8,7 @@ import { ArrowUpRight, InstagramLogo, YoutubeLogo } from 'phosphor-react';
 import { fadeInUp, staggerContainer } from '../motion-variants';
 import NotationHeading from '../notation_heading/NotationHeading';
 import { STICKER, Face, stickerTint } from '../landing-data';
+import {timerPath} from '../../../../util/timer_path';
 
 const b = block('welcome-footer');
 
@@ -108,7 +109,7 @@ export default function WelcomeFooter() {
 
 				{/* Internal SEO links — crawlers discover & rank these via anchor text */}
 				<nav className={b('sitemap')} aria-label="Site">
-					<Link to="/timer" className={b('nav-link')}>{t('seo.nav_timer_name')}</Link>
+					<Link to={timerPath()} className={b('nav-link')}>{t('seo.nav_timer_name')}</Link>
 					<Link to="/trainer" className={b('nav-link')}>{t('seo.nav_trainer_name')}</Link>
 					<Link to="/rooms" className={b('nav-link')}>{t('seo.nav_rooms_name')}</Link>
 					<Link to="/competitions" className={b('nav-link')}>{t('seo.nav_competitions_name')}</Link>

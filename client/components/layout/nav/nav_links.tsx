@@ -18,6 +18,7 @@ import {
 	Trophy,
 } from 'phosphor-react';
 import type {IconProps} from 'phosphor-react';
+import {timerPath} from '../../../util/timer_path';
 
 
 export interface NavLinkProps {
@@ -45,7 +46,7 @@ export const NAV_LINKS: NavLinkProps[] = [
 		name: 'nav.timer',
 		icon: <Timer weight="bold" />,
 		match: /(^\/$|^$|^\/timer)/,
-		link: '/timer',
+		link: timerPath(),
 	},
 	{
 		name: 'nav.battle',

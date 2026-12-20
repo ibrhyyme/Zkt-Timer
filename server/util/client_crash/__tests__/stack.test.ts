@@ -1,6 +1,7 @@
 import {
 	crashFingerprint,
 	describeUserAgent,
+	isNoise,
 	normalizeMessage,
 	parseStack,
 	sanitizeCrashReport,
@@ -145,11 +146,32 @@ describe('grouping', () => {
 			.toBe('Minified React error #418; visit https://react.dev/errors/418');
 	});
 
+	test('the masked server error groups as one, whatever its trace id', () => {
+		expect(normalizeMessage('ApolloError: Sunucu hatası oluştu. Hata kodu: e168e71a5e13'))
+			.toBe(normalizeMessage('ApolloError: Sunucu hatası oluştu. Hata kodu: 41acedd7e2f3'));
+	});
+
 	test('fingerprint is stable for the same normalized message and key', () => {
 		const a = crashFingerprint('item 11111 not found', 'Timer.tsx:time');
 		expect(a).toBe(crashFingerprint('item 22222 not found', 'Timer.tsx:time'));
 		expect(a).not.toBe(crashFingerprint('item 22222 not found', 'Other.tsx:time'));
 		expect(a).toHaveLength(40);
+	});
+});
+
+describe('isNoise', () => {
+	test('code that is not ours is dropped: injected bridges, a proxy script', () => {
+		expect(isNoise('ReferenceError: zaloJSV2 is not defined', 'ReferenceError: zaloJSV2 is not defined\n    at <anonymous>:1:2')).toBe(true);
+		expect(isNoise('ReferenceError: WebViewJavascriptBridge is not defined', 'ReferenceError: x\n    at <anonymous>:1:5803\n    at <anonymous>:1:6423')).toBe(true);
+		expect(isNoise('Error: timeout', '@https://zktimer.app/__DLD__b765/resources/frontend.min.js:1853:102')).toBe(true);
+	});
+
+	test('our own frames, workers and frameless reports are kept', () => {
+		expect(isNoise('TypeError: x', CHROME_STACK)).toBe(false);
+		expect(isNoise('TypeError: x', SAFARI_STACK)).toBe(false);
+		expect(isNoise('TypeError: x', 'TypeError: x\n    at <anonymous>:1:2\n    at https://localhost/dist/app.min.js?v=1:2:3')).toBe(false);
+		expect(isNoise('TypeError: x', 'TypeError: x\n    at https://zktimer.app/dist/scramble-worker.js:4:5')).toBe(false);
+		expect(isNoise('{}', '')).toBe(false);
 	});
 });
 

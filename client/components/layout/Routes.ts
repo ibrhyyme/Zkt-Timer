@@ -81,6 +81,7 @@ import AdminBattleMatches from '../admin/battle/AdminBattleMatches';
 import AdminMedia from '../admin/media/AdminMedia';
 import Welcome from '../landing/welcome/Welcome';
 import RootRedirect from '../landing/root_redirect/RootRedirect';
+import { isNative } from '../../util/platform';
 import ProPage from '../pro_page/ProPage';
 import RedeemPage from '../redeem/RedeemPage';
 import Battle from '../battle/Battle';
@@ -217,11 +218,18 @@ function messagesRoute(path: string): PageContext {
 // Order by importance (at least the public routes)
 export const routes: (PageContext | RedirectPath)[] = [
 	// Main tabs
-	route('/', null, RootRedirect, null, false, true),
-	// Open to visitors without an account. Their solves stay on the device: the server
-	// write path is gated on `canWriteSync()` (= !!me), so nothing leaves the browser
+	// The timer is open to visitors without an account. Their solves stay on the device: the
+	// server write path is gated on `canWriteSync()` (= !!me), so nothing leaves the browser
 	// until they sign up and accept the transfer.
-	route('/timer', null, App, DefaultTimer, false, false, false, false, true),
+	// On the web the timer IS the site root (util/timer_path.ts): "/" carries the Google
+	// rankings, so it renders the timer with a 200 and /timer 301s to it. The native app keeps
+	// "/" as its start screen (landing after install, timer after sign-in) and the timer at /timer.
+	...(isNative()
+		? [
+				route('/', null, RootRedirect, null, false, true),
+				route('/timer', null, App, DefaultTimer, false, false, false, false, true),
+			]
+		: [route('/', null, App, DefaultTimer, false, false, false, false, true), routeRedirect('/timer', '/')]),
 	route('/signup', null, App, LoginWrapper, false, true, false, true),
 	route('/login', null, App, LoginWrapper, false, true, false, true),
 	route('/forgot', null, App, LoginWrapper, false, true, false, true),

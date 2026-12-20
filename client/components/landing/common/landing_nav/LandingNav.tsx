@@ -6,6 +6,7 @@ import {useWindowListener} from '../../../../util/hooks/useListener';
 import {ColorName} from '../../../../../shared/colors';
 import LanguageSwitcher from '../../../common/language_switcher/LanguageSwitcher';
 import {useMe} from '../../../../util/hooks/useMe';
+import {timerPath} from '../../../../util/timer_path';
 
 const b = block('landing-nav');
 
@@ -35,7 +36,7 @@ export default function LandingNav(props: Props) {
 		? [
 				{
 					label: t('landing_nav.open_app'),
-					link: '/timer',
+					link: timerPath(),
 					color: 'primary',
 					permanent: true,
 				},

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { resourceUri } from '../../../util/storage';
 import block from '../../../styles/bem';
+import {timerPath} from '../../../util/timer_path';
 
 const b = block('zkt-auth');
 
@@ -69,7 +70,7 @@ export default function AuthCard({ mode, setMode, children }: Props) {
 			    the way out rather than a dead end. */}
 			{showTabs && (
 				<div className={b('escape-links')}>
-					<Link to="/timer">{t('login.try_without_account')}</Link>
+					<Link to={timerPath()}>{t('login.try_without_account')}</Link>
 					<span aria-hidden="true">·</span>
 					<Link to="/help">{t('login.help')}</Link>
 				</div>

@@ -1436,7 +1436,8 @@
     "attachment_open": "Csatolmány megnyitása",
     "mark_solved": "A problémám megoldódott",
     "reopen": "Újranyitás",
-    "attach_hint": "A beküldés után a beszélgetésben csatolhatsz képernyőképet vagy videót."
+    "attach_hint": "A beküldés után a beszélgetésben csatolhatsz képernyőképet vagy videót.",
+    "auto_reply": "Szia, köszönjük, hogy írtál a támogatásnak. Megkaptuk a kérésedet, és amint tudunk, válaszolunk. A válaszunkat itt, ebben a beszélgetésben fogod látni."
   },
   "admin_reports": {
     "tab_reports": "Felhasználói jelentések",

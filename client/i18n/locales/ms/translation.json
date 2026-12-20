@@ -1415,7 +1415,8 @@
     "attachment_open": "Buka lampiran",
     "mark_solved": "Masalah Saya Selesai",
     "reopen": "Buka semula",
-    "attach_hint": "Selepas menghantar tiket, anda boleh lampirkan tangkapan skrin atau video dalam perbualan."
+    "attach_hint": "Selepas menghantar tiket, anda boleh lampirkan tangkapan skrin atau video dalam perbualan.",
+    "auto_reply": "Hai, terima kasih kerana menghubungi bahagian bantuan. Kami telah menerima permintaan anda dan akan membalas secepat mungkin. Balasan kami akan dipaparkan dalam perbualan ini."
   },
   "admin_reports": {
     "tab_reports": "Laporan Pengguna",

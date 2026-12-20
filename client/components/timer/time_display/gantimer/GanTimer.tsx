@@ -2,6 +2,7 @@ import React, {useContext, useEffect, useRef, useState} from 'react';
 import {ITimerContext, TimerContext} from '../../Timer';
 import {startTimer, endTimer, startInspection, cancelInspection} from '../../helpers/events';
 import {setTimerParams} from '../../helpers/params';
+import {hardwareTimerHoldsTime, setHardwareTimerHoldsTime} from '../../helpers/hardware_timer_space';
 import {useSettings} from '../../../../util/hooks/useSettings';
 import {useDispatch} from 'react-redux';
 import {openModal, closeModal} from '../../../../actions/general';
@@ -70,19 +71,24 @@ export default function GanTimer() {
 				startTimer();
 				break;
 			case GanTimerState.STOPPED:
+				setHardwareTimerHoldsTime(true);
 				endTimer(contextRef.current, event.recordedTime.asTimestamp);
 				break;
 			case GanTimerState.IDLE:
-				// 2-asamali reset: ilk IDLE onceki solve state'ini temizler ama
-				// inspection BASLATMAZ; ikinci IDLE (finalTime artik -1) inspection acar.
-				if (!inspectionEnabled || contextRef.current.inInspection || contextRef.current.finalTime > 0) {
+				// Two-step reset after a solve: the first IDLE clears the time the device
+				// still shows, the second opens inspection. Keyed on the device's own state,
+				// not finalTime: finalTime also holds the last saved solve after a page load,
+				// and then the first press after connecting seemed to do nothing.
+				if (!inspectionEnabled || contextRef.current.inInspection || hardwareTimerHoldsTime()) {
 					cancelInspection();
 					setTimerParams({spaceTimerStarted: 0, canStart: false, finalTime: -1});
 				} else {
 					startInspection(contextRef.current);
 				}
+				setHardwareTimerHoldsTime(false);
 				break;
 			case GanTimerState.DISCONNECT:
+				setHardwareTimerHoldsTime(false);
 				setConnected(false);
 				subs?.unsubscribe();
 				subs = null;
@@ -125,9 +131,15 @@ export default function GanTimer() {
 				}
 				try {
 					conn = await connectGanTimer();
+					setHardwareTimerHoldsTime(false);
 					if (isNative()) {
 						dispatch(closeModal());
 					}
+					// Outlives this page, as in QiyiTimer: a timer that drops while the page is closed
+					// must not stay in `conn`. The web library closes its stream for good on
+					// disconnect, and subscribing to it on the way back took the whole page down.
+					const opened = conn;
+					opened.events$.subscribe((evt) => evt.state === GanTimerState.DISCONNECT && conn === opened && (conn = null));
 					subs?.unsubscribe();
 					subs = conn.events$.subscribe(handleTimerEvent);
 					setConnected(true);

@@ -5,6 +5,7 @@ import {WifiSlash, ArrowLeft} from 'phosphor-react';
 import block from '../../../styles/bem';
 import {useOnlineStatus} from '../../../util/hooks/useOnlineStatus';
 import './OfflineGuard.scss';
+import {timerPath} from '../../../util/timer_path';
 
 const b = block('offline-guard');
 
@@ -55,7 +56,7 @@ export default function OfflineGuard({children}: Props) {
 				    the first page of the session and the timer is the way out. */}
 				<button
 					className={b('back-btn')}
-					onClick={() => (history.location.key ? history.goBack() : history.push('/timer'))}
+					onClick={() => (history.location.key ? history.goBack() : history.push(timerPath()))}
 				>
 					<ArrowLeft size={16} />
 					{t('offline.go_back')}

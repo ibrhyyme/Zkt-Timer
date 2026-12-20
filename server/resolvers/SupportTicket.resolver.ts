@@ -12,6 +12,7 @@ import {createRedisKey, getValueFromRedis, setKeyInRedis, RedisNamespace} from '
 import {logger} from '../services/logger';
 import {uploadSupportTicketAttachment} from '../models/support_ticket_attachment';
 import {recordAdminAction} from '../services/admin_audit';
+import {postSupportAutoReply} from '../services/support_auto_reply';
 
 const MAX_ATTACHMENTS_PER_MESSAGE = 1;
 // Ceiling per conversation so a single ticket cannot be used as free file storage.
@@ -122,6 +123,9 @@ export class SupportTicketResolver {
 				user_read_at: new Date(),
 			},
 		});
+
+		// Awaited so the member's ticket list, fetched right after this, already shows it.
+		await postSupportAutoReply(ticket.id, user as any);
 
 		// Notify admins — don't block ticket creation if notification fails
 		notifyAdminsOfSupportTicket(user as any, subject, ticket.id).catch((e) => {

@@ -1457,7 +1457,8 @@
     "attachment_open": "Ouvrir la pièce jointe",
     "mark_solved": "Mon problème est résolu",
     "reopen": "Rouvrir",
-    "attach_hint": "Une fois le ticket envoyé, tu pourras joindre une capture d'écran ou une vidéo dans la conversation."
+    "attach_hint": "Une fois le ticket envoyé, tu pourras joindre une capture d'écran ou une vidéo dans la conversation.",
+    "auto_reply": "Bonjour, merci d'avoir écrit à l'assistance. Nous avons bien reçu ta demande et on te répondra dès que possible. Notre réponse apparaîtra ici, dans cette conversation."
   },
   "admin_reports": {
     "tab_reports": "Signalements d'utilisateurs",

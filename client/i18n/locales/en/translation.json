@@ -1436,7 +1436,8 @@
     "attachment_open": "Open attachment",
     "mark_solved": "My Issue Is Solved",
     "reopen": "Reopen",
-    "attach_hint": "After sending the ticket you can attach a screenshot or video in the conversation."
+    "attach_hint": "After sending the ticket you can attach a screenshot or video in the conversation.",
+    "auto_reply": "Hi, thanks for writing to support. We've received your request and will get back to you as soon as we can. Our reply will appear right here in this conversation."
   },
   "admin_reports": {
     "tab_reports": "User Reports",

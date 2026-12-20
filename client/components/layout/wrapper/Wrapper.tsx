@@ -11,6 +11,7 @@ import ChatBubbles from '../../messages/chat_bubbles/ChatBubbles';
 import {useLocation} from 'react-router-dom';
 import AnonTransferPrompt from '../anon/AnonTransferPrompt';
 import BannerSlot from '../app_banner/BannerSlot';
+import {isTimerPath} from '../../../util/timer_path';
 
 const b = block('body');
 
@@ -36,7 +37,7 @@ export default function Wrapper(props: Props) {
 	const {pathname} = useLocation();
 	// The phone timer is a fixed full-screen layer that covers this slot, so it hosts the
 	// strip inside its own layout (same `mobile_mode` flag as Timer.tsx).
-	const timerHostsBanner = mobileMode && pathname === '/timer';
+	const timerHostsBanner = mobileMode && isTimerPath(pathname);
 
 	useEffect(() => {
 		if (!appLoaded || typeof document === 'undefined') {

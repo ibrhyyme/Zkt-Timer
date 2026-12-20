@@ -1,8 +1,8 @@
 const CACHE_VERSION = '__DEPLOY_VERSION__';
 const CACHE = 'zkt-' + CACHE_VERSION;
 const CORE = [
+  // The timer itself: "/" renders it on the web, /timer only 301s there.
   '/',
-  '/timer',
   // App shell bundles: html_template.ts references them as /dist/app.min.*?v=<RELEASE_NAME>
   // and stamp-sw writes the SAME RELEASE_NAME into CACHE_VERSION, so these URLs are
   // deterministic at install time. Without them, a cached HTML page could reference
@@ -175,10 +175,7 @@ self.addEventListener('fetch', (e) => {
           return res;
         })
         .catch(() => caches.match(req)
-          // Fallback chain: exact page -> /timer (usable app shell) -> / (welcome for
-          // anonymous users). /timer is preferred over / because the cached '/' entry
-          // is whatever the auth-dependent 302 resolved to and may be a marketing page.
-          .then(cached => cached || caches.match('/timer'))
+          // Fallback chain: exact page -> / (the timer, a usable app shell).
           .then(cached => cached || caches.match('/'))
           .then(res => {
             // Geçerli bir response yoksa veya status 0 ise (network error) offline dön

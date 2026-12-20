@@ -1436,7 +1436,8 @@
     "attachment_open": "Bijlage openen",
     "mark_solved": "Mijn probleem is opgelost",
     "reopen": "Heropenen",
-    "attach_hint": "Na het versturen van het ticket kun je een screenshot of video toevoegen in het gesprek."
+    "attach_hint": "Na het versturen van het ticket kun je een screenshot of video toevoegen in het gesprek.",
+    "auto_reply": "Hoi, bedankt voor je bericht aan ondersteuning. We hebben je verzoek ontvangen en reageren zo snel mogelijk. Ons antwoord verschijnt hier in dit gesprek."
   },
   "admin_reports": {
     "tab_reports": "Meldingen van gebruikers",

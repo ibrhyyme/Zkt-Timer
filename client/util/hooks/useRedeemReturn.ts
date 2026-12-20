@@ -2,6 +2,7 @@ import {useEffect} from 'react';
 import {useHistory, useLocation} from 'react-router-dom';
 import {redeemPath} from '../../../shared/promo_code';
 import {promoCodeFromSearch, readPendingPromo, savePendingPromo} from '../pending_promo';
+import {isTimerPath} from '../timer_path';
 
 /**
  * Keeps a scanned promo code through sign-in: /redeem saves it on the device, and the
@@ -19,7 +20,7 @@ export function useRedeemReturn(userId: string | null | undefined, appLoaded: bo
 	}, [userId, pathname, search]);
 
 	useEffect(() => {
-		if (!userId || !appLoaded || pathname !== '/timer') return;
+		if (!userId || !appLoaded || !isTimerPath(pathname)) return;
 		const code = readPendingPromo();
 		if (code) history.replace(redeemPath(code));
 	}, [userId, appLoaded, pathname]);

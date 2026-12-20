@@ -14,6 +14,7 @@ import { useCubeActions } from './cube_actions';
 import { useActionMenu } from '../../common/action_menu/ActionMenu';
 import CubeSection from './CubeSection';
 import CubeRow from './CubeRow';
+import {timerPath} from '../../../util/timer_path';
 
 const b = block('my-cubes');
 
@@ -58,7 +59,7 @@ export default function MyCubes() {
 		history.replace(location.pathname);
 		actions.openAdd({
 			puzzle: params.puzzle,
-			onSaved: params.from === 'magnet' ? () => history.push('/timer') : undefined,
+			onSaved: params.from === 'magnet' ? () => history.push(timerPath()) : undefined,
 		});
 	}, [location.search, location.pathname, history, actions]);
 

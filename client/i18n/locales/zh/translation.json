@@ -1415,7 +1415,8 @@
     "attachment_open": "打开附件",
     "mark_solved": "我的问题已解决",
     "reopen": "重新打开",
-    "attach_hint": "提交请求后，可以在对话中附上截图或视频。"
+    "attach_hint": "提交请求后，可以在对话中附上截图或视频。",
+    "auto_reply": "你好，感谢你联系支持团队。我们已收到你的请求，会尽快回复。回复会显示在这个对话中。"
   },
   "admin_reports": {
     "tab_reports": "用户举报",

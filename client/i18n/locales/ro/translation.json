@@ -1457,7 +1457,8 @@
     "attachment_open": "Deschide atașamentul",
     "mark_solved": "Problema mea s-a rezolvat",
     "reopen": "Redeschide",
-    "attach_hint": "După trimiterea tichetului, poți atașa o captură de ecran sau un videoclip în conversație."
+    "attach_hint": "După trimiterea tichetului, poți atașa o captură de ecran sau un videoclip în conversație.",
+    "auto_reply": "Salut, mulțumim că ne-ai scris la asistență. Am primit solicitarea ta și îți vom răspunde cât mai repede posibil. Răspunsul nostru va apărea aici, în această conversație."
   },
   "admin_reports": {
     "tab_reports": "Sesizări utilizatori",

@@ -1415,7 +1415,8 @@
     "attachment_open": "Mở tệp đính kèm",
     "mark_solved": "Vấn đề đã được giải quyết",
     "reopen": "Mở lại",
-    "attach_hint": "Sau khi gửi yêu cầu, bạn có thể đính kèm ảnh chụp màn hình hoặc video trong cuộc trò chuyện."
+    "attach_hint": "Sau khi gửi yêu cầu, bạn có thể đính kèm ảnh chụp màn hình hoặc video trong cuộc trò chuyện.",
+    "auto_reply": "Xin chào, cảm ơn bạn đã liên hệ bộ phận hỗ trợ. Chúng tôi đã nhận được yêu cầu của bạn và sẽ phản hồi sớm nhất có thể. Câu trả lời sẽ hiển thị ngay trong cuộc trò chuyện này."
   },
   "admin_reports": {
     "tab_reports": "Báo cáo người dùng",

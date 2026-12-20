@@ -20,6 +20,9 @@ export class SupportTicketMessage {
 	is_admin: boolean;
 
 	@Field()
+	auto: boolean;
+
+	@Field()
 	created_at: Date;
 
 	@Field(() => PublicUserAccount, {nullable: true})

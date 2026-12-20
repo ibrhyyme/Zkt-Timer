@@ -33,7 +33,8 @@ function getHtmlTag() {
 }
 
 function setDocProp(key: string, value: string) {
-	getHtmlTag().style.setProperty(key, value);
+	const style = getHtmlTag().style;
+	if (style.getPropertyValue(key) !== value) style.setProperty(key, value);
 }
 
 // Theme colour keys also drive a derived "on this colour" pair (see getThemeBackgroundColor
@@ -115,12 +116,12 @@ export function updateThemeColors() {
 			continue; // Something probably went wrong. Skip otherwise we get runtime errors.
 		}
 
-		const cssVar = userDefinedColorsVar[key];
-		const currentPc = getHtmlTag().style.getPropertyValue(cssVar);
-
-		if (color !== currentPc) {
-			applyColorCssVar(key, color);
-		}
+		// Always, even when the <head> script already restored this colour from the
+		// snapshot: that script sets only the base colours, and skipping here left the
+		// derived "--theme-*-opposite" pair on its stylesheet default. A light primary then
+		// wore white labels on every primary button after a reload (support ticket,
+		// 2026-12-18). setDocProp writes only what changed.
+		applyColorCssVar(key, color);
 	}
 
 	applySolveListColors();

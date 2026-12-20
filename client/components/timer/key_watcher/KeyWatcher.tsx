@@ -56,6 +56,8 @@ import { markMagnetHoldHintSeen } from '../../../util/magnet-start/settings';
 import { isUiReversed, orientDelta } from '../../../util/reversed-ui';
 import { eventWallTime } from '../../../util/event-time';
 import { classifyTouchTarget } from '../helpers/touch_target';
+import { hardwareTimerHoldsTime, spaceStartsHardwareInspection } from '../helpers/hardware_timer_space';
+import { isTimerLinkConnected, TimerLink } from '../../../util/timer_link_state';
 import { isCancelSwipe, isEdgeSwipe } from '../helpers/touch_gesture';
 import {
 	cancelPendingRelease,
@@ -194,6 +196,8 @@ export default function KeyWatcher(props: Props) {
 	// events (OS auto-repeat, or a second key still held down), which re-primes the timer
 	// and restarts it on release.
 	const stopKeyHeldRef = React.useRef(false);
+	// A Space press that will open inspection on its release while a Bluetooth timer is on.
+	const hardwareSpaceArmedRef = React.useRef(false);
 	// keyCode of the press that set stopKeyHeldRef. Only its release (or Space's) lifts
 	// the block, see releaseEndsStopBlock.
 	const stopKeyCodeRef = React.useRef<number | null>(null);
@@ -631,6 +635,16 @@ export default function KeyWatcher(props: Props) {
 		return true;
 	}
 
+	function hardwareSpaceAllowed(): boolean {
+		return spaceStartsHardwareInspection({
+			inspection: !!getSetting('inspection'),
+			connected: isTimerLinkConnected(timerType as TimerLink),
+			deviceHoldsTime: hardwareTimerHoldsTime(),
+			inInspection: !!getTimerStore('inInspection'),
+			solving: !!getTimerStore('timeStartedAt'),
+		});
+	}
+
 	function keydownSpace(e, touch = false, eventTimestamp?: number) {
 		const freezeTime = getSettings().freeze_time;
 
@@ -660,6 +674,20 @@ export default function KeyWatcher(props: Props) {
 		if (e.repeat) return;
 
 		const solveOpen = modals.length > 1 || (!inModal && modals.length);
+
+		// Bluetooth timers (GAN, QiYi) run the solve themselves; Space only opens inspection,
+		// on its release, the way csTimer does. Touch stays off: a stray tap must not start it.
+		if (ganTimerOn) {
+			const target = e.target as HTMLElement;
+			const typing = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable;
+			if (!touch && e.keyCode === SPACE_KEY_CODE && !typing && !solveOpen && startEnabled && !timerDisabled && !disabled && !spaceOwnedByControl(e) && hardwareSpaceAllowed()) {
+				e.preventDefault();
+				// The connect button keeps focus after the click; its keyup would disconnect.
+				releaseFocusedButton(e);
+				hardwareSpaceArmedRef.current = true;
+			}
+			return;
+		}
 
 		// Checking for various conditions where we don't want to start the timer
 		// The virtual cube handles Space itself, in both the idle and the armed case:
@@ -812,6 +840,13 @@ export default function KeyWatcher(props: Props) {
 	 */
 	function handleRelease(e, touch: boolean, eventTimestamp?: number, releasedAtMs?: number) {
 		const freezeTime = getSettings().freeze_time;
+
+		if (ganTimerOn && hardwareSpaceArmedRef.current && !touch && e.keyCode === SPACE_KEY_CODE) {
+			hardwareSpaceArmedRef.current = false;
+			if (hardwareSpaceAllowed()) {
+				startInspection(context);
+			}
+		}
 
 		// Read through the store for the same reason keydownSpace does — this is the
 		// half that actually starts the solve, so a stale `spaceTimerStarted` here means

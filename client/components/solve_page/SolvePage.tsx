@@ -21,6 +21,7 @@ import {QuerySolveByShareCodeArgs, RecordSolveViewDocument} from '../../@types/g
 import {resourceUri} from '../../util/storage';
 import {SsrMetaFn} from '../layout/Routes';
 import {extractIp} from '../../../server/util/request';
+import {timerPath} from '../../util/timer_path';
 
 const b = block('solve-page');
 
@@ -181,7 +182,7 @@ export default function SolvePage() {
 					solve={solve}
 					solveId={solve?.id}
 					initialTab="solution"
-					onComplete={() => (history.length > 1 ? history.goBack() : history.push('/timer'))}
+					onComplete={() => (history.length > 1 ? history.goBack() : history.push(timerPath()))}
 				/>
 			</div>
 		</div>

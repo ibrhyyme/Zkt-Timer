@@ -7,6 +7,7 @@ import {useGeneral} from '../../../util/hooks/useGeneral';
 import {useIsMobile} from '../../../util/hooks/useIsMobile';
 import {isAndroidNative} from '../../../util/platform';
 import block from '../../../styles/bem';
+import {isTimerPath} from '../../../util/timer_path';
 
 const b = block('swipe-back-indicator');
 
@@ -18,7 +19,7 @@ export default function SwipeBackIndicator() {
 	const isMobile = useIsMobile();
 	const indicatorRef = useRef<HTMLDivElement>(null);
 
-	const isTimerPage = location.pathname === '/timer';
+	const isTimerPage = isTimerPath(location.pathname);
 	const hasOpenModal = modals.length > 0;
 	const isRootPage = location.pathname === '/' || location.pathname === '/timer';
 

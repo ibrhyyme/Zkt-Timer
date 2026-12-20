@@ -1457,7 +1457,8 @@
     "attachment_open": "Apri allegato",
     "mark_solved": "Il problema è risolto",
     "reopen": "Riapri",
-    "attach_hint": "Dopo aver inviato il ticket potrai allegare uno screenshot o un video nella conversazione."
+    "attach_hint": "Dopo aver inviato il ticket potrai allegare uno screenshot o un video nella conversazione.",
+    "auto_reply": "Ciao, grazie per aver scritto al supporto. Abbiamo ricevuto la tua richiesta e ti risponderemo il prima possibile. Troverai la nostra risposta qui, in questa conversazione."
   },
   "admin_reports": {
     "tab_reports": "Segnalazioni utenti",

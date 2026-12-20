@@ -38,6 +38,15 @@ export function releaseSessionCount(): void {
 // without detail, ResizeObserver's harmless loop warning. Server filters the same.
 const NOISE = /^(Script error\.?|ResizeObserver loop.*|Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?|The network connection was lost\.?)$/i;
 
+/**
+ * Not one frame from our scripts, which are all served from /dist/: an in-app browser's injected
+ * bridge (`<anonymous>` frames) or a proxy's own script. Same rule as the server's isNoise.
+ */
+function onlyForeignFrames(stack: string): boolean {
+	const frames = stack.split('\n').filter((line) => /:\d+:\d+\)?\s*$/.test(line));
+	return frames.length > 0 && frames.every((line) => !/\/dist\/|blob:/.test(line));
+}
+
 /** A promise rejected with a DOM event (a script or image that failed) stringifies to {"isTrusted":true}. */
 function describeEvent(event: Event): string {
 	const target = event.target as any;
@@ -81,7 +90,7 @@ export function reportClientError(kind: CrashKind, error: unknown, componentStac
 		const {message, stack} = describe(error);
 		// Not only `instanceof Error`: one made in another frame carries the same message.
 		const bare = typeof (error as any)?.message === 'string' ? (error as any).message : message;
-		if (NOISE.test(bare.trim()) || /-extension:\/\//.test(stack.split('\n').slice(0, 3).join('\n'))) return;
+		if (NOISE.test(bare.trim()) || /-extension:\/\//.test(stack.split('\n').slice(0, 3).join('\n')) || onlyForeignFrames(stack)) return;
 
 		const key = `${message}|${stack.split('\n')[1] || ''}`;
 		if (seen.has(key) || sent >= MAX_REPORTS_PER_PAGE) return;

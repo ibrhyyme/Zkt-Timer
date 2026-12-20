@@ -22,9 +22,9 @@ export function languageFromQuery(value: unknown): SupportedLanguage | null {
 
 /** Address of `path` (no query) in `lang`. */
 export function localizedPath(path: string, lang: SupportedLanguage): string {
-	// "/" redirects everyone to the timer, so the timer is its address: search engines
-	// drop canonical and hreflang targets that redirect.
-	const target = path === '/' ? '/timer' : path;
+	// The timer is the site root on the web and /timer 301s to it (router.tsx), so "/" is
+	// its address: search engines drop canonical and hreflang targets that redirect.
+	const target = path === '/timer' ? '/' : path;
 	return lang === FALLBACK_LANGUAGE ? target : `${target}?${LANGUAGE_QUERY_PARAM}=${lang}`;
 }
 

@@ -108,8 +108,12 @@ export function sanitizeCrashReport(body: any): CrashReport | null {
 export function isNoise(message: string, stack: string): boolean {
 	if (/^Script error\.?$/i.test(message) && !stack) return true;
 	if (/ResizeObserver loop/i.test(message)) return true;
-	const first = parseStack(stack)[0];
-	if (first && /-extension:\/\//.test(first.file)) return true;
+	const frames = parseStack(stack);
+	if (frames[0] && /-extension:\/\//.test(frames[0].file)) return true;
+	// Not one frame from our scripts, which are all served from /dist/: an in-app browser's
+	// injected bridge (`<anonymous>` frames: Zalo's zaloJSV2, WebViewJavascriptBridge) or a
+	// proxy's own script.
+	if (frames.length && frames.every((f) => !/\/dist\/|^blob:/.test(f.file))) return true;
 	return false;
 }
 
@@ -184,6 +188,8 @@ export function topFrameKey(resolved: Array<ResolvedFrame | null>, raw: StackFra
 export function normalizeMessage(message: string): string {
 	return message
 		.replace(/\?args\[\]=[^\s]*/g, '')
+		// The server's masked error carries a fresh trace id each time (graphql_format_error.ts).
+		.replace(/(Hata kodu: )[0-9a-f]{12}/g, '$1<trace>')
 		.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '<id>')
 		.replace(/\d{5,}/g, '<n>')
 		.trim()

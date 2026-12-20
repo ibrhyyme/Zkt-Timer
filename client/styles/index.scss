@@ -66,6 +66,14 @@
         --st-green: 0, 155, 72;
         --st-piece-body: 8, 16, 26;
     }
+
+    // Text that sets no colour of its own inherits from here. Without it, it wore the
+    // browser default: white on a computer in dark mode, black in light mode and in the
+    // Android WebView, so on a dark theme some titles were black on black (support
+    // ticket, 2026-12-18: the profile's year-in-review card).
+    body {
+        color: rgb(var(--text-color));
+    }
 }
 
 @import 'fonts';

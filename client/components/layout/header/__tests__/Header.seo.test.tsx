@@ -25,8 +25,8 @@ function headLinks(path: string, lang: string): string {
 
 describe('Header language URLs', () => {
 	it('makes each translation its own canonical page', () => {
-		expect(headLinks('/timer', 'en')).toContain('rel="canonical" href="https://zktimer.app/timer"');
-		expect(headLinks('/timer', 'tr')).toContain('rel="canonical" href="https://zktimer.app/timer?lang=tr"');
+		expect(headLinks('/', 'en')).toContain('rel="canonical" href="https://zktimer.app/"');
+		expect(headLinks('/', 'tr')).toContain('rel="canonical" href="https://zktimer.app/?lang=tr"');
 	});
 
 	it('links every translation with hreflang on an indexable page', () => {

@@ -53,6 +53,7 @@ const SUPPORT_TICKETS_QUERY = gql`
 				id
 				body
 				is_admin
+				auto
 				created_at
 			}
 		}
@@ -143,7 +144,10 @@ export default function SupportTickets() {
 				<div className={b('list')}>
 					{tickets.map((ticket) => {
 						const messageCount = (ticket.messages?.length || 0) + 1; // +1 for the opening message
-						const lastMessage = ticket.messages?.[ticket.messages.length - 1];
+						// The automatic acknowledgement is not an answer: leave it out so the
+						// ticket stays "awaiting reply" and unread until someone writes.
+						const replies = (ticket.messages || []).filter((m) => !m.auto);
+						const lastMessage = replies[replies.length - 1];
 						const isResolved = !!ticket.resolved_at;
 						const waitingReply = !isResolved && (!lastMessage || !lastMessage.is_admin);
 						const lastTime = lastMessage?.created_at || ticket.created_at;

@@ -7,6 +7,7 @@ import { isNativeRelayState, buildNativeRelayDeepLink } from '../../util/oauth-n
 import { isNative } from '../../util/platform';
 import { storePendingSignupToken } from '../../util/auth/pending-signup';
 import ZktAuthScene from '../login/zkt_auth/ZktAuthScene';
+import {timerPath} from '../../util/timer_path';
 
 const AUTHENTICATE_WITH_WCA = gql`
 	mutation Mutate($code: String!) {
@@ -118,7 +119,7 @@ export default function WcaLoginCallback() {
 				setTimeout(() => {
 					if (result?.success && !result?.needsUsername) {
 						localStorage.setItem('zkt_has_auth', 'true');
-						window.location.href = '/timer';
+						window.location.href = timerPath();
 					} else if (result?.needsUsername) {
 						// Native only (null on web, which clears any leftover): iOS
 						// drops the pending cookie, the username page sends this instead.

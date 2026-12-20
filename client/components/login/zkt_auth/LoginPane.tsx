@@ -9,6 +9,7 @@ import { useInput } from '../../../util/hooks/useInput';
 import { getRedirectLink } from '../../../util/auth/login';
 import block from '../../../styles/bem';
 import EmailSuggestionBanner from './EmailSuggestionBanner';
+import {timerPath} from '../../../util/timer_path';
 
 const b = block('zkt-auth');
 
@@ -96,7 +97,7 @@ export default function LoginPane({ onFieldFill, onSubmitSuccess, onSubmitError 
 			onSubmitSuccess();
 			const redirect = getRedirectLink();
 			setTimeout(() => {
-				window.location.href = redirect || '/timer';
+				window.location.href = redirect || timerPath();
 			}, 900);
 		} catch (err: any) {
 			const gqlErr = err?.graphQLErrors?.[0];

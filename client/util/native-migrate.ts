@@ -1,6 +1,7 @@
 import {Consts} from '../shared/consts';
 import {getApiBase, isLocalShell} from './api-base';
 import {getNetworkStatus} from './native-plugins';
+import {timerPath} from './timer_path';
 
 // One-time anonymous data bridge for the Faz 2 origin switch.
 //
@@ -108,7 +109,7 @@ async function importFromStash(mid: string): Promise<void> {
 		localStorage.setItem(DONE_KEY, '1');
 		if (imported) {
 			// Clean boot so the whole init pipeline reads the imported data.
-			window.location.href = '/timer';
+			window.location.href = timerPath();
 		}
 	}
 }

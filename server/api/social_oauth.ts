@@ -64,7 +64,8 @@ const APPLE_AUTHORIZE_URL = 'https://appleid.apple.com/auth/authorize';
 
 const LOGIN_FAILURE_PATH = '/login';
 const LINKED_ACCOUNTS_PATH = '/account/linked-accounts';
-const DEFAULT_LOGIN_REDIRECT = '/timer';
+// The timer is the site root on the web (client/util/timer_path.ts).
+const DEFAULT_LOGIN_REDIRECT = '/';
 
 type Mode = 'login' | 'link';
 

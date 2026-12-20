@@ -1478,7 +1478,8 @@
     "attachment_open": "Otwórz załącznik",
     "mark_solved": "Mój problem jest rozwiązany",
     "reopen": "Otwórz ponownie",
-    "attach_hint": "Po wysłaniu zgłoszenia możesz załączyć zrzut ekranu lub wideo w konwersacji."
+    "attach_hint": "Po wysłaniu zgłoszenia możesz załączyć zrzut ekranu lub wideo w konwersacji.",
+    "auto_reply": "Cześć, dziękujemy za wiadomość do wsparcia. Otrzymaliśmy Twoje zgłoszenie i odezwiemy się najszybciej, jak to możliwe. Odpowiedź pojawi się tutaj, w tej rozmowie."
   },
   "admin_reports": {
     "tab_reports": "Zgłoszenia użytkowników",

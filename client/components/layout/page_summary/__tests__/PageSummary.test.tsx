@@ -31,10 +31,10 @@ describe('PageSummary', () => {
 
 	it('links the main sections with real hrefs in the page language', () => {
 		const html = render('/competitions', 'tr');
-		expect(html).toContain('href="/timer?lang=tr"');
+		expect(html).toContain('href="/?lang=tr"');
 		expect(html).toContain('href="/trainer?lang=tr"');
 		expect(html).toContain('href="/help?lang=tr"');
-		expect(render('/competitions', 'en')).toContain('href="/timer"');
+		expect(render('/competitions', 'en')).toContain('href="/"');
 	});
 
 	it("prints a category page's own heading", () => {

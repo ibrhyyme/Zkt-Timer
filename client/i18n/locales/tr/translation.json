@@ -1422,7 +1422,8 @@
     "attachment_open": "Eki aç",
     "mark_solved": "Sorunum Çözüldü",
     "reopen": "Yeniden Aç",
-    "attach_hint": "Talebi gönderdikten sonra sohbete ekran görüntüsü veya video ekleyebilirsin."
+    "attach_hint": "Talebi gönderdikten sonra sohbete ekran görüntüsü veya video ekleyebilirsin.",
+    "auto_reply": "Merhaba, destek bölümüne yazdığınız için teşekkür ederiz. Destek talebiniz alındı, en kısa sürede size cevap vereceğiz. Cevabımızı bu konuşmada görebilirsiniz."
   },
   "admin_reports": {
     "tab_reports": "Kullanıcı Raporları",

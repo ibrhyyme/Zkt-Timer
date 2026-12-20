@@ -172,7 +172,6 @@ function getChangeFrequency(path: string): SiteMapUrl['changeFrequency'] {
 	const hourlyPaths = ['/competitions'];
 	const dailyPaths = [
 		'/',
-		'/timer',
 		'/trainer',
 		'/rooms',
 		'/ranks',
@@ -190,7 +189,6 @@ function getChangeFrequency(path: string): SiteMapUrl['changeFrequency'] {
 function getPriorityForPath(path: string): number | null {
 	const highPriorityPaths: Record<string, number> = {
 		'/': 1.0,
-		'/timer': 1.0,
 		'/competitions': 0.95,
 		'/trainer': 0.9,
 		'/rooms': 0.85,
@@ -227,7 +225,7 @@ export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlug
 
 	// Paths that should not be included in the sitemap
 	const excludedPaths = [
-		// 301s to /timer on the web since 2026-12-14 (router.tsx).
+		// 301s to the timer ("/") on the web since 2026-12-14 (router.tsx).
 		'/welcome',
 		'/settings',
 		'/sessions',
@@ -267,7 +265,7 @@ export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlug
 		...sitemapLaunchExclusions(onlineBattleLaunched),
 	];
 
-	// "/" and "/timer" are one page (localizedPath), listed once.
+	// A path whose canonical address is already listed is skipped (localizedPath).
 	const listedPaths = new Set<string>();
 
 	for (let i = 0; i < routes.length; i += 1) {

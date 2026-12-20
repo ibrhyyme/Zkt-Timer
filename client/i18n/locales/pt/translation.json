@@ -1457,7 +1457,8 @@
     "attachment_open": "Abrir anexo",
     "mark_solved": "Problema resolvido",
     "reopen": "Reabrir",
-    "attach_hint": "Depois de enviar o chamado, você pode anexar capturas de tela ou vídeos na conversa."
+    "attach_hint": "Depois de enviar o chamado, você pode anexar capturas de tela ou vídeos na conversa.",
+    "auto_reply": "Olá, obrigado por escrever para o suporte. Recebemos sua solicitação e responderemos assim que possível. Nossa resposta vai aparecer aqui nesta conversa."
   },
   "admin_reports": {
     "tab_reports": "Denúncias de usuários",
