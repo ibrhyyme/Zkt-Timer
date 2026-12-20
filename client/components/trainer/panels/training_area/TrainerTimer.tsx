@@ -5,6 +5,7 @@ import {addTime, resetFailCount, checkAutoLearn} from '../../hooks/useAlgorithmD
 import {algToId, getPuzzleType} from '../../../../util/trainer/algorithm_engine';
 import {useTranslation} from 'react-i18next';
 import LiveTime from '../../../common/live_time/LiveTime';
+import {useGeneral} from '../../../../util/hooks/useGeneral';
 
 const b = block('trainer');
 
@@ -25,6 +26,9 @@ export default function TrainerTimer() {
 	const {t} = useTranslation();
 	const {state, dispatch} = useTrainerContext();
 	const {timerState, currentTimerValue, timerStartedAt, currentAlgorithm} = state;
+	const modals = useGeneral('modals');
+	// Space belongs to an open modal (add-to-set sheet, its name field), not to the timer.
+	const modalOpen = Array.isArray(modals) && modals.length > 0;
 
 	const is3x3 = getPuzzleType(currentAlgorithm?.category || '') === '3x3x3';
 	const isSmartMode = state.smartConnected && state.smartPuzzle === '333' && is3x3;
@@ -75,7 +79,7 @@ export default function TrainerTimer() {
 	// Keyboard and touch controls
 	useEffect(() => {
 		const handleKeyDown = (e: KeyboardEvent) => {
-			if (e.code !== 'Space' || e.repeat) return;
+			if (e.code !== 'Space' || e.repeat || modalOpen) return;
 			e.preventDefault();
 
 			if (isSmartMode) {
@@ -98,7 +102,7 @@ export default function TrainerTimer() {
 		};
 
 		const handleKeyUp = (e: KeyboardEvent) => {
-			if (e.code !== 'Space') return;
+			if (e.code !== 'Space' || modalOpen) return;
 			e.preventDefault();
 
 			if (isSmartMode) return;
@@ -115,7 +119,7 @@ export default function TrainerTimer() {
 			window.removeEventListener('keydown', handleKeyDown);
 			window.removeEventListener('keyup', handleKeyUp);
 		};
-	}, [timerState, isSmartMode, stopTimer, startTimer, handleAdvance, dispatch, state.smartPhase, stopSmartByHand]);
+	}, [timerState, isSmartMode, stopTimer, startTimer, handleAdvance, dispatch, state.smartPhase, stopSmartByHand, modalOpen]);
 
 	const handleTouch = useCallback(() => {
 		if (isSmartMode) {

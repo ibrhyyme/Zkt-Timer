@@ -1,4 +1,5 @@
 import React, {useState, useEffect, useMemo, useCallback} from 'react';
+import {useDispatch} from 'react-redux';
 import block from '../../../../styles/bem';
 import {useTrainerContext} from '../../TrainerContext';
 import {useLLPatternsReady} from '../../../../util/trainer/ll_patterns';
@@ -14,8 +15,11 @@ import TrainerSmartCube from './TrainerSmartCube';
 import AlternativesPicker from '../stats_panel/AlternativesPicker';
 import TrainerTimeChart from '../stats_panel/TrainerTimeChart';
 import {useTranslation} from 'react-i18next';
-import {CaretLeft, CaretRight, CaretDown, CaretUp, X} from 'phosphor-react';
+import {CaretLeft, CaretRight, CaretDown, CaretUp, X, Plus} from 'phosphor-react';
 import {useMe} from '../../../../util/hooks/useMe';
+import {useGeneral} from '../../../../util/hooks/useGeneral';
+import {openAddToSet} from '../../sets/AddToSetSheet';
+import {toAddItems} from '../../sets/add_items';
 import {isPro, isProEnabled} from '../../../../lib/pro';
 import {useWakeLock} from '../../../../util/hooks/useWakeLock';
 import {distinctCategoryCount, smartSkipSummary} from '../../../../util/trainer/set_queue';
@@ -30,6 +34,10 @@ export default function TrainingArea() {
 	const {t} = useTranslation();
 	const me = useMe();
 	const {state, dispatch} = useTrainerContext();
+	const reduxDispatch = useDispatch();
+	const modals = useGeneral('modals');
+	// The add-to-set sheet (or any modal) owns the keyboard while it is open.
+	const modalOpen = Array.isArray(modals) && modals.length > 0;
 	useLLPatternsReady();
 	const {currentAlgorithm, options} = state;
 	const dbVersion = useTrainerDb();
@@ -160,7 +168,7 @@ export default function TrainingArea() {
 		if (window.innerWidth > 768) return;
 		const target = e.target as HTMLElement;
 		// Nav butonlarina veya mobil alg header'a tiklandiginda timer tetikleme
-		if (target.closest(`.zt-trainer__timer`) || target.closest(`.zt-trainer__training-nav`) || target.closest(`.zt-trainer__mobile-alg-header`)) return;
+		if (target.closest(`.zt-trainer__timer`) || target.closest(`.zt-trainer__training-nav`) || target.closest(`.zt-trainer__training-alg-bar`)) return;
 		const timerEl = document.querySelector('.zt-trainer__timer') as HTMLElement;
 		timerEl?.click();
 	}, []);
@@ -178,7 +186,7 @@ export default function TrainingArea() {
 	// Sol/sag ok + Backspace klavye kisayollari
 	useEffect(() => {
 		const handleKeyDown = (e: KeyboardEvent) => {
-			if (state.timerState === 'RUNNING') return;
+			if (state.timerState === 'RUNNING' || modalOpen) return;
 
 			if (hasMultipleAlgorithms && e.code === 'ArrowLeft') {
 				e.preventDefault();
@@ -198,7 +206,21 @@ export default function TrainingArea() {
 
 		window.addEventListener('keydown', handleKeyDown);
 		return () => window.removeEventListener('keydown', handleKeyDown);
-	}, [hasMultipleAlgorithms, state.timerState, dispatch, currentAlgorithm]);
+	}, [hasMultipleAlgorithms, state.timerState, dispatch, currentAlgorithm, modalOpen]);
+
+	// "Add to set" mid-drill: the case on screen goes in with the algorithm being drilled (an
+	// alternative if one was picked; the random AUF is not part of it), and training goes on.
+	const handleAddToSet = useCallback(
+		(e: React.MouseEvent<HTMLButtonElement>) => {
+			e.stopPropagation();
+			// Space on a focused button would press it again once the sheet closes.
+			e.currentTarget.blur();
+			if (!currentAlgorithm) return;
+			const {category, name, algorithm} = currentAlgorithm;
+			openAddToSet(reduxDispatch, t, toAddItems([{category, name, algorithm}]));
+		},
+		[currentAlgorithm, reduxDispatch, t]
+	);
 
 	// ── Set study (trainer-sets 6.1, 6.4, 6.5) ──
 	const activeSet = state.activeSet;
@@ -330,15 +352,30 @@ export default function TrainingArea() {
 				</div>
 			)}
 
-			{/* Mobilde: kompakt alg ismi + alternatifler dropdown */}
-			{options.showCaseName && (
-				<div className={b('mobile-alg-header')} onClick={(e) => {
-					e.stopPropagation();
-					setShowMobileAlts((v) => !v);
-				}}>
-					{categoryTag}
-					<span className={b('mobile-alg-name')}>{currentAlgorithm.name}</span>
-					{showMobileAlts ? <CaretUp size={14} weight="bold" /> : <CaretDown size={14} weight="bold" />}
+			{/* Case name + alternatives dropdown, and "Add to set" beside it */}
+			{(options.showCaseName || me) && (
+				<div className={b('training-alg-bar')}>
+					{options.showCaseName && (
+						<div className={b('mobile-alg-header')} onClick={(e) => {
+							e.stopPropagation();
+							setShowMobileAlts((v) => !v);
+						}}>
+							{categoryTag}
+							<span className={b('mobile-alg-name')}>{currentAlgorithm.name}</span>
+							{showMobileAlts ? <CaretUp size={14} weight="bold" /> : <CaretDown size={14} weight="bold" />}
+						</div>
+					)}
+					{me && (
+						<button
+							type="button"
+							className={b('training-add-set', {hidden: state.timerState === 'RUNNING'})}
+							onClick={handleAddToSet}
+							tabIndex={state.timerState === 'RUNNING' ? -1 : undefined}
+						>
+							<Plus size={14} weight="bold" aria-hidden="true" />
+							{t('trainer.sets.add_to.button')}
+						</button>
+					)}
 				</div>
 			)}
 			<div className={b('mobile-alts-dropdown', {open: showMobileAlts})} onClick={(e) => e.stopPropagation()}>

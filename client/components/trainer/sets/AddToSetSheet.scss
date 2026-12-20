@@ -28,3 +28,44 @@
 		flex-shrink: 0;
 	}
 }
+
+// Training screen: the case name and "Add to set" side by side above the cube. The button only
+// hides (keeps its place) while the timer runs, so the name does not jump at every solve.
+.#{$namespace}-trainer__training-alg-bar {
+	position: relative;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.#{$namespace}-trainer__training-add-set {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 32px;
+	padding: 0 0.6rem;
+	border: 1px solid rgba(var(--text-color), 0.12);
+	border-radius: $zt-radius-md;
+	background: transparent;
+	color: $zt-text-muted;
+	font-size: 0.8rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s;
+
+	&:hover {
+		background: rgba(var(--text-color), 0.06);
+		color: rgb(var(--text-color));
+	}
+
+	svg {
+		flex-shrink: 0;
+	}
+
+	&--hidden {
+		visibility: hidden;
+	}
+}
