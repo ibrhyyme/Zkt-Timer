@@ -32,7 +32,7 @@ ZKT Timer, zeka küpü (Rubik küpü) için süre tutucu ve antrenman platformud
 
 ## Translations
 
-Every page has a URL per language: the bare URL is English, `?lang=tr`, `?lang=es`, `?lang=ru` and `?lang=zh` are the translations (for the home page: https://zktimer.app/welcome?lang=tr).
+Every page has a URL per language: the bare URL is English, `?lang=tr`, `?lang=es`, `?lang=ru` and `?lang=zh` are the translations (for the home page: https://zktimer.app/?lang=tr).
 
 ## Platforms
 
