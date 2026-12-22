@@ -29,6 +29,7 @@ interface RCEvent {
 	store?: string; // APP_STORE | PLAY_STORE | ...
 	environment?: string;
 	entitlement_ids?: string[];
+	price?: number | null; // negative on a refund
 	cancel_reason?: string;
 	expiration_reason?: string;
 }
@@ -58,6 +59,15 @@ function getPlatform(store?: string): IapPlatform | null {
 function toDate(ms?: number | null): Date | null {
 	if (!ms) return null;
 	return new Date(ms);
+}
+
+/**
+ * RevenueCat has no refund event: a refund is a CANCELLATION (or an EXPIRATION) with the
+ * reason CUSTOMER_SUPPORT, which it uses for nothing else, and a negative price.
+ */
+function isRefund(event: RCEvent): boolean {
+	const reason = event.type === 'EXPIRATION' ? event.expiration_reason : event.cancel_reason;
+	return reason === 'CUSTOMER_SUPPORT' || (event.type === 'CANCELLATION' && event.price < 0);
 }
 
 /**
@@ -96,6 +106,7 @@ export async function revenueCatWebhookHandler(req: Request, res: Response): Pro
 	const originalTxId = event.original_transaction_id || null;
 	const expiresAt = toDate(event.expiration_at_ms);
 	const eventAt = toDate(event.purchased_at_ms) || new Date();
+	const purchase = {productId, originalTxId, purchasedAt: eventAt};
 
 	try {
 		switch (event.type) {
@@ -141,8 +152,12 @@ export async function revenueCatWebhookHandler(req: Request, res: Response): Pro
 				break;
 			}
 			case 'CANCELLATION': {
-				// User cancelled but period continues
-				await markCancellation(userId, eventAt);
+				if (isRefund(event)) {
+					await revokeIapPro(userId, purchase, 'refund');
+				} else {
+					// User cancelled but period continues
+					await markCancellation(userId, eventAt);
+				}
 				// Notify admin (for manual follow-up/outreach). Notification error should not break event processing.
 				try {
 					await notifyAdminsOfProCancellation(userId, planFromProductId(productId).tier, platform ?? undefined);
@@ -156,7 +171,7 @@ export async function revenueCatWebhookHandler(req: Request, res: Response): Pro
 				break;
 			}
 			case 'EXPIRATION': {
-				await revokeIapPro(userId, 'expiration');
+				await revokeIapPro(userId, purchase, isRefund(event) ? 'refund' : 'expiration');
 				break;
 			}
 			case 'BILLING_ISSUE': {
@@ -168,8 +183,10 @@ export async function revenueCatWebhookHandler(req: Request, res: Response): Pro
 				await pauseSubscription(userId, pausedUntil);
 				break;
 			}
-			case 'REFUND': {
-				await revokeIapPro(userId, 'refund');
+			case 'REFUND_REVERSED': {
+				// App Store only: Apple took the refund back, so the purchase counts again.
+				const {synced} = await syncEntitlementFromRevenueCat(userId);
+				if (!synced) throw new Error('RevenueCat sync failed after a reversed refund');
 				break;
 			}
 			case 'TRANSFER': {

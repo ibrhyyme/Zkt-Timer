@@ -7,7 +7,14 @@ import MembershipGrantedNotification from '../resources/notification_types/membe
 import {UserAccount, InternalUserAccount} from '../schemas/UserAccount.schema';
 import {createI18nInstance} from '../i18n_server';
 import {notifyAdminsOfProPurchase} from '../services/admin_notification';
-import {planFromProductId, ProductPlan} from '../util/pro_membership';
+import {baseProductId, planFromProductId, ProductPlan} from '../util/pro_membership';
+import {
+	isCurrentPurchase,
+	proLeftAfterExpiration,
+	proLeftAfterRefund,
+	ProGrant,
+	StorePurchase,
+} from '../util/store_refund';
 import {SUPPORTED_LANGUAGES} from '../../shared/i18n_language';
 
 // Lives in util/pro_membership so the admin Pro list classifies with the same rule.
@@ -176,21 +183,64 @@ async function sendSubscriptionChangedPush(
 	});
 }
 
+/** Every Pro given to the member outside the stores, from the records each path leaves. */
+async function loadProGrants(userId: string): Promise<ProGrant[]> {
+	const prisma = getPrisma();
+	const gifts = {where: {user_id: userId, status: 'granted'}, select: {granted_at: true, pro_until: true}};
+	const [adminActions, redemptions, competitionGifts, wcaGifts] = await Promise.all([
+		prisma.adminAuditLog.findMany({
+			where: {target_user_id: userId, action: {in: ['pro_grant', 'pro_revoke', 'premium_grant']}},
+			select: {action: true, details: true, created_at: true},
+		}),
+		prisma.promoCodeRedemption.findMany({
+			where: {user_id: userId},
+			select: {redeemed_at: true, promo_code: {select: {membership_type: true, duration_minutes: true}}},
+		}),
+		prisma.competitionProGift.findMany(gifts),
+		prisma.wcaProGift.findMany(gifts),
+	]);
+
+	const grants: ProGrant[] = [];
+	for (const {action, details, created_at} of adminActions) {
+		// Taking Pro away and giving Premium both clear Pro: a grant that ends as it is made.
+		let until: Date | null = created_at;
+		if (action === 'pro_grant') {
+			const {expires_at} = JSON.parse(details);
+			until = expires_at ? new Date(expires_at) : null;
+		}
+		grants.push({at: created_at, until, replaces: true});
+	}
+	for (const {redeemed_at, promo_code} of redemptions) {
+		if (promo_code.membership_type !== 'pro') {
+			grants.push({at: redeemed_at, until: redeemed_at, replaces: true});
+			continue;
+		}
+		const until =
+			promo_code.duration_minutes > 0
+				? new Date(redeemed_at.getTime() + promo_code.duration_minutes * 60000)
+				: null;
+		grants.push({at: redeemed_at, until, replaces: false});
+	}
+	for (const {granted_at, pro_until} of [...competitionGifts, ...wcaGifts]) {
+		grants.push({at: granted_at, until: pro_until, replaces: false});
+	}
+	return grants;
+}
+
 /**
- * Called on EXPIRATION / REFUND events.
- * Revokes only IAP-sourced Pro. Admin/promo Pro is PRESERVED — if iap_product_id
- * is null, nothing happens (user never bought IAP but admin granted Pro).
- *
- * Scenario: user bought IAP Pro, then you extended duration via promo. IAP gets cancelled,
- * Apple sends EXPIRATION — previously deleted everything, now just clears IAP product_id
- * and lets admin duration take over. But when IAP is revoked, should admin duration also
- * reset? No — admin Pro's pro_expires_at is already protected via max() logic.
+ * Called when a subscription runs out or a purchase is refunded. Ends only the Pro that
+ * purchase paid for: an event about another purchase is ignored, and Pro given by an
+ * admin, a promo code or a gift is kept (rules in util/store_refund.ts).
  */
-export async function revokeIapPro(userId: string, reason: 'expiration' | 'refund'): Promise<void> {
+export async function revokeIapPro(
+	userId: string,
+	purchase: StorePurchase,
+	reason: 'expiration' | 'refund'
+): Promise<void> {
 	const prisma = getPrisma();
 	const user = await prisma.userAccount.findUnique({
 		where: {id: userId},
-		select: {iap_product_id: true, pro_expires_at: true},
+		select: {is_pro: true, pro_expires_at: true, iap_product_id: true, iap_original_tx_id: true},
 	});
 
 	if (!user) {
@@ -198,34 +248,38 @@ export async function revokeIapPro(userId: string, reason: 'expiration' | 'refun
 		return;
 	}
 
-	if (!user.iap_product_id) {
-		// Not IAP-sourced (admin/promo Pro). Don't touch Pro.
-		logger.info('[IAP] revokeIapPro skipped: not IAP-sourced Pro', {userId, reason});
+	if (!isCurrentPurchase(user, purchase)) {
+		logger.info('[IAP] revokeIapPro skipped: Pro does not come from this purchase', {
+			userId,
+			reason,
+			productId: purchase.productId,
+		});
 		return;
 	}
 
-	// IAP-sourced Pro: revoke. is_pro=false makes sense only if admin duration also expired;
-	// if admin Pro is still active, its pro_expires_at protects us — but we must clear IAP product_id
-	// and set is_pro flag based on DB's pro_expires_at.
-	const now = new Date();
-	const adminProActive = user.pro_expires_at && user.pro_expires_at > now;
-	// If admin pro_expires_at is longer than IAP's expires_at, we used max() logic —
-	// so when IAP is revoked, pro_expires_at may still be in the future due to admin duration.
+	const left =
+		reason === 'refund'
+			? proLeftAfterRefund(user, purchase, await loadProGrants(userId))
+			: proLeftAfterExpiration(user, purchase);
 
 	await prisma.userAccount.update({
 		where: {id: userId},
 		data: {
-			is_pro: !!adminProActive,
-			pro_expires_at: adminProActive ? user.pro_expires_at : null,
+			...left,
 			iap_product_id: null,
 			iap_platform: null,
 			iap_original_tx_id: null,
-			iap_latest_event_at: now,
+			iap_latest_event_at: new Date(),
 			iap_cancellation_at: null,
 			iap_billing_issue_at: null,
 		},
 	});
-	logger.info('[IAP] Pro revoked', {userId, reason, adminProActive});
+	logger.info('[IAP] Pro revoked', {userId, reason, left});
+
+	if (reason === 'refund') {
+		// Someone who refunds lifetime may still be paying for a subscription.
+		await syncEntitlementFromRevenueCat(userId, purchase.productId);
+	}
 }
 
 /**
@@ -322,8 +376,13 @@ export async function deleteRevenueCatCustomer(rcUserId: string): Promise<void> 
  *
  * If revenuecat_user_id is empty in DB, fall back to userId — if Purchases.logIn(userId)
  * was aliased, RC subscriber record can be found by userId.
+ *
+ * `refundedProductId`: a product just refunded, never granted again from here.
  */
-export async function syncEntitlementFromRevenueCat(userId: string): Promise<{synced: boolean; isPro: boolean}> {
+export async function syncEntitlementFromRevenueCat(
+	userId: string,
+	refundedProductId: string | null = null
+): Promise<{synced: boolean; isPro: boolean}> {
 	const prisma = getPrisma();
 	const user = await prisma.userAccount.findUnique({
 		where: {id: userId},
@@ -366,6 +425,9 @@ export async function syncEntitlementFromRevenueCat(userId: string): Promise<{sy
 	}
 
 	const productId: string = proEnt.product_identifier || '';
+	if (refundedProductId && baseProductId(productId) === baseProductId(refundedProductId)) {
+		return {synced: true, isPro: false};
+	}
 
 	// `store` field is NOT in entitlement — it's in subscriptions[productId].store or
 	// non_subscriptions[productId][last].store (RC REST API format).

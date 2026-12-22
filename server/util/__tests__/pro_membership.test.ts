@@ -27,6 +27,7 @@ describe('planFromProductId', () => {
 		['zkt_pro_lifetime', 'lifetime'],
 		['zkt_pro_yearly', 'yearly'],
 		['zkt.pro.monthly', 'monthly'],
+		['zkt_pro_yearly:yearly-autorenewing', 'yearly'],
 		['something_else', 'unknown'],
 		[null, 'unknown'],
 	])('%s -> %s', (id, tier) => {

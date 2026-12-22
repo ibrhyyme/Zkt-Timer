@@ -9,11 +9,16 @@ export interface ProductPlan {
 	tier: IapPlanTier;
 }
 
+/** Google Play ids arrive as `<product>:<base plan>`; the RevenueCat REST API sends the bare product. */
+export function baseProductId(productId: string | null | undefined): string {
+	return (productId ?? '').split(':')[0];
+}
+
 export function planFromProductId(productId: string | null | undefined): ProductPlan {
-	if (!productId) return {tier: 'unknown'};
-	if (productId.endsWith('lifetime')) return {tier: 'lifetime'};
-	if (productId.endsWith('yearly')) return {tier: 'yearly'};
-	if (productId.endsWith('monthly')) return {tier: 'monthly'};
+	const id = baseProductId(productId);
+	if (id.endsWith('lifetime')) return {tier: 'lifetime'};
+	if (id.endsWith('yearly')) return {tier: 'yearly'};
+	if (id.endsWith('monthly')) return {tier: 'monthly'};
 	return {tier: 'unknown'};
 }
 
