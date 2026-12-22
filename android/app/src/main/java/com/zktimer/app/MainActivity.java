@@ -74,6 +74,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(SlamDetectorPlugin.class);
         registerPlugin(MagnetDetectorPlugin.class);
         registerPlugin(NativeCalendarPlugin.class);
+        registerPlugin(MediaSaverPlugin.class);
         super.onCreate(savedInstanceState);
 
         // Deferred by one frame rather than called inline. The system hands the splash

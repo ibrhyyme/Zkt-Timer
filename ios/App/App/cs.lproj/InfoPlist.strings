@@ -1,0 +1,2 @@
+/* Gives the app bundle a folder for this language, next to CFBundleLocalizations in Info.plist. */
+CFBundleDisplayName = "ZKT Timer";

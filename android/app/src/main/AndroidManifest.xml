@@ -14,7 +14,7 @@
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTop"
-            android:windowSoftInputMode="adjustNothing"
+            android:windowSoftInputMode="adjustResize"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -71,6 +71,9 @@
 
     <!-- Mikrofon (StackMat Timer) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Capacitor's WebChromeClient asks for this together with RECORD_AUDIO on every
+         getUserMedia({audio}) call and refuses the call when it is not declared. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
     <!-- Camera for support ticket photo/video attachments. Declared so Capacitor's file
          chooser asks for the runtime permission before capturing; with it undeclared, a

@@ -18,6 +18,7 @@ class ZKTBridgeViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(SlamDetectorPlugin())
         bridge?.registerPluginInstance(MagnetDetectorPlugin())
         bridge?.registerPluginInstance(NativeCalendarPlugin())
+        bridge?.registerPluginInstance(MediaSaverPlugin())
         bridge?.registerPluginInstance(safeAreaPlugin)
 
         // The page itself never rubber-bands (feedback 2.0). The web layer asks for the
