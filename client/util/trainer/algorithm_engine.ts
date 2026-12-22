@@ -1,4 +1,5 @@
 import {faceletsToPattern} from './pattern_utils';
+import {canUseWebGL} from '../webgl_support';
 
 // Lazy-loaded cubing modules (ESM-only, cannot be statically imported in SSR)
 let _Alg: any;
@@ -334,8 +335,12 @@ const MEGAMINX_STICKERING: Record<string, string> = {
 	'Megaminx PLL': 'PLL',
 };
 
+type TwistyVisualization = '3D' | '2D' | 'experimental-2D-LL';
+
 /** Stickering a cubing.js player gets for a category: 3x3 masks, megaminx last layer, else full. */
-export function twistyStickering(category: string): string {
+export function twistyStickering(category: string, visualization: TwistyVisualization = '3D'): string {
+	// The flat net paints faded stickers black on some faces (FTO), so it keeps every colour.
+	if (visualization === '2D') return 'full';
 	const puzzleType = getPuzzleType(category);
 	if (puzzleType === '3x3x3') return getStickering(category);
 	if (puzzleType === 'megaminx') return MEGAMINX_STICKERING[category] ?? 'full';
@@ -350,6 +355,15 @@ export function twistyStickering(category: string): string {
  */
 export function twistyCamera(category: string): {cameraLatitude?: number; cameraLatitudeLimit?: number} {
 	return getPuzzleType(category) === 'megaminx' ? {cameraLatitudeLimit: 90, cameraLatitude: 90} : {};
+}
+
+/**
+ * How a live cubing.js player draws a category: 3D, or flat where the browser refuses WebGL. A
+ * flat megaminx shows the last layer from above, as its 3D camera does (twistyCamera).
+ */
+export function twistyVisualization(category: string): TwistyVisualization {
+	if (canUseWebGL()) return '3D';
+	return getPuzzleType(category) === 'megaminx' ? 'experimental-2D-LL' : '2D';
 }
 
 /**

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { TwistyPlayer } from 'cubing/twisty';
 import { SWIPE_THROUGH_ATTRIBUTE } from '../../timer/helpers/module_carousel';
+import { canUseWebGL } from '../../../util/webgl_support';
 
 interface Props {
     puzzle: string;
@@ -27,21 +28,23 @@ const TwistyPlayerWrapper: React.FC<Props> = ({ puzzle, alg, visualization = '2D
             playerRef.current = null;
         }
 
+        // Flat where the browser refuses WebGL.
+        const view = visualization === '2D' || canUseWebGL() ? visualization : '2D';
         const player = new TwistyPlayer({
             puzzle: puzzle,
-            visualization: visualization,
+            visualization: view,
             alg: alg,
             background: 'none',
             controlPanel: 'none',
             // Floating hint facelets: the faces turned away from the camera are mirrored just
             // outside the puzzle, so the whole scramble can be checked from one view.
             // Meaningless in 2D.
-            hintFacelets: visualization === '2D' ? 'none' : 'floating',
+            hintFacelets: view === '2D' ? 'none' : 'floating',
             backView: 'none',
         });
         // A 2D view is a still picture with no drag of its own, so on the phone a swipe
         // over it may turn the module page (module_carousel.ts). The 3D puzzle keeps its drag.
-        if (visualization === '2D') player.setAttribute(SWIPE_THROUGH_ATTRIBUTE, '');
+        if (view === '2D') player.setAttribute(SWIPE_THROUGH_ATTRIBUTE, '');
         containerRef.current.appendChild(player);
         playerRef.current = player;
 

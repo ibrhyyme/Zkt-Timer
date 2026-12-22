@@ -19,6 +19,7 @@
 import {getOrientationRotation, getPuzzleType, isCubeShapePuzzle, twistyAlg, twistyCamera, twistyStickering} from '../../../util/trainer/algorithm_engine';
 import {getRemappedMask} from '../../../util/trainer/stickering_remap';
 import {caseDrawing} from '../../../util/trainer/case_drawing';
+import {canUseWebGL} from '../../../util/webgl_support';
 import {drawCubePicture} from '../../timer/smart_cube/cube_view/render/cube_pictures';
 import type {CubeFace} from '../types';
 
@@ -214,6 +215,7 @@ async function draw(c: SnapshotCase): Promise<string | null> {
 }
 
 async function drawWithCubing(c: SnapshotCase): Promise<string | null> {
+	if (!canUseWebGL()) return null;
 	const {TwistyPlayer} = await import('cubing/twisty');
 	const puzzleType = getPuzzleType(c.category);
 	const rotation = isCubeShapePuzzle(c.category) ? getOrientationRotation(c.topFace, c.frontFace) : '';

@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useRef, useCallback, useMemo} from 'react';
 import block from '../../../../styles/bem';
-import {algToId, getStickering, getOrientationRotation, getPuzzleType, twistyAlg, twistyCamera, twistyStickering, isCubeShapePuzzle, expandNotation, isLLCategory, isIsometricCategory, getDefaultFrontFace, is2DPatternCategory, getPuzzlePatternType, isSQ1MirrorCategory} from '../../../../util/trainer/algorithm_engine';
+import {algToId, getStickering, getOrientationRotation, getPuzzleType, twistyAlg, twistyCamera, twistyStickering, twistyVisualization, isCubeShapePuzzle, expandNotation, isLLCategory, isIsometricCategory, getDefaultFrontFace, is2DPatternCategory, getPuzzlePatternType, isSQ1MirrorCategory} from '../../../../util/trainer/algorithm_engine';
 import {getLLPattern, isLLPatternsLoaded, useLLPattern} from '../../../../util/trainer/ll_patterns';
 import {getIsometricPattern, isIsometricPatternsLoaded} from '../../../../util/trainer/isometric_patterns';
 import {getPuzzlePattern, isPuzzlePatternsLoaded} from '../../../../util/trainer/puzzle_patterns';
@@ -200,12 +200,13 @@ export default function AlgorithmDetailModal({
 
 			const isCube = isCubeShapePuzzle(category);
 			const rotation = isCube ? getOrientationRotation(topFace, effectiveFrontFace) : '';
-			const baseStickering = twistyStickering(category);
+			const visualization = twistyVisualization(category);
+			const baseStickering = twistyStickering(category, visualization);
 			const customMask = is3x3 && baseStickering !== 'full' ? await getRemappedMask(baseStickering, rotation) : null;
 
 			const player = new TwistyPlayer({
 				puzzle: puzzleType as any,
-				visualization: '3D',
+				visualization,
 				alg: twistyAlg(category, editedAlg),
 				experimentalSetupAnchor: 'end',
 				controlPanel: 'none',

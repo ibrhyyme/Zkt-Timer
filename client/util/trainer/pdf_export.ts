@@ -6,6 +6,7 @@
 import type {CubeFace} from '../../components/trainer/types';
 import {isNative} from '../platform';
 import {saveFile} from '../save-file';
+import {canUseWebGL} from '../webgl_support';
 import {getLLPattern, loadLLPatterns} from './ll_patterns';
 import {getIsometricPattern, loadIsometricPatterns} from './isometric_patterns';
 import {getPuzzlePattern, loadPuzzlePatterns} from './puzzle_patterns';
@@ -503,6 +504,7 @@ async function captureWithCubing(
 	frontFace: CubeFace,
 ): Promise<Map<number, string>> {
 	const results = new Map<number, string>();
+	if (!canUseWebGL()) return results;
 
 	try {
 		const [{TwistyPlayer}, stickeringMod] = await Promise.all([
