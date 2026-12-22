@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import ReactDOM from 'react-dom/server';
 import promise from 'redux-promise-middleware';
 import { applyMiddleware, createStore, Store } from 'redux';

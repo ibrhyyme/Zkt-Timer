@@ -81,11 +81,6 @@ scalar NonPositiveFloat
 """Integers that will have a value of 0 or less."""
 scalar NonPositiveInt
 
-"""
-A field whose value conforms to the standard E.164 format as specified in: https://en.wikipedia.org/wiki/E.164. Basically this is +17895551234.
-"""
-scalar PhoneNumber
-
 """Floats that will have a value greater than 0."""
 scalar PositiveFloat
 

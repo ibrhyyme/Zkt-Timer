@@ -4,7 +4,7 @@ import '../util/stylesheet-fallback';
 import i18n, { i18nReady } from '../i18n/i18n';
 import React from 'react';
 import 'seedrandom';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { Capacitor } from '@capacitor/core';

@@ -117,5 +117,10 @@ USER node
 
 EXPOSE 3000
 
+# Only sets the status in `docker ps`: nothing restarts or waits on it, deploy.yml runs its own
+# check. The start period covers the db push before the server listens. The slim image has no curl.
+HEALTHCHECK --interval=60s --timeout=10s --start-period=300s --retries=3 \
+    CMD ["node", "-e", "fetch('http://127.0.0.1:3000/api/version').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+
 # Entrypoint kullan - önce DB sync, sonra sunucu başlatma
 ENTRYPOINT ["./docker-entrypoint.sh"]

@@ -1380,13 +1380,13 @@ function FriendlyRoomContent() {
         });
 
         // Handle notifications
-        socket.on(FriendlyRoomServerEvent.NOTIFICATION, (data: { type: string; message: string }) => {
+        socket.on(FriendlyRoomServerEvent.NOTIFICATION, (data: { type: string; message: string; log?: string; vars?: Record<string, string | number> }) => {
             setNotifications((prev) => [
                 ...prev,
                 {
                     id: Math.random().toString(36).substr(2, 9),
                     type: data.type,
-                    message: data.message,
+                    message: data.log ? t(`rooms.log_${data.log}`, data.vars) : data.message,
                     timestamp: Date.now(),
                 },
             ]);

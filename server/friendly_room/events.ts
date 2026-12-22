@@ -503,6 +503,8 @@ export function listenForFriendlyRoomEvents(client: Socket) {
                 io().to(socketRoom).emit(FriendlyRoomServerEvent.NOTIFICATION, {
                     type: 'INFO',
                     message: `${user.username} cihaz değiştirdi`,
+                    log: 'device_changed',
+                    vars: { username: user.username },
                 });
             }
 
@@ -538,7 +540,9 @@ export function listenForFriendlyRoomEvents(client: Socket) {
                 // NOTIFICATION: User Joined
                 io().to(socketRoom).emit(FriendlyRoomServerEvent.NOTIFICATION, {
                     type: 'JOIN',
-                    message: `${user.username} katıldı`
+                    message: `${user.username} katıldı`,
+                    log: 'joined',
+                    vars: { username: user.username },
                 });
 
                 // Update lobby
@@ -592,7 +596,9 @@ export function listenForFriendlyRoomEvents(client: Socket) {
                 // NOTIFICATION: User Left
                 io().to(socketRoom).emit(FriendlyRoomServerEvent.NOTIFICATION, {
                     type: 'LEAVE',
-                    message: `${user.username} ayrıldı`
+                    message: `${user.username} ayrıldı`,
+                    log: 'left',
+                    vars: { username: user.username },
                 });
 
                 // If admin changed, notify everyone
@@ -803,7 +809,9 @@ export function listenForFriendlyRoomEvents(client: Socket) {
                 // NOTIFICATION: New Scramble
                 io().to(socketRoom).emit(FriendlyRoomServerEvent.NOTIFICATION, {
                     type: 'INFO',
-                    message: `Karıştırma ${room.scramble_index}`
+                    message: `Karıştırma ${room.scramble_index}`,
+                    log: 'scramble',
+                    vars: { number: room.scramble_index },
                 });
 
                 // A manager moved the round on: it closes with whoever finished it.
@@ -894,7 +902,7 @@ export function listenForFriendlyRoomEvents(client: Socket) {
             }
         } catch (error) {
             logger.error('Error updating room', { error });
-            client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Oda güncellenemedi (Veritabanı hatası olabilir).' });
+            client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Oda güncellenemedi (Veritabanı hatası olabilir).', log: 'room_update_failed' });
         }
     });
 
@@ -912,7 +920,7 @@ export function listenForFriendlyRoomEvents(client: Socket) {
             if (!room) {
                 // Not ERROR: the client turns ERROR into a full-screen "room not found"
                 // page, which would throw the manager out of their own live room.
-                client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Oda sıfırlanamadı' });
+                client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Oda sıfırlanamadı', log: 'room_reset_failed' });
                 return;
             }
 
@@ -926,7 +934,7 @@ export function listenForFriendlyRoomEvents(client: Socket) {
             });
         } catch (error) {
             logger.error('Error resetting room', { error });
-            client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Oda sıfırlanamadı' });
+            client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Oda sıfırlanamadı', log: 'room_reset_failed' });
         }
     });
 
@@ -1121,7 +1129,7 @@ export function listenForFriendlyRoomEvents(client: Socket) {
             if (!result) {
                 // Not ERROR: the client turns ERROR into a full-screen "room not found"
                 // page, which would throw the owner out of their own live room.
-                client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Moderatör güncellenemedi' });
+                client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Moderatör güncellenemedi', log: 'moderator_failed' });
                 return;
             }
 
@@ -1137,10 +1145,12 @@ export function listenForFriendlyRoomEvents(client: Socket) {
                 message: result.is_moderator
                     ? `${result.username} moderatör oldu`
                     : `${result.username} artık moderatör değil`,
+                log: result.is_moderator ? 'moderator_added' : 'moderator_removed',
+                vars: { username: result.username },
             });
         } catch (error) {
             logger.error('Error changing moderator', { error });
-            client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Moderatör güncellenemedi' });
+            client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Moderatör güncellenemedi', log: 'moderator_failed' });
         }
     });
 
@@ -1157,7 +1167,7 @@ export function listenForFriendlyRoomEvents(client: Socket) {
 
             const result = await transferOwnership(roomId, user.id, targetUserId, user.admin === true);
             if (!result) {
-                client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Sahiplik devredilemedi' });
+                client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Sahiplik devredilemedi', log: 'owner_failed' });
                 return;
             }
 
@@ -1174,10 +1184,12 @@ export function listenForFriendlyRoomEvents(client: Socket) {
             io().to(socketRoom).emit(FriendlyRoomServerEvent.NOTIFICATION, {
                 type: 'INFO',
                 message: `Oda sahipliği ${result.new_owner_username} kullanıcısına devredildi`,
+                log: 'owner_changed',
+                vars: { username: result.new_owner_username },
             });
         } catch (error) {
             logger.error('Error transferring room ownership', { error });
-            client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Sahiplik devredilemedi' });
+            client.emit(FriendlyRoomServerEvent.NOTIFICATION, { type: 'error', message: 'Sahiplik devredilemedi', log: 'owner_failed' });
         }
     });
 
@@ -1487,7 +1499,9 @@ async function startGracePeriod(user: any) {
 
                     io().to(socketRoom).emit(FriendlyRoomServerEvent.NOTIFICATION, {
                         type: 'LEAVE',
-                        message: `${user.username || 'Bir kullanıcı'} ayrıldı (bağlantı kesildi - zaman aşımı)`
+                        message: `${user.username || 'Bir kullanıcı'} ayrıldı (bağlantı kesildi - zaman aşımı)`,
+                        log: 'left_timeout',
+                        vars: { username: user.username },
                     });
 
                     if (result.newAdminId) {
@@ -1579,7 +1593,9 @@ async function checkAllSolvedAndNextScramble(roomId: string, ioServer: any) {
                 // NOTIFICATION: Auto Scramble
                 ioServer.to(socketRoom).emit(FriendlyRoomServerEvent.NOTIFICATION, {
                     type: 'INFO',
-                    message: `Karıştırma ${updatedRoom.scramble_index}`
+                    message: `Karıştırma ${updatedRoom.scramble_index}`,
+                    log: 'scramble',
+                    vars: { number: updatedRoom.scramble_index },
                 });
 
                 // Everyone finished: the round closes and the remote is decided.

@@ -15,7 +15,6 @@ import {
 	NonNegativeIntResolver,
 	NonPositiveFloatResolver,
 	NonPositiveIntResolver,
-	PhoneNumberResolver,
 	PositiveFloatResolver,
 	PositiveIntResolver,
 	PostalCodeResolver,
@@ -66,7 +65,6 @@ export const baseScalars = `
 	scalar NonNegativeInt
 	scalar NonPositiveFloat
 	scalar NonPositiveInt
-	scalar PhoneNumber
 	scalar PositiveFloat
 	scalar PositiveInt
 	scalar PostalCode
@@ -136,7 +134,6 @@ export const baseResolvers = {
 
 	EmailAddress: EmailAddressResolver,
 	URL: URLResolver,
-	PhoneNumber: PhoneNumberResolver,
 	PostalCode: PostalCodeResolver,
 	NonEmptyString: NonEmptyStringResolver,
 
