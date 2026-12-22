@@ -1,1 +1,1 @@
-Google ile girişte uygulamanın kapanması düzeltildi. Antrenmanda algoritmaları çalışırken Öğreniyorum veya Öğrendim olarak işaretleyebilirsin, işaretler bütün cihazlarında aynı kalır. Yayıncı Modu telefonda yan ekranda da açılıyor. Akıllı küp karıştırmaları telefonda artık kesilmiyor.
+Google ile girişte uygulamanın kapanması düzeltildi. Antrenmanda algoritmaları çalışırken Öğreniyorum veya Öğrendim olarak işaretleyebilirsin, işaretler bütün cihazlarında aynı kalır. Yayıncı Modu telefonda yan ekranda da açılıyor. Smart küp karıştırmaları telefonda artık kesilmiyor.
