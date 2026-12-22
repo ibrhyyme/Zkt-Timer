@@ -143,6 +143,12 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  // Pro page clips: video is fetched in byte ranges (Safari insists on 206), which the
+  // cache-first handler below cannot answer, and megabytes of video do not belong in it.
+  if (url.pathname.startsWith('/public/pro/')) {
+    return;
+  }
+
   // GraphQL API: Network-first, cache fallback
   if (url.pathname.startsWith('/graphql')) {
     e.respondWith(

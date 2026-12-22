@@ -29,6 +29,22 @@
 		}
 	}
 
+	// ─── Clip ───────────────────────────────────────
+	// Features with a Pro page clip show it in the crown's place. Narrower on a phone,
+	// where the sheet also has to fit the highlights and the button under it.
+	&--video {
+		padding-top: $zt-space-2;
+	}
+
+	&__video {
+		width: 100%;
+		margin-bottom: $zt-space-4;
+
+		@include bp-down($bp-sm) {
+			max-width: 300px;
+		}
+	}
+
 	// ─── Title ──────────────────────────────────────
 	&__title {
 		font-size: 1.25rem;

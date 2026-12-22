@@ -4625,6 +4625,8 @@
     "intro_title": "Pro 包含什么",
     "intro_lede": "Pro 有 {{count}} 项功能：智能魔方分析、用智能魔方练习公式、Magnet Timer、放下停止、关注选手、破纪录提醒、自定义主题和视频背景。",
     "basic_included": "包含 Basic 的全部功能",
+    "video_play": "播放",
+    "video_replay": "再看一遍",
     "groups": {
       "analysis": "分析与数据",
       "practice": "练习与计时",

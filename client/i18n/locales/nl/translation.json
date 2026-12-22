@@ -4660,6 +4660,8 @@
     "intro_title": "Wat zit er in Pro",
     "intro_lede": "Pro heeft {{count}} functies: smart cube-analyse, algoritmes oefenen op een smart cube, Magnet Timer, Drop to stop, deelnemers volgen, recordmeldingen, eigen thema's en video-achtergronden.",
     "basic_included": "Inclusief alles van Basic",
+    "video_play": "Afspelen",
+    "video_replay": "Opnieuw bekijken",
     "groups": {
       "analysis": "Analyse en gegevens",
       "practice": "Oefenen en timer",

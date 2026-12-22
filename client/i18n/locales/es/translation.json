@@ -4660,6 +4660,8 @@
     "intro_title": "Qué incluye Pro",
     "intro_lede": "Pro tiene {{count}} funciones: análisis de cubo inteligente, práctica de algoritmos con cubo inteligente, Magnet Timer, Soltar para detener, seguimiento de competidores, alertas de récords, temas personalizados y fondos de vídeo.",
     "basic_included": "Todo lo de Basic incluido",
+    "video_play": "Reproducir",
+    "video_replay": "Ver de nuevo",
     "groups": {
       "analysis": "Análisis y datos",
       "practice": "Práctica y timer",

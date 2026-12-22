@@ -4732,6 +4732,8 @@
     "intro_title": "Co Pro nabízí",
     "intro_lede": "Pro zahrnuje {{count}} funkcí: analýzu pro smart kostky, trénink algoritmů na smart kostce, Magnet Timer, Drop to stop, sledování soupeřů, upozornění na rekordy, vlastní motivy a video pozadí.",
     "basic_included": "Vše z verze Basic v ceně",
+    "video_play": "Přehrát",
+    "video_replay": "Přehrát znovu",
     "groups": {
       "analysis": "Analýza a data",
       "practice": "Trénink a časovač",

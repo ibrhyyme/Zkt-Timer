@@ -4696,6 +4696,8 @@
     "intro_title": "Ce qui est inclus dans Pro",
     "intro_lede": "Pro comprend {{count}} fonctionnalités : analyse smart cube, entraînement aux algorithmes sur smart cube, Magnet Timer, Drop to stop, suivi de compétiteurs, alertes de records, thèmes personnalisés et fonds vidéo.",
     "basic_included": "Tout ce qui est inclus dans Basic",
+    "video_play": "Lire",
+    "video_replay": "Revoir",
     "groups": {
       "analysis": "Analyse et données",
       "practice": "Entraînement et chrono",

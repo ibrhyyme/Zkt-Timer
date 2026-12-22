@@ -4624,6 +4624,8 @@
     "intro_title": "Pro 혜택 안내",
     "intro_lede": "Pro에는 스마트 큐브 분석, 스마트 큐브 공식 연습, 마그넷 타이머, 드롭 투 스톱, 선수 팔로우, 기록 알림, 커스텀 테마, 비디오 배경 등 {{count}}가지 기능이 포함되어 있어요.",
     "basic_included": "Basic의 모든 기능 포함",
+    "video_play": "재생",
+    "video_replay": "다시 보기",
     "groups": {
       "analysis": "분석 및 데이터",
       "practice": "연습 및 타이머",

@@ -641,37 +641,24 @@ $layout-max: 1120px;
 	}
 
 	&__feature {
+		display: grid;
+		grid-template-columns: 24px 40px minmax(0, 1fr);
+		align-items: start;
+		gap: $zt-space-3;
+		padding: $zt-space-4 $zt-space-2;
 		border-bottom: 1px solid $zt-divider;
 	}
 
-	&__feature-row {
-		display: grid;
-		grid-template-columns: 24px 40px minmax(0, 1fr) 16px;
-		align-items: center;
-		gap: $zt-space-3;
-		width: 100%;
-		min-height: 64px;
-		padding: $zt-space-3 $zt-space-2;
-		background: none;
-		border: 0;
-		border-radius: $zt-radius-md;
-		color: rgb(var(--text-color));
-		font: inherit;
-		text-align: left;
-		cursor: pointer;
-		transition: background $zt-transition;
-		@include zt-focus-ring;
-
-		&:hover {
-			background: $zt-card-bg;
-		}
-	}
-
+	// Mono index, set on the icon's centre line in rows and above the title in the showcase.
 	&__feature-index {
 		font-family: $mono;
 		font-size: 0.75rem;
 		font-variant-numeric: tabular-nums;
 		color: $zt-text-muted;
+
+		.#{$namespace}-pro-page__feature & {
+			line-height: 40px;
+		}
 	}
 
 	// A hairline tile gives each icon weight on the page; the duotone fill carries the
@@ -693,42 +680,74 @@ $layout-max: 1120px;
 		}
 	}
 
+	&__feature-text {
+		// Centre a one-line title on the icon; the description runs on below it.
+		padding-top: 9px;
+	}
+
 	&__feature-label {
+		margin: 0;
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.35;
 	}
 
-	&__feature-caret {
-		width: 14px;
-		height: 14px;
+	&__feature-desc,
+	&__spot-desc {
+		margin: $zt-space-1 0 0;
+		max-width: 62ch;
+		font-size: 0.9375rem;
+		line-height: 1.6;
 		color: $zt-text-muted;
-		transition: transform $zt-transition;
+	}
 
-		.#{$namespace}-pro-page__feature--open & {
-			transform: rotate(180deg);
-		}
+	// ── Showcase: four features with a landscape clip, one under another ──
+	// Stacked on purpose: next to the 400px purchase panel a two-by-two grid left each
+	// clip 284px wide, too small to read the times in the sync clip (owner, 2026-12-22).
+	&__showcase {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-7;
+		margin-top: $zt-space-5;
+		padding-bottom: $zt-space-6;
+		border-bottom: 1px solid $zt-divider;
 
-		@include reduced-motion {
-			transition: none;
+		@include bp-down($bp-sm) {
+			gap: $zt-space-6;
 		}
 	}
 
-	// Indented to the label column so the text reads as part of its row.
-	&__feature-detail {
-		padding: 0 $zt-space-2 $zt-space-4 calc(#{$zt-space-2} + 24px + 40px + 2 * #{$zt-space-3});
+	&__spot {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-3;
+		min-width: 0;
+	}
 
-		p {
-			margin: 0;
-			max-width: 62ch;
-			font-size: 0.9375rem;
-			line-height: 1.6;
-			color: $zt-text-muted;
-		}
+	&__spot-text {
+		display: flex;
+		flex-direction: column;
+	}
 
-		@include bp-down($bp-sm) {
-			padding-left: calc(#{$zt-space-2} + 24px + #{$zt-space-3});
+	&__spot-title {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+		margin: $zt-space-1 0 0;
+		font-size: 1.125rem;
+		font-weight: 700;
+		line-height: 1.25;
+
+		svg {
+			flex-shrink: 0;
+			width: 20px;
+			height: 20px;
+			color: rgb(var(--primary-color));
 		}
+	}
+
+	&__spot-desc {
+		margin-top: $zt-space-2;
 	}
 
 	// ── Subscribed on another platform ───────────────────

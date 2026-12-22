@@ -6,6 +6,7 @@ import {closeModal} from '../../../actions/general';
 import {Crown, Check, ArrowRight} from 'phosphor-react';
 import block from '../../../styles/bem';
 import Button from '../button/Button';
+import FeatureVideo from '../feature_video/FeatureVideo';
 import './ProOnlyModal.scss';
 
 const b = block('pro-only-modal');
@@ -38,6 +39,15 @@ const FEATURE_HIGHLIGHTS: Record<string, readonly string[]> = {
 	watch_timer: ['watch_lift', 'watch_stop', 'watch_alone'],
 };
 
+// The Pro page's clips (public/pro/<name>.mp4) for the upsells that have one. The clip
+// takes the crown's place: watching the feature work sells it better than three lines.
+// `smart_cube` opens from the smart cube case stats; its clip is the analysis.
+const FEATURE_VIDEOS: Record<string, string> = {
+	magnet_start: 'magnet-timer',
+	watch_timer: 'watch-timer',
+	smart_cube: 'smart-cube-analysis',
+};
+
 interface Props {
 	featureKey?: string;
 }
@@ -59,16 +69,24 @@ export default function ProOnlyModal({featureKey}: Props) {
 		? t(`pro.modal.${featureKey}.desc`, {defaultValue: t('pro.feature_description')})
 		: t('pro.feature_description');
 
+	const video = featureKey ? FEATURE_VIDEOS[featureKey] : undefined;
+
 	function handleUpgrade() {
 		dispatch(closeModal());
 		history.push('/pro');
 	}
 
 	return (
-		<div className={b()}>
-			<div className={b('icon')}>
-				<Crown weight="fill" />
-			</div>
+		<div className={b({video: !!video})}>
+			{video ? (
+				<div className={b('video')}>
+					<FeatureVideo name={video} label={title} />
+				</div>
+			) : (
+				<div className={b('icon')}>
+					<Crown weight="fill" />
+				</div>
+			)}
 
 			<h2 className={b('title')}>{title}</h2>
 			<p className={b('desc')}>{description}</p>

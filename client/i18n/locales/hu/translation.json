@@ -4660,6 +4660,8 @@
     "intro_title": "A Pro funkciói",
     "intro_lede": "A Pro {{count}} funkciót tartalmaz: okoskocka-elemzés, algoritmusgyakorlás okoskockán, Magnet Timer, Drop to stop, versenyzők követése, rekordértesítések, egyéni témák és videós hátterek.",
     "basic_included": "Minden Basic funkciót tartalmaz",
+    "video_play": "Lejátszás",
+    "video_replay": "Újranézés",
     "groups": {
       "analysis": "Elemzés és statisztika",
       "practice": "Gyakorlás és időmérő",

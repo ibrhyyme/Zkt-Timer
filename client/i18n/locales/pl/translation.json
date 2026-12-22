@@ -4732,6 +4732,8 @@
     "intro_title": "Co daje Pro",
     "intro_lede": "Pro zawiera {{count}} funkcji: analiza na smart cube, trening algorytmów na smart cube, Magnet Timer, zatrzymywanie przez upuszczenie, śledzenie zawodników, powiadomienia o rekordach, własne motywy i wideo w tle.",
     "basic_included": "Zawiera wszystko z wersji Basic",
+    "video_play": "Odtwórz",
+    "video_replay": "Obejrzyj ponownie",
     "groups": {
       "analysis": "Analiza i dane",
       "practice": "Trening i timer",

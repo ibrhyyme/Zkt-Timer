@@ -2,8 +2,9 @@ import React, {useState} from 'react';
 import './ProPage.scss';
 import {useTranslation} from 'react-i18next';
 import {
-	Crown, Check, CaretDown, Info, CheckCircle, Warning, ArrowRight, AppleLogo,
+	Crown, Check, Info, CheckCircle, Warning, ArrowRight, AppleLogo,
 } from 'phosphor-react';
+import FeatureVideo from '../common/feature_video/FeatureVideo';
 import CountUp from '../stats/common/count_up/CountUp';
 import {useDispatch} from 'react-redux';
 import {useQuery} from '@apollo/client';
@@ -78,16 +79,38 @@ const PLANS: Plan[] = [
 
 // The feature list itself lives in client/lib/pro_features.ts, next to the gates it
 // describes. The advertised count follows its length.
-// Numbering runs on across groups, so each section knows where it starts.
+//
+// Four features lead the list with a short clip (owner's pick, 2026-12-15; plan in
+// .claude/research/pro-sayfa-plan.md). `media` names the files in public/pro/.
+const SHOWCASE: {key: string; media: string}[] = [
+	{key: 'magnet_start', media: 'magnet-timer'},
+	{key: 'watch_timer', media: 'watch-timer'},
+	{key: 'smart_cube_analysis', media: 'smart-cube-analysis'},
+	{key: 'sync', media: 'sync'},
+];
+
+const SHOWCASE_FEATURES = SHOWCASE.map((item) => ({
+	...item,
+	feature: PRO_FEATURES.find((feature) => feature.key === item.key)!,
+}));
+
+// The rest follow by group. Numbering runs on from the showcase across groups, so each
+// section knows where it starts.
 const FEATURE_SECTIONS = (() => {
-	let start = 0;
+	let start = SHOWCASE.length;
 	return PRO_FEATURE_GROUPS.map((group) => {
-		const items = PRO_FEATURES.filter((feature) => feature.group === group);
+		const items = PRO_FEATURES.filter(
+			(feature) => feature.group === group && !SHOWCASE.some((item) => item.key === feature.key)
+		);
 		const section = {group, items, start};
 		start += items.length;
 		return section;
-	});
+	}).filter((section) => section.items.length > 0);
 })();
+
+function featureIndex(index: number) {
+	return String(index + 1).padStart(2, '0');
+}
 
 /**
  * The Google Play mark in its own four colours. Store badges are recognised by their
@@ -105,29 +128,43 @@ function GooglePlayMark() {
 	);
 }
 
+// Every description is open: the old rows hid it behind a tap, and visitors read the
+// names alone without learning what they would get.
 function FeatureRow({feature, index}: {feature: ProFeature; index: number}) {
-	const [open, setOpen] = useState(false);
 	const {t} = useTranslation();
 	const Icon = feature.icon || Check;
 
 	return (
-		<li className={b('feature', {open})}>
-			<button type="button" className={b('feature-row')} onClick={() => setOpen(!open)} aria-expanded={open}>
-				<span className={b('feature-index')}>{String(index + 1).padStart(2, '0')}</span>
-				<span className={b('feature-icon')}>
-					<Icon weight="duotone" />
-				</span>
-				<span className={b('feature-label')}>
-					{t(feature.titleKey)}
-				</span>
-				<CaretDown weight="bold" className={b('feature-caret')} />
-			</button>
-			{open && (
-				<div className={b('feature-detail')}>
-					<p>{t(feature.descKey)}</p>
-				</div>
-			)}
+		<li className={b('feature')}>
+			<span className={b('feature-index')}>{featureIndex(index)}</span>
+			<span className={b('feature-icon')}>
+				<Icon weight="duotone" />
+			</span>
+			<div className={b('feature-text')}>
+				<h4 className={b('feature-label')}>{t(feature.titleKey)}</h4>
+				<p className={b('feature-desc')}>{t(feature.descKey)}</p>
+			</div>
 		</li>
+	);
+}
+
+function ShowcaseItem({feature, media, index}: {feature: ProFeature; media: string; index: number}) {
+	const {t} = useTranslation();
+	const Icon = feature.icon || Check;
+	const title = t(feature.titleKey);
+
+	return (
+		<article className={b('spot')}>
+			<FeatureVideo name={media} label={title} />
+			<div className={b('spot-text')}>
+				<span className={b('feature-index')}>{featureIndex(index)}</span>
+				<h3 className={b('spot-title')}>
+					<Icon weight="duotone" />
+					{title}
+				</h3>
+				<p className={b('spot-desc')}>{t(feature.descKey)}</p>
+			</div>
+		</article>
 	);
 }
 
@@ -673,6 +710,11 @@ function ProPageContent() {
 						<Check weight="bold" />
 						{t('pro_page.basic_included')}
 					</p>
+					<div className={b('showcase')}>
+						{SHOWCASE_FEATURES.map((item, i) => (
+							<ShowcaseItem key={item.key} feature={item.feature} media={item.media} index={i} />
+						))}
+					</div>
 					{FEATURE_SECTIONS.map((section) => (
 						<div key={section.group} className={b('group')}>
 							<h3 className={b('group-title')}>

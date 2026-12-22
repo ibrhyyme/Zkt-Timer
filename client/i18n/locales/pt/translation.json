@@ -4696,6 +4696,8 @@
     "intro_title": "O que vem no Pro",
     "intro_lede": "O Pro conta com {{count}} recursos: análise para cubo inteligente, treino de algoritmos no cubo inteligente, Magnet Timer, Drop to stop, seguir competidores, alertas de recordes, temas personalizados e fundos em vídeo.",
     "basic_included": "Tudo do Basic incluído",
+    "video_play": "Reproduzir",
+    "video_replay": "Ver de novo",
     "groups": {
       "analysis": "Análise e dados",
       "practice": "Treino e timer",

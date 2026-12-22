@@ -30,11 +30,12 @@ const version = process.env.RELEASE_NAME || Date.now().toString();
 
 // Everything the app can fetch at runtime must ship; everything site-only stays out.
 // welcome/ (landing imagery and films) is intentionally excluded: the client resolves
-// it remotely in the local shell (client/util/api-base.ts landingAsset). uploads/ is
-// server-side user content, never bundled.
+// it remotely in the local shell (client/util/api-base.ts landingAsset), and so is pro/
+// (the Pro page's feature clips). uploads/ is server-side user content, never bundled.
 const PUBLIC_EXCLUDES = new Set([
 	'uploads',
 	'welcome',
+	'pro',
 	'.well-known',
 	'sw.js',
 	'index.html',

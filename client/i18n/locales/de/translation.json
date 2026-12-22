@@ -4660,6 +4660,8 @@
     "intro_title": "Das steckt in Pro",
     "intro_lede": "Pro bietet {{count}} Funktionen: Smart-Cube-Analyse, Algorithmen-Training am Smart Cube, Magnet-Timer, Drop to stop, Teilnehmer verfolgen, Rekord-Benachrichtigungen, eigene Designs und Video-Hintergründe.",
     "basic_included": "Alles aus Basic inklusive",
+    "video_play": "Abspielen",
+    "video_replay": "Nochmal ansehen",
     "groups": {
       "analysis": "Analyse und Daten",
       "practice": "Training und Timer",

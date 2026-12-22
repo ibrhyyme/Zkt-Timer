@@ -4640,6 +4640,8 @@
     "intro_title": "Pro üyelikte neler var",
     "intro_lede": "Pro'da {{count}} özellik var: smart küp analizi, smart küple algoritma çalışma, Magnet Timer, Bırakınca durdur, yarışmacı takibi, rekor bildirimleri, özel temalar ve video arka plan.",
     "basic_included": "Basic'teki her şey dahil",
+    "video_play": "Oynat",
+    "video_replay": "Tekrar izle",
     "groups": {
       "analysis": "Analiz ve veri",
       "practice": "Antrenman ve timer",

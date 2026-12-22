@@ -4696,6 +4696,8 @@
     "intro_title": "Ce include Pro",
     "intro_lede": "Pro include {{count}} funcții: analiză smart cube, exersare algoritmi pe smart cube, Magnet Timer, Drop to stop, urmărire concurenți, alerte de recorduri, teme personalizate și fundaluri video.",
     "basic_included": "Tot ce este inclus în Basic",
+    "video_play": "Redă",
+    "video_replay": "Vezi din nou",
     "groups": {
       "analysis": "Analiză și date",
       "practice": "Antrenament și timer",

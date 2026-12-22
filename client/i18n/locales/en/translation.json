@@ -4660,6 +4660,8 @@
     "intro_title": "What's in Pro",
     "intro_lede": "Pro has {{count}} features: smart cube analysis, algorithm practice on a smart cube, Magnet Timer, Drop to stop, competitor follow, record alerts, custom themes and video backgrounds.",
     "basic_included": "Everything in Basic included",
+    "video_play": "Play",
+    "video_replay": "Watch again",
     "groups": {
       "analysis": "Analysis and data",
       "practice": "Practice and timer",

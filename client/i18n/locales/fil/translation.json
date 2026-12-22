@@ -4660,6 +4660,8 @@
     "intro_title": "Mga kasama sa Pro",
     "intro_lede": "May {{count}} feature ang Pro: smart cube analysis, algorithm practice sa smart cube, Magnet Timer, Drop to stop, pag-follow sa competitor, mga alert sa record, custom themes, at video backgrounds.",
     "basic_included": "Kasama ang lahat sa Basic",
+    "video_play": "I-play",
+    "video_replay": "Panoorin ulit",
     "groups": {
       "analysis": "Analysis at data",
       "practice": "Practice at timer",

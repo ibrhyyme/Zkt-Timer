@@ -4696,6 +4696,8 @@
     "intro_title": "Cosa include Pro",
     "intro_lede": "Pro include {{count}} funzionalità: analisi per smart cube, pratica degli algoritmi con smart cube, Magnet Timer, Drop to stop, segui partecipanti, avvisi per i record, temi personalizzati e sfondi video.",
     "basic_included": "Include tutto ciò che c'è in Basic",
+    "video_play": "Riproduci",
+    "video_replay": "Guarda di nuovo",
     "groups": {
       "analysis": "Analisi e dati",
       "practice": "Allenamento e timer",
