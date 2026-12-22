@@ -1,1 +1,1 @@
-Časovač pro Apple Watch je zpět. Pokud ZKT Timer po poslední aktualizaci zmizel z vašich hodinek, tato verze ho vrátí. Pokud se neobjeví sám, nainstalujte ho z aplikace Watch v iPhonu. Chytré kostky se také lépe zotaví, když spojení vypadne.
+Aplikace se už nezavírá při přihlášení přes Google. V trenažéru si můžeš algoritmy při cvičení označit jako Učím se nebo Naučeno a značky jsou stejné na všech tvých zařízeních. Streamer mód teď na telefonu funguje i na šířku. Scrambly pro chytré kostky se už na telefonu neořezávají.

@@ -1,1 +1,1 @@
-Apple Watch timer geri geldi. Son güncellemeden sonra ZKT Timer saatinizden kaybolduysa bu sürümle geri gelir. Kendiliğinden görünmezse iPhone'daki Watch uygulamasından yükleyin. Akıllı küpler de bağlantı koptuğunda daha sorunsuz toparlanıyor.
+Google ile girişte uygulamanın kapanması düzeltildi. Antrenmanda algoritmaları çalışırken Öğreniyorum veya Öğrendim olarak işaretleyebilirsin, işaretler bütün cihazlarında aynı kalır. Yayıncı Modu telefonda yan ekranda da açılıyor. Akıllı küp karıştırmaları telefonda artık kesilmiyor.

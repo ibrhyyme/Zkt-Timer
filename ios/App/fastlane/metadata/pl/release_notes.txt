@@ -1,1 +1,1 @@
-Timer na Apple Watch wrócił. Jeśli ZKT Timer zniknął z zegarka po ostatniej aktualizacji, ta wersja go przywraca. Jeśli nie pojawi się sam, zainstaluj go z aplikacji Watch na iPhonie. Inteligentne kostki lepiej radzą sobie też z zerwanym połączeniem.
+Aplikacja nie zamyka się już przy logowaniu przez Google. W trenerze możesz podczas ćwiczeń oznaczać algorytmy jako „W trakcie” lub „Nauczone”, a oznaczenia są takie same na wszystkich urządzeniach. Tryb streamera działa teraz na telefonie także w poziomie. Scramble dla inteligentnych kostek nie są już ucinane na telefonie.

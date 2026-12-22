@@ -1,1 +1,1 @@
-The Apple Watch timer is back. If ZKT Timer disappeared from your watch after the last update, this version brings it back. If it does not show up on its own, install it from the Watch app on your iPhone. Smart cubes also recover better when the connection drops.
+Fixed the app closing when you sign in with Google. In the trainer you can mark algorithms as Learning or Learned while you practice, and the marks stay the same on all your devices. Streamer Mode now works sideways on phones. Smart cube scrambles are no longer cut off on phones.
