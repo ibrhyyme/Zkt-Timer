@@ -118,32 +118,12 @@ function mount() {
 	}
 }
 
-// LoadingCover comes later in the DOM than the boot cover, so it painted on top at once: its logo
-// was not decoded yet (an empty frame) and its spin started over at 0 degrees. On a phone that
-// read as the launch logo stuttering. The boot cover now stays on top until the new logo is
-// decoded, and the new spin continues from the old one's angle.
+// When the first page has a LoadingCover, that one takes the boot cover over as its background and
+// logo and removes it with itself (LoadingCover.tsx). The launch logo is one element from the first
+// paint until the app opens, so nothing can blink, restart or freeze in between.
 function handOffBootCover() {
-	const boot = document.getElementById('boot-cover');
-	if (!boot) return;
-	const next = document.querySelector<HTMLElement>('#app .zt-loading-cover .spin');
-	if (!next) {
-		boot.remove();
-		return;
-	}
-	boot.style.zIndex = '10000001';
-	const [from] = boot.querySelector('.spin')?.getAnimations() ?? [];
-	const [to] = next.getAnimations();
-	if (from && to) {
-		// The boot spin starts late (animation-delay, build-native-bundle.js); without the same
-		// delay the new spin would run that much ahead of it.
-		to.effect?.updateTiming({ delay: from.effect?.getTiming().delay });
-		// On a fast phone (iPhone) the bundle runs before the boot cover is first drawn, so its
-		// spin is still pending with no start time. Copying that null froze the new spin at 0
-		// degrees for the whole boot; left alone, both start on the same frame.
-		if (from.startTime !== null) to.startTime = from.startTime;
-	}
-	const imgs = Array.from(next.querySelectorAll('img'));
-	Promise.all(imgs.map((img) => img.decode().catch(() => undefined))).then(() => boot.remove());
+	if (document.querySelector('#app .zt-loading-cover')) return;
+	document.getElementById('boot-cover')?.remove();
 }
 
 // Native setup that needs no account or app state. It used to sit in the App layout's boot,

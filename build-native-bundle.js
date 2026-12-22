@@ -19,6 +19,7 @@
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
+const esbuild = require('esbuild');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'native-bundle');
@@ -76,8 +77,8 @@ function copyDir(src, dest, excludes) {
 // booted. While the splash plugin holds it, the activity window never draws, so it has
 // no input focus: a tap during a slow boot (weak phones take seconds to parse the bundle)
 // ends in a Play "Input dispatching timed out (No focused window)" ANR. #boot-cover is
-// LoadingCover's markup, so the hand-off is invisible; the client entry
-// (client/components/App.tsx) removes it after the first render. It sits outside #app,
+// LoadingCover's markup, and stays the launch screen until the app opens (LoadingCover.tsx); the client entry
+// (client/components/App.tsx) removes it when the first page has no LoadingCover. It sits outside #app,
 // which must stay empty for createRoot. Before this, the splash was hidden only by the
 // App layout, so on /welcome (every signed-out start) it stayed up for the whole
 // launchShowDuration.
@@ -91,6 +92,23 @@ function copyDir(src, dest, excludes) {
 // empty background and the logo popped back: a blink on every launch. iOS has no ANR to
 // avoid, and the plugin's own 10 s auto-hide still caps it. The spin restarts at the hide so
 // its delay again matches the fade.
+//
+// The cube (shared/boot_cube.ts) replaces the spinning logo once it plays. On iOS it is held until
+// the same moment, or its first turns would run unseen behind the splash.
+//
+// Running the bundle blocks the page's thread for about a second. The cube cannot be put on screen
+// on a blocked thread (once there it moves by itself). So the bundle is loaded at once (preload)
+// but runs when the cube is on screen, or after BOOT_CUBE_WAIT_MS if it is not by then.
+const BOOT_CUBE_WAIT_MS = 250;
+const BOOT_CUBE_JS = esbuild.buildSync({
+	entryPoints: [path.join(ROOT, 'shared', 'boot_cube.ts')],
+	bundle: true,
+	minify: true,
+	format: 'iife',
+	globalName: 'zktBootCube',
+	write: false,
+}).outputFiles[0].text.trim();
+
 const INDEX_HTML = `<!DOCTYPE html>
 <html lang="tr" translate="no">
 	<head>
@@ -102,18 +120,19 @@ const INDEX_HTML = `<!DOCTYPE html>
 		<link rel="stylesheet" href="/dist/app.min.css?v=${version}">
 		<link rel="stylesheet" href="/public/cubing-icons/cubing-icons.css">
 		<link rel="icon" type="image/png" href="/public/images/zkt-logo.png?v=2">
+		<link rel="preload" as="script" href="/dist/app.min.js?v=${version}">
 		<style>body{margin:0;background:#12141C}#app{min-height:100vh}</style>
 	</head>
 	<body>
-		<div id="boot-cover" class="zt-loading-cover" aria-hidden="true"><span class="zt-logo spin" style="width:8rem;height:8rem;animation-delay:300ms"><img class="zt-logo__img zt-logo__img--dark" src="/public/images/zkt-logo.png?v=2" alt=""><img class="zt-logo__img zt-logo__img--light" src="/public/images/zkt-logo-white.png?v=2" alt=""></span></div>
-		<script>try{(function(C){if(C.getPlatform()!=='ios'){C.nativePromise('SplashScreen','hide',{}).catch(function(){});return}var i=[].slice.call(document.querySelectorAll('#boot-cover img'));Promise.all(i.map(function(m){return m.decode().catch(function(){})})).then(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){[].forEach.call(document.querySelectorAll('.zt-loading-cover .spin'),function(s){s.getAnimations().forEach(function(a){a.startTime=document.timeline.currentTime})});C.nativePromise('SplashScreen','hide',{fadeOutDuration:300}).catch(function(){})})})})})(window.Capacitor)}catch(e){}</script>
+		<div id="boot-cover" class="zt-loading-cover" aria-hidden="true"><span class="zt-boot-cube"></span><span class="zt-logo spin" style="width:8rem;height:8rem;animation-delay:300ms"><img class="zt-logo__img zt-logo__img--dark" src="/public/images/zkt-logo.png?v=2" alt=""><img class="zt-logo__img zt-logo__img--light" src="/public/images/zkt-logo-white.png?v=2" alt=""></span></div>
+		<script>try{(function(C){if(C.getPlatform()!=='ios'){C.nativePromise('SplashScreen','hide',{}).catch(function(){});return}var i=[].slice.call(document.querySelectorAll('#boot-cover img'));Promise.all(i.map(function(m){return m.decode().catch(function(){})})).then(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){[].forEach.call(document.querySelectorAll('.zt-loading-cover .spin'),function(s){s.getAnimations().forEach(function(a){a.startTime=document.timeline.currentTime})});C.nativePromise('SplashScreen','hide',{fadeOutDuration:300}).catch(function(){});var c=document.querySelector('#boot-cover .zt-boot-cube');c.removeAttribute('data-hold');c.dispatchEvent(new Event('release'))})})})})(window.Capacitor)}catch(e){}</script>
 		<div id="app"></div>
 	</body>
 	<script type="text/javascript">
 		window.__STORE__ = "{}";
 		window.__ASSET_VERSION__ = ${JSON.stringify(version)};
 	</script>
-	<script src="/dist/app.min.js?v=${version}"></script>
+	<script>(function(){var started=false;function run(){if(started)return;started=true;var s=document.createElement('script');s.src='/dist/app.min.js?v=${version}';document.body.appendChild(s)}setTimeout(run,${BOOT_CUBE_WAIT_MS});try{${BOOT_CUBE_JS}var c=document.querySelector('#boot-cover .zt-boot-cube'),C=window.Capacitor;if(C&&C.getPlatform()==='ios')c.setAttribute('data-hold','');zktBootCube.startBootCube(c,run)}catch(e){}})()</script>
 </html>
 `;
 

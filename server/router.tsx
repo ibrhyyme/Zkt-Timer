@@ -43,7 +43,7 @@ function safeStringify(object) {
 		.replace(/\u2029/g, '\\u2029');
 }
 
-function renderFullPage(html, helmet, preloadedState, path: string, lang: string = 'en') {
+function renderFullPage(html, helmet, preloadedState, path: string, lang: string = 'en', hasLoadingCover: boolean) {
 	let cleanState = JSON.stringify(preloadedState).replace(/</g, '\\u003c');
 	cleanState = safeStringify(cleanState);
 
@@ -59,6 +59,7 @@ function renderFullPage(html, helmet, preloadedState, path: string, lang: string
 		cssFileName: `${deploymentId}.min.css`,
 		lang,
 		path,
+		hasLoadingCover,
 	};
 
 	return htmlTemplate(payload);
@@ -149,7 +150,11 @@ function createComponents(req, store, route?: PageContext) {
 	const preloaded = store.getState();
 
 	// The page shell is minified, React's markup goes in untouched (see minify_page.ts).
-	return minifyPage((appMarkup) => renderFullPage(appMarkup, helmet, preloaded, req.url.split('?')[0], lng), markup);
+	const hasLoadingCover = markup.includes('zt-boot-cube');
+	return minifyPage(
+		(appMarkup) => renderFullPage(appMarkup, helmet, preloaded, req.url.split('?')[0], lng, hasLoadingCover),
+		markup
+	);
 }
 
 function appUseRouteForPage(routePath, route: PageContext) {

@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import './LoadingCover.scss';
 import block from '../../../styles/bem';
 import { getLocalStorage } from '../../../util/data/local_storage';
 import CSS from 'csstype';
 import { useTranslation } from 'react-i18next';
 import { addEventListener, removeEventListener } from '../../../util/event_handler';
+import { startBootCube } from '../../../../shared/boot_cube';
 
 const b = block('loading-cover');
 
@@ -30,6 +31,26 @@ export default function LoadingCover(props: Props) {
 	const [stuck, setStuck] = React.useState(false);
 	const [loadedSolves, setLoadedSolves] = React.useState(0);
 	const [gone, setGone] = React.useState(false);
+	const cubeRef = useRef<HTMLSpanElement>(null);
+	const logoRef = useRef<HTMLSpanElement>(null);
+
+	// The native shell already shows this cover as #boot-cover. That one keeps the background and the
+	// logo until the app opens, and this one only lays its messages over it: a second logo would
+	// have to pick up the first one's motion mid-turn.
+	const [bootCover] = React.useState(() =>
+		typeof document === 'undefined' ? null : document.getElementById('boot-cover')
+	);
+
+	useEffect(() => {
+		// The page HTML has usually started it by now; then this does nothing.
+		if (!bootCover && !fadeOut) startBootCube(cubeRef.current);
+		return () => bootCover?.remove();
+	}, []);
+
+	useEffect(() => {
+		bootCover?.classList.toggle('zt-loading-cover--fadeOut', !!fadeOut);
+		if (gone) bootCover?.remove();
+	}, [fadeOut, gone]);
 
 	// A faded cover is invisible, yet its logo would keep spinning for as long as the
 	// tab is open and make the browser draw every frame. It leaves the DOM after the fade.
@@ -99,16 +120,43 @@ export default function LoadingCover(props: Props) {
 		};
 	}, [fadeOut]);
 
+	// A message below the logo pushes it up; the shell's logo follows its place here.
+	useLayoutEffect(() => {
+		if (!bootCover || !logoRef.current) return;
+		const place = logoRef.current.getBoundingClientRect();
+		const shift = place.top + place.height / 2 - window.innerHeight / 2;
+		bootCover.style.paddingBottom = shift < -1 ? `${-2 * shift}px` : '';
+	}, [stuck, loadedSolves, fadeOut]);
+
 	if (gone) return null;
 
 	return (
 		<div
-			style={style}
+			style={bootCover ? { ...style, backgroundColor: 'transparent' } : style}
 			className={b({
 				fadeOut,
 			})}
 		>
-			<span className="zt-logo spin" aria-label="ZKT Timer" style={{ width: '8rem', height: '8rem' }}>
+			{!bootCover && (
+				<span
+					ref={cubeRef}
+					className="zt-boot-cube"
+					aria-hidden="true"
+					suppressHydrationWarning
+					dangerouslySetInnerHTML={{ __html: '' }}
+				/>
+			)}
+			<span
+				ref={logoRef}
+				className={bootCover ? 'zt-logo' : 'zt-logo spin'}
+				aria-label="ZKT Timer"
+				style={{
+					width: '8rem',
+					height: '8rem',
+					animationDelay: '300ms',
+					visibility: bootCover ? 'hidden' : undefined,
+				}}
+			>
 				<img className="zt-logo__img zt-logo__img--dark" src="/public/images/zkt-logo.png?v=2" alt="" />
 				<img className="zt-logo__img zt-logo__img--light" src="/public/images/zkt-logo-white.png?v=2" alt="" />
 			</span>

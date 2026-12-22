@@ -1,4 +1,5 @@
 import { HelmetData } from 'react-helmet';
+import { startBootCube } from '../shared/boot_cube';
 import { FALLBACK_LANGUAGE, localeFileUrl, matchSupportedLanguage } from '../shared/i18n_language';
 
 export interface HtmlPagePayload {
@@ -11,10 +12,11 @@ export interface HtmlPagePayload {
 	jsFileName: string;
 	lang: string;
 	path: string;
+	hasLoadingCover: boolean;
 }
 
 export default (payload: HtmlPagePayload) => {
-	const { html, cleanState, helmet, distBase, resourceBase, cssFileName, jsFileName, lang, path } = payload;
+	const { html, cleanState, helmet, distBase, resourceBase, cssFileName, jsFileName, lang, path, hasLoadingCover } = payload;
 
 	// Cache-busting: Browsers download new files at each deployment
 	const version = process.env.RELEASE_NAME || Date.now().toString();
@@ -24,6 +26,11 @@ export default (payload: HtmlPagePayload) => {
 	const pageLang = matchSupportedLanguage(lang);
 	const localePreload = pageLang && pageLang !== FALLBACK_LANGUAGE
 		? `<link rel="preload" href="${localeFileUrl(pageLang, version)}" as="fetch" crossorigin="anonymous">`
+		: '';
+
+	// The loading cover's cube starts with the HTML, not after the bundle has downloaded.
+	const bootCube = hasLoadingCover
+		? `<script>(${startBootCube.toString()})(document.querySelector('.zt-boot-cube'))</script>`
 		: '';
 
 	// data-lang and data-path say what this HTML was rendered for; the client hydrates it only
@@ -76,6 +83,7 @@ export default (payload: HtmlPagePayload) => {
 
 			<body>
 				<div id="app" data-lang="${lang}" data-path="${encodeURIComponent(path)}">${html}</div>
+				${bootCube}
 			</body>
 			<script type="text/javascript">
 				window.__STORE__ = ${cleanState};

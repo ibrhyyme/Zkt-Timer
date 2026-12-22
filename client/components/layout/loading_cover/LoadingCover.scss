@@ -69,6 +69,30 @@
 	}
 }
 
+// The turning cube over the still logo (shared/boot_cube.ts). It takes no room of its own: it
+// hangs from the logo's top edge, so it stays on the logo when a message pushes that up.
+.#{$namespace}-boot-cube {
+	position: relative;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+
+	img {
+		position: absolute;
+		top: 4rem;
+		left: 0;
+		width: 16.5rem;
+		max-width: none;
+		height: 16.5rem;
+		transform: translate(-50%, -50%);
+	}
+
+	&.is-on + .zt-logo {
+		visibility: hidden;
+		animation: none;
+	}
+}
+
 // PageSummary (layout/page_summary): the crawlable stand-in body rendered while this
 // cover is up. Pinned to the viewport and clipped, under the cover, so it adds no
 // scrollbar and never shows through while the app boots.
