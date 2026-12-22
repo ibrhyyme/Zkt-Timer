@@ -305,3 +305,7 @@ mutation recordProfileView($username: String!) {
 mutation recordSolveView($shareCode: String!) {
 	recordSolveView(shareCode: $shareCode)
 }
+
+mutation SaveTrainerLearned($entries: [TrainerLearnedInput!]!) {
+	saveTrainerLearned(entries: $entries)
+}

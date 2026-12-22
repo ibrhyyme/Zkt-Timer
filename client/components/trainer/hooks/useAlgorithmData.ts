@@ -6,6 +6,8 @@ import {algToId, expandNotation} from '../../../util/trainer/algorithm_engine';
 import {trainerAlgText} from '../../../util/trainer/set_queue';
 import {migrateAlgIdsOnce} from '../../../util/trainer/migrate_alg_ids';
 import {fetchLibraryCategory, fetchLibraryMains, isLibraryComplete} from '../../../util/trainer/trainer_library';
+import {recordLearnedChange} from '../../../util/trainer/learned_sync';
+import {getMe} from '../../store';
 import type {AlgorithmEntry, AlgorithmSubset, LearnedStatus, TrainerSolveRecord} from '../types';
 
 const STORAGE_KEY = 'trainer_savedAlgorithms';
@@ -192,6 +194,8 @@ export function getLearnedStatus(algId: string): LearnedStatus {
 
 export function setLearnedStatus(algId: string, status: LearnedStatus) {
 	localStorage.setItem(PREFIX + 'Learned-' + algId, String(status));
+	// Sent to the account by useLearnedSync, which listens to the event below.
+	recordLearnedChange(localStorage, getMe()?.id, algId, status, Date.now());
 	emitEvent('trainerDbUpdatedEvent');
 }
 

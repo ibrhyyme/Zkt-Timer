@@ -47,8 +47,9 @@ import MobileTimerScramble from './MobileTimerScramble';
 import BannerSlot from '../layout/app_banner/BannerSlot';
 import { isCancelSwipe } from './helpers/touch_gesture';
 import StreamerOverlay from './streamer/StreamerOverlay';
+import { useStreamerSide } from './streamer/useStreamerSide';
 import { useMagnetReversed } from '../../util/magnet-start/useMagnetReversed';
-import { isUiReversed, orientDelta, REVERSED_BODY_CLASS } from '../../util/reversed-ui';
+import { readerDelta, REVERSED_BODY_CLASS, STREAMER_TURNED_BODY_CLASS } from '../../util/reversed-ui';
 import { TOUCH_GUARD_AFTER_MAGNET_MS } from '../../util/magnet-start/config';
 import { getLastMagnetActionAt, touchGuardedAfterMagnet } from '../../util/magnet-start/touch_guard';
 import { useCameraTimerOwnsInput } from '../../util/camera-timer/useCameraTimerOwnsInput';
@@ -216,6 +217,18 @@ export default function Timer(props: TimerProps) {
 	if (smartActive) {
 		smartCubeVisual = <SmartCube />;
 	}
+
+	// Streamer Mode on a phone: the wide screen with only the scramble and the time. Not for the
+	// virtual cube, which is turned by finger, nor for typed times, whose keyboard stays upright.
+	const streamerSide = useStreamerSide(
+		isStreamer && mobileMode && !props.inModal && !virtualActive && !manualEntry
+	);
+	useEffect(() => {
+		document.body.classList.toggle(STREAMER_TURNED_BODY_CLASS, streamerSide.turned);
+		return () => {
+			document.body.classList.remove(STREAMER_TURNED_BODY_CLASS);
+		};
+	}, [streamerSide.turned]);
 
 	const virtualFocus = virtualActive && (!!context.virtualArmed || !!context.timeStartedAt);
 	const virtualCubeSize = useVirtualCubeSize(mobileMode, virtualFocus);
@@ -432,6 +445,8 @@ export default function Timer(props: TimerProps) {
 					mobile: mobileMode && !props.inModal,
 					reversed,
 					streamerMode: isStreamer,
+					streamerSide: streamerSide.side,
+					streamerTurned: streamerSide.turned,
 					// 'left' layout mirrors the header selectors to the right (above the timer column)
 					layoutLeft: timerLayout === 'left' && !mobileMode && !props.inModal,
 				})}
@@ -440,7 +455,7 @@ export default function Timer(props: TimerProps) {
 				<TimerContext.Provider value={context}>
 					<KeyWatcher>
 						<HeaderControl />
-						{isStreamer && <StreamerOverlay />}
+						{isStreamer && <StreamerOverlay history={!streamerSide.side} />}
 						{/* "New feature" bubble (lib/feature_tips). Only on the plain timer, gone
 						    the moment a solve or inspection starts. */}
 						{!props.inModal && (
@@ -509,7 +524,7 @@ export default function Timer(props: TimerProps) {
 										// Swipe up to abandon the inspection, at the same distance that
 										// drops a primed hold (see helpers/touch_gesture).
 										const end = e.changedTouches[0];
-										const [dx, dy] = orientDelta(end.clientX - start.x, end.clientY - start.y, isUiReversed());
+										const [dx, dy] = readerDelta(end.clientX - start.x, end.clientY - start.y);
 										if (isCancelSwipe(dx, dy)) {
 											clearInspectionTimers(true, true);
 										}

@@ -59,8 +59,8 @@ function smartFrozenSeconds(measuredSeconds: number): number {
  * seconds; the 0.15 em and the 32px are the side margins. Pure CSS, so the server render
  * and the first client frame agree and nothing has to be measured.
  */
-function phoneDigitsSize(autoFitPx: number, text: string): string {
-	const ems = TIMER_RUNNING_SCALE * (timeWidthEm(text) + 0.15);
+function phoneDigitsSize(autoFitPx: number, widthEm: number): string {
+	const ems = TIMER_RUNNING_SCALE * widthEm;
 	return `min(${autoFitPx}px, calc((100vw - 32px) / ${ems.toFixed(3)}))`;
 }
 
@@ -289,11 +289,15 @@ export default function TimeDisplay() {
 
 	// Set by the phone auto-fit below; everything else uses the size as a plain pixel value.
 	let fontSize: string | null = null;
+	// The digits' width with its margin, for Streamer Mode's phone screen, which sizes them in
+	// CSS (_TimerStreamerSide.scss).
+	let digitsWidthEm: number | undefined;
 
 	// Mobilde karakter sayisina gore font boyutunu dinamik ayarla
 	if (mobileMode) {
 		const fitText = live && liveText ? liveText : timeStr;
 		const charCount = fitText.length;
+		digitsWidthEm = timeWidthEm(fitText) + 0.15;
 		// Virtual cube, before the attempt starts: the cube is what the user is
 		// looking at, and a full-size clock reading 0.00 just pushes it off a short
 		// phone. Once armed the chrome is gone and the digits get their size back.
@@ -315,7 +319,7 @@ export default function TimeDisplay() {
 			} else {
 				timerTimeSize = maxSize;
 			}
-			fontSize = phoneDigitsSize(timerTimeSize, fitText);
+			fontSize = phoneDigitsSize(timerTimeSize, digitsWidthEm);
 		}
 	}
 
@@ -393,7 +397,8 @@ export default function TimeDisplay() {
 						fontSize,
 						marginBottom: mobileMode ? '0px' : '10px', // Reduce bottom margin on mobile
 						lineHeight: '1',
-					}}
+						'--zt-digits-em': digitsWidthEm,
+					} as React.CSSProperties}
 					className={b({
 						gray: inInspection,
 						green: canStart || magnetGreen || cameraGreen || watchGreen,

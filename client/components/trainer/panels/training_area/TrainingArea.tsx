@@ -12,6 +12,7 @@ import {useTrainerDb} from '../../../../util/hooks/useTrainerDb';
 import CubeViewer from './CubeViewer';
 import TrainerTimer from './TrainerTimer';
 import TrainerSmartCube from './TrainerSmartCube';
+import LearnedButton from './LearnedButton';
 import AlternativesPicker from '../stats_panel/AlternativesPicker';
 import TrainerTimeChart from '../stats_panel/TrainerTimeChart';
 import {useTranslation} from 'react-i18next';
@@ -352,32 +353,31 @@ export default function TrainingArea() {
 				</div>
 			)}
 
-			{/* Case name + alternatives dropdown, and "Add to set" beside it */}
-			{(options.showCaseName || me) && (
-				<div className={b('training-alg-bar')}>
-					{options.showCaseName && (
-						<div className={b('mobile-alg-header')} onClick={(e) => {
-							e.stopPropagation();
-							setShowMobileAlts((v) => !v);
-						}}>
-							{categoryTag}
-							<span className={b('mobile-alg-name')}>{currentAlgorithm.name}</span>
-							{showMobileAlts ? <CaretUp size={14} weight="bold" /> : <CaretDown size={14} weight="bold" />}
-						</div>
-					)}
-					{me && (
-						<button
-							type="button"
-							className={b('training-add-set', {hidden: state.timerState === 'RUNNING'})}
-							onClick={handleAddToSet}
-							tabIndex={state.timerState === 'RUNNING' ? -1 : undefined}
-						>
-							<Plus size={14} weight="bold" aria-hidden="true" />
-							{t('trainer.sets.add_to.button')}
-						</button>
-					)}
-				</div>
-			)}
+			{/* Case name + alternatives dropdown, "Add to set" and the learning mark beside it */}
+			<div className={b('training-alg-bar')}>
+				{options.showCaseName && (
+					<div className={b('mobile-alg-header')} onClick={(e) => {
+						e.stopPropagation();
+						setShowMobileAlts((v) => !v);
+					}}>
+						{categoryTag}
+						<span className={b('mobile-alg-name')}>{currentAlgorithm.name}</span>
+						{showMobileAlts ? <CaretUp size={14} weight="bold" /> : <CaretDown size={14} weight="bold" />}
+					</div>
+				)}
+				{me && (
+					<button
+						type="button"
+						className={b('training-add-set', {hidden: state.timerState === 'RUNNING'})}
+						onClick={handleAddToSet}
+						tabIndex={state.timerState === 'RUNNING' ? -1 : undefined}
+					>
+						<Plus size={14} weight="bold" aria-hidden="true" />
+						{t('trainer.sets.add_to.button')}
+					</button>
+				)}
+				<LearnedButton algorithm={currentAlgorithm.algorithm} hidden={state.timerState === 'RUNNING'} />
+			</div>
 			<div className={b('mobile-alts-dropdown', {open: showMobileAlts})} onClick={(e) => e.stopPropagation()}>
 				<AlternativesPicker />
 			</div>

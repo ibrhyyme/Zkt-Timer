@@ -53,7 +53,7 @@ import {
 } from '../../../util/magnet-start/hold_stop';
 import { beginHoldStopPress, clearHoldStopPress } from '../../../util/magnet-start/hold_stop_store';
 import { markMagnetHoldHintSeen } from '../../../util/magnet-start/settings';
-import { isUiReversed, orientDelta } from '../../../util/reversed-ui';
+import { readerDelta } from '../../../util/reversed-ui';
 import { eventWallTime } from '../../../util/event-time';
 import { classifyTouchTarget } from '../helpers/touch_target';
 import { hardwareTimerHoldsTime, spaceStartsHardwareInspection } from '../helpers/hardware_timer_space';
@@ -80,6 +80,12 @@ const PASSIVE_FALSE: AddEventListenerOptions = { passive: false };
 // Width of the left/right notch strips the EdgeDrawer owns. A press that lands here is
 // reaching for the menu, not the timer — but only where starting is concerned.
 const EDGE_DEAD_ZONE_PX = 20;
+
+// Streamer Mode takes the side menus off the page (Timer.scss), so their strips are free. On a
+// phone they are the top and bottom of the turned screen, where a finger lands to start.
+function edgeMenusHidden(): boolean {
+	return document.body.classList.contains('streamer-mode-active');
+}
 
 // A touch the magnet's touch guard swallowed: kept in the admin log and, outside the admin
 // test panel, counted in the field study (how often the guard steps in, per phone model).
@@ -240,7 +246,7 @@ export default function KeyWatcher(props: Props) {
 
 	/** Within a notch strip reserved for the left/right EdgeDrawer swipe. */
 	function inEdgeDeadZone(touch: { clientX: number } | undefined): boolean {
-		if (!touch) return false;
+		if (!touch || edgeMenusHidden()) return false;
 		return touch.clientX < EDGE_DEAD_ZONE_PX || window.innerWidth - touch.clientX < EDGE_DEAD_ZONE_PX;
 	}
 
@@ -390,7 +396,7 @@ export default function KeyWatcher(props: Props) {
 		const end = e.changedTouches?.[0];
 		if (!start || !end || !getTimerStore('inInspection')) return;
 		// In the reader's frame: with the page rotated for reversed use, physically down is up.
-		const [dx, dy] = orientDelta(end.clientX - start.x, end.clientY - start.y, isUiReversed());
+		const [dx, dy] = readerDelta(end.clientX - start.x, end.clientY - start.y);
 		if (isCancelSwipe(dx, dy)) {
 			clearInspectionTimers(true, true);
 		}
@@ -505,7 +511,7 @@ export default function KeyWatcher(props: Props) {
 
 		// A thumb reaching for a side menu from beside its notch: the swipe that follows must
 		// not start a solve on release.
-		if (isEdgeSwipe(
+		if (!edgeMenusHidden() && isEdgeSwipe(
 			touchStartX.current,
 			touch.clientX - touchStartX.current,
 			touch.clientY - touchStartY.current,
@@ -518,10 +524,9 @@ export default function KeyWatcher(props: Props) {
 		}
 
 		// In the reader's frame: with the page rotated for reversed use, physically down is up.
-		const [diffX, diffY] = orientDelta(
+		const [diffX, diffY] = readerDelta(
 			touch.clientX - touchStartX.current,
-			touch.clientY - touchStartY.current,
-			isUiReversed()
+			touch.clientY - touchStartY.current
 		);
 
 		// Sliding the finger UP is how a cuber says "not this one after all". Movement in

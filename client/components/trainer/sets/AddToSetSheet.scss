@@ -68,4 +68,13 @@
 	&--hidden {
 		visibility: hidden;
 	}
+
+	// The learning mark (LearnedButton.tsx), same colours as on the set pages.
+	&--learned svg {
+		color: rgb(var(--success-color));
+	}
+
+	&--learning svg {
+		color: rgb(var(--warning-color));
+	}
 }

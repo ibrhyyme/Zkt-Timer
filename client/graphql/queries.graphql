@@ -151,6 +151,15 @@ query TrainerOptionsSetting {
 	}
 }
 
+# Learning marks of the trainer, read when it opens. See client/util/trainer/learned_sync.ts.
+query MyTrainerLearned {
+	myTrainerLearned {
+		alg_id
+		status
+		changed_at
+	}
+}
+
 # The language the server sends this user's notifications in. Compared against the app's
 # language at boot, see client/i18n/server-locale-sync.ts.
 query SettingsLocale {

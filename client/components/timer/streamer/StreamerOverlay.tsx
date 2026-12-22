@@ -16,6 +16,11 @@ const b = block('streamer-overlay');
 // Number of recent solves shown in the corner mini-history.
 const STREAMER_HISTORY_LIMIT = 5;
 
+interface Props {
+	/** Off on a phone: its wide screen holds the scramble and the time, nothing else. */
+	history: boolean;
+}
+
 // Overlay shown ONLY while Streamer Mode is active. The rest of the page chrome
 // (header, in-page controls, footer, drawers) is hidden purely via CSS in
 // Timer.scss / a body class; this component supplies the two pieces that must
@@ -26,7 +31,7 @@ const STREAMER_HISTORY_LIMIT = 5;
 //      solve without bringing the whole UI back.
 // Neither piece is mirrored (only the time display is), so both read normally on
 // the streamer's own monitor.
-export default function StreamerOverlay() {
+export default function StreamerOverlay({ history }: Props) {
 	const { t } = useTranslation();
 	const me = useMe();
 	const context = useContext(TimerContext);
@@ -59,7 +64,7 @@ export default function StreamerOverlay() {
 				<Broadcast weight="fill" size={20} />
 			</button>
 
-			{solves.length > 0 && (
+			{history && solves.length > 0 && (
 				<div className={b('history')}>
 					{solves.map((solve, i) => (
 						<HistorySolveRow key={solve.id} index={i} solve={solve} />

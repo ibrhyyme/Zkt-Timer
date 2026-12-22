@@ -47,6 +47,18 @@ export function orientDelta(dx: number, dy: number, reversed: boolean): [number,
 	return reversed ? [-dx, -dy] : [dx, dy];
 }
 
+// Streamer Mode on an upright phone: the timer page is drawn turned 90° clockwise, so the
+// streamer lays the phone on its side with the top edge to the left (_TimerStreamerSide.scss).
+export const STREAMER_TURNED_BODY_CLASS = 'zt-streamer-turned';
+
+/** A touch movement on the timer page as its reader sees it, however the page is drawn. */
+export function readerDelta(dx: number, dy: number): [number, number] {
+	if (typeof document !== 'undefined' && document.body?.classList.contains(STREAMER_TURNED_BODY_CLASS)) {
+		return [dy, -dx];
+	}
+	return orientDelta(dx, dy, isUiReversed());
+}
+
 /**
  * Popper placement in physical terms for a trigger inside a rotated frame: "below" the
  * trigger for the reader is physically above it, and the reader's start edge is the

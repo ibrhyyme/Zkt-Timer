@@ -289,9 +289,11 @@ export default function MobileTimerScramble() {
             className={b({ overflow: overflowing })}
             ref={containerRef}
             style={
-                comfortHeight > SCRAMBLE_BOX_FLOOR_PX
-                    ? ({ '--zt-scramble-room': `${comfortHeight}px` } as React.CSSProperties)
-                    : undefined
+                {
+                    '--zt-scramble-room': comfortHeight > SCRAMBLE_BOX_FLOOR_PX ? `${comfortHeight}px` : undefined,
+                    // The same height without the floor, for Streamer Mode's one line box.
+                    '--zt-scramble-lines': comfortHeight ? `${comfortHeight}px` : undefined,
+                } as React.CSSProperties
             }
         >
             <div

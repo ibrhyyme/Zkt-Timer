@@ -36,6 +36,7 @@ export * from './CustomTrainer.schema';
 export * from './YouTubeSearch.schema';
 export * from './DailyGoal.schema';
 export * from './OllcpStat.schema';
+export * from './TrainerLearned.schema';
 export * from './WcaCompetition.schema';
 export * from './WcaOAuthResult.schema';
 export * from './ZktOAuthResult.schema';

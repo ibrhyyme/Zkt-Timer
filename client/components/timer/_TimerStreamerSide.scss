@@ -1,0 +1,124 @@
+// Streamer Mode on a phone (streamer/useStreamerSide.ts): a wide screen with one line of scramble
+// over the biggest digits that fit, and nothing else.
+//
+// The app keeps phones upright, so there the timer root is drawn turned 90° clockwise and the
+// phone is laid on its side with its top edge to the left. A transformed box is the containing
+// block of its fixed descendants, so the touch overlay and the exit button turn with it.
+
+// Safe areas are physical: the notch is at the reader's left, the home indicator at the right.
+body.#{$namespace}-streamer-turned {
+	--zt-sa-top: var(--safe-area-inset-right, 0px);
+	--zt-sa-right: var(--safe-area-inset-bottom, 0px);
+	--zt-sa-bottom: var(--safe-area-inset-left, 0px);
+	--zt-sa-left: var(--safe-area-inset-top, 0px);
+
+	// The scramble opened by a tap is drawn outside the timer root.
+	.#{$namespace}-mobile-timer-scramble__expanded {
+		inset: auto;
+		top: 50%;
+		left: 50%;
+		width: 100vh;
+		width: 100dvh;
+		height: 100vw;
+		box-sizing: border-box;
+		transform: translate(-50%, -50%) rotate(90deg);
+		padding: max(16px, #{sa(top)}) max(64px, #{sa(right)}) max(16px, #{sa(bottom)}) max(64px, #{sa(left)});
+	}
+}
+
+.#{$namespace}-timer--mobile.#{$namespace}-timer--streamerTurned {
+	--stable-vh: 100vw;
+	--zt-side-width: 100vh;
+	top: 50%;
+	left: 50%;
+	width: var(--zt-side-width);
+	height: 100vw;
+	min-height: 0;
+	transform: translate(-50%, -50%) rotate(90deg);
+
+	@supports (height: 100dvh) {
+		--zt-side-width: 100dvh;
+	}
+}
+
+.#{$namespace}-timer--mobile.#{$namespace}-timer--streamerSide {
+	// Same on both sides, so the time stays in the middle of the screen beside a notch.
+	--zt-side-pad: max(16px, #{sa(left)}, #{sa(right)});
+
+	.#{$namespace}-timer__mobile-container {
+		display: flex;
+		padding: 0;
+	}
+
+	.#{$namespace}-timer__mobile-layout {
+		display: flex;
+		gap: 0;
+		box-sizing: border-box;
+		overflow: hidden;
+		padding: max(8px, #{sa(top)}) var(--zt-side-pad) sa(bottom);
+	}
+
+	.#{$namespace}-timer__mobile-banner,
+	.#{$namespace}-timer__mobile-smart-grid-left,
+	.#{$namespace}-timer__mobile-smart-grid-cube,
+	.#{$namespace}-timer__mobile-layout > #mobile-smart-phases-container,
+	.#{$namespace}-time-display__corners,
+	.#{$namespace}-time-display__diff,
+	.#{$namespace}-time-display__under,
+	.#{$namespace}-touch-start-line {
+		display: none;
+	}
+
+	// One line for a 3x3. A long scramble asks for its height (MobileTimerScramble.tsx) and gets
+	// up to a third of the screen, the digits give way.
+	.#{$namespace}-mobile-timer-scramble {
+		flex: 0 0 auto;
+		height: clamp(44px, var(--zt-scramble-lines, 0px) * 1.6, 34vmin);
+		min-height: 0;
+		padding: 0;
+		// The digits' glyph boxes are taller than their line and reach up here; without this a tap
+		// on the scramble lands on them and starts the timer.
+		position: relative;
+		z-index: 2;
+	}
+
+	.#{$namespace}-timer__mobile-stage {
+		flex: 1 1 0%;
+		min-height: 0;
+		margin: 0;
+		justify-content: center;
+		container-type: size;
+	}
+
+	.#{$namespace}-timer__mobile-timer,
+	.#{$namespace}-timer__mobile-smart-grid,
+	.#{$namespace}-timer__mobile-smart-grid-time {
+		display: flex;
+		flex: 0 0 auto;
+		width: 100%;
+		max-height: none;
+		min-height: 0;
+		margin: 0;
+		padding: 0;
+		overflow: visible;
+	}
+
+	// As big running as at rest: there is no room left to grow into.
+	h1.#{$namespace}-time-display {
+		--zt-side-digits: calc((var(--zt-side-width, 100vw) - 2 * var(--zt-side-pad)) / var(--zt-digits-em));
+		// !important beats the size TimeDisplay sets inline for the upright phone.
+		font-size: min(var(--zt-side-digits), 60vmin) !important;
+		font-size: min(var(--zt-side-digits), 90cqh) !important;
+		transform: none;
+	}
+
+	.#{$namespace}-streamer-overlay__toggle {
+		top: auto;
+		right: max(12px, #{sa(right)});
+		bottom: max(12px, #{sa(bottom)});
+	}
+
+	&.#{$namespace}-timer--started .#{$namespace}-streamer-overlay__toggle {
+		display: none;
+	}
+}

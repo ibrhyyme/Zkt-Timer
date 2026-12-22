@@ -317,6 +317,7 @@ type Query {
   myRoomSolveEntries(sinceDays: Int): [RoomSolveEntry]
   myWarmupSolveEntries(sinceDays: Int): [WarmupSolveEntry]
   myOllcpStats: [OllcpStatType]
+  myTrainerLearned: [TrainerLearnedType]
   wcaCompetitions(filter: WcaCompetitionFilterInput): [WcaCompetition]
   viewerCountry: String
   wcaSearchCompetitions(query: String): [WcaCompetition]
@@ -514,6 +515,7 @@ type Mutation {
   removeDailyGoal(scrambleSubset: String, cubeType: String): Boolean
   recordOllcpAttempt(correct: Boolean, algId: String): OllcpStatType
   mergeOllcpStats(entries: [OllcpStatInput]): Boolean
+  saveTrainerLearned(entries: [TrainerLearnedInput]): Boolean
   authenticateWithWca(code: String): WcaOAuthResult
   completeWcaSignup(pendingToken: String, acceptedTerms: Boolean!, username: String): PublicUserAccount
   authenticateWithZkt(code: String): ZktOAuthResult
@@ -1802,6 +1804,12 @@ type OllcpStatType {
   alg_id: String
   correct: Int
   total: Int
+}
+
+type TrainerLearnedType {
+  alg_id: String
+  status: Int
+  changed_at: Float
 }
 
 type WcaCompetition {
@@ -3710,6 +3718,12 @@ input OllcpStatInput {
   alg_id: String
   correct: Int
   total: Int
+}
+
+input TrainerLearnedInput {
+  alg_id: String
+  status: Int
+  changed_at: Float
 }
 
 input WcaCompetitionFilterInput {

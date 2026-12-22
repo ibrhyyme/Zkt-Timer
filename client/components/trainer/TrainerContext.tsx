@@ -13,6 +13,7 @@ import {createTrainerState, trainerReducer} from './trainer_reducer';
 import {filterForMode, checkedKey} from '../../util/trainer/set_queue';
 import {parseStudyModeParam, resolveStudyMode, smartModeAllowed} from '../../util/trainer/study_mode';
 import {isPro, isProEnabled} from '../../lib/pro';
+import {useLearnedSync} from './hooks/useLearnedSync';
 import {getSmartCubeManager} from '../../util/smart_cube/connection_manager';
 import {toastError} from '../../util/toast';
 import i18n from '../../i18n/i18n';
@@ -187,6 +188,8 @@ export function TrainerProvider({children}: TrainerProviderProps) {
 	// never server-renders — not an SSR/hydration concern).
 	const location = useLocation();
 	const [state, dispatch] = useReducer(trainerReducer, location, makeInitialState);
+
+	useLearnedSync();
 
 	// --- Trainer settings persistence ---
 	// The options last written to (or read from) storage, with their change time. A state change

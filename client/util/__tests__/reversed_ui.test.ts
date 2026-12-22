@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { inReversedFrame, isUiReversed, opensSystemInput, orientDelta, reversedPlacement, toReaderPoint } from '../reversed-ui';
+import { inReversedFrame, isUiReversed, opensSystemInput, orientDelta, readerDelta, reversedPlacement, STREAMER_TURNED_BODY_CLASS, toReaderPoint } from '../reversed-ui';
 
 describe('reversed UI helpers', () => {
 	it('flips popper placement for a trigger inside the rotated timer', () => {
@@ -17,6 +17,19 @@ describe('reversed UI helpers', () => {
 	it('turns touch deltas into the reader frame', () => {
 		expect(orientDelta(10, -60, false)).toEqual([10, -60]);
 		expect(orientDelta(10, -60, true)).toEqual([-10, 60]);
+	});
+
+	it('reads a swipe on the turned streamer screen the way the streamer made it', () => {
+		const globals = global as any;
+		const before = globals.document;
+		globals.document = { body: { classList: { contains: (name: string) => name === STREAMER_TURNED_BODY_CLASS } } };
+		try {
+			// The phone lies with its top edge to the left: up for the reader is physically right.
+			const [dx, dy] = readerDelta(60, 10);
+			expect([dx, dy]).toEqual([10, -60]);
+		} finally {
+			globals.document = before;
+		}
 	});
 
 	it('turns touch points into the reader frame (the viewport turned about its centre)', () => {

@@ -128,9 +128,8 @@
 
 // Desktop only: the footer/modules are gone, so let the timer fill the entire
 // viewport and center the scramble + giant timer block dead-center (vertical +
-// horizontal). On mobile the existing mobileNewLayout already fills + centers and
-// the time auto-scales to fit, so we leave it alone (forcing a huge font there
-// would overflow long times like "1:05.50").
+// horizontal). A phone has its own wide screen (_TimerStreamerSide.scss); a small tablet
+// keeps the mobile layout, which already fills, centers and fits the time.
 .zt-timer--streamerMode:not(.zt-timer--mobile) {
 	// !important beats the inline fontSize the h1 carries (timerTimeSize px).
 	h1.#{$namespace}-time-display {
@@ -1194,3 +1193,6 @@ body.timer-immersive-bg {
 
 // Reversed use for magnet lift-to-start (phone upside down on the table)
 @import 'TimerReversed';
+
+// Streamer Mode on a phone: one scramble line and giant digits on a wide screen
+@import 'TimerStreamerSide';

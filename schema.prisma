@@ -156,6 +156,7 @@ model UserAccount {
 
   // OLLCP recognition accuracy (per case)
   ollcp_stats                   OllcpStat[]
+  trainer_learned               TrainerLearned[]
 
   // Promo codes
   promo_codes_created           PromoCode[]            @relation("promo_code_creator")
@@ -1627,6 +1628,22 @@ model OllcpStat {
   @@unique([user_id, alg_id])
   @@index([user_id])
   @@map("ollcp_stat")
+}
+
+/// Learning status of one trainer algorithm, shared by the user's devices. A cleared mark stays as
+/// status 0, so the clearing reaches the other devices too.
+model TrainerLearned {
+  user_id    String
+  /// algToId() of the algorithm text, the key the trainer's device stats use.
+  alg_id     String
+  /// 0 none, 1 learning, 2 learned
+  status     Int
+  /// When the user changed it on their device; the newest change wins.
+  changed_at DateTime
+  user       UserAccount @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, alg_id])
+  @@map("trainer_learned")
 }
 
 model PushToken {
