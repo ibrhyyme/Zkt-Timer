@@ -12,10 +12,11 @@
  * Idempotent: does not create duplicate sessions for the same user (users with at least 1 session are skipped).
  */
 
-import { PrismaClient } from '@prisma/client';
+import { getPrisma, initPrisma } from '../server/database';
 import uniqid from 'uniqid';
 
-const prisma = new PrismaClient();
+initPrisma();
+const prisma = getPrisma();
 const dryRun = process.argv.includes('--dry-run');
 
 async function main() {

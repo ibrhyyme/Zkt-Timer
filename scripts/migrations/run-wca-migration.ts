@@ -12,9 +12,10 @@
  *   - --dry-run: counts affected rows without writing.
  */
 
-import { PrismaClient } from '@prisma/client';
+import { getPrisma, initPrisma } from '../../server/database';
 
-const prisma = new PrismaClient();
+initPrisma();
+const prisma = getPrisma();
 const DRY_RUN = process.argv.includes('--dry-run');
 
 // Pure WCA puzzles: cube_type=<id> -> cube_type='wca', scramble_subset=<id>

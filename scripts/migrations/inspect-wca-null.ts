@@ -1,5 +1,6 @@
-import { PrismaClient } from '@prisma/client';
-const prisma = new PrismaClient();
+import { getPrisma, initPrisma } from '../../server/database';
+initPrisma();
+const prisma = getPrisma();
 
 async function main() {
 	const wcaNull = await prisma.solve.findMany({

@@ -14,9 +14,10 @@
  */
 
 import { writeFileSync } from 'fs';
-import { PrismaClient } from '@prisma/client';
+import { getPrisma, initPrisma } from '../server/database';
 
-const prisma = new PrismaClient();
+initPrisma();
+const prisma = getPrisma();
 const outFile = process.argv[2];
 const all = process.argv.includes('--all');
 

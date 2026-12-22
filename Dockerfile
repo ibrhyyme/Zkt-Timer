@@ -1,7 +1,7 @@
 # --- Stage 1: Builder ---
-# Same image as the runtime stage. bookworm is pinned on purpose: Prisma 4 picks its
-# query engine by the system OpenSSL (bookworm = 3.0.x), and the plain `24-slim` tag
-# would silently move to a newer Debian when Docker changes its default. This
+# Same image as the runtime stage. bookworm is pinned on purpose: the Prisma CLI
+# picks its schema engine by the system OpenSSL (bookworm = 3.0.x), and the plain `24-slim`
+# tag would silently move to a newer Debian when Docker changes its default. This
 # node_modules never reaches the runtime image below: only build/*, dist/, and
 # public/ are copied out, and the runtime stage installs its own node_modules.
 FROM node:24-bookworm-slim AS builder
@@ -93,6 +93,7 @@ COPY --from=builder /app/public ./public
 # 5. Prisma şeması ve client (Runtime'da gerekebilir)
 COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 COPY --from=builder /app/schema.prisma ./schema.prisma
+COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
 
 # KRITIK: Server kodu, runtime'da 'client/util/algorithms' klasörüne ihtiyaç duyuyor.
 # Bu yüzden derlenmiş client kodunu (build/client) değil, orijinal client kaynak kodunun bir kısmını da kopyalamalıyız.

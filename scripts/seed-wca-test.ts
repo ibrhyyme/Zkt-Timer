@@ -12,10 +12,11 @@
  * 5. Integration metadata (yarisma, madalya, rekor) kaydeder
  */
 
-import { PrismaClient } from '@prisma/client';
+import { getPrisma, initPrisma } from '../server/database';
 import axios from 'axios';
 
-const prisma = new PrismaClient();
+initPrisma();
+const prisma = getPrisma();
 const WCA_ID = '2018ABLA01';
 const TEST_USERNAME = 'testerrrrr';
 

@@ -3,9 +3,9 @@ generator client {
   output   = "./node_modules/.prisma/client"
 }
 
+// The connection address is in prisma.config.ts (CLI) and server/database/index.ts (server).
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model UserAccount {

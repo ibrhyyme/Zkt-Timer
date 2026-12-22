@@ -1,6 +1,7 @@
-import { PrismaClient } from '@prisma/client';
+import { getPrisma, initPrisma } from '../../server/database';
 
-const prisma = new PrismaClient();
+initPrisma();
+const prisma = getPrisma();
 
 const VALID_WCA_SUBSETS = new Set([
 	'333',

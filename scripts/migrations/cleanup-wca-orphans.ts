@@ -26,9 +26,10 @@
  *   - One table failure doesn't affect others (no transaction — not needed).
  */
 
-import { PrismaClient } from '@prisma/client';
+import { getPrisma, initPrisma } from '../../server/database';
 
-const prisma = new PrismaClient();
+initPrisma();
+const prisma = getPrisma();
 const APPLY = process.argv.includes('--apply');
 const DRY_RUN = !APPLY;
 

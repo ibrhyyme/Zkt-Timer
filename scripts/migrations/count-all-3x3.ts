@@ -1,5 +1,6 @@
-import { PrismaClient } from '@prisma/client';
-const prisma = new PrismaClient();
+import { getPrisma, initPrisma } from '../../server/database';
+initPrisma();
+const prisma = getPrisma();
 async function main() {
   const timer = await prisma.solve.count({ where: { cube_type: 'wca', scramble_subset: '333', from_timer: true } });
   const trainer = await prisma.solve.count({ where: { cube_type: 'wca', scramble_subset: '333', trainer_name: { not: null } } });

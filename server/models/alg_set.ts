@@ -248,9 +248,8 @@ export function generateAlgSetCode(randomBytes: (n: number) => Buffer = crypto.r
 /** True for a Prisma unique violation on AlgSet.code. */
 export function isCodeCollision(error: any): boolean {
 	if (error?.code !== 'P2002') return false;
-	const target = error?.meta?.target;
-	if (Array.isArray(target)) return target.includes('code');
-	return typeof target === 'string' ? target.includes('code') : true;
+	const index = error.meta?.driverAdapterError?.cause?.constraint?.index;
+	return index === undefined || index === 'alg_set_code_key';
 }
 
 export const CODE_ATTEMPTS = 5;
