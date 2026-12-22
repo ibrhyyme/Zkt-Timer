@@ -1,2 +1,8 @@
 /* Gives the app bundle a folder for this language, next to CFBundleLocalizations in Info.plist. */
 CFBundleDisplayName = "ZKT Timer";
+NSBluetoothAlwaysUsageDescription = "ZKT Timer potřebuje Bluetooth, aby se připojil k tvé smart kostce a sledoval tvá složení v reálném čase.";
+NSBluetoothPeripheralUsageDescription = "ZKT Timer potřebuje Bluetooth ke komunikaci se smart kostkami.";
+NSCalendarsUsageDescription = "ZKT Timer přidává do tvého kalendáře soutěže, které si vybereš. Tvé stávající události nikdy nečte.";
+NSCameraUsageDescription = "ZKT Timer používá kameru, když natáčíš video, ke skenování QR kódu rozhodčího na soutěži a když se rozhodneš pořídit fotku nebo video a přiložit je k požadavku na podporu.";
+NSPhotoLibraryAddUsageDescription = "ZKT Timer ukládá do tvé knihovny fotek videa, která si chceš nechat.";
+NSMicrophoneUsageDescription = "ZKT Timer používá mikrofon ke čtení časovače StackMat a k nahrávání zvuku ve videích, která natáčíš, a ve videích, která přikládáš k požadavku na podporu.";

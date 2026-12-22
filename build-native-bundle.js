@@ -50,7 +50,6 @@ const DIST_FILES = [
 	'app.min.js',
 	'app.min.css',
 	'scramble-worker.js',
-	'solver-worker.js',
 	'cross-solver-worker.js',
 ];
 

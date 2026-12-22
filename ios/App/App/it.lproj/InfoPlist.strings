@@ -1,2 +1,8 @@
 /* Gives the app bundle a folder for this language, next to CFBundleLocalizations in Info.plist. */
 CFBundleDisplayName = "ZKT Timer";
+NSBluetoothAlwaysUsageDescription = "ZKT Timer usa il Bluetooth per connettersi al tuo smart cube e seguire le tue risoluzioni in tempo reale.";
+NSBluetoothPeripheralUsageDescription = "ZKT Timer usa il Bluetooth per comunicare con gli smart cube.";
+NSCalendarsUsageDescription = "ZKT Timer aggiunge al tuo calendario le competizioni che scegli. Non legge mai gli eventi già presenti.";
+NSCameraUsageDescription = "ZKT Timer usa la fotocamera quando registri un video, per scansionare il codice QR di un giudice in gara e quando scegli di scattare una foto o girare un video da allegare a una richiesta di assistenza.";
+NSPhotoLibraryAddUsageDescription = "ZKT Timer salva nella tua libreria foto i video che scegli di conservare.";
+NSMicrophoneUsageDescription = "ZKT Timer usa il microfono per leggere un timer StackMat e per registrare l'audio dei video che registri e di quelli che alleghi a una richiesta di assistenza.";

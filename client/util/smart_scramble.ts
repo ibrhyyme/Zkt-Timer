@@ -1,5 +1,3 @@
-import Cube from 'cubejs';
-
 export interface SmartTurn {
 	turn: string;
 	time?: number;
@@ -10,32 +8,6 @@ export interface SmartTurn {
 	// packet landed after the facelets packet that counted it. Applying it to a tracker
 	// that follows the cube's reported state would count it twice.
 	stale?: boolean;
-}
-
-let solverReady = false;
-let solverInitializing = false;
-
-/**
- * Pre-warm the cubejs solver. Called lazily - deferred via requestIdleCallback
- * to avoid blocking the main thread during timer type switch.
- * After initialization, all solves are instant (<10ms).
- */
-export function initSmartSolver(): void {
-	if (solverReady || solverInitializing) return;
-	solverInitializing = true;
-
-	const doInit = () => {
-		Cube.initSolver();
-		solverReady = true;
-		solverInitializing = false;
-	};
-
-	// Run when browser is idle via requestIdleCallback (prevents UI jank)
-	if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-		(window as any).requestIdleCallback(doInit, { timeout: 10000 });
-	} else {
-		setTimeout(doInit, 2000);
-	}
 }
 
 export function processSmartTurns(smartTurns: SmartTurn[], skipCompress: boolean = false) {

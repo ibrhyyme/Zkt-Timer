@@ -39,20 +39,6 @@ if (deploying) {
 	}
 }
 
-// Solver Web Worker build (cubejs Kociemba - runs off main thread)
-require('esbuild').build({
-	entryPoints: ['client/util/solver-worker-entry.ts'],
-	outfile: 'dist/solver-worker.js',
-	bundle: true,
-	logLevel: 'error',
-	minify: !dev,
-	resolveExtensions: ['.ts', '.js'],
-	format: 'iife',
-	loader: {'.js': 'jsx'},
-}).catch((err) => {
-	console.error('Solver worker build failed:', err);
-});
-
 // Scramble Generator Web Worker (cstimer random-state solvers)
 require('esbuild').build({
 	entryPoints: ['client/util/scramble-worker-entry.ts'],

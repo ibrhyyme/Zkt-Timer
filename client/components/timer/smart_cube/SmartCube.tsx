@@ -13,8 +13,6 @@ import { openModal, closeModal } from '../../../actions/general';
 import Cube from 'cubejs';
 import { v4 as uuid } from 'uuid';
 import block from '../../../styles/bem';
-import { initSmartSolver } from '../../../util/smart_scramble';
-import { initSolverWorker } from '../../../util/solver_worker_manager';
 import { TimerContext } from '../Timer';
 import { useSettings } from '../../../util/hooks/useSettings';
 import { soundAllowed } from '../../../lib/sounds';
@@ -253,8 +251,6 @@ export default function SmartCube() {
 	const resetMovesRef = useRef<(markSolved?: boolean, isScrambleFinish?: boolean, solveResult?: SolveResult) => void>(null);
 
 	useEffect(() => {
-		initSmartSolver();   // Sync fallback init (requestIdleCallback)
-		initSolverWorker();  // Worker init (background thread — no UI block)
 		preloadScrambleCompleteSoundWeb();
 	}, []);
 
