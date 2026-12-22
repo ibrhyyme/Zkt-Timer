@@ -79,7 +79,7 @@ export async function cameraTimerHandler(req: Request, res: Response) {
 		return;
 	}
 
-	const file = resolveCameraTimerFile(cameraTimerDir(), (req.params as any)[0]);
+	const file = resolveCameraTimerFile(cameraTimerDir(), ((req.params as any).file || []).join('/'));
 	if (!file) {
 		res.status(404).end();
 		return;

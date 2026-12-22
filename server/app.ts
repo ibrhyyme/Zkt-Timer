@@ -422,6 +422,16 @@ global.siteUrl = process.env.BASE_URI;
 	});
 	app.use(path, yoga as unknown as express.RequestHandler);
 
+	// Express 5 turns a rejected async handler into a 500 instead of an unhandled rejection,
+	// and its own handler only prints to the console, which production does not keep. Last on
+	// purpose: it has to sit behind every route, /graphql included.
+	app.use((err: any, req: express.Request, _res: express.Response, next: express.NextFunction) => {
+		if (!(err?.status < 500)) {
+			logger.error('http_error', { method: req.method, path: req.path, error: err });
+		}
+		next(err);
+	});
+
 	// Setup code
 	initLLStates();
 	initMjmlTemplates();
@@ -549,7 +559,7 @@ app.get('/api/geocode', geocodeHandler);
 // Kamera Timer brain (worker + MediaPipe + model): private, mounted from data/camera-timer,
 // admins only for now. See the handler.
 import { cameraTimerHandler } from './api/camera_timer';
-app.get('/api/camera-timer/*', cameraTimerHandler);
+app.get('/api/camera-timer/{*file}', cameraTimerHandler);
 
 // Two different things, deliberately separate:
 //   version — the human-readable product version announced to users (CalVer

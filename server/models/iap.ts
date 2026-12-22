@@ -116,7 +116,7 @@ export async function applyIapPurchase(
 	if (pushKind === 'initial') {
 		try {
 			const notification = new MembershipGrantedNotification(
-				{user: targetUser as unknown as UserAccount, triggeringUser: undefined, sendEmail: false},
+				{user: targetUser as unknown as UserAccount, triggeringUser: targetUser as unknown as UserAccount, sendEmail: false},
 				'pro',
 				newExpiry
 			);

@@ -84,7 +84,7 @@ describe('cameraTimerHandler', () => {
 		for (const me of [null, {id: 'u1', admin: false}]) {
 			getMe.mockResolvedValueOnce(me);
 			const res = mockRes();
-			await cameraTimerHandler({params: {0: 'brain-abc123.js'}} as any, res);
+			await cameraTimerHandler({params: {file: ['brain-abc123.js']}} as any, res);
 			await res.finished;
 			expect(res.statusCode).toBe(403);
 			expect(res.sendFile).not.toHaveBeenCalled();
@@ -94,7 +94,7 @@ describe('cameraTimerHandler', () => {
 	it('treats a failing session lookup as signed out', async () => {
 		getMe.mockRejectedValueOnce(new Error('db down'));
 		const res = mockRes();
-		await cameraTimerHandler({params: {0: 'manifest.json'}} as any, res);
+		await cameraTimerHandler({params: {file: ['manifest.json']}} as any, res);
 		await res.finished;
 		expect(res.statusCode).toBe(403);
 	});
@@ -102,7 +102,7 @@ describe('cameraTimerHandler', () => {
 	it('serves an admin the file with its type and a private cache header', async () => {
 		getMe.mockResolvedValueOnce({id: 'a1', admin: true});
 		const res = mockRes();
-		await cameraTimerHandler({params: {0: 'mp-0.10.35/wasm/vision_wasm_internal.wasm'}} as any, res);
+		await cameraTimerHandler({params: {file: ['mp-0.10.35', 'wasm', 'vision_wasm_internal.wasm']}} as any, res);
 		await res.finished;
 		expect(res.sendFile).toHaveBeenCalledTimes(1);
 		expect(res.headers['Content-Type']).toBe('application/wasm');
@@ -113,7 +113,7 @@ describe('cameraTimerHandler', () => {
 		for (const p of ['brain-missing.js', '../package.json', '.env']) {
 			getMe.mockResolvedValueOnce({id: 'a1', admin: true});
 			const res = mockRes();
-			await cameraTimerHandler({params: {0: p}} as any, res);
+			await cameraTimerHandler({params: {file: p.split('/')}} as any, res);
 			await res.finished;
 			expect(res.statusCode).toBe(404);
 			expect(res.sendFile).not.toHaveBeenCalled();
