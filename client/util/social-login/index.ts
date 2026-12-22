@@ -10,6 +10,7 @@ import {NativeSocialCredential, SocialProvider, socialStartPath} from '../../../
 // Flows:
 //   web               the server redirect flow (socialStartPath), no plugin
 //   iOS               plugin for both providers (GoogleSignIn SDK, AuthenticationServices)
+//   iOS 2.0.53 Google external browser, see IOS_WITHOUT_GOOGLE_SCHEME
 //   Android Google    plugin (Credential Manager)
 //   Android Apple     external browser to the server redirect flow, back through a
 //                     zkttimer:// deep link. The plugin's Android Apple modes either
@@ -49,6 +50,20 @@ function googleIosClientId(): string {
 	return process.env.GOOGLE_IOS_CLIENT_ID || '';
 }
 
+// This store build has no Google URL scheme, and GoogleSignIn answers that by crashing the app.
+const IOS_WITHOUT_GOOGLE_SCHEME = '2.0.53';
+
+// Null until the shell answers; the browser flow is used until then, it works on every build.
+let iosAppVersion: string | null = null;
+if (Capacitor.getPlatform() === 'ios') {
+	import('@capacitor/app')
+		.then(({App}) => App.getInfo())
+		.then((info) => {
+			iosAppVersion = info.version;
+		})
+		.catch(() => {});
+}
+
 function isNativeConfigured(): boolean {
 	if (Capacitor.getPlatform() === 'ios') {
 		return !!googleIosClientId() && !!googleWebClientId();
@@ -70,6 +85,9 @@ export function isSocialLoginAvailable(_provider: SocialProvider): boolean {
 export function getSocialLoginFlow(provider: SocialProvider): SocialLoginFlow {
 	if (!isNative()) return 'web-redirect';
 	if (provider === 'apple' && Capacitor.getPlatform() === 'android') return 'native-browser';
+	if (provider === 'google' && Capacitor.getPlatform() === 'ios') {
+		return iosAppVersion && iosAppVersion !== IOS_WITHOUT_GOOGLE_SCHEME ? 'native-plugin' : 'native-browser';
+	}
 	return 'native-plugin';
 }
 
