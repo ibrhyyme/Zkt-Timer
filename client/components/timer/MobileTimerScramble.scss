@@ -47,11 +47,18 @@
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
-        gap: 0.3rem 0.5rem;
+        gap: 0.3rem 0.7rem;
         line-height: 1.6;
         // Keyed by the scramble string in MobileTimerScramble.tsx, so this only
         // remounts (and fades in) on a real scramble replacement, never per move.
         animation: mobileScrambleTextFadeIn $motion-instant ease-in;
+    }
+
+    // The gap above carries all the space between moves. The turn's own right margin also
+    // counts at the end of each wrapped row, which the fit (useFitTextToBox) does not see: a
+    // row that just fitted on paper wrapped on screen and the last row stayed cut off.
+    &__smart-scramble .zt-timer-scramble__turn {
+        margin-right: 0;
     }
 
     // The current move is scaled up, and this box clips (`overflow: hidden` above)

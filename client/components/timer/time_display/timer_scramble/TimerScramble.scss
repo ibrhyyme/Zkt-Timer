@@ -319,7 +319,11 @@ transform $scrambleTurnDuration $scrambleTurnEasing;
 		line-height: inherit;
 		font-family: inherit;
 		font-size: inherit;
-		transition: all 0.1s ease-in-out;
+		// Paint properties only, never `all`: the font size is fitted per scramble, and
+		// animating it kept the moves too big for 0.1s, so a new scramble was painted on
+		// 3-4 rows with the last one cut off before it settled on 2.
+		transition: color 0.1s ease-in-out, -webkit-text-fill-color 0.1s ease-in-out,
+			transform 0.1s ease-in-out;
 		text-shadow: 0 1px 7px rgba(black, 0.2);
 		margin-right: 0.8rem;
 
