@@ -1,5 +1,5 @@
 import {Readable} from 'stream';
-import Jimp from 'jimp';
+import {Jimp, JimpMime} from 'jimp';
 import {getImageBufferFromFileStream} from '../image';
 
 /**
@@ -26,8 +26,8 @@ function buildExifApp1(orientation: number): Buffer {
 
 async function landscapeJpegWithOrientation(orientation: number): Promise<Buffer> {
 	// 200 wide x 100 tall. Orientation 6 means a viewer must render it 100x200.
-	const image = new Jimp(200, 100, 0xff0000ff);
-	const jpeg = await image.getBufferAsync(Jimp.MIME_JPEG);
+	const image = new Jimp({width: 200, height: 100, color: 0xff0000ff});
+	const jpeg = await image.getBuffer(JimpMime.jpeg);
 	return Buffer.concat([jpeg.slice(0, 2), buildExifApp1(orientation), jpeg.slice(2)]);
 }
 
@@ -65,8 +65,8 @@ describe('getImageBufferFromFileStream EXIF handling', () => {
 	});
 
 	it('leaves an image without orientation metadata alone', async () => {
-		const image = new Jimp(200, 100, 0x00ff00ff);
-		const input = await image.getBufferAsync(Jimp.MIME_JPEG);
+		const image = new Jimp({width: 200, height: 100, color: 0x00ff00ff});
+		const input = await image.getBuffer(JimpMime.jpeg);
 
 		const output = await getImageBufferFromFileStream('plain.jpg', streamFactory(input), {
 			width: 256,

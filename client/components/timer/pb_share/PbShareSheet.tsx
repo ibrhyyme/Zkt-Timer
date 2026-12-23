@@ -138,7 +138,7 @@ export default function PbShareSheet({ sources }: Props) {
 		};
 		const phases: PbCardData['phases'] = showPhases
 			? facts.phases.map((p) => ({
-					label: phaseLabel(p.key).toLocaleUpperCase(lang),
+					label: phaseLabel(p.key).toUpperCase(), // English in every language: Turkish casing writes EOLİNE
 					value: p.skipped ? t('pb_share.card_skip') : getTimeString(p.time, 2),
 					weight: p.time,
 					details: showPhaseDetails

@@ -1,4 +1,4 @@
-import Jimp from 'jimp';
+import {Jimp, JimpMime} from 'jimp';
 import {BufferListStream} from 'bl';
 import {Readable} from 'stream';
 
@@ -130,13 +130,6 @@ export async function getImageBufferFromFileStream(
 		}
 	}
 
-	let mimeType: string = Jimp.MIME_PNG;
-	if (detected === 'gif') {
-		mimeType = Jimp.MIME_GIF;
-	} else if (detected === 'jpeg') {
-		mimeType = Jimp.MIME_JPEG;
-	}
-
 	const img = await Jimp.read(bufferStream);
 
 	// Jimp already rotates the pixels to match the EXIF orientation while reading, but
@@ -147,10 +140,9 @@ export async function getImageBufferFromFileStream(
 	(img as any)._exif = null;
 	delete (img.bitmap as any).exifBuffer;
 
-	return await img
-		.scaleToFit(options.width, options.height)
-		.quality(options.quality || 80)
-		.getBufferAsync(mimeType);
+	img.scaleToFit({w: options.width, h: options.height});
+	if (detected === 'jpeg') return img.getBuffer(JimpMime.jpeg, {quality: options.quality || 80});
+	return img.getBuffer(detected === 'gif' ? JimpMime.gif : JimpMime.png);
 }
 
 // Video magic byte detection. Extension spoofing protection like images.

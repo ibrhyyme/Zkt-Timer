@@ -49,7 +49,7 @@ RUN rm -rf build && \
 
 # Gereksiz typescript kaynaklarını temizle ve build edilenleri yerine taşı
 # DİKKAT: 'dist' klasörünü silmiyoruz, Nginx için gerekli!
-RUN cp -r ./server/resources/mjml_templates ./build/server/resources/mjml_templates && \
+RUN cp -r ./server/resources/email_templates ./build/server/resources/email_templates && \
     cp ./server/resources/not_found.html ./build/server/resources/not_found.html
 
 # --- Stage 2: Runtime (Final Image) ---

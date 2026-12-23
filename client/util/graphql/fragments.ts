@@ -27,6 +27,7 @@ export const MICRO_SOLVE_FRAGMENT = gql`
 		started_at
 		ended_at
 		phase_splits
+		notes
 		# The step breakdown as one short string, not the rows (~190 bytes against ~2 KB a
 		# smart solve): the rows of a large history passed the iPhone web view's memory limit.
 		# Readers go through solveStepRows (client/db/solves/stats/step_rows.ts); the card

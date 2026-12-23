@@ -5,6 +5,7 @@ import './LinkedAccounts.scss';
 import block from '../../../styles/bem';
 import IntegrationService from './integration_service/IntegrationService';
 import SettingsCard from '../common/settings_card/SettingsCard';
+import Loading from '../../common/loading/Loading';
 import SocialAccountCard from './social_account/SocialAccountCard';
 import {MySocialIdentitiesDocument} from '../../../@types/generated/graphql';
 import {SOCIAL_ERROR_PARAM, SOCIAL_LINKED_PARAM, SocialProvider} from '../../../../shared/social_auth';
@@ -23,7 +24,10 @@ const SOCIAL_ORDER: SocialProvider[] = ['apple', 'google'];
 
 export default function LinkedAccounts() {
 	const {t} = useTranslation();
-	const {data, refetch} = useQuery(MySocialIdentitiesDocument, {fetchPolicy: 'network-only'});
+	// Cached like the ZKT and WCA cards: asking the server first drew Google as not linked and
+	// added Apple a moment later on every visit.
+	const {data, loading, refetch} = useQuery(MySocialIdentitiesDocument, {fetchPolicy: 'cache-and-network'});
+	const unknown = loading && !data;
 	const identities = data?.mySocialIdentities ?? [];
 
 	// The web link flow comes back here with ?social_linked=<provider> or
@@ -46,24 +50,29 @@ export default function LinkedAccounts() {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	// Hidden rather than unmounted on the first visit, so the ZKT and WCA cards load meanwhile
+	// and all four appear together.
 	return (
-		<div className={b()}>
-			{/* ZKT first: it is the federation that runs the competitions these
-			    accounts are for, and the identity ZKT Timer matches them on. */}
-			<SettingsCard>
-				<IntegrationService integrationType="zkt" />
-			</SettingsCard>
-			<SettingsCard>
-				<IntegrationService integrationType="wca" />
-			</SettingsCard>
-			{SOCIAL_ORDER.map((provider) => (
-				<SocialAccountCard
-					key={provider}
-					provider={provider}
-					identity={identities.find((i) => i?.provider === provider) ?? null}
-					onChanged={() => refetch()}
-				/>
-			))}
-		</div>
+		<>
+			{unknown && <Loading />}
+			<div className={b()} style={unknown ? {display: 'none'} : undefined}>
+				{/* ZKT first: it is the federation that runs the competitions these
+				    accounts are for, and the identity ZKT Timer matches them on. */}
+				<SettingsCard>
+					<IntegrationService integrationType="zkt" />
+				</SettingsCard>
+				<SettingsCard>
+					<IntegrationService integrationType="wca" />
+				</SettingsCard>
+				{SOCIAL_ORDER.map((provider) => (
+					<SocialAccountCard
+						key={provider}
+						provider={provider}
+						identity={identities.find((i) => i?.provider === provider) ?? null}
+						onChanged={() => refetch()}
+					/>
+				))}
+			</div>
+		</>
 	);
 }

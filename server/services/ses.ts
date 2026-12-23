@@ -2,7 +2,6 @@ import { Resend } from 'resend';
 import path from 'path'
 import fs from 'fs';
 import Handlebars from 'handlebars';
-import mjml2html from 'mjml';
 import { createEmailLog } from '../models/email_log';
 import { UserAccount } from '../schemas/UserAccount.schema';
 import { logger } from './logger';
@@ -19,19 +18,14 @@ type EmailTemplateVars = {
 	[key: string]: any
 }
 
+// The HTML is compiled from resources/mjml_templates by scripts/build-email-templates.js and
+// committed, so the server does not carry the MJML compiler.
 export function initMjmlTemplates(): void {
-	const directoryPath = path.join(__dirname, '/../resources/mjml_templates');
+	const directoryPath = path.join(__dirname, '/../resources/email_templates');
 
 	fs.readdirSync(directoryPath).forEach((file: string) => {
-		const body = fs.readFileSync(directoryPath + '/' + file);
-		const fileName = file.replace('.mjml', '');
-
-		// Pass an empty `fonts` map to disable MJML's default font registry.
-		// Otherwise MJML auto-injects a <link> to fonts.googleapis.com whenever a
-		// registered font (e.g. Roboto) appears in any font-family stack, which
-		// deliverability checks flag as an off-domain asset. Email clients fall
-		// back to the system fonts in the stack anyway, so visuals are unchanged.
-		mjmlTemplates[fileName] = mjml2html(String(body), { fonts: {} }).html;
+		if (!file.endsWith('.html')) return;
+		mjmlTemplates[file.replace('.html', '')] = fs.readFileSync(directoryPath + '/' + file, 'utf8');
 	});
 }
 

@@ -37,6 +37,9 @@ export const SYNC_SOLVE_SCALARS = {
 	started_at: true,
 	ended_at: true,
 	phase_splits: true,
+	// Notes come only from imports, and an import reads its solves back through the sync: missing
+	// here, the exported backup and the "Add notes" list lost them.
+	notes: true,
 } as const;
 
 /**

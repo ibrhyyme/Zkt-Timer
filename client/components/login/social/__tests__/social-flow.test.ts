@@ -14,10 +14,14 @@ describe('socialLoginVisible', () => {
 		expect(socialLoginVisible(true, false, true)).toBe(true);
 	});
 
-	it('shows only to admins while the switch is off or not yet in the config', () => {
+	it('shows only to admins while the switch is off', () => {
 		expect(socialLoginVisible(false, false, true)).toBe(false);
-		expect(socialLoginVisible(null, false, true)).toBe(false);
 		expect(socialLoginVisible(false, true, true)).toBe(true);
+	});
+
+	it('shows from the first frame, before the config has arrived', () => {
+		expect(socialLoginVisible(undefined, false, true)).toBe(true);
+		expect(socialLoginVisible(null, false, true)).toBe(true);
 	});
 
 	it('never shows where the provider cannot run (old native build)', () => {

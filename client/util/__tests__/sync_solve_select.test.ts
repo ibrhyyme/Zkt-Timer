@@ -45,4 +45,9 @@ describe('sync fragment vs server select', () => {
 		expect(scalarFields()).toContain('phase_splits');
 		expect(SYNC_SOLVE_SCALARS.phase_splits).toBe(true);
 	});
+
+	it('carries imported notes, so an export does not lose them', () => {
+		expect(scalarFields()).toContain('notes');
+		expect(SYNC_SOLVE_SCALARS.notes).toBe(true);
+	});
 });

@@ -1,9 +1,9 @@
 // The link notice is how an owner learns that someone else added Google/Apple to their
 // account. It must reach them in their language, escape their name and never break the link.
 
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import mjml2html from 'mjml';
 
 const setting = {findUnique: jest.fn()};
 jest.mock('../../database', () => ({getPrisma: () => ({setting})}));
@@ -60,10 +60,19 @@ describe('sendSocialLinkedEmail', () => {
 		expect(sendEmailWithTemplate).not.toHaveBeenCalled();
 	});
 
-	it('ships a template that compiles cleanly', () => {
-		const source = fs.readFileSync(path.join(__dirname, '../../resources/mjml_templates/social_linked.mjml'), 'utf8');
-		const {errors, html} = mjml2html(source, {fonts: {}, validationLevel: 'strict'} as any);
-		expect(errors).toEqual([]);
+	it('ships a compiled template', () => {
+		const html = fs.readFileSync(path.join(__dirname, '../../resources/email_templates/social_linked.html'), 'utf8');
 		expect(html).toContain('{{support_link}}');
+	});
+
+	// Fails: run node scripts/build-email-templates.js and commit the HTML.
+	it('has every mail template compiled from its current source', () => {
+		const resources = path.join(__dirname, '../../resources');
+		const hashes = {};
+		for (const file of fs.readdirSync(path.join(resources, 'mjml_templates'))) {
+			const source = fs.readFileSync(path.join(resources, 'mjml_templates', file), 'utf8').replace(/\r\n/g, '\n');
+			hashes[file.replace('.mjml', '')] = crypto.createHash('sha256').update(source).digest('hex');
+		}
+		expect(JSON.parse(fs.readFileSync(path.join(resources, 'email_templates/sources.json'), 'utf8'))).toEqual(hashes);
 	});
 });

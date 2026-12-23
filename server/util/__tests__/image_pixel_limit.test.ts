@@ -1,5 +1,5 @@
 import {Readable} from 'stream';
-import Jimp from 'jimp';
+import {Jimp, JimpMime} from 'jimp';
 import {getImageBufferFromFileStream, readImagePixelCount, MAX_IMAGE_PIXELS} from '../image';
 
 function streamFactory(buffer: Buffer) {
@@ -54,9 +54,9 @@ describe('readImagePixelCount', () => {
 	});
 
 	it('matches what Jimp itself writes', async () => {
-		for (const mime of [Jimp.MIME_PNG, Jimp.MIME_JPEG, Jimp.MIME_GIF]) {
-			const buf = await new Jimp(123, 45, 0x112233ff).getBufferAsync(mime);
-			const type = mime === Jimp.MIME_PNG ? 'png' : mime === Jimp.MIME_JPEG ? 'jpeg' : 'gif';
+		for (const mime of [JimpMime.png, JimpMime.jpeg, JimpMime.gif] as const) {
+			const buf = await new Jimp({width: 123, height: 45, color: 0x112233ff}).getBuffer(mime);
+			const type = mime === JimpMime.png ? 'png' : mime === JimpMime.jpeg ? 'jpeg' : 'gif';
 			expect(readImagePixelCount(buf, type)).toBe(123 * 45);
 		}
 	});
@@ -94,7 +94,7 @@ describe('getImageBufferFromFileStream pixel limit', () => {
 	// passed 5 s on the 2-core CI runner with 4 workers (2026-11-22 deploy). 320x240 still
 	// gets resized down to 256; the timeout covers a loaded runner.
 	it('still accepts a normal image right under the limit check', async () => {
-		const input = await new Jimp(320, 240, 0x00ff00ff).getBufferAsync(Jimp.MIME_PNG);
+		const input = await new Jimp({width: 320, height: 240, color: 0x00ff00ff}).getBuffer(JimpMime.png);
 		const out = await getImageBufferFromFileStream('ok.png', streamFactory(input), opts);
 		const result = await Jimp.read(out);
 		expect(result.bitmap.width).toBe(256);

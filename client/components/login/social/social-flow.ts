@@ -54,13 +54,17 @@ export function isSocialProvider(value: string | null | undefined): value is Soc
 	return !!value && (SOCIAL_PROVIDERS as string[]).includes(value);
 }
 
-/** The buttons show while the switch is on (admins always), and only where the provider can run. */
+/**
+ * The buttons show unless the switch is off (admins always), and only where the provider can run.
+ * An unknown switch counts as on: the app has no config on its first frame, and the buttons used
+ * to drop in a moment later. The server refuses the sign-in itself while the switch is off.
+ */
 export function socialLoginVisible(
 	enabled: boolean | null | undefined,
 	isAdmin: boolean,
 	available: boolean
 ): boolean {
-	return available && (enabled === true || isAdmin);
+	return available && (enabled !== false || isAdmin);
 }
 
 /** Web only: the server route that starts the provider's redirect flow. `redirect` is a same-origin path. */

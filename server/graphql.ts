@@ -1,7 +1,6 @@
 import {
 	DateResolver,
 	TimeResolver,
-	DateTimeResolver,
 	DurationResolver,
 	UtcOffsetResolver,
 	LocalDateResolver,
@@ -47,6 +46,7 @@ import {
 	ByteResolver,
 	VoidResolver,
 } from 'graphql-scalars';
+import {GraphQLISODateTime} from 'type-graphql';
 
 export const baseScalars = `
 	scalar Date
@@ -111,7 +111,9 @@ export const baseResolvers = {
 
 	Date: DateResolver,
 	Time: TimeResolver,
-	DateTime: DateTimeResolver,
+	// type-graphql's scalar, the one every Date field is declared with. graphql-scalars' DateTime
+	// is stricter (it refuses a plain day such as "2026-12-23").
+	DateTime: GraphQLISODateTime,
 	Duration: DurationResolver,
 	UtcOffset: UtcOffsetResolver,
 	LocalDate: LocalDateResolver,
