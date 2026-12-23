@@ -1522,6 +1522,9 @@
     "online_battle_enable_confirm": "Az Online csata mindenki számára elérhetővé válik: a Ranglista megjelenik a menüben, és az oldal indexelhető lesz. Folytatod?",
     "social_login_enabled": "Google és Apple bejelentkezés",
     "social_login_enabled_desc": "Apple és Google gombok a bejelentkezési és regisztrációs oldalon, valamint összekapcsolás a Kapcsolt fiókokban. Ha ki van kapcsolva, csak adminok látják. Az appban csak a beépülő modult tartalmazó új verziókban jelennek meg.",
+    "solve_video_enabled": "Kirakásvideó",
+    "solve_video_enabled_desc": "A videó, amit a telefon okoskockás kirakás közben rögzít. Ha ki van kapcsolva, a kameragombot csak adminok látják.",
+    "solve_video_stats_summary": "Megosztva: {{shared}} · Galériába mentve: {{saved}}",
     "panel_hint": "A módosítások 60 másodpercen belül mindenkihez eljutnak. A kikapcsolt oldalak elérhetők maradnak az adminoknak.",
     "loading": "Betöltés...",
     "load_error": "Nem sikerült betölteni a beállításokat: {{message}}",
@@ -4304,6 +4307,29 @@
     "qytoys": "QYtoys",
     "place_hands_on_qytoys": "Az indításhoz helyezd a kezed a QYtoys időmérőre"
   },
+  "solve_reel": {
+    "turn_on": "Kirakásvideó felvétele",
+    "turn_off": "Kirakásvideó leállítása",
+    "flip": "Kameraváltás",
+    "preparing": "Videó készül",
+    "ready": "Kész a kirakásvideód",
+    "failed": "Nem sikerült elkészíteni a videót",
+    "share": "Megosztás",
+    "discard": "Elvetés",
+    "update_for_sound": "Frissítsd az appot, hogy legyen hang a videóidban",
+    "save": "Mentés",
+    "saved": "Mentve",
+    "save_failed": "Nem sikerült menteni a videót",
+    "pro_phases": "Pro-val a fázisok is látszanak a videón",
+    "prev_pb": "Előző PB {{time}}",
+    "discarded": "Videó elvetve",
+    "undo": "Visszavonás",
+    "settings": "Kamera beállításai",
+    "when": "Mikor készüljön videó?",
+    "when_asked": "Csak ha kérem",
+    "when_every": "Minden kirakás után",
+    "make": "Videó készítése"
+  },
   "smart_cube": {
     "puzzle_mismatch": "A csatlakoztatott okoskocka {{cube}}, ez a munkamenet viszont {{session}}. Válts kockatípust, vagy csatlakoztass egy {{session}} okoskockát.",
     "puzzle_2x2_unsupported_here": "2x2 okoskocka itt nem használható. Ez a rész csak 3x3 kockával működik.",
@@ -5051,6 +5077,7 @@
     "title": "Adatvédelmi tájékoztató",
     "app_identity": "Alkalmazás: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Fejlesztő: İbrahim Yıldız.",
     "last_update": "Utolsó frissítés: 2026. december 17.",
+    "last_update_solve_video": "Utolsó frissítés: 2026. december 21.",
     "intro_1": "A ZKT Timer (\"Platform\", \"Mi\") kiemelt figyelmet fordít felhasználói (\"Felhasználó\", \"Te\") személyes adatainak biztonságára és védelmére. Jelen tájékoztató a török személyes adatok védelméről szóló 6698. számú törvénynek (\"KVKK\") és a kapcsolódó jogszabályoknak megfelelően készült, hogy tájékoztasson a személyes adataid kezeléséről, tárolásáról és továbbításáról.",
     "intro_2": "Ez a tájékoztató információs jellegű. Személyes adataidat az alábbiakban meghatározott jogalapokon kezeljük; amennyiben kifejezett hozzájárulásodra van szükség, azt külön és kifejezetten kérjük.",
     "section_1_title": "1. Adatkezelő",
@@ -5079,6 +5106,7 @@
     "section_3_item_7": "<strong>Vásárlási adatok:</strong> Pro előfizetési állapot és tranzakcióazonosítók. A kártyaadataid soha nem jutnak el hozzánk; a fizetéseket az aStore kezeli, amelyen keresztül vásárolsz.",
     "section_3_item_8": "<strong>Kommunikációs és közösségi tartalom:</strong> Üzenetek, szobacsevegések, jelentések, támogatási kérések, valamint az ezekhez csatolt fényképek és videók.",
     "section_3_item_9": "<strong>Eszközengedélyek:</strong> Bluetooth (okoskocka és időmérő csatlakoztatása; Android 11-en és régebbi rendszereken a Bluetooth-kereséshez helymeghatározási engedély is szükséges, de a tartózkodási helyedet nem gyűjtjük), mikrofon (a StackMat időmérő jelét kizárólag az eszközöd dekódolja, és nem kerül rögzítésre; ha videót csatolsz egy támogatási kéréshez, annak a hangja is elküldésre kerül), kamera (fénykép vagy videó csatolásához támogatási kéréshez) és naptár (a kiválasztott versenyek naptáradhoz adásához; a meglévő eseményeidet nem olvassuk), melyeket az adott funkció használatakor kérünk. Az értesítési engedélyt bejelentkezés után kérjük; ezt elutasíthatod, vagy az eszköz beállításaiban kikapcsolhatod.",
+    "section_3_item_9_solve_video": "<strong>Eszközengedélyek:</strong> Bluetooth (okoskocka és időmérő csatlakoztatása; Android 11-en és régebbi rendszereken a Bluetooth-kereséshez helymeghatározási engedély is szükséges, de a tartózkodási helyedet nem gyűjtjük), mikrofon (a StackMat időmérő jelét kizárólag az eszközöd dekódolja, és nem kerül rögzítésre; a kirakásvideó hanggal együtt készül; ha videót csatolsz egy támogatási kéréshez, annak a hangja is elküldésre kerül), kamera (kirakásvideó felvételéhez, valamint fénykép vagy videó csatolásához támogatási kéréshez), fotókönyvtár (csak iOS-en: kizárólag hozzáadási engedély, hogy a kirakásvideót a galériádba menthesd; a meglévő fotóidat nem olvassuk) és naptár (a kiválasztott versenyek naptáradhoz adásához; a meglévő eseményeidet nem olvassuk), melyeket az adott funkció használatakor kérünk. A kirakásvideó az eszközödön készül, és nem küldjük el a szervereinkre; csak akkor hagyja el az eszközödet, ha megosztod. Az értesítési engedélyt bejelentkezés után kérjük; ezt elutasíthatod, vagy az eszköz beállításaiban kikapcsolhatod.",
     "section_3_item_10": "<strong>Hibajelentések:</strong> Ha a webhelyen vagy az appban hiba lép fel, technikai jelentés készül (a hibaüzenet, a hiba helye a kódban, a böngésző és az operációs rendszer típusa, a megnyitott oldal, az app verziója, a hiba előtti utolsó lépések (megnyitott oldalak, melyik gombot vagy linket nyomták meg, sikertelen kérések és megszakadt kapcsolat) és bejelentkezés esetén a fiókod), amelyet a saját szerverünkre küldünk. Kizárólag a hibák felderítésére, javítására és a támogatási kéréseidhez rendelésére használjuk; harmadik félnek nem adjuk át, és a hiba 90 napos inaktivitása után töröljük. A lépések nem tartalmazzák, amit beírsz, sem az üzeneteid tartalmát.",
     "section_4_title": "4. A személyes adatok gyűjtésének módja és jogalapja",
     "section_4_text": "Személyes adataidat automatikusan, elektronikus úton gyűjtjük weboldalunkon, mobilalkalmazásainkon vagy e-mailen keresztül. Ezeket az adatokat a KVKK 5/2. cikkében meghatározott alábbi jogalapok szerint kezeljük:",
@@ -5424,6 +5452,10 @@
         "title": "Óra-időmérő",
         "desc": "Az Apple Watch méri az időt: indul, ha felemeled a kezed, és megáll, ha visszateszed az asztalra. Külön időmérő és képernyőérintés nélkül."
       },
+      "solve_reel": {
+        "title": "Fázisok a kirakásvideódban",
+        "desc": "Pro-val a kirakásvideód menet közben mutatja a Cross, F2L, OLL és PLL fázist, élő TPS-sel. Az utolsó képkockán fázissáv, fordításszám és TPS jelenik meg."
+      },
       "room_climate": {
         "title": "Klíma-távirányító a szobákban",
         "desc": "Nyerj meg egy fordulót, és tiéd a távirányító: te döntöd el, milyen idő legyen a szobában."
@@ -5467,6 +5499,9 @@
       "watch_lift": "Az időmérő elindul, amint felemeled a kezed",
       "watch_stop": "Megáll, amint visszateszed a kezed az asztalra",
       "watch_alone": "Az óra a telefonod nélkül is pontosan mér",
+      "reel_phases": "Kirakás közben kiemelve látszik az aktuális fázis",
+      "reel_tps": "Élő TPS, fordításszám az utolsó képkockán",
+      "reel_signature": "A videó aláírása ZKT TIMER PRO",
       "climate_remote": "A forduló győztes Pro játékosa kapja a távirányítót",
       "climate_effects": "Hó, jég, hőség és lángok",
       "climate_readable": "Az idők és keverések mindig jól olvashatók maradnak"

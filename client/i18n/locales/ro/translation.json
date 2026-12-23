@@ -1543,6 +1543,9 @@
     "online_battle_enable_confirm": "Bătălia online devine accesibilă tuturor: clasamentul apare în meniu, iar pagina poate fi indexată. Continui?",
     "social_login_enabled": "Autentificare cu Google și Apple",
     "social_login_enabled_desc": "Butoane Apple și Google pe ecranul de autentificare și înregistrare, plus opțiunea de conectare în Conturi conectate. Când opțiunea este oprită, doar administratorii le văd. În aplicație apar doar pe versiunile noi care includ modulul.",
+    "solve_video_enabled": "Video-ul rezolvării",
+    "solve_video_enabled_desc": "Video-ul pe care telefonul îl înregistrează în timpul unei rezolvări cu smart cube. Când e oprit, doar administratorii văd butonul camerei.",
+    "solve_video_stats_summary": "Distribuite: {{shared}} · Salvate în galerie: {{saved}}",
     "panel_hint": "Modificările ajung la toată lumea în cel mult 60 de secunde. Paginile oprite rămân accesibile pentru administratori.",
     "loading": "Se încarcă...",
     "load_error": "Setările nu au putut fi încărcate: {{message}}",
@@ -4340,6 +4343,29 @@
     "qytoys": "QYtoys",
     "place_hands_on_qytoys": "Pune mâinile pe timerul QYtoys pentru a începe"
   },
+  "solve_reel": {
+    "turn_on": "Filmează rezolvarea",
+    "turn_off": "Oprește video-ul rezolvării",
+    "flip": "Schimbă camera",
+    "preparing": "Se pregătește video-ul",
+    "ready": "Video-ul rezolvării e gata",
+    "failed": "Video-ul nu a putut fi creat",
+    "share": "Distribuie",
+    "discard": "Renunță",
+    "update_for_sound": "Actualizează aplicația ca video-urile să aibă sunet",
+    "save": "Salvează",
+    "saved": "Salvat",
+    "save_failed": "Video-ul nu a putut fi salvat",
+    "pro_phases": "Cu Pro, apar și etapele în video",
+    "prev_pb": "PB anterior {{time}}",
+    "discarded": "Ai renunțat la video",
+    "undo": "Anulează",
+    "settings": "Setările camerei",
+    "when": "Când să fie creat videoul?",
+    "when_asked": "Doar când cer eu",
+    "when_every": "După fiecare rezolvare",
+    "make": "Creează video"
+  },
   "smart_cube": {
     "puzzle_mismatch": "Cubul conectat este un {{cube}}, iar sesiunea este {{session}}. Schimbă tipul de puzzle sau conectează un smart cube de tip {{session}}.",
     "puzzle_2x2_unsupported_here": "Un smart cube 2x2 nu poate fi folosit aici. Această secțiune a aplicației funcționează doar cu 3x3.",
@@ -5087,6 +5113,7 @@
     "title": "Politica de confidențialitate și protecția datelor",
     "app_identity": "Aplicație: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Dezvoltator: İbrahim Yıldız.",
     "last_update": "Ultima actualizare: 17 decembrie 2026",
+    "last_update_solve_video": "Ultima actualizare: 21 decembrie 2026",
     "intro_1": "La ZKT Timer („Platforma”, „Noi”), punem mare preț pe securitatea și confidențialitatea datelor personale ale utilizatorilor noștri („Utilizatorul”, „Tu”). Această notificare a fost întocmită conform Legii turce nr. 6698 privind protecția datelor cu caracter personal („KVKK”) și legislației conexe, pentru a te informa cu privire la prelucrarea, stocarea și transferul datelor tale personale.",
     "intro_2": "Această notificare are rol informativ. Datele tale personale sunt prelucrate pe temeiurile legale menționate mai jos; acolo unde este necesar acordul tău explicit, acesta este cerut separat și clar.",
     "section_1_title": "1. Operatorul de date",
@@ -5115,6 +5142,7 @@
     "section_3_item_7": "<strong>Date despre achiziții:</strong> Starea abonamentului Pro și ID-urile tranzacțiilor. Datele cardului tău nu ajung niciodată la noi; plățile sunt procesate de magazinul de aplicații prin care faci achiziția.",
     "section_3_item_8": "<strong>Comunicare și conținut comunitar:</strong> Mesaje, discuții din camere, raportări, solicitări de asistență și fotografiile sau clipurile video atașate acestora.",
     "section_3_item_9": "<strong>Permisiuni pe dispozitiv:</strong> Bluetooth (conectarea cuburilor smart și a timerelor; pe Android 11 și versiuni anterioare, scanarea Bluetooth necesită și permisiunea de localizare, însă locația ta nu este colectată), microfon (semnalul timerului Stackmat este decodat doar pe dispozitiv și nu este înregistrat; dacă atașezi un clip video la o cerere de asistență, este trimis și sunetul acestuia), cameră foto (pentru a atașa o poză sau un video la o cerere de asistență) și calendar (pentru a adăuga competițiile alese în calendarul tău; evenimentele tale existente nu sunt citite) sunt solicitate atunci când folosești funcția respectivă. Permisiunea pentru notificări este solicitată după ce te conectezi; o poți refuza sau dezactiva oricând din setările dispozitivului.",
+    "section_3_item_9_solve_video": "<strong>Permisiuni pe dispozitiv:</strong> Bluetooth (conectarea cuburilor smart și a timerelor; pe Android 11 și versiuni anterioare, scanarea Bluetooth necesită și permisiunea de localizare, însă locația ta nu este colectată), microfon (semnalul timerului Stackmat este decodat doar pe dispozitiv și nu este înregistrat; video-ul rezolvării se înregistrează cu sunet; dacă atașezi un clip video la o cerere de asistență, este trimis și sunetul acestuia), cameră foto (pentru a filma video-ul rezolvării și pentru a atașa o poză sau un video la o cerere de asistență), biblioteca foto (doar pe iOS: permisiune doar de adăugare, pentru a salva video-ul rezolvării în galeria ta; fotografiile tale existente nu sunt citite) și calendar (pentru a adăuga competițiile alese în calendarul tău; evenimentele tale existente nu sunt citite) sunt solicitate atunci când folosești funcția respectivă. Video-ul rezolvării este creat pe dispozitivul tău și nu este trimis pe serverele noastre; părăsește dispozitivul doar dacă îl distribui tu. Permisiunea pentru notificări este solicitată după ce te conectezi; o poți refuza sau dezactiva oricând din setările dispozitivului.",
     "section_3_item_10": "<strong>Rapoarte de eroare:</strong> Când apare o eroare pe site sau în aplicație, un raport tehnic (mesajul de eroare și locul din cod unde a apărut, navigatorul și sistemul de operare, pagina deschisă, versiunea aplicației, ultimii pași dinaintea erorii (paginile deschise, ce buton sau link a fost apăsat, cererile eșuate și întreruperile de conexiune) și, dacă ești conectat, contul tău) este trimis către propriul nostru server. Este folosit doar pentru a găsi și remedia erorile și pentru a le corela cu solicitările tale de asistență, nu este partajat cu terți și este șters dacă eroarea nu a mai apărut timp de 90 de zile. Pașii nu conțin ce scrii și nici conținutul mesajelor tale.",
     "section_4_title": "4. Metoda și temeiul legal pentru colectarea datelor cu caracter personal",
     "section_4_text": "Datele tale cu caracter personal sunt colectate automat prin mijloace electronice prin intermediul site-ului nostru, al aplicațiilor mobile sau prin e-mail. Aceste date sunt prelucrate pe baza următoarelor temeiuri legale prevăzute la Articolul 5/2 din KVKK:",
@@ -5460,6 +5488,10 @@
         "title": "Watch Timer",
         "desc": "Apple Watch-ul tău cronometrează: pornește când ridici mâna și se oprește când o pui înapoi pe masă. Fără timer separat, fără să atingi ecranul."
       },
+      "solve_reel": {
+        "title": "Etapele în video-ul rezolvării",
+        "desc": "Cu Pro, video-ul rezolvării arată Cross, F2L, OLL și PLL pe parcurs, cu TPS live. Ultimul cadru adaugă o bară a etapelor, numărul de mișcări și TPS-ul."
+      },
       "room_climate": {
         "title": "Telecomanda AC în camere",
         "desc": "Câștigă runda și telecomanda e a ta. Tu decizi vremea din cameră."
@@ -5503,6 +5535,9 @@
       "watch_lift": "Timpul pornește în momentul în care ridici mâna",
       "watch_stop": "Se oprește când pui mâna înapoi pe masă",
       "watch_alone": "Ceasul cronometrează chiar și fără telefon în apropiere",
+      "reel_phases": "Etapa curentă se aprinde cât rezolvi",
+      "reel_tps": "TPS live, numărul de mișcări în ultimul cadru",
+      "reel_signature": "Video-ul e semnat ZKT TIMER PRO",
       "climate_remote": "Utilizatorul Pro care câștigă runda ia telecomanda",
       "climate_effects": "Zăpadă, gheață, caniculă și flăcări",
       "climate_readable": "Timpii și amestecările rămân mereu ușor de citit"

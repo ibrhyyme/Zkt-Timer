@@ -7,6 +7,7 @@ import { resolveTimerBackground } from '../../../../shared/timer_background';
 import { isPresetBackgroundId } from '../timer_background/presets/preset_shaders';
 import { isLightRgb, readThemePalette } from '../timer_background/presets/theme_colors';
 import {
+	PbCardBackground,
 	PbCardFont,
 	PbCardStyle,
 	resolveCardBackground,
@@ -15,6 +16,26 @@ import {
 } from '../../../lib/pb_share/card_style';
 import { loadCardFonts, loadCardImage, loadVideoFrame, renderPresetForCard } from '../../../lib/pb_share/card_assets';
 import { hexToRgbTriplet } from './ColorRow';
+
+/**
+ * A look's colours, the theme's where it sets none, and the logo that reads on its text colour.
+ * Shared by the share card and the solve video, which draws the same card around its footage.
+ */
+export function resolveCardColors(style: PbCardStyle, background: PbCardBackground) {
+	const palette = readThemePalette();
+	const themeBg = rgbToHex(palette.bg);
+	const themeText = rgbToHex(palette.txt);
+	const themeAccent = rgbToHex(palette.pri);
+	const bgColor = style.bgColor || themeBg;
+	// A colour picked for the ground with no text colour: the text takes whichever of ink or
+	// white reads on it, since the theme's text colour was chosen for the theme's ground.
+	const autoText = background === 'photo' ? '#ffffff' : style.bgColor ? (isLightRgb(hexToRgbTriplet(style.bgColor)) ? '#111111' : '#ffffff') : themeText;
+	const textColor = style.textColor || autoText;
+	const accentColor = style.accentColor || themeAccent;
+	// The logo the site shows on a ground of that lightness: the bright one under light text.
+	const logoPath = isLightRgb(hexToRgbTriplet(textColor)) ? '/public/images/zkt-logo.png?v=2' : '/public/images/zkt-logo-white.png?v=2';
+	return {themeBg, themeAccent, autoText, bgColor, textColor, accentColor, logoPath};
+}
 
 /**
  * What a share card is drawn with for a look: the ground (theme colour, ready-made scene or the
@@ -79,19 +100,8 @@ export function useCardLook(style: PbCardStyle) {
 		};
 	}, [font]);
 
-	const palette = readThemePalette();
-	const themeBg = rgbToHex(palette.bg);
-	const themeText = rgbToHex(palette.txt);
-	const themeAccent = rgbToHex(palette.pri);
-	const bgColor = style.bgColor || themeBg;
-	// A colour picked for the ground with no text colour: the text takes whichever of ink or
-	// white reads on it, since the theme's text colour was chosen for the theme's ground.
-	const autoText = background === 'photo' ? '#ffffff' : style.bgColor ? (isLightRgb(hexToRgbTriplet(style.bgColor)) ? '#111111' : '#ffffff') : themeText;
-	const textColor = style.textColor || autoText;
-	const accentColor = style.accentColor || themeAccent;
+	const {themeBg, themeAccent, autoText, bgColor, textColor, accentColor, logoPath} = resolveCardColors(style, background);
 
-	// The logo the site shows on a ground of that lightness: the bright one under light text.
-	const logoPath = isLightRgb(hexToRgbTriplet(textColor)) ? '/public/images/zkt-logo.png?v=2' : '/public/images/zkt-logo-white.png?v=2';
 	const [logo, setLogo] = useState<{ path: string; image: CanvasImageSource | null }>({ path: '', image: null });
 	useEffect(() => {
 		let cancelled = false;

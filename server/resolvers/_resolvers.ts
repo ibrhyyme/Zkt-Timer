@@ -48,6 +48,7 @@ export * from './RecordWatch.resolver';
 export * from './Activity.resolver';
 export * from './Messaging.resolver';
 export * from './Welcome.resolver';
+export * from './SolveVideo.resolver';
 export * from './SmartCubeTelemetry.resolver';
 export * from './MagnetTelemetry.resolver';
 export * from './ClientCrash.resolver';

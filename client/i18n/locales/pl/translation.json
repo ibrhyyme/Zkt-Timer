@@ -1564,6 +1564,9 @@
     "online_battle_enable_confirm": "Bitwa online zostanie otwarta dla wszystkich: ranking pojawi się w menu, a strona będzie indeksowana. Kontynuować?",
     "social_login_enabled": "Logowanie przez Google i Apple",
     "social_login_enabled_desc": "Przyciski Apple i Google na ekranie logowania i rejestracji oraz opcja w Połączonych kontach. Gdy wyłączone, widzą je tylko administratorzy. W aplikacji pojawią się wyłącznie w nowych wersjach z dodaną wtyczką.",
+    "solve_video_enabled": "Wideo z ułożenia",
+    "solve_video_enabled_desc": "Wideo, które telefon nagrywa podczas ułożenia smart cube'em. Gdy wyłączone, przycisk kamery widzą tylko administratorzy.",
+    "solve_video_stats_summary": "Udostępnione: {{shared}} · Zapisane w galerii: {{saved}}",
     "panel_hint": "Zmiany zaczną obowiązywać u wszystkich w ciągu 60 sekund. Wyłączone strony pozostają dostępne dla administratorów.",
     "loading": "Ładowanie...",
     "load_error": "Nie udało się załadować ustawień: {{message}}",
@@ -4376,6 +4379,29 @@
     "qytoys": "QYtoys",
     "place_hands_on_qytoys": "Połóż dłonie na timerze QYtoys, aby wystartować"
   },
+  "solve_reel": {
+    "turn_on": "Nagrywaj wideo z ułożenia",
+    "turn_off": "Zatrzymaj wideo z ułożenia",
+    "flip": "Przełącz kamerę",
+    "preparing": "Przygotowuję wideo",
+    "ready": "Wideo z ułożenia gotowe",
+    "failed": "Nie udało się utworzyć wideo",
+    "share": "Udostępnij",
+    "discard": "Odrzuć",
+    "update_for_sound": "Zaktualizuj aplikację, aby wideo miało dźwięk",
+    "save": "Zapisz",
+    "saved": "Zapisano",
+    "save_failed": "Nie udało się zapisać wideo",
+    "pro_phases": "Z Pro etapy też są w wideo",
+    "prev_pb": "Poprzedni PB {{time}}",
+    "discarded": "Wideo odrzucone",
+    "undo": "Cofnij",
+    "settings": "Ustawienia kamery",
+    "when": "Kiedy tworzyć wideo?",
+    "when_asked": "Tylko na życzenie",
+    "when_every": "Po każdym ułożeniu",
+    "make": "Utwórz wideo"
+  },
   "smart_cube": {
     "puzzle_mismatch": "Podłączony smart cube to {{cube}}, a ta sesja to {{session}}. Zmień typ kostki lub podłącz smart cube {{session}}.",
     "puzzle_2x2_unsupported_here": "Smart cube 2x2 nie jest tu obsługiwany. Ta część aplikacji działa tylko z 3x3.",
@@ -5123,6 +5149,7 @@
     "title": "Polityka prywatności i ochrona danych osobowych",
     "app_identity": "Aplikacja: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Twórca: İbrahim Yıldız.",
     "last_update": "Ostatnia aktualizacja: 17 grudnia 2026",
+    "last_update_solve_video": "Ostatnia aktualizacja: 21 grudnia 2026",
     "intro_1": "W ZKT Timer („Platforma”, „My”) przywiązujemy ogromną wagę do bezpieczeństwa i prywatności danych osobowych naszych użytkowników („Użytkownik”, „Ty”). Niniejsza informacja została przygotowana zgodnie z turecką ustawą o ochronie danych osobowych nr 6698 („KVKK”) oraz powiązanymi przepisami, aby poinformować Cię o przetwarzaniu, przechowywaniu i przekazywaniu Twoich danych osobowych.",
     "intro_2": "Niniejsza informacja ma charakter wyłącznie informacyjny. Twoje dane osobowe są przetwarzane na podstawach prawnych określonych poniżej; w przypadkach, gdy wymagana jest wyraźna zgoda, prosimy o nią osobno i jednoznacznie.",
     "section_1_title": "1. Administrator danych",
@@ -5151,6 +5178,7 @@
     "section_3_item_7": "<strong>Dane zakupowe:</strong> status subskrypcji Pro i identyfikatory transakcji. Dane Twojej karty nigdy do nas nie trafiają; płatności są przetwarzane przez sklep z aplikacjami, w którym dokonujesz zakupu.",
     "section_3_item_8": "<strong>Treści komunikacji i społeczności:</strong> wiadomości, czaty w pokojach, zgłoszenia naruszeń, prośby o wsparcie oraz załączane do nich zdjęcia i filmy.",
     "section_3_item_9": "<strong>Uprawnienia urządzenia:</strong> Bluetooth (łączenie ze smart cube i timerem; na Androidzie 11 i starszych skanowanie Bluetooth wymaga także uprawnienia do lokalizacji, ale Twoja lokalizacja nie jest zbierana), mikrofon (sygnał timera Stackmat jest dekodowany wyłącznie na Twoim urządzeniu i nie jest nagrywany; jeśli załączysz film do prośby o wsparcie, przesyłany jest także jego dźwięk), aparat (do załączania zdjęć lub filmów do prośby o wsparcie) oraz kalendarz (do dodawania wybranych zawodów do kalendarza; Twoje istniejące wydarzenia nie są odczytywane) są wymagane tylko podczas korzystania z danej funkcji. Uprawnienie do powiadomień jest wymagane po zalogowaniu; możesz je odrzucić lub wyłączyć w ustawieniach urządzenia.",
+    "section_3_item_9_solve_video": "<strong>Uprawnienia urządzenia:</strong> Bluetooth (łączenie ze smart cube i timerem; na Androidzie 11 i starszych skanowanie Bluetooth wymaga także uprawnienia do lokalizacji, ale Twoja lokalizacja nie jest zbierana), mikrofon (sygnał timera Stackmat jest dekodowany wyłącznie na Twoim urządzeniu i nie jest nagrywany; wideo z ułożenia jest nagrywane z dźwiękiem; jeśli załączysz film do prośby o wsparcie, przesyłany jest także jego dźwięk), aparat (do nagrywania wideo z ułożenia oraz załączania zdjęć lub filmów do prośby o wsparcie), biblioteka zdjęć (tylko iOS: dostęp wyłącznie do dodawania, aby zapisać wideo z ułożenia w galerii; Twoje istniejące zdjęcia nie są odczytywane) oraz kalendarz (do dodawania wybranych zawodów do kalendarza; Twoje istniejące wydarzenia nie są odczytywane) są wymagane tylko podczas korzystania z danej funkcji. Wideo z ułożenia powstaje na Twoim urządzeniu i nie jest wysyłane na nasze serwery; opuszcza urządzenie tylko wtedy, gdy sam je udostępnisz. Uprawnienie do powiadomień jest wymagane po zalogowaniu; możesz je odrzucić lub wyłączyć w ustawieniach urządzenia.",
     "section_3_item_10": "<strong>Raporty o błędach:</strong> Gdy na stronie lub w aplikacji wystąpi błąd, na nasz własny serwer wysyłany jest raport techniczny (treść błędu, miejsce jego wystąpienia w kodzie, przeglądarka, system operacyjny, otwarta strona, wersja aplikacji, ostatnie kroki przed błędem (otwarte strony, który przycisk lub link został naciśnięty, nieudane żądania i utraty połączenia) oraz, jeśli jesteś zalogowany, Twoje konto). Jest on wykorzystywany wyłącznie do wykrywania i naprawiania błędów oraz powiązania ich z Twoimi zgłoszeniami do pomocy technicznej, nie jest udostępniany podmiotom trzecim i zostaje usunięty, jeśli błąd nie wystąpi przez 90 dni. Kroki nie zawierają tego, co wpisujesz, ani treści Twoich wiadomości.",
     "section_4_title": "4. Sposób i podstawa prawna zbierania danych osobowych",
     "section_4_text": "Twoje dane osobowe są zbierane automatycznie drogą elektroniczną za pośrednictwem naszej strony internetowej, aplikacji mobilnych lub poczty e-mail. Dane te są przetwarzane na następujących podstawach prawnych określonych w art. 5 ust. 2 KVKK:",
@@ -5496,6 +5524,10 @@
         "title": "Watch Timer",
         "desc": "Apple Watch mierzy czas: startuje po uniesieniu dłoni i zatrzymuje się po odłożeniu jej na stół. Bez zewnętrznego timera i dotykania ekranu."
       },
+      "solve_reel": {
+        "title": "Etapy w wideo z ułożenia",
+        "desc": "Z Pro wideo z ułożenia pokazuje Cross, F2L, OLL i PLL na bieżąco, razem z TPS na żywo. Ostatnia klatka dodaje pasek etapów, liczbę ruchów i TPS."
+      },
       "room_climate": {
         "title": "Pilot do klimatyzacji w pokojach",
         "desc": "Wygraj rundę i przejmij pilota. Ty decydujesz o pogodzie w pokoju."
@@ -5539,6 +5571,9 @@
       "watch_lift": "Czas rusza w momencie uniesienia dłoni",
       "watch_stop": "Zatrzymuje się, gdy odłożysz dłoń na stół",
       "watch_alone": "Zegarek mierzy czas nawet bez telefonu w pobliżu",
+      "reel_phases": "Bieżący etap podświetla się w trakcie układania",
+      "reel_tps": "TPS na żywo, liczba ruchów w ostatniej klatce",
+      "reel_signature": "Wideo ma podpis ZKT TIMER PRO",
       "climate_remote": "Użytkownik Pro po wygranej rundzie przejmuje pilota",
       "climate_effects": "Śnieg, lód, upał i płomienie",
       "climate_readable": "Czasy i scramble zawsze pozostają czytelne"

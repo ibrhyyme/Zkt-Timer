@@ -103,6 +103,10 @@ export class SiteConfig {
 	@Field({nullable: true})
 	social_login_enabled?: boolean;
 
+	/** Solve video, off by default. Nullable: an older cached config lacks it. */
+	@Field({nullable: true})
+	solve_video_enabled?: boolean;
+
 	@Field(() => [FeatureOverrideEntry])
 	featureOverrides: FeatureOverrideEntry[];
 
@@ -468,6 +472,9 @@ export class UpdateSiteConfigInput {
 
 	@Field({nullable: true})
 	social_login_enabled?: boolean;
+
+	@Field({nullable: true})
+	solve_video_enabled?: boolean;
 
 	@Field(() => [FeatureOverrideEntryInput], {nullable: true})
 	featureOverrides?: FeatureOverrideEntryInput[];

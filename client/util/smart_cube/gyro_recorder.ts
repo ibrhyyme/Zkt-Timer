@@ -92,6 +92,11 @@ function clockOffset(turns: ParsedTurn[]): number {
 	return diffs[diffs.length >> 1];
 }
 
+/** The readings taken from `fromMs` to `toMs` (Date.now() on arrival); the solve video's cube follows them. */
+export function gyroSamplesBetween(fromMs: number, toMs: number): GyroSample[] {
+	return samples.filter((s) => s.t >= fromMs && s.t <= toMs);
+}
+
 export interface GyroSaveFields {
 	smart_rotations: string | null;
 	smart_gyro: string | null;

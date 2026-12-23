@@ -189,6 +189,7 @@ query siteConfig {
 		method_steps_version
 		welcome_message_enabled
 		social_login_enabled
+		solve_video_enabled
 		featureOverrides {
 			feature
 			mode
@@ -945,6 +946,13 @@ query zktPersonBests($zktId: String!) {
 		event_id
 		single
 		average
+	}
+}
+
+query adminSolveVideoCounts {
+	adminSolveVideoCounts {
+		shared
+		saved
 	}
 }
 

@@ -357,6 +357,7 @@ type Query {
   dmPresence(userIds: [String]): [String]
   messageReports(page: Int, status: ReportStatus): MessageReportList
   adminWelcomeStats: WelcomeStats
+  adminSolveVideoCounts: SolveVideoCounts
   smartCubeTelemetryRows(newestFirst: Boolean, eventType: String, username: String, offset: Int, cubeType: String, limit: Int): [SmartCubeTelemetryRow]
   smartCubeTelemetrySummary(days: Int): [SmartCubeTelemetrySummary]
   magnetTelemetryRows(newestFirst: Boolean, deviceModel: String, eventType: String, username: String, offset: Int, limit: Int): [MagnetTelemetryRow]
@@ -556,6 +557,7 @@ type Mutation {
   updateSocialPreference(input: UpdateSocialPreferenceInput): SocialPreference
   resolveMessageReport(note: String, action: ReportStatus, reportId: String): Boolean
   answerWelcomeSurvey(source: String, messageId: String): Message
+  countSolveVideo(action: String): Boolean
   recordSmartCubeTelemetry(events: [SmartCubeTelemetryInput]): SmartCubeTelemetryResult
   recordMagnetTelemetry(events: [MagnetTelemetryInput]): MagnetTelemetryResult
   adminDeleteClientCrashGroup(id: String): Boolean
@@ -1487,6 +1489,7 @@ type SiteConfig {
   method_steps_version: Int
   welcome_message_enabled: Boolean
   social_login_enabled: Boolean
+  solve_video_enabled: Boolean
   featureOverrides: [FeatureOverrideEntry]
   updated_at: DateTime
 }
@@ -3658,6 +3661,7 @@ input UpdateSiteConfigInput {
   online_battle_enabled: Boolean
   welcome_message_enabled: Boolean
   social_login_enabled: Boolean
+  solve_video_enabled: Boolean
   featureOverrides: [FeatureOverrideEntryInput!]
 }
 
@@ -3962,6 +3966,11 @@ type LandingStats {
   supported_language_count: Int
   cuber_count: Int
   solve_count: Int
+}
+
+type SolveVideoCounts {
+  shared: Int
+  saved: Int
 }
 
 type PaginatedAdminAuditEntries {

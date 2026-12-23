@@ -1522,6 +1522,9 @@
     "online_battle_enable_confirm": "Online-Battle wird für alle freigeschaltet: Das Leaderboard erscheint im Menü und die Seite wird indexierbar. Fortfahren?",
     "social_login_enabled": "Google- und Apple-Login",
     "social_login_enabled_desc": "Apple- und Google-Buttons beim Login und bei der Registrierung sowie Verknüpfung unter Verknüpfte Konten. Wenn aus, sehen das nur Admins. In der App nur auf neuen Builds mit dem Plugin sichtbar.",
+    "solve_video_enabled": "Solve-Video",
+    "solve_video_enabled_desc": "Das Video, das das Handy bei einem Smart-Cube-Solve aufnimmt. Wenn aus, sehen nur Admins den Kamera-Button.",
+    "solve_video_stats_summary": "Geteilt: {{shared}} · In Galerie gespeichert: {{saved}}",
     "panel_hint": "Änderungen erreichen alle innerhalb von 60 Sekunden. Deaktivierte Seiten bleiben für Admins sichtbar.",
     "loading": "Wird geladen...",
     "load_error": "Einstellungen konnten nicht geladen werden: {{message}}",
@@ -4304,6 +4307,29 @@
     "qytoys": "QYtoys",
     "place_hands_on_qytoys": "Lege beide Hände auf den QYtoys-Timer zum Starten"
   },
+  "solve_reel": {
+    "turn_on": "Solve-Video aufnehmen",
+    "turn_off": "Solve-Video beenden",
+    "flip": "Kamera wechseln",
+    "preparing": "Video wird erstellt",
+    "ready": "Dein Solve-Video ist fertig",
+    "failed": "Das Video konnte nicht erstellt werden",
+    "share": "Teilen",
+    "discard": "Verwerfen",
+    "update_for_sound": "Aktualisiere die App, damit deine Videos Ton haben",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "save_failed": "Video konnte nicht gespeichert werden",
+    "pro_phases": "Mit Pro auch die Phasen im Video",
+    "prev_pb": "Vorheriger PB {{time}}",
+    "discarded": "Video verworfen",
+    "undo": "Rückgängig",
+    "settings": "Kameraeinstellungen",
+    "when": "Wann soll das Video erstellt werden?",
+    "when_asked": "Nur auf Wunsch",
+    "when_every": "Nach jedem Solve",
+    "make": "Video erstellen"
+  },
   "smart_cube": {
     "puzzle_mismatch": "Der verbundene Smart Cube ist ein {{cube}}, diese Session aber für {{session}}. Wechsle das Puzzle oder verbinde einen {{session}}-Smart-Cube.",
     "puzzle_2x2_unsupported_here": "Ein 2x2 Smart Cube wird hier nicht unterstützt. Dieser Bereich der App funktioniert nur mit einem 3x3.",
@@ -5051,6 +5077,7 @@
     "title": "Datenschutzerklärung und Informationspflicht",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Entwickler: İbrahim Yıldız.",
     "last_update": "Zuletzt aktualisiert: 17. Dezember 2026",
+    "last_update_solve_video": "Zuletzt aktualisiert: 21. Dezember 2026",
     "intro_1": "Bei ZKT Timer (\"Plattform\", \"Wir\") legen wir großen Wert auf die Sicherheit und den Schutz der personenbezogenen Daten unserer Nutzer (\"Nutzer\", \"Du\"). Dieser Hinweis wurde gemäß dem türkischen Datenschutzgesetz Nr. 6698 (\"KVKK\") und den zugehörigen Rechtsvorschriften erstellt, um über die Verarbeitung, Speicherung und Übermittlung deiner personenbezogenen Daten zu informieren.",
     "intro_2": "Dieser Hinweis dient zur Information. Deine personenbezogenen Daten werden auf den unten genannten Rechtsgrundlagen verarbeitet; wo deine ausdrückliche Einwilligung erforderlich ist, wird diese gesondert und ausdrücklich eingeholt.",
     "section_1_title": "1. Verantwortlicher",
@@ -5079,6 +5106,7 @@
     "section_3_item_7": "<strong>Kaufdaten:</strong> Pro-Abonnementstatus und Transaktions-IDs. Deine Kartendaten erreichen uns nie; Zahlungen werden über den jeweiligen App Store abgewickelt.",
     "section_3_item_8": "<strong>Kommunikations- und Community-Inhalte:</strong> Nachrichten, Raum-Chats, Meldungen, Support-Anfragen sowie die von dir angehängten Fotos und Videos.",
     "section_3_item_9": "<strong>Geräteberechtigungen:</strong> Bluetooth (Verbindung zu Smart Cube und Timer; unter Android 11 und älter erfordert der Bluetooth-Scan zusätzlich die Standortberechtigung, dein Standort wird jedoch nicht erfasst), Mikrofon (das Signal des StackMat-Timers wird nur lokal auf deinem Gerät decodiert und nicht aufgezeichnet; wenn du ein Video an eine Support-Anfrage anhängst, wird auch der Ton übertragen), Kamera (zum Anhängen von Fotos oder Videos an eine Support-Anfrage) und Kalender (zum Eintragen ausgewählter Wettbewerbe in deinen Kalender; bestehende Termine werden nicht gelesen) werden bei Nutzung der jeweiligen Funktion angefordert. Die Benachrichtigungsberechtigung wird nach der Anmeldung angefragt; du kannst sie ablehnen oder in den Geräteeinstellungen deaktivieren.",
+    "section_3_item_9_solve_video": "<strong>Geräteberechtigungen:</strong> Bluetooth (Verbindung zu Smart Cube und Timer; unter Android 11 und älter erfordert der Bluetooth-Scan zusätzlich die Standortberechtigung, dein Standort wird jedoch nicht erfasst), Mikrofon (das Signal des StackMat-Timers wird nur lokal auf deinem Gerät decodiert und nicht aufgezeichnet; Solve-Videos werden mit Ton aufgenommen; wenn du ein Video an eine Support-Anfrage anhängst, wird auch der Ton übertragen), Kamera (zum Aufnehmen von Solve-Videos und zum Anhängen von Fotos oder Videos an eine Support-Anfrage), Fotomediathek (nur iOS: reines Hinzufügen, um ein Solve-Video in deiner Mediathek zu speichern; vorhandene Fotos werden nicht gelesen) und Kalender (zum Eintragen ausgewählter Wettbewerbe in deinen Kalender; bestehende Termine werden nicht gelesen) werden bei Nutzung der jeweiligen Funktion angefordert. Solve-Videos entstehen auf deinem Gerät und werden nicht an unsere Server gesendet; sie verlassen dein Gerät nur, wenn du sie teilst. Die Benachrichtigungsberechtigung wird nach der Anmeldung angefragt; du kannst sie ablehnen oder in den Geräteeinstellungen deaktivieren.",
     "section_3_item_10": "<strong>Fehlerberichte:</strong> Wenn auf der Website oder in der App ein Fehler auftritt, wird ein technischer Bericht (die Fehlermeldung und die Codestelle, Browser und Betriebssystem, die geöffnete Seite, die App-Version, die letzten Schritte vor dem Fehler (geöffnete Seiten, welcher Button oder Link gedrückt wurde, fehlgeschlagene Anfragen und Verbindungsabbrüche) und, falls du angemeldet bist, dein Account) an unseren eigenen Server gesendet. Er wird ausschließlich zur Fehlersuche und -behebung sowie zum Abgleich mit deinen Supportanfragen verwendet, nicht an Dritte weitergegeben und gelöscht, sobald der Fehler 90 Tage lang nicht mehr aufgetreten ist. Die Schritte enthalten weder deine Eingaben noch den Inhalt deiner Nachrichten.",
     "section_4_title": "4. Methode und Rechtsgrundlage der Datenerhebung",
     "section_4_text": "Deine personenbezogenen Daten werden automatisch auf elektronischem Weg über unsere Website, mobile Apps oder per E-Mail erhoben. Diese Daten werden auf Grundlage der folgenden Rechtsgrundlagen gemäß KVKK Artikel 5/2 verarbeitet:",
@@ -5424,6 +5452,10 @@
         "title": "Watch-Timer",
         "desc": "Deine Apple Watch misst die Zeit: Sie startet beim Heben der Hand und stoppt, wenn du sie wieder ablegst. Kein extra Timer, kein Touchscreen nötig."
       },
+      "solve_reel": {
+        "title": "Phasen in deinem Solve-Video",
+        "desc": "Mit Pro zeigt dein Solve-Video Cross, F2L, OLL und PLL im Verlauf, dazu Live-TPS. Das letzte Bild zeigt eine Phasenleiste, die Zugzahl und TPS."
+      },
       "room_climate": {
         "title": "Klima-Fernbedienung in Räumen",
         "desc": "Gewinne die Runde und sichere dir die Fernbedienung. Du bestimmst das Wetter im Raum."
@@ -5467,6 +5499,9 @@
       "watch_lift": "Die Zeit startet im Moment, in dem du die Hand hebst",
       "watch_stop": "Stoppt, wenn du die Hand wieder auf den Tisch legst",
       "watch_alone": "Die Watch misst die Zeit auch ohne Smartphone in der Nähe",
+      "reel_phases": "Die aktuelle Phase leuchtet beim Lösen auf",
+      "reel_tps": "Live-TPS, Zugzahl im letzten Bild",
+      "reel_signature": "Das Video trägt die Signatur ZKT TIMER PRO",
       "climate_remote": "Der Pro-Gewinner der Runde erhält die Fernbedienung",
       "climate_effects": "Schnee, Eis, Hitzeflimmern und Flammen",
       "climate_readable": "Zeiten und Scrambles bleiben immer lesbar"

@@ -1522,6 +1522,9 @@
     "online_battle_enable_confirm": "Online Battle opens to everyone: the Leaderboard appears in the menu and the page becomes indexable. Continue?",
     "social_login_enabled": "Google and Apple sign-in",
     "social_login_enabled_desc": "Apple and Google buttons on the login and signup screen, and linking in Linked Accounts. While off, only admins see them. In the app they show only on new builds that ship the plugin.",
+    "solve_video_enabled": "Solve video",
+    "solve_video_enabled_desc": "The video the phone records during a smart cube solve. While off, only admins see the camera button.",
+    "solve_video_stats_summary": "Shared: {{shared}} · Saved to gallery: {{saved}}",
     "panel_hint": "Changes reach everyone within 60 seconds. Pages you switch off stay open for admins.",
     "loading": "Loading...",
     "load_error": "Could not load settings: {{message}}",
@@ -4304,6 +4307,29 @@
     "qytoys": "QYtoys",
     "place_hands_on_qytoys": "Place your hands on the QYtoys timer to start"
   },
+  "solve_reel": {
+    "turn_on": "Record solve video",
+    "turn_off": "Stop solve video",
+    "flip": "Switch camera",
+    "preparing": "Preparing video",
+    "ready": "Solve video ready",
+    "failed": "The video could not be made",
+    "share": "Share",
+    "discard": "Discard",
+    "update_for_sound": "Update the app to get sound in your videos",
+    "save": "Save",
+    "saved": "Saved",
+    "save_failed": "Couldn't save the video",
+    "pro_phases": "With Pro, phases show in the video too",
+    "prev_pb": "Previous PB {{time}}",
+    "discarded": "Video discarded",
+    "undo": "Undo",
+    "settings": "Camera settings",
+    "when": "When should the video be made?",
+    "when_asked": "Only when I ask",
+    "when_every": "After every solve",
+    "make": "Make video"
+  },
   "smart_cube": {
     "puzzle_mismatch": "The connected smart cube is a {{cube}} and this session is {{session}}. Change the cube type or connect a {{session}} smart cube.",
     "puzzle_2x2_unsupported_here": "A 2x2 smart cube can't be used here. This part of the app works with a 3x3 only.",
@@ -5051,6 +5077,7 @@
     "title": "Privacy Policy and Data Protection Notice",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Developer: İbrahim Yıldız.",
     "last_update": "Last updated: December 17, 2026",
+    "last_update_solve_video": "Last updated: December 21, 2026",
     "intro_1": "At ZKT Timer (\"Platform\", \"We\"), we place great importance on the security and privacy of our users' (\"User\", \"You\") personal data. This notice has been prepared in accordance with the Turkish Personal Data Protection Law No. 6698 (\"KVKK\") and related legislation to inform you about the processing, storage, and transfer of your personal data.",
     "intro_2": "This notice is for information. Your personal data is processed on the legal grounds set out below; where your explicit consent is required, it is asked for separately and explicitly.",
     "section_1_title": "1. Data Controller",
@@ -5079,6 +5106,7 @@
     "section_3_item_7": "<strong>Purchase Data:</strong> Pro subscription status and transaction IDs. Your card details never reach us; payments are processed by the app store you purchase through.",
     "section_3_item_8": "<strong>Communication and Community Content:</strong> Messages, room chats, reports, support requests and the photos and videos you attach to them.",
     "section_3_item_9": "<strong>Device Permissions:</strong> Bluetooth (smart cube and timer connection; on Android 11 and below, Bluetooth scanning also requires the location permission, but your location is not collected), microphone (the StackMat timer signal is decoded on your device only and is not recorded; if you attach a video to a support request, its sound is sent too), camera (to attach a photo or video to a support request) and calendar (to add competitions you choose to your calendar; your existing events are not read) are requested when you use the feature concerned. The notification permission is requested after you sign in; you can decline it or turn it off in your device settings.",
+    "section_3_item_9_solve_video": "<strong>Device Permissions:</strong> Bluetooth (smart cube and timer connection; on Android 11 and below, Bluetooth scanning also requires the location permission, but your location is not collected), microphone (the StackMat timer signal is decoded on your device only and is not recorded; solve videos are recorded with sound; if you attach a video to a support request, its sound is sent too), camera (to record solve videos and to attach a photo or video to a support request), photo library (iOS only: add-only access to save a solve video to your library; your existing photos are not read) and calendar (to add competitions you choose to your calendar; your existing events are not read) are requested when you use the feature concerned. Solve videos are made on your device and are not sent to our servers; they leave your device only if you share them. The notification permission is requested after you sign in; you can decline it or turn it off in your device settings.",
     "section_3_item_10": "<strong>Error Reports:</strong> When an error occurs on the website or in the app, a technical report (the error message and where in the code it happened, browser and operating system, the open page, the app version, the last steps before the error (pages opened, which button or link was pressed, requests that failed and lost connections) and, if you are signed in, your account) is sent to our own server. It is used only to find and fix errors and to match them with your support requests, is not shared with third parties, and is deleted once the error has not been seen for 90 days. The steps do not contain anything you type or the content of your messages.",
     "section_4_title": "4. Method and Legal Basis for Collecting Personal Data",
     "section_4_text": "Your personal data is collected automatically through electronic means via our website, mobile applications, or email. This data is processed based on the following legal grounds stated in KVKK Article 5/2:",
@@ -5424,6 +5452,10 @@
         "title": "Watch Timer",
         "desc": "Your Apple Watch keeps the time: it starts when you lift your hand and stops when you put it back on the table. No timer, no touching the screen."
       },
+      "solve_reel": {
+        "title": "Phases in your solve video",
+        "desc": "With Pro, your solve video shows Cross, F2L, OLL and PLL as you go, with live TPS. The last frame adds a phase bar, the move count and TPS."
+      },
       "room_climate": {
         "title": "AC remote in rooms",
         "desc": "Win the round and the remote is yours. You decide the room's weather."
@@ -5467,6 +5499,9 @@
       "watch_lift": "The time starts the moment you lift your hand",
       "watch_stop": "It stops when you put your hand back on the table",
       "watch_alone": "The watch keeps timing even without your phone nearby",
+      "reel_phases": "The current phase lights up as you solve",
+      "reel_tps": "Live TPS, move count on the last frame",
+      "reel_signature": "The video is signed ZKT TIMER PRO",
       "climate_remote": "The Pro who wins the round takes the remote",
       "climate_effects": "Snow, ice, heat haze and flames",
       "climate_readable": "Times and scrambles always stay readable"

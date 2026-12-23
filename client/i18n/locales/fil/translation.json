@@ -1522,6 +1522,9 @@
     "online_battle_enable_confirm": "Magiging bukas ang Online Battle sa lahat: lalabas ang Leaderboard sa menu at pwedeng ma-index ang page. Magpatuloy?",
     "social_login_enabled": "Google at Apple sign-in",
     "social_login_enabled_desc": "Apple at Google buttons sa login at signup screen, at pag-link sa Linked Accounts. Kapag naka-off, mga admin lang ang makakakita. Sa app, lalabas lang ito sa mga bagong build na may plugin.",
+    "solve_video_enabled": "Solve video",
+    "solve_video_enabled_desc": "Ang video na nire-record ng phone habang nagso-solve gamit ang smart cube. Kapag naka-off, mga admin lang ang makakakita ng camera button.",
+    "solve_video_stats_summary": "Na-share: {{shared}} · Na-save sa gallery: {{saved}}",
     "panel_hint": "Magkakabisa ang mga pagbabago sa lahat sa loob ng 60 segundo. Mananatiling bukas para sa mga admin ang mga page na i-off mo.",
     "loading": "Naglo-load...",
     "load_error": "Hindi ma-load ang settings: {{message}}",
@@ -4304,6 +4307,29 @@
     "qytoys": "QYtoys",
     "place_hands_on_qytoys": "Ilapat ang mga kamay sa QYtoys timer para magsimula"
   },
+  "solve_reel": {
+    "turn_on": "I-record ang solve video",
+    "turn_off": "Itigil ang solve video",
+    "flip": "Palitan ang camera",
+    "preparing": "Inihahanda ang video",
+    "ready": "Handa na ang solve video mo",
+    "failed": "Hindi nagawa ang video",
+    "share": "I-share",
+    "discard": "Itapon",
+    "update_for_sound": "I-update ang app para may sound ang mga video mo",
+    "save": "I-save",
+    "saved": "Na-save",
+    "save_failed": "Hindi na-save ang video",
+    "pro_phases": "Sa Pro, kasama rin sa video ang mga phase",
+    "prev_pb": "Dating PB {{time}}",
+    "discarded": "Itinapon ang video",
+    "undo": "I-undo",
+    "settings": "Settings ng camera",
+    "when": "Kailan gagawin ang video?",
+    "when_asked": "Kapag gusto ko lang",
+    "when_every": "Pagkatapos ng bawat solve",
+    "make": "Gumawa ng video"
+  },
   "smart_cube": {
     "puzzle_mismatch": "Ang nakakonektang smart cube ay {{cube}} at ang session na ito ay {{session}}. Palitan ang cube type o magkonekta ng {{session}} smart cube.",
     "puzzle_2x2_unsupported_here": "Hindi pwede ang 2x2 smart cube dito. Para lang sa 3x3 ang part na 'to.",
@@ -5051,6 +5077,7 @@
     "title": "Patakaran sa Privacy at Paunawa sa Proteksyon ng Data",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Developer: İbrahim Yıldız.",
     "last_update": "Huling na-update: Disyembre 17, 2026",
+    "last_update_solve_video": "Huling na-update: Disyembre 21, 2026",
     "intro_1": "Sa ZKT Timer (\"Platform\", \"Kami\"), pinapahalagahan namin ang seguridad at privacy ng personal na data ng aming mga user (\"User\", \"Ikaw\"). Inihanda ang paunawang ito alinsunod sa Turkish Personal Data Protection Law No. 6698 (\"KVKK\") at mga kaugnay na batas upang ipaalam sa iyo ang tungkol sa pagproseso, pag-imbak, at paglipat ng iyong personal na data.",
     "intro_2": "Ang paunawang ito ay para sa impormasyon lamang. Pinoproseso ang iyong personal na data batay sa mga legal na batayang nakasaad sa ibaba; kung kinakailangan ang iyong tahasang pahintulot, hiwalay at tahasan itong hihingin.",
     "section_1_title": "1. Data Controller",
@@ -5079,6 +5106,7 @@
     "section_3_item_7": "<strong>Purchase Data:</strong> Pro subscription status at mga transaction ID. Hindi kailanman nakakarating sa amin ang card details mo; pinoproseso ang mga bayad ng app store kung saan ka bumili.",
     "section_3_item_8": "<strong>Communication at Community Content:</strong> Mga mensahe, room chat, report, support request, at mga naka-attach na litrato at video.",
     "section_3_item_9": "<strong>Mga Device Permission:</strong> Bluetooth (koneksyon sa smart cube at timer; sa Android 11 pababa, kailangan din ng Bluetooth scanning ang location permission, pero hindi kinokolekta ang lokasyon mo), mikropono (dine-decode lang ang StackMat timer signal sa device mo at hindi ito nire-record; kung mag-attach ka ng video sa support request, kasama ring ipapadala ang tunog nito), camera (para mag-attach ng litrato o video sa support request), at kalendaryo (para magdagdag ng mga napiling competition sa kalendaryo mo; hindi binabasa ang mga dati mong event) kapag ginamit ang kaukulang feature. Hihingin ang notification permission pagkatapos mong mag-sign in; puwede mo itong tanggihan o i-off sa settings ng iyong device.",
+    "section_3_item_9_solve_video": "<strong>Mga Device Permission:</strong> Bluetooth (koneksyon sa smart cube at timer; sa Android 11 pababa, kailangan din ng Bluetooth scanning ang location permission, pero hindi kinokolekta ang lokasyon mo), mikropono (dine-decode lang ang StackMat timer signal sa device mo at hindi ito nire-record; may tunog ang pag-record ng solve video; kung mag-attach ka ng video sa support request, kasama ring ipapadala ang tunog nito), camera (para mag-record ng solve video at mag-attach ng litrato o video sa support request), photo library (sa iOS lang: pahintulot na magdagdag lang, para ma-save ang solve video sa gallery mo; hindi binabasa ang mga dati mong litrato), at kalendaryo (para magdagdag ng mga napiling competition sa kalendaryo mo; hindi binabasa ang mga dati mong event) kapag ginamit ang kaukulang feature. Ginagawa ang solve video sa device mo at hindi ito ipinapadala sa mga server namin; lalabas lang ito sa device mo kung ibabahagi mo. Hihingin ang notification permission pagkatapos mong mag-sign in; puwede mo itong tanggihan o i-off sa settings ng iyong device.",
     "section_3_item_10": "<strong>Mga Error Report:</strong> Kapag may error sa website o sa app, ipinapadala sa sarili naming server ang isang technical report (ang error message at kung saan sa code ito nangyari, browser at operating system, ang bukas na page, app version, mga huling hakbang bago ang error (mga binuksang page, kung aling button o link ang pinindot, mga request na nag-fail at pagkawala ng connection) at, kung naka-sign in ka, ang iyong account). Ginagamit lang ito para maghanap at mag-ayos ng mga error at para itugma ang mga ito sa support requests mo, hindi ibinabahagi sa third parties, at binubura kapag hindi na nakita ang error sa loob ng 90 araw. Wala sa mga hakbang ang tina-type mo o ang laman ng mga message mo.",
     "section_4_title": "4. Paraan at Legal na Batayan ng Pagkolekta ng Personal Data",
     "section_4_text": "Awtomatikong kinokolekta ang iyong personal data sa electronic na paraan sa pamamagitan ng aming website, mga mobile app, o email. Pinoproseso ang data na ito batay sa sumusunod na legal grounds na nakasaad sa KVKK Artikulo 5/2:",
@@ -5424,6 +5452,10 @@
         "title": "Watch Timer",
         "desc": "Ang Apple Watch mo ang magte-timer: magsisimula pagkaangat ng kamay mo at hihinto pagbalik sa mesa. Walang timer, walang hawakan sa screen."
       },
+      "solve_reel": {
+        "title": "Mga phase sa solve video mo",
+        "desc": "Sa Pro, ipinapakita ng solve video mo ang Cross, F2L, OLL at PLL habang nagso-solve ka, kasama ang live TPS. Sa huling frame may phase bar, bilang ng turns at TPS."
+      },
       "room_climate": {
         "title": "AC remote sa rooms",
         "desc": "Manalo sa round at mapupunta sa 'yo ang remote. Ikaw ang masusunod sa panahon ng room."
@@ -5467,6 +5499,9 @@
       "watch_lift": "Magsisimula ang oras sa sandaling iangat ang kamay",
       "watch_stop": "Humihinto ito pagbalik ng kamay mo sa mesa",
       "watch_alone": "Tuloy ang oras sa relo kahit malayo ang phone mo",
+      "reel_phases": "Umiilaw ang kasalukuyang phase habang nagso-solve ka",
+      "reel_tps": "Live TPS, bilang ng turns sa huling frame",
+      "reel_signature": "May pirma ang video na ZKT TIMER PRO",
       "climate_remote": "Hawak ng Pro na nanalo sa round ang remote",
       "climate_effects": "Snow, ice, heat haze, at flames",
       "climate_readable": "Laging malinaw basahin ang mga oras at scramble"

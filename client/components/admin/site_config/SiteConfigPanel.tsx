@@ -4,7 +4,7 @@ import {useQuery} from '@apollo/client';
 import {gqlMutateTyped, gqlQueryTyped} from '../../api';
 import {toastError} from '../../../util/toast';
 import {getDateFromNow} from '../../../util/dates';
-import {UpdateSiteConfigDocument, SiteConfigDocument, AdminWelcomeStatsDocument} from '../../../@types/generated/graphql';
+import {UpdateSiteConfigDocument, SiteConfigDocument, AdminWelcomeStatsDocument, AdminSolveVideoCountsDocument} from '../../../@types/generated/graphql';
 import {setSiteConfigCache, SiteConfigData} from '../../../util/hooks/useSiteConfig';
 import Switch from '../../common/switch/Switch';
 import FeatureAccessControl from './FeatureAccessControl';
@@ -29,6 +29,22 @@ function WelcomeStats() {
 	);
 }
 
+/** Solve videos shared and saved, as plain totals: nothing about who or what. */
+function SolveVideoStats() {
+	const {t} = useTranslation();
+	const {data} = useQuery(AdminSolveVideoCountsDocument, {fetchPolicy: 'no-cache'});
+	const counts = data?.adminSolveVideoCounts;
+	if (!counts) return null;
+
+	return (
+		<div className={b('welcome-stats')}>
+			<div className={b('row-desc')}>
+				{t('site_config.solve_video_stats_summary', {shared: counts.shared, saved: counts.saved})}
+			</div>
+		</div>
+	);
+}
+
 type FeatureKey =
 	| 'maintenance_mode'
 	| 'trainer_enabled'
@@ -45,7 +61,8 @@ type FeatureKey =
 	| 'magnet_telemetry_enabled'
 	| 'online_battle_enabled'
 	| 'welcome_message_enabled'
-	| 'social_login_enabled';
+	| 'social_login_enabled'
+	| 'solve_video_enabled';
 
 /** Pages and features that can be switched off for everyone but admins. Label and
  *  description are `site_config.<key>` and `site_config.<key>_desc`. */
@@ -61,6 +78,7 @@ const PAGE_TOGGLES: FeatureKey[] = [
 	'online_battle_enabled',
 	'pro_enabled',
 	'social_login_enabled',
+	'solve_video_enabled',
 ];
 
 /** Background jobs and field studies: on/off only, no access list. The two backfill
@@ -173,9 +191,12 @@ export default function SiteConfigPanel() {
 						<div key={key} className={b('feature-block')}>
 							{renderRow(key, value)}
 							{/* Not a page, so it has no access list; its answers sit here instead.
-							    Sign-in buttons face visitors with no account, so no access list either. */}
+							    Sign-in buttons face visitors with no account, so no access list either.
+							    The solve video goes from admins straight to everyone: its totals instead. */}
 							{key === 'welcome_message_enabled' ? (
 								<WelcomeStats />
+							) : key === 'solve_video_enabled' ? (
+								<SolveVideoStats />
 							) : key === 'social_login_enabled' ? null : (
 								<FeatureAccessControl
 									feature={key}

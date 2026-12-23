@@ -5,6 +5,7 @@ import {ArrowLeft} from 'phosphor-react';
 import './Legal.scss';
 import block from '../../../styles/bem';
 import {isNative} from '../../../util/platform';
+import {useSiteConfig} from '../../../util/hooks/useSiteConfig';
 import Header from '../../layout/header/Header';
 
 const b = block('landing-legal');
@@ -13,6 +14,8 @@ export default function Privacy() {
 	const {t, i18n} = useTranslation();
 	const history = useHistory();
 	const location = useLocation();
+	// The solve video is described once it is open to everyone (solve_video_enabled).
+	const solveVideo = !!useSiteConfig()?.solve_video_enabled;
 	const isNonTurkish = !i18n.language?.startsWith('tr');
 
 	return (
@@ -27,7 +30,7 @@ export default function Privacy() {
 			{/* App + developer identity — required by Google Play (privacy policy must name the
 			    app or the legal entity from the Play listing). */}
 			<p className={b('identity')}>{t('privacy.app_identity')}</p>
-			<p>{t('privacy.last_update')}</p>
+			<p>{t(solveVideo ? 'privacy.last_update_solve_video' : 'privacy.last_update')}</p>
 			<p dangerouslySetInnerHTML={{__html: t('privacy.intro_1')}} />
 			<p>{t('privacy.intro_2')}</p>
 
@@ -61,7 +64,7 @@ export default function Privacy() {
 				<li dangerouslySetInnerHTML={{__html: t('privacy.section_3_item_6')}} />
 				<li dangerouslySetInnerHTML={{__html: t('privacy.section_3_item_7')}} />
 				<li dangerouslySetInnerHTML={{__html: t('privacy.section_3_item_8')}} />
-				<li dangerouslySetInnerHTML={{__html: t('privacy.section_3_item_9')}} />
+				<li dangerouslySetInnerHTML={{__html: t(solveVideo ? 'privacy.section_3_item_9_solve_video' : 'privacy.section_3_item_9')}} />
 				<li dangerouslySetInnerHTML={{__html: t('privacy.section_3_item_10')}} />
 			</ul>
 

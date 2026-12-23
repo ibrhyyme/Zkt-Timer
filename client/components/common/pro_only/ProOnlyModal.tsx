@@ -37,6 +37,7 @@ const FEATURE_HIGHLIGHTS: Record<string, readonly string[]> = {
 	slam_to_stop: ['slam_drop', 'slam_calibrate', 'slam_stackmat'],
 	magnet_start: ['magnet_lift', 'magnet_drop', 'magnet_setup'],
 	watch_timer: ['watch_lift', 'watch_stop', 'watch_alone'],
+	solve_reel: ['reel_phases', 'reel_tps', 'reel_signature'],
 };
 
 // The Pro page's clips (public/pro/<name>.mp4) for the upsells that have one. The clip

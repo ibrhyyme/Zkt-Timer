@@ -66,16 +66,26 @@ function meanNear(quats: THREE.Quaternion[], ref: THREE.Quaternion): THREE.Quate
  * longer): the reconstruction, frames[i] being how the cube was held with i tokens played.
  */
 export function buildGyroTrack(samples: GyroSample[], t0: number, tokenTimes: number[], frames: Frame[]): GyroTrack | null {
-	if (samples.length < 2 || frames.length === 0) return null;
-
-	const times = samples.map((s) => s.t - t0);
-	const raw = samples.map(toScene);
+	if (frames.length === 0) return null;
 	const frameQuats = frames.map((f) => frameToQuat(f));
 	let k = 0;
-	const lattice = times.map((t) => {
+	return anchorGyroTrack(samples, t0, (t) => {
 		while (k < tokenTimes.length && tokenTimes[k] <= t) k++;
 		return frameQuats[k];
 	});
+}
+
+/**
+ * The anchoring above with the holding given directly: `heldAt(t)` is how the cube was held at
+ * track time t, asked in rising t. The solve video holds one frame throughout (the cross face
+ * down) and anchors the stream to it.
+ */
+export function anchorGyroTrack(samples: GyroSample[], t0: number, heldAt: (t: number) => THREE.Quaternion): GyroTrack | null {
+	if (samples.length < 2) return null;
+
+	const times = samples.map((s) => s.t - t0);
+	const raw = samples.map(toScene);
+	const lattice = times.map(heldAt);
 	// The anchor each reading would give on its own: scene = anchor * reading.
 	const candidates = raw.map((q, i) => lattice[i].clone().multiply(q.clone().invert()));
 

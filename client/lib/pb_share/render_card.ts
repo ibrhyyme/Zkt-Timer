@@ -81,8 +81,9 @@ export interface PbCardLook {
 
 function sourceSize(source: CanvasImageSource): [number, number] {
 	const s = source as any;
-	const w = s.naturalWidth || s.videoWidth || s.width || 0;
-	const h = s.naturalHeight || s.videoHeight || s.height || 0;
+	// displayWidth: a decoded VideoFrame (the solve video's footage).
+	const w = s.naturalWidth || s.videoWidth || s.displayWidth || s.width || 0;
+	const h = s.naturalHeight || s.videoHeight || s.displayHeight || s.height || 0;
 	return [w, h];
 }
 

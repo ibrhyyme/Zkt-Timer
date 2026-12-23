@@ -69,6 +69,20 @@ require('esbuild').build({
 	console.error('Cross solver worker build failed:', err);
 });
 
+// Video composer, loaded only when a solve video is made (keeps mediabunny out of the main bundle)
+require('esbuild').build({
+	entryPoints: ['client/util/solve-reel/compose-entry.ts'],
+	outfile: 'dist/solve-reel.js',
+	bundle: true,
+	logLevel: 'error',
+	minify: !dev,
+	resolveExtensions: ['.ts', '.js'],
+	format: 'iife',
+	watch,
+}).catch((err) => {
+	console.error('Solve reel build failed:', err);
+});
+
 require('esbuild')
 	.build({
 		entryPoints: ['client/components/App.tsx'],

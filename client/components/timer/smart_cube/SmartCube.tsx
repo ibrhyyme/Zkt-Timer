@@ -58,6 +58,14 @@ import SmartCubeView, { SmartCubeViewHandle } from './cube_view/SmartCubeView';
 import { useSmartPuzzleMatch, smartPuzzleLabel } from '../helpers/smart_puzzle';
 import StartInstructions from '../time_display/start_instructions/StartInstructions';
 import { drawnCubeSize } from './cube_size';
+import { SolveReelToggle, SolveReelOverlay } from './solve_reel/SolveReel';
+import { reelAvailable, reelSolveStarted, reelSolveEnded, reelSolveAbandoned, stopCamera } from '../../../util/solve-reel/session';
+import { getStorageURL } from '../../../util/storage';
+import { getSetting } from '../../../db/settings/query';
+import { applySmartCubeTimeOffset, timerPageAppliesSmartOffset } from '../helpers/smart_time_offset';
+import { fetchSolve } from '../../../db/solves/query';
+import { getSinglePB } from '../../../db/solves/stats/solves/single/single_pb';
+import { getLastPb } from '../../../lib/pb_share/store';
 
 const b = block('smart-cube');
 const DEFAULT_SOLVED_STATE = 'UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB';
@@ -392,6 +400,17 @@ export default function SmartCube() {
 		}, 0);
 	}, [timeStartedAt, useSpaceWithSmartCube]);
 
+	// Solve video: the camera stops with the cube link and when the timer page goes.
+	useEffect(() => {
+		if (!smartCubeConnected) stopCamera();
+	}, [smartCubeConnected]);
+	useEffect(() => () => stopCamera(), []);
+
+	// Solve video: the recording that holds the seconds before this start is kept.
+	useEffect(() => {
+		if (timeStartedAt && !useSpaceWithSmartCube) reelSolveStarted(timeStartedAt.getTime());
+	}, [timeStartedAt, useSpaceWithSmartCube]);
+
 	// After an abort or an inspection DNF the page asks the user to solve the cube; this is
 	// what answers it. The engine is parked by then, so no SOLVE_COMPLETE ever arrives for
 	// the old needsCubeReset branch below, and solving the cube used to change nothing: only
@@ -690,6 +709,50 @@ export default function SmartCube() {
 			const solveId = uuid();
 			overturnSolveIdRef.current = solveId;
 
+			const stepSource = {
+				id: solveId,
+				smart_turns: smartTurnsToSave,
+				scramble: context.scramble,
+				cube_type: context.cubeType,
+				scramble_subset: context.scrambleSubset,
+			};
+
+			if (solveResult && finalTimeMilli && !useSpaceWithSmartCube) {
+				const inspectionPlusTwo = !!context.addTwoToSolve;
+				void reelSolveEnded({
+					moves: correctedMoves.map((m: any) => ({ turn: m.turn, completedAt: m.completedAt })),
+					timeMs: timerPageAppliesSmartOffset() ? applySmartCubeTimeOffset(finalTimeMilli, getSetting('smart_cube_time_offset')) : finalTimeMilli,
+					measuredMs: finalTimeMilli,
+					startState: startState || DEFAULT_SOLVED_STATE,
+					scramble: context.scramble || '',
+					size: cubePuzzle === '222' ? 2 : 3,
+					isPro: userIsPro,
+					username: me?.username || '',
+					avatarUrl: me?.profile?.pfp_image?.storage_path ? getStorageURL(me.profile.pfp_image.storage_path) : null,
+					timerBackground: me?.timer_background ?? null,
+					stepRows: () => {
+						const stats = getTimerStore('lastSmartSolveStats');
+						if (stats?.solveId === solveId && stats.stepRows) return stats.stepRows;
+						// Live analysis off: nothing on screen needed the breakdown, the video does.
+						return smartTurnsToSave ? prepareLocalStepRows(stepSource, solveMethod || 'auto') : null;
+					},
+					// The saved solve knows of an overturn +2 as well; a warm-up solve is not saved.
+					penalty: () => {
+						const saved = fetchSolve(solveId);
+						return saved ? { dnf: !!saved.dnf, plusTwo: !!saved.plus_two } : { dnf: false, plusTwo: inspectionPlusTwo };
+					},
+					// Read before endTimer saves the solve, which replaces the cached PB.
+					prevPbSec: getSinglePB({ cube_type: context.cubeType, scramble_subset: context.scrambleSubset ?? null, from_timer: true })?.time ?? null,
+					// The same decision the PB confetti and share card use (checkForPB).
+					isNewPb: () => {
+						const pb = getLastPb();
+						return !!pb && pb.solveId === solveId && pb.single;
+					},
+				});
+			} else {
+				reelSolveAbandoned();
+			}
+
 			endTimer(context, finalTimeMilli, {
 				id: solveId,
 				inspection_time: inspectionTime,
@@ -733,13 +796,6 @@ export default function SmartCube() {
 			// analysis module show one breakdown. The overlay used to run a second analysis of
 			// its own, which could disagree with the stored one (the method on 'auto', above all).
 			if (smartTurnsToSave && overlayShown) {
-				const stepSource = {
-					id: solveId,
-					smart_turns: smartTurnsToSave,
-					scramble: context.scramble,
-					cube_type: context.cubeType,
-					scramble_subset: context.scrambleSubset,
-				};
 				setTimeout(() => {
 					if (getTimerStore('lastSmartSolveStats') !== solveStats) return;
 					const stepRows = prepareLocalStepRows(stepSource, solveMethod || 'auto');
@@ -835,6 +891,7 @@ export default function SmartCube() {
 
 	function handleAbortDnf() {
 		if (!timeStartedAt) return;
+		reelSolveAbandoned();
 		const now = new Date();
 
 		// Same turns payload as the normal stop (feedback E-2): the moves on the corrected
@@ -888,6 +945,7 @@ export default function SmartCube() {
 	}
 
 	function handleAbortDiscard() {
+		reelSolveAbandoned();
 		// Reset timer WITHOUT generating a new scramble or clearing smartTurns.
 		// smartTurns is kept so cubejs continues tracking the physical cube state.
 		// Parked like handleAbortDnf; the needsCubeReset watcher takes it from there.
@@ -1145,6 +1203,7 @@ export default function SmartCube() {
 				{mobileMode && (
 					<div className={b('status')}>
 						{emblem}
+						{smartCubeConnected && !!me?.username && reelAvailable() && <SolveReelToggle disabled={!!timeStartedAt} />}
 						{smartCubeShow && battery && (
 							<div className={b('battery')}>
 								{battery}
@@ -1224,6 +1283,7 @@ export default function SmartCube() {
 					</div>
 				</div>
 			)}
+			{domReady && mobileMode && <SolveReelOverlay />}
 			{domReady && ReactDOM.createPortal(
 				<AbortSolveOverlay
 					showAbortButton={!!smartAbortVisible && !!timeStartedAt}

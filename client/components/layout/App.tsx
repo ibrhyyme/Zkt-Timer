@@ -50,6 +50,7 @@ import {clearSessionToken} from '../../util/auth/session-token';
 import {isNetworkError} from '../../util/network-error';
 import {isLocalShell} from '../../util/api-base';
 import {initNativeShellBoot} from '../../util/native-shell-boot';
+import {clearSharedFiles} from '../../util/save-file';
 
 interface Props {
 	path?: string;
@@ -213,6 +214,7 @@ export default function App(props: Props = {}) {
 			initStatusBar();
 			initRevenueCat(); // Prepare RevenueCat IAP SDK
 			initNativeShellBoot(); // Store update check + one-time migration checks
+			void clearSharedFiles(); // Files the last session handed to the share sheet
 			// Crash reporting, text zoom, deep links and the iOS zoom lock run from the client
 			// entry (components/App.tsx), so signed-out pages outside this layout get them too.
 

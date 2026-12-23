@@ -1543,6 +1543,9 @@
     "online_battle_enable_confirm": "La Battaglia online sarà aperta a tutti: la classifica apparirà nel menu e la pagina diventerà indicizzabile. Continuare?",
     "social_login_enabled": "Accesso con Google e Apple",
     "social_login_enabled_desc": "Pulsanti Apple e Google nelle schermate di login e registrazione, e collegamento in Account collegati. Quando è disattivato, li vedono solo gli admin. Nell'app compaiono solo nelle nuove versioni che includono il plugin.",
+    "solve_video_enabled": "Video della risoluzione",
+    "solve_video_enabled_desc": "Il video che il telefono registra durante una risoluzione con lo smart cube. Quando è disattivato, solo gli admin vedono il pulsante della fotocamera.",
+    "solve_video_stats_summary": "Condivisi: {{shared}} · Salvati in galleria: {{saved}}",
     "panel_hint": "Le modifiche saranno visibili a tutti entro 60 secondi. Le pagine disattivate restano accessibili agli admin.",
     "loading": "Caricamento...",
     "load_error": "Impossibile caricare le impostazioni: {{message}}",
@@ -4340,6 +4343,29 @@
     "qytoys": "QYtoys",
     "place_hands_on_qytoys": "Appoggia le mani sul timer QYtoys per partire"
   },
+  "solve_reel": {
+    "turn_on": "Registra video della risoluzione",
+    "turn_off": "Ferma video della risoluzione",
+    "flip": "Cambia fotocamera",
+    "preparing": "Preparazione del video",
+    "ready": "Il video della risoluzione è pronto",
+    "failed": "Impossibile creare il video",
+    "share": "Condividi",
+    "discard": "Elimina",
+    "update_for_sound": "Aggiorna l'app per avere l'audio nei video",
+    "save": "Salva",
+    "saved": "Salvato",
+    "save_failed": "Impossibile salvare il video",
+    "pro_phases": "Con Pro anche le fasi nel video",
+    "prev_pb": "PB precedente {{time}}",
+    "discarded": "Video eliminato",
+    "undo": "Annulla",
+    "settings": "Impostazioni fotocamera",
+    "when": "Quando creare il video?",
+    "when_asked": "Solo su richiesta",
+    "when_every": "Dopo ogni risoluzione",
+    "make": "Crea video"
+  },
   "smart_cube": {
     "puzzle_mismatch": "Lo smart cube connesso è un {{cube}} e questa sessione è per {{session}}. Cambia il tipo di puzzle o connetti uno smart cube {{session}}.",
     "puzzle_2x2_unsupported_here": "Non puoi usare uno smart cube 2x2 qui. Questa sezione funziona solo con il 3x3.",
@@ -5087,6 +5113,7 @@
     "title": "Informativa sulla privacy e protezione dei dati",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Sviluppatore: İbrahim Yıldız.",
     "last_update": "Ultimo aggiornamento: 17 dicembre 2026",
+    "last_update_solve_video": "Ultimo aggiornamento: 21 dicembre 2026",
     "intro_1": "Su ZKT Timer (\"Piattaforma\", \"Noi\"), diamo grande importanza alla sicurezza e alla privacy dei dati personali dei nostri utenti (\"Utente\", \"Tu\"). La presente informativa è stata redatta in conformità con la Legge turca sulla protezione dei dati personali n. 6698 (\"KVKK\") e la relativa normativa per informarti su elaborazione, conservazione e trasferimento dei tuoi dati personali.",
     "intro_2": "Questa informativa ha valore informativo. I tuoi dati personali sono trattati sulle basi giuridiche indicate di seguito; ove sia richiesto il tuo consenso esplicito, questo verrà richiesto separatamente e in modo chiaro.",
     "section_1_title": "1. Titolare del trattamento",
@@ -5115,6 +5142,7 @@
     "section_3_item_7": "<strong>Dati di acquisto:</strong> stato dell'abbonamento Pro e ID transazione. Non riceviamo mai i dati della tua carta di credito; i pagamenti vengono gestiti dall'app store tramite cui effettui l'acquisto.",
     "section_3_item_8": "<strong>Comunicazioni e contenuti della community:</strong> messaggi, chat delle stanze, segnalazioni, richieste di supporto ed eventuali foto e video allegati.",
     "section_3_item_9": "<strong>Autorizzazioni del dispositivo:</strong> Bluetooth (connessione a smart cube e timer; su Android 11 e versioni precedenti, la scansione Bluetooth richiede anche l'autorizzazione alla posizione, ma la tua posizione non viene raccolta), microfono (il segnale del timer Stackmat viene decodificato solo sul tuo dispositivo e non viene registrato; se alleghi un video a una richiesta di supporto, viene inviato anche l'audio), fotocamera (per allegare foto o video a una richiesta di supporto) e calendario (per aggiungere al calendario le gare che preferisci; i tuoi eventi esistenti non vengono letti) vengono richiesti solo all'uso della relativa funzione. L'autorizzazione per le notifiche viene richiesta dopo l'accesso; puoi rifiutarla o disattivarla nelle impostazioni del dispositivo.",
+    "section_3_item_9_solve_video": "<strong>Autorizzazioni del dispositivo:</strong> Bluetooth (connessione a smart cube e timer; su Android 11 e versioni precedenti, la scansione Bluetooth richiede anche l'autorizzazione alla posizione, ma la tua posizione non viene raccolta), microfono (il segnale del timer Stackmat viene decodificato solo sul tuo dispositivo e non viene registrato; i video della risoluzione vengono registrati con l'audio; se alleghi un video a una richiesta di supporto, viene inviato anche l'audio), fotocamera (per registrare i video della risoluzione e per allegare foto o video a una richiesta di supporto), libreria foto (solo su iOS: accesso in sola aggiunta, per salvare un video della risoluzione nella tua galleria; le tue foto esistenti non vengono lette) e calendario (per aggiungere al calendario le gare che preferisci; i tuoi eventi esistenti non vengono letti) vengono richiesti solo all'uso della relativa funzione. I video della risoluzione vengono creati sul tuo dispositivo e non vengono inviati ai nostri server; lasciano il tuo dispositivo solo se li condividi. L'autorizzazione per le notifiche viene richiesta dopo l'accesso; puoi rifiutarla o disattivarla nelle impostazioni del dispositivo.",
     "section_3_item_10": "<strong>Segnalazioni di errore:</strong> quando si verifica un errore sul sito web o nell'app, viene inviato al nostro server un report tecnico (il messaggio di errore, il punto del codice in cui si è verificato, browser e sistema operativo, la pagina aperta, la versione dell'app, gli ultimi passaggi prima dell'errore (pagine aperte, quale pulsante o link è stato premuto, richieste non riuscite e interruzioni di connessione) e, se hai effettuato l'accesso, il tuo account). Viene utilizzato esclusivamente per individuare e risolvere gli errori e collegarli alle tue richieste di supporto, non viene condiviso con terzi ed è eliminato se l'errore non si ripresenta per 90 giorni. I passaggi non contengono ciò che scrivi né il contenuto dei tuoi messaggi.",
     "section_4_title": "4. Modalità e basi giuridiche del trattamento dei dati personali",
     "section_4_text": "I tuoi dati personali vengono raccolti automaticamente con strumenti elettronici tramite il nostro sito web, le app mobili o via email. Questi dati vengono trattati sulla base dei seguenti presupposti di legge previsti dall'articolo 5/2 della KVKK:",
@@ -5460,6 +5488,10 @@
         "title": "Watch Timer",
         "desc": "Usa l'Apple Watch come cronometro: parte quando sollevi la mano e si ferma quando la riappoggi sul tavolo. Senza timer e senza toccare lo schermo."
       },
+      "solve_reel": {
+        "title": "Le fasi nel video della risoluzione",
+        "desc": "Con Pro il video della risoluzione mostra Cross, F2L, OLL e PLL man mano, con il TPS in tempo reale. L'ultimo fotogramma aggiunge una barra delle fasi, il numero di mosse e il TPS."
+      },
       "room_climate": {
         "title": "Telecomando del clima nelle stanze",
         "desc": "Vinci il round e prendi il telecomando: decidi tu il clima della stanza."
@@ -5503,6 +5535,9 @@
       "watch_lift": "Il tempo parte nel momento esatto in cui sollevi la mano",
       "watch_stop": "Si ferma quando riappoggi la mano sul tavolo",
       "watch_alone": "L'orologio continua a cronometrare anche senza il telefono vicino",
+      "reel_phases": "La fase in corso si illumina mentre risolvi",
+      "reel_tps": "TPS in tempo reale, numero di mosse nell'ultimo fotogramma",
+      "reel_signature": "Il video è firmato ZKT TIMER PRO",
       "climate_remote": "L'utente Pro che vince il round prende il telecomando",
       "climate_effects": "Neve, ghiaccio, afa e fiamme",
       "climate_readable": "Tempi e scramble restano sempre leggibili"

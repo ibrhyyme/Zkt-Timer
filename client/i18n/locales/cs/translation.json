@@ -1564,6 +1564,9 @@
     "online_battle_enable_confirm": "Online Battle se otevře všem: v menu se zobrazí žebříček a stránka bude indexovatelná. Pokračovat?",
     "social_login_enabled": "Přihlášení přes Google a Apple",
     "social_login_enabled_desc": "Tlačítka Apple a Google na přihlašovací a registrační obrazovce a možnost propojení v Propojených účtech. Pokud je vypnuto, vidí je pouze administrátoři. V aplikaci se zobrazují pouze v nových sestaveních obsahujících daný plugin.",
+    "solve_video_enabled": "Video složení",
+    "solve_video_enabled_desc": "Video, které telefon nahrává při skládání smart kostky. Když je vypnuto, tlačítko kamery vidí jen administrátoři.",
+    "solve_video_stats_summary": "Sdíleno: {{shared}} · Uloženo do galerie: {{saved}}",
     "panel_hint": "Změny se projeví u všech uživatelů do 60 sekund. Vypnuté stránky zůstávají pro administrátory přístupné.",
     "loading": "Načítání...",
     "load_error": "Nastavení se nepodařilo načíst: {{message}}",
@@ -4376,6 +4379,29 @@
     "qytoys": "QYtoys",
     "place_hands_on_qytoys": "Polož ruce na QYtoys časovač pro start"
   },
+  "solve_reel": {
+    "turn_on": "Nahrávat video složení",
+    "turn_off": "Zastavit video složení",
+    "flip": "Přepnout kameru",
+    "preparing": "Připravuji video",
+    "ready": "Video složení je hotové",
+    "failed": "Video se nepodařilo vytvořit",
+    "share": "Sdílet",
+    "discard": "Zahodit",
+    "update_for_sound": "Aktualizuj aplikaci, aby videa měla zvuk",
+    "save": "Uložit",
+    "saved": "Uloženo",
+    "save_failed": "Video se nepodařilo uložit",
+    "pro_phases": "S Pro jsou ve videu i fáze",
+    "prev_pb": "Předchozí PB {{time}}",
+    "discarded": "Video zahozeno",
+    "undo": "Zpět",
+    "settings": "Nastavení kamery",
+    "when": "Kdy se má video vytvořit?",
+    "when_asked": "Jen na vyžádání",
+    "when_every": "Po každém složení",
+    "make": "Vytvořit video"
+  },
   "smart_cube": {
     "puzzle_mismatch": "Připojená smart kostka je {{cube}}, ale tato session je {{session}}. Změň typ kostky nebo připoj {{session}} smart kostku.",
     "puzzle_2x2_unsupported_here": "2x2 smart kostku tu nelze použít. Tato část aplikace funguje pouze s 3x3.",
@@ -5123,6 +5149,7 @@
     "title": "Zásady ochrany osobních údajů a poučení o ochraně dat",
     "app_identity": "Aplikace: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Vývojář: İbrahim Yıldız.",
     "last_update": "Poslední aktualizace: 17. prosince 2026",
+    "last_update_solve_video": "Poslední aktualizace: 21. prosince 2026",
     "intro_1": "V ZKT Timer („platforma“, „my“) klademe velký důraz na bezpečnost a soukromí osobních údajů našich uživatelů („uživatel“, „ty“). Toto poučení bylo vypracováno v souladu s tureckým zákonem o ochraně osobních údajů č. 6698 („KVKK“) a souvisejícími právními předpisy, aby tě informovalo o zpracování, uchovávání a předávání tvých osobních údajů.",
     "intro_2": "Toto poučení má informační charakter. Tvé osobní údaje jsou zpracovávány na níže uvedených právních základech; pokud je vyžadován tvůj výslovný souhlas, je vyžádán samostatně a výslovně.",
     "section_1_title": "1. Správce osobních údajů",
@@ -5151,6 +5178,7 @@
     "section_3_item_7": "<strong>Údaje o nákupech:</strong> Stav Pro předplatného a ID transakcí. Údaje o tvé platební kartě k nám nikdy nedorazí; platby zpracovává příslušný obchod s aplikacemi, kde nákup proběhl.",
     "section_3_item_8": "<strong>Komunikace a komunitní obsah:</strong> Zprávy, chaty v místnostech, nahlášení, požadavky na podporu a přiložené fotky a videa.",
     "section_3_item_9": "<strong>Oprávnění zařízení:</strong> Bluetooth (připojení smart kostky a timeru; na Androidu 11 a starším vyžaduje vyhledávání Bluetooth také přístup k poloze, poloha se však neshromažďuje), mikrofon (signál ze Stackmat timeru se dekóduje pouze v zařízení a nenahrává se; pokud k žádosti o podporu přiložíš video, odešle se i se zvukem), fotoaparát (pro přiložení fotky nebo videa k žádosti o podporu) a kalendář (pro přidání vybraných soutěží do kalendáře; tvé stávající události se nečtou) jsou vyžadovány v okamžiku použití dané funkce. Oprávnění k notifikacím se vyžádá po přihlášení; můžeš ho odmítnout nebo kdykoli vypnout v nastavení zařízení.",
+    "section_3_item_9_solve_video": "<strong>Oprávnění zařízení:</strong> Bluetooth (připojení smart kostky a timeru; na Androidu 11 a starším vyžaduje vyhledávání Bluetooth také přístup k poloze, poloha se však neshromažďuje), mikrofon (signál ze Stackmat timeru se dekóduje pouze v zařízení a nenahrává se; video složení se nahrává i se zvukem; pokud k žádosti o podporu přiložíš video, odešle se i se zvukem), fotoaparát (pro natočení videa složení a pro přiložení fotky nebo videa k žádosti o podporu), knihovna fotek (jen v iOS: oprávnění pouze přidávat, aby se video složení uložilo do galerie; tvé stávající fotky se nečtou) a kalendář (pro přidání vybraných soutěží do kalendáře; tvé stávající události se nečtou) jsou vyžadovány v okamžiku použití dané funkce. Video složení vzniká v tvém zařízení a neodesílá se na naše servery; zařízení opustí, jen když ho sám sdílíš. Oprávnění k notifikacím se vyžádá po přihlášení; můžeš ho odmítnout nebo kdykoli vypnout v nastavení zařízení.",
     "section_3_item_10": "<strong>Hlášení o chybách:</strong> Když na webu nebo v aplikaci dojde k chybě, na náš vlastní server se odešle technické hlášení (chybová zpráva a místo v kódu, kde k ní došlo, prohlížeč a operační systém, otevřená stránka, verze aplikace, poslední kroky před chybou (otevřené stránky, které tlačítko nebo odkaz bylo stisknuto, neúspěšné požadavky a výpadky připojení) a pokud jsi přihlášený, tak i tvůj účet). Slouží výhradně k nalezení a opravě chyb a k jejich spárování s tvými žádostmi o podporu, nesdílí se se třetími stranami a smaže se, jakmile se chyba neobjeví po dobu 90 dní. Kroky neobsahují nic, co napíšeš, ani obsah tvých zpráv.",
     "section_4_title": "4. Způsob a právní základ shromažďování osobních údajů",
     "section_4_text": "Tvoje osobní údaje shromažďujeme automaticky elektronickou cestou prostřednictvím webu, mobilních aplikací nebo e-mailu. Tyto údaje jsou zpracovávány na základě následujících právních důvodů podle článku 5/2 KVKK:",
@@ -5496,6 +5524,10 @@
         "title": "Časovač na hodinkách",
         "desc": "Tvoje Apple Watch měří čas: spustí se při zvednutí ruky a zastaví se, jakmile ji položíš zpět na stůl. Bez časovače, bez dotyku obrazovky."
       },
+      "solve_reel": {
+        "title": "Fáze ve videu složení",
+        "desc": "S Pro ukazuje video složení Cross, F2L, OLL a PLL průběžně, spolu s živým TPS. Poslední snímek přidá pruh fází, počet tahů a TPS."
+      },
       "room_climate": {
         "title": "Ovladač klimatu v místnostech",
         "desc": "Vyhraj kolo a ovladač je tvůj. Ty určuješ počasí v místnosti."
@@ -5539,6 +5571,9 @@
       "watch_lift": "Čas se spustí vteřinu poté, co zvedneš ruku",
       "watch_stop": "Zastaví se, jakmile ruku položíš zpět na stůl",
       "watch_alone": "Hodinky měří čas i bez telefonu poblíž",
+      "reel_phases": "Aktuální fáze se při skládání rozsvítí",
+      "reel_tps": "Živé TPS, počet tahů v posledním snímku",
+      "reel_signature": "Video nese podpis ZKT TIMER PRO",
       "climate_remote": "Uživatel Pro, který vyhraje kolo, získá ovladač",
       "climate_effects": "Sníh, led, tetelící se vzduch a plameny",
       "climate_readable": "Časy a scrambly zůstávají vždy čitelné"

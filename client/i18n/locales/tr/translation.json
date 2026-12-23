@@ -1508,6 +1508,9 @@
     "online_battle_enable_confirm": "Online Battle herkese açılacak: menüde Sıralama görünecek ve sayfa arama motorlarına açılacak. Devam edilsin mi?",
     "social_login_enabled": "Google ve Apple ile giriş",
     "social_login_enabled_desc": "Giriş ve kayıt ekranında Apple ve Google düğmeleri, Bağlı Hesaplar'da bağlama. Kapalıyken yalnız adminler görür. Uygulamada yalnız eklentiyi taşıyan yeni sürümlerde çıkar.",
+    "solve_video_enabled": "Çözüm videosu",
+    "solve_video_enabled_desc": "Smart küple çözerken telefonun kaydettiği video. Kapalıyken kamera düğmesini yalnız adminler görür.",
+    "solve_video_stats_summary": "Paylaşılan: {{shared}} · Galeriye kaydedilen: {{saved}}",
     "panel_hint": "Değişiklik en geç 60 saniyede herkese ulaşır. Kapattığın sayfalar adminleri etkilemez.",
     "loading": "Yükleniyor...",
     "load_error": "Ayarlar yüklenemedi: {{message}}",
@@ -4284,6 +4287,29 @@
     "qytoys": "QYtoys",
     "place_hands_on_qytoys": "Başlamak için ellerini QYtoys timer'a koy"
   },
+  "solve_reel": {
+    "turn_on": "Çözüm videosu kaydet",
+    "turn_off": "Çözüm videosunu kapat",
+    "flip": "Kamerayı çevir",
+    "preparing": "Video hazırlanıyor",
+    "ready": "Çözüm videon hazır",
+    "failed": "Video hazırlanamadı",
+    "share": "Paylaş",
+    "discard": "At",
+    "update_for_sound": "Videolarda ses için uygulamayı güncelle",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "save_failed": "Video kaydedilemedi",
+    "pro_phases": "Pro ile evreler de videoda",
+    "prev_pb": "Önceki PB {{time}}",
+    "discarded": "Video atıldı",
+    "undo": "Geri al",
+    "settings": "Kamera ayarları",
+    "when": "Video ne zaman hazırlansın?",
+    "when_asked": "Yalnız isteyince",
+    "when_every": "Her çözümde",
+    "make": "Video yap"
+  },
   "smart_cube": {
     "puzzle_mismatch": "Bağlı smart küp {{cube}}, bu oturum {{session}}. Küp türünü değiştir ya da {{session}} smart küp bağla.",
     "puzzle_2x2_unsupported_here": "2x2 smart küp burada kullanılamaz, bu bölüm yalnızca 3x3 ile çalışır.",
@@ -5030,6 +5056,7 @@
     "title": "Gizlilik Politikası ve KVKK Aydınlatma Metni",
     "app_identity": "Uygulama: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Geliştirici: İbrahim Yıldız.",
     "last_update": "Son güncelleme: 17 Aralık 2026",
+    "last_update_solve_video": "Son güncelleme: 21 Aralık 2026",
     "intro_1": "ZKT Timer (\"Platform\", \"Biz\") olarak, kullanıcılarımızın (\"Kullanıcı\", \"Siz\") kişisel verilerinin güvenliğine ve gizliliğine büyük önem veriyoruz. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") ve ilgili mevzuat uyarınca kişisel verilerinizin işlenmesi, saklanması ve aktarılması hakkında sizleri aydınlatmak amacıyla hazırlanmıştır.",
     "intro_2": "Bu metin bilgilendirme amaçlıdır. Kişisel verileriniz aşağıda belirtilen hukuki sebeplere dayanılarak işlenir; açık rızanızın gerektiği durumlarda bu rıza ayrıca ve açıkça alınır.",
     "section_1_title": "1. Veri Sorumlusu",
@@ -5058,6 +5085,7 @@
     "section_3_item_7": "<strong>Satın Alma Bilgileri:</strong> Pro abonelik durumu ve işlem kimlikleri. Kart bilgileriniz bize ulaşmaz; ödemeyi satın almayı yaptığınız uygulama mağazası işler.",
     "section_3_item_8": "<strong>İletişim ve Topluluk İçerikleri:</strong> Mesajlar, oda sohbetleri, şikâyetler, destek talepleri ve bunlara eklediğiniz fotoğraf ve videolar.",
     "section_3_item_9": "<strong>Cihaz İzinleri:</strong> Bluetooth (akıllı küp ve zamanlayıcı bağlantısı; Android 11 ve altında Bluetooth taraması konum izni de ister, konumunuz toplanmaz), mikrofon (StackMat zamanlayıcı sinyali yalnızca cihazınızda çözülür ve kaydedilmez; destek talebine video eklerseniz videonun sesi de gönderilir), kamera (destek talebine fotoğraf veya video eklemek için) ve takvim (seçtiğiniz yarışmaları takviminize eklemek için; mevcut etkinlikleriniz okunmaz) izinleri ilgili özelliği kullandığınızda istenir. Bildirim izni giriş yaptıktan sonra istenir; reddedebilir veya cihaz ayarlarından kapatabilirsiniz.",
+    "section_3_item_9_solve_video": "<strong>Cihaz İzinleri:</strong> Bluetooth (akıllı küp ve zamanlayıcı bağlantısı; Android 11 ve altında Bluetooth taraması konum izni de ister, konumunuz toplanmaz), mikrofon (StackMat zamanlayıcı sinyali yalnızca cihazınızda çözülür ve kaydedilmez; çözüm videosu sesli kaydedilir; destek talebine video eklerseniz videonun sesi de gönderilir), kamera (çözüm videosu çekmek ve destek talebine fotoğraf veya video eklemek için), fotoğraf arşivi (iOS'ta çözüm videosunu galerinize kaydetmek için yalnızca ekleme izni; mevcut fotoğraflarınız okunmaz) ve takvim (seçtiğiniz yarışmaları takviminize eklemek için; mevcut etkinlikleriniz okunmaz) izinleri ilgili özelliği kullandığınızda istenir. Çözüm videosu cihazınızda hazırlanır ve sunucularımıza gönderilmez; siz paylaşmadıkça cihazınızdan çıkmaz. Bildirim izni giriş yaptıktan sonra istenir; reddedebilir veya cihaz ayarlarından kapatabilirsiniz.",
     "section_3_item_10": "<strong>Hata Kayıtları:</strong> Sitede ya da uygulamada bir hata oluştuğunda teknik bir kayıt (hata mesajı ve kodda nerede oluştuğu, tarayıcı ve işletim sistemi, açık olan sayfa, uygulama sürümü, hatadan önceki son adımlar (açılan sayfalar, hangi düğmeye ya da bağlantıya basıldığı, başarısız olan istekler ve bağlantı kopmaları) ve giriş yapmışsanız hesabınız) kendi sunucumuza gönderilir. Bu kayıt yalnız hataları bulup düzeltmek ve destek taleplerinizle eşleştirmek için kullanılır, üçüncü kişilerle paylaşılmaz ve hata 90 gün boyunca tekrar görülmezse silinir. Adımlarda yazdıklarınız ve mesajlarınızın içeriği yer almaz.",
     "section_4_title": "4. Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebebi",
     "section_4_text": "Kişisel verileriniz; web sitemiz, mobil uygulamalarımız veya e-posta yoluyla elektronik ortamda otomatik yollarla toplanmaktadır. Bu veriler KVKK m.5/2'de belirtilen;",
@@ -5402,6 +5430,10 @@
         "title": "Watch Timer",
         "desc": "Süreyi Apple Watch tutar: elini kaldırınca başlar, masaya geri koyunca durur. Timer'a da ekrana da dokunman gerekmez."
       },
+      "solve_reel": {
+        "title": "Çözüm videosunda evreler",
+        "desc": "Pro ile çözüm videonda Cross, F2L, OLL ve PLL evreleri ve canlı TPS görünür. Son karede evre şeridi, hamle sayısı ve TPS yer alır."
+      },
       "room_climate": {
         "title": "Odada klima kumandası",
         "desc": "Turu kazanırsan kumanda senin, odanın havasını sen belirlersin."
@@ -5445,6 +5477,9 @@
       "watch_lift": "Elini kaldırdığın anda süre başlar",
       "watch_stop": "Elini masaya geri koyunca süre durur",
       "watch_alone": "Telefon yanında olmasa da saat süreyi tutar",
+      "reel_phases": "Çözerken o anki evre vurgulanır",
+      "reel_tps": "Canlı TPS, son karede hamle sayısı",
+      "reel_signature": "Videonun imzası ZKT TIMER PRO olur",
       "climate_remote": "Turu kazanan Pro kumandayı alır",
       "climate_effects": "Kar, buz, sıcak dalgası ve alev",
       "climate_readable": "Süreler ve karıştırma her zaman okunur"

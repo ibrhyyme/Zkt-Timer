@@ -62,6 +62,7 @@ mutation updateSiteConfig($input: UpdateSiteConfigInput!) {
 		online_battle_enabled
 		welcome_message_enabled
 		social_login_enabled
+		solve_video_enabled
 		featureOverrides {
 			feature
 			mode
@@ -211,6 +212,10 @@ mutation sendMessage($body: String!, $recipientId: String, $conversationId: Stri
 	sendMessage(body: $body, recipientId: $recipientId, conversationId: $conversationId, solveId: $solveId, replyToId: $replyToId, gifProvider: $gifProvider, gifId: $gifId) {
 		...MessageFragment
 	}
+}
+
+mutation countSolveVideo($action: String!) {
+	countSolveVideo(action: $action)
 }
 
 mutation answerWelcomeSurvey($messageId: String!, $source: String!) {

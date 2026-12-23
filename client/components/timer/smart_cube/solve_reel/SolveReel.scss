@@ -1,0 +1,214 @@
+@import '../../../../styles/config';
+
+.#{$namespace}-solve-reel {
+	position: fixed;
+	top: calc(64px + var(--safe-area-inset-top));
+	right: 24px;
+	z-index: 900;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 8px;
+	pointer-events: none;
+
+	&__toggle {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 3px;
+		background: none;
+		border: none;
+		color: rgb(var(--text-color));
+		cursor: pointer;
+
+		&--on {
+			color: rgb(var(--primary-color));
+		}
+
+		&--busy {
+			opacity: 0.5;
+		}
+	}
+
+	&__preview {
+		position: relative;
+		width: 84px;
+		height: 150px;
+		border-radius: $zt-radius-md;
+		overflow: hidden;
+		background: #000;
+		pointer-events: auto;
+		touch-action: none;
+		cursor: grab;
+	}
+
+	&__video {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+
+		&--mirror {
+			transform: scaleX(-1);
+		}
+	}
+
+	// The buttons on the picture; the drawn circle is small, the area that takes the tap is not.
+	&__corner {
+		position: absolute;
+		right: 4px;
+		bottom: 4px;
+		display: flex;
+		padding: 4px;
+		border: none;
+		border-radius: $zt-radius-full;
+		background: rgba(0, 0, 0, 0.55);
+		color: #fff;
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset: -14px -8px -6px;
+		}
+
+		&--left {
+			right: auto;
+			left: 4px;
+		}
+	}
+
+	// On the picture, not under it: below a preview dragged to the bottom edge it was off the screen.
+	&__make {
+		width: 76px;
+		min-height: $zt-control-h-md;
+		padding: $zt-space-1;
+		border: none;
+		border-radius: $zt-radius-md;
+		background: rgb(var(--primary-color));
+		color: rgb(var(--theme-primary-opposite));
+		font-size: 0.8rem;
+		font-weight: 700;
+		line-height: 1.2;
+		pointer-events: auto;
+		cursor: pointer;
+		@include zt-focus-ring;
+
+		&--over {
+			position: absolute;
+			top: 50%;
+			left: 4px;
+			transform: translateY(-50%);
+		}
+	}
+
+	&__choices {
+		margin-top: $zt-space-3;
+	}
+
+	// The result card and the undo bar: their own layer, centred, clear of notches and the home bar.
+	&__center {
+		position: fixed;
+		inset: 0;
+		z-index: 900;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: var(--safe-area-inset-top) var(--safe-area-inset-right) var(--safe-area-inset-bottom) var(--safe-area-inset-left);
+		pointer-events: none;
+	}
+
+	&__card {
+		@include zt-float;
+		width: min(86vw, 360px);
+		padding: $zt-space-4;
+		color: rgb(var(--text-color));
+		pointer-events: auto;
+	}
+
+	&__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: $zt-space-2;
+		margin: -$zt-space-1 (-$zt-space-2) 0 0;
+	}
+
+	&__title {
+		font-size: 1rem;
+		font-weight: 700;
+	}
+
+	&__progress {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-3;
+		margin-top: $zt-space-3;
+	}
+
+	&__bar {
+		flex: 1;
+		height: 8px;
+		border-radius: $zt-radius-full;
+		background: $zt-control-bg;
+		overflow: hidden;
+	}
+
+	&__fill {
+		height: 100%;
+		background: rgb(var(--primary-color));
+	}
+
+	&__percent {
+		min-width: 3.5em;
+		text-align: right;
+		font-family: $zt-font-mono;
+		font-size: 0.9rem;
+		font-weight: 600;
+	}
+
+	&__actions {
+		display: flex;
+		gap: $zt-space-2;
+		margin-top: $zt-space-4;
+	}
+
+	&__upsell {
+		display: block;
+		margin-top: $zt-space-3;
+		padding: 0;
+		border: none;
+		background: none;
+		color: rgb(var(--primary-color));
+		font-size: 0.8rem;
+		font-weight: 600;
+		text-align: left;
+	}
+
+	&__note {
+		margin-top: $zt-space-2;
+		font-size: 0.8rem;
+		color: $zt-text-muted;
+	}
+
+	&__discarded {
+		@include zt-float;
+		display: flex;
+		align-items: center;
+		gap: $zt-space-3;
+		padding: $zt-space-1 $zt-space-1 $zt-space-1 $zt-space-4;
+		color: rgb(var(--text-color));
+		font-size: 0.9rem;
+		pointer-events: auto;
+	}
+
+	&__undo {
+		height: $zt-control-h-sm;
+		padding: 0 $zt-space-3;
+		border: none;
+		border-radius: $zt-radius-md;
+		background: none;
+		color: rgb(var(--primary-color));
+		font-weight: 700;
+		cursor: pointer;
+		@include zt-focus-ring;
+	}
+}

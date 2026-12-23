@@ -1543,6 +1543,9 @@
     "online_battle_enable_confirm": "A Batalha Online será liberada para todos: o Leaderboard vai aparecer no menu e a página poderá ser indexada. Continuar?",
     "social_login_enabled": "Login com Google e Apple",
     "social_login_enabled_desc": "Botões da Apple e Google na tela de login e cadastro, e opção nas Contas vinculadas. Quando desativado, apenas admins conseguem ver. No app, só aparece em novas versões com o plugin.",
+    "solve_video_enabled": "Vídeo da resolução",
+    "solve_video_enabled_desc": "O vídeo que o celular grava durante uma resolução com cubo inteligente. Quando desativado, só os admins veem o botão da câmera.",
+    "solve_video_stats_summary": "Compartilhados: {{shared}} · Salvos na galeria: {{saved}}",
     "panel_hint": "As alterações entram para todo mundo em até 60 segundos. Páginas desativadas continuam acessíveis para admins.",
     "loading": "Carregando...",
     "load_error": "Não foi possível carregar as configurações: {{message}}",
@@ -4340,6 +4343,29 @@
     "qytoys": "QYtoys",
     "place_hands_on_qytoys": "Coloque as mãos no timer QYtoys para começar"
   },
+  "solve_reel": {
+    "turn_on": "Gravar vídeo da resolução",
+    "turn_off": "Parar vídeo da resolução",
+    "flip": "Trocar câmera",
+    "preparing": "Preparando o vídeo",
+    "ready": "Vídeo da resolução pronto",
+    "failed": "Não foi possível criar o vídeo",
+    "share": "Compartilhar",
+    "discard": "Descartar",
+    "update_for_sound": "Atualize o app para ter som nos vídeos",
+    "save": "Salvar",
+    "saved": "Salvo",
+    "save_failed": "Não foi possível salvar o vídeo",
+    "pro_phases": "Com Pro, as etapas também aparecem no vídeo",
+    "prev_pb": "PB anterior {{time}}",
+    "discarded": "Vídeo descartado",
+    "undo": "Desfazer",
+    "settings": "Ajustes da câmera",
+    "when": "Quando criar o vídeo?",
+    "when_asked": "Só quando eu pedir",
+    "when_every": "A cada resolução",
+    "make": "Criar vídeo"
+  },
   "smart_cube": {
     "puzzle_mismatch": "O cubo inteligente conectado é um {{cube}} e esta sessão é de {{session}}. Mude o tipo de puzzle ou conecte um cubo inteligente {{session}}.",
     "puzzle_2x2_unsupported_here": "Não dá para usar cubo inteligente 2x2 aqui. Esta parte do app só funciona com 3x3.",
@@ -5087,6 +5113,7 @@
     "title": "Política de Privacidade e Proteção de Dados",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Desenvolvedor: İbrahim Yıldız.",
     "last_update": "Última atualização: 17 de dezembro de 2026",
+    "last_update_solve_video": "Última atualização: 21 de dezembro de 2026",
     "intro_1": "No ZKT Timer (\"Plataforma\", \"Nós\"), levamos a sério a segurança e a privacidade dos dados pessoais de quem usa o app (\"Usuário\", \"Você\"). Este aviso foi elaborado em conformidade com a Lei Turca de Proteção de Dados Pessoais nº 6698 (\"KVKK\") e legislações correlatas para informar você sobre o tratamento, armazenamento e transferência dos seus dados pessoais.",
     "intro_2": "Este aviso tem caráter puramente informativo. Seus dados pessoais são tratados com base nas hipóteses legais descritas abaixo; quando o seu consentimento explícito for necessário, ele será solicitado de forma clara e separada.",
     "section_1_title": "1. Controlador dos Dados",
@@ -5115,6 +5142,7 @@
     "section_3_item_7": "<strong>Dados de compra:</strong> status da assinatura Pro e IDs de transações. Os dados do seu cartão nunca chegam até nós; os pagamentos são processados pela loja de apps onde você fez a compra.",
     "section_3_item_8": "<strong>Comunicação e conteúdo da comunidade:</strong> mensagens, conversas em salas, denúncias, solicitações de suporte e as fotos e vídeos anexados a elas.",
     "section_3_item_9": "<strong>Permissões do dispositivo:</strong> Bluetooth (conexão de cubo inteligente e timer; no Android 11 e versões anteriores, a busca por Bluetooth também exige permissão de localização, mas sua localização não é coletada), microfone (o sinal do timer StackMat é decodificado apenas no seu dispositivo e não é gravado; se você anexar um vídeo a uma solicitação de suporte, o áudio também será enviado), câmera (para anexar fotos ou vídeos a uma solicitação de suporte) e calendário (para adicionar competições escolhidas ao seu calendário; seus eventos existentes não são lidos) são solicitados apenas ao usar o recurso correspondente. A permissão de notificações é solicitada após o login; você pode recusá-la ou desativá-la nos ajustes do dispositivo.",
+    "section_3_item_9_solve_video": "<strong>Permissões do dispositivo:</strong> Bluetooth (conexão de cubo inteligente e timer; no Android 11 e versões anteriores, a busca por Bluetooth também exige permissão de localização, mas sua localização não é coletada), microfone (o sinal do timer StackMat é decodificado apenas no seu dispositivo e não é gravado; os vídeos da resolução são gravados com som; se você anexar um vídeo a uma solicitação de suporte, o áudio também será enviado), câmera (para gravar vídeos da resolução e anexar fotos ou vídeos a uma solicitação de suporte), fototeca (só no iOS: permissão apenas para adicionar, para salvar um vídeo da resolução na sua galeria; suas fotos existentes não são lidas) e calendário (para adicionar competições escolhidas ao seu calendário; seus eventos existentes não são lidos) são solicitados apenas ao usar o recurso correspondente. Os vídeos da resolução são criados no seu dispositivo e não são enviados aos nossos servidores; eles só saem do seu dispositivo se você os compartilhar. A permissão de notificações é solicitada após o login; você pode recusá-la ou desativá-la nos ajustes do dispositivo.",
     "section_3_item_10": "<strong>Relatórios de erros:</strong> quando ocorre um erro no site ou no app, um relatório técnico (a mensagem de erro, o ponto do código onde ocorreu, navegador, sistema operacional, página aberta, versão do app, os últimos passos antes do erro (páginas abertas, qual botão ou link foi pressionado, solicitações que falharam e quedas de conexão) e, se você estiver logado, sua conta) é enviado para nosso próprio servidor. Ele é usado apenas para identificar e corrigir erros e para relacioná-los com seus pedidos de suporte, não é compartilhado com terceiros e é excluído se o erro não ocorrer novamente por 90 dias. Os passos não incluem o que você digita nem o conteúdo das suas mensagens.",
     "section_4_title": "4. Método e base legal para coleta de dados pessoais",
     "section_4_text": "Seus dados pessoais são coletados automaticamente por meios eletrônicos através do nosso site, aplicativos móveis ou e-mail. Esses dados são processados com base nos seguintes fundamentos jurídicos previstos no Artigo 5/2 da KVKK:",
@@ -5460,6 +5488,10 @@
         "title": "Watch Timer",
         "desc": "Seu Apple Watch cronometra tudo: começa quando você levanta a mão e para ao colocá-la de volta na mesa. Sem timer e sem tocar na tela."
       },
+      "solve_reel": {
+        "title": "Etapas no seu vídeo de resolução",
+        "desc": "Com Pro, seu vídeo de resolução mostra Cross, F2L, OLL e PLL conforme você avança, com TPS ao vivo. O último quadro traz uma barra de etapas, o número de movimentos e o TPS."
+      },
       "room_climate": {
         "title": "Controle do clima nas salas",
         "desc": "Vença a rodada e o controle é seu. Você decide o clima da sala."
@@ -5503,6 +5535,9 @@
       "watch_lift": "O tempo começa assim que você levanta a mão",
       "watch_stop": "Para assim que você apoia a mão na mesa",
       "watch_alone": "O relógio continua marcando mesmo sem o celular por perto",
+      "reel_phases": "A etapa atual acende enquanto você resolve",
+      "reel_tps": "TPS ao vivo, número de movimentos no último quadro",
+      "reel_signature": "O vídeo leva a assinatura ZKT TIMER PRO",
       "climate_remote": "O assinante Pro que vencer a rodada leva o controle",
       "climate_effects": "Neve, gelo, névoa de calor e chamas",
       "climate_readable": "Tempos e embaralhamentos sempre fáceis de ler"

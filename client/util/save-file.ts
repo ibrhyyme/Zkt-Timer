@@ -64,27 +64,57 @@ export function canShareImage(): boolean {
 	);
 }
 
+// shareImage writes into its own folder under Cache, so clearing it cannot touch another
+// module's cache files. A shared file is kept until the next share or the next launch: the
+// app it went to (Instagram, a chat) may read it after the sheet closes.
+const SHARE_DIR = 'share';
+
+/** Deletes what earlier shareImage calls left in the cache. Native only; safe to call anytime. */
+export async function clearSharedFiles(): Promise<void> {
+	if (!isNative()) return;
+	try {
+		const {Filesystem, Directory} = await import('@capacitor/filesystem');
+		await Filesystem.rmdir({path: SHARE_DIR, directory: Directory.Cache, recursive: true});
+	} catch {
+		// No folder yet: nothing to clear.
+	}
+}
+
+/** shared: a target took it; downloaded: saved as a file instead; cancelled: the sheet was closed. */
+export type ShareResult = 'shared' | 'downloaded' | 'cancelled' | 'failed';
+
 /**
- * Hands a picture to the share sheet so it can go to a story, a chat or the gallery. A
- * computer downloads it instead (its share dialogs rarely reach Instagram). A cancelled sheet
+ * Hands a picture or video to the share sheet so it can go to a story, a chat or the gallery.
+ * A computer downloads it instead (its share dialogs rarely reach Instagram). A cancelled sheet
  * is not an error.
  */
-export async function shareImage(blob: Blob, fileName: string): Promise<void> {
+export async function shareImage(blob: Blob, fileName: string): Promise<ShareResult> {
 	if (isNative()) {
+		let uri: string;
 		try {
+			await clearSharedFiles();
 			const {Filesystem, Directory} = await import('@capacitor/filesystem');
 			const written = await Filesystem.writeFile({
-				path: sanitiseFileName(fileName),
+				path: `${SHARE_DIR}/${sanitiseFileName(fileName)}`,
 				data: await blobToBase64(blob),
 				directory: Directory.Cache,
+				recursive: true,
 			});
-			const {Share} = await import('@capacitor/share');
-			await Share.share({files: [written.uri]});
+			uri = written.uri;
 		} catch (e) {
-			// Cancelling the sheet rejects too; only a failed write is worth a word.
-			console.warn('[SaveFile] image share failed:', e);
+			console.warn('[SaveFile] image write failed:', e);
+			return 'failed';
 		}
-		return;
+		try {
+			const {Share} = await import('@capacitor/share');
+			await Share.share({files: [uri]});
+			return 'shared';
+		} catch (e) {
+			// Closing the sheet rejects on both platforms ("Share canceled").
+			if (/cancel/i.test(String((e as any)?.message ?? e))) return 'cancelled';
+			console.warn('[SaveFile] image share failed:', e);
+			return 'failed';
+		}
 	}
 
 	if (canShareImage()) {
@@ -92,14 +122,15 @@ export async function shareImage(blob: Blob, fileName: string): Promise<void> {
 		if ((navigator as any).canShare({files: [file]})) {
 			try {
 				await navigator.share({files: [file]});
+				return 'shared';
 			} catch (e) {
-				if ((e as any)?.name !== 'AbortError') fileDownload(blob, fileName, blob.type || 'image/png');
+				if ((e as any)?.name === 'AbortError') return 'cancelled';
 			}
-			return;
 		}
 	}
 
 	fileDownload(blob, fileName, blob.type || 'image/png');
+	return 'downloaded';
 }
 
 /**
@@ -159,7 +190,7 @@ function sanitiseFileName(fileName: string): string {
 	return fileName.replace(/[/\\?%*:|"<>]/g, '-').trim() || 'download';
 }
 
-function blobToBase64(blob: Blob): Promise<string> {
+export function blobToBase64(blob: Blob): Promise<string> {
 	return new Promise((resolve, reject) => {
 		const reader = new FileReader();
 		reader.onerror = () => reject(reader.error);

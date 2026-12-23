@@ -196,6 +196,11 @@ export class CubeRenderer {
 		this.dirty = true;
 	}
 
+	/** Queue a turn for drawStill(pixels, now) to play on the caller's clock (the solve video), even off screen. */
+	queueMove(move: string) {
+		this.animator.push(move);
+	}
+
 	/** Show a reported state at once, dropping any turns still animating. A malformed string changes nothing. */
 	setFacelets(facelets: string) {
 		if (!this.model.setFacelets(facelets)) return;
@@ -268,8 +273,30 @@ export class CubeRenderer {
 	 * the context cannot hand the picture out.
 	 */
 	capture(pixels: number): string | null {
-		if (this.stage.renderer.getContext().isContextLost()) return null;
-		if (this.animator.busy) {
+		if (!this.drawStill(pixels)) return null;
+		try {
+			// Read in the same task as the draw: the drawing buffer is not preserved past it.
+			return this.canvas.toDataURL('image/png');
+		} catch {
+			return null;
+		}
+	}
+
+	/**
+	 * The cube as it stands now, drawn `pixels` square into `canvas`, like capture() but without
+	 * the PNG: for a caller that copies it straight on (the solve video, a frame at a time) in
+	 * the same task. With `now` (ms on the caller's clock) queued turns play to that moment
+	 * instead of finishing at once. False when the context is lost.
+	 */
+	drawStill(pixels: number, now?: number): boolean {
+		if (this.stage.renderer.getContext().isContextLost()) return false;
+		if (now !== undefined) {
+			const wasTurning = this.animator.busy;
+			if (this.animator.update(now) || wasTurning) {
+				this.syncTransforms();
+				this.updateExposure();
+			}
+		} else if (this.animator.busy) {
 			this.animator.flush();
 			this.syncTransforms();
 			this.updateExposure();
@@ -278,12 +305,7 @@ export class CubeRenderer {
 		this.stage.setPixels(pixels);
 		this.stage.shadowDirty = true;
 		this.stage.render(this.back);
-		try {
-			// Read in the same task as the draw: the drawing buffer is not preserved past it.
-			return this.canvas.toDataURL('image/png');
-		} catch {
-			return null;
-		}
+		return true;
 	}
 
 	resize(cssSize: number) {

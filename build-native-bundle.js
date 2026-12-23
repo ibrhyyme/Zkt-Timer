@@ -3,7 +3,7 @@
  *
  * Output: native-bundle/
  *   index.html          (generated below — client-only boot shell)
- *   dist/               (app.min.js/css, the three worker bundles and locales/, copied from ./dist)
+ *   dist/               (app.min.js/css, the three worker bundles, solve-reel.js and locales/, copied from ./dist)
  *   public/             (runtime assets, copied from ./public minus exclusions)
  *
  * The directory layout mirrors the live site's URL structure on purpose: hardcoded
@@ -52,6 +52,7 @@ const DIST_FILES = [
 	'app.min.css',
 	'scramble-worker.js',
 	'cross-solver-worker.js',
+	'solve-reel.js',
 ];
 
 function copyDir(src, dest, excludes) {

@@ -185,6 +185,7 @@
 		"jsqr": "1.4.0",
 		"lodash": "^4.18.1",
 		"lokijs": "^1.5.12",
+		"mediabunny": "1.66.5",
 		"microphone-stream": "^6.0.1",
 		"nanoid": "^3.3.18",
 		"node-fetch": "^2.6.0",

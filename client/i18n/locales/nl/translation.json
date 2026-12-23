@@ -1522,6 +1522,9 @@
     "online_battle_enable_confirm": "Online battle wordt voor iedereen geopend: het klassement verschijnt in het menu en de pagina wordt indexeerbaar. Doorgaan?",
     "social_login_enabled": "Inloggen met Google en Apple",
     "social_login_enabled_desc": "Knoppen voor Apple en Google op het inlog- en registratiescherm, en koppelen in Gekoppelde accounts. Als dit uit staat, zien alleen admins ze. In de app zijn ze alleen zichtbaar in nieuwe versies met de plugin.",
+    "solve_video_enabled": "Solvevideo",
+    "solve_video_enabled_desc": "De video die de telefoon opneemt tijdens een solve met een smart cube. Als dit uit staat, zien alleen admins de cameraknop.",
+    "solve_video_stats_summary": "Gedeeld: {{shared}} · Opgeslagen in galerij: {{saved}}",
     "panel_hint": "Wijzigingen zijn binnen 60 seconden voor iedereen actief. Pagina's die je uitschakelt blijven zichtbaar voor admins.",
     "loading": "Laden...",
     "load_error": "Kon instellingen niet laden: {{message}}",
@@ -4304,6 +4307,29 @@
     "qytoys": "QYtoys",
     "place_hands_on_qytoys": "Plaats je handen op de QYtoys-timer om te starten"
   },
+  "solve_reel": {
+    "turn_on": "Solvevideo opnemen",
+    "turn_off": "Solvevideo stoppen",
+    "flip": "Camera wisselen",
+    "preparing": "Video wordt gemaakt",
+    "ready": "Je solvevideo is klaar",
+    "failed": "De video kon niet worden gemaakt",
+    "share": "Delen",
+    "discard": "Weggooien",
+    "update_for_sound": "Werk de app bij om geluid in je video's te krijgen",
+    "save": "Opslaan",
+    "saved": "Opgeslagen",
+    "save_failed": "Video opslaan is mislukt",
+    "pro_phases": "Met Pro staan de fases ook in de video",
+    "prev_pb": "Vorig PB {{time}}",
+    "discarded": "Video weggegooid",
+    "undo": "Ongedaan maken",
+    "settings": "Camera-instellingen",
+    "when": "Wanneer moet de video worden gemaakt?",
+    "when_asked": "Alleen als ik erom vraag",
+    "when_every": "Na elke solve",
+    "make": "Video maken"
+  },
   "smart_cube": {
     "puzzle_mismatch": "De verbonden smart cube is een {{cube}} en deze sessie is {{session}}. Wijzig het kubustype of verbind een {{session}} smart cube.",
     "puzzle_2x2_unsupported_here": "Een 2x2 smart cube kan hier niet worden gebruikt. Dit deel van de app werkt alleen met een 3x3.",
@@ -5051,6 +5077,7 @@
     "title": "Privacybeleid en gegevensbescherming",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Ontwikkelaar: İbrahim Yıldız.",
     "last_update": "Laatst bijgewerkt: 17 december 2026",
+    "last_update_solve_video": "Laatst bijgewerkt: 21 december 2026",
     "intro_1": "Bij ZKT Timer (\"Platform\", \"wij\") hechten we veel waarde aan de beveiliging en privacy van de persoonsgegevens van onze gebruikers (\"Gebruiker\", \"jij\"). Dit document is opgesteld conform de Turkse Wet bescherming persoonsgegevens nr. 6698 (\"KVKK\") en aanverwante wetgeving om je te informeren over de verwerking, opslag en doorgifte van je persoonsgegevens.",
     "intro_2": "Deze verklaring dient ter informatie. Je persoonsgegevens worden verwerkt op basis van de onderstaande wettelijke gronden; waar je uitdrukkelijke toestemming vereist is, wordt deze afzonderlijk en expliciet gevraagd.",
     "section_1_title": "1. Verwerkingsverantwoordelijke",
@@ -5079,6 +5106,7 @@
     "section_3_item_7": "<strong>Aankoopgegevens:</strong> status van het Pro-abonnement en transactie-ID's. Je betaalgegevens bereiken ons nooit; betalingen worden verwerkt door de app store waar je de aankoop doet.",
     "section_3_item_8": "<strong>Communicatie en community-content:</strong> berichten, kamerchats, meldingen, supportverzoeken en foto's of video's die je daaraan toevoegt.",
     "section_3_item_9": "<strong>Apparaatmachtigingen:</strong> Bluetooth (voor het verbinden van smart cubes en timers; op Android 11 en lager vereist Bluetooth-scannen ook locatietoegang, maar je locatie wordt niet verzameld), microfoon (het Stackmat-timersignaal wordt alleen lokaal op je apparaat verwerkt en niet opgenomen; als je een video toevoegt aan een supportverzoek, wordt het geluid meegestuurd), camera (om een foto of video aan een supportverzoek toe te voegen) en agenda (om gekozen wedstrijden aan je agenda toe te voegen; je bestaande afspraken worden niet gelezen) worden gevraagd zodra je de betreffende functie gebruikt. Toestemming voor meldingen wordt na het inloggen gevraagd; je kunt dit weigeren of uitschakelen in de instellingen van je apparaat.",
+    "section_3_item_9_solve_video": "<strong>Apparaatmachtigingen:</strong> Bluetooth (voor het verbinden van smart cubes en timers; op Android 11 en lager vereist Bluetooth-scannen ook locatietoegang, maar je locatie wordt niet verzameld), microfoon (het Stackmat-timersignaal wordt alleen lokaal op je apparaat verwerkt en niet opgenomen; solvevideo's worden met geluid opgenomen; als je een video toevoegt aan een supportverzoek, wordt het geluid meegestuurd), camera (om solvevideo's op te nemen en om een foto of video aan een supportverzoek toe te voegen), fotobibliotheek (alleen op iOS: alleen toevoegen, om een solvevideo in je bibliotheek te bewaren; je bestaande foto's worden niet gelezen) en agenda (om gekozen wedstrijden aan je agenda toe te voegen; je bestaande afspraken worden niet gelezen) worden gevraagd zodra je de betreffende functie gebruikt. Solvevideo's worden op je apparaat gemaakt en niet naar onze servers gestuurd; ze verlaten je apparaat alleen als je ze deelt. Toestemming voor meldingen wordt na het inloggen gevraagd; je kunt dit weigeren of uitschakelen in de instellingen van je apparaat.",
     "section_3_item_10": "<strong>Foutrapporten:</strong> Wanneer er een fout optreedt op de website of in de app, wordt een technisch rapport (de foutmelding en waar in de code het gebeurde, browser en besturingssysteem, de geopende pagina, de app-versie, de laatste stappen vóór de fout (geopende pagina's, welke knop of link is ingedrukt, mislukte verzoeken en verbroken verbindingen) en, als je bent ingelogd, je account) naar onze eigen server gestuurd. Dit wordt uitsluitend gebruikt om fouten op te sporen en te herstellen en om ze te koppelen aan je supportverzoeken, wordt niet gedeeld met derden en wordt verwijderd zodra de fout 90 dagen niet meer is voorgekomen. De stappen bevatten niet wat je typt en ook niet de inhoud van je berichten.",
     "section_4_title": "4. Methode en rechtsgrond voor gegevensverzameling",
     "section_4_text": "Je persoonsgegevens worden automatisch via elektronische weg verzameld via onze website, mobiele apps of e-mail. Deze gegevens worden verwerkt op basis van de volgende rechtsgronden uit artikel 5/2 van de KVKK:",
@@ -5424,6 +5452,10 @@
         "title": "Watch Timer",
         "desc": "Je Apple Watch houdt de tijd bij: hij start zodra je je hand optilt en stopt als je hem weer op tafel legt. Geen timer, raak het scherm niet aan."
       },
+      "solve_reel": {
+        "title": "Fases in je solvevideo",
+        "desc": "Met Pro toont je solvevideo Cross, F2L, OLL en PLL terwijl je oplost, met live TPS. Het laatste beeld voegt een fasebalk, het aantal draaien en de TPS toe."
+      },
       "room_climate": {
         "title": "Airco-afstandsbediening in kamers",
         "desc": "Win de ronde en de afstandsbediening is voor jou. Jij bepaalt het weer in de kamer."
@@ -5467,6 +5499,9 @@
       "watch_lift": "De tijd start zodra je je hand optilt",
       "watch_stop": "Hij stopt zodra je je hand weer op tafel legt",
       "watch_alone": "Het horloge blijft timen, ook zonder telefoon in de buurt",
+      "reel_phases": "De huidige fase licht op tijdens het oplossen",
+      "reel_tps": "Live TPS, aantal draaien in het laatste beeld",
+      "reel_signature": "De video is ondertekend met ZKT TIMER PRO",
       "climate_remote": "De Pro die de ronde wint, krijgt de afstandsbediening",
       "climate_effects": "Sneeuw, ijs, hitteflikkering en vlammen",
       "climate_readable": "Tijden en scrambles blijven altijd goed leesbaar"

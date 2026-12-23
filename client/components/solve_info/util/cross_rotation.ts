@@ -120,6 +120,14 @@ export function getCrossSide(scramble: string, crossTurns: string): string | nul
 	}
 }
 
+/** Rotation that puts down the face whose cross is solved in `state` (54 facelets), or null when none is. */
+export function crossRotationForState(state: string): string | null {
+	for (const side of SIDES) {
+		if (areEdgesSolved(side, state)) return CROSS_SIDE_ROTATION[side] || '';
+	}
+	return null;
+}
+
 export function getCrossRotation(scramble: string, crossTurns: string): string {
 	const side = getCrossSide(scramble, crossTurns);
 	if (!side) return '';
