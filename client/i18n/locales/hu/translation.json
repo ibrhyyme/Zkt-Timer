@@ -4264,6 +4264,9 @@
     "solves_description": "Nézd meg az összes Rubik-kocka kirakásodat. Teljesítményelemzés keveréssel, idővel és részletes adatokkal.",
     "leaderboards_title": "Online csata ranglista | ZKT Timer",
     "leaderboards_description": "A ZKT Timer online csata ranglistája. Értékelések okoskockás 1v1 meccsekből.",
+    "scramble_title": "Rubik-kocka Keverés Generátor: 2x2-7x7, Pyraminx, Megaminx",
+    "scramble_description": "Kérj véletlenszerű keverést 3x3-hoz, 2x2-höz, 4x4-hez és a többi WCA kirakóhoz, a megkevert kocka képével, hogy ellenőrizd a lépéseidet.",
+    "scramble_keywords": "rubik kocka keverés, keverés generátor, scramble generátor, 3x3 keverés, 2x2 keverés, 4x4 keverés, pyraminx keverés, megaminx keverés",
     "terms_title": "Felhasználási feltételek - ZKT Timer",
     "terms_description": "ZKT Timer felhasználási feltételek: szabályok, fiókok, tartalmak, valamint jogaid és kötelezettségeid.",
     "privacy_title": "Adatvédelmi irányelvek - ZKT Timer",
@@ -4954,6 +4957,32 @@
     "close": "Bezárás",
     "edit": "Szerkesztés",
     "save": "Mentés"
+  },
+  "scramble_page": {
+    "heading": "Rubik-kocka keverés generátor",
+    "intro": "Válassz kirakót, és kapsz egy véletlenszerű keverést, képpel arról, hogyan kell a kockának kinéznie a végén. Bármikor kérhetsz újat, vagy megnyithatod a keverést az időmérőben, és kirakhatod.",
+    "puzzle_label": "Kirakó",
+    "open_timer": "Megnyitás időmérőben",
+    "sections": [
+      {
+        "title": "Hogyan keverd meg a kockát",
+        "body": [
+          "Tartsd a kockát fehérrel felfelé és zölddel előre, majd végezd el a lépéseket balról jobbra. A végén hasonlítsd össze a kockádat a képpel. Ha nem egyeznek, valamelyik lépés félrement: rakd ki a kockát, és keverd meg újra."
+        ]
+      },
+      {
+        "title": "A lépések olvasása",
+        "body": [
+          "Minden betű egy oldal negyed fordulata az óramutató járásával egyező irányban: R jobb, L bal, U felső, D alsó, F elülső, B hátsó. Az aposztróf, mint az R' esetén, az óramutató járásával ellentétes irányt jelent, az R2 pedig fél fordulatot. 4x4-en és nagyobb kockákon az Rw a két külső réteget forgatja együtt, a 3Rw hármat. A Pyraminx, Megaminx, Skewb, Square-1 és Clock saját jelölést használ."
+        ]
+      },
+      {
+        "title": "Hogyan készülnek a keverések",
+        "body": [
+          "2x2, 3x3, Pyraminx, Skewb, Square-1 és Clock esetén a generátor véletlenszerű állást választ, és kiszámolja az oda vezető lépéseket. Ezt random state keverésnek hívják. A 4x4-7x7 kockák és a Megaminx véletlen lépések hosszú sorozatát kapják. Ezek a keverések gyakorlásra valók, a versenyeken a WCA saját programját használják."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Sötét",

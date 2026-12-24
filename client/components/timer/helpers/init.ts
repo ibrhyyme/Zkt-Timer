@@ -11,6 +11,8 @@ import { getSolveDb } from '../../../db/solves/init';
 import { migrateLokiSettingToWcaSubset } from '../../../db/solves/migrate_wca_subset';
 import { getActiveSessionId } from '../../../db/sessions/active';
 import { followSessionBucket } from './session_bucket';
+import { serveCarriedScramble } from './carried_scramble';
+import { lockedScrambleFor } from './scramble_lock';
 
 export async function initTimer(dispatch: Dispatch<any>, context: ITimerContext) {
 	const { inModal } = context;
@@ -18,6 +20,7 @@ export async function initTimer(dispatch: Dispatch<any>, context: ITimerContext)
 	const cubeType = getSetting('cube_type');
 	const ct = getCubeTypeInfoById(cubeType);
 	let bucketMoved = false;
+	let carriedServed = false;
 
 	if (!inModal) {
 		if (!sessionId || (sessionId && !fetchSessionById(sessionId))) {
@@ -57,6 +60,7 @@ export async function initTimer(dispatch: Dispatch<any>, context: ITimerContext)
 		// timer back on the main session while the stored bucket may still be the one of the
 		// session it was last switched to (session_bucket.ts).
 		bucketMoved = followSessionBucket(getActiveSessionId());
+		carriedServed = serveCarriedScramble();
 	}
 
 	// On page load, load last solve's time into timer — scoped to the timer's session and
@@ -75,7 +79,9 @@ export async function initTimer(dispatch: Dispatch<any>, context: ITimerContext)
 
 	// Generate scramble on initial page load. A moved bucket already asked for its own; one
 	// built from this mount's context (the old bucket) could land after it and win.
-	if (!bucketMoved) {
+	// The layout puts the locked scramble up (useScrambleForBucket); a new one would replace it.
+	const lockServed = !inModal && !!lockedScrambleFor(getSetting('cube_type'), getSetting('scramble_subset'));
+	if (!bucketMoved && !carriedServed && !lockServed) {
 		resetScramble(context);
 	}
 }

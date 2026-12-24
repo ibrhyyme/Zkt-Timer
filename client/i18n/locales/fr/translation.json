@@ -4300,6 +4300,9 @@
     "solves_description": "Consulte toutes tes résolutions de Rubik's Cube. Analyse de performance avec mélange, temps et détails de chaque essai.",
     "leaderboards_title": "Classement Online Battle | ZKT Timer",
     "leaderboards_description": "Le classement Online Battle de ZKT Timer. Scores des matches en 1v1 disputés avec des smart cubes.",
+    "scramble_title": "Générateur de Mélange Rubik's Cube : 2x2 à 7x7, Pyraminx, Megaminx",
+    "scramble_description": "Obtiens un mélange aléatoire pour le 3x3, le 2x2, le 4x4 et les autres puzzles WCA, avec l'image du cube mélangé pour vérifier tes mouvements.",
+    "scramble_keywords": "générateur de mélange rubik's cube, mélange rubik's cube, générateur de scramble, mélange 3x3, mélange 2x2, mélange 4x4, mélange pyraminx, mélange megaminx",
     "terms_title": "Conditions d'utilisation - ZKT Timer",
     "terms_description": "Conditions d'utilisation de ZKT Timer : règles d'usage, comptes, contenus ainsi que tes droits et responsabilités en tant qu'utilisateur.",
     "privacy_title": "Politique de confidentialité - ZKT Timer",
@@ -4990,6 +4993,32 @@
     "close": "Fermer",
     "edit": "Modifier",
     "save": "Enregistrer"
+  },
+  "scramble_page": {
+    "heading": "Générateur de mélange Rubik's Cube",
+    "intro": "Choisis un puzzle et tu obtiens un mélange aléatoire, avec une image de ce que le cube doit donner à la fin. Prends-en un nouveau quand tu veux, ou ouvre le mélange dans le chrono et résous-le.",
+    "puzzle_label": "Puzzle",
+    "open_timer": "Ouvrir dans le chrono",
+    "sections": [
+      {
+        "title": "Comment mélanger le cube",
+        "body": [
+          "Tiens le cube avec le blanc en haut et le vert devant, puis fais les mouvements de gauche à droite. À la fin, compare ton cube à l'image. S'ils sont différents, un mouvement a été raté : résous le cube et mélange-le à nouveau."
+        ]
+      },
+      {
+        "title": "Lire les mouvements",
+        "body": [
+          "Chaque lettre est un quart de tour d'une face dans le sens horaire : R droite, L gauche, U haut, D bas, F avant, B arrière. L'apostrophe, comme dans R', veut dire sens antihoraire, et R2 est un demi-tour. Sur le 4x4 et les cubes plus grands, Rw tourne ensemble les deux couches extérieures et 3Rw en tourne trois. Pyraminx, Megaminx, Skewb, Square-1 et Clock ont chacun leur propre notation."
+        ]
+      },
+      {
+        "title": "Comment les mélanges sont générés",
+        "body": [
+          "Pour le 2x2, le 3x3, le Pyraminx, le Skewb, le Square-1 et le Clock, le générateur tire une position au hasard et calcule les mouvements qui y mènent. On parle de mélange random state. Du 4x4 au 7x7 et sur Megaminx, c'est une longue suite de mouvements aléatoires. Ces mélanges servent à l'entraînement ; les compétitions utilisent le programme de la WCA."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Sombre",

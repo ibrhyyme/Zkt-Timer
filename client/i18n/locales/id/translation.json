@@ -4228,6 +4228,9 @@
     "solves_description": "Lihat semua solve rubik kamu. Analisis performa dengan scramble, waktu, dan detail solve.",
     "leaderboards_title": "Papan Peringkat Battle Online | ZKT Timer",
     "leaderboards_description": "Papan peringkat Online Battle ZKT Timer. Rating dari duel 1v1 menggunakan smart cube.",
+    "scramble_title": "Generator Scramble Rubik: 2x2 sampai 7x7, Pyraminx, Megaminx",
+    "scramble_description": "Dapatkan scramble acak untuk 3x3, 2x2, 4x4, dan puzzle WCA lainnya, dengan gambar cube yang sudah diacak untuk mencocokkan langkahmu.",
+    "scramble_keywords": "generator scramble rubik, acak rubik, acakan rubik 3x3, scramble 3x3, scramble 2x2, scramble 4x4, scramble pyraminx, scramble megaminx",
     "terms_title": "Ketentuan Layanan - ZKT Timer",
     "terms_description": "Ketentuan layanan ZKT Timer: aturan penggunaan, akun, konten, serta hak dan tanggung jawabmu sebagai pengguna.",
     "privacy_title": "Kebijakan Privasi - ZKT Timer",
@@ -4918,6 +4921,32 @@
     "close": "Tutup",
     "edit": "Edit",
     "save": "Simpan"
+  },
+  "scramble_page": {
+    "heading": "Generator scramble rubik",
+    "intro": "Pilih puzzle dan kamu mendapat scramble acak, dengan gambar bentuk akhirnya setelah semua langkah selesai. Ambil yang baru kapan saja, atau buka scramble ini di timer dan selesaikan.",
+    "puzzle_label": "Puzzle",
+    "open_timer": "Buka di timer",
+    "sections": [
+      {
+        "title": "Cara mengacak rubik",
+        "body": [
+          "Pegang cube dengan putih di atas dan hijau di depan, lalu lakukan langkah dari kiri ke kanan. Setelah selesai, cocokkan cube dengan gambar. Kalau tidak sama, ada langkah yang salah: selesaikan cube lalu acak lagi."
+        ]
+      },
+      {
+        "title": "Cara membaca langkah",
+        "body": [
+          "Setiap huruf adalah seperempat putaran searah jarum jam pada satu sisi: R kanan, L kiri, U atas, D bawah, F depan, B belakang. Tanda petik, seperti di R', berarti berlawanan arah jarum jam, dan R2 berarti setengah putaran. Di 4x4 dan cube yang lebih besar, Rw memutar dua lapisan terluar sekaligus dan 3Rw memutar tiga. Pyraminx, Megaminx, Skewb, Square-1, dan Clock punya notasi masing-masing."
+        ]
+      },
+      {
+        "title": "Cara scramble dibuat",
+        "body": [
+          "Untuk 2x2, 3x3, Pyraminx, Skewb, Square-1, dan Clock, generator memilih satu posisi acak lalu menghitung langkah menuju posisi itu. Ini disebut scramble random state. 4x4 sampai 7x7 dan Megaminx mendapat rangkaian panjang langkah acak. Scramble ini untuk latihan; kompetisi memakai program milik WCA sendiri."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Gelap",

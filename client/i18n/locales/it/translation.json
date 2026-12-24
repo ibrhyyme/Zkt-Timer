@@ -4300,6 +4300,9 @@
     "solves_description": "Visualizza tutte le tue risoluzioni del cubo di Rubik. Analisi delle prestazioni con dettagli su scramble, tempo e risoluzione.",
     "leaderboards_title": "Classifica Battle online | ZKT Timer",
     "leaderboards_description": "La classifica Online Battle di ZKT Timer. Punteggi delle sfide 1v1 giocate con smart cube.",
+    "scramble_title": "Generatore di Scramble per Cubo di Rubik: 2x2-7x7, Megaminx",
+    "scramble_description": "Ottieni uno scramble casuale per 3x3, 2x2, 4x4 e gli altri puzzle WCA, con l'immagine del cubo mescolato per controllare le tue mosse.",
+    "scramble_keywords": "generatore scramble, scramble cubo di rubik, scramble 3x3, scramble 2x2, scramble 4x4, scramble pyraminx, scramble megaminx, mescolare cubo di rubik",
     "terms_title": "Termini di servizio - ZKT Timer",
     "terms_description": "Termini di servizio di ZKT Timer: regole di utilizzo, account, contenuti, diritti e doveri dell'utente.",
     "privacy_title": "Informativa sulla privacy - ZKT Timer",
@@ -4990,6 +4993,32 @@
     "close": "Chiudi",
     "edit": "Modifica",
     "save": "Salva"
+  },
+  "scramble_page": {
+    "heading": "Generatore di scramble per cubo di Rubik",
+    "intro": "Scegli un puzzle e ricevi uno scramble casuale, con l'immagine di come deve apparire il cubo alla fine. Prendine uno nuovo quando vuoi, oppure apri lo scramble nel timer e risolvilo.",
+    "puzzle_label": "Puzzle",
+    "open_timer": "Apri nel timer",
+    "sections": [
+      {
+        "title": "Come mescolare il cubo",
+        "body": [
+          "Tieni il cubo con il bianco in alto e il verde davanti ed esegui le mosse da sinistra a destra. Alla fine confronta il cubo con l'immagine. Se non corrispondono, una mossa è andata storta: risolvi il cubo e mescolalo di nuovo."
+        ]
+      },
+      {
+        "title": "Come leggere le mosse",
+        "body": [
+          "Ogni lettera è un quarto di giro di una faccia in senso orario: R destra, L sinistra, U sopra, D sotto, F davanti, B dietro. L'apostrofo, come in R', indica il senso antiorario, e R2 è mezzo giro. Sul 4x4 e sui cubi più grandi, Rw gira insieme i due strati esterni e 3Rw ne gira tre. Pyraminx, Megaminx, Skewb, Square-1 e Clock hanno ciascuno la propria notazione."
+        ]
+      },
+      {
+        "title": "Come vengono creati gli scramble",
+        "body": [
+          "Per 2x2, 3x3, Pyraminx, Skewb, Square-1 e Clock, il generatore sceglie una posizione casuale e calcola le mosse che ci arrivano. Si chiama scramble random state. Dal 4x4 al 7x7 e sul Megaminx si usa una lunga sequenza di mosse casuali. Gli scramble servono per allenarsi; le gare usano il programma della WCA."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Scuro",

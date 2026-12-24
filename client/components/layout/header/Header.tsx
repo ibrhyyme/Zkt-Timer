@@ -104,6 +104,7 @@ export function getPageKeywords(currentPath: string, t: TFunction): string {
 	if (currentPath === '/timer') return t('seo.timer_keywords', fallback);
 	if (currentPath === '/trainer' || currentPath.startsWith('/trainer')) return t('seo.trainer_keywords', fallback);
 	if (currentPath.startsWith('/rooms')) return t('seo.rooms_keywords', fallback);
+	if (currentPath === '/scramble') return t('seo.scramble_keywords', fallback);
 	if (currentPath === '/battle' || currentPath.startsWith('/battle/')) return t('seo.battle_keywords', fallback);
 	if (currentPath === '/ranks' || currentPath === '/community/leaderboards') return t('seo.leaderboards_keywords', fallback);
 	if (currentPath === '/stats') return t('seo.stats_keywords', fallback);
@@ -421,6 +422,9 @@ export function resolvePageSeo(
 	} else if (currentPath.startsWith('/rooms')) {
 		title = t('seo.rooms_title');
 		description = t('seo.rooms_description');
+	} else if (currentPath === '/scramble') {
+		title = t('seo.scramble_title');
+		description = t('seo.scramble_description');
 	} else if (currentPath.startsWith('/settings')) {
 		title = t('seo.settings_title');
 		description = t('seo.settings_description');

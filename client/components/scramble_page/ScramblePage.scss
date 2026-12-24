@@ -1,0 +1,86 @@
+@import '../../styles/config';
+
+.#{$namespace}-scramble-page {
+	width: 100%;
+	max-width: 760px;
+	margin: 0 auto;
+	padding-bottom: $zt-space-7;
+	color: rgb(var(--text-color));
+
+	&__intro {
+		margin: $zt-space-4 0 $zt-space-5;
+		max-width: 68ch;
+		font-size: 1rem;
+		line-height: 1.6;
+		color: rgba(var(--text-color), 0.85);
+	}
+
+	&__tool {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-4;
+		margin-bottom: $zt-space-6;
+		padding: $zt-space-5;
+		background: $zt-card-bg;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-md;
+
+		@include content-mobile {
+			padding: $zt-space-4;
+		}
+	}
+
+	&__puzzle {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-3;
+	}
+
+	&__label {
+		font-size: 0.875rem;
+		color: $zt-text-muted;
+	}
+
+	// The lines a 3x3 scramble can take, so the picture and buttons below hold still between two.
+	// ScrambleLines measures its longest line against this box.
+	&__scramble {
+		container-type: inline-size;
+		min-height: 3.2em;
+		font-family: $zt-font-mono;
+		font-size: 1.25rem;
+		font-weight: 500;
+		line-height: 1.6;
+		overflow-wrap: break-word;
+		user-select: text;
+		-webkit-user-select: text;
+
+		@include content-mobile {
+			min-height: 4.8em;
+		}
+
+		&--555,
+		&--666,
+		&--777,
+		&--minx {
+			font-size: 1rem;
+		}
+	}
+
+	&__picture {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 260px;
+
+		// The Clock drawing grows with its width; at this one it stays inside the height.
+		> * {
+			max-width: 480px;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-3;
+	}
+}

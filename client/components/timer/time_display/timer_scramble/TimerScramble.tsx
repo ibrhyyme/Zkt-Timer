@@ -11,13 +11,13 @@ import Button from '../../../common/button/Button';
 import { TimerContext } from '../../Timer';
 import block from '../../../../styles/bem';
 import { resetScramble } from '../../helpers/scramble';
+import { storeLockedScramble } from '../../helpers/scramble_lock';
 import { useScrambleForBucket, useScrambleHistory } from '../../helpers/scramble_navigation';
 import SmartScramble from './smart_scramble/SmartScramble';
 import { setTimerParam, setTimerParams } from '../../helpers/params';
 import { smartCubeSelected } from '../../helpers/util';
 import { useSettings } from '../../../../util/hooks/useSettings';
 import { useSmartCubeStore } from '../../../../util/hooks/useSmartCubeStore';
-import { setSetting } from '../../../../db/settings/update';
 import { toggleDnfSolveDb, togglePlusTwoSolveDb } from '../../../../db/solves/operations';
 import { useLatestSolve } from '../../../../util/hooks/useLatestSolve';
 import { useWarmup, warmupLocksSolve } from '../../../../lib/warmup/store';
@@ -85,9 +85,7 @@ export default function TimerScramble() {
 		}
 		setTimerParam('scrambleLocked', !scrambleLocked);
 
-		const lockedScramble = scrambleLocked ? null : scramble;
-
-		setSetting('locked_scramble', lockedScramble);
+		storeLockedScramble(scrambleLocked ? null : scramble, cubeType, context.scrambleSubset);
 	}
 
 	function toggleEditScramble() {

@@ -12,10 +12,10 @@ import { toggleDnfSolveDb, togglePlusTwoSolveDb } from '../../db/solves/operatio
 import { deleteSolveDb } from '../../db/solves/update';
 import { setTimerParam } from './helpers/params';
 import { resetScramble } from './helpers/scramble';
+import { storeLockedScramble } from './helpers/scramble_lock';
 import { useScrambleHistory } from './helpers/scramble_navigation';
 import { smartCubeSelected } from './helpers/util';
 import { useNavLabelFit } from './helpers/useNavLabelFit';
-import { setSetting } from '../../db/settings/update';
 import block from '../../styles/bem';
 import { hapticNotification } from '../../util/native-plugins';
 import './TimerControls.scss';
@@ -90,8 +90,7 @@ export default function TimerControls() {
         }
         setTimerParam('scrambleLocked', !scrambleLocked);
 
-        const newLockedScramble = scrambleLocked ? null : scramble;
-        setSetting('locked_scramble', newLockedScramble);
+        storeLockedScramble(scrambleLocked ? null : scramble, context.cubeType, context.scrambleSubset);
     }
 
     // Toggle edit scramble

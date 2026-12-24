@@ -43,6 +43,7 @@ export interface AllSettings {
 	session_id: string;
 	custom_cube_types: CustomCubeType[];
 	locked_scramble: string;
+	locked_scramble_bucket: string | null; // Cube type and subset it was locked in (scramble_lock.ts)
 	smart_cube_size: number;
 	stackmat_auto_inspection: number; // 0 = off, >0 = delay time (seconds)
 	stackmat_auto_inspection_warning_shown: boolean; // Was warning modal shown?
@@ -284,6 +285,7 @@ const defaultSettings: AllSettings = {
 	cube_type: 'wca',
 	session_id: null,
 	locked_scramble: null,
+	locked_scramble_bucket: null,
 	custom_cube_types: [],
 
 	haptic_feedback: true,
@@ -542,6 +544,7 @@ export const GLOBAL_SETTING_KEYS = new Set<keyof AllSettings>([
 // Device-local transient state — never synced to the server.
 export const LOCAL_ONLY_SETTING_KEYS = new Set<keyof AllSettings>([
 	'locked_scramble',
+	'locked_scramble_bucket',
 ]);
 
 export function isGlobalSetting(key: keyof AllSettings): boolean {

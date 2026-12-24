@@ -4264,6 +4264,9 @@
     "solves_description": "Bekijk al je Rubik's kubus solves. Prestatieanalyse met scramble, tijd en solve-details.",
     "leaderboards_title": "Online Battle Klassement | ZKT Timer",
     "leaderboards_description": "Het ZKT Timer Online Battle klassement. Beoordelingen van 1v1-matches gespeeld met smart cubes.",
+    "scramble_title": "Rubik's Kubus Scramble Generator: 2x2 tot 7x7, Pyraminx, Megaminx",
+    "scramble_description": "Krijg een willekeurige scramble voor de 3x3, 2x2, 4x4 en andere WCA-puzzels, met een afbeelding van de gescramblede kubus om je zetten te controleren.",
+    "scramble_keywords": "rubiks kubus scramble, scramble generator, 3x3 scramble, 2x2 scramble, 4x4 scramble, pyraminx scramble, megaminx scramble, rubiks kubus husselen",
     "terms_title": "Algemene voorwaarden - ZKT Timer",
     "terms_description": "ZKT Timer algemene voorwaarden: gebruiksregels, accounts, content en je rechten en plichten als gebruiker.",
     "privacy_title": "Privacybeleid - ZKT Timer",
@@ -4954,6 +4957,32 @@
     "close": "Sluiten",
     "edit": "Bewerken",
     "save": "Opslaan"
+  },
+  "scramble_page": {
+    "heading": "Rubik's kubus scramble generator",
+    "intro": "Kies een puzzel en je krijgt een willekeurige scramble, met een afbeelding van hoe de kubus er na afloop uit moet zien. Pak een nieuwe wanneer je wilt, of open de scramble in de timer en los hem op.",
+    "puzzle_label": "Puzzel",
+    "open_timer": "Open in timer",
+    "sections": [
+      {
+        "title": "Zo scramble je de kubus",
+        "body": [
+          "Houd de kubus met wit boven en groen voor en doe de zetten van links naar rechts. Vergelijk je kubus aan het eind met de afbeelding. Komen ze niet overeen, dan ging er een zet mis: los de kubus op en scramble hem opnieuw."
+        ]
+      },
+      {
+        "title": "De zetten lezen",
+        "body": [
+          "Elke letter is een kwartslag van één kant met de klok mee: R rechts, L links, U boven, D onder, F voor, B achter. Een apostrof, zoals in R', betekent tegen de klok in, en R2 is een halve slag. Op de 4x4 en grotere kubussen draait Rw de twee buitenste lagen samen en 3Rw drie. Pyraminx, Megaminx, Skewb, Square-1 en Clock hebben elk hun eigen notatie."
+        ]
+      },
+      {
+        "title": "Hoe de scrambles worden gemaakt",
+        "body": [
+          "Voor 2x2, 3x3, Pyraminx, Skewb, Square-1 en Clock kiest de generator een willekeurige stand en berekent hij de zetten die daarheen leiden. Dat heet een random-state scramble. 4x4 tot 7x7 en Megaminx krijgen een lange reeks willekeurige zetten. De scrambles zijn om te oefenen; wedstrijden gebruiken het eigen programma van de WCA."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Donker",

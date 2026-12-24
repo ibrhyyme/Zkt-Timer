@@ -4300,6 +4300,9 @@
     "solves_description": "Vezi toate rezolvările tale pentru cubul Rubik. Analiză de performanță cu scramble, timp și detaliile rezolvării.",
     "leaderboards_title": "Clasament Battle Online | ZKT Timer",
     "leaderboards_description": "Clasamentul ZKT Timer Online Battle. Punctaje din meciuri 1v1 jucate cu smart cube-uri.",
+    "scramble_title": "Generator Scramble Cub Rubik: 2x2-7x7, Pyraminx, Megaminx",
+    "scramble_description": "Obține un scramble aleatoriu pentru 3x3, 2x2, 4x4 și celelalte puzzle-uri WCA, cu imaginea cubului amestecat ca să-ți verifici mutările.",
+    "scramble_keywords": "generator scramble, scramble cub rubik, scramble 3x3, scramble 2x2, scramble 4x4, scramble pyraminx, scramble megaminx, amestecare cub rubik",
     "terms_title": "Termeni și condiții - ZKT Timer",
     "terms_description": "Termenii și condițiile ZKT Timer: reguli de utilizare, conturi, conținut și drepturile sau responsabilitățile tale ca utilizator.",
     "privacy_title": "Politica de confidențialitate - ZKT Timer",
@@ -4990,6 +4993,32 @@
     "close": "Închide",
     "edit": "Editează",
     "save": "Salvează"
+  },
+  "scramble_page": {
+    "heading": "Generator de scramble pentru cubul Rubik",
+    "intro": "Alege un puzzle și primești un scramble aleatoriu, cu o imagine a cubului așa cum trebuie să arate la final. Ia unul nou oricând vrei sau deschide scramble-ul în timer și rezolvă-l.",
+    "puzzle_label": "Puzzle",
+    "open_timer": "Deschide în timer",
+    "sections": [
+      {
+        "title": "Cum amesteci cubul",
+        "body": [
+          "Ține cubul cu albul sus și verdele în față și fă mutările de la stânga la dreapta. La final compară cubul cu imaginea. Dacă nu se potrivesc, o mutare a ieșit greșit: rezolvă cubul și amestecă-l din nou."
+        ]
+      },
+      {
+        "title": "Cum citești mutările",
+        "body": [
+          "Fiecare literă este un sfert de rotație al unei fețe în sensul acelor de ceasornic: R dreapta, L stânga, U sus, D jos, F față, B spate. Apostroful, ca în R', înseamnă invers acelor de ceasornic, iar R2 este o jumătate de rotație. Pe 4x4 și pe cuburile mai mari, Rw rotește împreună cele două straturi exterioare, iar 3Rw trei. Pyraminx, Megaminx, Skewb, Square-1 și Clock au fiecare notația proprie."
+        ]
+      },
+      {
+        "title": "Cum se generează scramble-urile",
+        "body": [
+          "Pentru 2x2, 3x3, Pyraminx, Skewb, Square-1 și Clock, generatorul alege o poziție aleatorie și calculează mutările care duc la ea. Se numește scramble random state. Cuburile 4x4-7x7 și Megaminx primesc un șir lung de mutări aleatorii. Scramble-urile sunt pentru antrenament; competițiile folosesc programul propriu al WCA."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Întunecat",

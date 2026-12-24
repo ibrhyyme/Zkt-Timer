@@ -4336,6 +4336,9 @@
     "solves_description": "Prohlédni si všechna svá složení Rubikovy kostky. Analýza výkonu se scramble, časem a detaily složení.",
     "leaderboards_title": "Žebříček online bitev | ZKT Timer",
     "leaderboards_description": "Žebříček online bitev na ZKT Timer. Hodnocení z 1v1 zápasů odehraných se smart kostkami.",
+    "scramble_title": "Generátor Scramblů na Rubikovu Kostku: 2x2-7x7, Megaminx",
+    "scramble_description": "Získej náhodný scramble pro 3x3, 2x2, 4x4 a další hlavolamy WCA s obrázkem zamíchané kostky, podle kterého si ověříš tahy.",
+    "scramble_keywords": "generátor scramblů, scramble rubikova kostka, scramble 3x3, scramble 2x2, scramble 4x4, scramble pyraminx, scramble megaminx, zamíchání rubikovy kostky",
     "terms_title": "Podmínky služby - ZKT Timer",
     "terms_description": "Podmínky služby ZKT Timer: pravidla používání, účty, obsah a tvá práva a povinnosti uživatele.",
     "privacy_title": "Zásady ochrany soukromí - ZKT Timer",
@@ -5026,6 +5029,32 @@
     "close": "Zavřít",
     "edit": "Upravit",
     "save": "Uložit"
+  },
+  "scramble_page": {
+    "heading": "Generátor scramblů na Rubikovu kostku",
+    "intro": "Vyber hlavolam a dostaneš náhodný scramble s obrázkem, jak má kostka na konci vypadat. Kdykoli si vezmi nový, nebo scramble otevři v časovači a slož ho.",
+    "puzzle_label": "Hlavolam",
+    "open_timer": "Otevřít v časovači",
+    "sections": [
+      {
+        "title": "Jak zamíchat kostku",
+        "body": [
+          "Drž kostku bílou nahoru a zelenou dopředu a prováděj tahy zleva doprava. Na konci porovnej kostku s obrázkem. Pokud nesouhlasí, některý tah se nepovedl: slož kostku a zamíchej ji znovu."
+        ]
+      },
+      {
+        "title": "Jak číst tahy",
+        "body": [
+          "Každé písmeno je čtvrtotočka jedné strany po směru hodinových ručiček: R pravá, L levá, U horní, D dolní, F přední, B zadní. Apostrof, jako v R', znamená proti směru hodinových ručiček a R2 je půlotočka. Na 4x4 a větších kostkách otáčí Rw dvěma vnějšími vrstvami najednou a 3Rw třemi. Pyraminx, Megaminx, Skewb, Square-1 a Clock mají každý vlastní zápis."
+        ]
+      },
+      {
+        "title": "Jak scrambly vznikají",
+        "body": [
+          "Pro 2x2, 3x3, Pyraminx, Skewb, Square-1 a Clock generátor vybere náhodný stav a spočítá tahy, které k němu vedou. Říká se tomu random state scramble. Kostky 4x4 až 7x7 a Megaminx dostanou dlouhou řadu náhodných tahů. Scrambly jsou na trénink, soutěže používají vlastní program WCA."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Tmavý",

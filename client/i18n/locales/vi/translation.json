@@ -4228,6 +4228,9 @@
     "solves_description": "Xem lại toàn bộ các lượt giải Rubik của bạn. Phân tích thành tích kèm scramble, thời gian và chi tiết lượt giải.",
     "leaderboards_title": "Bảng xếp hạng Online Battle | ZKT Timer",
     "leaderboards_description": "Bảng xếp hạng Online Battle trên ZKT Timer. Điểm xếp hạng từ các trận đấu 1v1 bằng smart cube.",
+    "scramble_title": "Tạo Scramble Rubik: 2x2 đến 7x7, Pyraminx, Megaminx",
+    "scramble_description": "Lấy scramble ngẫu nhiên cho 3x3, 2x2, 4x4 và các loại rubik WCA khác, kèm hình khối đã xáo để bạn kiểm tra các bước xoay.",
+    "scramble_keywords": "tạo scramble rubik, scramble rubik, scramble 3x3, scramble 2x2, scramble 4x4, scramble pyraminx, scramble megaminx, xáo rubik",
     "terms_title": "Điều khoản dịch vụ - ZKT Timer",
     "terms_description": "Điều khoản dịch vụ của ZKT Timer: quy tắc sử dụng, tài khoản, nội dung cùng quyền và trách nhiệm của bạn.",
     "privacy_title": "Chính sách quyền riêng tư - ZKT Timer",
@@ -4918,6 +4921,32 @@
     "close": "Đóng",
     "edit": "Sửa",
     "save": "Lưu"
+  },
+  "scramble_page": {
+    "heading": "Tạo scramble rubik",
+    "intro": "Chọn loại rubik và bạn sẽ có một scramble ngẫu nhiên, kèm hình cho biết khối phải trông thế nào khi xáo xong. Lấy scramble mới bất cứ lúc nào, hoặc mở scramble trong timer rồi giải.",
+    "puzzle_label": "Loại rubik",
+    "open_timer": "Mở trong timer",
+    "sections": [
+      {
+        "title": "Cách xáo rubik",
+        "body": [
+          "Cầm khối với mặt trắng ở trên và mặt xanh lá phía trước, rồi xoay các bước từ trái sang phải. Cuối cùng so khối của bạn với hình. Nếu không giống nhau thì đã có một bước bị sai: giải khối rồi xáo lại."
+        ]
+      },
+      {
+        "title": "Cách đọc các bước xoay",
+        "body": [
+          "Mỗi chữ cái là một phần tư vòng theo chiều kim đồng hồ của một mặt: R phải, L trái, U trên, D dưới, F trước, B sau. Dấu phẩy trên, như trong R', nghĩa là ngược chiều kim đồng hồ, còn R2 là nửa vòng. Trên 4x4 và các khối lớn hơn, Rw xoay hai tầng ngoài cùng lúc và 3Rw xoay ba tầng. Pyraminx, Megaminx, Skewb, Square-1 và Clock có ký hiệu riêng."
+        ]
+      },
+      {
+        "title": "Scramble được tạo ra thế nào",
+        "body": [
+          "Với 2x2, 3x3, Pyraminx, Skewb, Square-1 và Clock, bộ tạo chọn một trạng thái ngẫu nhiên rồi tính các bước xoay dẫn đến trạng thái đó. Cách này gọi là scramble random state. 4x4 đến 7x7 và Megaminx dùng một chuỗi dài các bước xoay ngẫu nhiên. Các scramble này dùng để luyện tập; các giải đấu dùng phần mềm riêng của WCA."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Tối",

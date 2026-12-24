@@ -4300,6 +4300,9 @@
     "solves_description": "Veja todas as suas resoluções de cubo mágico. Análise de desempenho com embaralhamento, tempo e detalhes de cada tentativa.",
     "leaderboards_title": "Classificação da Batalha Online | ZKT Timer",
     "leaderboards_description": "Classificação da Batalha Online do ZKT Timer. Pontuações de partidas 1v1 disputadas com cubos inteligentes.",
+    "scramble_title": "Gerador de Embaralhamento de Cubo Mágico: 2x2 a 7x7, Megaminx",
+    "scramble_description": "Gere um embaralhamento aleatório para 3x3, 2x2, 4x4 e outros puzzles da WCA, com a imagem do cubo embaralhado para conferir seus movimentos.",
+    "scramble_keywords": "gerador de embaralhamento, embaralhamento cubo mágico, gerador de scramble, embaralhar cubo mágico, scramble 3x3, scramble 2x2, scramble 4x4, scramble pyraminx",
     "terms_title": "Termos de Serviço - ZKT Timer",
     "terms_description": "Termos de serviço do ZKT Timer: regras de uso, contas, conteúdo e seus direitos e deveres como usuário.",
     "privacy_title": "Política de Privacidade - ZKT Timer",
@@ -4990,6 +4993,32 @@
     "close": "Fechar",
     "edit": "Editar",
     "save": "Salvar"
+  },
+  "scramble_page": {
+    "heading": "Gerador de embaralhamento de cubo mágico",
+    "intro": "Escolha um puzzle e receba um embaralhamento aleatório, com a imagem de como o cubo deve ficar no final. Peça outro quando quiser, ou abra o embaralhamento no timer e resolva.",
+    "puzzle_label": "Puzzle",
+    "open_timer": "Abrir no timer",
+    "sections": [
+      {
+        "title": "Como embaralhar o cubo",
+        "body": [
+          "Segure o cubo com o branco em cima e o verde na frente e faça os movimentos da esquerda para a direita. No final, compare seu cubo com a imagem. Se não estiverem iguais, algum movimento saiu errado: resolva o cubo e embaralhe de novo."
+        ]
+      },
+      {
+        "title": "Como ler os movimentos",
+        "body": [
+          "Cada letra é um quarto de volta de um lado no sentido horário: R direita, L esquerda, U cima, D baixo, F frente, B trás. O apóstrofo, como em R', indica sentido anti-horário, e R2 é meia volta. No 4x4 e em cubos maiores, Rw gira as duas camadas externas juntas e 3Rw gira três. Pyraminx, Megaminx, Skewb, Square-1 e Clock têm cada um sua própria notação."
+        ]
+      },
+      {
+        "title": "Como os embaralhamentos são gerados",
+        "body": [
+          "Para 2x2, 3x3, Pyraminx, Skewb, Square-1 e Clock, o gerador sorteia uma posição e calcula os movimentos que levam até ela. Isso se chama embaralhamento random state. Do 4x4 ao 7x7 e no Megaminx, é uma sequência longa de movimentos aleatórios. Os embaralhamentos são para treino; as competições usam o programa da própria WCA."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Escuro",

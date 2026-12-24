@@ -4264,6 +4264,9 @@
     "solves_description": "View all your Rubik's cube solves. Performance analysis with scramble, time and solve details.",
     "leaderboards_title": "Online Battle Leaderboard | ZKT Timer",
     "leaderboards_description": "The ZKT Timer Online Battle leaderboard. Ratings from 1v1 matches played with smart cubes.",
+    "scramble_title": "Rubik's Cube Scramble Generator: 2x2 to 7x7, Pyraminx, Megaminx",
+    "scramble_description": "Get a random scramble for the 3x3, 2x2, 4x4 and other WCA puzzles, with a picture of the scrambled cube to check your moves against.",
+    "scramble_keywords": "rubik's cube scramble generator, 3x3 scramble, 2x2 scramble, 4x4 scramble, pyraminx scramble, megaminx scramble, random state scramble",
     "terms_title": "Terms of Service - ZKT Timer",
     "terms_description": "ZKT Timer terms of service: usage rules, accounts, content and your rights and responsibilities as a user.",
     "privacy_title": "Privacy Policy - ZKT Timer",
@@ -4954,6 +4957,32 @@
     "close": "Close",
     "edit": "Edit",
     "save": "Save"
+  },
+  "scramble_page": {
+    "heading": "Rubik's cube scramble generator",
+    "intro": "Pick a puzzle and you get a random scramble, with a picture of how it should look when you are done. Take a new one whenever you want, or open the scramble in the timer and solve it.",
+    "puzzle_label": "Puzzle",
+    "open_timer": "Open in timer",
+    "sections": [
+      {
+        "title": "How to scramble the cube",
+        "body": [
+          "Hold the cube with white on top and green in front, then do the moves from left to right. Compare your cube with the picture at the end. If they do not match, a move went wrong: solve the cube and scramble it again."
+        ]
+      },
+      {
+        "title": "Reading the moves",
+        "body": [
+          "Each letter is a quarter turn clockwise of one side: R right, L left, U top, D bottom, F front, B back. An apostrophe, as in R', means counterclockwise, and R2 is a half turn. On the 4x4 and bigger cubes, Rw turns the two outer layers together and 3Rw turns three. Pyraminx, Megaminx, Skewb, Square-1 and Clock each have their own notation."
+        ]
+      },
+      {
+        "title": "How the scrambles are made",
+        "body": [
+          "For 2x2, 3x3, Pyraminx, Skewb, Square-1 and Clock, the generator picks a random position and works out the moves that lead to it. This is called a random-state scramble. 4x4 to 7x7 and Megaminx get a long sequence of random moves. The scrambles are for practice; competitions use the WCA's own program."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Dark",

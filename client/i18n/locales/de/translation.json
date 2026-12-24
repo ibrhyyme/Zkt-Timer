@@ -4264,6 +4264,9 @@
     "solves_description": "Sieh dir alle deine Zauberwürfel-Solves an. Leistungsanalyse mit Scramble, Zeit und Solve-Details.",
     "leaderboards_title": "Online-Battle-Rangliste | ZKT Timer",
     "leaderboards_description": "Die ZKT Timer Online-Battle-Rangliste. Wertungen aus 1v1-Matches mit Smart Cubes.",
+    "scramble_title": "Zauberwürfel Scramble Generator: 2x2 bis 7x7, Pyraminx, Megaminx",
+    "scramble_description": "Hol dir einen zufälligen Scramble für 3x3, 2x2, 4x4 und die anderen WCA-Puzzles, mit einem Bild des verdrehten Würfels zum Vergleichen.",
+    "scramble_keywords": "zauberwürfel scramble generator, scramble generator, 3x3 scramble, 2x2 scramble, 4x4 scramble, pyraminx scramble, megaminx scramble, zauberwürfel verdrehen",
     "terms_title": "Nutzungsbedingungen - ZKT Timer",
     "terms_description": "ZKT Timer Nutzungsbedingungen: Nutzungsregeln, Konten, Inhalte sowie deine Rechte und Pflichten als Nutzer.",
     "privacy_title": "Datenschutzrichtlinie - ZKT Timer",
@@ -4954,6 +4957,32 @@
     "close": "Schließen",
     "edit": "Bearbeiten",
     "save": "Speichern"
+  },
+  "scramble_page": {
+    "heading": "Zauberwürfel Scramble Generator",
+    "intro": "Wähle ein Puzzle und du bekommst einen zufälligen Scramble, dazu ein Bild, wie der Würfel am Ende aussehen soll. Hol dir jederzeit einen neuen oder öffne den Scramble im Timer und löse ihn.",
+    "puzzle_label": "Puzzle",
+    "open_timer": "Im Timer öffnen",
+    "sections": [
+      {
+        "title": "So scramblest du den Würfel",
+        "body": [
+          "Halte den Würfel mit Weiß oben und Grün vorne und mach die Züge von links nach rechts. Vergleiche ihn am Ende mit dem Bild. Stimmen sie nicht überein, ist ein Zug schiefgegangen: Löse den Würfel und scramble ihn noch einmal."
+        ]
+      },
+      {
+        "title": "Züge lesen",
+        "body": [
+          "Jeder Buchstabe ist eine Vierteldrehung einer Seite im Uhrzeigersinn: R rechts, L links, U oben, D unten, F vorne, B hinten. Ein Apostroph wie in R' heißt gegen den Uhrzeigersinn, R2 ist eine halbe Drehung. Beim 4x4 und größeren Würfeln dreht Rw die beiden äußeren Ebenen zusammen und 3Rw drei. Pyraminx, Megaminx, Skewb, Square-1 und Clock haben jeweils eine eigene Notation."
+        ]
+      },
+      {
+        "title": "Wie die Scrambles entstehen",
+        "body": [
+          "Für 2x2, 3x3, Pyraminx, Skewb, Square-1 und Clock wählt der Generator eine zufällige Stellung und berechnet die Züge, die dorthin führen. Das nennt man Random-State-Scramble. 4x4 bis 7x7 und Megaminx bekommen eine lange Folge zufälliger Züge. Die Scrambles sind zum Üben, Wettbewerbe nutzen das eigene Programm der WCA."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Dunkel",

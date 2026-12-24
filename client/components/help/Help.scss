@@ -143,6 +143,14 @@ $help-radius: $zt-radius-md;
 		margin-bottom: 12px;
 	}
 
+	&__link {
+		display: inline-block;
+		margin-top: 12px;
+		color: rgb(var(--text-color));
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
 	&__note {
 		line-height: 1.55rem;
 		margin-top: 12px;

@@ -8,7 +8,7 @@
 
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {useLocation} from 'react-router-dom';
+import {Link, useLocation} from 'react-router-dom';
 import {
 	Compass,
 	Timer,
@@ -34,6 +34,7 @@ import {
 } from 'phosphor-react';
 import './Help.scss';
 import block from '../../styles/bem';
+import {menuPath} from '../../../shared/seo_language';
 import Header from '../layout/header/Header';
 import PageTitle from '../common/page_title/PageTitle';
 import HeaderNav from '../layout/header_nav/HeaderNav';
@@ -192,7 +193,8 @@ interface FaqEntry {
 
 function Section(props: {def: SectionDef; faq: FaqEntry[]; query: string; cameraAllowed: boolean}) {
 	const {def, faq, query, cameraAllowed} = props;
-	const {t} = useTranslation();
+	const {t, i18n} = useTranslation();
+	const {search} = useLocation();
 
 	// A section declares only the parts it has; a missing `steps` or `notes` key
 	// resolves to an empty list rather than rendering the raw key path.
@@ -254,6 +256,14 @@ function Section(props: {def: SectionDef; faq: FaqEntry[]; query: string; camera
 						</tbody>
 					</table>
 				</div>
+			) : null}
+
+			{def.id === 'timer' ? (
+				<p className={b('paragraph')}>
+					<Link className={b('link')} to={menuPath('/scramble', search, i18n.language)}>
+						{t('scramble_page.heading')}
+					</Link>
+				</p>
 			) : null}
 
 			{def.extra === 'cube-brands' || def.extra === 'import-sources' ? (

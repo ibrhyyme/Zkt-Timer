@@ -4336,6 +4336,9 @@
     "solves_description": "Przeglądaj wszystkie swoje ułożenia kostki Rubika. Analiza wyników ze scramblami, czasami i szczegółami ułożeń.",
     "leaderboards_title": "Ranking bitew online | ZKT Timer",
     "leaderboards_description": "Ranking Online Battle w ZKT Timer. Oceny z pojedynków 1v1 rozgrywanych na smart cube.",
+    "scramble_title": "Generator Scramble do Kostki Rubika: 2x2-7x7, Pyraminx, Megaminx",
+    "scramble_description": "Wylosuj scramble dla 3x3, 2x2, 4x4 i innych układanek WCA i sprawdź swoje ruchy na obrazku pomieszanej kostki.",
+    "scramble_keywords": "generator scramble, scramble kostka rubika, scramble 3x3, scramble 2x2, scramble 4x4, scramble pyraminx, scramble megaminx, mieszanie kostki rubika",
     "terms_title": "Regulamin - ZKT Timer",
     "terms_description": "Regulamin ZKT Timer: zasady korzystania, konta, treści oraz twoje prawa i obowiązki jako użytkownika.",
     "privacy_title": "Polityka prywatności - ZKT Timer",
@@ -5026,6 +5029,32 @@
     "close": "Zamknij",
     "edit": "Edytuj",
     "save": "Zapisz"
+  },
+  "scramble_page": {
+    "heading": "Generator scramble do kostki Rubika",
+    "intro": "Wybierz układankę, a dostaniesz losowy scramble i obrazek tego, jak ma wyglądać na końcu. Bierz nowy, kiedy chcesz, albo otwórz scramble w timerze i ułóż go.",
+    "puzzle_label": "Układanka",
+    "open_timer": "Otwórz w timerze",
+    "sections": [
+      {
+        "title": "Jak pomieszać kostkę",
+        "body": [
+          "Trzymaj kostkę białym do góry i zielonym do przodu i wykonuj ruchy od lewej do prawej. Na końcu porównaj kostkę z obrazkiem. Jeśli się różnią, któryś ruch był zły: ułóż kostkę i pomieszaj ją jeszcze raz."
+        ]
+      },
+      {
+        "title": "Jak czytać ruchy",
+        "body": [
+          "Każda litera to ćwierć obrotu jednej ścianki zgodnie z ruchem wskazówek zegara: R prawa, L lewa, U górna, D dolna, F przednia, B tylna. Apostrof, jak w R', oznacza ruch przeciwny do wskazówek zegara, a R2 to pół obrotu. Na 4x4 i większych kostkach Rw obraca razem dwie zewnętrzne warstwy, a 3Rw trzy. Pyraminx, Megaminx, Skewb, Square-1 i Clock mają własną notację."
+        ]
+      },
+      {
+        "title": "Jak powstają scramble",
+        "body": [
+          "Dla 2x2, 3x3, Pyraminx, Skewb, Square-1 i Clock generator losuje stan i oblicza ruchy, które do niego prowadzą. To tak zwany scramble random state. Kostki od 4x4 do 7x7 i Megaminx dostają długi ciąg losowych ruchów. Te scramble służą do treningu, a na zawodach używa się własnego programu WCA."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Ciemny",

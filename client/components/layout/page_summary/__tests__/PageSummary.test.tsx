@@ -70,6 +70,18 @@ describe('PageSummary', () => {
 		expect(html).toContain('href="/trainer/algorithms/2-look-pll?lang=tr"');
 	});
 
+	it('prints the scramble page heading, introduction and sections', () => {
+		const html = render('/scramble', 'tr');
+		const t = createI18nInstance('tr').t;
+		const esc = (text: string) => text.replace(/'/g, '&#x27;');
+		expect(html.match(/<h1/g)).toHaveLength(1);
+		expect(html).toContain(`>${esc(t('scramble_page.heading'))}</h1>`);
+		expect(html).toContain(esc(t('scramble_page.intro')));
+		for (const section of t('scramble_page.sections', {returnObjects: true}) as any[]) {
+			expect(html).toContain(esc(section.title));
+		}
+	});
+
 	it('prints the rooms introduction on the list only', () => {
 		const title = (createI18nInstance('en').t('rooms.intro_sections', {returnObjects: true}) as any)[0].title;
 		expect(render('/rooms', 'en')).toContain(title);

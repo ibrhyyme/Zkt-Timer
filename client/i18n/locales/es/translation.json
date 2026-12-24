@@ -4264,6 +4264,9 @@
     "solves_description": "Ve todas tus resoluciones del cubo Rubik. Análisis de rendimiento con mezcla, tiempo y detalles de resolución.",
     "leaderboards_title": "Clasificación de Online Battle | ZKT Timer",
     "leaderboards_description": "La clasificación de Online Battle de ZKT Timer. Puntuaciones de partidas 1v1 jugadas con cubos inteligentes.",
+    "scramble_title": "Generador de Scramble para Cubo Rubik: 2x2 a 7x7, Pyraminx, Megaminx",
+    "scramble_description": "Obtén una mezcla al azar para 3x3, 2x2, 4x4 y los demás puzzles de la WCA, con una imagen del cubo mezclado para comprobar tus movimientos.",
+    "scramble_keywords": "generador de scramble, generador de mezclas cubo rubik, scramble 3x3, scramble 2x2, scramble 4x4, scramble pyraminx, scramble megaminx",
     "terms_title": "Términos de Servicio - ZKT Timer",
     "terms_description": "Términos de servicio de ZKT Timer: reglas de uso, cuentas, contenido y tus derechos y responsabilidades como usuario.",
     "privacy_title": "Política de Privacidad - ZKT Timer",
@@ -4954,6 +4957,32 @@
     "close": "Cerrar",
     "edit": "Editar",
     "save": "Guardar"
+  },
+  "scramble_page": {
+    "heading": "Generador de scramble para cubo Rubik",
+    "intro": "Elige un puzzle y verás una mezcla al azar, con una imagen de cómo debe quedar al terminar. Pide otra cuando quieras, o abre la mezcla en el cronómetro y resuélvela.",
+    "puzzle_label": "Puzzle",
+    "open_timer": "Abrir en el cronómetro",
+    "sections": [
+      {
+        "title": "Cómo mezclar el cubo",
+        "body": [
+          "Sujeta el cubo con el blanco arriba y el verde delante y haz los movimientos de izquierda a derecha. Al final compara tu cubo con la imagen. Si no coinciden, algún movimiento salió mal: resuelve el cubo y mézclalo otra vez."
+        ]
+      },
+      {
+        "title": "Cómo leer los movimientos",
+        "body": [
+          "Cada letra es un cuarto de vuelta de una cara en sentido horario: R derecha, L izquierda, U arriba, D abajo, F delante, B atrás. El apóstrofo, como en R', indica sentido antihorario, y R2 es media vuelta. En el 4x4 y cubos mayores, Rw gira juntas las dos capas exteriores y 3Rw gira tres. Pyraminx, Megaminx, Skewb, Square-1 y Clock tienen cada uno su propia notación."
+        ]
+      },
+      {
+        "title": "Cómo se generan las mezclas",
+        "body": [
+          "En 2x2, 3x3, Pyraminx, Skewb, Square-1 y Clock, el generador elige una posición al azar y calcula los movimientos que llevan a ella. Eso se llama mezcla random state. Los cubos de 4x4 a 7x7 y el Megaminx reciben una secuencia larga de movimientos al azar. Las mezclas son para practicar; en las competiciones se usa el programa de la propia WCA."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Oscuros",

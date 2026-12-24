@@ -6,7 +6,7 @@ import { virtualCubeOwnsKeyboard } from './virtual_cube';
 import { appendScramble, canGoPrevious, EMPTY_SCRAMBLE_HISTORY, hasNextInHistory, ScrambleHistory } from './scramble_history';
 import { useTimerStore } from '../../../util/hooks/useTimerStore';
 import { getTimerStore } from '../../../util/store/getTimer';
-import { useSettings } from '../../../util/hooks/useSettings';
+import { lockedScrambleFor, scrambleBucketKey } from './scramble_lock';
 import { getCubeTypeInfoById } from '../../../util/cubes/util';
 
 /*
@@ -30,10 +30,9 @@ function readHistory(): ScrambleHistory {
  */
 export function useScrambleForBucket(context: ITimerContext) {
 	const { cubeType, scrambleSubset, timeStartedAt } = context;
-	const lockedScramble = useSettings('locked_scramble');
 
 	useEffect(() => {
-		const bucket = `${cubeType}::${scrambleSubset ?? ''}`;
+		const bucket = scrambleBucketKey(cubeType, scrambleSubset);
 		if (getTimerStore('scrambleBucket') === bucket) {
 			return;
 		}
@@ -44,8 +43,9 @@ export function useScrambleForBucket(context: ITimerContext) {
 			scrambleHistoryIndex: EMPTY_SCRAMBLE_HISTORY.index,
 		});
 
+		const lockedScramble = lockedScrambleFor(cubeType, scrambleSubset);
 		if (lockedScramble && !timeStartedAt) {
-			setTimerParam('scramble', lockedScramble);
+			commitScramble(lockedScramble);
 			setTimerParam('scrambleLocked', true);
 		} else {
 			resetScramble(context);

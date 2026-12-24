@@ -37,6 +37,13 @@ describe('Header language URLs', () => {
 		expect(links).toContain('hrefLang="x-default" href="https://zktimer.app/trainer"');
 	});
 
+	it('gives the scramble page an address per language', () => {
+		const links = headLinks('/scramble', 'tr');
+		expect(links).toContain('rel="canonical" href="https://zktimer.app/scramble?lang=tr"');
+		// 23 languages and x-default
+		expect(links.match(/hrefLang=/g)).toHaveLength(24);
+	});
+
 	it('leaves hreflang off noindex pages', () => {
 		expect(headLinks('/settings', 'tr')).not.toContain('hrefLang');
 	});

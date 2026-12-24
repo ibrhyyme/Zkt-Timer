@@ -4264,6 +4264,9 @@
     "solves_description": "Tingnan lahat ng Rubik's cube solves mo. Performance analysis na may scramble, time, at solve details.",
     "leaderboards_title": "Online Battle Leaderboard | ZKT Timer",
     "leaderboards_description": "Ang ZKT Timer Online Battle leaderboard. Ratings mula sa mga 1v1 match gamit ang smart cubes.",
+    "scramble_title": "Rubik's Cube Scramble Generator: 2x2 hanggang 7x7, Pyraminx, Megaminx",
+    "scramble_description": "Kumuha ng random scramble para sa 3x3, 2x2, 4x4, at iba pang WCA puzzles, may larawan ng na-scramble na cube para ma-check ang moves mo.",
+    "scramble_keywords": "rubik's cube scramble generator, 3x3 scramble, 2x2 scramble, 4x4 scramble, pyraminx scramble, megaminx scramble, paano mag-scramble ng rubik's cube",
     "terms_title": "Terms of Service - ZKT Timer",
     "terms_description": "ZKT Timer terms of service: patakaran sa paggamit, accounts, content, at ang iyong mga karapatan at responsibilidad bilang user.",
     "privacy_title": "Privacy Policy - ZKT Timer",
@@ -4954,6 +4957,32 @@
     "close": "Isara",
     "edit": "I-edit",
     "save": "I-save"
+  },
+  "scramble_page": {
+    "heading": "Rubik's cube scramble generator",
+    "intro": "Pumili ng puzzle at makakakuha ka ng random scramble, may larawan ng dapat na itsura ng cube kapag tapos ka na. Kumuha ng bago kahit kailan, o buksan ang scramble sa timer at i-solve ito.",
+    "puzzle_label": "Puzzle",
+    "open_timer": "Buksan sa timer",
+    "sections": [
+      {
+        "title": "Paano i-scramble ang cube",
+        "body": [
+          "Hawakan ang cube nang nasa itaas ang white at nasa harap ang green, saka gawin ang moves mula kaliwa pakanan. Sa dulo, ikumpara ang cube mo sa larawan. Kung hindi magkapareho, may maling move: i-solve ang cube at i-scramble ulit."
+        ]
+      },
+      {
+        "title": "Paano basahin ang moves",
+        "body": [
+          "Bawat titik ay quarter turn na clockwise ng isang side: R kanan, L kaliwa, U itaas, D ibaba, F harap, B likod. Counterclockwise ang ibig sabihin ng apostrophe, tulad ng sa R', at half turn ang R2. Sa 4x4 at mas malalaking cube, sabay na iniikot ng Rw ang dalawang outer layers at tatlo naman ang sa 3Rw. May kani-kanyang notation ang Pyraminx, Megaminx, Skewb, Square-1, at Clock."
+        ]
+      },
+      {
+        "title": "Paano ginagawa ang scrambles",
+        "body": [
+          "Sa 2x2, 3x3, Pyraminx, Skewb, Square-1, at Clock, pumipili ang generator ng random na position at kinukuwenta ang moves papunta roon. Random-state scramble ang tawag dito. Mahabang sunod-sunod na random moves ang sa 4x4 hanggang 7x7 at Megaminx. Pang-practice ang mga scramble na ito; sariling program ng WCA ang ginagamit sa competitions."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Dark",

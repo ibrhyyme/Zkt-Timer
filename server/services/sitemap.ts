@@ -218,6 +218,7 @@ function getPriorityForPath(path: string): number | null {
 		'/signup': 0.8,
 		'/login': 0.7,
 		'/battle': 0.7,
+		'/scramble': 0.7,
 		'/stats': 0.6,
 		// Ranks above the legal pages: it is a real search entry point ("how to
 		// connect gan cube", "csTimer import"), not boilerplate.

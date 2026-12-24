@@ -69,8 +69,8 @@ function CategorySummary({category, page, lang}: TrainerCategorySeo & {lang: Sup
  * DB), so a crawler that runs no JavaScript (GPTBot, ClaudeBot, PerplexityBot) got an
  * empty body on /timer, /trainer, /competitions and the rest. This prints the page's
  * own title and description, the same strings as its <title> and meta description
- * (resolvePageSeo), plus the site's main sections as real links. A trainer category page and
- * /rooms add the text a visitor reads there.
+ * (resolvePageSeo), plus the site's main sections as real links. A trainer category page,
+ * /rooms and /scramble add the text a visitor reads there.
  *
  * It sits under the opaque LoadingCover and unmounts the moment the app is ready, so
  * people never see it. Server and first client render get the same path, language and
@@ -95,14 +95,27 @@ export default function PageSummary({path}: Props) {
 		{name: t('help.title'), path: '/help'},
 	];
 
+	let pageHeading = title;
+	if (trainerCategory) {
+		pageHeading = categoryHeading(trainerCategory.category, trainerCategory.caseCount, t);
+	} else if (path === '/scramble') {
+		pageHeading = t('scramble_page.heading');
+	}
+
 	return (
 		<div className={b()}>
 			<h1 className={b('title')}>
-				{trainerCategory ? categoryHeading(trainerCategory.category, trainerCategory.caseCount, t) : title}
+				{pageHeading}
 			</h1>
 			{description && <p className={b('description')}>{description}</p>}
 			{trainerCategory && <CategorySummary {...trainerCategory} lang={lang} />}
 			{path === '/rooms' && <InfoSections sections={t('rooms.intro_sections', {returnObjects: true})} />}
+			{path === '/scramble' && (
+				<>
+					<p>{t('scramble_page.intro')}</p>
+					<InfoSections sections={t('scramble_page.sections', {returnObjects: true})} />
+				</>
+			)}
 			<nav>
 				<ul className={b('links')}>
 					{links.map((link) => (

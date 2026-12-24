@@ -4244,6 +4244,9 @@
     "solves_description": "Tüm zeka küpü çözümlerini görüntüle. Scramble, süre ve çözüm detayları ile performans analizi.",
     "leaderboards_title": "Online Battle Sıralaması | ZKT Timer",
     "leaderboards_description": "ZKT Timer Online Battle sıralaması. Smart küple oynanan 1v1 maçlardan gelen rating'ler.",
+    "scramble_title": "Zeka Küpü Karıştırma Üretici: 2x2'den 7x7'ye, Pyraminx, Megaminx",
+    "scramble_description": "3x3, 2x2, 4x4 ve öbür WCA bulmacaları için rastgele karıştırma al, küpün karışmış hâlinin resmiyle hamlelerini kontrol et.",
+    "scramble_keywords": "küp karıştırma, zeka küpü karıştırma üretici, 3x3 karıştırma, 2x2 karıştırma, 4x4 karıştırma, pyraminx karıştırma, scramble üretici",
     "terms_title": "Kullanım Şartları - ZKT Timer",
     "terms_description": "ZKT Timer kullanım şartları: kullanım kuralları, hesaplar, içerik ve kullanıcı olarak hak ve sorumluluklarınız.",
     "privacy_title": "Gizlilik Politikası - ZKT Timer",
@@ -4934,6 +4937,32 @@
     "close": "Kapat",
     "edit": "Düzenle",
     "save": "Kaydet"
+  },
+  "scramble_page": {
+    "heading": "Zeka küpü karıştırma üretici",
+    "intro": "Bulmacanı seç, rastgele bir karıştırma ve küpün sonunda nasıl görünmesi gerektiğini gösteren bir resim gelsin. İstediğin zaman yenisini al ya da karıştırmayı zamanlayıcıda açıp çöz.",
+    "puzzle_label": "Bulmaca",
+    "open_timer": "Zamanlayıcıda aç",
+    "sections": [
+      {
+        "title": "Küp nasıl karıştırılır",
+        "body": [
+          "Küpü beyaz üstte, yeşil önde olacak şekilde tut ve hamleleri soldan sağa yap. Bitince küpünü resimle karşılaştır. Aynı değilse bir hamle yanlış gitmiştir: küpü çöz ve yeniden karıştır."
+        ]
+      },
+      {
+        "title": "Hamleler nasıl okunur",
+        "body": [
+          "Her harf bir yüzün saat yönünde çeyrek dönüşüdür: R sağ, L sol, U üst, D alt, F ön, B arka. R' gibi kesme işaretli hamle saat yönünün tersine döner, R2 yarım turdur. 4x4 ve daha büyük küplerde Rw dıştaki iki katmanı, 3Rw üç katmanı birlikte çevirir. Pyraminx, Megaminx, Skewb, Square-1 ve Clock'un hamle yazımı kendine özgüdür."
+        ]
+      },
+      {
+        "title": "Karıştırmalar nasıl üretiliyor",
+        "body": [
+          "2x2, 3x3, Pyraminx, Skewb, Square-1 ve Clock için rastgele bir konum seçilir, sonra o konuma götüren hamleler hesaplanır. Buna random state karıştırma denir. 4x4'ten 7x7'ye kadar küpler ve Megaminx, uzun bir rastgele hamle dizisi alır. Karıştırmalar antrenman içindir, yarışmalarda WCA'nın kendi programı kullanılır."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Koyu",

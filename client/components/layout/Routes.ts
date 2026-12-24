@@ -66,6 +66,7 @@ import UnsubEmails from '../unsub/UnsubEmails';
 
 import RoomsList from '../rooms/RoomsList';
 import FriendlyRoom from '../rooms/FriendlyRoom';
+import ScramblePage from '../scramble_page/ScramblePage';
 import AdminAnnouncements from '../admin/announcements/AdminAnnouncements';
 import AdminEmail from '../admin/email/AdminEmail';
 import AdminAlgorithms from '../admin/algorithms/AdminAlgorithms';
@@ -393,6 +394,9 @@ export const routes: (PageContext | RedirectPath)[] = [
 
 	// Magnet calibration of a cube on this phone (`?cube=<id>`). Full page, account required.
 	route('/magnet/calibrate', null, App, MagnetCalibrate),
+
+	// Scramble generator: open to everyone, linked from /help only.
+	route('/scramble', null, App, ScramblePage, false),
 
 	// Friendly Rooms
 	// Same as /stats: the page opens and explains, RoomsList gates its own content.

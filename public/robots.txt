@@ -37,6 +37,7 @@ Allow: /timer
 Allow: /login
 Allow: /signup
 Allow: /rooms
+Allow: /scramble
 Allow: /solves
 Allow: /stats
 Allow: /trainer

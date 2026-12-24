@@ -4229,6 +4229,9 @@
     "solves_description": "查看您的所有魔方还原记录。包含打乱、时间、还原详情的性能分析。",
     "leaderboards_title": "Online Battle 排名 | ZKT Timer",
     "leaderboards_description": "ZKT Timer 的 Online Battle 排名。分数来自使用智能魔方进行的 1v1 比赛。",
+    "scramble_title": "魔方打乱生成器：2x2 到 7x7、Pyraminx、Megaminx",
+    "scramble_description": "为 3x3、2x2、4x4 等 WCA 项目的魔方随机生成打乱，并附上打乱后的图，方便核对每一步有没有转错。",
+    "scramble_keywords": "魔方打乱, 魔方打乱生成器, 三阶魔方打乱, 二阶魔方打乱, 四阶魔方打乱, 金字塔打乱, 五魔方打乱, 魔方打乱公式",
     "terms_title": "服务条款 - ZKT Timer",
     "terms_description": "ZKT Timer 服务条款：使用规则、账户、内容以及您作为用户的权利和责任。",
     "privacy_title": "隐私政策 - ZKT Timer",
@@ -4919,6 +4922,32 @@
     "close": "关闭",
     "edit": "编辑",
     "save": "保存"
+  },
+  "scramble_page": {
+    "heading": "魔方打乱生成器",
+    "intro": "选好魔方，就会得到一个随机打乱，并附上打乱完成后应有的样子。随时可以换一个新的，也可以在计时器中打开这个打乱直接还原。",
+    "puzzle_label": "魔方类型",
+    "open_timer": "在计时器中打开",
+    "sections": [
+      {
+        "title": "怎么打乱魔方",
+        "body": [
+          "白色朝上、绿色朝前拿好魔方，从左到右依次转动。最后和图对照。如果不一样，说明有一步转错了：把魔方还原，再重新打乱。"
+        ]
+      },
+      {
+        "title": "怎么看转动符号",
+        "body": [
+          "每个字母表示把一个面顺时针转 90 度：R 右，L 左，U 上，D 下，F 前，B 后。带撇号的，比如 R'，表示逆时针，R2 表示转 180 度。在 4x4 和更大的魔方上，Rw 是最外面两层一起转，3Rw 是三层一起转。Pyraminx、Megaminx、Skewb、Square-1 和 Clock 各有自己的符号。"
+        ]
+      },
+      {
+        "title": "打乱是怎么生成的",
+        "body": [
+          "对于 2x2、3x3、Pyraminx、Skewb、Square-1 和 Clock，生成器会随机选一个状态，再算出到达该状态的步骤。这叫 random state 打乱。4x4 到 7x7 和 Megaminx 用的是一长串随机步骤。这些打乱供练习使用，比赛用的是 WCA 自己的程序。"
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "深色",

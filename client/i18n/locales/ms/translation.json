@@ -4228,6 +4228,9 @@
     "solves_description": "Lihat semua solve kiub Rubik anda. Analisis prestasi dengan butiran scramble, masa dan pecahan solve.",
     "leaderboards_title": "Papan Pendahulu Battle Dalam Talian | ZKT Timer",
     "leaderboards_description": "Papan pendahulu Battle Dalam Talian ZKT Timer. Rating perlawanan 1v1 menggunakan smart cube.",
+    "scramble_title": "Penjana Scramble Kiub Rubik: 2x2 hingga 7x7, Pyraminx, Megaminx",
+    "scramble_description": "Dapatkan scramble rawak untuk 3x3, 2x2, 4x4 dan puzzle WCA yang lain, dengan gambar kiub selepas scramble untuk menyemak langkah anda.",
+    "scramble_keywords": "penjana scramble rubik, scramble kiub rubik, scramble 3x3, scramble 2x2, scramble 4x4, scramble pyraminx, scramble megaminx",
     "terms_title": "Syarat Perkhidmatan - ZKT Timer",
     "terms_description": "Syarat perkhidmatan ZKT Timer: peraturan penggunaan, akaun, kandungan serta hak dan tanggungjawab anda sebagai pengguna.",
     "privacy_title": "Dasar Privasi - ZKT Timer",
@@ -4918,6 +4921,32 @@
     "close": "Tutup",
     "edit": "Edit",
     "save": "Simpan"
+  },
+  "scramble_page": {
+    "heading": "Penjana scramble kiub Rubik",
+    "intro": "Pilih puzzle dan anda mendapat scramble rawak, dengan gambar rupa kiub selepas anda siap. Ambil yang baharu bila-bila masa, atau buka scramble ini dalam timer dan selesaikannya.",
+    "puzzle_label": "Puzzle",
+    "open_timer": "Buka dalam timer",
+    "sections": [
+      {
+        "title": "Cara membuat scramble",
+        "body": [
+          "Pegang kiub dengan putih di atas dan hijau di depan, kemudian buat langkah dari kiri ke kanan. Akhir sekali, bandingkan kiub anda dengan gambar. Jika tidak sama, ada langkah yang silap: selesaikan kiub dan buat scramble sekali lagi."
+        ]
+      },
+      {
+        "title": "Cara membaca langkah",
+        "body": [
+          "Setiap huruf ialah suku pusingan mengikut arah jam pada satu sisi: R kanan, L kiri, U atas, D bawah, F depan, B belakang. Tanda koma atas, seperti dalam R', bermaksud lawan arah jam, dan R2 ialah separuh pusingan. Pada 4x4 dan kiub yang lebih besar, Rw memusing dua lapisan luar serentak dan 3Rw memusing tiga. Pyraminx, Megaminx, Skewb, Square-1 dan Clock masing-masing ada notasi sendiri."
+        ]
+      },
+      {
+        "title": "Cara scramble dijana",
+        "body": [
+          "Bagi 2x2, 3x3, Pyraminx, Skewb, Square-1 dan Clock, penjana memilih satu kedudukan rawak lalu mengira langkah untuk sampai ke situ. Ini dipanggil scramble random state. 4x4 hingga 7x7 dan Megaminx mendapat turutan panjang langkah rawak. Scramble ini untuk latihan; pertandingan menggunakan program WCA sendiri."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "Gelap",

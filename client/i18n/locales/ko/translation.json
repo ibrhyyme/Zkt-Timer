@@ -4228,6 +4228,9 @@
     "solves_description": "모든 루빅스 큐브 솔빙 기록을 확인하세요. 스크램블, 시간 및 솔빙 상세 정보로 실력을 분석할 수 있습니다.",
     "leaderboards_title": "온라인 배틀 리더보드 | ZKT Timer",
     "leaderboards_description": "ZKT Timer 온라인 배틀 리더보드입니다. 스마트 큐브 1v1 대결로 매겨진 레이팅 순위입니다.",
+    "scramble_title": "루빅스 큐브 스크램블 생성기: 2x2~7x7, Pyraminx, Megaminx",
+    "scramble_description": "3x3, 2x2, 4x4 등 WCA 퍼즐의 무작위 스크램블을 만들고, 섞인 큐브 그림으로 제대로 돌렸는지 확인하세요.",
+    "scramble_keywords": "큐브 스크램블, 스크램블 생성기, 3x3 스크램블, 2x2 스크램블, 4x4 스크램블, 피라밍크스 스크램블, 메가밍크스 스크램블, 큐브 섞는 법",
     "terms_title": "이용약관 - ZKT Timer",
     "terms_description": "ZKT Timer 이용약관: 이용 규칙, 계정, 콘텐츠 및 사용자의 권리와 의무 안내.",
     "privacy_title": "개인정보 처리방침 - ZKT Timer",
@@ -4918,6 +4921,32 @@
     "close": "닫기",
     "edit": "수정",
     "save": "저장"
+  },
+  "scramble_page": {
+    "heading": "루빅스 큐브 스크램블 생성기",
+    "intro": "퍼즐을 고르면 무작위 스크램블과 다 섞었을 때의 모습이 그림으로 나와요. 언제든 새로 받을 수 있고, 이 스크램블을 타이머에서 열어 바로 풀 수도 있어요.",
+    "puzzle_label": "퍼즐",
+    "open_timer": "타이머에서 열기",
+    "sections": [
+      {
+        "title": "큐브 섞는 법",
+        "body": [
+          "흰색을 위로, 초록색을 앞으로 잡고 왼쪽부터 차례로 돌리세요. 다 돌린 뒤 큐브를 그림과 비교해 보세요. 다르다면 어딘가 잘못 돌린 거예요. 큐브를 맞춘 다음 다시 섞으세요."
+        ]
+      },
+      {
+        "title": "회전 기호 읽는 법",
+        "body": [
+          "글자 하나는 한 면을 시계 방향으로 90도 돌리라는 뜻이에요. R은 오른쪽, L은 왼쪽, U는 위, D는 아래, F는 앞, B는 뒤예요. R'처럼 작은따옴표가 붙으면 반시계 방향이고, R2는 180도예요. 4x4 이상의 큐브에서 Rw는 바깥쪽 두 층을, 3Rw는 세 층을 함께 돌려요. Pyraminx, Megaminx, Skewb, Square-1, Clock은 각각 고유한 기호를 써요."
+        ]
+      },
+      {
+        "title": "스크램블을 만드는 방식",
+        "body": [
+          "2x2, 3x3, Pyraminx, Skewb, Square-1, Clock은 무작위 상태를 하나 고른 뒤 그 상태로 가는 회전을 계산해요. 이것을 random state 스크램블이라고 해요. 4x4부터 7x7까지와 Megaminx는 무작위 회전을 길게 이어 붙여요. 이 스크램블은 연습용이고, 대회에서는 WCA 자체 프로그램을 써요."
+        ]
+      }
+    ]
   },
   "theme_options": {
     "group_dark": "다크",
