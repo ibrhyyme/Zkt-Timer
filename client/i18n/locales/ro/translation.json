@@ -2087,6 +2087,8 @@
     "sounds_enabled_desc": "Oprește opțiunea pentru a dezactiva complet sunetul în aplicație",
     "smart_cube_scramble_sound": "Sunet smart cube",
     "smart_cube_scramble_sound_desc": "Redă un bip scurt când amestecarea unui smart cube este gata",
+    "camera_timer_sound": "Sunet Timer cu cameră",
+    "camera_timer_sound_desc": "Redă un clic când pornește timpul și un bip când îl oprește camera",
     "warmup_auto_save": "Salvare automată la încălzire",
     "warmup_auto_save_desc": "În modul de încălzire, rezolvările pe care le alegi se salvează automat. Poți anula salvarea până la următoarea rezolvare.",
     "warmup_auto_save_off": "Dezactivat",
@@ -6761,7 +6763,8 @@
       "qiyitimer": "Timerul QiYi, conectat prin Bluetooth.",
       "qiyiwired": "Timerul cu fir QiYi. Se conectează prin mufa audio, la fel ca un Stackmat.",
       "magnet": "Timerul pornește când ridici cubul și se oprește când îl pui pe masă, fără să atingi ecranul. Necesită un cub magnetic și aplicația iOS sau Android. Pro.",
-      "watch": "Pune-ți ceasul Apple Watch și ține mâna pe masă. Timpul pornește când ridici mâna și se oprește când o pui la loc; telefonul îl arată ca un afișaj Stackmat. Necesită un Apple Watch și aplicația pentru iPhone. Pro."
+      "watch": "Pune-ți ceasul Apple Watch și ține mâna pe masă. Timpul pornește când ridici mâna și se oprește când o pui la loc; telefonul îl arată ca un afișaj Stackmat. Necesită un Apple Watch și aplicația pentru iPhone. Pro.",
+      "camera": "Camera îți urmărește mâinile. Timpul pornește când ridici o mână de pe masă și se oprește când le pui pe amândouă la loc. Ai nevoie de un calculator cu Chrome sau Edge și de o cameră."
     },
     "sections": {
       "getting-started": {
@@ -6869,6 +6872,31 @@
           "Dacă timerul pornește cu întârziere sau deloc, calibrează din nou cubul: în Setări > Cuburile mele, apasă pe cubul tău și selectează „Calibrează din nou” pe cardul de calibrare magnetică.",
           "Cu „Telefon întors invers” din Setări rapide poți roti telefonul și pune cubul între tine și el. Ecranul timerului și meniurile laterale se rotesc la 180 de grade.",
           "Dacă nu ai un smart cube magnetic, poți folosi „Drop to Stop” cu timerul tactil: la final, lasă cubul sau mâinile pe masă, iar telefonul simte impactul și oprește timerul. Activează-l din partea de sus a Setărilor rapide și ajustează sensibilitatea pentru masa ta. Necesită Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Timer cu cameră",
+        "body": [
+          "Timerul cu cameră îți urmărește mâinile. Ridici o mână de pe masă și timpul pornește; le pui pe amândouă la loc și se oprește. Nu ai nevoie de un timer sau de un covoraș pe masă.",
+          "Funcționează pe calculator, în Chrome sau Edge. Poți folosi o cameră conectată la calculator sau telefonul tău. Imaginea este prelucrată pe calculatorul tău și nu se încarcă pe niciun server."
+        ],
+        "steps": [
+          "Fixează camera la înălțimea umărului, îndreptată spre masă. Ambele mâini și cubul trebuie să încapă ușor în imagine, iar masa trebuie să fie bine luminată.",
+          "Alege Timer cu cameră din meniul de sus, apasă Deschide camera în panoul camerei și dă permisiunea în browser.",
+          "Pune cubul în fața ta și mâinile întinse pe masă, de o parte și de alta a lui. Când cifrele devin verzi, poți începe.",
+          "Ridică o mână și timpul pornește. Când termini, lasă cubul și pune din nou ambele mâini întinse pe masă. Timpul se oprește când se umplu cercurile din jurul mâinilor."
+        ],
+        "notes": [
+          "Așteptarea cercurilor nu îți mărește timpul: se socotește până în clipa în care mâinile au atins masa.",
+          "Poți și să lovești masa și să retragi imediat mâinile, ca pe un StackMat. Pentru asta cubul trebuie să fie pe masă și să se vadă în cameră.",
+          "Dacă în mijlocul rezolvării lași cubul și pui ambele mâini întinse pe masă, timpul se oprește.",
+          "Ca să folosești telefonul drept cameră, apasă Cameră telefon în panou și scanează codul QR cu telefonul. Telefonul și calculatorul trebuie să fie pe același Wi-Fi; din altă rețea nu se conectează. Fixează telefonul orizontal și, cât rezolvi, ține pagina deschisă și ecranul aprins. Dacă un telefon Android cere permisiunea pentru dispozitive din apropiere, acord-o.",
+          "Bara de spațiu nu pornește Timerul cu cameră, ci doar oprește o rezolvare în curs. Dacă nu îți vede camera mâinile, încheie rezolvarea cu ea. Cu sunetele pornite, auzi un sunet scurt când pornește timpul și când îl oprește camera. Dacă nu îl auzi, camera nu ți-a văzut mâinile. Dacă timpul pornește din greșeală, apasă Escape și rezolvarea nu se salvează.",
+          "Cu inspecția activată, prima ridicare a mâinii pornește inspecția. Apoi lasă cubul și pune mâinile înapoi pe masă; timpul pornește când ridici o mână. +2 și DNF se aplică în mod obișnuit.",
+          "Panoul te anunță dacă imaginea este întunecată sau camera nu îți vede mâinile. Luminează masa sau întoarce camera spre mâini. Cu camera telefonului poate apărea și butonul Aprinde lanterna.",
+          "Poți păstra pe calculator câte un videoclip cu fiecare rezolvare. Cu camera deschisă, apasă „Salvează videoclipurile rezolvărilor” în panou și alege un folder. Nu se înregistrează nimic până nu activezi opțiunea, iar videoclipurile nu se încarcă nicăieri.",
+          "La 3x3, camera se poate uita și la cub. Apasă „Arată-ți cubul” în panou și arată-i cubul rezolvat. Dacă scramble-ul nu se potrivește, timpul nu pornește decât dacă apeși „Începe oricum”. Dacă cubul nu pare rezolvat, afli după oprire. Timpul tău nu se schimbă și nu se adaugă penalizări.",
+          "Timerul cu cameră nu funcționează în camere."
         ]
       },
       "mobile": {
@@ -7163,6 +7191,7 @@
     "error_camera": "Fluxul camerei s-a oprit. Deschide camera din nou.",
     "error_brain": "Urmărirea mâinilor nu a putut porni. Reîncarcă pagina și încearcă din nou.",
     "warning_low_fps": "Camera oferă {{fps}} cadre pe secundă și are nevoie de cel puțin {{min}}. Cu o cameră de telefon, setează rezoluția la 1080p sau mai puțin și adaugă mai multă lumină.",
+    "warning_low_fps_phone": "Camera oferă {{fps}} cadre pe secundă și are nevoie de cel puțin {{min}}.",
     "warning_dark": "Imaginea este întunecată și mâinile sunt greu de distins. Adaugă mai multă lumină.",
     "warning_low_res": "Rezoluția camerei este scăzută ({{height}}p). Încearcă o cameră cu rezoluție mai mare.",
     "warning_slow": "Calculatorul tău nu ține pasul cu urmărirea mâinilor ({{ms}} ms per cadru). Încearcă să închizi alte file.",
@@ -7171,10 +7200,44 @@
     "phone_scan": "Scanează codul QR cu camera telefonului. Telefonul și calculatorul trebuie să fie pe aceeași rețea Wi-Fi.",
     "phone_connecting": "Se conectează la telefon",
     "phone_landscape": "Ține telefonul orizontal",
+    "placement": "Ține încheieturile mâinilor în interiorul chenarului. Dă telefonul puțin mai în spate sau înclină-l în jos.",
     "phone_reconnect": "Reconectează",
-    "error_phone_lost": "S-a pierdut conexiunea cu telefonul. Pagina este încă deschisă pe telefon și ambele sunt pe același Wi-Fi?",
+    "error_phone_lost": "Nu se poate face legătura cu telefonul. Pagina este încă deschisă pe el și ambele sunt pe același Wi-Fi?",
     "torch_on": "Aprinde lanterna",
-    "torch_off": "Stinge lanterna"
+    "torch_off": "Stinge lanterna",
+    "clip_save": "Salvează videoclipurile rezolvărilor",
+    "clip_save_hint": "Videoclipul fiecărei rezolvări se salvează în folderul ales de tine pe acest calculator și nu se încarcă nicăieri.",
+    "clip_saving": "Videoclipurile se salvează în {{folder}}",
+    "clip_folder": "Videoclipuri: {{folder}}",
+    "clip_change_folder": "Schimbă",
+    "clip_stop": "Oprește",
+    "clip_error_permission": "Videoclipurile nu se salvează. Browserul cere din nou permisiunea pentru folderul {{folder}}.",
+    "clip_allow": "Permite",
+    "clip_error_missing": "Videoclipurile nu se salvează. Folderul {{folder}} nu a fost găsit.",
+    "clip_error_disk_full": "Videoclipul ultimei rezolvări nu a fost salvat pentru că discul este plin.",
+    "clip_error_write": "Videoclipul ultimei rezolvări nu a putut fi salvat.",
+    "clip_error_encoder": "Acest calculator nu poate codifica imaginea camerei ca video.",
+    "clip_error_stopped": "Videoclipurile nu se salvează. Înregistrarea a eșuat de mai multe ori la rând. Reîncarcă pagina ca să încerci din nou.",
+    "stop_with_space": "Camera nu mai poate urmări această rezolvare. Oprește-o cu bara de spațiu.",
+    "missing_hand_left": "Camera nu-ți poate vedea mâna stângă",
+    "missing_hand_right": "Camera nu-ți poate vedea mâna dreaptă",
+    "cube_learn": "Arată-ți cubul",
+    "cube_learn_about": "Camera verifică scramble-ul înainte să pornească timpul, iar la oprire, dacă cubul pare rezolvat. Culorile cubului tău rămân pe acest calculator.",
+    "cube_check": "Verificarea cubului",
+    "cube_relearn": "Arată-l din nou",
+    "cube_learn_first": "Pune cubul rezolvat pe masă, cu un colț spre cameră",
+    "cube_learn_second": "Acum întoarce cubul cu susul în jos, tot cu un colț spre cameră",
+    "cube_learn_hint": "Fă scramble-ul cu albul sus și verdele în față.",
+    "cube_learn_cancel": "Anulează",
+    "cube_learn_light": "Pe cub e un reflex sau o umbră. Rotește-l puțin sau schimbă lumina.",
+    "cube_learn_restart": "Ia-o de la capăt",
+    "cube_mismatch": "Scramble-ul nu se potrivește",
+    "cube_orientation": "Fă scramble-ul cu albul sus și verdele în față",
+    "cube_start_anyway": "Începe oricum",
+    "cube_was_mismatch": "La această rezolvare scramble-ul nu se potrivea",
+    "cube_unsolved": "Cubul nu pare rezolvat, poate că un strat este rotit",
+    "cube_colors": "Arată-ți din nou cubul",
+    "cube_failed": "Verificarea cubului nu a putut fi încărcată. Reîncarcă pagina și încearcă din nou."
   },
   "camera_link": {
     "title": "Camera Timer",
@@ -7194,7 +7257,9 @@
     "error_permission": "Accesul la cameră este blocat. Permite-l în setările browserului și reîncarcă pagina.",
     "error_camera": "Camera nu s-a putut deschide. Dacă este folosită de o altă aplicație, închide acea aplicație și încearcă din nou.",
     "error_encoder": "Acest telefon nu poate coda semnalul video.",
-    "error_network": "Nu s-a putut conecta la computer. Telefonul și computerul sunt pe aceeași rețea Wi-Fi?"
+    "error_network": "Nu s-a putut conecta la computer. Telefonul și computerul sunt pe aceeași rețea Wi-Fi?",
+    "local_network": "Telefonul poate cere permisiunea pentru dispozitive din apropiere. Acord-o: imaginea ajunge la calculator prin Wi-Fi.",
+    "error_local_network": "Telefonul nu lasă acest browser să se conecteze la rețeaua locală. Deschide Setări > Aplicații > browserul tău > Permisiuni și permite Dispozitive din apropiere."
   },
   "feature_tips": {
     "year_review_title": "Anul tău 2026 pe scurt",

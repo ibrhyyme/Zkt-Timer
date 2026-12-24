@@ -84,6 +84,8 @@ export interface AllSettings {
 	sounds_enabled: boolean;
 	/** The beep when a smart cube scramble is complete. Platform setting, on. */
 	smart_cube_scramble_sound: boolean;
+	/** The Kamera Timer's click at the start and beep at the camera's stop. Platform setting, on. */
+	camera_timer_sound: boolean;
 	/**
 	 * Warm-up mode auto-save (rules in lib/warmup/auto_save.ts). 'pb' saves a warm-up solve
 	 * that would be a new single PB; 'threshold' also saves one at or under the bucket's time
@@ -292,6 +294,7 @@ const defaultSettings: AllSettings = {
 	shortcut_hint_voice: true,
 	sounds_enabled: true,
 	smart_cube_scramble_sound: true,
+	camera_timer_sound: true,
 	warmup_auto_save: 'pb',
 	warmup_auto_save_thresholds: {},
 	timer_module_count: 3,

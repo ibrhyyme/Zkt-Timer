@@ -151,7 +151,7 @@ export default function TimeDisplay() {
 	const cameraOwnsInput = useCameraTimerOwnsInput();
 	const cameraStatus = useCameraTimerStatus();
 	const cameraOwns = cameraOwnsInput && !context.inModal && !matchMode;
-	const cameraGreen = cameraOwns && cameraStatus.green && !timeStartedAt;
+	const cameraGreen = cameraOwns && cameraStatus.engaged && cameraStatus.green && !timeStartedAt;
 	// Watch Timer: the watch's ready / settling states, kept outside canStart like the others.
 	const watchOwnsInput = useWatchTimerOwnsInput();
 	const watchStatus = useWatchTimerStatus();

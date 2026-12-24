@@ -1,19 +1,18 @@
 import { socketClient } from '../../socket/socketio';
 import { codecCandidates, frameRotation, isAppleWebKit, packConfig, packFrame, targetBitrate, toB64 } from './wire';
-import { RTC_CONFIG, waitIceComplete } from './signal';
+import { askLocalNetwork } from './local_network';
+import { CONNECT_TIMEOUT_MS, isLocalRoute, localOnly, ROUTE_CHECKS, RTC_CONFIG, waitIceComplete } from './signal';
 
 /**
  * The phone side of the Kamera Timer's phone camera: camera -> WebCodecs encoder -> reliable
- * data channel -> desktop. No login and no brain here; the phone only films. Ported from the
- * measured camera-timer-proto experiment (iPhone Safari 60 fps and Android Chrome 30 fps, both
- * without a single lost frame on Wi-Fi).
+ * data channel -> desktop. No login and no brain here; the phone only films.
  *
  * Frames keep their capture time: MediaStreamTrackProcessor where it exists (Chrome), otherwise
  * the preview's requestVideoFrameCallback captureTime (Safari).
  */
 
-export type SenderStage = 'idle' | 'joining' | 'expired' | 'camera' | 'connecting' | 'connected' | 'lost' | 'error';
-export type SenderError = 'unsupported' | 'permission' | 'camera' | 'encoder' | 'network';
+export type SenderStage = 'idle' | 'joining' | 'expired' | 'camera' | 'local_network' | 'connecting' | 'connected' | 'lost' | 'error';
+export type SenderError = 'unsupported' | 'permission' | 'camera' | 'encoder' | 'network' | 'local_network';
 
 export interface SenderStatus {
 	stage: SenderStage;
@@ -22,9 +21,15 @@ export interface SenderStatus {
 	width: number;
 	height: number;
 	fps: number;
+	/** Over for good: the camera is closed. A 'lost' link without it may still come back. */
+	ended: boolean;
+	/** The desktop's QR was taken by this phone; another try needs a new one. */
+	used: boolean;
 }
 
 const WANT = { width: 1280, height: 720, fps: 60 };
+const JOIN_TRIES = 3;
+const JOIN_TIMEOUT_MS = 3000;
 
 export function phoneSenderSupported(): boolean {
 	return (
@@ -39,8 +44,14 @@ export function phoneSenderSupported(): boolean {
 // Camera controls reported to the desktop's admin log.
 const CAMERA_KEYS = ['exposureMode', 'exposureTime', 'exposureCompensation', 'iso', 'focusMode', 'focusDistance', 'whiteBalanceMode', 'colorTemperature', 'zoom', 'torch', 'frameRate', 'width', 'height', 'facingMode'];
 
+// Encoder failures in a row without one encoded frame.
+const MAX_ENCODER_FAILURES = 3;
+
+// Chrome on Android names its cameras "camera 0, facing back"; 0 is the phone's main one.
+const MAIN_BACK_CAMERA = /^camera2? 0, facing back$/;
+
 export class PhoneSender {
-	status: SenderStatus = { stage: 'idle', error: null, torch: null, width: 0, height: 0, fps: 0 };
+	status: SenderStatus = { stage: 'idle', error: null, torch: null, width: 0, height: 0, fps: 0, ended: false, used: false };
 	onStatus: ((s: SenderStatus) => void) | null = null;
 
 	private pc: RTCPeerConnection | null = null;
@@ -51,12 +62,19 @@ export class PhoneSender {
 	private preview: HTMLVideoElement | null = null;
 	private wakeLock: any = null;
 	private closed = false;
+	/** The connection was seen to stay in the local network; no picture goes out before that. */
+	private routeOk = false;
+	private routeChecks = 0;
+	/** The phone lets the browser into the local network, as far as it says. */
+	private localAllowed = true;
+	private onSignal: ((data: any) => void) | null = null;
 	private gen = 0;
 	private apple = isAppleWebKit(navigator.userAgent, navigator.maxTouchPoints || 0);
 	private labelled: number | null = null;
 	private lastOrient = '';
 	private fpsCount = 0;
 	private fpsTimer: ReturnType<typeof setInterval> | null = null;
+	private connectTimer: ReturnType<typeof setTimeout> | null = null;
 	private enc = {
 		encoder: null as any,
 		conf: null as any,
@@ -73,6 +91,7 @@ export class PhoneSender {
 		lastPressureAt: 0,
 		lastDropAt: 0,
 		lastRaiseAt: 0,
+		failures: 0,
 	};
 
 	private set(partial: Partial<SenderStatus>): void {
@@ -86,7 +105,7 @@ export class PhoneSender {
 
 	async start(token: string, preview: HTMLVideoElement): Promise<void> {
 		if (!phoneSenderSupported()) {
-			this.set({ stage: 'error', error: 'unsupported' });
+			this.finish({ stage: 'error', error: 'unsupported' });
 			return;
 		}
 		this.preview = preview;
@@ -103,43 +122,45 @@ export class PhoneSender {
 		try {
 			await this.openCamera();
 		} catch (e: any) {
-			this.set({ stage: 'error', error: e?.name === 'NotAllowedError' || e?.name === 'SecurityError' ? 'permission' : 'camera' });
+			this.finish({ stage: 'error', error: e?.name === 'NotAllowedError' || e?.name === 'SecurityError' ? 'permission' : 'camera' });
 			return;
 		}
+		if (this.closed) return;
+
+		// Before the QR is taken: the answer can take longer than the desktop waits.
+		this.localAllowed = await askLocalNetwork(() => this.set({ stage: 'local_network' }));
 		if (this.closed) return;
 
 		this.set({ stage: 'joining' });
 		const socket = socketClient();
-		const answer: any = await new Promise((resolve) => {
-			const timer = setTimeout(() => resolve({ error: 'failed' }), 10000);
-			socket.emit('camlink:join', { token }, (a: any) => {
-				clearTimeout(timer);
-				resolve(a || { error: 'failed' });
-			});
+		const offered = new Promise<string>((resolve) => {
+			this.onSignal = (data) => {
+				if (data?.kind === 'offer') resolve(data.sdp);
+			};
 		});
-		if (this.closed) return;
-		if (!answer.ok) {
-			this.set(answer.error === 'expired' ? { stage: 'expired' } : { stage: 'error', error: 'network' });
+		socket.on('camlink:signal', this.onSignal!);
+		// A socket that has only just connected can lose what it sends first, so ask again.
+		let answer: any = null;
+		for (let i = 0; i < JOIN_TRIES && !answer; i++) {
+			answer = await new Promise((resolve) => {
+				socket.timeout(JOIN_TIMEOUT_MS).emit('camlink:join', { token }, (err: unknown, a: any) => resolve(err ? null : a));
+			});
+			if (this.closed) return;
+		}
+		if (!answer?.ok) {
+			this.finish(answer?.error === 'expired' ? { stage: 'expired' } : { stage: 'error', error: 'network' });
 			return;
 		}
 
-		this.set({ stage: 'connecting' });
-		const offer: string | null = await new Promise((resolve) => {
-			const timer = setTimeout(() => {
-				socket.off('camlink:signal', onSignal);
-				resolve(null);
-			}, 20000);
-			const onSignal = (data: any) => {
-				if (data?.kind !== 'offer') return;
-				clearTimeout(timer);
-				socket.off('camlink:signal', onSignal);
-				resolve(data.sdp);
-			};
-			socket.on('camlink:signal', onSignal);
-		});
+		this.set({ stage: 'connecting', used: true });
+		this.connectTimer = setTimeout(() => {
+			if (this.status.stage === 'connecting') this.finish({ stage: 'error', error: 'network' });
+		}, CONNECT_TIMEOUT_MS);
+		const offer = await offered;
 		if (this.closed) return;
-		if (!offer) {
-			this.set({ stage: 'error', error: 'network' });
+		const remote = localOnly(offer || '');
+		if (!remote.candidates) {
+			this.finish({ stage: 'error', error: 'network' });
 			return;
 		}
 
@@ -158,6 +179,8 @@ export class PhoneSender {
 			}
 			this.ctl = ch;
 			ch.onopen = () => this.sendInfo();
+			// the desktop closed the link (a closed tab, a new QR)
+			ch.onclose = () => this.finish({ stage: 'lost' });
 			ch.onmessage = (ev) => {
 				try {
 					this.onCommand(JSON.parse(ev.data));
@@ -168,35 +191,91 @@ export class PhoneSender {
 		};
 		pc.onconnectionstatechange = () => {
 			const s = pc.connectionState;
-			if (s === 'connected') this.set({ stage: 'connected' });
-			else if (s === 'failed' || (s === 'disconnected' && this.status.stage === 'connected')) this.set({ stage: 'lost' });
+			if (s === 'connected') {
+				this.set({ stage: 'connected' });
+				this.checkRoute(pc);
+			}
+			else if (s === 'disconnected' && this.status.stage === 'connected') this.set({ stage: 'lost' }); // may heal
+			else if (s === 'failed') this.finish(this.status.stage === 'connecting' ? { stage: 'error', error: 'network' } : { stage: 'lost' });
 		};
 		try {
-			await pc.setRemoteDescription({ type: 'offer', sdp: offer });
+			await pc.setRemoteDescription({ type: 'offer', sdp: remote.sdp });
 			await pc.setLocalDescription(await pc.createAnswer());
 			await waitIceComplete(pc);
-			socket.emit('camlink:signal', { kind: 'answer', sdp: pc.localDescription!.sdp });
+			if (this.closed) return; // another QR may be pairing by now: no late answer
+			const local = localOnly(pc.localDescription!.sdp);
+			if (!local.candidates) throw new Error('no local network');
+			socket.emit('camlink:signal', { kind: 'answer', sdp: local.sdp });
 		} catch (e) {
-			this.set({ stage: 'error', error: 'network' });
+			this.finish({ stage: 'error', error: 'network' });
 			return;
 		}
 		this.startPump();
 		this.fpsTimer = setInterval(() => {
 			this.set({ fps: this.fpsCount });
 			this.fpsCount = 0;
+			if (this.routeOk || this.routeChecks) this.checkRoute(pc);
 		}, 1000);
 	}
 
+	/** Once connected and every second after: a connection that left the local network ends. */
+	private async checkRoute(pc: RTCPeerConnection): Promise<void> {
+		const ok = await isLocalRoute(pc).catch(() => true);
+		if (this.closed) return;
+		if (ok) this.routeOk = true;
+		else if (this.routeOk || ++this.routeChecks >= ROUTE_CHECKS) this.finish({ stage: 'error', error: 'network' });
+	}
+
 	private async openCamera(): Promise<void> {
-		const video: MediaTrackConstraints = {
-			width: { ideal: WANT.width },
-			height: { ideal: WANT.height },
-			facingMode: { ideal: 'environment' },
-		};
+		const back: MediaTrackConstraints = { facingMode: { ideal: 'environment' } };
+		let stream = await this.openStream(back);
+		const main = await this.mainCameraId(stream);
+		if (main) {
+			stream.getTracks().forEach((t) => t.stop());
+			stream = await this.openStream({ deviceId: { exact: main } }).catch(() => this.openStream(back));
+		}
+		if (this.closed) {
+			stream.getTracks().forEach((t) => t.stop());
+			return;
+		}
+		this.stream = stream;
+		this.track = stream.getVideoTracks()[0];
+		try {
+			(this.track as any).contentHint = 'motion';
+		} catch (e) {
+			// a hint only
+		}
+		this.track.addEventListener('ended', () => {
+			if (!this.closed) this.finish({ stage: 'error', error: 'camera' });
+		});
+		const caps: any = this.track.getCapabilities?.() || {};
+		const settings = this.track.getSettings();
+		this.set({ torch: caps.torch ? false : null, width: settings.width || 0, height: settings.height || 0 });
+		this.preview!.srcObject = stream;
+		try {
+			await this.preview!.play();
+		} catch (e) {
+			// a muted inline preview plays; frames come either way
+		}
+	}
+
+	/**
+	 * The phone's main back camera when the browser opened another one ("environment" can be the
+	 * ultra wide lens, which has no torch and no focus). Labels exist once a camera is open.
+	 */
+	private async mainCameraId(opened: MediaStream): Promise<string | null> {
+		if (this.apple) return null;
+		const devices = await navigator.mediaDevices.enumerateDevices().catch((): MediaDeviceInfo[] => []);
+		const main = devices.find((d) => d.kind === 'videoinput' && MAIN_BACK_CAMERA.test(d.label));
+		return main && main.deviceId !== opened.getVideoTracks()[0].getSettings().deviceId ? main.deviceId : null;
+	}
+
+	private async openStream(camera: MediaTrackConstraints): Promise<MediaStream> {
+		const video: MediaTrackConstraints = { width: { ideal: WANT.width }, height: { ideal: WANT.height }, ...camera };
 		// A frame-rate floor: with only an "ideal", iOS stretches exposure in dim light and the
-		// camera falls to 31-37 fps (measured 2026-11-08). A steady rate matters more than a bright
-		// picture; the desktop's dark warning offers the torch. A camera that cannot hold the floor
-		// opens without it, then gets a floor at 80% of its own maximum (Android Chrome: 30 -> 24).
+		// rate drops. A steady rate matters more than a bright picture; the desktop's dark warning
+		// offers the torch. A camera that cannot hold the floor opens without it, then gets a floor
+		// at 80% of its own maximum (Android Chrome: 30 -> 24).
 		let stream: MediaStream;
 		try {
 			stream = await navigator.mediaDevices.getUserMedia({
@@ -217,29 +296,7 @@ export class PhoneSender {
 				}
 			}
 		}
-		if (this.closed) {
-			stream.getTracks().forEach((t) => t.stop());
-			return;
-		}
-		this.stream = stream;
-		this.track = stream.getVideoTracks()[0];
-		try {
-			(this.track as any).contentHint = 'motion';
-		} catch (e) {
-			// a hint only
-		}
-		this.track.addEventListener('ended', () => {
-			if (!this.closed) this.set({ stage: 'error', error: 'camera' });
-		});
-		const caps: any = this.track.getCapabilities?.() || {};
-		const settings = this.track.getSettings();
-		this.set({ torch: caps.torch ? false : null, width: settings.width || 0, height: settings.height || 0 });
-		this.preview!.srcObject = stream;
-		try {
-			await this.preview!.play();
-		} catch (e) {
-			// a muted inline preview plays; frames come either way
-		}
+		return stream;
 	}
 
 	// ---------- encoding ----------
@@ -263,28 +320,48 @@ export class PhoneSender {
 		if (enc.configuring) return;
 		enc.configuring = true;
 		try {
-			if (enc.encoder && enc.encoder.state !== 'closed') enc.encoder.close();
-			enc.encoder = null;
+			this.closeEncoder();
 			const fps = this.track?.getSettings().frameRate || WANT.fps;
 			const target = targetBitrate(w, h, fps);
 			// Keep a bitrate the link already pushed down; a camera change is not a faster Wi-Fi.
 			const bitrate = enc.bitrate && enc.bitrate < target ? enc.bitrate : target;
 			const conf = await this.pickConfig(w, h, bitrate);
+			if (this.closed) return;
 			if (!conf) {
-				this.set({ stage: 'error', error: 'encoder' });
+				this.finish({ stage: 'error', error: 'encoder' });
 				return;
 			}
 			const encoder = new (window as any).VideoEncoder({
 				output: (chunk: any, md: any) => this.onEncoded(chunk, md),
 				error: () => {
-					enc.encoder = null;
+					if (enc.encoder === encoder) this.encoderFailed();
 				},
 			});
+			enc.encoder = encoder;
 			encoder.configure(conf);
 			Object.assign(enc, { encoder, conf, codec: conf.codec, w, h, forceKey: true, sentConfig: false, target, bitrate, lastRaiseAt: performance.now() });
 			this.sendOrient(true);
+		} catch (e) {
+			this.encoderFailed();
 		} finally {
 			enc.configuring = false;
+		}
+	}
+
+	/** Lets go of a broken encoder; the next frame makes a new one, unless none of them works. */
+	private encoderFailed(): void {
+		const enc = this.enc;
+		this.closeEncoder();
+		if (++enc.failures >= MAX_ENCODER_FAILURES) this.finish({ stage: 'error', error: 'encoder' });
+	}
+
+	private closeEncoder(): void {
+		const encoder = this.enc.encoder;
+		this.enc.encoder = null;
+		try {
+			if (encoder && encoder.state !== 'closed') encoder.close();
+		} catch (e) {
+			// closing anyway
 		}
 	}
 
@@ -306,6 +383,7 @@ export class PhoneSender {
 	private onEncoded(chunk: any, md: any): void {
 		const vdc = this.vdc;
 		const enc = this.enc;
+		enc.failures = 0;
 		if (!vdc || vdc.readyState !== 'open') return;
 		if (md?.decoderConfig) {
 			const d = md.decoderConfig;
@@ -327,7 +405,7 @@ export class PhoneSender {
 		this.fpsCount++;
 		const enc = this.enc;
 		const vdc = this.vdc;
-		if (!vdc || vdc.readyState !== 'open') {
+		if (!vdc || vdc.readyState !== 'open' || !this.routeOk) {
 			frame.close();
 			return;
 		}
@@ -371,7 +449,13 @@ export class PhoneSender {
 		}
 		const fps = this.track?.getSettings().frameRate || WANT.fps;
 		const key = enc.forceKey || enc.sinceKey >= fps * 2;
-		enc.encoder.encode(frame, { keyFrame: key });
+		try {
+			enc.encoder.encode(frame, { keyFrame: key });
+		} catch (e) {
+			frame.close();
+			this.encoderFailed();
+			return;
+		}
 		if (key) {
 			enc.forceKey = false;
 			enc.sinceKey = 0;
@@ -399,14 +483,19 @@ export class PhoneSender {
 					}
 					this.handleFrame(frame);
 				}
-			})().catch(() => {});
+			})().catch(() => {
+				if (gen === this.gen) this.finish({ stage: 'error', error: 'camera' });
+			});
 			return;
 		}
 		const video = this.preview!;
+		let hasCaptureTime: boolean | null = null;
 		const onFrame = (now: number, md: any) => {
 			if (gen !== this.gen || this.closed) return;
 			video.requestVideoFrameCallback(onFrame);
-			const ms = md.captureTime ?? md.mediaTime * 1000;
+			// One clock per connection: the first frame's.
+			hasCaptureTime ??= typeof md.captureTime === 'number';
+			const ms = hasCaptureTime ? md.captureTime : md.mediaTime * 1000;
 			if (typeof ms !== 'number') return;
 			let frame: any;
 			try {
@@ -476,24 +565,36 @@ export class PhoneSender {
 		} catch (e) {
 			// the screen may dim; the stream keeps going while the page is visible
 		}
+		if (this.closed) this.wakeLock?.release();
 	}
 
 	private onVisibility = () => {
 		if (document.visibilityState === 'visible') this.keepAwake();
 	};
 
+	/** The link is over: show why, and let go of the camera, the encoder and the screen lock. */
+	private finish(partial: Partial<SenderStatus>): void {
+		if (this.closed) return;
+		if (partial.error === 'network' && !this.localAllowed) partial = { ...partial, error: 'local_network' };
+		this.set({ ...partial, torch: null, ended: true });
+		this.release();
+	}
+
 	close(): void {
+		this.onStatus = null;
+		this.release();
+	}
+
+	private release(): void {
 		this.closed = true;
 		this.gen++;
 		if (this.fpsTimer) clearInterval(this.fpsTimer);
+		if (this.connectTimer) clearTimeout(this.connectTimer);
 		document.removeEventListener('visibilitychange', this.onVisibility);
 		window.removeEventListener('resize', this.onTurn);
 		screen.orientation?.removeEventListener?.('change', this.onTurn);
-		try {
-			if (this.enc.encoder && this.enc.encoder.state !== 'closed') this.enc.encoder.close();
-		} catch (e) {
-			// closing anyway
-		}
+		if (this.onSignal) socketClient().off('camlink:signal', this.onSignal);
+		this.closeEncoder();
 		this.pc?.close();
 		this.stream?.getTracks().forEach((t) => t.stop());
 		if (this.preview) this.preview.srcObject = null;
@@ -502,7 +603,6 @@ export class PhoneSender {
 		} catch (e) {
 			// released with the page anyway
 		}
-		this.onStatus = null;
 	}
 }
 

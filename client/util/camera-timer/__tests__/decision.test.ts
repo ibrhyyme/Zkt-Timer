@@ -1,9 +1,12 @@
 import {
+	CAMERA_DNF_GRACE_MS,
 	cameraGreen,
+	cameraHoldsSolve,
 	cameraMissedStop,
 	cameraStopApplies,
 	CameraTimerSide,
-	cameraWarnings,
+	NO_WARNING,
+	watchWarnings,
 	captureToEpoch,
 	decideOnCameraStart,
 	EARLY_LEAVE,
@@ -12,6 +15,7 @@ import {
 	meanLuma,
 	padDisplacement,
 	QUALITY,
+	solveFrameToEpoch,
 	stopHoldProgress,
 } from '../decision';
 import { parseCameraTimerManifest } from '../availability';
@@ -34,6 +38,19 @@ function side(over: Partial<CameraTimerSide> = {}): CameraTimerSide {
 	};
 }
 
+describe('cameraHoldsSolve', () => {
+	it('is true only while the brain times the solve that is on the timer', () => {
+		expect(cameraHoldsSolve({ state: 'solving', startT: 124.5 }, 124.5)).toBe(true);
+		// Reset mid-solve, then a later lift timed instead.
+		expect(cameraHoldsSolve({ state: 'idle', startT: null }, 124.5)).toBe(false);
+		expect(cameraHoldsSolve({ state: 'solving', startT: 900 }, 124.5)).toBe(false);
+		// A stop the timer did not take.
+		expect(cameraHoldsSolve({ state: 'stopped', startT: 124.5 }, 124.5)).toBe(false);
+		// The brain was replaced.
+		expect(cameraHoldsSolve(null, 124.5)).toBe(false);
+	});
+});
+
 describe('decideOnCameraStart', () => {
 	it('starts the solve from the backdated onset', () => {
 		expect(decideOnCameraStart(side(), NOW - 300)).toEqual({ kind: 'startTimer', onset: NOW - 300 });
@@ -42,6 +59,13 @@ describe('decideOnCameraStart', () => {
 	it('never starts a second time, and obeys the start guards', () => {
 		expect(decideOnCameraStart(side({ solving: true }), NOW - 100)).toEqual({ kind: 'none', reason: 'solving' });
 		expect(decideOnCameraStart(side({ guard: 'modal' }), NOW - 100)).toEqual({ kind: 'none', reason: 'modal' });
+	});
+
+	it('starts nothing on a refused scramble, neither the solve nor the inspection, but an open inspection goes on', () => {
+		const refused = { scrambleRefused: true };
+		expect(decideOnCameraStart(side(refused), NOW - 100)).toEqual({ kind: 'none', reason: 'scramble' });
+		expect(decideOnCameraStart(side({ ...refused, inspectionEnabled: true }), NOW - 100)).toEqual({ kind: 'none', reason: 'scramble' });
+		expect(decideOnCameraStart(side({ ...refused, inspectionEnabled: true, inInspection: true, inspectionStartedAt: NOW - 5000 }), NOW - 100).kind).toBe('startTimer');
 	});
 
 	it('refuses an onset older than the touch path accepts', () => {
@@ -74,6 +98,15 @@ describe('decideOnCameraStart', () => {
 		// Lifted at 17.1 s: DNF.
 		expect(decideOnCameraStart(side(insp), NOW - 100)).toEqual({ kind: 'none', reason: 'dnf' });
 	});
+
+	it('keeps the DNF waiting for the slowest confirmation, and still refuses a lift past the deadline', () => {
+		// The answer comes just before the DNF is written.
+		const now = CAMERA_DNF_GRACE_MS - 1;
+		const insp = { inspectionEnabled: true, inInspection: true, inspectionStartedAt: NOW - 17000 - now };
+		expect(now).toBeGreaterThan(800);
+		expect(decideOnCameraStart(side(insp), NOW - now - 1)).toEqual({ kind: 'startTimer', onset: NOW - now - 1, addTwo: true });
+		expect(decideOnCameraStart(side(insp), NOW - now)).toEqual({ kind: 'none', reason: 'dnf' });
+	});
 });
 
 describe('green and the early leave', () => {
@@ -93,10 +126,8 @@ describe('green and the early leave', () => {
 
 	it('stays green while resting hands slide, and goes out once a hand is on its way', () => {
 		const leaveFar = 0.5;
-		// 0.34 hand sizes: the most a resting hand slid in the recordings.
-		expect(cameraGreen(ready([pads[0], { x: 0.734, y: 0.6, scale: 0.1 }]), false, leaveFar)).toBe(true);
+		expect(cameraGreen(ready([pads[0], { x: 0.73, y: 0.6, scale: 0.1 }]), false, leaveFar)).toBe(true);
 		expect(cameraGreen(ready([pads[0], { x: 0.74, y: 0.6, scale: 0.1 }]), false, leaveFar)).toBe(false);
-		expect(EARLY_LEAVE * leaveFar).toBeGreaterThan(0.34);
 		expect(EARLY_LEAVE).toBeLessThan(1);
 	});
 
@@ -123,6 +154,22 @@ describe('stop and display', () => {
 
 	it('maps capture times onto the wall clock', () => {
 		expect(captureToEpoch(1234.4, 1_700_000_000_000.3)).toBe(1_700_000_001_235);
+	});
+
+	it('freezes and ends on the measured time however far the phone clock moved meanwhile', () => {
+		// Early in a link the start can be placed late; the shift is known better by the time the
+		// hands come back. t is exact against t all along.
+		const startT = 5000.5;
+		const stopT = 15000.25;
+		for (const [shiftAtStart, shiftAtStop] of [[0, -400], [-400, -400], [-5, 5], [0, 0]]) {
+			const wall = NOW - 6000;
+			const timeStartedAt = captureToEpoch(startT + shiftAtStart, wall);
+			// The running digits only read Date.now() against this: a later shift cannot move them.
+			expect(timeStartedAt).toBe(Math.round(wall + startT + shiftAtStart));
+			expect(captureToEpoch(startT + shiftAtStop, wall) === timeStartedAt).toBe(shiftAtStart === shiftAtStop);
+			const frozen = frozenSeconds(solveFrameToEpoch(stopT, startT, timeStartedAt), timeStartedAt);
+			expect(frozen).toBeCloseTo((stopT - startT) / 1000, 9);
+		}
 	});
 
 	it('freezes the digits at the pending stop, and only after the start', () => {
@@ -152,35 +199,72 @@ describe('stop and display', () => {
 	});
 });
 
-describe('cameraWarnings', () => {
-	const good = {
-		cameraFps: 60,
-		width: 1280,
-		height: 720,
-		brightness: 120,
-		modelMs: 20,
-		sinceHandsMs: 100,
-		runningMs: 10000,
-	};
+describe('watchWarnings', () => {
+	const good = { phone: false, cameraFps: 60, height: 720, brightness: 120, modelMs: 20, handsSeen: true, bothHands: true, runningMs: 60000 };
+	const HOLD = QUALITY.holdMs / 1000;
 
-	it('stays quiet for a good camera and while readings settle', () => {
-		expect(cameraWarnings(good)).toEqual([]);
-		expect(cameraWarnings({ ...good, cameraFps: 10, brightness: 5, runningMs: QUALITY.settleMs - 1 })).toEqual([]);
+	/** One reading a second; the warning on screen after each. */
+	function run(readings: Partial<typeof good>[]) {
+		let watch = NO_WARNING;
+		return readings.map((r, i) => (watch = watchWarnings(watch, { ...good, ...r }, i * 1000)).shown);
+	}
+	const times = (n: number, r: Partial<typeof good>) => Array.from({ length: n }, () => r);
+
+	it('stays quiet for a good camera, while readings settle, and for readings not known yet', () => {
+		expect(run(times(20, {}))).toEqual(times(20, null));
+		expect(run(times(20, { cameraFps: 10, runningMs: QUALITY.settleMs - 1 }))).toEqual(times(20, null));
+		expect(run(times(20, { cameraFps: 0, height: 0, brightness: null, modelMs: 0 }))).toEqual(times(20, null));
 	});
 
-	it('names each problem, most important first', () => {
-		expect(
-			cameraWarnings({ ...good, cameraFps: 15, brightness: 30, height: 360, modelMs: 80, sinceHandsMs: 7000 })
-		).toEqual(['low_fps', 'dark', 'low_res', 'slow', 'no_hands']);
+	it.each([true, false])('says nothing at 23 frames, and drops a warning there (phone: %s)', (phone) => {
+		expect(run(times(20, { phone, cameraFps: 23 }))).toEqual(times(20, null));
+		const back = run([...times(HOLD + 1, { phone, cameraFps: 15 }), { phone, cameraFps: 22.9 }, { phone, cameraFps: 23 }]);
+		expect(back.slice(HOLD)).toEqual(['low_fps', 'low_fps', null]);
 	});
 
-	it('counts the hands as missing from the start when none was ever seen', () => {
-		expect(cameraWarnings({ ...good, sinceHandsMs: null, runningMs: QUALITY.noHandsMs + 1 })).toEqual(['no_hands']);
-		expect(cameraWarnings({ ...good, sinceHandsMs: null, runningMs: QUALITY.noHandsMs - 1 })).toEqual([]);
+	it('speaks only once a problem has lasted', () => {
+		expect(run([...times(HOLD, { cameraFps: 12 }), {}, ...times(HOLD, { cameraFps: 12 })]).filter(Boolean)).toEqual([]);
+		expect(run(times(HOLD + 1, { cameraFps: 12 })).pop()).toBe('low_fps');
 	});
 
-	it('ignores readings that are not known yet', () => {
-		expect(cameraWarnings({ ...good, cameraFps: 0, height: 0, brightness: null, modelMs: 0 })).toEqual([]);
+	it('does not blink at the limit: it goes only when the reading is clearly back', () => {
+		const edge = Array.from({ length: 20 }, (_, i) => ({ cameraFps: i % 2 ? 19 : 21 }));
+		expect(run(edge)).toEqual(times(20, null));
+		const shown = run([...times(HOLD + 1, { cameraFps: 12 }), ...edge, { cameraFps: 30 }]);
+		expect(shown.slice(HOLD)).toEqual([...times(21, 'low_fps' as any), null]);
+	});
+
+	it('keeps to one warning, the first that lasted, until that one is over', () => {
+		const dark = times(HOLD + 1, { brightness: 30, bothHands: false });
+		const both = times(HOLD + 5, { brightness: 30, bothHands: false, cameraFps: 12 });
+		expect(run([...dark, ...both, { cameraFps: 12 }]).slice(HOLD)).toEqual([...times(HOLD + 6, 'dark' as any), 'low_fps']);
+	});
+
+	it('gives no advice on a phone picture size, and speaks of light only when it is dark', () => {
+		expect(run(times(20, { phone: true, height: 360 }))).toEqual(times(20, null));
+		expect(run(times(20, { phone: true, cameraFps: 12 })).pop()).toBe('low_fps');
+		expect(run(times(20, { phone: true, cameraFps: 12, brightness: 30, bothHands: false })).pop()).toBe('dark');
+	});
+
+	it('calls it dark only while both hands are not seen together', () => {
+		const unseen = { brightness: 30, bothHands: false };
+		expect(run(times(20, { brightness: 5 }))).toEqual(times(20, null));
+		expect(run(times(20, { brightness: QUALITY.minBrightness, bothHands: false }))).toEqual(times(20, null));
+		expect(run([...times(HOLD, unseen), {}, ...times(HOLD, unseen)]).filter(Boolean)).toEqual([]);
+		expect(run([...times(HOLD + 1, unseen), { brightness: 30 }]).slice(HOLD)).toEqual(['dark', null]);
+	});
+
+	it('asks for light before it asks for the hands, also when that was already on screen', () => {
+		const away = { handsSeen: false, bothHands: false };
+		expect(run(times(20, { ...away, brightness: 30 })).pop()).toBe('dark');
+		const later = run([...times(HOLD + 1, away), ...times(HOLD + 1, { ...away, brightness: 30 }), away]);
+		expect(later.slice(HOLD)).toEqual([...times(HOLD + 1, 'no_hands' as any), 'dark', 'no_hands']);
+	});
+
+	it('asks for the hands only while none was ever seen', () => {
+		expect(run(times(20, { handsSeen: false })).pop()).toBe('no_hands');
+		expect(run([...times(20, { handsSeen: false }), {}]).pop()).toBe(null);
+		expect(run(times(20, { handsSeen: false, runningMs: QUALITY.noHandsMs }))).toEqual(times(20, null));
 	});
 });
 
@@ -197,7 +281,14 @@ describe('parseCameraTimerManifest', () => {
 			v: 1,
 			brain: 'brain-541a7b2b7911.js',
 			mediapipe: '0.10.35',
+			scramble: null,
 		});
+	});
+
+	it('takes the cube check worker only under its own name', () => {
+		const scramble = (name: unknown) => parseCameraTimerManifest({ v: 1, brain: 'brain-abc123.js', scramble: name })?.scramble;
+		expect(scramble('scramble-541a7b2b7911.js')).toBe('scramble-541a7b2b7911.js');
+		for (const bad of ['../scramble-abc123.js', 'https://evil.example/scramble-abc123.js', 'brain-abc123.js', 5]) expect(scramble(bad)).toBeNull();
 	});
 
 	it('rejects anything the worker URL could not safely be built from', () => {

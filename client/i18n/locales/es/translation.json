@@ -2062,6 +2062,8 @@
     "sounds_enabled_desc": "Desactívalo para silenciar todos los sonidos de la app",
     "smart_cube_scramble_sound": "Sonido del cubo inteligente",
     "smart_cube_scramble_sound_desc": "Suena un pitido corto cuando termina la mezcla en un cubo inteligente",
+    "camera_timer_sound": "Sonido del Temporizador con cámara",
+    "camera_timer_sound_desc": "Suena un clic cuando empieza el tiempo y un pitido cuando la cámara lo para",
     "warmup_auto_save": "Guardado automático en calentamiento",
     "warmup_auto_save_desc": "En el modo calentamiento, los resuelves que elijas se guardan solos. Puedes deshacerlo hasta tu siguiente resuelve.",
     "warmup_auto_save_off": "Desactivado",
@@ -6723,7 +6725,8 @@
       "qiyitimer": "El cronómetro de QiYi, conectado por Bluetooth.",
       "qiyiwired": "El cronómetro con cable de QiYi. Se conecta por el jack de auriculares, como un StackMat.",
       "magnet": "El cronómetro arranca al levantar el cubo y se para al dejarlo sobre la mesa, sin tocar la pantalla. Necesita un cubo magnético y la app para iOS o Android. Pro.",
-      "watch": "Ponte el Apple Watch y apoya la mano en la mesa. El tiempo empieza al levantar la mano y se detiene al volver a apoyarla; el teléfono lo muestra como la pantalla de un StackMat. Necesita un Apple Watch y la app para iPhone. Pro."
+      "watch": "Ponte el Apple Watch y apoya la mano en la mesa. El tiempo empieza al levantar la mano y se detiene al volver a apoyarla; el teléfono lo muestra como la pantalla de un StackMat. Necesita un Apple Watch y la app para iPhone. Pro.",
+      "camera": "La cámara sigue tus manos. El tiempo empieza al levantar una mano de la mesa y se para al volver a apoyar las dos. Necesita un ordenador con Chrome o Edge y una cámara."
     },
     "sections": {
       "getting-started": {
@@ -6831,6 +6834,31 @@
           "Si el tiempo empieza tarde o no empieza, vuelve a calibrar el cubo: en Configuración > Mis cubos, toca tu cubo y pulsa Calibrar de nuevo en la tarjeta Calibración del imán.",
           "Con Teléfono al revés en Ajustes Rápidos puedes girar el teléfono y poner el cubo entre tú y el teléfono. La pantalla del cronómetro y los menús laterales giran 180 grados.",
           "Si no tienes un cubo magnético, puedes usar Soltar para Detener con el cronómetro Táctil: al terminar, deja el cubo o las manos sobre la mesa y el teléfono nota el golpe y para el cronómetro. Se activa arriba del todo en Ajustes Rápidos, donde también ajustas su sensibilidad a tu mesa. Requiere Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Temporizador con cámara",
+        "body": [
+          "El Temporizador con cámara sigue tus manos. Al levantar una mano de la mesa empieza el tiempo y al volver a apoyar las dos se para. No hace falta poner un cronómetro ni una alfombrilla en la mesa.",
+          "Funciona en un ordenador, con Chrome o Edge. Puedes usar una cámara conectada al ordenador o la de tu móvil. El vídeo se procesa en tu ordenador y no se sube a ningún servidor."
+        ],
+        "steps": [
+          "Fija la cámara a la altura del hombro, mirando hacia la mesa. Las dos manos y el cubo deben caber con holgura en la imagen, y la mesa debe estar bien iluminada.",
+          "Elige Temporizador con cámara en el menú de arriba, pulsa Abrir cámara en el panel de la cámara y da permiso en el navegador.",
+          "Pon el cubo delante de ti y las manos planas sobre la mesa, una a cada lado. Cuando los números se ponen verdes, ya puedes empezar.",
+          "Levanta una mano y empieza el tiempo. Al terminar, deja el cubo y vuelve a poner las dos manos planas sobre la mesa. El tiempo se para cuando se llenan los anillos alrededor de tus manos."
+        ],
+        "notes": [
+          "Esperar a que se llenen los anillos no alarga tu tiempo: se guarda hasta el momento en que tus manos tocaron la mesa.",
+          "También puedes dar un golpe en la mesa y retirar las manos enseguida, como en un StackMat. Para eso el cubo tiene que estar sobre la mesa y a la vista de la cámara.",
+          "Si a mitad de una resolución dejas el cubo y apoyas las dos manos planas, el tiempo se para.",
+          "Para usar el móvil como cámara, pulsa Cámara del móvil en el panel y escanea el código QR con el móvil. El móvil y el ordenador tienen que estar en la misma wifi; desde otra red no se conecta. Fija el móvil en horizontal y deja la página abierta y la pantalla encendida mientras resuelves. Si un móvil Android pide permiso para dispositivos cercanos, permítelo.",
+          "La barra espaciadora no inicia el Temporizador con cámara, solo para una resolución en marcha. Si la cámara no ve tus manos, termina con ella. Con los sonidos activados, oyes un sonido corto cuando empieza el tiempo y cuando la cámara lo para. Si no lo oyes, la cámara no ha visto tus manos. Si el tiempo empieza sin querer, pulsa Escape y la resolución no se guarda.",
+          "Con la inspección activada, la primera vez que levantas la mano empieza la inspección. Después deja el cubo y vuelve a poner las manos en la mesa; el tiempo empieza al levantar una mano. El +2 y el DNF se aplican como siempre.",
+          "El panel te avisa si la imagen está oscura o la cámara no ve tus manos. Ilumina la mesa o gira la cámara hacia tus manos. Con la cámara del móvil también puede aparecer el botón Encender la linterna.",
+          "Puedes guardar un vídeo de cada resolución en tu ordenador. Con la cámara abierta, pulsa “Guardar vídeos de las resoluciones” en el panel y elige una carpeta. No se graba nada hasta que lo actives y los vídeos no se suben a ningún sitio.",
+          "En 3x3 la cámara también puede mirar tu cubo. Pulsa “Muestra tu cubo” en el panel y enséñale tu cubo resuelto. Si la mezcla no coincide, el tiempo no empieza a menos que pulses “Empezar igualmente”. Al parar, te avisa si el cubo no parece resuelto. No cambia tu tiempo ni añade penalizaciones.",
+          "El Temporizador con cámara no funciona en las salas."
         ]
       },
       "mobile": {
@@ -7124,6 +7152,7 @@
     "error_camera": "Se cortó la imagen de la cámara. Vuelve a abrirla.",
     "error_brain": "No se pudo iniciar el seguimiento de manos. Recarga la página y vuelve a intentarlo.",
     "warning_low_fps": "La cámara da {{fps}} fotogramas por segundo y necesita al menos {{min}}. Si usas el móvil como cámara, baja la resolución a 1080p o menos y añade más luz.",
+    "warning_low_fps_phone": "La cámara da {{fps}} fotogramas por segundo y necesita al menos {{min}}.",
     "warning_dark": "La imagen está oscura y tus manos no se distinguen bien. Pon más luz.",
     "warning_low_res": "La resolución de la cámara es baja ({{height}}p). Prueba con una cámara de más resolución.",
     "warning_slow": "Tu ordenador no llega a seguir las manos ({{ms}} ms por fotograma). Prueba a cerrar otras pestañas.",
@@ -7132,10 +7161,44 @@
     "phone_scan": "Escanea el código QR con la cámara del móvil. El móvil y el ordenador tienen que estar en la misma wifi.",
     "phone_connecting": "Conectando con el móvil",
     "phone_landscape": "Pon el móvil en horizontal",
+    "placement": "Mantén las muñecas dentro del marco. Aleja un poco el móvil o inclínalo hacia abajo.",
     "phone_reconnect": "Volver a conectar",
-    "error_phone_lost": "Se perdió la conexión con el móvil. ¿Sigue abierta la página en el móvil y están los dos en la misma wifi?",
+    "error_phone_lost": "No se puede conectar con el móvil. ¿Sigue abierta la página en el móvil y están los dos en la misma wifi?",
     "torch_on": "Encender la linterna",
-    "torch_off": "Apagar la linterna"
+    "torch_off": "Apagar la linterna",
+    "clip_save": "Guardar vídeos de las resoluciones",
+    "clip_save_hint": "El vídeo de cada resolución se guarda en la carpeta que elijas en este ordenador y nunca se sube a ningún sitio.",
+    "clip_saving": "Guardando vídeos en {{folder}}",
+    "clip_folder": "Vídeos: {{folder}}",
+    "clip_change_folder": "Cambiar",
+    "clip_stop": "Desactivar",
+    "clip_error_permission": "Los vídeos no se están guardando. El navegador vuelve a pedir permiso para {{folder}}.",
+    "clip_allow": "Permitir",
+    "clip_error_missing": "Los vídeos no se están guardando. No se encuentra la carpeta {{folder}}.",
+    "clip_error_disk_full": "El vídeo de la última resolución no se guardó porque el disco está lleno.",
+    "clip_error_write": "No se pudo guardar el vídeo de la última resolución.",
+    "clip_error_encoder": "Este ordenador no puede codificar el vídeo de la cámara.",
+    "clip_error_stopped": "Los vídeos no se están guardando. La grabación ha fallado varias veces seguidas. Recarga la página para volver a intentarlo.",
+    "stop_with_space": "La cámara ya no puede seguir esta resolución. Párala con la barra espaciadora.",
+    "missing_hand_left": "La cámara no ve tu mano izquierda",
+    "missing_hand_right": "La cámara no ve tu mano derecha",
+    "cube_learn": "Muestra tu cubo",
+    "cube_learn_about": "La cámara comprueba la mezcla antes de que empiece el tiempo y, cuando se para, si el cubo parece resuelto. Los colores de tu cubo se quedan en este ordenador.",
+    "cube_check": "Comprobación del cubo",
+    "cube_relearn": "Mostrarlo otra vez",
+    "cube_learn_first": "Pon el cubo resuelto en la mesa con una esquina hacia la cámara",
+    "cube_learn_second": "Ahora dale la vuelta al cubo, otra vez con una esquina hacia la cámara",
+    "cube_learn_hint": "Mezcla con el blanco arriba y el verde delante.",
+    "cube_learn_cancel": "Cancelar",
+    "cube_learn_light": "Hay un reflejo o una sombra en el cubo. Gíralo un poco o cambia la luz.",
+    "cube_learn_restart": "Empezar de nuevo",
+    "cube_mismatch": "La mezcla no coincide",
+    "cube_orientation": "Mezcla con el blanco arriba y el verde delante",
+    "cube_start_anyway": "Empezar igualmente",
+    "cube_was_mismatch": "En esta resolución la mezcla no coincidía",
+    "cube_unsolved": "El cubo no parece resuelto, puede que una capa esté girada",
+    "cube_colors": "Vuelve a mostrar tu cubo",
+    "cube_failed": "No se pudo cargar la comprobación del cubo. Recarga la página y vuelve a intentarlo."
   },
   "camera_link": {
     "title": "Temporizador con cámara",
@@ -7155,7 +7218,9 @@
     "error_permission": "No se dio permiso para la cámara. Permítelo en los ajustes del navegador y recarga la página.",
     "error_camera": "No se pudo abrir la cámara. Si otra app la está usando, ciérrala y vuelve a intentarlo.",
     "error_encoder": "Este móvil no puede codificar el vídeo.",
-    "error_network": "No se pudo conectar con el ordenador. ¿Están el móvil y el ordenador en la misma wifi?"
+    "error_network": "No se pudo conectar con el ordenador. ¿Están el móvil y el ordenador en la misma wifi?",
+    "local_network": "Puede que el móvil te pida permiso para dispositivos cercanos. Permítelo: la imagen va a tu ordenador por wifi.",
+    "error_local_network": "Tu móvil no deja que este navegador se conecte a la red local. Abre Ajustes > Aplicaciones > tu navegador > Permisos y permite Dispositivos cercanos."
   },
   "feature_tips": {
     "year_review_title": "Tu 2026 en resumen",

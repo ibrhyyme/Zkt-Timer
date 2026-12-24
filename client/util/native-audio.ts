@@ -198,6 +198,34 @@ export async function playClip(assetId: string, webPath: string, iosFileName: st
 	return playNativeSound(assetId);
 }
 
+/**
+ * Whether a sound started now is heard now. A context still waiting for the first gesture is
+ * asked to resume; a cue tied to its moment is skipped then, not queued to be heard late.
+ */
+export function audioAwake(): boolean {
+	const ctx = getAudioContext();
+	if (ctx?.state === 'suspended') ctx.resume().catch(() => {});
+	return ctx?.state === 'running';
+}
+
+/** A short click, made on the shared context: no file to load. Web only. */
+export function playTick(): void {
+	const ctx = audioContext;
+	if (!ctx) return;
+
+	const osc = ctx.createOscillator();
+	const gain = ctx.createGain();
+	const at = ctx.currentTime;
+	osc.type = 'triangle';
+	osc.frequency.value = 1800;
+	gain.gain.setValueAtTime(0.5, at);
+	gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.05);
+	osc.connect(gain);
+	gain.connect(ctx.destination);
+	osc.start(at);
+	osc.stop(at + 0.05);
+}
+
 /** Plays a preloaded sound. Returns false when the caller must fall back to `new Audio()`. */
 export function playNativeSound(assetId: string, rate?: number): boolean {
 	if (!loadedAssets.has(assetId)) return false;

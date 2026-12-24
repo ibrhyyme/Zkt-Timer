@@ -34,6 +34,37 @@ describe('phone video ring', () => {
 		expect(recs.map((r) => (r.type === 'frame' ? r.seq : (r.config as any).codec))).toEqual(['b', 2, 3, 4]);
 	});
 
+	it('takes no frame whose time does not move on', () => {
+		const ring = new VideoRing(60000);
+		ring.setConfig('{"codec":"a"}');
+		ring.push(0, true, NaN, 0, bytes(0));
+		expect(ring.size).toBe(0);
+		ring.push(1, true, 1000, 0, bytes(1));
+		for (let i = 2; i < 500; i++) ring.push(i, i % 10 === 0, 1000, 0, bytes(2));
+		ring.push(500, false, 900, 0, bytes(3));
+		ring.push(501, false, NaN, 0, bytes(4));
+		ring.push(502, false, 2000, 0, bytes(5));
+		expect(ring.size).toBe(2);
+	});
+
+	it('stays under its size however slowly the time moves', () => {
+		const ring = new VideoRing(60000, 1000);
+		ring.setConfig('{"codec":"a"}');
+		const held = () => parseRing(ring.toBytes()).reduce((a, r) => a + (r.type === 'frame' ? r.data.byteLength : 0), 0);
+		for (let i = 0; i < 100; i++) {
+			ring.push(i, i % 4 === 0, i, 0, new Uint8Array(100));
+			expect(held()).toBeLessThanOrEqual(1000);
+		}
+		expect(ring.size).toBeGreaterThanOrEqual(6);
+		const first = parseRing(ring.toBytes())[1];
+		expect(first).toMatchObject({ type: 'frame', key: true });
+		// one endless group of pictures: starts over at the next key frame
+		for (let i = 100; i < 130; i++) ring.push(i, false, i, 0, new Uint8Array(100));
+		expect(ring.size).toBe(0);
+		ring.push(130, true, 130, 0, new Uint8Array(100));
+		expect(ring.size).toBe(1);
+	});
+
 	it('refuses a file that is not one', () => {
 		expect(() => parseRing(new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]))).toThrow();
 	});

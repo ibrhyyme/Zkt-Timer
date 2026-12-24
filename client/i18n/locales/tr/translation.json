@@ -2048,6 +2048,8 @@
     "sounds_enabled_desc": "Kapatınca uygulamadaki bütün sesler susar",
     "smart_cube_scramble_sound": "Smart küp sesi",
     "smart_cube_scramble_sound_desc": "Smart küpte karıştırma bitince kısa bir bip sesi çalar",
+    "camera_timer_sound": "Kamera Timer sesi",
+    "camera_timer_sound_desc": "Süre başlayınca kısa bir tık, kamera süreyi durdurunca bip sesi çalar",
     "warmup_auto_save": "Isınmada otomatik kaydet",
     "warmup_auto_save_desc": "Isınma modunda seçtiğin çözümler kendiliğinden kaydedilir. Bir sonraki çözüme kadar geri alabilirsin.",
     "warmup_auto_save_off": "Kapalı",
@@ -6700,7 +6702,8 @@
       "qiyitimer": "QiYi'nin Bluetooth ile bağlanan timer'ı.",
       "qiyiwired": "QiYi'nin kablolu timer'ı. StackMat gibi kulaklık girişinden bağlanır.",
       "magnet": "Küpü kaldırınca süre başlar, masaya bırakınca durur, ekrana dokunman gerekmez. Mıknatıslı bir küp ve iOS ya da Android uygulaması gerekir. Pro üyelere açık.",
-      "watch": "Apple Watch'ı tak, elini masaya koy. Elini kaldırınca süre başlar, masaya geri koyunca durur; telefon süreyi StackMat ekranı gibi gösterir. Apple Watch ve iPhone uygulaması gerekir. Pro üyelere açık."
+      "watch": "Apple Watch'ı tak, elini masaya koy. Elini kaldırınca süre başlar, masaya geri koyunca durur; telefon süreyi StackMat ekranı gibi gösterir. Apple Watch ve iPhone uygulaması gerekir. Pro üyelere açık.",
+      "camera": "Kamera ellerini izler. Elini masadan kaldırınca süre başlar, iki elini masaya koyunca durur. Bilgisayarda Chrome ya da Edge ve bir kamera gerekir."
     },
     "sections": {
       "getting-started": {
@@ -6808,6 +6811,31 @@
           "Süre geç başlıyor ya da hiç başlamıyorsa küpü yeniden ayarla: Ayarlar > Küplerim'de küpüne dokun, Mıknatıs ayarı kartında Yeniden ayarla'ya bas.",
           "Hızlı Ayarlar'daki Telefonu ters koyuyorum seçeneğiyle telefonu ters çevirip küpü telefonla senin arana koyabilirsin. Timer ekranı ve kenar menüleri 180 derece döner.",
           "Mıknatıslı küpün yoksa Dokunmatik timer'da Bırakınca Durdur'u kullanabilirsin: çözümü bitirince küpü ya da ellerini masaya bırakırsın, telefon sarsıntıyı algılayıp süreyi durdurur. Hızlı Ayarlar'ın en üstünden açılır, hassasiyeti de oradan masana göre ayarlarsın. Pro üyelik gerektirir."
+        ]
+      },
+      "camera-timer": {
+        "title": "Kamera Timer",
+        "body": [
+          "Kamera Timer ellerini izler. Elini masadan kaldırınca süre başlar, iki elini masaya koyunca durur. Masaya bir timer ya da pad koyman gerekmez.",
+          "Bilgisayarda, Chrome ya da Edge'de çalışır. Kamera olarak bilgisayara bağlı bir kamerayı ya da telefonunu kullanabilirsin. Görüntü bilgisayarında işlenir, hiçbir sunucuya yüklenmez."
+        ],
+        "steps": [
+          "Kamerayı omuz hizandan masaya bakacak şekilde sabitle. İki elin ve küp görüntüye rahat sığsın, masa aydınlık olsun.",
+          "Üstteki menüden Kamera Timer'ı seç, kamera panelinde Kamerayı aç'a bas ve tarayıcıya izin ver.",
+          "Küpü önüne koy, iki elini iki yanına, masaya düz koy. Rakamlar yeşil olunca hazırsın.",
+          "Elini kaldırınca süre başlar. Çözümü bitirince küpü bırak, iki elini yine masaya düz koy. Ellerinin çevresindeki halkalar dolunca süre durur."
+        ],
+        "notes": [
+          "Halkaların dolmasını beklemek süreni uzatmaz, süre ellerinin masaya değdiği ana göre kaydedilir.",
+          "StackMat'teki gibi masaya vurup ellerini hemen çeksen de süre durur. Bunun için küp o anda masada duruyor ve kamerada görünüyor olmalı.",
+          "Çözümün ortasında küpü masaya bırakıp iki elini düz koyarsan süre durur.",
+          "Telefonunu kamera yapmak için panelde Telefon kamerası'na bas, çıkan QR kodu telefonunla okut. Telefon ve bilgisayar aynı Wi-Fi'da olmalı, başka bir ağdan bağlanmaz. Telefonu yatay sabitle; çözerken telefondaki sayfa ve ekran açık kalsın. Android telefon yakındaki cihazlar için izin sorarsa izin ver.",
+          "Boşluk tuşu Kamera Timer'da süreyi başlatmaz, yalnız çalışan süreyi durdurur. Kamera ellerini kaçırırsa çözümü boşlukla bitir. Sesler açıkken süre başlayınca ve kamera süreyi durdurunca kısa bir ses duyarsın; duymadıysan kamera ellerini kaçırmıştır. Süre sen istemeden başladıysa Escape'e bas, çözüm kaydedilmez.",
+          "İnceleme açıksa elini ilk kaldırışın incelemeyi başlatır. Sonra küpü bırak, ellerini yeniden masaya koy; elini kaldırınca süre başlar. +2 ve DNF kuralları her zamanki gibi uygulanır.",
+          "Görüntü karanlıksa ya da kamera ellerini görmüyorsa panelde yazar. Masayı aydınlat ya da kamerayı ellerine çevir. Telefon kamerasında Feneri aç düğmesi de çıkabilir.",
+          "Her çözümün videosunu bilgisayarında saklayabilirsin. Kamera açıkken paneldeki “Çözüm videolarını kaydet”e bas, bir klasör seç. Sen açmadıkça kayıt yapılmaz, videolar hiçbir yere yüklenmez.",
+          "3x3'te kamera küpüne de bakabilir. Paneldeki “Küpünü tanıt”a bas, çözülmüş küpünü göster. Karıştırma uymuyorsa sen “Yine de başla”ya basmadıkça süre başlamaz. Küp çözülmemiş görünüyorsa süre durunca yazar. Süreni değiştirmez, ceza vermez.",
+          "Kamera Timer odalarda çalışmaz."
         ]
       },
       "mobile": {
@@ -7100,6 +7128,7 @@
     "error_camera": "Kamera görüntüsü kesildi. Kamerayı tekrar aç.",
     "error_brain": "El takibi başlatılamadı. Sayfayı yenileyip tekrar dene.",
     "warning_low_fps": "Kamera saniyede {{fps}} kare veriyor, en az {{min}} olmalı. Telefon kamerası kullanıyorsan çözünürlüğü 1080p ya da altına indir, ışığı da artır.",
+    "warning_low_fps_phone": "Kamera saniyede {{fps}} kare veriyor, en az {{min}} olmalı.",
     "warning_dark": "Görüntü karanlık, ellerin net seçilmiyor. Işığı artır.",
     "warning_low_res": "Kamera çözünürlüğü düşük ({{height}}p). Daha yüksek çözünürlüklü bir kamera dene.",
     "warning_slow": "Bilgisayar el takibine yetişmiyor (kare başına {{ms}} ms). Diğer sekmeleri kapatmayı dene.",
@@ -7108,10 +7137,44 @@
     "phone_scan": "Telefonun kamerasıyla QR kodu okut. Telefon ve bilgisayar aynı Wi-Fi'da olmalı.",
     "phone_connecting": "Telefona bağlanıyor",
     "phone_landscape": "Telefonu yatay tut",
+    "placement": "Bileklerin çerçevenin içinde kalsın. Telefonu biraz geri al ya da aşağı eğ.",
     "phone_reconnect": "Yeniden bağlan",
-    "error_phone_lost": "Telefonla bağlantı koptu. Telefonda sayfa açık mı, ikisi aynı Wi-Fi'da mı?",
+    "error_phone_lost": "Telefona bağlanılamıyor. Telefonda sayfa açık mı, ikisi aynı Wi-Fi'da mı?",
     "torch_on": "Feneri aç",
-    "torch_off": "Feneri kapat"
+    "torch_off": "Feneri kapat",
+    "clip_save": "Çözüm videolarını kaydet",
+    "clip_save_hint": "Her çözümün videosu bu bilgisayarda seçtiğin klasöre kaydedilir, hiçbir yere yüklenmez.",
+    "clip_saving": "Videolar {{folder}} klasörüne kaydediliyor",
+    "clip_folder": "Videolar: {{folder}}",
+    "clip_change_folder": "Değiştir",
+    "clip_stop": "Kapat",
+    "clip_error_permission": "Videolar kaydedilmiyor. Tarayıcı {{folder}} klasörü için yeniden izin istiyor.",
+    "clip_allow": "İzin ver",
+    "clip_error_missing": "Videolar kaydedilmiyor. {{folder}} klasörü bulunamadı.",
+    "clip_error_disk_full": "Disk dolu olduğu için son çözümün videosu kaydedilemedi.",
+    "clip_error_write": "Son çözümün videosu kaydedilemedi.",
+    "clip_error_encoder": "Bu bilgisayarda kamera görüntüsü videoya çevrilemiyor.",
+    "clip_error_stopped": "Videolar kaydedilmiyor. Kayıt üst üste birkaç kez hata verdi. Yeniden denemek için sayfayı yenile.",
+    "stop_with_space": "Kamera bu çözümü takip edemiyor. Boşluk tuşuyla durdur.",
+    "missing_hand_left": "Sol elin kamerada görünmüyor",
+    "missing_hand_right": "Sağ elin kamerada görünmüyor",
+    "cube_learn": "Küpünü tanıt",
+    "cube_learn_about": "Kamera, süre başlamadan karıştırmaya, süre durunca küpün çözülüp çözülmediğine bakar. Küpünün renkleri bu bilgisayarda kalır.",
+    "cube_check": "Küp kontrolü",
+    "cube_relearn": "Yeniden tanıt",
+    "cube_learn_first": "Çözülmüş küpünü masaya koy, bir köşesi kameraya baksın",
+    "cube_learn_second": "Şimdi küpü ters çevir, yine bir köşesi kameraya baksın",
+    "cube_learn_hint": "Karıştırırken beyaz üstte, yeşil önde olsun.",
+    "cube_learn_cancel": "Vazgeç",
+    "cube_learn_light": "Parlama ya da gölge var. Küpü biraz çevir ya da ışığı değiştir.",
+    "cube_learn_restart": "Baştan başla",
+    "cube_mismatch": "Karıştırma uymuyor",
+    "cube_orientation": "Beyaz üstte, yeşil önde karıştır",
+    "cube_start_anyway": "Yine de başla",
+    "cube_was_mismatch": "Bu çözümde karıştırma uymuyordu",
+    "cube_unsolved": "Küp çözülmemiş görünüyor, bir katman kaymış olabilir",
+    "cube_colors": "Küpünü yeniden tanıt",
+    "cube_failed": "Küp kontrolü yüklenemedi. Sayfayı yenileyip tekrar dene."
   },
   "camera_link": {
     "title": "Kamera Timer",
@@ -7131,7 +7194,9 @@
     "error_permission": "Kamera izni verilmedi. Tarayıcı ayarlarından izin verip sayfayı yenile.",
     "error_camera": "Kamera açılamadı. Başka bir uygulama kamerayı kullanıyorsa kapatıp tekrar dene.",
     "error_encoder": "Bu telefon görüntüyü kodlayamıyor.",
-    "error_network": "Bilgisayara bağlanılamadı. Telefon ve bilgisayar aynı Wi-Fi'da mı?"
+    "error_network": "Bilgisayara bağlanılamadı. Telefon ve bilgisayar aynı Wi-Fi'da mı?",
+    "local_network": "Telefonun yakındaki cihazlar için izin sorabilir. İzin ver: görüntü bilgisayarına Wi-Fi üzerinden gidiyor.",
+    "error_local_network": "Telefonun bu tarayıcının yerel ağa bağlanmasına izin vermiyor. Ayarlar > Uygulamalar > tarayıcın > İzinler'i aç, Yakındaki cihazlar'a izin ver."
   },
   "feature_tips": {
     "year_review_title": "2026 özetin",

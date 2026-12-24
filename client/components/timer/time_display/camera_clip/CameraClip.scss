@@ -1,0 +1,45 @@
+@import '../../../../styles/config';
+
+// The clip line in the Kamera Timer's panel, in the text of the panel's bottom row. On, it is a
+// line of its own: where the videos go on the left, what can be done on the right.
+.#{$namespace}-camera-clip {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: $zt-space-1 $zt-space-3;
+	min-width: 0;
+
+	&--on {
+		flex: 1 0 100%;
+	}
+
+	// One line: a long folder name is cut, the actions stay.
+	&__line {
+		flex: 1 1 0;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+
+		// An error is read whole; the actions go under it where they do not fit beside it.
+		&--error {
+			flex: 1 1 180px;
+			white-space: normal;
+			overflow-wrap: anywhere;
+			color: rgb(var(--warning-color));
+		}
+	}
+
+	&__actions {
+		display: flex;
+		flex: 0 0 auto;
+		gap: $zt-space-3;
+		margin-left: auto;
+	}
+
+	&__link {
+		color: $zt-text-muted;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+}

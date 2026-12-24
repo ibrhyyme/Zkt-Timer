@@ -2087,6 +2087,8 @@
     "sounds_enabled_desc": "Disattiva per silenziare qualsiasi suono nell'app",
     "smart_cube_scramble_sound": "Suono smart cube",
     "smart_cube_scramble_sound_desc": "Riproduce un breve bip al termine dello scramble di uno smart cube",
+    "camera_timer_sound": "Suono Timer fotocamera",
+    "camera_timer_sound_desc": "Fa un clic quando parte il tempo e un bip quando la fotocamera lo ferma",
     "warmup_auto_save": "Salvataggio automatico in riscaldamento",
     "warmup_auto_save_desc": "In modalità riscaldamento, le risoluzioni selezionate vengono salvate da sole. Puoi annullare fino alla risoluzione successiva.",
     "warmup_auto_save_off": "No",
@@ -6761,7 +6763,8 @@
       "qiyitimer": "Il timer QiYi, connesso via Bluetooth.",
       "qiyiwired": "Il timer con cavo QiYi. Si collega tramite il jack delle cuffie come uno Stackmat.",
       "magnet": "Il timer si avvia quando sollevi il cubo e si ferma quando lo posi sul tavolo, senza toccare lo schermo. Richiede un cubo magnetico e l'app iOS o Android. Pro.",
-      "watch": "Indossa il tuo Apple Watch e appoggia la mano sul tavolo. Il tempo parte quando alzi la mano e si ferma quando la riappoggi; il telefono lo mostra come un display Stackmat. Richiede un Apple Watch e l'app per iPhone. Pro."
+      "watch": "Indossa il tuo Apple Watch e appoggia la mano sul tavolo. Il tempo parte quando alzi la mano e si ferma quando la riappoggi; il telefono lo mostra come un display Stackmat. Richiede un Apple Watch e l'app per iPhone. Pro.",
+      "camera": "La fotocamera osserva le tue mani. Il tempo parte quando alzi una mano dal tavolo e si ferma quando le rimetti giù entrambe. Servono un computer con Chrome o Edge e una fotocamera."
     },
     "sections": {
       "getting-started": {
@@ -6869,6 +6872,31 @@
           "Se il timer parte in ritardo o non parte affatto, calibra di nuovo il cubo: in Impostazioni > I miei cubi, tocca il tuo cubo e premi \"Ricalibra\" nella scheda Calibrazione magnetica.",
           "Con Telefono capovolto nelle Impostazioni rapide puoi girare il telefono e mettere il cubo tra te e il dispositivo. La schermata del timer e i menu laterali ruotano di 180 gradi.",
           "Senza uno smart cube puoi usare Drop to Stop con il timer Touch: quando finisci, appoggia il cubo o le mani sul tavolo; il telefono rileva l'impatto e ferma il timer. Attivalo in cima alle Impostazioni rapide e regola la sensibilità per il tuo tavolo. Richiede Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Timer fotocamera",
+        "body": [
+          "Il Timer fotocamera osserva le tue mani. Alza una mano dal tavolo e il tempo parte; rimetti giù entrambe e si ferma. Non serve mettere un timer o un tappetino sul tavolo.",
+          "Funziona su computer, in Chrome o Edge. Puoi usare una fotocamera collegata al computer o il telefono. Il video viene elaborato sul tuo computer e non viene caricato su nessun server."
+        ],
+        "steps": [
+          "Fissa la fotocamera all'altezza della spalla, rivolta verso il tavolo. Le due mani e il cubo devono stare comodamente nell'immagine e il tavolo deve essere ben illuminato.",
+          "Scegli Timer fotocamera dal menu in alto, premi Apri fotocamera nel pannello della fotocamera e dai il permesso nel browser.",
+          "Metti il cubo davanti a te e le mani piatte sul tavolo, una per lato. Quando le cifre diventano verdi puoi partire.",
+          "Alza una mano e il tempo parte. Quando hai finito, posa il cubo e rimetti entrambe le mani piatte sul tavolo. Il tempo si ferma quando gli anelli intorno alle mani si riempiono."
+        ],
+        "notes": [
+          "Aspettare gli anelli non allunga il tuo tempo: conta fino al momento in cui le mani hanno toccato il tavolo.",
+          "Puoi anche dare un colpo sul tavolo e togliere subito le mani, come su uno StackMat. In questo caso il cubo deve essere sul tavolo e visibile alla fotocamera.",
+          "Se a metà risoluzione posi il cubo e metti entrambe le mani piatte, il tempo si ferma.",
+          "Per usare il telefono come fotocamera, premi Fotocamera del telefono nel pannello e scansiona il codice QR con il telefono. Il telefono e il computer devono essere sulla stessa rete Wi-Fi; da un'altra rete non si collega. Fissa il telefono in orizzontale e, mentre risolvi, tieni la pagina aperta e lo schermo acceso. Se un telefono Android chiede l'autorizzazione per i dispositivi nelle vicinanze, consentila.",
+          "La barra spaziatrice non avvia il Timer fotocamera, ferma solo una risoluzione in corso. Se la fotocamera non vede le mani, chiudi la risoluzione con quella. Con i suoni attivi senti un suono breve quando parte il tempo e quando la fotocamera lo ferma. Se non lo senti, la fotocamera non ha visto le mani. Se il tempo parte per sbaglio, premi Esc e la risoluzione non viene salvata.",
+          "Con l'ispezione attiva, la prima volta che alzi la mano parte l'ispezione. Poi posa il cubo e rimetti le mani sul tavolo; il tempo parte quando alzi una mano. +2 e DNF si applicano come sempre.",
+          "Il pannello ti avvisa se l'immagine è scura o se la fotocamera non vede le mani. Illumina il tavolo o gira la fotocamera verso le mani. Con la fotocamera del telefono può comparire anche il pulsante Accendi la torcia.",
+          "Puoi tenere sul computer un video di ogni risoluzione. Con la fotocamera aperta, premi “Salva i video delle risoluzioni” nel pannello e scegli una cartella. Non si registra nulla finché non lo attivi e i video non vengono caricati da nessuna parte.",
+          "Nel 3x3 la fotocamera può guardare anche il cubo. Premi “Mostra il tuo cubo” nel pannello e mostrale il cubo risolto. Se lo scramble non corrisponde, il tempo non parte a meno che tu non prema “Inizia comunque”. Dopo lo stop ti avvisa se il cubo non sembra risolto. Il tempo non cambia e non vengono aggiunte penalità.",
+          "Il Timer fotocamera non funziona nelle stanze."
         ]
       },
       "mobile": {
@@ -7163,6 +7191,7 @@
     "error_camera": "Il segnale video si è interrotto. Riapri la fotocamera.",
     "error_brain": "Impossibile avviare il tracciamento mani. Ricarica la pagina e riprova.",
     "warning_low_fps": "La fotocamera trasmette a {{fps}} fps, ma ne servono almeno {{min}}. Se usi un telefono, imposta la risoluzione a 1080p o meno e aumenta la luce.",
+    "warning_low_fps_phone": "La fotocamera trasmette a {{fps}} fps, ma ne servono almeno {{min}}.",
     "warning_dark": "L'inquadratura è troppo scura ed è difficile vedere le mani. Aumenta la luce.",
     "warning_low_res": "La risoluzione della fotocamera è bassa ({{height}}p). Prova con una risoluzione più alta.",
     "warning_slow": "Il computer è troppo lento per il tracciamento mani ({{ms}} ms per frame). Prova a chiudere le altre schede.",
@@ -7171,10 +7200,44 @@
     "phone_scan": "Scansiona il codice QR con la fotocamera del telefono. Il telefono e il computer devono essere sulla stessa rete Wi-Fi.",
     "phone_connecting": "Connessione al telefono...",
     "phone_landscape": "Tieni il telefono in orizzontale",
+    "placement": "Tieni i polsi dentro il riquadro. Allontana un po' il telefono o inclinalo verso il basso.",
     "phone_reconnect": "Riconnetti",
-    "error_phone_lost": "Connessione con il telefono persa. La pagina è ancora aperta sul telefono e siete sulla stessa rete Wi-Fi?",
+    "error_phone_lost": "Impossibile raggiungere il telefono. La pagina è ancora aperta sul telefono e i due dispositivi sono sulla stessa rete Wi-Fi?",
     "torch_on": "Accendi la torcia",
-    "torch_off": "Spegni la torcia"
+    "torch_off": "Spegni la torcia",
+    "clip_save": "Salva i video delle risoluzioni",
+    "clip_save_hint": "Il video di ogni risoluzione viene salvato nella cartella che scegli su questo computer e non viene caricato da nessuna parte.",
+    "clip_saving": "Video salvati in {{folder}}",
+    "clip_folder": "Video: {{folder}}",
+    "clip_change_folder": "Cambia",
+    "clip_stop": "Disattiva",
+    "clip_error_permission": "I video non vengono salvati. Il browser chiede di nuovo il permesso per la cartella {{folder}}.",
+    "clip_allow": "Consenti",
+    "clip_error_missing": "I video non vengono salvati. La cartella {{folder}} non si trova.",
+    "clip_error_disk_full": "Il video dell'ultima risoluzione non è stato salvato perché il disco è pieno.",
+    "clip_error_write": "Non è stato possibile salvare il video dell'ultima risoluzione.",
+    "clip_error_encoder": "Questo computer non riesce a codificare il video della fotocamera.",
+    "clip_error_stopped": "I video non vengono salvati. La registrazione non è riuscita più volte di seguito. Ricarica la pagina per riprovare.",
+    "stop_with_space": "La fotocamera non riesce più a seguire questa risoluzione. Fermala con la barra spaziatrice.",
+    "missing_hand_left": "La fotocamera non vede la tua mano sinistra",
+    "missing_hand_right": "La fotocamera non vede la tua mano destra",
+    "cube_learn": "Mostra il tuo cubo",
+    "cube_learn_about": "La fotocamera controlla lo scramble prima che parta il tempo e, quando si ferma, se il cubo sembra risolto. I colori del tuo cubo restano su questo computer.",
+    "cube_check": "Controllo del cubo",
+    "cube_relearn": "Mostralo di nuovo",
+    "cube_learn_first": "Metti il cubo risolto sul tavolo con un angolo verso la fotocamera",
+    "cube_learn_second": "Ora capovolgi il cubo, sempre con un angolo verso la fotocamera",
+    "cube_learn_hint": "Fai lo scramble con il bianco sopra e il verde davanti.",
+    "cube_learn_cancel": "Annulla",
+    "cube_learn_light": "C'è un riflesso o un'ombra sul cubo. Giralo un po' o cambia la luce.",
+    "cube_learn_restart": "Ricomincia",
+    "cube_mismatch": "Lo scramble non corrisponde",
+    "cube_orientation": "Fai lo scramble con il bianco sopra e il verde davanti",
+    "cube_start_anyway": "Inizia comunque",
+    "cube_was_mismatch": "In questa risoluzione lo scramble non corrispondeva",
+    "cube_unsolved": "Il cubo non sembra risolto, forse uno strato è ruotato",
+    "cube_colors": "Mostra di nuovo il tuo cubo",
+    "cube_failed": "Impossibile caricare il controllo del cubo. Ricarica la pagina e riprova."
   },
   "camera_link": {
     "title": "Timer con fotocamera",
@@ -7194,7 +7257,9 @@
     "error_permission": "L'accesso alla fotocamera è bloccato. Consentilo nelle impostazioni del browser e ricarica la pagina.",
     "error_camera": "Impossibile aprire la fotocamera. Se un'altra app la sta usando, chiudila e riprova.",
     "error_encoder": "Questo telefono non supporta la codifica del video.",
-    "error_network": "Impossibile connettersi al computer. Il telefono e il computer sono sulla stessa rete Wi-Fi?"
+    "error_network": "Impossibile connettersi al computer. Il telefono e il computer sono sulla stessa rete Wi-Fi?",
+    "local_network": "Il telefono potrebbe chiederti l'autorizzazione per i dispositivi nelle vicinanze. Consentila: l'immagine arriva al computer via Wi-Fi.",
+    "error_local_network": "Il telefono non permette a questo browser di collegarsi alla rete locale. Apri Impostazioni > App > il tuo browser > Autorizzazioni e consenti Dispositivi nelle vicinanze."
   },
   "feature_tips": {
     "year_review_title": "Il tuo 2026 in breve",

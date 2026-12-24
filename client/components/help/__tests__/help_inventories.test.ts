@@ -110,6 +110,7 @@ describe('help sections', () => {
 		'trainer',
 		'smart-cube',
 		'lift-to-start',
+		'camera-timer',
 		'mobile',
 		'customize',
 		'rooms',

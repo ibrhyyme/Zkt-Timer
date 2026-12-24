@@ -32,8 +32,9 @@ interface RingFrame {
 export class VideoRing {
 	private frames: RingFrame[] = [];
 	private config: string | null = null;
+	private bytes = 0;
 
-	constructor(private windowMs: number) {}
+	constructor(private windowMs: number, private maxBytes = 64 * 1024 * 1024) {}
 
 	setConfig(json: string): void {
 		this.config = json;
@@ -43,11 +44,14 @@ export class VideoRing {
 		// A frame before the first config cannot be decoded from the file.
 		if (this.config === null) return;
 		if (!this.frames.length && !key) return;
+		const last = this.frames.length ? this.frames[this.frames.length - 1].tsUs : -Infinity;
+		if (!Number.isFinite(tsUs) || tsUs <= last) return;
 		this.frames.push({ seq, key, tsUs, arrivalMs, data, config: this.config });
+		this.bytes += data.byteLength;
 		this.trim();
 	}
 
-	/** Drops whole groups of pictures from the front while what stays still covers the window. */
+	/** Drops whole groups of pictures from the front: the ones outside the window, then the ones over the size. */
 	private trim(): void {
 		const newest = this.frames[this.frames.length - 1].tsUs;
 		const floor = newest - this.windowMs * 1000;
@@ -59,13 +63,17 @@ export class VideoRing {
 					break;
 				}
 			}
-			if (next < 0 || this.frames[next].tsUs > floor) return;
-			this.frames.splice(0, next);
+			const tooBig = this.bytes > this.maxBytes;
+			if (!tooBig && (next < 0 || this.frames[next].tsUs > floor)) return;
+			// a single group over the size: start again at the next key frame
+			for (const f of this.frames.splice(0, next < 0 ? this.frames.length : next)) this.bytes -= f.data.byteLength;
+			if (!this.frames.length) return;
 		}
 	}
 
 	clear(): void {
 		this.frames = [];
+		this.bytes = 0;
 		this.config = null;
 	}
 

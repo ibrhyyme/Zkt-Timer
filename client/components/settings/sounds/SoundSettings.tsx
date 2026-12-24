@@ -1,7 +1,12 @@
 import React from 'react';
 import {useTranslation} from 'react-i18next';
 import {toggleSetting} from '../../../db/settings/update';
+import {useMe} from '../../../util/hooks/useMe';
 import {useSettings} from '../../../util/hooks/useSettings';
+import {useCameraTimerAvailability} from '../../../util/camera-timer/availability';
+import {getDeviceProfile} from '../../../util/device-profile';
+import {canUseCameraTimer} from '../../../lib/camera-timer-access';
+import {cameraOfferedOnDevice} from '../../timer/helpers/timer_type_catalog';
 import {TimerSettingsGroup, TimerSettingsToggle} from '../timer/TimerSettingsRow';
 
 /**
@@ -16,6 +21,10 @@ export default function SoundSettings() {
 	const inspection = useSettings('inspection');
 	const playInspectionSound = useSettings('play_inspection_sound');
 	const smartCubeScrambleSound = useSettings('smart_cube_scramble_sound');
+	const cameraTimerSound = useSettings('camera_timer_sound');
+	// Shown to whoever is offered the Kamera Timer itself (useTimerChoices).
+	const cameraAllowed = canUseCameraTimer(useMe());
+	const cameraTimer = useCameraTimerAvailability(cameraAllowed && cameraOfferedOnDevice(getDeviceProfile()));
 
 	return (
 		<div className="space-y-2">
@@ -46,6 +55,13 @@ export default function SoundSettings() {
 					hidden={!soundsEnabled}
 					isActive={smartCubeScrambleSound}
 					onClick={() => toggleSetting('smart_cube_scramble_sound')}
+				/>
+				<TimerSettingsToggle
+					label={t('timer_settings.camera_timer_sound')}
+					description={t('timer_settings.camera_timer_sound_desc')}
+					hidden={!soundsEnabled || !cameraTimer}
+					isActive={cameraTimerSound}
+					onClick={() => toggleSetting('camera_timer_sound')}
 				/>
 			</TimerSettingsGroup>
 		</div>

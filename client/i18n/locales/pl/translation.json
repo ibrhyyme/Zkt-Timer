@@ -2112,6 +2112,8 @@
     "sounds_enabled_desc": "Wyłącz, aby wyciszyć wszystkie dźwięki w aplikacji",
     "smart_cube_scramble_sound": "Dźwięk smart cube'a",
     "smart_cube_scramble_sound_desc": "Krótki sygnał dźwiękowy po zakończeniu scramble'a na smart cube",
+    "camera_timer_sound": "Dźwięk Timera z kamery",
+    "camera_timer_sound_desc": "Krótkie kliknięcie, gdy czas rusza, i sygnał, gdy kamera go zatrzyma",
     "warmup_auto_save": "Autozapis w rozgrzewce",
     "warmup_auto_save_desc": "W trybie rozgrzewki wybrane ułożenia zapisują się same. Możesz to cofnąć do czasu kolejnego ułożenia.",
     "warmup_auto_save_off": "Wył.",
@@ -6800,7 +6802,8 @@
       "qiyitimer": "Timer QiYi podłączony przez Bluetooth.",
       "qiyiwired": "Przewodowy timer QiYi. Łączy się przez gniazdo słuchawkowe tak jak Stackmat.",
       "magnet": "Timer startuje, gdy podnosisz kostkę, i zatrzymuje się, gdy odkładasz ją na stół, bez dotykania ekranu. Wymaga magnetycznej kostki oraz aplikacji na iOS lub Androida. Pro.",
-      "watch": "Załóż Apple Watch i oprzyj dłoń na stole. Czas startuje, gdy unosisz dłoń, i zatrzymuje się, gdy kładziesz ją z powrotem; telefon działa jak wyświetlacz Stackmat. Wymaga Apple Watch i aplikacji na iPhone'a. Pro."
+      "watch": "Załóż Apple Watch i oprzyj dłoń na stole. Czas startuje, gdy unosisz dłoń, i zatrzymuje się, gdy kładziesz ją z powrotem; telefon działa jak wyświetlacz Stackmat. Wymaga Apple Watch i aplikacji na iPhone'a. Pro.",
+      "camera": "Kamera śledzi twoje dłonie. Czas rusza, gdy podnosisz dłoń ze stołu, i zatrzymuje się, gdy kładziesz obie z powrotem. Potrzebny jest komputer z Chrome lub Edge i kamera."
     },
     "sections": {
       "getting-started": {
@@ -6908,6 +6911,31 @@
           "Jeśli timer startuje z opóźnieniem lub wcale, skalibruj kostkę ponownie: w Ustawienia > Moje kostki stuknij swoją kostkę i wybierz „Skalibruj ponownie” na karcie Kalibracja magnesów.",
           "Dzięki opcji Telefon do góry nogami w Szybkich ustawieniach możesz obrócić telefon i położyć kostkę między sobą a telefonem. Ekran timera i boczne menu obrócą się o 180 stopni.",
           "Bez magnetycznej kostki możesz używać opcji Upuść, aby zatrzymać z timerem dotykowym: po ułożeniu połóż kostkę lub dłonie na stole, a telefon wyczuje wstrząs i zatrzyma timer. Włącz to na górze Szybkich ustawień i dostosuj tam czułość do swojego stołu. Wymaga Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Timer z kamery",
+        "body": [
+          "Timer z kamery śledzi twoje dłonie. Podnosisz dłoń ze stołu i czas rusza; kładziesz obie z powrotem i czas się zatrzymuje. Na stole nie musi leżeć timer ani mata.",
+          "Działa na komputerze, w Chrome lub Edge. Możesz użyć kamery podłączonej do komputera albo telefonu. Obraz jest przetwarzany na twoim komputerze i nie trafia na żaden serwer."
+        ],
+        "steps": [
+          "Zamocuj kamerę na wysokości ramienia, skierowaną na stół. Obie dłonie i kostka powinny swobodnie mieścić się w kadrze, a stół powinien być dobrze oświetlony.",
+          "Wybierz Timer z kamery z menu u góry, kliknij Włącz kamerę w panelu kamery i zezwól na dostęp w przeglądarce.",
+          "Połóż kostkę przed sobą, a dłonie płasko na stole po obu jej stronach. Gdy cyfry zrobią się zielone, możesz zaczynać.",
+          "Podnieś dłoń, a czas ruszy. Po ułożeniu odłóż kostkę i znów połóż obie dłonie płasko na stole. Czas zatrzyma się, gdy pierścienie wokół dłoni się zapełnią."
+        ],
+        "notes": [
+          "Czekanie na pierścienie nie wydłuża czasu: liczy się on do chwili, w której dłonie dotknęły stołu.",
+          "Możesz też uderzyć w stół i od razu zabrać dłonie, jak na StackMacie. Kostka musi wtedy leżeć na stole i być widoczna dla kamery.",
+          "Jeśli w trakcie ułożenia odłożysz kostkę i położysz obie dłonie płasko, czas się zatrzyma.",
+          "Aby użyć telefonu jako kamery, kliknij Kamera w telefonie w panelu i zeskanuj kod QR telefonem. Telefon i komputer muszą być w tej samej sieci Wi-Fi, z innej sieci się nie połączy. Zamocuj telefon poziomo, a podczas układania zostaw otwartą stronę i włączony ekran. Jeśli telefon z Androidem zapyta o uprawnienie do urządzeń w pobliżu, zezwól.",
+          "Spacja nie uruchamia Timera z kamery, tylko zatrzymuje trwające ułożenie. Jeśli kamera nie zauważy dłoni, zakończ ułożenie spacją. Przy włączonych dźwiękach słyszysz krótki dźwięk, gdy czas rusza i gdy kamera go zatrzyma. Jeśli go nie słychać, kamera nie zauważyła dłoni. Jeśli czas ruszy przypadkiem, naciśnij Escape, a ułożenie się nie zapisze.",
+          "Przy włączonej inspekcji pierwsze podniesienie dłoni uruchamia inspekcję. Potem odłóż kostkę i znów połóż dłonie na stole; czas ruszy, gdy podniesiesz dłoń. +2 i DNF obowiązują normalnie.",
+          "Gdy obraz jest ciemny albo kamera nie widzi dłoni, przeczytasz o tym w panelu. Oświetl stół albo skieruj kamerę na dłonie. Przy kamerze w telefonie może się też pojawić przycisk Włącz latarkę.",
+          "Możesz zachować na komputerze film z każdego ułożenia. Gdy kamera jest włączona, kliknij „Zapisuj filmy z ułożeń” w panelu i wybierz folder. Nic się nie nagrywa, dopóki tego nie włączysz, a filmy nie są nigdzie wysyłane.",
+          "Przy 3x3 kamera może też patrzeć na kostkę. Kliknij „Pokaż swoją kostkę” w panelu i pokaż ułożoną kostkę. Jeśli scramble się nie zgadza, czas nie ruszy, dopóki nie klikniesz „Zacznij mimo to”. Jeśli kostka nie wygląda na ułożoną, dowiesz się po zatrzymaniu. Twój czas się nie zmienia i nie ma żadnych kar.",
+          "Timer z kamery nie działa w pokojach."
         ]
       },
       "mobile": {
@@ -7204,6 +7232,7 @@
     "error_camera": "Obraz z kamery został przerwany. Uruchom kamerę ponownie.",
     "error_brain": "Nie udało się uruchomić śledzenia dłoni. Odśwież stronę i spróbuj ponownie.",
     "warning_low_fps": "Kamera działa w {{fps}} kl./s, a wymaga co najmniej {{min}}. Przy kamerze w telefonie ustaw rozdzielczość na 1080p lub niższą i zadbaj o lepsze oświetlenie.",
+    "warning_low_fps_phone": "Kamera działa w {{fps}} kl./s, a wymaga co najmniej {{min}}.",
     "warning_dark": "Obraz jest za ciemny i dłonie są słabo widoczne. Popraw oświetlenie.",
     "warning_low_res": "Rozdzielczość kamery jest za niska ({{height}}p). Spróbuj użyć kamery o wyższej rozdzielczości.",
     "warning_slow": "Twój komputer nie nadąża ze śledzeniem dłoni ({{ms}} ms na klatkę). Spróbuj zamknąć inne karty.",
@@ -7212,10 +7241,44 @@
     "phone_scan": "Zeskanuj kod QR aparatem w telefonie. Telefon i komputer muszą być w tej samej sieci Wi-Fi.",
     "phone_connecting": "Łączenie z telefonem",
     "phone_landscape": "Trzymaj telefon poziomo",
+    "placement": "Trzymaj nadgarstki wewnątrz ramki. Odsuń trochę telefon albo pochyl go w dół.",
     "phone_reconnect": "Połącz ponownie",
-    "error_phone_lost": "Utracono połączenie z telefonem. Czy strona w telefonie jest nadal otwarta i oba urządzenia są w tej samej sieci Wi-Fi?",
+    "error_phone_lost": "Nie można połączyć się z telefonem. Czy strona jest na nim nadal otwarta i czy oba urządzenia są w tej samej sieci Wi-Fi?",
     "torch_on": "Włącz latarkę",
-    "torch_off": "Wyłącz latarkę"
+    "torch_off": "Wyłącz latarkę",
+    "clip_save": "Zapisuj filmy z ułożeń",
+    "clip_save_hint": "Film z każdego ułożenia zapisuje się w folderze, który wybierzesz na tym komputerze, i nigdzie nie jest wysyłany.",
+    "clip_saving": "Filmy zapisują się w folderze {{folder}}",
+    "clip_folder": "Filmy: {{folder}}",
+    "clip_change_folder": "Zmień",
+    "clip_stop": "Wyłącz",
+    "clip_error_permission": "Filmy się nie zapisują. Przeglądarka ponownie prosi o dostęp do folderu {{folder}}.",
+    "clip_allow": "Zezwól",
+    "clip_error_missing": "Filmy się nie zapisują. Nie znaleziono folderu {{folder}}.",
+    "clip_error_disk_full": "Film z ostatniego ułożenia nie został zapisany, bo dysk jest pełny.",
+    "clip_error_write": "Nie udało się zapisać filmu z ostatniego ułożenia.",
+    "clip_error_encoder": "Ten komputer nie potrafi zakodować obrazu z kamery.",
+    "clip_error_stopped": "Filmy się nie zapisują. Nagrywanie nie powiodło się kilka razy z rzędu. Odśwież stronę, aby spróbować ponownie.",
+    "stop_with_space": "Kamera nie może już śledzić tego ułożenia. Zatrzymaj je spacją.",
+    "missing_hand_left": "Kamera nie widzi twojej lewej dłoni",
+    "missing_hand_right": "Kamera nie widzi twojej prawej dłoni",
+    "cube_learn": "Pokaż swoją kostkę",
+    "cube_learn_about": "Kamera sprawdza scramble przed startem czasu, a po zatrzymaniu to, czy kostka wygląda na ułożoną. Kolory twojej kostki zostają na tym komputerze.",
+    "cube_check": "Kontrola kostki",
+    "cube_relearn": "Pokaż ponownie",
+    "cube_learn_first": "Połóż ułożoną kostkę na stole rogiem do kamery",
+    "cube_learn_second": "Teraz odwróć kostkę do góry nogami, znowu rogiem do kamery",
+    "cube_learn_hint": "Mieszaj z białym na górze i zielonym z przodu.",
+    "cube_learn_cancel": "Anuluj",
+    "cube_learn_light": "Na kostce jest odblask albo cień. Obróć ją trochę albo zmień światło.",
+    "cube_learn_restart": "Zacznij od nowa",
+    "cube_mismatch": "Scramble się nie zgadza",
+    "cube_orientation": "Mieszaj z białym na górze i zielonym z przodu",
+    "cube_start_anyway": "Zacznij mimo to",
+    "cube_was_mismatch": "W tym ułożeniu scramble się nie zgadzał",
+    "cube_unsolved": "Kostka nie wygląda na ułożoną, może jedna warstwa jest przekręcona",
+    "cube_colors": "Pokaż ponownie swoją kostkę",
+    "cube_failed": "Nie udało się wczytać kontroli kostki. Odśwież stronę i spróbuj ponownie."
   },
   "camera_link": {
     "title": "Camera Timer",
@@ -7235,7 +7298,9 @@
     "error_permission": "Dostęp do kamery został zablokowany. Zezwól na niego w ustawieniach przeglądarki i odśwież stronę.",
     "error_camera": "Nie udało się uruchomić kamery. Jeśli korzysta z niej inna aplikacja, zamknij ją i spróbuj ponownie.",
     "error_encoder": "Ten telefon nie obsługuje kodowania wideo.",
-    "error_network": "Nie udało się połączyć z komputerem. Czy telefon i komputer są w tej samej sieci Wi-Fi?"
+    "error_network": "Nie udało się połączyć z komputerem. Czy telefon i komputer są w tej samej sieci Wi-Fi?",
+    "local_network": "Telefon może zapytać o uprawnienie do urządzeń w pobliżu. Zezwól, obraz trafia do komputera przez Wi-Fi.",
+    "error_local_network": "Telefon nie pozwala tej przeglądarce łączyć się z siecią lokalną. Otwórz Ustawienia > Aplikacje > twoja przeglądarka > Uprawnienia i zezwól na Urządzenia w pobliżu."
   },
   "feature_tips": {
     "year_review_title": "Twój 2026 w podsumowaniu",

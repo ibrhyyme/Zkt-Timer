@@ -30,6 +30,7 @@ import {
 	Keyboard,
 	Question,
 	MagnifyingGlass,
+	VideoCamera,
 } from 'phosphor-react';
 import './Help.scss';
 import block from '../../styles/bem';
@@ -41,6 +42,8 @@ import {DesktopLayoutDiagram, MobileNotchDiagram} from './diagrams/LayoutDiagram
 import {useScrollSpy} from '../../util/hooks/useScrollSpy';
 import {useMobileModeSync} from '../../util/hooks/useMobileModeSync';
 import {useBattleLaunch} from '../battle/useBattleLaunch';
+import {useMe} from '../../util/hooks/useMe';
+import {canUseCameraTimer} from '../../lib/camera-timer-access';
 // Deliberately the small dependency-free modules, not the screens that own these lists:
 // this page is server-rendered, and importing the settings UI, the parsers or the BLE
 // stack to read three constants would drag all of it into the SSR path.
@@ -88,6 +91,8 @@ interface SectionDef {
 	extra?: Extra;
 	/** Shown only once Online Battle is public (ranking-battle 7.4). */
 	launchOnly?: boolean;
+	/** Shown only to those who may use the Kamera Timer. */
+	cameraOnly?: boolean;
 }
 
 // Bare icons, no chip and no glow — they label the card, they are not its decoration.
@@ -100,6 +105,7 @@ const SECTIONS: SectionDef[] = [
 	{id: 'trainer', tone: TONE.orange, icon: <GraduationCap weight="fill" />},
 	{id: 'smart-cube', tone: TONE.cyan, icon: <Cube weight="fill" />, extra: 'cube-brands'},
 	{id: 'lift-to-start', tone: TONE.orange, icon: <Magnet weight="fill" />},
+	{id: 'camera-timer', tone: TONE.blue, icon: <VideoCamera weight="fill" />, cameraOnly: true},
 	{id: 'mobile', tone: TONE.red, icon: <DeviceMobile weight="fill" />, extra: 'mobile-diagram'},
 	{id: 'customize', tone: TONE.violet, icon: <PaintBrush weight="fill" />},
 	{id: 'rooms', tone: TONE.green, icon: <UsersThree weight="fill" />},
@@ -133,6 +139,10 @@ const SHORTCUTS: {id: string; keys: string[]; danger?: boolean}[] = [
 
 type Translate = (key: string, opts?: any) => any;
 
+function timerTypeIds(cameraAllowed: boolean) {
+	return cameraAllowed ? TIMER_TYPE_IDS : TIMER_TYPE_IDS.filter((id) => id !== 'camera');
+}
+
 /** Case-insensitive substring match across a set of strings. */
 function matchesQuery(query: string, haystack: string[]): boolean {
 	if (!query) return true;
@@ -140,7 +150,7 @@ function matchesQuery(query: string, haystack: string[]): boolean {
 	return haystack.some((text) => (text || '').toLocaleLowerCase().includes(needle));
 }
 
-function sectionStrings(def: SectionDef, t: Translate): string[] {
+function sectionStrings(def: SectionDef, t: Translate, cameraAllowed: boolean): string[] {
 	const list = (part: string): string[] => {
 		const raw = t(`help.sections.${def.id}.${part}`, {returnObjects: true, defaultValue: []});
 		return Array.isArray(raw) ? (raw as string[]) : [];
@@ -155,7 +165,7 @@ function sectionStrings(def: SectionDef, t: Translate): string[] {
 	}
 	if (def.extra === 'timer-types') {
 		out.push(
-			...TIMER_TYPE_IDS.map((id) => `${t(TIMER_INPUT_TYPE_KEYS[id])} ${t(`help.timer_types.${id}`)}`)
+			...timerTypeIds(cameraAllowed).map((id) => `${t(TIMER_INPUT_TYPE_KEYS[id])} ${t(`help.timer_types.${id}`)}`)
 		);
 	}
 	if (def.extra === 'cube-brands') {
@@ -168,9 +178,9 @@ function sectionStrings(def: SectionDef, t: Translate): string[] {
 }
 
 /** Whether a card survives the current query. FAQ also matches on its own rows. */
-function sectionMatches(def: SectionDef, faq: FaqEntry[], query: string, t: Translate): boolean {
+function sectionMatches(def: SectionDef, faq: FaqEntry[], query: string, t: Translate, cameraAllowed: boolean): boolean {
 	if (!query) return true;
-	if (matchesQuery(query, sectionStrings(def, t))) return true;
+	if (matchesQuery(query, sectionStrings(def, t, cameraAllowed))) return true;
 	return def.extra === 'faq' && faq.some((item) => matchesQuery(query, [item.q, item.a]));
 }
 
@@ -180,8 +190,8 @@ interface FaqEntry {
 	a: string;
 }
 
-function Section(props: {def: SectionDef; faq: FaqEntry[]; query: string}) {
-	const {def, faq, query} = props;
+function Section(props: {def: SectionDef; faq: FaqEntry[]; query: string; cameraAllowed: boolean}) {
+	const {def, faq, query, cameraAllowed} = props;
 	const {t} = useTranslation();
 
 	// A section declares only the parts it has; a missing `steps` or `notes` key
@@ -235,7 +245,7 @@ function Section(props: {def: SectionDef; faq: FaqEntry[]; query: string}) {
 				<div className={b('table-wrap')}>
 					<table className={b('table')}>
 						<tbody>
-							{TIMER_TYPE_IDS.map((id) => (
+							{timerTypeIds(cameraAllowed).map((id) => (
 								<tr key={id}>
 									<td className={b('table-name')}>{t(TIMER_INPUT_TYPE_KEYS[id])}</td>
 									<td className={b('table-desc')}>{t(`help.timer_types.${id}`)}</td>
@@ -313,7 +323,11 @@ export default function Help() {
 
 	// The Online Battle card joins once the flag is on; before that the page reads as it did.
 	const launched = useBattleLaunch()?.launched === true;
-	const sections = useMemo(() => (launched ? SECTIONS : SECTIONS.filter((s) => !s.launchOnly)), [launched]);
+	const cameraAllowed = canUseCameraTimer(useMe());
+	const sections = useMemo(
+		() => SECTIONS.filter((s) => (launched || !s.launchOnly) && (cameraAllowed || !s.cameraOnly)),
+		[launched, cameraAllowed]
+	);
 
 	const sectionIds = useMemo(() => sections.map((s) => s.id), [sections]);
 	// From the desktop up the sections scroll inside the sheet's content column, on a phone
@@ -363,7 +377,7 @@ export default function Help() {
 		}
 	}
 
-	const visibleSections = sections.filter((def) => sectionMatches(def, faq, trimmedQuery, t));
+	const visibleSections = sections.filter((def) => sectionMatches(def, faq, trimmedQuery, t, cameraAllowed));
 
 	// A visitor arriving on /help#smart-cube lands on that section. Waits a frame:
 	// the sections are not laid out yet on the first paint after hydration.
@@ -423,7 +437,7 @@ export default function Help() {
 						<p className={b('empty')}>{t('help.search_no_results', {query: trimmedQuery})}</p>
 					) : (
 						visibleSections.map((def) => (
-							<Section key={def.id} def={def} faq={faq} query={trimmedQuery} />
+							<Section key={def.id} def={def} faq={faq} query={trimmedQuery} cameraAllowed={cameraAllowed} />
 						))
 					)}
 				</div>

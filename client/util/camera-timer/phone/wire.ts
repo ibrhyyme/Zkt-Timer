@@ -16,6 +16,8 @@
 export const HEADER = 24;
 // Safe under every browser's SCTP message limit.
 export const PIECE = 16 * 1024;
+// Far above any real encoded frame.
+export const MAX_FRAME_BYTES = 4 * 1024 * 1024;
 
 export interface WireDecoderConfig {
 	codec: string;
@@ -63,7 +65,10 @@ export function packConfig(config: WireDecoderConfig): ArrayBuffer {
 	return msg.buffer;
 }
 
-/** Joins the pieces back. The channel is ordered, so one frame's pieces arrive back to back. */
+/**
+ * Joins the pieces back. The channel is ordered, so one frame's pieces arrive back to back.
+ * Throws on a message that is not in this format.
+ */
 export class Reassembler {
 	private cur: { seq: number; key: boolean; tsUs: number; data: Uint8Array; off: number } | null = null;
 
@@ -78,7 +83,9 @@ export class Reassembler {
 		const count = dv.getUint16(4, true);
 		const seq = dv.getUint32(8, true);
 		if (idx === 0) {
-			this.cur = { seq, key: dv.getUint8(1) === 1, tsUs: dv.getFloat64(12, true), data: new Uint8Array(dv.getUint32(20, true)), off: 0 };
+			const total = dv.getUint32(20, true);
+			if (total > MAX_FRAME_BYTES) throw new RangeError('frame too large');
+			this.cur = { seq, key: dv.getUint8(1) === 1, tsUs: dv.getFloat64(12, true), data: new Uint8Array(total), off: 0 };
 		}
 		const c = this.cur;
 		if (!c || c.seq !== seq) return null;
@@ -148,8 +155,7 @@ export function targetBitrate(w: number, h: number, fps: number): number {
  * Which way the picture has to turn to stand upright. A browser that labels its frames
  * (VideoFrame.rotation) says it; Safari on iPhone hands over the sensor's own landscape pixels
  * however the phone is held, so it is the sensor's 90 degrees plus the phone's turn, read from
- * the screen angle (counter-clockwise, 90 = top of the phone to the left). Verified on an
- * iPhone (iOS 18.7) on 2026-11-08.
+ * the screen angle (counter-clockwise, 90 = top of the phone to the left).
  */
 export function frameRotation(labelled: number | null, apple: boolean, frameW: number, frameH: number, screenAngle: number): number {
 	const norm = (a: number) => ((a % 360) + 360) % 360;
@@ -158,23 +164,45 @@ export function frameRotation(labelled: number | null, apple: boolean, frameW: n
 	return 0;
 }
 
+// The shortest trip is searched over the last one to two of these.
+const SHIFT_WINDOW_MS = 30000;
+
 /**
- * Maps the phone's capture clock onto this page's performance.now(). The least delayed frame
- * so far gives the offset (arrival - capture = clock offset + the shortest trip), so the offset
- * only ever goes down. A solve is timed between two capture times, so the trip itself never
- * enters a measured time; the mapping only lines the phone's frames up with the desktop clock
- * (inspection, the frozen digits).
+ * Maps the phone's capture clock onto this page's performance.now().
+ *
+ * toLocal() adds one fixed offset for the whole connection (set by its first frame), so the time
+ * between two mapped frames is exactly the time between their captures. How far that offset is
+ * from the best known one (arrival - capture of the least delayed recent frame) is `shift`: add
+ * it only where a mapped time meets this computer's own clock (the running digits, inspection).
  */
 export class PhoneClock {
-	private offset: number | null = null;
+	private fixed: number | null = null;
+	private windowStart = 0;
+	private best = Infinity;
+	private previousBest = Infinity;
 
 	toLocal(captureMs: number, arrivalMs: number): number {
 		const d = arrivalMs - captureMs;
-		if (this.offset === null || d < this.offset) this.offset = d;
-		return captureMs + this.offset;
+		if (this.fixed === null) {
+			this.fixed = d;
+			this.windowStart = arrivalMs;
+		}
+		if (arrivalMs - this.windowStart >= SHIFT_WINDOW_MS) {
+			this.windowStart = arrivalMs;
+			this.previousBest = this.best;
+			this.best = Infinity;
+		}
+		this.best = Math.min(this.best, d);
+		return captureMs + this.fixed;
+	}
+
+	get shift(): number {
+		return this.fixed === null ? 0 : Math.min(this.best, this.previousBest) - this.fixed;
 	}
 
 	reset(): void {
-		this.offset = null;
+		this.fixed = null;
+		this.best = Infinity;
+		this.previousBest = Infinity;
 	}
 }

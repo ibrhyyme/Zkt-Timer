@@ -1,6 +1,9 @@
 import { CameraTimerManifest, cameraBrainUrl } from './availability';
-import { BrainSnap, cameraWarnings, CameraWarning, DEFAULT_STOP_MS, meanLuma, PadEvent } from './decision';
+import type { ClipTap } from './clip/tap';
+import type { CubeCheck } from './cube_check';
+import { BrainSnap, CameraWarning, captureToEpoch, DEFAULT_STOP_MS, meanLuma, MISSING_HAND_MS, NO_WARNING, PadEvent, watchWarnings } from './decision';
 import { PhoneReceiver, ReceiverStatus } from './phone/receiver';
+import { Placement } from './placement';
 
 /**
  * The Kamera Timer's moving parts on the page: the camera stream, the brain worker and the
@@ -40,9 +43,13 @@ export interface EngineStatus {
 	cameraFps: number;
 	modelMs: number;
 	delegate: string | null;
-	warnings: CameraWarning[];
+	warning: CameraWarning | null;
 	/** The pad timer's state from the latest result. */
 	padState: BrainSnap['state'] | null;
+	/** A phone's picture leaves too little room under the wrists (placement.ts). */
+	placing: boolean;
+	/** The hand that is not in the picture while the other one rests on its pad. */
+	missingHand: 'left' | 'right' | null;
 }
 
 export interface BrainResult {
@@ -64,6 +71,9 @@ const PACE_SLACK_MS = 8;
 // brain compiles its shaders before it says ready, so a first frame is not slower than the rest;
 // a result arriving after all lifts the error again.
 const STALL_MS = 5000;
+// A visible page that got no frame for this long has lost its picture, whatever the source says
+// (a locked phone and a camera taken by another program both just go silent).
+const NO_FRAME_MS = 3000;
 const STATS_EVERY_MS = 1000;
 const BRIGHTNESS_EVERY_MS = 2000;
 // The admin log keeps the last minute of frames, enough for one attempt with its run-up.
@@ -125,14 +135,16 @@ export const INITIAL_STATUS: EngineStatus = {
 	cameraFps: 0,
 	modelMs: 0,
 	delegate: null,
-	warnings: [],
+	warning: null,
 	padState: null,
+	placing: false,
+	missingHand: null,
 };
 
 export class CameraTimerEngine {
 	status: EngineStatus = INITIAL_STATUS;
 	/** Latest hands and pad timer readout, for the overlay (read per animation frame, no React). */
-	latest: { seq: number; hands: number[][]; snap: BrainSnap | null } = { seq: 0, hands: [], snap: null };
+	latest: { hands: number[][]; snap: BrainSnap | null } = { hands: [], snap: null };
 	/** Capture time of the brain start that began the running solve; its stop must match it. */
 	solveStartT: number | null = null;
 	leaveFar = 0.5;
@@ -140,12 +152,15 @@ export class CameraTimerEngine {
 	stopMs = DEFAULT_STOP_MS;
 
 	onResult: ((r: BrainResult) => void) | null = null;
+	/** The cube check while it is on; it takes its own frames beside the brain's. */
+	cube: CubeCheck | null = null;
 
 	private manifest: CameraTimerManifest;
 	private video: HTMLVideoElement | null = null;
 	private stream: MediaStream | null = null;
 	private worker: Worker | null = null;
 	private receiver: PhoneReceiver | null = null;
+	private clip: ClipTap | null = null;
 	private recordVideo = false;
 	private generator: any = null;
 	private genWriter: any = null;
@@ -161,15 +176,19 @@ export class CameraTimerEngine {
 	private lastSentT = -Infinity;
 	private nextMs = 0;
 	private hidden = false;
+	private lastFrameAt = 0;
 	private readyAt = 0;
 	/** When the current picture started (a camera opened, a phone connected): warnings settle from here. */
 	private liveAt = 0;
-	private lastHandsAt: number | null = null;
+	private handsSeen = false;
 	private cameraTimes: number[] = [];
 	private modelMs = 0;
 	private statsTimer: ReturnType<typeof setInterval> | null = null;
 	private lastBrightnessAt = 0;
 	private brightness: number | null = null;
+	private watch = NO_WARNING;
+	private placement = new Placement();
+	private missing: { hand: 'left' | 'right' | null; since: number } = { hand: null, since: 0 };
 	private lumaCanvas: HTMLCanvasElement | null = null;
 	private log: { frames: [number, number, number, number[][], unknown?][]; events: (PadEvent & { kind?: string })[]; notes: any[] } = {
 		frames: [],
@@ -248,11 +267,14 @@ export class CameraTimerEngine {
 		}
 
 		this.stream = stream;
+		this.clip?.localStream(stream);
 		const track = stream.getVideoTracks()[0];
 		const settings = track.getSettings();
 		if (track.label) storeCamera(track.label);
 		track.addEventListener('ended', () => {
-			if (this.stream === stream) this.setStatus({ stage: 'error', error: 'camera' });
+			if (this.stream !== stream) return;
+			this.stopStream();
+			this.setStatus({ stage: 'error', error: 'camera' });
 		});
 		video.srcObject = stream;
 		try {
@@ -260,7 +282,9 @@ export class CameraTimerEngine {
 		} catch (e) {
 			// autoplay of a muted stream does not fail in practice; frames still arrive
 		}
-		this.cameraTimes = [];
+		if (this.closed || seq !== this.openSeq) return;
+		// Another camera (or the same one reopened) sees the table from elsewhere.
+		this.newSource();
 		this.liveAt = performance.now();
 		this.setStatus({
 			deviceId: settings.deviceId || null,
@@ -271,9 +295,6 @@ export class CameraTimerEngine {
 		this.refreshCameraList();
 		this.note('camera', { label: track.label, width: settings.width, height: settings.height, frameRate: settings.frameRate });
 
-		// Another camera (or the same one reopened) sees the table from elsewhere: the pads the
-		// brain learnt no longer apply.
-		if (this.ready) this.reset();
 		this.startBrain();
 		this.pump(video, stream);
 		if (!this.statsTimer) this.statsTimer = setInterval(() => this.tickStats(), STATS_EVERY_MS);
@@ -296,11 +317,13 @@ export class CameraTimerEngine {
 		this.generator = new W.MediaStreamTrackGenerator({ kind: 'video' });
 		this.genWriter = this.generator.writable.getWriter();
 		this.genStream = new MediaStream([this.generator]);
-		this.cameraTimes = [];
+		this.newSource();
 		const receiver = new PhoneReceiver();
 		this.receiver = receiver;
+		receiver.setClip(this.clip);
 		receiver.onStatus = (s) => {
 			if (this.receiver !== receiver) return;
+			if (s.rotation !== this.status.phone?.rotation) this.placement = new Placement();
 			if (s.stage === 'lost' || s.stage === 'error') {
 				this.note('phone_lost', { stage: s.stage });
 				this.setStatus({ phone: s, stage: 'error', error: 'phone_lost' });
@@ -322,9 +345,24 @@ export class CameraTimerEngine {
 	/** A new QR for the phone, after the link was lost. */
 	repairPhone(): void {
 		if (!this.receiver) return;
-		// The phone may come back at another angle: the pads the brain learnt no longer apply.
-		if (this.ready) this.reset();
+		// The phone may come back at another angle.
+		this.newSource();
 		this.receiver.repair();
+	}
+
+	/** Solve clips (clip/tap.ts): who gets the picture and the results, null for nobody. */
+	setClip(tap: ClipTap | null): void {
+		this.clip = tap;
+		this.receiver?.setClip(tap);
+		if (tap && this.stream) tap.localStream(this.stream);
+	}
+
+	/**
+	 * A frame's time on the wall clock (Date.now()). Measured against now rather than
+	 * performance.timeOrigin, which falls behind when the computer sleeps or its clock is set.
+	 */
+	toEpoch(t: number): number {
+		return captureToEpoch(t + (this.receiver?.clockShift ?? 0), Date.now() - performance.now());
 	}
 
 	/** Admins: keep the phone's last minute of video next to the log (never leaves this computer). */
@@ -345,17 +383,45 @@ export class CameraTimerEngine {
 
 	/** The video element moved (the camera panel came or went): show the picture in the new one. */
 	attachVideo(video: HTMLVideoElement): void {
-		if (this.status.source === 'phone') {
-			this.video = video;
-			video.muted = true;
-			video.playsInline = true;
-			if (this.genStream && this.status.width) {
-				video.srcObject = this.genStream;
-				video.play().catch(() => {});
-			}
+		if (this.status.source === 'local' && !this.stream) {
+			// Still waiting for the camera: open it into this element instead.
+			this.open(video, this.status.deviceId || undefined);
 			return;
 		}
-		this.open(video, this.status.deviceId || undefined);
+		if (this.video) this.video.srcObject = null;
+		this.video = video;
+		video.muted = true;
+		video.playsInline = true;
+		const picture = this.stream || (this.status.width ? this.genStream : null);
+		if (picture) {
+			video.srcObject = picture;
+			video.play().catch(() => {});
+		}
+		if (this.stream) this.pump(video, this.stream);
+	}
+
+	/**
+	 * Frames are about to come from another picture: the pads the brain learnt no longer apply,
+	 * and the new source's times need not follow the old one's.
+	 */
+	private newSource(): void {
+		this.cameraTimes = [];
+		this.lastT = -Infinity;
+		this.lastSentT = -Infinity;
+		this.lastFrameAt = performance.now();
+		this.placement = new Placement();
+		// A brain that stopped answering will not answer the new picture either.
+		if (this.stalled) this.dropBrain();
+		else if (this.ready) this.reset();
+	}
+
+	/** A frame came: the picture is back if it was thought lost. */
+	private frameArrived(now: number): void {
+		this.lastFrameAt = now;
+		const { stage, error } = this.status;
+		if (stage !== 'error' || (error !== 'camera' && error !== 'phone_lost')) return;
+		this.setStatus({ stage: this.ready ? 'running' : 'loading', error: null });
+		this.forgetUnlessSolving();
 	}
 
 	private onPhoneFrame(receiver: PhoneReceiver, frame: any, t: number, id: number): void {
@@ -370,10 +436,13 @@ export class CameraTimerEngine {
 			this.setStatus({ width: frame.displayWidth, height: frame.displayHeight });
 			this.note('camera', { source: 'phone', width: frame.displayWidth, height: frame.displayHeight });
 		}
-		if (this.status.stage === 'starting' && receiver.status.stage === 'connected') {
-			this.liveAt = now;
-			this.lastHandsAt = null;
-			this.setStatus({ stage: this.ready ? 'running' : 'loading' });
+		if (receiver.status.stage === 'connected') {
+			if (this.status.stage === 'starting') {
+				this.liveAt = now;
+				this.handsSeen = false;
+				this.setStatus({ stage: this.ready ? 'running' : 'loading' });
+			}
+			this.frameArrived(now);
 		}
 		if (now - this.lastBrightnessAt > BRIGHTNESS_EVERY_MS) {
 			this.lastBrightnessAt = now;
@@ -444,9 +513,30 @@ export class CameraTimerEngine {
 		this.worker = worker;
 		worker.onmessage = (e: MessageEvent) => this.onBrainMessage(e.data);
 		worker.onerror = () => {
-			if (!this.ready) this.setStatus({ stage: 'error', error: 'brain' });
+			if (!this.ready) this.brainFailed();
 		};
 		worker.postMessage({ type: 'init' });
+	}
+
+	private dropBrain(): void {
+		this.worker?.terminate();
+		this.worker = null;
+		this.ready = false;
+		this.busy = false;
+		this.stalled = false;
+		this.latest = { hands: [], snap: null };
+	}
+
+	/** One that worked before is loaded again; one that never started waits for the user. */
+	private brainFailed(): void {
+		const worked = this.ready;
+		this.dropBrain();
+		if (worked) {
+			if (this.status.stage === 'running') this.setStatus({ stage: 'loading', padState: null });
+			this.startBrain();
+		} else {
+			this.setStatus({ stage: 'error', error: 'brain' });
+		}
 	}
 
 	private onBrainMessage(m: any): void {
@@ -457,13 +547,14 @@ export class CameraTimerEngine {
 			if (m.config && typeof m.config.leaveFar === 'number') this.leaveFar = m.config.leaveFar;
 			if (m.config && typeof m.config.stopMs === 'number') this.stopMs = m.config.stopMs;
 			this.note('ready', { delegate: m.delegate });
-			const live = this.stream || (this.receiver && this.receiver.status.stage === 'connected' && this.status.width);
-			this.setStatus({ stage: live ? 'running' : this.status.stage === 'starting' ? 'starting' : 'loading', delegate: m.delegate || null });
+			// Only a picture that waited for the brain starts now: a source still opening, or lost
+			// meanwhile, keeps saying so.
+			this.setStatus({ stage: this.status.stage === 'loading' ? 'running' : this.status.stage, delegate: m.delegate || null });
 			return;
 		}
 		if (m.type === 'error') {
 			this.note('error', { message: m.message, fatal: !!m.fatal });
-			if (m.fatal) this.setStatus({ stage: 'error', error: 'brain' });
+			if (m.fatal) this.brainFailed();
 			return;
 		}
 		if (m.type !== 'result') return;
@@ -477,8 +568,8 @@ export class CameraTimerEngine {
 		const r = m as BrainResult;
 		this.nextMs = Math.max(0, Number(r.nextMs) || 0);
 		this.modelMs = this.modelMs ? this.modelMs * 0.9 + r.ms * 0.1 : r.ms;
-		if (r.hands.length) this.lastHandsAt = performance.now();
-		this.latest = { seq: this.latest.seq + 1, hands: r.hands, snap: r.snap };
+		if (r.hands.length) this.handsSeen = true;
+		this.latest = { hands: r.hands, snap: r.snap };
 
 		const row: [number, number, number, number[][], unknown?] = [Math.round(r.t * 1000) / 1000, r.id, Math.round(r.ms * 10) / 10, r.hands];
 		if (r.cube !== undefined) row.push(r.cube);
@@ -486,14 +577,23 @@ export class CameraTimerEngine {
 		for (const ev of r.events) this.log.events.push(ev);
 		this.trimLog(r.t);
 
-		if (r.snap.state !== this.status.padState) this.setStatus({ padState: r.snap.state });
+		const hand = r.snap.missingHand || null;
+		if (hand !== this.missing.hand) this.missing = { hand, since: r.t };
+		this.placement.push(r, this.status.phone?.rotation === 180);
+		this.setStatus({
+			padState: r.snap.state,
+			placing: this.status.source === 'phone' && this.placement.shown,
+			missingHand: r.t - this.missing.since >= MISSING_HAND_MS ? hand : null,
+		});
 		this.onResult?.(r);
+		this.clip?.result(r);
 	}
 
 	private pump(video: HTMLVideoElement, stream: MediaStream): void {
 		const onFrame = (now: number, md: any) => {
-			if (this.closed || this.stream !== stream) return;
+			if (this.closed || this.stream !== stream || this.video !== video) return;
 			video.requestVideoFrameCallback(onFrame);
+			this.frameArrived(now);
 
 			if (typeof md.mediaTime === 'number') {
 				this.cameraTimes.push(md.mediaTime);
@@ -520,6 +620,10 @@ export class CameraTimerEngine {
 
 	/** Hands a frame to the brain if it is free and wants one this soon; skips it otherwise. */
 	private offer(now: number, t: number, id: number, makeFrame: () => any): void {
+		if (this.cube && !this.hidden && this.cube.wants(t)) {
+			const copy = makeFrame();
+			if (copy) this.cube.take(copy, t);
+		}
 		if (!this.ready || !this.worker || this.hidden || !(t > this.lastT)) return;
 		if (this.busy) {
 			if (!this.stalled && now - this.sentAt > STALL_MS) {
@@ -566,23 +670,38 @@ export class CameraTimerEngine {
 			if (span > 0) cameraFps = (ts.length - 1) / span;
 		}
 		const now = performance.now();
-		const warnings = this.ready
-			? cameraWarnings({
-					cameraFps,
-					width: this.status.width,
-					height: this.status.height,
-					brightness: this.brightness,
-					modelMs: this.modelMs,
-					sinceHandsMs: this.lastHandsAt === null ? null : now - this.lastHandsAt,
-					runningMs: now - Math.max(this.readyAt, this.liveAt),
-			  })
-			: [];
+		if (this.status.stage === 'running' && !this.hidden && now - this.lastFrameAt > NO_FRAME_MS) {
+			this.note('no_frames', {});
+			this.setStatus({ stage: 'error', error: this.status.source === 'phone' ? 'phone_lost' : 'camera' });
+		}
+		this.watch = this.ready
+			? watchWarnings(
+					this.watch,
+					{
+						phone: this.status.source === 'phone',
+						cameraFps,
+						height: this.status.height,
+						brightness: this.brightness,
+						modelMs: this.modelMs,
+						handsSeen: this.handsSeen,
+						bothHands: this.latest.hands.length > 1,
+						runningMs: now - Math.max(this.readyAt, this.liveAt),
+					},
+					now
+			  )
+			: NO_WARNING;
 		this.setStatus({
 			// Floor, not round: the warning fires below QUALITY.minFps, so 23.6 must read as 23.
 			cameraFps: Math.floor(cameraFps),
 			modelMs: Math.round(this.modelMs),
-			warnings,
+			warning: this.watch.shown,
 		});
+	}
+
+	/** The timer's solve is over, however it ended. `counts`: both hands were needed for it. */
+	solveEnded(counts: boolean): void {
+		this.placement.solveEnded(counts);
+		this.setStatus({ placing: this.status.source === 'phone' && this.placement.shown });
 	}
 
 	/** Back to idle: the next attempt needs both hands on the pads again (inspection began). */
@@ -596,8 +715,14 @@ export class CameraTimerEngine {
 		if (this.hidden === hidden) return;
 		this.hidden = hidden;
 		this.note(hidden ? 'hidden' : 'visible', {});
-		// Whatever the brain held from before the pause is stale; a solve in progress keeps going.
-		if (!hidden && this.latest.snap && this.latest.snap.state !== 'solving') this.reset();
+		if (hidden) return;
+		this.lastFrameAt = performance.now();
+		this.forgetUnlessSolving();
+	}
+
+	/** After a pause what the brain held is stale; a solve in progress keeps going. */
+	private forgetUnlessSolving(): void {
+		if (this.latest.snap && this.latest.snap.state !== 'solving') this.reset();
 	}
 
 	/** Records a timer decision in the admin log, next to the frames that caused it. */
@@ -641,6 +766,7 @@ export class CameraTimerEngine {
 
 	private stopStream(): void {
 		if (this.stream) {
+			this.clip?.localStream(null);
 			this.stream.getTracks().forEach((t) => t.stop());
 			this.stream = null;
 		}

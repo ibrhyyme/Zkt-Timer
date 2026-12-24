@@ -83,6 +83,20 @@ require('esbuild').build({
 	console.error('Solve reel build failed:', err);
 });
 
+// Kamera Timer clips: writes each solve's mp4 off the page (desktop browsers only, not in the native bundle)
+require('esbuild').build({
+	entryPoints: ['client/util/camera-timer/clip/worker-entry.ts'],
+	outfile: 'dist/camera-clip-worker.js',
+	bundle: true,
+	logLevel: 'error',
+	minify: !dev,
+	resolveExtensions: ['.ts', '.js'],
+	format: 'iife',
+	watch,
+}).catch((err) => {
+	console.error('Camera clip worker build failed:', err);
+});
+
 require('esbuild')
 	.build({
 		entryPoints: ['client/components/App.tsx'],

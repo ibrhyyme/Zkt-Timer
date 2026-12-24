@@ -2037,6 +2037,8 @@
     "sounds_enabled_desc": "Tắt để tắt tiếng mọi âm thanh trong ứng dụng",
     "smart_cube_scramble_sound": "Âm thanh smart cube",
     "smart_cube_scramble_sound_desc": "Phát tiếng bíp ngắn khi hoàn tất scramble trên smart cube",
+    "camera_timer_sound": "Âm thanh Timer camera",
+    "camera_timer_sound_desc": "Phát tiếng tách ngắn khi bắt đầu tính giờ và tiếng bíp khi camera dừng giờ",
     "warmup_auto_save": "Tự động lưu khi khởi động",
     "warmup_auto_save_desc": "Trong chế độ khởi động, các lượt giải bạn chọn sẽ tự động được lưu. Bạn có thể hoàn tác cho đến lượt giải tiếp theo.",
     "warmup_auto_save_off": "Tắt",
@@ -6683,7 +6685,8 @@
       "qiyitimer": "Timer của QiYi, kết nối qua Bluetooth.",
       "qiyiwired": "Timer dây của QiYi. Cắm qua cổng tai nghe tương tự như StackMat.",
       "magnet": "Timer bắt đầu khi bạn nhấc Rubik lên và dừng khi đặt xuống bàn mà không cần chạm màn hình. Cần khối Rubik có nam châm và app iOS hoặc Android. Pro.",
-      "watch": "Đeo Apple Watch và đặt tay trên bàn. Thời gian bắt đầu khi bạn nhấc tay lên và dừng khi đặt tay xuống; điện thoại hiển thị như màn hình StackMat. Cần Apple Watch và app iPhone. Pro."
+      "watch": "Đeo Apple Watch và đặt tay trên bàn. Thời gian bắt đầu khi bạn nhấc tay lên và dừng khi đặt tay xuống; điện thoại hiển thị như màn hình StackMat. Cần Apple Watch và app iPhone. Pro.",
+      "camera": "Camera theo dõi tay bạn. Thời gian chạy khi bạn nhấc một tay khỏi bàn và dừng khi bạn đặt cả hai tay lại. Cần máy tính có Chrome hoặc Edge và một camera."
     },
     "sections": {
       "getting-started": {
@@ -6791,6 +6794,31 @@
           "Nếu timer bắt đầu chậm hoặc không chạy, hãy hiệu chuẩn lại khối Rubik: vào Cài đặt > Khối Rubik của tôi, chạm vào khối Rubik của bạn và nhấn Hiệu chuẩn lại ở mục Hiệu chuẩn nam châm.",
           "Với tùy chọn Điện thoại xoay ngược trong Cài đặt nhanh, bạn có thể quay ngược điện thoại lại và đặt khối Rubik vào giữa bạn và máy. Màn hình timer cùng các menu bên sẽ tự xoay 180 độ.",
           "Nếu không dùng Rubik nam châm, bạn có thể dùng tính năng Thả để dừng với Touch timer: khi giải xong, hãy đặt Rubik hoặc tay xuống bàn, điện thoại sẽ cảm nhận độ rung và dừng timer. Bật tính năng này ở đầu Cài đặt nhanh và chỉnh độ nhạy cho hợp với bàn của bạn. Cần có Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Timer camera",
+        "body": [
+          "Timer camera theo dõi tay bạn. Nhấc một tay khỏi bàn thì thời gian chạy, đặt cả hai tay lại xuống bàn thì thời gian dừng. Bạn không cần đặt timer hay tấm lót nào trên bàn.",
+          "Tính năng này chạy trên máy tính, bằng Chrome hoặc Edge. Bạn có thể dùng camera nối với máy tính hoặc điện thoại của mình. Video được xử lý ngay trên máy tính của bạn và không tải lên máy chủ nào."
+        ],
+        "steps": [
+          "Cố định camera ở tầm ngang vai, hướng xuống bàn. Hai tay và khối Rubik phải nằm gọn trong khung hình, và mặt bàn phải đủ sáng.",
+          "Chọn Timer camera trong menu phía trên, bấm Mở camera trong khung camera và cho phép trong trình duyệt.",
+          "Đặt khối Rubik trước mặt, úp hai tay lên bàn ở hai bên khối. Khi các chữ số chuyển sang màu xanh lá là bạn đã sẵn sàng.",
+          "Nhấc một tay lên thì thời gian chạy. Giải xong, đặt khối Rubik xuống và úp lại cả hai tay lên bàn. Thời gian dừng khi các vòng tròn quanh tay bạn đầy."
+        ],
+        "notes": [
+          "Chờ vòng tròn đầy không làm thời gian của bạn dài thêm: thời gian được tính đến lúc tay bạn chạm bàn.",
+          "Bạn cũng có thể đập tay xuống bàn rồi rút ra ngay như với StackMat. Khi đó khối Rubik phải nằm trên bàn và camera phải nhìn thấy nó.",
+          "Nếu giữa lượt giải bạn đặt khối Rubik xuống và úp cả hai tay lên bàn, thời gian sẽ dừng.",
+          "Để dùng điện thoại làm camera, bấm Camera điện thoại trong khung camera rồi quét mã QR bằng điện thoại. Điện thoại và máy tính phải dùng chung một mạng Wi-Fi, từ mạng khác sẽ không kết nối được. Cố định điện thoại nằm ngang, giữ trang mở và màn hình sáng trong lúc giải. Nếu điện thoại Android hỏi quyền cho thiết bị ở gần, hãy cho phép.",
+          "Phím cách không khởi động Timer camera, chỉ dừng lượt giải đang chạy. Nếu camera không thấy tay bạn, hãy kết thúc lượt giải bằng phím này. Khi bật âm thanh, bạn nghe một tiếng ngắn lúc bắt đầu tính giờ và lúc camera dừng giờ. Nếu không nghe thấy, camera đã không thấy tay bạn. Nếu thời gian chạy ngoài ý muốn, hãy nhấn Escape, lượt giải sẽ không được lưu.",
+          "Khi bật thời gian quan sát, lần nhấc tay đầu tiên sẽ bắt đầu quan sát. Sau đó đặt khối Rubik xuống và đặt tay lại lên bàn; thời gian chạy khi bạn nhấc một tay. +2 và DNF vẫn áp dụng như bình thường.",
+          "Khung camera sẽ báo khi hình quá tối hoặc camera không thấy tay bạn. Hãy chiếu sáng mặt bàn hoặc xoay camera về phía tay. Với camera điện thoại, nút Bật đèn flash cũng có thể hiện ra.",
+          "Bạn có thể lưu video của từng lượt giải trên máy tính. Khi camera đang mở, nhấn “Lưu video các lượt giải” trong bảng camera rồi chọn thư mục. Chưa bật thì không quay gì cả, và video không được tải lên đâu cả.",
+          "Với 3x3, camera cũng có thể nhìn khối Rubik của bạn. Nhấn “Cho camera xem khối Rubik” trong bảng camera và cho nó xem khối Rubik đã giải. Nếu scramble không khớp, thời gian sẽ không chạy trừ khi bạn nhấn “Vẫn bắt đầu”. Nếu khối Rubik có vẻ chưa giải xong, bạn biết sau khi dừng. Thời gian của bạn không đổi và không bị phạt.",
+          "Timer camera không hoạt động trong phòng đấu."
         ]
       },
       "mobile": {
@@ -7081,6 +7109,7 @@
     "error_camera": "Luồng hình ảnh camera đã dừng. Hãy mở lại camera.",
     "error_brain": "Không thể khởi động nhận diện bàn tay. Hãy tải lại trang và thử lại.",
     "warning_low_fps": "Camera chỉ đạt {{fps}} khung hình/giây và cần tối thiểu {{min}}. Nếu dùng camera điện thoại, hãy chỉnh độ phân giải về 1080p hoặc thấp hơn và bật thêm đèn.",
+    "warning_low_fps_phone": "Camera chỉ đạt {{fps}} khung hình/giây và cần tối thiểu {{min}}.",
     "warning_dark": "Hình ảnh quá tối khiến khó nhận diện bàn tay. Hãy bật thêm đèn.",
     "warning_low_res": "Độ phân giải camera quá thấp ({{height}}p). Hãy thử camera có độ phân giải cao hơn.",
     "warning_slow": "Máy tính của bạn xử lý nhận diện bàn tay không kịp ({{ms}} ms mỗi khung hình). Hãy thử đóng bớt các tab khác.",
@@ -7089,10 +7118,44 @@
     "phone_scan": "Quét mã QR bằng camera điện thoại của bạn. Điện thoại và máy tính cần kết nối chung một mạng Wi-Fi.",
     "phone_connecting": "Đang kết nối với điện thoại",
     "phone_landscape": "Xoay ngang điện thoại",
+    "placement": "Giữ cổ tay trong khung. Đưa điện thoại ra xa một chút hoặc nghiêng xuống.",
     "phone_reconnect": "Kết nối lại",
-    "error_phone_lost": "Mất kết nối với điện thoại. Trang trên điện thoại còn mở không, và cả hai đã kết nối chung Wi-Fi chưa?",
+    "error_phone_lost": "Không kết nối được với điện thoại. Trang trên điện thoại còn mở không, và cả hai có dùng chung Wi-Fi không?",
     "torch_on": "Bật đèn flash",
-    "torch_off": "Tắt đèn flash"
+    "torch_off": "Tắt đèn flash",
+    "clip_save": "Lưu video các lượt giải",
+    "clip_save_hint": "Video của mỗi lượt giải được lưu vào thư mục bạn chọn trên máy tính này và không được tải lên đâu cả.",
+    "clip_saving": "Đang lưu video vào {{folder}}",
+    "clip_folder": "Video: {{folder}}",
+    "clip_change_folder": "Đổi",
+    "clip_stop": "Tắt",
+    "clip_error_permission": "Video không được lưu. Trình duyệt cần bạn cấp lại quyền cho thư mục {{folder}}.",
+    "clip_allow": "Cho phép",
+    "clip_error_missing": "Video không được lưu. Không tìm thấy thư mục {{folder}}.",
+    "clip_error_disk_full": "Video của lượt giải vừa rồi không được lưu vì ổ đĩa đã đầy.",
+    "clip_error_write": "Không lưu được video của lượt giải vừa rồi.",
+    "clip_error_encoder": "Máy tính này không mã hóa được video từ camera.",
+    "clip_error_stopped": "Video không được lưu. Quay video bị lỗi nhiều lần liên tiếp. Tải lại trang để thử lại.",
+    "stop_with_space": "Camera không theo dõi được lượt giải này nữa. Hãy dừng bằng phím cách.",
+    "missing_hand_left": "Camera không nhìn thấy tay trái của bạn",
+    "missing_hand_right": "Camera không nhìn thấy tay phải của bạn",
+    "cube_learn": "Cho camera xem khối Rubik",
+    "cube_learn_about": "Camera kiểm tra scramble trước khi tính giờ, và khi dừng thì xem khối Rubik đã giải xong chưa. Màu khối Rubik của bạn chỉ lưu trên máy tính này.",
+    "cube_check": "Kiểm tra khối Rubik",
+    "cube_relearn": "Cho xem lại",
+    "cube_learn_first": "Đặt khối Rubik đã giải lên bàn, một góc hướng về camera",
+    "cube_learn_second": "Giờ lật ngược khối Rubik, vẫn để một góc hướng về camera",
+    "cube_learn_hint": "Khi scramble, để mặt trắng ở trên, mặt xanh lá ở trước.",
+    "cube_learn_cancel": "Hủy",
+    "cube_learn_light": "Khối Rubik bị lóa hoặc có bóng. Hãy xoay nhẹ hoặc đổi ánh sáng.",
+    "cube_learn_restart": "Bắt đầu lại",
+    "cube_mismatch": "Scramble không khớp",
+    "cube_orientation": "Hãy scramble với mặt trắng ở trên, mặt xanh lá ở trước",
+    "cube_start_anyway": "Vẫn bắt đầu",
+    "cube_was_mismatch": "Scramble của lượt giải này không khớp",
+    "cube_unsolved": "Khối Rubik có vẻ chưa giải xong, có thể một tầng bị lệch",
+    "cube_colors": "Cho camera xem lại khối Rubik",
+    "cube_failed": "Không tải được phần kiểm tra khối Rubik. Hãy tải lại trang và thử lại."
   },
   "camera_link": {
     "title": "Camera Timer",
@@ -7112,7 +7175,9 @@
     "error_permission": "Quyền truy cập camera đã bị chặn. Cho phép truy cập trong cài đặt trình duyệt rồi tải lại trang.",
     "error_camera": "Không thể mở camera. Nếu ứng dụng khác đang dùng, hãy đóng ứng dụng đó và thử lại.",
     "error_encoder": "Điện thoại này không thể mã hóa video.",
-    "error_network": "Không thể kết nối với máy tính. Điện thoại và máy tính có đang cùng mạng Wi-Fi không?"
+    "error_network": "Không thể kết nối với máy tính. Điện thoại và máy tính có đang cùng mạng Wi-Fi không?",
+    "local_network": "Điện thoại có thể hỏi quyền cho thiết bị ở gần. Hãy cho phép, vì hình ảnh được gửi đến máy tính qua Wi-Fi.",
+    "error_local_network": "Điện thoại không cho trình duyệt này kết nối mạng cục bộ. Mở Cài đặt > Ứng dụng > trình duyệt của bạn > Quyền rồi cho phép Thiết bị ở gần."
   },
   "feature_tips": {
     "year_review_title": "Năm 2026 của bạn",

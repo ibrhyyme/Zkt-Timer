@@ -46,7 +46,7 @@ describe('frameRotation', () => {
 		expect(frameRotation(-90, true, 1280, 720, 90)).toBe(270);
 	});
 
-	it('turns iPhone sensor frames by the screen angle (measured 2026-11-08)', () => {
+	it('turns iPhone sensor frames by the screen angle', () => {
 		expect(frameRotation(null, true, 1280, 720, 90)).toBe(0); // landscape, top to the left
 		expect(frameRotation(null, true, 1280, 720, 270)).toBe(180); // landscape the other way
 		expect(frameRotation(null, true, 1280, 720, 0)).toBe(90); // portrait
@@ -58,22 +58,61 @@ describe('frameRotation', () => {
 });
 
 describe('PhoneClock', () => {
-	it('maps capture times by the least delayed frame, so durations stay exact', () => {
+	it('keeps the time between two frames equal to the time between their captures, however late the first frames came', () => {
 		const c = new PhoneClock();
-		// phone clock 5000 ms behind, trips of 30, 12, 20 ms
-		const a = c.toLocal(1000, 6030);
-		const b = c.toLocal(1016, 6028);
-		const d = c.toLocal(1033, 6053);
-		expect(a).toBe(6030);
-		expect(b).toBe(6028);
-		expect(d).toBe(6045);
-		expect(d - b).toBe(17);
+		// phone clock 5000 ms behind; the first frames wait 400 ms, then the trip settles at 10 ms
+		const start = c.toLocal(1000, 6400);
+		c.toLocal(1033, 6300);
+		c.toLocal(5000, 10010);
+		const stop = c.toLocal(11000, 16012);
+		expect(stop - start).toBe(10000);
+	});
+
+	it('gives the distance from its fixed offset to the least delayed frame as the shift', () => {
+		const c = new PhoneClock();
+		expect(c.shift).toBe(0);
+		const t = c.toLocal(1000, 6400);
+		expect(c.shift).toBe(0);
+		c.toLocal(1033, 6045);
+		c.toLocal(1066, 6096);
+		// the first frame's own capture instant on this page's clock, give or take the shortest trip
+		expect(t + c.shift).toBe(6012);
+	});
+
+	it('follows a phone clock that runs slower than this one', () => {
+		const c = new PhoneClock();
+		// 100 ppm slow for an hour: 360 ms behind at the end, 10 ms trips throughout
+		let t = 0;
+		let arrival = 0;
+		for (let ms = 0; ms <= 3600000; ms += 1000) {
+			arrival = ms + 10;
+			t = c.toLocal(ms * (1 - 100e-6), arrival);
+		}
+		const lag = arrival - (t + c.shift);
+		expect(lag).toBeGreaterThanOrEqual(0);
+		expect(lag).toBeLessThan(10);
 	});
 
 	it('starts over after a reset', () => {
 		const c = new PhoneClock();
 		c.toLocal(0, 10);
+		c.toLocal(10, 15);
 		c.reset();
 		expect(c.toLocal(0, 50)).toBe(50);
+		expect(c.shift).toBe(0);
+	});
+});
+
+describe('a phone that sends rubbish', () => {
+	const piece = (total: number) => {
+		const b = packFrame(1, true, 1, new Uint8Array([1]))[0];
+		new DataView(b).setUint32(20, total, true);
+		return b;
+	};
+
+	it('cannot make the desktop reserve more than a real frame needs', () => {
+		expect(() => new Reassembler().push(piece(0xffffffff), 0)).toThrow();
+		expect(() => new Reassembler().push(piece(5 * 1024 * 1024), 0)).toThrow();
+		expect(new Reassembler().push(packFrame(1, true, 1, new Uint8Array(3 * 1024 * 1024))[0], 0)).toBeNull();
 	});
 });

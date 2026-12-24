@@ -1,8 +1,7 @@
 @import '../../../../styles/config';
 
-// The Kamera Timer under the digits: the preview (with the hands and pads drawn over it), the
-// line saying what to do, a camera warning and the camera controls. Flat like the rest of the
-// timer surface: a hairline frame, the timer's corner, no fill behind the controls.
+// The Kamera Timer: the line under the digits and the camera panel. The panel is dressed by the
+// timer's own module card (zt-timer-tile: surface, head, title); this file adds what is inside.
 .#{$namespace}-camera-timer {
 	$self: &;
 
@@ -12,23 +11,74 @@
 	gap: $zt-space-2;
 	width: 100%;
 
-	&__stage {
-		position: relative;
+	// Three lines of StartInstructions, kept while there is nothing to say (a solve is running):
+	// the digits above are centred with it.
+	&__line {
+		width: 100%;
+		min-height: 2.65rem;
+
+		// Something is wrong with the cube or a hand: the icon of the picture's warnings, and text to be seen.
+		&--warns .#{$namespace}-start-instructions {
+			color: rgb(var(--text-color));
+		}
+	}
+
+	&__line-icon {
+		display: inline;
+		margin-right: $zt-space-1;
+		vertical-align: -0.125em;
+		color: rgb(var(--warning-color));
+	}
+
+	&__panel {
+		width: 100%;
+	}
+
+	// Without a place beside the digits the panel stands under the line.
+	& > &__panel {
 		width: min(360px, 100%);
+	}
+
+	// Icon controls at the right end of the head, the size of a module's settings gear.
+	&__tools {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		margin-left: auto;
+	}
+
+	&__tool {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 22px;
+		height: 22px;
+		border-radius: $zt-radius-md;
+		font-size: 14px;
+		color: rgb(var(--text-color));
+		cursor: pointer;
+		transition: background 0.12s ease;
+
+		&:hover {
+			background: rgba(var(--text-color), 0.12);
+		}
+	}
+
+	// Takes the camera's aspect ratio, so the frame fills it exactly and the overlay needs no
+	// mapping. With the camera off it keeps that size.
+	&__picture {
+		position: relative;
+		width: 100%;
 		// Until the camera reports its size.
 		aspect-ratio: 16 / 9;
-		border-radius: $zt-radius-md;
-		border: 1px solid $zt-card-border;
 		overflow: hidden;
-		background: $zt-card-bg;
 
-		&--hidden {
+		&--off #{$self}__video,
+		&--off #{$self}__overlay {
 			display: none;
 		}
 	}
 
-	// The overlay is drawn in the frame's own coordinates, so the video must fill the box
-	// exactly (the box takes the camera's aspect ratio): no cover, no letterbox.
 	&__video,
 	&__overlay {
 		position: absolute;
@@ -45,60 +95,35 @@
 		pointer-events: none;
 	}
 
-	// The desktop camera panel, portaled into Timer's __camera-view left of the digits. Dressed
-	// like the timer's modules (TimerTile: surface, hairline border, 30 px head with a 12 px
-	// title). The body takes the camera's aspect ratio, so the frame fills it exactly and the
-	// overlay needs no mapping; with the camera off it keeps that size and shows only an icon.
-	&__panel {
+	// Where the hands belong in a phone's picture: the wrists above its lower edge.
+	&__placement {
+		position: absolute;
+		top: 4%;
+		left: 4%;
+		right: 4%;
+		border: 1px solid #fff;
+		outline: 1px solid rgba(0, 0, 0, 0.5);
+		border-radius: $zt-radius-md;
+		pointer-events: none;
+	}
+
+	// No picture yet: the ways to open one.
+	&__empty {
+		position: absolute;
+		inset: 0;
 		display: flex;
 		flex-direction: column;
-		width: 100%;
-		box-sizing: border-box;
-		border-radius: $zt-radius-md;
-		border: 1px solid var(--zt-surface-border);
-		background-color: var(--zt-surface);
-		overflow: hidden;
-	}
-
-	&__panel-head {
-		display: flex;
 		align-items: center;
-		height: 30px;
-		padding: 0 10px;
-		box-sizing: border-box;
-		border-bottom: 1px solid rgba(var(--text-color), 0.07);
-		font-size: 12px;
-		font-weight: 600;
-		letter-spacing: 0.01em;
-		color: rgb(var(--text-color));
-		white-space: nowrap;
-		user-select: none;
+		justify-content: center;
+		gap: $zt-space-2;
 	}
 
-	&__panel-body {
-		position: relative;
-		width: 100%;
-		// Until the camera reports its size.
-		aspect-ratio: 16 / 9;
-
-		&--off #{$self}__video,
-		&--off #{$self}__overlay {
-			display: none;
-		}
-	}
-
-	&__panel-placeholder {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
+	&__empty-icon {
 		font-size: 2.5rem;
-		color: rgb(var(--text-color));
-		opacity: 0.35;
+		color: rgba(var(--text-color), 0.35);
 	}
 
-	// The phone pairing QR, in the panel body while the camera is off (or under the digits
-	// without a panel). Dark on light whatever the theme: scanners need the contrast.
+	// The phone pairing QR. Dark on light whatever the theme: scanners need the contrast.
 	&__qr {
 		position: absolute;
 		top: 50%;
@@ -116,42 +141,98 @@
 		}
 	}
 
-	// Without a panel the QR stands under the digits on its own.
-	& > &__qr {
-		position: static;
-		transform: none;
-		width: min(220px, 100%);
-		height: auto;
+	// What is wrong with the picture, on its far edge: the hands come in from the near one.
+	&__warning {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		display: flex;
+		align-items: flex-start;
+		gap: $zt-space-2;
+		padding: $zt-space-2 $zt-space-3;
+		background: rgba(0, 0, 0, 0.72);
+		font-size: 0.85rem;
+		line-height: 1.35;
+		color: #fff;
 	}
 
-	&__warning {
-		max-width: 360px;
-		text-align: center;
-		font-size: 0.9rem;
+	&__warning-icon {
+		flex: 0 0 auto;
+		margin-top: 0.15em;
 		color: rgb(var(--warning-color));
 	}
 
-	&__torch {
-		display: inline-flex;
-		align-items: center;
-		gap: $zt-space-1;
-		margin-left: $zt-space-2;
-		text-decoration: underline;
+	&__warning-close {
+		flex: 0 0 auto;
+		margin-left: auto;
+		padding: 0.15em;
 		cursor: pointer;
 	}
 
-	&__controls {
+	// The camera's settings under the picture: the solve videos and the cube check. What is not
+	// set up yet is one link, side by side where both fit; what is on takes a line of its own,
+	// its state on the left and its actions on the right. The height stays during a solve.
+	&__options {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: center;
-		gap: $zt-space-2;
+		justify-content: space-between;
+		gap: $zt-space-1 $zt-space-3;
+		min-height: 38px;
+		padding: $zt-space-2 $zt-space-3;
+		font-size: 0.85rem;
+		line-height: 1.35;
+		color: rgb(var(--text-color));
+
+		&--hidden {
+			visibility: hidden;
+		}
 	}
 
-	&__log {
-		font-size: 0.85rem;
+	// Only a place for the clip line, which is laid out in the row itself.
+	&__clip,
+	&__clip > div {
+		display: contents;
+	}
+
+	&__cube {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: $zt-space-3;
+
+		&--wide {
+			flex: 1 0 100%;
+		}
+	}
+
+	&__cube-switch {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+		cursor: pointer;
+	}
+
+	&__cube-link {
+		flex: 0 0 auto;
 		color: $zt-text-muted;
 		text-decoration: underline;
 		cursor: pointer;
+	}
+
+	&__torch {
+		white-space: nowrap;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+}
+
+// While a solve runs the timer hides what stands around the digits (Timer.scss). The picture beside
+// them stays, and so does the line under them when it has something to say about that solve.
+.#{$namespace}-timer--started {
+	.#{$namespace}-timer__camera-view .#{$namespace}-camera-timer__panel,
+	.#{$namespace}-timer-bottom-info:has(> .#{$namespace}-camera-timer > .#{$namespace}-camera-timer__line > *) {
+		opacity: 1;
 	}
 }

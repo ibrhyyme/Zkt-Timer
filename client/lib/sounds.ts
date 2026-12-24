@@ -1,6 +1,6 @@
 import {getSetting} from '../db/settings/query';
 
-type SoundSetting = 'play_inspection_sound' | 'shortcut_hint_voice' | 'smart_cube_scramble_sound';
+type SoundSetting = 'play_inspection_sound' | 'shortcut_hint_voice' | 'smart_cube_scramble_sound' | 'camera_timer_sound';
 
 /**
  * Whether one of the timer's sounds may play: its own setting and the master "all

@@ -2087,6 +2087,8 @@
     "sounds_enabled_desc": "Désactive pour couper tous les sons de l'application",
     "smart_cube_scramble_sound": "Son du smart cube",
     "smart_cube_scramble_sound_desc": "Émet un bip court quand le mélange du smart cube est terminé",
+    "camera_timer_sound": "Son du Chrono caméra",
+    "camera_timer_sound_desc": "Émet un clic quand le temps démarre et un bip quand la caméra l'arrête",
     "warmup_auto_save": "Sauvegarde auto en échauffement",
     "warmup_auto_save_desc": "En mode échauffement, les résolutions choisies s'enregistrent toutes seules. Tu peux annuler jusqu'à ta prochaine résolution.",
     "warmup_auto_save_off": "Désactivé",
@@ -6761,7 +6763,8 @@
       "qiyitimer": "Chrono QiYi, connecté en Bluetooth.",
       "qiyiwired": "Chrono filaire QiYi. Se branche sur la prise casque comme un Stackmat.",
       "magnet": "Le chrono démarre quand tu soulèves le cube et s'arrête quand tu le reposes sur la table, sans toucher l'écran. Nécessite un cube magnétique et l'appli iOS ou Android. Pro.",
-      "watch": "Porte ton Apple Watch et pose ta main sur la table. Le temps démarre quand tu lèves la main et s'arrête quand tu la reposes : le téléphone l'affiche comme un écran Stackmat. Nécessite une Apple Watch et l'appli iPhone. Pro."
+      "watch": "Porte ton Apple Watch et pose ta main sur la table. Le temps démarre quand tu lèves la main et s'arrête quand tu la reposes : le téléphone l'affiche comme un écran Stackmat. Nécessite une Apple Watch et l'appli iPhone. Pro.",
+      "camera": "La caméra observe tes mains. Le temps démarre quand tu lèves une main de la table et s'arrête quand tu reposes les deux. Il faut un ordinateur avec Chrome ou Edge et une caméra."
     },
     "sections": {
       "getting-started": {
@@ -6869,6 +6872,31 @@
           "Si le chrono démarre en retard ou pas du tout, recalibre le cube : dans Paramètres > Mes cubes, appuie sur ton cube puis sur Recalibrer sur la carte Calibrage magnétique.",
           "Avec Téléphone inversé dans les Réglages rapides, tu peux tourner le téléphone et placer le cube entre toi et l'appareil. L'écran du chrono et les menus latéraux pivotent à 180 degrés.",
           "Sans smart cube, tu peux utiliser Déposer pour arrêter avec le chrono tactile : une fois ta résolution finie, pose le cube ou tes mains sur la table ; le téléphone détecte l'impact et arrête le chrono. Active-le en haut des Réglages rapides et ajuste la sensibilité selon ta table. Nécessite Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Chrono caméra",
+        "body": [
+          "Le Chrono caméra observe tes mains. Lève une main de la table et le temps démarre ; repose les deux et il s'arrête. Pas besoin de chrono ni de tapis sur la table.",
+          "Il fonctionne sur ordinateur, dans Chrome ou Edge. Tu peux utiliser une caméra branchée à l'ordinateur ou ton téléphone. La vidéo est traitée sur ton ordinateur et n'est envoyée à aucun serveur."
+        ],
+        "steps": [
+          "Fixe la caméra à hauteur d'épaule, tournée vers la table. Tes deux mains et le cube doivent tenir facilement dans l'image, et la table doit être bien éclairée.",
+          "Choisis Chrono caméra dans le menu du haut, clique sur Activer la caméra dans le panneau de la caméra et donne l'autorisation dans le navigateur.",
+          "Pose le cube devant toi et tes mains à plat sur la table, de chaque côté. Quand les chiffres deviennent verts, tu es prêt.",
+          "Lève une main et le temps démarre. À la fin, pose le cube et remets les deux mains à plat sur la table. Le temps s'arrête quand les cercles autour de tes mains sont pleins."
+        ],
+        "notes": [
+          "Attendre les cercles n'allonge pas ton temps : il est compté jusqu'au moment où tes mains ont touché la table.",
+          "Tu peux aussi taper sur la table et retirer aussitôt les mains, comme sur un StackMat. Pour cela, le cube doit être posé sur la table et visible par la caméra.",
+          "Si tu poses le cube au milieu d'une résolution et mets les deux mains à plat, le temps s'arrête.",
+          "Pour filmer avec ton téléphone, clique sur Caméra du téléphone dans le panneau et scanne le QR code avec le téléphone. Le téléphone et l'ordinateur doivent être sur le même Wi-Fi ; depuis un autre réseau, la connexion est impossible. Fixe le téléphone à l'horizontale et garde la page ouverte et l'écran allumé pendant que tu résous. Si un téléphone Android demande l'autorisation pour les appareils à proximité, accepte.",
+          "La barre d'espace ne lance pas le Chrono caméra, elle arrête seulement une résolution en cours. Si la caméra ne voit pas tes mains, termine avec elle. Quand les sons sont activés, tu entends un son court au départ du temps et quand la caméra l'arrête. Si tu n'entends rien, la caméra n'a pas vu tes mains. Si le temps démarre sans que tu le veuilles, appuie sur Échap et la résolution n'est pas enregistrée.",
+          "Quand l'inspection est activée, la première fois que tu lèves la main lance l'inspection. Pose ensuite le cube et remets les mains sur la table ; le temps démarre quand tu lèves une main. Les pénalités +2 et DNF s'appliquent normalement.",
+          "Le panneau te prévient si l'image est sombre ou si la caméra ne voit pas tes mains. Éclaire la table ou tourne la caméra vers tes mains. Avec la caméra du téléphone, un bouton Allumer la lampe peut aussi apparaître.",
+          "Tu peux garder une vidéo de chaque résolution sur ton ordinateur. Quand la caméra est ouverte, appuie sur « Enregistrer les vidéos des résolutions » dans le panneau et choisis un dossier. Rien n'est enregistré tant que tu ne l'actives pas, et les vidéos ne sont envoyées nulle part.",
+          "En 3x3, la caméra peut aussi regarder ton cube. Appuie sur « Montrer ton cube » dans le panneau et montre-lui ton cube résolu. Si le mélange ne correspond pas, le temps ne démarre pas, sauf si tu appuies sur « Commencer quand même ». Après l'arrêt, elle te prévient si le cube n'a pas l'air résolu. Ton temps ne change pas et aucune pénalité n'est ajoutée.",
+          "Le Chrono caméra ne fonctionne pas dans les salons."
         ]
       },
       "mobile": {
@@ -7163,6 +7191,7 @@
     "error_camera": "Le flux de la caméra s'est interrompu. Réactive la caméra.",
     "error_brain": "Impossible de lancer le suivi des mains. Recharge la page et réessaie.",
     "warning_low_fps": "La caméra tourne à {{fps}} images par seconde alors qu'il en faut au moins {{min}}. Avec un téléphone, règle la résolution sur 1080p ou moins et ajoute de la lumière.",
+    "warning_low_fps_phone": "La caméra tourne à {{fps}} images par seconde alors qu'il en faut au moins {{min}}.",
     "warning_dark": "L'image est trop sombre et tes mains sont difficiles à distinguer. Ajoute de la lumière.",
     "warning_low_res": "La résolution de la caméra est faible ({{height}}p). Essaie une caméra avec une meilleure résolution.",
     "warning_slow": "Ton ordinateur a du mal avec le suivi des mains ({{ms}} ms par image). Essaie de fermer d'autres onglets.",
@@ -7171,10 +7200,44 @@
     "phone_scan": "Scanne le QR code avec l'appareil photo de ton téléphone. Le téléphone et l'ordinateur doivent être sur le même réseau Wi-Fi.",
     "phone_connecting": "Connexion au téléphone...",
     "phone_landscape": "Tiens le téléphone en mode paysage",
+    "placement": "Garde tes poignets dans le cadre. Recule un peu le téléphone ou incline-le vers le bas.",
     "phone_reconnect": "Reconnecter",
-    "error_phone_lost": "Connexion au téléphone perdue. La page est-elle toujours ouverte sur le téléphone et les deux appareils sont-ils sur le même Wi-Fi ?",
+    "error_phone_lost": "Impossible de joindre le téléphone. La page est-elle toujours ouverte dessus et les deux appareils sont-ils sur le même Wi-Fi ?",
     "torch_on": "Allumer la lampe",
-    "torch_off": "Éteindre la lampe"
+    "torch_off": "Éteindre la lampe",
+    "clip_save": "Enregistrer les vidéos des résolutions",
+    "clip_save_hint": "La vidéo de chaque résolution est enregistrée dans le dossier que tu choisis sur cet ordinateur et n'est envoyée nulle part.",
+    "clip_saving": "Vidéos enregistrées dans {{folder}}",
+    "clip_folder": "Vidéos : {{folder}}",
+    "clip_change_folder": "Changer",
+    "clip_stop": "Désactiver",
+    "clip_error_permission": "Les vidéos ne sont pas enregistrées. Le navigateur redemande l'accès au dossier {{folder}}.",
+    "clip_allow": "Autoriser",
+    "clip_error_missing": "Les vidéos ne sont pas enregistrées. Le dossier {{folder}} est introuvable.",
+    "clip_error_disk_full": "La vidéo de la dernière résolution n'a pas été enregistrée : le disque est plein.",
+    "clip_error_write": "La vidéo de la dernière résolution n'a pas pu être enregistrée.",
+    "clip_error_encoder": "Cet ordinateur ne peut pas encoder la vidéo de la caméra.",
+    "clip_error_stopped": "Les vidéos ne sont pas enregistrées. L'enregistrement a échoué plusieurs fois de suite. Recharge la page pour réessayer.",
+    "stop_with_space": "La caméra ne peut plus suivre cette résolution. Arrête-la avec la barre d'espace.",
+    "missing_hand_left": "La caméra ne voit pas ta main gauche",
+    "missing_hand_right": "La caméra ne voit pas ta main droite",
+    "cube_learn": "Montrer ton cube",
+    "cube_learn_about": "La caméra vérifie le mélange avant le départ du temps et, à l'arrêt, si le cube a l'air résolu. Les couleurs de ton cube restent sur cet ordinateur.",
+    "cube_check": "Contrôle du cube",
+    "cube_relearn": "Le montrer à nouveau",
+    "cube_learn_first": "Pose ton cube résolu sur la table, un coin vers la caméra",
+    "cube_learn_second": "Retourne maintenant le cube, toujours un coin vers la caméra",
+    "cube_learn_hint": "Mélange avec le blanc en haut et le vert devant.",
+    "cube_learn_cancel": "Annuler",
+    "cube_learn_light": "Il y a un reflet ou une ombre sur le cube. Tourne-le un peu ou change la lumière.",
+    "cube_learn_restart": "Recommencer",
+    "cube_mismatch": "Le mélange ne correspond pas",
+    "cube_orientation": "Mélange avec le blanc en haut et le vert devant",
+    "cube_start_anyway": "Commencer quand même",
+    "cube_was_mismatch": "Le mélange ne correspondait pas pour cette résolution",
+    "cube_unsolved": "Le cube n'a pas l'air résolu, une couche est peut-être décalée",
+    "cube_colors": "Montre à nouveau ton cube",
+    "cube_failed": "Impossible de charger le contrôle du cube. Recharge la page et réessaie."
   },
   "camera_link": {
     "title": "Caméra Timer",
@@ -7194,7 +7257,9 @@
     "error_permission": "L'accès à la caméra est bloqué. Autorise-le dans les réglages du navigateur et recharge la page.",
     "error_camera": "Impossible d'ouvrir la caméra. Si une autre appli l'utilise, ferme-la et réessaie.",
     "error_encoder": "Ce téléphone ne peut pas encoder la vidéo.",
-    "error_network": "Impossible de se connecter à l'ordi. Le téléphone et l'ordi sont-ils sur le même réseau Wi-Fi ?"
+    "error_network": "Impossible de se connecter à l'ordi. Le téléphone et l'ordi sont-ils sur le même réseau Wi-Fi ?",
+    "local_network": "Ton téléphone peut demander l'autorisation pour les appareils à proximité. Accepte : l'image passe par le Wi-Fi jusqu'à ton ordi.",
+    "error_local_network": "Ton téléphone empêche ce navigateur de se connecter au réseau local. Ouvre Paramètres > Applications > ton navigateur > Autorisations et autorise Appareils à proximité."
   },
   "feature_tips": {
     "year_review_title": "Ton 2026 en bref",

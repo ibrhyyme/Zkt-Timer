@@ -256,9 +256,11 @@ export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlug
 		'/trainer/ollcp',
 		// Square-1 CSP trace: open to visitors, but robots.txt closes /trainer/ for it too.
 		'/trainer/csp-trace',
-		// Judge approval tool, the native app's one-time data bridge, and the link-in-bio
-		// page (noindex on purpose): none of them is a search result.
+		// Judge approval tool, the native app's one-time data bridge, the link-in-bio page
+		// (noindex on purpose) and the page a phone camera opens from a QR: none of them is a
+		// search result.
 		'/judge/approve',
+		'/camera-link',
 		'/native-migrate',
 		'/links',
 		// /battle/online always; /ranks and /battle/offline until Online Battle is public

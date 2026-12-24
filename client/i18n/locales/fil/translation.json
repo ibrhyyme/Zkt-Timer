@@ -2062,6 +2062,8 @@
     "sounds_enabled_desc": "I-off para i-mute ang lahat ng tunog sa app",
     "smart_cube_scramble_sound": "Tunog ng smart cube",
     "smart_cube_scramble_sound_desc": "Magpapatunog ng maikling beep kapag tapos na ang scramble sa smart cube",
+    "camera_timer_sound": "Tunog ng Camera Timer",
+    "camera_timer_sound_desc": "May maikling click kapag nagsimula ang oras at beep kapag pinahinto ito ng camera",
     "warmup_auto_save": "Auto-save sa warm-up",
     "warmup_auto_save_desc": "Sa warm-up mode, kusang mase-save ang mga napili mong solve. Puwede mo itong i-undo hanggang sa susunod mong solve.",
     "warmup_auto_save_off": "Naka-off",
@@ -6722,7 +6724,8 @@
       "qiyitimer": "Timer ng QiYi, konektado via Bluetooth.",
       "qiyiwired": "Wired timer ng QiYi. Kumokonekta via headphone jack tulad ng Stackmat.",
       "magnet": "Magsisimula ang timer pagkaangat ng cube at hihinto pagkababa nito sa mesa, nang hindi hinahawakan ang screen. Kailangan ng magnetic cube at ng iOS o Android app. Pro.",
-      "watch": "Isuot ang iyong Apple Watch at ipatong ang kamay sa mesa. Magsisimula ang oras pag-angat ng kamay at hihinto kapag ibinalik ito; ipapakita ito sa phone tulad ng Stackmat display. Kailangan ng Apple Watch at ng iPhone app. Pro."
+      "watch": "Isuot ang iyong Apple Watch at ipatong ang kamay sa mesa. Magsisimula ang oras pag-angat ng kamay at hihinto kapag ibinalik ito; ipapakita ito sa phone tulad ng Stackmat display. Kailangan ng Apple Watch at ng iPhone app. Pro.",
+      "camera": "Binabantayan ng camera ang mga kamay mo. Magsisimula ang oras kapag inangat mo ang isang kamay mula sa mesa at hihinto kapag ibinalik mo ang dalawa. Kailangan ng computer na may Chrome o Edge at ng camera."
     },
     "sections": {
       "getting-started": {
@@ -6830,6 +6833,31 @@
           "Kung huli o ayaw magsimula ng timer, i-calibrate ulit ang cube: pumunta sa Settings > My Cubes, i-tap ang cube mo, at pindutin ang \"Calibrate again\" sa Magnet calibration card.",
           "Gamit ang Phone upside down sa Quick Settings, pwede mong paikutin ang phone at ilagay ang cube sa pagitan mo at ng phone. Iikot nang 180 degrees ang timer screen at side menus.",
           "Kung walang magnetic cube, pwede mong gamitin ang Drop to Stop gamit ang Touch timer: pagtapos mo, ibaba ang cube o ang mga kamay mo sa lamesa, at mararamdaman ng phone ang impact para i-stop ang timer. I-on ito sa itaas ng Quick Settings at i-set ang sensitivity ayon sa lamesa mo. Kailangan ito ng Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Camera Timer",
+        "body": [
+          "Binabantayan ng Camera Timer ang mga kamay mo. Iangat ang isang kamay mula sa mesa at magsisimula ang oras; ibalik ang dalawa at hihinto ito. Hindi mo kailangan ng timer o mat sa mesa.",
+          "Gumagana ito sa computer, sa Chrome o Edge. Puwede mong gamitin ang camera na nakakabit sa computer o ang phone mo. Sa computer mo pinoproseso ang video at hindi ito ina-upload sa kahit anong server."
+        ],
+        "steps": [
+          "Ipuwesto ang camera sa taas ng balikat, nakatutok sa mesa. Dapat maluwag na kasya sa picture ang dalawang kamay at ang cube, at maliwanag ang mesa.",
+          "Piliin ang Camera Timer sa menu sa itaas, pindutin ang Buksan ang camera sa camera panel at payagan ito sa browser.",
+          "Ilagay ang cube sa harap mo at ilapat ang mga kamay sa mesa, tig-isa sa magkabilang gilid. Handa ka na kapag naging green ang mga numero.",
+          "Iangat ang isang kamay at magsisimula ang oras. Pagkatapos, ibaba ang cube at ilapat ulit ang dalawang kamay sa mesa. Hihinto ang oras kapag napuno ang mga ring sa paligid ng mga kamay mo."
+        ],
+        "notes": [
+          "Hindi nadadagdagan ang oras mo sa paghihintay sa mga ring: hanggang sa sandaling dumikit sa mesa ang mga kamay mo lang ang binibilang.",
+          "Puwede mo ring hampasin ang mesa at bawiin agad ang mga kamay, tulad ng sa StackMat. Dapat nasa mesa ang cube at nakikita ito ng camera.",
+          "Kapag ibinaba mo ang cube sa gitna ng solve at inilapat ang dalawang kamay, hihinto ang oras.",
+          "Para gawing camera ang phone mo, pindutin ang Phone camera sa panel at i-scan ang QR code gamit ang phone. Dapat nasa parehong Wi-Fi ang phone at ang computer; hindi ito kokonekta mula sa ibang network. Ipuwesto nang pahiga ang phone, at iwang naka-open ang page at naka-on ang screen habang nagso-solve ka. Kung humingi ang Android phone ng pahintulot para sa mga kalapit na device, payagan ito.",
+          "Hindi sinisimulan ng spacebar ang Camera Timer, hinihinto lang nito ang tumatakbong solve. Kung hindi nakita ng camera ang mga kamay mo, ito ang gamitin para tapusin ang solve. Kapag naka-on ang mga tunog, may maririnig kang maikling tunog kapag nagsimula ang oras at kapag pinahinto ito ng camera. Kung wala kang narinig, hindi nakita ng camera ang mga kamay mo. Kung nagsimula ang oras nang hindi sinasadya, pindutin ang Escape at hindi mase-save ang solve.",
+          "Kapag naka-on ang inspection, magsisimula ang inspection sa unang pag-angat ng kamay. Pagkatapos, ibaba ang cube at ibalik ang mga kamay sa mesa; magsisimula ang oras kapag nag-angat ka ng kamay. May +2 at DNF pa rin tulad ng dati.",
+          "Sasabihin ng panel kapag madilim ang picture o hindi makita ng camera ang mga kamay mo. Ilawan ang mesa o itutok ang camera sa mga kamay mo. Sa phone camera, puwede ring lumabas ang I-on ang flashlight.",
+          "Puwede mong itago sa computer mo ang video ng bawat solve. Habang bukas ang camera, pindutin ang “I-save ang mga video ng solve” sa panel at pumili ng folder. Walang nire-record hangga't hindi mo ito ino-on, at hindi ina-upload ang mga video kahit saan.",
+          "Sa 3x3, puwede ring tingnan ng camera ang cube mo. Pindutin ang “Ipakita ang cube mo” sa panel at ipakita ang solved na cube. Kung hindi tugma ang scramble, hindi magsisimula ang oras hangga't hindi mo pinipindot ang “Magsimula pa rin”. Kung mukhang hindi solved ang cube, sasabihin ito pagkahinto ng oras. Hindi nito binabago ang oras mo at walang penalty.",
+          "Hindi gumagana ang Camera Timer sa mga room."
         ]
       },
       "mobile": {
@@ -7122,6 +7150,7 @@
     "error_camera": "Huminto ang camera feed. Buksan ulit ang camera.",
     "error_brain": "Hindi masimulan ang hand tracking. I-reload ang page at subukan ulit.",
     "warning_low_fps": "Nagbibigay ang camera ng {{fps}} frames per second at kailangan ng hindi bababa sa {{min}}. Kung phone camera ang gamit, itakda ang resolution sa 1080p o mas mababa, at magdagdag ng ilaw.",
+    "warning_low_fps_phone": "Nagbibigay ang camera ng {{fps}} frames per second at kailangan ng hindi bababa sa {{min}}.",
     "warning_dark": "Madilim ang kuha at mahirap makita ang iyong mga kamay. Magdagdag ng ilaw.",
     "warning_low_res": "Mababa ang resolution ng camera ({{height}}p). Sumubok ng camera na may mas mataas na resolution.",
     "warning_slow": "Hindi makasabay ang computer mo sa hand tracking ({{ms}} ms bawat frame). Subukang isara ang ibang tabs.",
@@ -7130,10 +7159,44 @@
     "phone_scan": "I-scan ang QR code gamit ang camera ng iyong phone. Kailangang nasa parehong Wi-Fi ang phone at ang computer.",
     "phone_connecting": "Kumokonekta sa phone",
     "phone_landscape": "Ihawak nang pahiga (landscape) ang phone",
+    "placement": "Panatilihin ang mga pulso mo sa loob ng frame. Ilayo nang kaunti ang phone o i-tilt ito pababa.",
     "phone_reconnect": "Kumonekta ulit",
-    "error_phone_lost": "Nawala ang koneksyon sa phone. Naka-open pa ba ang page sa phone, at pareho ba silang nasa iisang Wi-Fi?",
+    "error_phone_lost": "Hindi maka-connect sa phone. Naka-open pa ba ang page doon, at pareho ba silang nasa iisang Wi-Fi?",
     "torch_on": "I-on ang flashlight",
-    "torch_off": "I-off ang flashlight"
+    "torch_off": "I-off ang flashlight",
+    "clip_save": "I-save ang mga video ng solve",
+    "clip_save_hint": "Sine-save ang video ng bawat solve sa folder na pipiliin mo sa computer na ito at hindi ito ina-upload kahit saan.",
+    "clip_saving": "Sine-save ang mga video sa {{folder}}",
+    "clip_folder": "Mga video: {{folder}}",
+    "clip_change_folder": "Palitan",
+    "clip_stop": "I-off",
+    "clip_error_permission": "Hindi nase-save ang mga video. Humihingi ulit ng permission ang browser para sa {{folder}}.",
+    "clip_allow": "Payagan",
+    "clip_error_missing": "Hindi nase-save ang mga video. Hindi makita ang folder na {{folder}}.",
+    "clip_error_disk_full": "Hindi na-save ang video ng huling solve dahil puno na ang disk.",
+    "clip_error_write": "Hindi na-save ang video ng huling solve.",
+    "clip_error_encoder": "Hindi kayang i-encode ng computer na ito ang video ng camera.",
+    "clip_error_stopped": "Hindi nase-save ang mga video. Ilang beses na sunod-sunod na pumalya ang pag-record. I-reload ang page para subukan ulit.",
+    "stop_with_space": "Hindi na masundan ng camera ang solve na ito. Ihinto ito gamit ang spacebar.",
+    "missing_hand_left": "Hindi makita ng camera ang kaliwang kamay mo",
+    "missing_hand_right": "Hindi makita ng camera ang kanang kamay mo",
+    "cube_learn": "Ipakita ang cube mo",
+    "cube_learn_about": "Tinitingnan ng camera ang scramble bago magsimula ang oras, at kung mukhang solved ang cube kapag huminto ito. Nananatili sa computer na ito ang mga kulay ng cube mo.",
+    "cube_check": "Cube check",
+    "cube_relearn": "Ipakita ulit",
+    "cube_learn_first": "Ilagay ang solved na cube sa mesa nang nakaharap sa camera ang isang kanto",
+    "cube_learn_second": "Baligtarin na ang cube, nakaharap pa rin sa camera ang isang kanto",
+    "cube_learn_hint": "Mag-scramble nang puti sa itaas at berde sa harap.",
+    "cube_learn_cancel": "Kanselahin",
+    "cube_learn_light": "May silaw o anino sa cube. Iikot ito nang kaunti o baguhin ang ilaw.",
+    "cube_learn_restart": "Magsimula ulit",
+    "cube_mismatch": "Hindi tugma ang scramble",
+    "cube_orientation": "Mag-scramble nang puti sa itaas at berde sa harap",
+    "cube_start_anyway": "Magsimula pa rin",
+    "cube_was_mismatch": "Hindi tugma ang scramble sa solve na ito",
+    "cube_unsolved": "Mukhang hindi solved ang cube, baka may layer na nakapihit",
+    "cube_colors": "Ipakita ulit ang cube mo",
+    "cube_failed": "Hindi ma-load ang cube check. I-reload ang page at subukan ulit."
   },
   "camera_link": {
     "title": "Camera Timer",
@@ -7153,7 +7216,9 @@
     "error_permission": "Naka-block ang camera access. Payagan ito sa browser settings at i-reload ang page.",
     "error_camera": "Hindi mabuksan ang camera. Kung may ibang app na gumagamit nito, isara iyon at subukan ulit.",
     "error_encoder": "Hindi ma-encode ng phone na ito ang video.",
-    "error_network": "Hindi makakonekta sa computer. Naka-connect ba ang phone at computer sa parehong Wi-Fi?"
+    "error_network": "Hindi makakonekta sa computer. Naka-connect ba ang phone at computer sa parehong Wi-Fi?",
+    "local_network": "Baka humingi ng pahintulot ang phone mo para sa mga kalapit na device. Payagan ito, dahil sa Wi-Fi dumadaan ang video papunta sa computer mo.",
+    "error_local_network": "Hindi pinapayagan ng phone mo ang browser na ito na kumonekta sa local network. Buksan ang Mga Setting > Mga App > browser mo > Mga Pahintulot at payagan ang Mga kalapit na device."
   },
   "feature_tips": {
     "year_review_title": "Ang 2026 mo",

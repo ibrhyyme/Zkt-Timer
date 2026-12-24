@@ -9,6 +9,11 @@ jest.mock('../../services/socket_util', () => ({ getUserFromClient: (...a: any[]
 jest.mock('../../services/socket', () => ({
 	getSocketIO: () => ({ to: (room: string) => ({ emit: (event: string, data?: any) => emitted.push({ room, event, data }) }) }),
 }));
+const limited = new Set<string>();
+const asked: string[] = [];
+jest.mock('../../services/rate_limit', () => ({
+	checkRateLimit: async (key: string) => (asked.push(key), { allowed: ![...limited].some((l) => key.includes(l)) }),
+}));
 jest.mock('../../services/redis', () => ({
 	RedisNamespace: { CAMERA_LINK_TOKEN: 'cd:camlink:token', CAMERA_LINK_PEER: 'cd:camlink:peer' },
 	createRedisKey: (ns: string, hash = '') => ({ key: `${ns}#${hash}` }),
@@ -42,7 +47,7 @@ import { listenForCameraLinkEvents, validSignal } from '../events';
 
 function fakeSocket(id: string) {
 	const handlers: Record<string, (...a: any[]) => any> = {};
-	const socket: any = { id, data: {}, on: (ev: string, fn: any) => (handlers[ev] = fn) };
+	const socket: any = { id, data: {}, connected: true, handshake: { headers: {}, address: '203.0.113.1' }, on: (ev: string, fn: any) => (handlers[ev] = fn) };
 	listenForCameraLinkEvents(socket);
 	const call = (ev: string, ...args: any[]) => handlers[ev](...args);
 	const ask = (ev: string, payload?: any) =>
@@ -53,6 +58,8 @@ function fakeSocket(id: string) {
 beforeEach(() => {
 	store.clear();
 	emitted.length = 0;
+	limited.clear();
+	asked.length = 0;
 	getUser.mockReset();
 });
 
@@ -94,6 +101,65 @@ describe('camera link relay', () => {
 		desk.call('disconnect');
 		await new Promise((r) => setTimeout(r, 0));
 		expect(await fakeSocket('p2').ask('camlink:join', { token: second.token })).toEqual({ error: 'expired' });
+	});
+
+	it('lets only the phone paired last answer the desktop', async () => {
+		getUser.mockResolvedValue({ id: 'u2', admin: true });
+		const desk = fakeSocket('desk');
+		const old = fakeSocket('old');
+		await old.ask('camlink:join', { token: (await desk.ask('camlink:create')).token });
+		const phone = fakeSocket('phone');
+		await phone.ask('camlink:join', { token: (await desk.ask('camlink:create')).token });
+		emitted.length = 0;
+		await old.call('camlink:signal', { kind: 'answer', sdp: 'v=0 old' });
+		expect(emitted).toEqual([]);
+		await phone.call('camlink:signal', { kind: 'answer', sdp: 'v=0 new' });
+		expect(emitted).toEqual([{ room: 'desk', event: 'camlink:signal', data: { kind: 'answer', sdp: 'v=0 new' } }]);
+	});
+
+	it('leaves one live token however many a desktop asks for at once', async () => {
+		getUser.mockResolvedValue({ id: 'u2', admin: true });
+		const desk = fakeSocket('desk');
+		await desk.ask('camlink:create');
+		await Promise.all([1, 2, 3, 4].map(() => desk.ask('camlink:create')));
+		expect([...store.keys()].filter((k) => k.startsWith('cd:camlink:token'))).toHaveLength(1);
+	});
+
+	it('makes no token for a socket that left while the user was looked up', async () => {
+		const desk = fakeSocket('desk');
+		getUser.mockImplementation(async () => {
+			desk.socket.connected = false;
+			desk.call('disconnect');
+			return { id: 'u2', admin: true };
+		});
+		await desk.call('camlink:create');
+		expect(store.size).toBe(0);
+	});
+
+	it('answers a phone that asks again with the token it already used', async () => {
+		getUser.mockResolvedValue({ id: 'u2', admin: true });
+		const { token } = await fakeSocket('desk').ask('camlink:create');
+		const phone = fakeSocket('phone');
+		expect(await phone.ask('camlink:join', { token })).toEqual({ ok: true });
+		expect(await phone.ask('camlink:join', { token })).toEqual({ ok: true });
+		expect(emitted.filter((e) => e.event === 'camlink:joined')).toHaveLength(1);
+	});
+
+	it('limits each event per address', async () => {
+		getUser.mockResolvedValue({ id: 'u2', admin: true });
+		const desk = fakeSocket('desk');
+		const phone = fakeSocket('phone');
+		await phone.ask('camlink:join', { token: (await desk.ask('camlink:create')).token });
+		await desk.call('camlink:signal', { kind: 'offer', sdp: 'v=0' });
+		expect(asked).toEqual(['camlink:create:203.0.113.1', 'camlink:join:203.0.113.1', 'camlink:signal:203.0.113.1']);
+		getUser.mockClear();
+		emitted.length = 0;
+		limited.add('camlink');
+		expect(await desk.ask('camlink:create')).toEqual({ error: 'limited' });
+		expect(getUser).not.toHaveBeenCalled();
+		expect(await phone.ask('camlink:join', { token: 'T'.repeat(22) })).toEqual({ error: 'limited' });
+		await desk.call('camlink:signal', { kind: 'offer', sdp: 'v=0' });
+		expect(emitted).toEqual([]);
 	});
 
 	it('refuses malformed tokens and signals', async () => {

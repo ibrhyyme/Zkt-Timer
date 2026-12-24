@@ -20,12 +20,12 @@ export const TIMER_INPUT_TYPE_KEYS = {
 	// protocol on the same audio jack, same stored device id. Desktop web lists them as two
 	// options (S-1); `wired_timer_brand` only says which one the user picked.
 	stackmat: 'timer_settings.input_stackmat',
+	// Desktop browser only; the help page lists it to those who may use it (canUseCameraTimer).
+	camera: 'quick_controls.camera_timer',
 };
 
 /**
  * Every `timer_type` value, in the owner's order (timer_type_catalog.ts decides per device).
- * Except the Kamera Timer ('camera'): it is an admin-only test for now, so the help page does
- * not list it. Add it here, with help.timer_types.camera in five languages, when it opens.
  */
 export const TIMER_INPUT_TYPES = Object.keys(TIMER_INPUT_TYPE_KEYS) as Array<
 	keyof typeof TIMER_INPUT_TYPE_KEYS

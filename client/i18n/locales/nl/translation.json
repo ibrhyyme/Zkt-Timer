@@ -2062,6 +2062,8 @@
     "sounds_enabled_desc": "Schakel uit om elk geluid in de app te dempen",
     "smart_cube_scramble_sound": "Geluid smart cube",
     "smart_cube_scramble_sound_desc": "Speelt een kort toontje af zodra een smart cube scramble klaar is",
+    "camera_timer_sound": "Geluid Cameratimer",
+    "camera_timer_sound_desc": "Klikt kort als de tijd start en piept als de camera hem stopt",
     "warmup_auto_save": "Automatisch opslaan bij opwarmen",
     "warmup_auto_save_desc": "In de opwarmmodus worden gekozen solves automatisch opgeslagen. Je kunt dit ongedaan maken tot je volgende solve.",
     "warmup_auto_save_off": "Uit",
@@ -6722,7 +6724,8 @@
       "qiyitimer": "De QiYi-timer, verbonden via Bluetooth.",
       "qiyiwired": "De QiYi-kabeltimer. Sluit aan via de koptelefoonaansluiting, net als een Stackmat.",
       "magnet": "De timer start zodra je de kubus optilt en stopt wanneer je hem neerlegt, zonder het scherm aan te raken. Vereist een magnetische kubus en de iOS- of Android-app. Pro.",
-      "watch": "Draag je Apple Watch en leg je hand op tafel. De tijd start wanneer je je hand optilt en stopt wanneer je hem teruglegt; je telefoon toont de tijd als een Stackmat. Vereist een Apple Watch en de iPhone-app. Pro."
+      "watch": "Draag je Apple Watch en leg je hand op tafel. De tijd start wanneer je je hand optilt en stopt wanneer je hem teruglegt; je telefoon toont de tijd als een Stackmat. Vereist een Apple Watch en de iPhone-app. Pro.",
+      "camera": "De camera kijkt naar je handen. De tijd start als je een hand van tafel tilt en stopt als je beide handen teruglegt. Je hebt een computer met Chrome of Edge en een camera nodig."
     },
     "sections": {
       "getting-started": {
@@ -6830,6 +6833,31 @@
           "Als de timer te laat of helemaal niet start, kalibreer de kubus dan opnieuw: ga naar Instellingen > Mijn kubussen, tik op je kubus en druk op 'Opnieuw kalibreren' op de Magnet-kalibratiekaart.",
           "Met Telefoon ondersteboven in de Snelle instellingen kun je je telefoon omdraaien en de kubus tussen jou en de telefoon leggen. Het timerschem en de zijmenu's draaien 180 graden mee.",
           "Zonder magnetische kubus kun je Neerleggen om te stoppen gebruiken met de Touch-timer: leg na je solve de kubus of je handen op tafel; de telefoon voelt de trilling en stopt de timer. Zet het bovenaan in Snelle instellingen aan en pas daar de gevoeligheid aan voor jouw tafel. Hiervoor is Pro nodig."
+        ]
+      },
+      "camera-timer": {
+        "title": "Cameratimer",
+        "body": [
+          "De Cameratimer kijkt naar je handen. Til een hand van tafel en de tijd start; leg beide handen terug en de tijd stopt. Je hebt geen timer of mat op tafel nodig.",
+          "Hij werkt op een computer, in Chrome of Edge. Je kunt een camera gebruiken die op de computer is aangesloten, of je telefoon. De video wordt op je computer verwerkt en naar geen enkele server geüpload."
+        ],
+        "steps": [
+          "Zet de camera vast op schouderhoogte, gericht op de tafel. Je handen en de kubus moeten ruim in beeld passen en de tafel moet goed verlicht zijn.",
+          "Kies Cameratimer in het menu bovenaan, klik op Camera openen in het camerapaneel en geef toestemming in de browser.",
+          "Leg de kubus voor je en je handen plat op tafel, aan weerszijden ervan. Zodra de cijfers groen worden, kun je beginnen.",
+          "Til een hand op en de tijd start. Leg na afloop de kubus neer en beide handen weer plat op tafel. De tijd stopt zodra de cirkels om je handen vol zijn."
+        ],
+        "notes": [
+          "Wachten op de cirkels maakt je tijd niet langer: de tijd telt tot het moment waarop je handen de tafel raakten.",
+          "Je kunt ook op tafel slaan en je handen meteen wegtrekken, zoals bij een StackMat. De kubus moet dan op tafel liggen en zichtbaar zijn voor de camera.",
+          "Leg je midden in een solve de kubus neer en beide handen plat op tafel, dan stopt de tijd.",
+          "Wil je je telefoon als camera gebruiken, klik dan op Telefooncamera in het paneel en scan de QR-code met je telefoon. De telefoon en de computer moeten op dezelfde wifi zitten; vanaf een ander netwerk lukt het niet. Zet de telefoon horizontaal vast en houd tijdens het oplossen de pagina open en het scherm aan. Vraagt een Android-telefoon toestemming voor apparaten in de buurt, sta het dan toe.",
+          "De spatiebalk start de Cameratimer niet, maar stopt alleen een lopende solve. Ziet de camera je handen niet, rond de solve dan daarmee af. Met geluiden aan hoor je een kort geluid als de tijd start en als de camera hem stopt. Hoor je niets, dan heeft de camera je handen niet gezien. Start de tijd per ongeluk, druk dan op Escape en de solve wordt niet opgeslagen.",
+          "Met inspectie ingeschakeld start de inspectie als je voor het eerst een hand optilt. Leg daarna de kubus neer en je handen terug op tafel; de tijd start wanneer je een hand optilt. +2 en DNF gelden zoals gewoonlijk.",
+          "Is het beeld te donker of ziet de camera je handen niet, dan staat dat in het paneel. Verlicht de tafel of draai de camera naar je handen. Bij de telefooncamera kan ook de knop Zaklamp aanzetten verschijnen.",
+          "Je kunt van elke solve een video op je computer bewaren. Klik met de camera open in het paneel op ‘Video's van solves opslaan’ en kies een map. Er wordt niets opgenomen tot je het aanzet, en de video's worden nergens geüpload.",
+          "Bij 3x3 kan de camera ook naar je kubus kijken. Klik in het paneel op ‘Je kubus laten zien’ en laat je opgeloste kubus zien. Klopt de scramble niet, dan start de tijd niet, tenzij je op ‘Toch beginnen’ klikt. Ziet de kubus er niet opgelost uit, dan zie je dat na het stoppen. Je tijd verandert niet en je krijgt geen straf.",
+          "De Cameratimer werkt niet in kamers."
         ]
       },
       "mobile": {
@@ -7122,6 +7150,7 @@
     "error_camera": "De camerabeelden zijn gestopt. Open de camera opnieuw.",
     "error_brain": "Handtracking kon niet worden gestart. Vernieuw de pagina en probeer opnieuw.",
     "warning_low_fps": "De camera levert {{fps}} beelden per seconde en heeft er minstens {{min}} nodig. Zet bij een telefooncamera de resolutie op 1080p of lager, en zorg voor meer licht.",
+    "warning_low_fps_phone": "De camera levert {{fps}} beelden per seconde en heeft er minstens {{min}} nodig.",
     "warning_dark": "Het beeld is donker waardoor je handen moeilijk te zien zijn. Zorg voor meer licht.",
     "warning_low_res": "De cameraresolutie is laag ({{height}}p). Gebruik een camera met hogere resolutie.",
     "warning_slow": "Je computer kan de handtracking niet bijbenen ({{ms}} ms per frame). Sluit eventueel andere tabbladen.",
@@ -7130,10 +7159,44 @@
     "phone_scan": "Scan de QR-code met de camera van je telefoon. De telefoon en de computer moeten op hetzelfde wifinetwerk zitten.",
     "phone_connecting": "Verbinden met telefoon...",
     "phone_landscape": "Houd de telefoon horizontaal",
+    "placement": "Houd je polsen binnen het kader. Zet de telefoon iets verder weg of kantel hem omlaag.",
     "phone_reconnect": "Opnieuw verbinden",
-    "error_phone_lost": "Verbinding met de telefoon verbroken. Staat de pagina nog open op de telefoon en zitten beide op dezelfde wifi?",
+    "error_phone_lost": "Geen verbinding met de telefoon. Staat de pagina daar nog open en zitten beide op dezelfde wifi?",
     "torch_on": "Zaklamp aanzetten",
-    "torch_off": "Zaklamp uitzetten"
+    "torch_off": "Zaklamp uitzetten",
+    "clip_save": "Video's van solves opslaan",
+    "clip_save_hint": "De video van elke solve komt in een map die je op deze computer kiest en wordt nergens geüpload.",
+    "clip_saving": "Video's worden opgeslagen in {{folder}}",
+    "clip_folder": "Video's: {{folder}}",
+    "clip_change_folder": "Wijzigen",
+    "clip_stop": "Uitzetten",
+    "clip_error_permission": "Er worden geen video's opgeslagen. De browser heeft opnieuw toestemming nodig voor {{folder}}.",
+    "clip_allow": "Toestaan",
+    "clip_error_missing": "Er worden geen video's opgeslagen. De map {{folder}} is niet gevonden.",
+    "clip_error_disk_full": "De video van je laatste solve is niet opgeslagen omdat de schijf vol is.",
+    "clip_error_write": "De video van je laatste solve kon niet worden opgeslagen.",
+    "clip_error_encoder": "Deze computer kan het camerabeeld niet als video coderen.",
+    "clip_error_stopped": "Er worden geen video's opgeslagen. De opname is meerdere keren achter elkaar mislukt. Laad de pagina opnieuw om het nog eens te proberen.",
+    "stop_with_space": "De camera kan deze solve niet meer volgen. Stop hem met de spatiebalk.",
+    "missing_hand_left": "De camera ziet je linkerhand niet",
+    "missing_hand_right": "De camera ziet je rechterhand niet",
+    "cube_learn": "Je kubus laten zien",
+    "cube_learn_about": "De camera controleert de scramble voordat de tijd start en kijkt bij het stoppen of de kubus er opgelost uitziet. De kleuren van je kubus blijven op deze computer.",
+    "cube_check": "Kubuscontrole",
+    "cube_relearn": "Opnieuw laten zien",
+    "cube_learn_first": "Leg je opgeloste kubus op tafel met een hoek naar de camera",
+    "cube_learn_second": "Draai de kubus nu ondersteboven, weer met een hoek naar de camera",
+    "cube_learn_hint": "Scramble met wit boven en groen voor.",
+    "cube_learn_cancel": "Annuleren",
+    "cube_learn_light": "Er zit een weerspiegeling of schaduw op de kubus. Draai hem een beetje of verander het licht.",
+    "cube_learn_restart": "Opnieuw beginnen",
+    "cube_mismatch": "De scramble klopt niet",
+    "cube_orientation": "Scramble met wit boven en groen voor",
+    "cube_start_anyway": "Toch beginnen",
+    "cube_was_mismatch": "Bij deze solve klopte de scramble niet",
+    "cube_unsolved": "De kubus ziet er niet opgelost uit, misschien is een laag gedraaid",
+    "cube_colors": "Laat je kubus opnieuw zien",
+    "cube_failed": "De kubuscontrole kon niet worden geladen. Vernieuw de pagina en probeer opnieuw."
   },
   "camera_link": {
     "title": "Camera Timer",
@@ -7153,7 +7216,9 @@
     "error_permission": "Toegang tot de camera is geblokkeerd. Geef toestemming in de browserinstellingen en vernieuw de pagina.",
     "error_camera": "De camera kon niet worden geopend. Sluit andere apps die de camera gebruiken en probeer het opnieuw.",
     "error_encoder": "Deze telefoon kan de video niet coderen.",
-    "error_network": "Kon niet verbinden met de computer. Zitten de telefoon en computer op hetzelfde wifi-netwerk?"
+    "error_network": "Kon niet verbinden met de computer. Zitten de telefoon en computer op hetzelfde wifi-netwerk?",
+    "local_network": "Je telefoon kan toestemming vragen voor apparaten in de buurt. Sta het toe, het beeld gaat via wifi naar je computer.",
+    "error_local_network": "Je telefoon laat deze browser geen verbinding maken met het lokale netwerk. Open Instellingen > Apps > je browser > Rechten en sta Apparaten in de buurt toe."
   },
   "feature_tips": {
     "year_review_title": "Jouw 2026 in beeld",

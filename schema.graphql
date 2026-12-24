@@ -1,597 +1,3 @@
-"""
-A date string, such as 2007-12-03, compliant with the `full-date` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
-"""
-scalar Date
-
-"""
-A time string at UTC, such as 10:15:30Z, compliant with the `full-time` format outlined in section 5.6 of the RFC 3339profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
-"""
-scalar Time
-
-"""
-The javascript `Date` as string. Type represents date and time as the ISO Date string.
-"""
-scalar DateTime
-
-"""
-
-    A string representing a duration conforming to the ISO8601 standard,
-    such as: P1W1DT13H23M34S
-    P is the duration designator (for period) placed at the start of the duration representation.
-    Y is the year designator that follows the value for the number of years.
-    M is the month designator that follows the value for the number of months.
-    W is the week designator that follows the value for the number of weeks.
-    D is the day designator that follows the value for the number of days.
-    T is the time designator that precedes the time components of the representation.
-    H is the hour designator that follows the value for the number of hours.
-    M is the minute designator that follows the value for the number of minutes.
-    S is the second designator that follows the value for the number of seconds.
-
-    Note the time designator, T, that precedes the time value.
-
-    Matches moment.js, Luxon and DateFns implementations
-    ,/. is valid for decimal places and +/- is a valid prefix
-  
-"""
-scalar Duration
-
-"""
-A field whose value is a UTC Offset: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-"""
-scalar UtcOffset
-
-"""
-A local date string (i.e., with no associated timezone) in `YYYY-MM-DD` format, e.g. `2020-01-01`.
-"""
-scalar LocalDate
-
-"""
-A local time string (i.e., with no associated timezone) in 24-hr `HH:mm[:ss[.SSS]]` format, e.g. `14:25` or `14:25:06` or `14:25:06.123`.
-"""
-scalar LocalTime
-
-"""
-A local time string (i.e., with no associated timezone) in 24-hr `HH:mm[:ss[.SSS]]` format, e.g. `14:25` or `14:25:06` or `14:25:06.123`.  This scalar is very similar to the `LocalTime`, with the only difference being that `LocalEndTime` also allows `24:00` as a valid value to indicate midnight of the following day.  This is useful when using the scalar to represent the exclusive upper bound of a time block.
-"""
-scalar LocalEndTime
-
-"""
-A field whose value conforms to the standard internet email address format as specified in HTML Spec: https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address.
-"""
-scalar EmailAddress @specifiedBy(url: "https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address")
-
-"""Floats that will have a value less than 0."""
-scalar NegativeFloat
-
-"""Integers that will have a value less than 0."""
-scalar NegativeInt
-
-"""A string that cannot be passed as an empty value"""
-scalar NonEmptyString
-
-"""Floats that will have a value of 0 or more."""
-scalar NonNegativeFloat
-
-"""Integers that will have a value of 0 or more."""
-scalar NonNegativeInt
-
-"""Floats that will have a value of 0 or less."""
-scalar NonPositiveFloat
-
-"""Integers that will have a value of 0 or less."""
-scalar NonPositiveInt
-
-"""Floats that will have a value greater than 0."""
-scalar PositiveFloat
-
-"""Integers that will have a value greater than 0."""
-scalar PositiveInt
-
-"""
-A field whose value conforms to the standard postal code formats for United States, United Kingdom, Germany, Canada, France, Italy, Australia, Netherlands, Spain, Denmark, Sweden, Belgium, India, Austria, Portugal, Switzerland or Luxembourg.
-"""
-scalar PostalCode
-
-"""Floats that will have a value of 0 or more."""
-scalar UnsignedFloat
-
-"""Integers that will have a value of 0 or more."""
-scalar UnsignedInt
-
-"""
-A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt.
-"""
-scalar URL
-
-"""
-A field whose value conforms with the standard mongodb object ID as described here: https://docs.mongodb.com/manual/reference/method/ObjectId/#ObjectId. Example: 5e5677d71bdc2ae76344968c
-"""
-scalar ObjectID
-
-"""
-The `BigInt` scalar type represents non-fractional signed whole numeric values.
-"""
-scalar BigInt
-
-"""
-The `BigInt` scalar type represents non-fractional signed whole numeric values.
-"""
-scalar Long
-
-"""
-The `SafeInt` scalar type represents non-fractional signed whole numeric values that are considered safe as defined by the ECMAScript specification.
-"""
-scalar SafeInt @specifiedBy(url: "https://www.ecma-international.org/ecma-262/#sec-number.issafeinteger")
-
-"""
-A field whose value is a generic Universally Unique Identifier: https://en.wikipedia.org/wiki/Universally_unique_identifier.
-"""
-scalar UUID
-
-"""
-A field whose value is a generic Universally Unique Identifier: https://en.wikipedia.org/wiki/Universally_unique_identifier.
-"""
-scalar GUID
-
-"""
-A field whose value is a hex color code: https://en.wikipedia.org/wiki/Web_colors.
-"""
-scalar HexColorCode @specifiedBy(url: "https://en.wikipedia.org/wiki/Web_colors")
-
-"""
-A field whose value is a CSS HSL color: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#hsl()_and_hsla().
-"""
-scalar HSL @specifiedBy(url: "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#hsl()_and_hsla()")
-
-"""
-A field whose value is a CSS HSLA color: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#hsl()_and_hsla().
-"""
-scalar HSLA
-
-"""
-A field whose value is a IPv4 address: https://en.wikipedia.org/wiki/IPv4.
-"""
-scalar IPv4
-
-"""
-A field whose value is a IPv6 address: https://en.wikipedia.org/wiki/IPv6.
-"""
-scalar IPv6
-
-"""
-A field whose value is a ISBN-10 or ISBN-13 number: https://en.wikipedia.org/wiki/International_Standard_Book_Number.
-"""
-scalar ISBN
-
-"""
-A field whose value is a JSON Web Token (JWT): https://jwt.io/introduction.
-"""
-scalar JWT
-
-"""
-A field whose value is a valid decimal degrees latitude number (53.471): https://en.wikipedia.org/wiki/Latitude
-"""
-scalar Latitude
-
-"""
-A field whose value is a valid decimal degrees longitude number (53.471): https://en.wikipedia.org/wiki/Longitude
-"""
-scalar Longitude
-
-"""
-A field whose value is a IEEE 802 48-bit MAC address: https://en.wikipedia.org/wiki/MAC_address.
-"""
-scalar MAC
-
-"""
-A field whose value is a valid TCP port within the range of 0 to 65535: https://en.wikipedia.org/wiki/Transmission_Control_Protocol#TCP_ports
-"""
-scalar Port
-
-"""
-A field whose value is a CSS RGB color: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#rgb()_and_rgba().
-"""
-scalar RGB
-
-"""
-A field whose value is a CSS RGBA color: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#rgb()_and_rgba().
-"""
-scalar RGBA
-
-"""A currency string, such as $21.25"""
-scalar USCurrency
-
-"""
-A field whose value is a Currency: https://en.wikipedia.org/wiki/ISO_4217.
-"""
-scalar Currency @specifiedBy(url: "https://en.wikipedia.org/wiki/ISO_4217")
-
-"""
-The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
-"""
-scalar JSON @specifiedBy(url: "http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf")
-
-"""
-The `JSONObject` scalar type represents JSON objects as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
-"""
-scalar JSONObject @specifiedBy(url: "http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf")
-
-"""The `Byte` scalar type represents byte value as a Buffer"""
-scalar Byte
-
-"""Represents NULL values"""
-scalar Void
-
-"""The `Upload` scalar type represents a file upload."""
-scalar Upload
-
-type File {
-  filename: String!
-  mimetype: String!
-  encoding: String!
-}
-
-enum SolvesSortBy {
-  CREATED_AT_DESC
-  CREATED_AT_ASC
-  TIME_DESC
-  TIME_ASC
-}
-
-enum SolvesFilter {
-  PLUS_TWO
-  NOT_PLUS_TWO
-  DNF
-  NOT_DNF
-  IMPORTED
-  NOT_IMPORTED
-  SMART
-  NOT_SMART
-}
-
-type Query {
-  solve(id: String): Solve
-  solveList(cubeType: String, filters: [SolvesFilter], sortBy: SolvesSortBy, page: Int, includeAll: Boolean): SolveList
-  solveByShareCode(shareCode: String): Solve
-  me: UserAccount
-  profile(username: String): Profile!
-  smartDevices: [SmartDevice]
-  unreadNotificationCount: Int
-  notifications(page: Int): [Notification]
-  badgeTypes: [BadgeType]
-  userSearch(pageArgs: PaginationArgsInput): PaginatedUserAccounts
-  solves(skip: Int, take: Int): [Solve]
-  recoverMySolves(deviceId: String, skip: Int, take: Int): [Solve]
-  solvesByIds(ids: [String]): [Solve]
-  solveReplayData(shareCode: String, id: String): SolveReplayData
-  mySolveIds: [String]
-  myDeletedRecords(since: Float): DeletedRecords
-  otherDeviceSolves(deviceId: String): OtherDeviceSolves
-  mySolveFingerprints: [String]
-  sessions: [Session]
-  mySessionIds: [String]
-  settings: Setting
-  stats: Stats
-  caseStats(lastN: Int, sessionId: String, subset: String, cubeType: String, type: String): [CaseStat]
-  integration(integrationType: IntegrationType): Integration
-  wcaMe: WcaAccount
-  integrations: [Integration]
-  reports: [ReportSummary]
-  supportTickets(resolved: Boolean): [SupportTicket]
-  mySupportTickets: [SupportTicket]
-  supportTicket(id: String): SupportTicket
-  mediaAssets(limit: Int, page: Int, search: String, kind: MediaAssetKind): MediaAssetPage
-  topSolves(scrambleSubset: String, page: Int, cubeType: String): [TopSolve]
-  topAverages(scrambleSubset: String, page: Int, cubeType: String): [TopAverage]
-  customCubeTypes: [CustomCubeType]
-  notificationPreferences: NotificationPreference
-  adminUserSearch(sort: AdminUserSortInput, filters: AdminUserFiltersInput, pageArgs: PaginationArgsInput): PaginatedUserAccountsForAdmin
-  getUserAccountForAdmin(userId: String): UserAccountForAdmin
-  adminExportUserData(userId: String): String
-  adminDashboardStats: AdminDashboardStats
-  wcaStats: WcaStats
-  methodStepsReindexStatus: MethodStepsBackfillResult
-  statsModule: StatsModule
-  wcaRecords(userId: String): [WcaRecord]
-  publicWcaProfile(userId: String): PublicWcaProfile
-  myWcaRecords: [WcaRecord]
-  getActiveAnnouncements: [Announcement]
-  getUnreadAnnouncementCount: UnreadAnnouncementCount
-  getAllAnnouncements(filter: AnnouncementFilterInput): [Announcement]
-  getMyAnnouncementHistory(offset: Int = 0, limit: Int = 20): [Announcement]
-  algorithmOverrides: [AlgorithmOverride]
-  customTrainers(pageArgs: PaginationArgsInput): [CustomTrainer]
-  customTrainer(id: String): CustomTrainer
-  trainerAlternatives(caseName: String, category: String): [TrainerAlternative]
-  adminTrainerAlternatives(pageSize: Int = 25, page: Int = 0, category: String): PaginatedTrainerAlternatives
-  trainerLibrary(knownVersion: String): TrainerLibrary
-  trainerLibraryAlternatives(category: String): TrainerLibraryAlternatives
-  youtubeSearch(input: YouTubeSearchInput): [YouTubeVideoResult]
-  dailyGoals: [DailyGoalType]
-  dailyGoalReminderStatus: DailyGoalReminderResult
-  myRoomSolveEntries(sinceDays: Int): [RoomSolveEntry]
-  myWarmupSolveEntries(sinceDays: Int): [WarmupSolveEntry]
-  myOllcpStats: [OllcpStatType]
-  myTrainerLearned: [TrainerLearnedType]
-  wcaCompetitions(filter: WcaCompetitionFilterInput): [WcaCompetition]
-  viewerCountry: String
-  wcaSearchCompetitions(query: String): [WcaCompetition]
-  myWcaCompetitions: [WcaCompetition]
-  mySocialIdentities: [SocialIdentityView]
-  wcaResults(wcaId: String): [WcaResult]
-  wcaRecentRecords: [WcaRecentRecord]
-  wcaCompetitionDetail(input: WcaScheduleInput): WcaCompetitionDetail
-  wcaLiveCompetitionOverview(input: WcaLiveOverviewInput): WcaLiveCompetitionOverview
-  wcaLiveRoundResults(input: WcaLiveRoundInput): WcaLiveRoundResults
-  wcaLiveCompetitorResults(input: WcaLiveCompetitorInput): WcaLiveCompetitorResults
-  getPromoCodes: [PromoCode]
-  getPromoCodeRedemptions(promoCodeId: String): [PromoCodeRedemptionInfo]
-  proGiftCompetitions: [ProGiftCompetitionOption]
-  competitionProCampaigns: [CompetitionProCampaignInfo]
-  competitionProGifts(campaignId: String): [CompetitionProGiftInfo]
-  wcaProGiftCampaigns: [WcaProGiftCampaignInfo]
-  wcaProGifts(campaignId: String): [WcaProGiftInfo]
-  wcaProGiftCodes(campaignId: String): [WcaProGiftCode]
-  siteConfig: SiteConfig
-  zktPublicCompetitions(q: String, pageSize: Int, page: Int): ZktPublicCompetitionList
-  zktPublicMyCompetitions: [ZktPublicMyListItem]
-  publicZktProfile(userId: String): PublicZktProfile
-  myZktProfile: PublicZktProfile
-  zktPublicCompetition(id: String): ZktPublicCompetitionDetail
-  zktPublicRoundResults(roundId: String, competitionId: String): ZktPublicRoundResults
-  zktPublicGroupAssignments(groupId: String, competitionId: String): ZktPublicGroupAssignments
-  zktPublicCompetitor(key: String, competitionId: String): ZktPublicCompetitorDetail
-  zktPersonBests(zktId: String): [ZktEventPb!]
-  publicZktResults(userId: String): ZktPersonResults
-  landingStats: LandingStats
-  getIapStatus: IapStatus
-  myCompetitionFollows(competitionId: String): [CompetitionFollow]
-  myRecordWatches: [RecordWatch]
-  adminUserDailyActivity(userId: String): UserDailyActivityResult
-  conversations(requests: Boolean, page: Int): ConversationList
-  messageRecipientSearch(query: String): [PublicUserAccount]
-  inboxSummary: InboxSummary
-  messages(before: DateTime, conversationId: String): MessageList
-  blockedUsers: [BlockedUser]
-  socialPreference: SocialPreference
-  dmPresence(userIds: [String]): [String]
-  messageReports(page: Int, status: ReportStatus): MessageReportList
-  adminWelcomeStats: WelcomeStats
-  adminSolveVideoCounts: SolveVideoCounts
-  smartCubeTelemetryRows(newestFirst: Boolean, eventType: String, username: String, offset: Int, cubeType: String, limit: Int): [SmartCubeTelemetryRow]
-  smartCubeTelemetrySummary(days: Int): [SmartCubeTelemetrySummary]
-  magnetTelemetryRows(newestFirst: Boolean, deviceModel: String, eventType: String, username: String, offset: Int, limit: Int): [MagnetTelemetryRow]
-  magnetTelemetrySamples(id: String): String
-  magnetTelemetrySummary(days: Int): [MagnetTelemetrySummary]
-  adminClientCrashGroups: [ClientCrashGroupRow]
-  adminClientCrashGroup(id: String): ClientCrashGroupDetail
-  adminClientSessionDays(days: Int): [ClientSessionDay]
-  myCubeState: MyCubeState
-  adminCubeCalibrations(deviceModel: String, platform: String, puzzle: String, username: String, offset: Int, limit: Int): [AdminCubeCalibrationRow]
-  adminCubeCalibrationSummary(days: Int): [AdminCubeCalibrationSummary]
-  myAlgSets: MyAlgSets
-  algSet(code: String): AlgSet
-  communityAlgSets(page_size: Int, page: Int, category: String, puzzle: String, sort: String, q: String): CommunityAlgSetPage
-  battleLeaderboard(search: String, page: Int = 0, puzzle: String = "333"): BattleLeaderboardPage
-  myBattleRating(puzzle: String = "333"): MyBattleRating
-  userBattleRating(puzzle: String = "333", userId: String): MyBattleRating
-  battleMatchHistory(page: Int = 0, userId: String): BattleMatchHistoryPage
-  battleChallenge(code: String): BattleChallengeInfo
-  battleHeadToHead(userId: String): BattleHeadToHead
-  battleMatch(id: String): BattleMatchDetail
-  adminFlaggedBattleMatches(page: Int = 0): AdminBattleMatchPage
-  adminGrowthReport(includeMonths: Boolean = true, month: Int, year: Int, metric: String): AdminGrowthReport
-  adminProUsers: [AdminProUserRow]
-  adminRegularSolvers(hidePro: Boolean = true): [AdminRegularSolverRow]
-  adminAnalytics: AdminAnalytics
-  adminActivityReport(date: String, period: String): AdminActivityReport
-  adminTopSolvers(to: String, from: String): AdminTopSolvers
-  adminUserDetail(userId: String): AdminUserDetail
-  adminAuditLog(page: Int = 0, action: String, actorId: String, targetUserId: String): PaginatedAdminAuditEntries
-  zktJudgeMe(jti: String, competitionId: String): JSON
-  zktJudgeBoard(roundId: String, competitionId: String): JSON
-  zktJudgeHelpers(competitionId: String): JSON
-  zktJudgeHelperSearch(query: String, competitionId: String): JSON
-  yearReview(timeZone: String, year: Int): YearReview
-}
-
-type Mutation {
-  deleteSolve(id: String): Solve!
-  updateSolve(id: String, input: SolveInput): Solve!
-  deleteTrainingSolves(id: String): Void
-  deleteSolvesByCubeType(cubeType: String): Void
-  deleteAllTrainingSolves: Void
-  deleteAllSolves: Void
-  recordSolveView(shareCode: String!): Boolean!
-  createUserAccount(first_name: String!, last_name: String!, email: String!, username: String!, password: String!, language: String, turnstile_token: String!, terms_agreed: Boolean!): PublicUserAccount
-  updateUserAccount(first_name: String!, last_name: String!, email: String!, username: String!, language: String): PublicUserAccount
-  updateUserPassword(old_password: String!, new_password: String!): PublicUserAccount
-  setUserPassword(new_password: String!): PublicUserAccount
-  deleteUserAccount: PublicUserAccount
-  logOut: PublicUserAccount
-  authenticateUser(email: String!, password: String!, remember: Boolean): PublicUserAccount!
-  uploadProfileHeader(file: Upload): Image!
-  uploadProfilePicture(file: Upload): Image!
-  updateProfile(input: ProfileInput): Profile!
-  recordProfileView(username: String!): Boolean!
-  addNewSmartDevice(originalName: String, deviceId: String): SmartDevice
-  changeSmartDeviceName(id: String, name: String): SmartDevice
-  deleteSmartDevice(id: String): SmartDevice
-  deleteTimerBackground(target: String): TimerBackground!
-  uploadTimerBackground(file: Upload, target: String): TimerBackground!
-  setTimerBackgroundMobileSame(same: Boolean!): TimerBackground!
-  deleteNotification(id: String): Notification
-  deleteAllNotifications: Int
-  markNotificationAsRead(id: String): Notification
-  createBadgeType(input: BadgeTypeInput): BadgeType
-  editBadgeType(id: String, input: BadgeTypeInput): BadgeType
-  deleteBadgeType(id: String!): BadgeType
-  addBadgeToUser(badgeTypeId: String, userId: String): Badge
-  removeBadgeFromUser(badgeTypeId: String, userId: String): Badge
-  sendForgotPasswordCode(email: String, language: String): Void
-  checkForgotPasswordCode(email: String, code: String): Boolean
-  updateForgotPassword(email: String, code: String, password: String): PublicUserAccount
-  resendEmailVerificationCode(email: String!, language: String): Void
-  verifyEmailCode(email: String!, code: String!, language: String): PublicUserAccount
-  confirmEmailChange(code: String!): PublicUserAccount
-  voteReconstruction(vote: Int, id: String): Boolean
-  moveSolvesToThisDevice(deviceId: String): DeviceMoveResult
-  createSolve(input: SolveInput): Solve
-  deleteAllSolvesInSession(sessionId: String): Void
-  deleteSolves(ids: [String]): Boolean
-  bulkCreateSolves(solves: [SolveInput]): Void
-  createSession(input: SessionInput): Session
-  updateSession(input: SessionInput, id: String): Session
-  reorderSessions(ids: [String]): Void
-  deleteSession(id: String): Session
-  mergeSessions(newSessionId: String, oldSessionId: String): Session
-  splitSession(name: String, buckets: [SessionBucketInput], sessionId: String): Session
-  bulkDeleteSessions(ids: [String]): Void
-  bulkCreateSessions(sessions: [SessionInput]): Void
-  setSetting(input: SettingInput): Setting
-  resetSettings: Setting
-  createIntegration(code: String, integrationType: IntegrationType): Integration
-  updateWcaVisibility(showResults: Boolean, showRank: Boolean, showRecords: Boolean, showMedals: Boolean, showCompetitions: Boolean): Integration
-  updateZktVisibility(showResults: Boolean, showRank: Boolean, showPbs: Boolean, showRecords: Boolean, showMedals: Boolean, showCompetitions: Boolean): Integration
-  deleteIntegration(integrationType: IntegrationType): Integration
-  reportProfile(reason: String, userId: String): Report
-  resolveReports(userId: String): Float
-  createSupportTicket(input: SupportTicketInput): SupportTicket
-  markSupportTicketRead(id: String): SupportTicket
-  addSupportTicketMessage(attachments: [Upload!], body: String, ticketId: String): SupportTicketMessage
-  resolveSupportTicket(id: String): SupportTicket
-  reopenSupportTicket(id: String): SupportTicket
-  deleteMediaAsset(kind: MediaAssetKind, id: String): Boolean
-  publishTopSolve(solveId: String): TopSolve
-  publishTopAverages(solveIds: [String]): TopAverage
-  deleteTopSolve(id: String): TopSolve
-  deleteTopAverage(id: String): TopAverage
-  createCustomCubeType(input: CustomCubeTypeInput): CustomCubeType
-  deleteCustomCubeType(id: String): CustomCubeType
-  updateOfflineHash(hash: String): String
-  unsubEmails(unsubId: String): Boolean
-  updateNotificationPreferences(value: Boolean, key: String): NotificationPreference
-  banUserAccount(input: BanUserInput): BanLog
-  unbanUserAccount(userId: String): UserAccount
-  setVerifiedStatus(verified: Boolean, userId: String): UserAccount
-  setModStatus(isMod: Boolean, userId: String): UserAccount
-  setProStatus(minutes: Float, isPro: Boolean, userId: String): UserAccount
-  setPremiumStatus(minutes: Float, isPremium: Boolean, userId: String): UserAccount
-  adminDeleteUserAccount(userId: String): UserAccount
-  adminSendPushToUser(body: String, title: String, userId: String): AdminSendPushResult
-  backfillWcaIds: BackfillResult
-  backfillZktIds: ZktBackfillResult
-  reindexSmartCubeMethodSteps: MethodStepsBackfillResult
-  bulkArchiveWcaCompetitions(skipExisting: Boolean = true, rateLimitMs: Int = 1500, endDate: String, startDate: String): BulkArchiveResult
-  reindexArchivedCompsToES: ReindexESResult
-  updateStatsModuleBlocks(blocks: [StatsModuleBlockInput]): StatsModule
-  fetchWcaRecords: [WcaRecord]
-  publishWcaRecord(recordId: String): WcaRecord
-  unpublishWcaRecord(recordId: String): WcaRecord
-  createAnnouncement(input: CreateAnnouncementInput): Announcement
-  translateAnnouncementContent(content: String, title: String): TranslateAnnouncementResult
-  updateAnnouncement(input: UpdateAnnouncementInput, id: String): Announcement
-  markAnnouncementAsViewed(announcementId: String): Boolean
-  deleteAnnouncement(id: String): Boolean
-  updateAlgorithmOverride(algoKey: String, input: AlgorithmOverrideInput): AlgorithmOverride
-  deleteAlgorithmOverride(algoKey: String): AlgorithmOverride
-  createCustomTrainer(input: CustomTrainerCreateInput): CustomTrainer
-  updateCustomTrainer(input: CustomTrainerCreateInput, id: String): CustomTrainer
-  deleteCustomTrainer(id: String): CustomTrainer
-  adminDeleteTrainerAlternative(id: String): TrainerAlternative
-  sendBulkEmail(input: SendBulkEmailInput): BulkEmailResult
-  registerPushToken(input: RegisterPushTokenInput): PushTokenResult
-  unregisterPushToken(token: String): PushTokenResult
-  addWarmupSolves(solves: [WarmupSolveInput]): Boolean
-  removeWarmupSolves(ids: [String]): Boolean
-  setDailyGoal(input: SetDailyGoalInput): DailyGoalType
-  setDailyGoalReminder(enabled: Boolean): DailyGoalReminderResult
-  setDailyGoalCountRoomSolves(enabled: Boolean): DailyGoalReminderResult
-  setDailyGoalCountWarmupSolves(enabled: Boolean): DailyGoalReminderResult
-  removeDailyGoal(scrambleSubset: String, cubeType: String): Boolean
-  recordOllcpAttempt(correct: Boolean, algId: String): OllcpStatType
-  mergeOllcpStats(entries: [OllcpStatInput]): Boolean
-  saveTrainerLearned(entries: [TrainerLearnedInput]): Boolean
-  authenticateWithWca(code: String): WcaOAuthResult
-  completeWcaSignup(pendingToken: String, acceptedTerms: Boolean!, username: String): PublicUserAccount
-  authenticateWithZkt(code: String): ZktOAuthResult
-  completeZktSignup(pendingToken: String, acceptedTerms: Boolean!, username: String): PublicUserAccount
-  socialSignIn(lastName: String, firstName: String, authorizationCode: String, nonce: String, idToken: String, provider: String): SocialSignInResult
-  completeSocialSignup(pendingToken: String, acceptedTerms: Boolean!, username: String): PublicUserAccount
-  linkSocialAccount(lastName: String, firstName: String, authorizationCode: String, nonce: String, idToken: String, provider: String): SocialSignInResult
-  unlinkSocialAccount(provider: String): Boolean
-  createPromoCode(input: CreatePromoCodeInput): PromoCode
-  redeemPromoCode(code: String): RedeemPromoCodeResult
-  togglePromoCodeActive(isActive: Boolean, id: String): PromoCode
-  deletePromoCode(id: String): Boolean
-  createCompetitionProCampaign(input: CompetitionProCampaignInput): Boolean
-  updateCompetitionProCampaign(returningDays: Int, newcomerDays: Int, id: String): Boolean
-  deleteCompetitionProCampaign(id: String): Boolean
-  createWcaProGift(input: WcaProGiftInput): Boolean
-  addWcaProGiftCodes(days: Int, count: Int, audience: String, campaignId: String): Boolean
-  setWcaProGiftOpen(open: Boolean, campaignId: String): Boolean
-  deleteWcaProGift(campaignId: String): Boolean
-  updateSiteConfig(input: UpdateSiteConfigInput): SiteConfig
-  linkRevenueCatUser: Boolean
-  followCompetitor(input: FollowCompetitorInput): CompetitionFollow
-  unfollowCompetitor(id: String): Boolean
-  saveRecordWatch(input: SaveRecordWatchInput): RecordWatch
-  setRecordWatchEnabled(enabled: Boolean, id: String): RecordWatch
-  sendTestRecordNotification(source: String, locale: String): Boolean
-  deleteRecordWatch(id: String): Boolean
-  recordActivityHeartbeat(sessionStart: Boolean, platform: String, path: String): ActivityHeartbeatResult
-  sendMessage(gifId: String, gifProvider: String, replyToId: String, solveId: String, conversationId: String, recipientId: String, body: String): Message
-  adminSendProGiftOffer(userId: String): Message
-  markConversationRead(conversationId: String): Boolean
-  setTyping(typing: Boolean, conversationId: String): Boolean
-  acceptConversationRequest(conversationId: String): Boolean
-  setConversationMuted(muted: Boolean, conversationId: String): Boolean
-  setMessageReaction(emoji: String, messageId: String): Boolean
-  archiveConversation(conversationId: String): Boolean
-  editMessage(body: String, messageId: String): Message
-  unsendMessage(messageId: String): Boolean
-  clearConversation(conversationId: String): Boolean
-  reportConversation(reason: String, conversationId: String): Boolean
-  blockUser(userId: String): Boolean
-  unblockUser(userId: String): Boolean
-  updateSocialPreference(input: UpdateSocialPreferenceInput): SocialPreference
-  resolveMessageReport(note: String, action: ReportStatus, reportId: String): Boolean
-  answerWelcomeSurvey(source: String, messageId: String): Message
-  countSolveVideo(action: String): Boolean
-  recordSmartCubeTelemetry(events: [SmartCubeTelemetryInput]): SmartCubeTelemetryResult
-  recordMagnetTelemetry(events: [MagnetTelemetryInput]): MagnetTelemetryResult
-  adminDeleteClientCrashGroup(id: String): Boolean
-  createCube(input: CubeInput): Cube
-  updateCube(input: CubeUpdateInput, id: String): Cube
-  setCubeArchived(archived: Boolean, id: String): Cube
-  deleteCube(id: String): Boolean
-  setMainCube(cube_id: String, set_at: DateTime, puzzle: String): CubeMain
-  ensureSmartCube(ble_name: String, ble_device_id: String): Cube
-  saveCubeCalibration(input: CubeCalibrationInput): CubeCalibration
-  deleteCubeCalibration(id: String): Boolean
-  createAlgSet(input: AlgSetCreateInput): AlgSet
-  updateAlgSet(input: AlgSetUpdateInput, id: String): AlgSet
-  deleteAlgSet(id: String): Boolean
-  resetAlgSetCode(id: String): AlgSet
-  addAlgSetItems(items: [AlgSetItemInput], set_id: String): AlgSet
-  updateAlgSetItem(algorithm: String, item_id: String): AlgSetItem
-  removeAlgSetItems(item_ids: [String], set_id: String): AlgSet
-  reorderAlgSetItems(item_ids: [String], set_id: String): AlgSet
-  saveAlgSet(set_id: String): Boolean
-  unsaveAlgSet(set_id: String): Boolean
-  reportAlgSet(note: String, reason: String, set_id: String): Boolean
-  adminSetAlgSetHidden(reason: String, hidden: Boolean, set_id: String): AlgSet
-  adminVoidBattleMatch(id: String): VoidBattleMatchResult
-  zktJudgeRequest(input: ZktJudgeRequestInput): JSON
-  zktJudgeSelfGrant(input: ZktJudgeRequestInput): JSON
-  zktJudgeApprovalPreview(token: String): JSON
-  zktJudgeDecide(reason: String, decision: String, token: String): JSON
-  zktJudgeSubmitEntries(items: [ZktJudgeEntryInput]): JSON
-  zktJudgeEndGrant(all: Boolean, cardId: String, grantId: String, competitionId: String): JSON
-  zktJudgeHelperAdd(userId: String, competitionId: String): JSON
-  zktJudgeHelperRemove(userId: String, memberId: String, competitionId: String): JSON
-}
-
 type SmartDevice {
   id: String
   name: String
@@ -602,6 +8,11 @@ type SmartDevice {
   solves: [Solve]
   user: PublicUserAccount
 }
+
+"""
+The javascript `Date` as string. Type represents date and time as the ISO Date string.
+"""
+scalar DateTime
 
 type Solve {
   id: String
@@ -641,6 +52,11 @@ type Solve {
   step_summary: String
   cube: SolveCube
 }
+
+"""
+The `BigInt` scalar type represents non-fractional signed whole numeric values.
+"""
+scalar BigInt
 
 type SolveMethodStep {
   id: String
@@ -3890,6 +3306,152 @@ input ZktJudgeEntryInput {
   deviceSeq: Int
 }
 
+type Query {
+  userSearch(pageArgs: PaginationArgsInput): PaginatedUserAccounts
+  solves(skip: Int, take: Int): [Solve]
+  recoverMySolves(deviceId: String, skip: Int, take: Int): [Solve]
+  solvesByIds(ids: [String]): [Solve]
+  solveReplayData(shareCode: String, id: String): SolveReplayData
+  mySolveIds: [String]
+  myDeletedRecords(since: Float): DeletedRecords
+  otherDeviceSolves(deviceId: String): OtherDeviceSolves
+  mySolveFingerprints: [String]
+  sessions: [Session]
+  mySessionIds: [String]
+  settings: Setting
+  stats: Stats
+  caseStats(lastN: Int, sessionId: String, subset: String, cubeType: String, type: String): [CaseStat]
+  integration(integrationType: IntegrationType): Integration
+  wcaMe: WcaAccount
+  integrations: [Integration]
+  reports: [ReportSummary]
+  supportTickets(resolved: Boolean): [SupportTicket]
+  mySupportTickets: [SupportTicket]
+  supportTicket(id: String): SupportTicket
+  mediaAssets(limit: Int, page: Int, search: String, kind: MediaAssetKind): MediaAssetPage
+  topSolves(scrambleSubset: String, page: Int, cubeType: String): [TopSolve]
+  topAverages(scrambleSubset: String, page: Int, cubeType: String): [TopAverage]
+  customCubeTypes: [CustomCubeType]
+  notificationPreferences: NotificationPreference
+  adminUserSearch(sort: AdminUserSortInput, filters: AdminUserFiltersInput, pageArgs: PaginationArgsInput): PaginatedUserAccountsForAdmin
+  getUserAccountForAdmin(userId: String): UserAccountForAdmin
+  adminExportUserData(userId: String): String
+  adminDashboardStats: AdminDashboardStats
+  wcaStats: WcaStats
+  methodStepsReindexStatus: MethodStepsBackfillResult
+  statsModule: StatsModule
+  wcaRecords(userId: String): [WcaRecord]
+  publicWcaProfile(userId: String): PublicWcaProfile
+  myWcaRecords: [WcaRecord]
+  getActiveAnnouncements: [Announcement]
+  getUnreadAnnouncementCount: UnreadAnnouncementCount
+  getAllAnnouncements(filter: AnnouncementFilterInput): [Announcement]
+  getMyAnnouncementHistory(offset: Int = 0, limit: Int = 20): [Announcement]
+  algorithmOverrides: [AlgorithmOverride]
+  customTrainers(pageArgs: PaginationArgsInput): [CustomTrainer]
+  customTrainer(id: String): CustomTrainer
+  trainerAlternatives(caseName: String, category: String): [TrainerAlternative]
+  adminTrainerAlternatives(pageSize: Int = 25, page: Int = 0, category: String): PaginatedTrainerAlternatives
+  trainerLibrary(knownVersion: String): TrainerLibrary
+  trainerLibraryAlternatives(category: String): TrainerLibraryAlternatives
+  youtubeSearch(input: YouTubeSearchInput): [YouTubeVideoResult]
+  dailyGoals: [DailyGoalType]
+  dailyGoalReminderStatus: DailyGoalReminderResult
+  myRoomSolveEntries(sinceDays: Int): [RoomSolveEntry]
+  myWarmupSolveEntries(sinceDays: Int): [WarmupSolveEntry]
+  myOllcpStats: [OllcpStatType]
+  myTrainerLearned: [TrainerLearnedType]
+  wcaCompetitions(filter: WcaCompetitionFilterInput): [WcaCompetition]
+  viewerCountry: String
+  wcaSearchCompetitions(query: String): [WcaCompetition]
+  myWcaCompetitions: [WcaCompetition]
+  mySocialIdentities: [SocialIdentityView]
+  wcaResults(wcaId: String): [WcaResult]
+  wcaRecentRecords: [WcaRecentRecord]
+  wcaCompetitionDetail(input: WcaScheduleInput): WcaCompetitionDetail
+  wcaLiveCompetitionOverview(input: WcaLiveOverviewInput): WcaLiveCompetitionOverview
+  wcaLiveRoundResults(input: WcaLiveRoundInput): WcaLiveRoundResults
+  wcaLiveCompetitorResults(input: WcaLiveCompetitorInput): WcaLiveCompetitorResults
+  getPromoCodes: [PromoCode]
+  getPromoCodeRedemptions(promoCodeId: String): [PromoCodeRedemptionInfo]
+  proGiftCompetitions: [ProGiftCompetitionOption]
+  competitionProCampaigns: [CompetitionProCampaignInfo]
+  competitionProGifts(campaignId: String): [CompetitionProGiftInfo]
+  wcaProGiftCampaigns: [WcaProGiftCampaignInfo]
+  wcaProGifts(campaignId: String): [WcaProGiftInfo]
+  wcaProGiftCodes(campaignId: String): [WcaProGiftCode]
+  siteConfig: SiteConfig
+  zktPublicCompetitions(q: String, pageSize: Int, page: Int): ZktPublicCompetitionList
+  zktPublicMyCompetitions: [ZktPublicMyListItem]
+  publicZktProfile(userId: String): PublicZktProfile
+  myZktProfile: PublicZktProfile
+  zktPublicCompetition(id: String): ZktPublicCompetitionDetail
+  zktPublicRoundResults(roundId: String, competitionId: String): ZktPublicRoundResults
+  zktPublicGroupAssignments(groupId: String, competitionId: String): ZktPublicGroupAssignments
+  zktPublicCompetitor(key: String, competitionId: String): ZktPublicCompetitorDetail
+  zktPersonBests(zktId: String): [ZktEventPb!]
+  publicZktResults(userId: String): ZktPersonResults
+  landingStats: LandingStats
+  getIapStatus: IapStatus
+  myCompetitionFollows(competitionId: String): [CompetitionFollow]
+  myRecordWatches: [RecordWatch]
+  adminUserDailyActivity(userId: String): UserDailyActivityResult
+  conversations(requests: Boolean, page: Int): ConversationList
+  messageRecipientSearch(query: String): [PublicUserAccount]
+  inboxSummary: InboxSummary
+  messages(before: DateTime, conversationId: String): MessageList
+  blockedUsers: [BlockedUser]
+  socialPreference: SocialPreference
+  dmPresence(userIds: [String]): [String]
+  messageReports(page: Int, status: ReportStatus): MessageReportList
+  adminWelcomeStats: WelcomeStats
+  adminSolveVideoCounts: SolveVideoCounts
+  smartCubeTelemetryRows(newestFirst: Boolean, eventType: String, username: String, offset: Int, cubeType: String, limit: Int): [SmartCubeTelemetryRow]
+  smartCubeTelemetrySummary(days: Int): [SmartCubeTelemetrySummary]
+  magnetTelemetryRows(newestFirst: Boolean, deviceModel: String, eventType: String, username: String, offset: Int, limit: Int): [MagnetTelemetryRow]
+  magnetTelemetrySamples(id: String): String
+  magnetTelemetrySummary(days: Int): [MagnetTelemetrySummary]
+  adminClientCrashGroups: [ClientCrashGroupRow]
+  adminClientCrashGroup(id: String): ClientCrashGroupDetail
+  adminClientSessionDays(days: Int): [ClientSessionDay]
+  myCubeState: MyCubeState
+  adminCubeCalibrations(deviceModel: String, platform: String, puzzle: String, username: String, offset: Int, limit: Int): [AdminCubeCalibrationRow]
+  adminCubeCalibrationSummary(days: Int): [AdminCubeCalibrationSummary]
+  myAlgSets: MyAlgSets
+  algSet(code: String): AlgSet
+  communityAlgSets(page_size: Int, page: Int, category: String, puzzle: String, sort: String, q: String): CommunityAlgSetPage
+  battleLeaderboard(search: String, page: Int = 0, puzzle: String = "333"): BattleLeaderboardPage
+  myBattleRating(puzzle: String = "333"): MyBattleRating
+  userBattleRating(puzzle: String = "333", userId: String): MyBattleRating
+  battleMatchHistory(page: Int = 0, userId: String): BattleMatchHistoryPage
+  battleChallenge(code: String): BattleChallengeInfo
+  battleHeadToHead(userId: String): BattleHeadToHead
+  battleMatch(id: String): BattleMatchDetail
+  adminFlaggedBattleMatches(page: Int = 0): AdminBattleMatchPage
+  adminGrowthReport(includeMonths: Boolean = true, month: Int, year: Int, metric: String): AdminGrowthReport
+  adminProUsers: [AdminProUserRow]
+  adminRegularSolvers(hidePro: Boolean = true): [AdminRegularSolverRow]
+  adminAnalytics: AdminAnalytics
+  adminActivityReport(date: String, period: String): AdminActivityReport
+  adminTopSolvers(to: String, from: String): AdminTopSolvers
+  adminUserDetail(userId: String): AdminUserDetail
+  adminAuditLog(page: Int = 0, action: String, actorId: String, targetUserId: String): PaginatedAdminAuditEntries
+  zktJudgeMe(jti: String, competitionId: String): JSON
+  zktJudgeBoard(roundId: String, competitionId: String): JSON
+  zktJudgeHelpers(competitionId: String): JSON
+  zktJudgeHelperSearch(query: String, competitionId: String): JSON
+  yearReview(timeZone: String, year: Int): YearReview
+  solve(id: String): Solve
+  solveList(cubeType: String, filters: [SolvesFilter], sortBy: SolvesSortBy, page: Int, includeAll: Boolean): SolveList
+  solveByShareCode(shareCode: String): Solve
+  me: UserAccount
+  profile(username: String): Profile!
+  smartDevices: [SmartDevice]
+  unreadNotificationCount: Int
+  notifications(page: Int): [Notification]
+  badgeTypes: [BadgeType]
+}
+
 input PaginationArgsInput {
   page: Int = 0
   pageSize: Int = 25
@@ -3989,6 +3551,11 @@ type AdminAuditEntry {
   details: String
   created_at: DateTime
 }
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON @specifiedBy(url: "http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf")
 
 type YearReview {
   year: Int
@@ -4117,6 +3684,209 @@ type YearBattleStats {
   rating_points: [Int]
 }
 
+type Mutation {
+  voteReconstruction(vote: Int, id: String): Boolean
+  moveSolvesToThisDevice(deviceId: String): DeviceMoveResult
+  createSolve(input: SolveInput): Solve
+  deleteAllSolvesInSession(sessionId: String): Void
+  deleteSolves(ids: [String]): Boolean
+  bulkCreateSolves(solves: [SolveInput]): Void
+  createSession(input: SessionInput): Session
+  updateSession(input: SessionInput, id: String): Session
+  reorderSessions(ids: [String]): Void
+  deleteSession(id: String): Session
+  mergeSessions(newSessionId: String, oldSessionId: String): Session
+  splitSession(name: String, buckets: [SessionBucketInput], sessionId: String): Session
+  bulkDeleteSessions(ids: [String]): Void
+  bulkCreateSessions(sessions: [SessionInput]): Void
+  setSetting(input: SettingInput): Setting
+  resetSettings: Setting
+  createIntegration(code: String, integrationType: IntegrationType): Integration
+  updateWcaVisibility(showResults: Boolean, showRank: Boolean, showRecords: Boolean, showMedals: Boolean, showCompetitions: Boolean): Integration
+  updateZktVisibility(showResults: Boolean, showRank: Boolean, showPbs: Boolean, showRecords: Boolean, showMedals: Boolean, showCompetitions: Boolean): Integration
+  deleteIntegration(integrationType: IntegrationType): Integration
+  reportProfile(reason: String, userId: String): Report
+  resolveReports(userId: String): Float
+  createSupportTicket(input: SupportTicketInput): SupportTicket
+  markSupportTicketRead(id: String): SupportTicket
+  addSupportTicketMessage(attachments: [Upload!], body: String, ticketId: String): SupportTicketMessage
+  resolveSupportTicket(id: String): SupportTicket
+  reopenSupportTicket(id: String): SupportTicket
+  deleteMediaAsset(kind: MediaAssetKind, id: String): Boolean
+  publishTopSolve(solveId: String): TopSolve
+  publishTopAverages(solveIds: [String]): TopAverage
+  deleteTopSolve(id: String): TopSolve
+  deleteTopAverage(id: String): TopAverage
+  createCustomCubeType(input: CustomCubeTypeInput): CustomCubeType
+  deleteCustomCubeType(id: String): CustomCubeType
+  updateOfflineHash(hash: String): String
+  unsubEmails(unsubId: String): Boolean
+  updateNotificationPreferences(value: Boolean, key: String): NotificationPreference
+  banUserAccount(input: BanUserInput): BanLog
+  unbanUserAccount(userId: String): UserAccount
+  setVerifiedStatus(verified: Boolean, userId: String): UserAccount
+  setModStatus(isMod: Boolean, userId: String): UserAccount
+  setProStatus(minutes: Float, isPro: Boolean, userId: String): UserAccount
+  setPremiumStatus(minutes: Float, isPremium: Boolean, userId: String): UserAccount
+  adminDeleteUserAccount(userId: String): UserAccount
+  adminSendPushToUser(body: String, title: String, userId: String): AdminSendPushResult
+  backfillWcaIds: BackfillResult
+  backfillZktIds: ZktBackfillResult
+  reindexSmartCubeMethodSteps: MethodStepsBackfillResult
+  bulkArchiveWcaCompetitions(skipExisting: Boolean = true, rateLimitMs: Int = 1500, endDate: String, startDate: String): BulkArchiveResult
+  reindexArchivedCompsToES: ReindexESResult
+  updateStatsModuleBlocks(blocks: [StatsModuleBlockInput]): StatsModule
+  fetchWcaRecords: [WcaRecord]
+  publishWcaRecord(recordId: String): WcaRecord
+  unpublishWcaRecord(recordId: String): WcaRecord
+  createAnnouncement(input: CreateAnnouncementInput): Announcement
+  translateAnnouncementContent(content: String, title: String): TranslateAnnouncementResult
+  updateAnnouncement(input: UpdateAnnouncementInput, id: String): Announcement
+  markAnnouncementAsViewed(announcementId: String): Boolean
+  deleteAnnouncement(id: String): Boolean
+  updateAlgorithmOverride(algoKey: String, input: AlgorithmOverrideInput): AlgorithmOverride
+  deleteAlgorithmOverride(algoKey: String): AlgorithmOverride
+  createCustomTrainer(input: CustomTrainerCreateInput): CustomTrainer
+  updateCustomTrainer(input: CustomTrainerCreateInput, id: String): CustomTrainer
+  deleteCustomTrainer(id: String): CustomTrainer
+  adminDeleteTrainerAlternative(id: String): TrainerAlternative
+  sendBulkEmail(input: SendBulkEmailInput): BulkEmailResult
+  registerPushToken(input: RegisterPushTokenInput): PushTokenResult
+  unregisterPushToken(token: String): PushTokenResult
+  addWarmupSolves(solves: [WarmupSolveInput]): Boolean
+  removeWarmupSolves(ids: [String]): Boolean
+  setDailyGoal(input: SetDailyGoalInput): DailyGoalType
+  setDailyGoalReminder(enabled: Boolean): DailyGoalReminderResult
+  setDailyGoalCountRoomSolves(enabled: Boolean): DailyGoalReminderResult
+  setDailyGoalCountWarmupSolves(enabled: Boolean): DailyGoalReminderResult
+  removeDailyGoal(scrambleSubset: String, cubeType: String): Boolean
+  recordOllcpAttempt(correct: Boolean, algId: String): OllcpStatType
+  mergeOllcpStats(entries: [OllcpStatInput]): Boolean
+  saveTrainerLearned(entries: [TrainerLearnedInput]): Boolean
+  authenticateWithWca(code: String): WcaOAuthResult
+  completeWcaSignup(pendingToken: String, acceptedTerms: Boolean!, username: String): PublicUserAccount
+  authenticateWithZkt(code: String): ZktOAuthResult
+  completeZktSignup(pendingToken: String, acceptedTerms: Boolean!, username: String): PublicUserAccount
+  socialSignIn(lastName: String, firstName: String, authorizationCode: String, nonce: String, idToken: String, provider: String): SocialSignInResult
+  completeSocialSignup(pendingToken: String, acceptedTerms: Boolean!, username: String): PublicUserAccount
+  linkSocialAccount(lastName: String, firstName: String, authorizationCode: String, nonce: String, idToken: String, provider: String): SocialSignInResult
+  unlinkSocialAccount(provider: String): Boolean
+  createPromoCode(input: CreatePromoCodeInput): PromoCode
+  redeemPromoCode(code: String): RedeemPromoCodeResult
+  togglePromoCodeActive(isActive: Boolean, id: String): PromoCode
+  deletePromoCode(id: String): Boolean
+  createCompetitionProCampaign(input: CompetitionProCampaignInput): Boolean
+  updateCompetitionProCampaign(returningDays: Int, newcomerDays: Int, id: String): Boolean
+  deleteCompetitionProCampaign(id: String): Boolean
+  createWcaProGift(input: WcaProGiftInput): Boolean
+  addWcaProGiftCodes(days: Int, count: Int, audience: String, campaignId: String): Boolean
+  setWcaProGiftOpen(open: Boolean, campaignId: String): Boolean
+  deleteWcaProGift(campaignId: String): Boolean
+  updateSiteConfig(input: UpdateSiteConfigInput): SiteConfig
+  linkRevenueCatUser: Boolean
+  followCompetitor(input: FollowCompetitorInput): CompetitionFollow
+  unfollowCompetitor(id: String): Boolean
+  saveRecordWatch(input: SaveRecordWatchInput): RecordWatch
+  setRecordWatchEnabled(enabled: Boolean, id: String): RecordWatch
+  sendTestRecordNotification(source: String, locale: String): Boolean
+  deleteRecordWatch(id: String): Boolean
+  recordActivityHeartbeat(sessionStart: Boolean, platform: String, path: String): ActivityHeartbeatResult
+  sendMessage(gifId: String, gifProvider: String, replyToId: String, solveId: String, conversationId: String, recipientId: String, body: String): Message
+  adminSendProGiftOffer(userId: String): Message
+  markConversationRead(conversationId: String): Boolean
+  setTyping(typing: Boolean, conversationId: String): Boolean
+  acceptConversationRequest(conversationId: String): Boolean
+  setConversationMuted(muted: Boolean, conversationId: String): Boolean
+  setMessageReaction(emoji: String, messageId: String): Boolean
+  archiveConversation(conversationId: String): Boolean
+  editMessage(body: String, messageId: String): Message
+  unsendMessage(messageId: String): Boolean
+  clearConversation(conversationId: String): Boolean
+  reportConversation(reason: String, conversationId: String): Boolean
+  blockUser(userId: String): Boolean
+  unblockUser(userId: String): Boolean
+  updateSocialPreference(input: UpdateSocialPreferenceInput): SocialPreference
+  resolveMessageReport(note: String, action: ReportStatus, reportId: String): Boolean
+  answerWelcomeSurvey(source: String, messageId: String): Message
+  countSolveVideo(action: String): Boolean
+  recordSmartCubeTelemetry(events: [SmartCubeTelemetryInput]): SmartCubeTelemetryResult
+  recordMagnetTelemetry(events: [MagnetTelemetryInput]): MagnetTelemetryResult
+  adminDeleteClientCrashGroup(id: String): Boolean
+  createCube(input: CubeInput): Cube
+  updateCube(input: CubeUpdateInput, id: String): Cube
+  setCubeArchived(archived: Boolean, id: String): Cube
+  deleteCube(id: String): Boolean
+  setMainCube(cube_id: String, set_at: DateTime, puzzle: String): CubeMain
+  ensureSmartCube(ble_name: String, ble_device_id: String): Cube
+  saveCubeCalibration(input: CubeCalibrationInput): CubeCalibration
+  deleteCubeCalibration(id: String): Boolean
+  createAlgSet(input: AlgSetCreateInput): AlgSet
+  updateAlgSet(input: AlgSetUpdateInput, id: String): AlgSet
+  deleteAlgSet(id: String): Boolean
+  resetAlgSetCode(id: String): AlgSet
+  addAlgSetItems(items: [AlgSetItemInput], set_id: String): AlgSet
+  updateAlgSetItem(algorithm: String, item_id: String): AlgSetItem
+  removeAlgSetItems(item_ids: [String], set_id: String): AlgSet
+  reorderAlgSetItems(item_ids: [String], set_id: String): AlgSet
+  saveAlgSet(set_id: String): Boolean
+  unsaveAlgSet(set_id: String): Boolean
+  reportAlgSet(note: String, reason: String, set_id: String): Boolean
+  adminSetAlgSetHidden(reason: String, hidden: Boolean, set_id: String): AlgSet
+  adminVoidBattleMatch(id: String): VoidBattleMatchResult
+  zktJudgeRequest(input: ZktJudgeRequestInput): JSON
+  zktJudgeSelfGrant(input: ZktJudgeRequestInput): JSON
+  zktJudgeApprovalPreview(token: String): JSON
+  zktJudgeDecide(reason: String, decision: String, token: String): JSON
+  zktJudgeSubmitEntries(items: [ZktJudgeEntryInput]): JSON
+  zktJudgeEndGrant(all: Boolean, cardId: String, grantId: String, competitionId: String): JSON
+  zktJudgeHelperAdd(userId: String, competitionId: String): JSON
+  zktJudgeHelperRemove(userId: String, memberId: String, competitionId: String): JSON
+  deleteSolve(id: String): Solve!
+  updateSolve(id: String, input: SolveInput): Solve!
+  deleteTrainingSolves(id: String): Void
+  deleteSolvesByCubeType(cubeType: String): Void
+  deleteAllTrainingSolves: Void
+  deleteAllSolves: Void
+  recordSolveView(shareCode: String!): Boolean!
+  createUserAccount(first_name: String!, last_name: String!, email: String!, username: String!, password: String!, language: String, turnstile_token: String!, terms_agreed: Boolean!): PublicUserAccount
+  updateUserAccount(first_name: String!, last_name: String!, email: String!, username: String!, language: String): PublicUserAccount
+  updateUserPassword(old_password: String!, new_password: String!): PublicUserAccount
+  setUserPassword(new_password: String!): PublicUserAccount
+  deleteUserAccount: PublicUserAccount
+  logOut: PublicUserAccount
+  authenticateUser(email: String!, password: String!, remember: Boolean): PublicUserAccount!
+  uploadProfileHeader(file: Upload): Image!
+  uploadProfilePicture(file: Upload): Image!
+  updateProfile(input: ProfileInput): Profile!
+  recordProfileView(username: String!): Boolean!
+  addNewSmartDevice(originalName: String, deviceId: String): SmartDevice
+  changeSmartDeviceName(id: String, name: String): SmartDevice
+  deleteSmartDevice(id: String): SmartDevice
+  deleteTimerBackground(target: String): TimerBackground!
+  uploadTimerBackground(file: Upload, target: String): TimerBackground!
+  setTimerBackgroundMobileSame(same: Boolean!): TimerBackground!
+  deleteNotification(id: String): Notification
+  deleteAllNotifications: Int
+  markNotificationAsRead(id: String): Notification
+  createBadgeType(input: BadgeTypeInput): BadgeType
+  editBadgeType(id: String, input: BadgeTypeInput): BadgeType
+  deleteBadgeType(id: String!): BadgeType
+  addBadgeToUser(badgeTypeId: String, userId: String): Badge
+  removeBadgeFromUser(badgeTypeId: String, userId: String): Badge
+  sendForgotPasswordCode(email: String, language: String): Void
+  checkForgotPasswordCode(email: String, code: String): Boolean
+  updateForgotPassword(email: String, code: String, password: String): PublicUserAccount
+  resendEmailVerificationCode(email: String!, language: String): Void
+  verifyEmailCode(email: String!, code: String!, language: String): PublicUserAccount
+  confirmEmailChange(code: String!): PublicUserAccount
+}
+
+"""Represents NULL values"""
+scalar Void
+
+"""The `Upload` scalar type represents a file upload."""
+scalar Upload
+
 input BanUserInput {
   user_id: String
   reason: String
@@ -4175,4 +3945,234 @@ type PushTokenResult {
 input RegisterPushTokenInput {
   token: String
   platform: String
+}
+
+"""
+A date string, such as 2007-12-03, compliant with the `full-date` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar Date
+
+"""
+A time string at UTC, such as 10:15:30Z, compliant with the `full-time` format outlined in section 5.6 of the RFC 3339profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar Time
+
+"""
+
+    A string representing a duration conforming to the ISO8601 standard,
+    such as: P1W1DT13H23M34S
+    P is the duration designator (for period) placed at the start of the duration representation.
+    Y is the year designator that follows the value for the number of years.
+    M is the month designator that follows the value for the number of months.
+    W is the week designator that follows the value for the number of weeks.
+    D is the day designator that follows the value for the number of days.
+    T is the time designator that precedes the time components of the representation.
+    H is the hour designator that follows the value for the number of hours.
+    M is the minute designator that follows the value for the number of minutes.
+    S is the second designator that follows the value for the number of seconds.
+
+    Note the time designator, T, that precedes the time value.
+
+    Matches moment.js, Luxon and DateFns implementations
+    ,/. is valid for decimal places and +/- is a valid prefix
+  
+"""
+scalar Duration
+
+"""
+A field whose value is a UTC Offset: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+"""
+scalar UtcOffset
+
+"""
+A local date string (i.e., with no associated timezone) in `YYYY-MM-DD` format, e.g. `2020-01-01`.
+"""
+scalar LocalDate
+
+"""
+A local time string (i.e., with no associated timezone) in 24-hr `HH:mm[:ss[.SSS]]` format, e.g. `14:25` or `14:25:06` or `14:25:06.123`.
+"""
+scalar LocalTime
+
+"""
+A local time string (i.e., with no associated timezone) in 24-hr `HH:mm[:ss[.SSS]]` format, e.g. `14:25` or `14:25:06` or `14:25:06.123`.  This scalar is very similar to the `LocalTime`, with the only difference being that `LocalEndTime` also allows `24:00` as a valid value to indicate midnight of the following day.  This is useful when using the scalar to represent the exclusive upper bound of a time block.
+"""
+scalar LocalEndTime
+
+"""
+A field whose value conforms to the standard internet email address format as specified in HTML Spec: https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address.
+"""
+scalar EmailAddress @specifiedBy(url: "https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address")
+
+"""Floats that will have a value less than 0."""
+scalar NegativeFloat
+
+"""Integers that will have a value less than 0."""
+scalar NegativeInt
+
+"""A string that cannot be passed as an empty value"""
+scalar NonEmptyString
+
+"""Floats that will have a value of 0 or more."""
+scalar NonNegativeFloat
+
+"""Integers that will have a value of 0 or more."""
+scalar NonNegativeInt
+
+"""Floats that will have a value of 0 or less."""
+scalar NonPositiveFloat
+
+"""Integers that will have a value of 0 or less."""
+scalar NonPositiveInt
+
+"""Floats that will have a value greater than 0."""
+scalar PositiveFloat
+
+"""Integers that will have a value greater than 0."""
+scalar PositiveInt
+
+"""
+A field whose value conforms to the standard postal code formats for United States, United Kingdom, Germany, Canada, France, Italy, Australia, Netherlands, Spain, Denmark, Sweden, Belgium, India, Austria, Portugal, Switzerland or Luxembourg.
+"""
+scalar PostalCode
+
+"""Floats that will have a value of 0 or more."""
+scalar UnsignedFloat
+
+"""Integers that will have a value of 0 or more."""
+scalar UnsignedInt
+
+"""
+A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt.
+"""
+scalar URL
+
+"""
+A field whose value conforms with the standard mongodb object ID as described here: https://docs.mongodb.com/manual/reference/method/ObjectId/#ObjectId. Example: 5e5677d71bdc2ae76344968c
+"""
+scalar ObjectID
+
+"""
+The `BigInt` scalar type represents non-fractional signed whole numeric values.
+"""
+scalar Long
+
+"""
+The `SafeInt` scalar type represents non-fractional signed whole numeric values that are considered safe as defined by the ECMAScript specification.
+"""
+scalar SafeInt @specifiedBy(url: "https://www.ecma-international.org/ecma-262/#sec-number.issafeinteger")
+
+"""
+A field whose value is a generic Universally Unique Identifier: https://en.wikipedia.org/wiki/Universally_unique_identifier.
+"""
+scalar UUID
+
+"""
+A field whose value is a generic Universally Unique Identifier: https://en.wikipedia.org/wiki/Universally_unique_identifier.
+"""
+scalar GUID
+
+"""
+A field whose value is a hex color code: https://en.wikipedia.org/wiki/Web_colors.
+"""
+scalar HexColorCode @specifiedBy(url: "https://en.wikipedia.org/wiki/Web_colors")
+
+"""
+A field whose value is a CSS HSL color: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#hsl()_and_hsla().
+"""
+scalar HSL @specifiedBy(url: "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#hsl()_and_hsla()")
+
+"""
+A field whose value is a CSS HSLA color: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#hsl()_and_hsla().
+"""
+scalar HSLA
+
+"""
+A field whose value is a IPv4 address: https://en.wikipedia.org/wiki/IPv4.
+"""
+scalar IPv4
+
+"""
+A field whose value is a IPv6 address: https://en.wikipedia.org/wiki/IPv6.
+"""
+scalar IPv6
+
+"""
+A field whose value is a ISBN-10 or ISBN-13 number: https://en.wikipedia.org/wiki/International_Standard_Book_Number.
+"""
+scalar ISBN
+
+"""
+A field whose value is a JSON Web Token (JWT): https://jwt.io/introduction.
+"""
+scalar JWT
+
+"""
+A field whose value is a valid decimal degrees latitude number (53.471): https://en.wikipedia.org/wiki/Latitude
+"""
+scalar Latitude
+
+"""
+A field whose value is a valid decimal degrees longitude number (53.471): https://en.wikipedia.org/wiki/Longitude
+"""
+scalar Longitude
+
+"""
+A field whose value is a IEEE 802 48-bit MAC address: https://en.wikipedia.org/wiki/MAC_address.
+"""
+scalar MAC
+
+"""
+A field whose value is a valid TCP port within the range of 0 to 65535: https://en.wikipedia.org/wiki/Transmission_Control_Protocol#TCP_ports
+"""
+scalar Port
+
+"""
+A field whose value is a CSS RGB color: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#rgb()_and_rgba().
+"""
+scalar RGB
+
+"""
+A field whose value is a CSS RGBA color: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#rgb()_and_rgba().
+"""
+scalar RGBA
+
+"""A currency string, such as $21.25"""
+scalar USCurrency
+
+"""
+A field whose value is a Currency: https://en.wikipedia.org/wiki/ISO_4217.
+"""
+scalar Currency @specifiedBy(url: "https://en.wikipedia.org/wiki/ISO_4217")
+
+"""
+The `JSONObject` scalar type represents JSON objects as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSONObject @specifiedBy(url: "http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf")
+
+"""The `Byte` scalar type represents byte value as a Buffer"""
+scalar Byte
+
+type File {
+  filename: String!
+  mimetype: String!
+  encoding: String!
+}
+
+enum SolvesSortBy {
+  CREATED_AT_DESC
+  CREATED_AT_ASC
+  TIME_DESC
+  TIME_ASC
+}
+
+enum SolvesFilter {
+  PLUS_TWO
+  NOT_PLUS_TWO
+  DNF
+  NOT_DNF
+  IMPORTED
+  NOT_IMPORTED
+  SMART
+  NOT_SMART
 }

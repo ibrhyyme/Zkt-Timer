@@ -2062,6 +2062,8 @@
     "sounds_enabled_desc": "Kikapcsolva az app teljesen elnémul",
     "smart_cube_scramble_sound": "Okoskocka hangja",
     "smart_cube_scramble_sound_desc": "Rövid sípolás, amikor kész az okoskocka keverése",
+    "camera_timer_sound": "Kamerás időmérő hangja",
+    "camera_timer_sound_desc": "Rövid kattanás, amikor elindul az idő, és sípolás, amikor a kamera megállítja",
     "warmup_auto_save": "Automatikus mentés bemelegítéskor",
     "warmup_auto_save_desc": "Bemelegítés módban a választott kirakások automatikusan elmentődnek. A következő kirakásig visszavonható.",
     "warmup_auto_save_off": "Ki",
@@ -6722,7 +6724,8 @@
       "qiyitimer": "QiYi időmérő Bluetooth-on keresztül.",
       "qiyiwired": "QiYi vezetékes időmérő. A fülhallgató-csatlakozón keresztül csatlakozik, mint a Stackmat.",
       "magnet": "Az időmérő elindul, amint felemeled a kockát, és megáll, amikor leteszed az asztalra, anélkül, hogy a képernyőhöz érnél. Mágneses kocka és az iOS vagy Android app kell hozzá. Pro.",
-      "watch": "Viseld az Apple Watchot, és pihentesd a kezed az asztalon. Az idő elindul, amikor felemeled a kezed, és megáll, amikor visszateszed; a telefon úgy mutatja, mint egy Stackmat kijelző. Apple Watch és az iPhone app szükséges hozzá. Pro."
+      "watch": "Viseld az Apple Watchot, és pihentesd a kezed az asztalon. Az idő elindul, amikor felemeled a kezed, és megáll, amikor visszateszed; a telefon úgy mutatja, mint egy Stackmat kijelző. Apple Watch és az iPhone app szükséges hozzá. Pro.",
+      "camera": "A kamera a kezedet figyeli. Az idő elindul, ha felemeled az egyik kezed az asztalról, és megáll, ha mindkettőt visszateszed. Chrome-mal vagy Edge-dzsel futó számítógép és kamera kell hozzá."
     },
     "sections": {
       "getting-started": {
@@ -6830,6 +6833,31 @@
           "Ha a timer késve vagy egyáltalán nem indul el, kalibráld újra a kockát: a Beállítások > Saját kockák menüben koppints a kockádra, majd az Újrakalibrálás lehetőségre a Mágnes kalibrálása kártyán.",
           "A Gyorsbeállításokban lévő „Telefon fejjel lefelé” opcióval megfordíthatod a telefont, és a kockát magad és a telefon közé teheted. Az időmérő képernyője és az oldalsó menük 180 fokkal elfordulnak.",
           "Mágneses kocka nélkül az Érintős timernél használhatod a „Letétel a leállításhoz” funkciót: amikor végzel, tedd le a kockát vagy a kezed az asztalra, a telefon érzékeli az ütődést, és leállítja az időmérőt. Kapcsold be a Gyorsbeállítások tetején, és állítsd be az érzékenységét az asztalodhoz. Pro szükséges hozzá."
+        ]
+      },
+      "camera-timer": {
+        "title": "Kamerás időmérő",
+        "body": [
+          "A Kamerás időmérő a kezedet figyeli. Ha felemeled az egyik kezed az asztalról, elindul az idő, ha mindkettőt visszateszed, megáll. Nem kell időmérőt vagy alátétet tenned az asztalra.",
+          "Számítógépen működik, Chrome-ban vagy Edge-ben. Használhatsz a géphez csatlakoztatott kamerát vagy a telefonodat. A képet a saját géped dolgozza fel, semmilyen szerverre nem kerül fel."
+        ],
+        "steps": [
+          "Rögzítsd a kamerát vállmagasságban, az asztal felé fordítva. A két kezed és a kocka kényelmesen férjen bele a képbe, és az asztal legyen jól megvilágítva.",
+          "Válaszd a felső menüben a Kamerás időmérőt, kattints a kamerapanelen a Kamera megnyitása gombra, és engedélyezd a böngészőben.",
+          "Tedd a kockát magad elé, a kezeidet pedig laposan az asztalra, a kocka két oldalára. Ha a számok zöldre váltanak, kezdheted.",
+          "Emeld fel az egyik kezed, és elindul az idő. Ha kész vagy, tedd le a kockát, és fektesd újra mindkét kezed az asztalra. Az idő megáll, amikor a kezeid körüli körök megtelnek."
+        ],
+        "notes": [
+          "A körökre várva nem lesz hosszabb az időd: addig a pillanatig számít, amikor a kezed az asztalhoz ért.",
+          "Rá is csaphatsz az asztalra, és rögtön elveheted a kezed, mint a StackMaten. Ehhez a kockának az asztalon kell lennie, és a kamerának látnia kell.",
+          "Ha kirakás közben leteszed a kockát, és mindkét kezed laposan az asztalra teszed, az idő megáll.",
+          "Ha a telefonodat használnád kamerának, kattints a panelen a Telefon kamerája gombra, és olvasd be a QR-kódot a telefonnal. A telefonnak és a számítógépnek ugyanazon a Wi-Fi-n kell lennie, másik hálózatról nem csatlakozik. Rögzítsd a telefont fekvő helyzetben, és kirakás közben maradjon nyitva az oldal és bekapcsolva a kijelző. Ha egy androidos telefon engedélyt kér a közeli eszközökhöz, engedélyezd.",
+          "A Space nem indítja el a Kamerás időmérőt, csak a futó kirakást állítja meg. Ha a kamera nem látja a kezed, ezzel fejezd be a kirakást. Bekapcsolt hangoknál rövid hangot hallasz, amikor elindul az idő, és amikor a kamera megállítja. Ha nem hallod, a kamera nem látta a kezed. Ha véletlenül indul el az idő, nyomd meg az Escape billentyűt, és a kirakás nem lesz elmentve.",
+          "Bekapcsolt megtekintésnél az első kézemelés a megtekintést indítja el. Utána tedd le a kockát, és tedd vissza a kezed az asztalra; az idő akkor indul, amikor felemeled a kezed. A +2 és a DNF a szokásos módon érvényes.",
+          "A panel jelzi, ha sötét a kép, vagy a kamera nem látja a kezed. Világítsd meg az asztalt, vagy fordítsd a kamerát a kezed felé. A telefon kamerájánál a Vaku bekapcsolása gomb is megjelenhet.",
+          "Minden kirakásról megtarthatsz egy videót a gépeden. Ha a kamera be van kapcsolva, kattints a panelen a „Kirakások videóinak mentése” feliratra, és válassz mappát. Amíg be nem kapcsolod, semmi sem kerül rögzítésre, és a videók sehová sem töltődnek fel.",
+          "3x3-nál a kamera a kockádat is meg tudja nézni. Kattints a panelen a „Mutasd meg a kockád” feliratra, és mutasd meg neki a kirakott kockát. Ha a keverés nem egyezik, az idő nem indul el, amíg az „Indítás így is” feliratra nem kattintasz. Ha a kocka nem látszik kirakottnak, a megállás után szól. Az időd nem változik, és büntetés sem jár érte.",
+          "A Kamerás időmérő a szobákban nem működik."
         ]
       },
       "mobile": {
@@ -7122,6 +7150,7 @@
     "error_camera": "A kamerakép megszakadt. Nyisd meg újra a kamerát.",
     "error_brain": "A kézérzékelés nem tudott elindulni. Frissítsd az oldalt, és próbáld újra.",
     "warning_low_fps": "A kamera másodpercenként {{fps}} képkockát ad, de legalább {{min}} szükséges. Telefonos kamera esetén állítsd a felbontást legfeljebb 1080p-re, és adj több fényt.",
+    "warning_low_fps_phone": "A kamera másodpercenként {{fps}} képkockát ad, de legalább {{min}} szükséges.",
     "warning_dark": "A kép sötét, és a kezeid alig látszanak. Adj több fényt.",
     "warning_low_res": "A kamera felbontása alacsony ({{height}}p). Próbálj meg egy jobb felbontású kamerát használni.",
     "warning_slow": "A számítógéped nem győzi a kézkövetést ({{ms}} ms képkockánként). Zárd be a felesleges lapokat.",
@@ -7130,10 +7159,44 @@
     "phone_scan": "Olvasd be a QR-kódot a telefonod kamerájával. A telefonnak és a számítógépnek ugyanazon a Wi-Fi-n kell lennie.",
     "phone_connecting": "Kapcsolódás a telefonhoz",
     "phone_landscape": "Tartsd a telefont fektetve",
+    "placement": "A csuklód maradjon a kereten belül. Vidd kicsit távolabb a telefont, vagy döntsd lefelé.",
     "phone_reconnect": "Újrakapcsolódás",
-    "error_phone_lost": "Megszakadt a kapcsolat a telefonnal. Nyitva van még az oldal a telefonon, és mindkettő ugyanazon a Wi-Fi-n van?",
+    "error_phone_lost": "Nem érhető el a telefon. Nyitva van még rajta az oldal, és mindkettő ugyanazon a Wi-Fi-n van?",
     "torch_on": "Vaku bekapcsolása",
-    "torch_off": "Vaku kikapcsolása"
+    "torch_off": "Vaku kikapcsolása",
+    "clip_save": "Kirakások videóinak mentése",
+    "clip_save_hint": "Minden kirakás videója az ezen a gépen választott mappába kerül, és sehová sem töltődik fel.",
+    "clip_saving": "Videók mentése ide: {{folder}}",
+    "clip_folder": "Videók: {{folder}}",
+    "clip_change_folder": "Módosítás",
+    "clip_stop": "Kikapcsolás",
+    "clip_error_permission": "A videók nem mentődnek. A böngésző újra engedélyt kér ehhez a mappához: {{folder}}.",
+    "clip_allow": "Engedélyezés",
+    "clip_error_missing": "A videók nem mentődnek. Ez a mappa nem található: {{folder}}.",
+    "clip_error_disk_full": "Az utolsó kirakás videója nem mentődött el, mert megtelt a lemez.",
+    "clip_error_write": "Az utolsó kirakás videóját nem sikerült elmenteni.",
+    "clip_error_encoder": "Ez a számítógép nem tudja videóvá alakítani a kamera képét.",
+    "clip_error_stopped": "A videók nem mentődnek. A felvétel egymás után többször nem sikerült. Töltsd újra az oldalt, és próbáld újra.",
+    "stop_with_space": "A kamera már nem tudja követni ezt a kirakást. Állítsd meg a Space billentyűvel.",
+    "missing_hand_left": "A kamera nem látja a bal kezedet",
+    "missing_hand_right": "A kamera nem látja a jobb kezedet",
+    "cube_learn": "Mutasd meg a kockád",
+    "cube_learn_about": "A kamera az idő indulása előtt a keverést ellenőrzi, megálláskor pedig azt, hogy a kocka kirakottnak látszik-e. A kockád színei ezen a gépen maradnak.",
+    "cube_check": "Kockaellenőrzés",
+    "cube_relearn": "Mutasd meg újra",
+    "cube_learn_first": "Tedd a kirakott kockát az asztalra úgy, hogy az egyik sarka a kamera felé nézzen",
+    "cube_learn_second": "Most fordítsd fejjel lefelé a kockát, megint az egyik sarkával a kamera felé",
+    "cube_learn_hint": "Keverésnél a fehér legyen felül, a zöld elöl.",
+    "cube_learn_cancel": "Mégse",
+    "cube_learn_light": "Tükröződés vagy árnyék van a kockán. Fordítsd el kicsit, vagy változtass a fényen.",
+    "cube_learn_restart": "Újrakezdés",
+    "cube_mismatch": "A keverés nem egyezik",
+    "cube_orientation": "Fehérrel felül, zölddel elöl keverj",
+    "cube_start_anyway": "Indítás így is",
+    "cube_was_mismatch": "Ennél a kirakásnál a keverés nem egyezett",
+    "cube_unsolved": "A kocka nem látszik kirakottnak, lehet, hogy egy réteg elfordult",
+    "cube_colors": "Mutasd meg újra a kockád",
+    "cube_failed": "A kockaellenőrzést nem sikerült betölteni. Frissítsd az oldalt, és próbáld újra."
   },
   "camera_link": {
     "title": "Kamera timer",
@@ -7153,7 +7216,9 @@
     "error_permission": "A kamera-hozzáférés le van tiltva. Engedélyezd a böngésző beállításaiban, majd töltsd újra az oldalt.",
     "error_camera": "A kamera nem indult el. Ha egy másik app használja, zárd be, és próbáld újra.",
     "error_encoder": "Ez a telefon nem tudja kódolni a videót.",
-    "error_network": "Nem sikerült csatlakozni a számítógéphez. Ugyanazon a Wi-Fi-n van a telefon és a gép?"
+    "error_network": "Nem sikerült csatlakozni a számítógéphez. Ugyanazon a Wi-Fi-n van a telefon és a gép?",
+    "local_network": "A telefonod engedélyt kérhet a közeli eszközökhöz. Engedélyezd, a kép Wi-Fi-n megy a gépedre.",
+    "error_local_network": "A telefonod nem engedi, hogy ez a böngésző a helyi hálózathoz csatlakozzon. Nyisd meg: Beállítások > Alkalmazások > a böngésződ > Engedélyek, és engedélyezd a Közeli eszközök lehetőséget."
   },
   "feature_tips": {
     "year_review_title": "A 2026-os éved",

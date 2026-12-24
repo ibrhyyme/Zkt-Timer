@@ -2062,6 +2062,8 @@
     "sounds_enabled_desc": "Turn it off to silence every sound in the app",
     "smart_cube_scramble_sound": "Smart cube sound",
     "smart_cube_scramble_sound_desc": "Plays a short beep when a smart cube scramble is done",
+    "camera_timer_sound": "Camera Timer sound",
+    "camera_timer_sound_desc": "Clicks when the time starts and beeps when the camera stops it",
     "warmup_auto_save": "Auto-save in warm-up",
     "warmup_auto_save_desc": "In warm-up mode, the solves you pick are saved on their own. You can undo it until your next solve.",
     "warmup_auto_save_off": "Off",
@@ -6722,7 +6724,8 @@
       "qiyitimer": "QiYi's timer, connected over Bluetooth.",
       "qiyiwired": "QiYi's wired timer. Connects through the headphone jack like a StackMat.",
       "magnet": "The timer starts when you lift the cube and stops when you put it down on the table, without touching the screen. Needs a magnetic cube and the iOS or Android app. Pro.",
-      "watch": "Wear your Apple Watch and rest your hand on the table. The time starts when you lift your hand and stops when you put it back; the phone shows it like a StackMat display. Needs an Apple Watch and the iPhone app. Pro."
+      "watch": "Wear your Apple Watch and rest your hand on the table. The time starts when you lift your hand and stops when you put it back; the phone shows it like a StackMat display. Needs an Apple Watch and the iPhone app. Pro.",
+      "camera": "The camera watches your hands. The time starts when you lift a hand off the table and stops when you put both hands back. Needs a computer with Chrome or Edge, and a camera."
     },
     "sections": {
       "getting-started": {
@@ -6830,6 +6833,31 @@
           "If the timer starts late or not at all, calibrate the cube again: in Settings > My Cubes, tap your cube and press Calibrate again on the Magnet calibration card.",
           "With Phone upside down in Quick Settings you can turn the phone around and put the cube between you and the phone. The timer screen and the side menus turn 180 degrees.",
           "Without a magnetic cube you can use Drop to Stop with the Touch timer: when you finish, put the cube or your hands down on the table, and the phone feels the impact and stops the timer. Turn it on at the top of Quick Settings and set its sensitivity to suit your table there. It needs Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Camera Timer",
+        "body": [
+          "The Camera Timer watches your hands. Lift a hand off the table and the time starts; put both hands back and it stops. You don't need a timer or a pad on the table.",
+          "It works on a computer, in Chrome or Edge. The camera can be one connected to the computer, or your phone. The video is processed on your computer and never uploaded to a server."
+        ],
+        "steps": [
+          "Fix the camera at about shoulder height, looking down at the table. Both hands and the cube should fit comfortably in the picture, and the table should be well lit.",
+          "Choose Camera Timer from the menu at the top, press Open camera in the camera panel and allow it in the browser.",
+          "Put the cube in front of you and your hands flat on the table on either side of it. You are ready when the digits turn green.",
+          "Lift a hand and the time starts. When you finish, put the cube down and lay both hands flat on the table again. The time stops when the rings around your hands fill."
+        ],
+        "notes": [
+          "Waiting for the rings does not add to your time. The time is recorded up to the moment your hands touched the table.",
+          "You can also slap the table and pull your hands straight back, as on a StackMat. For that the cube has to be lying on the table where the camera can see it.",
+          "If you put the cube down in the middle of a solve and lay both hands flat, the time stops.",
+          "To use your phone as the camera, press Phone camera in the panel and scan the QR code with the phone. The phone and the computer must be on the same Wi-Fi; the phone can't connect from another network. Fix the phone sideways, and keep its page open and its screen on while you solve. If an Android phone asks for permission for nearby devices, allow it.",
+          "The space bar does not start the Camera Timer, it only stops a running solve. If the camera misses your hands, finish the solve with it. With sounds on, you hear a short sound when the time starts and when the camera stops it. If you don't hear one, the camera missed your hands. If the time starts by accident, press Escape and the solve isn't saved.",
+          "With inspection on, the first lift starts inspection. Then put the cube down and your hands back on the table; the time starts when you lift a hand. +2 and DNF apply as usual.",
+          "The panel tells you when the picture is too dark or the camera can't see your hands. Light the table, or turn the camera towards your hands. With a phone camera, a Turn on the flashlight button may appear as well.",
+          "You can keep a video of every solve on your computer. While the camera is open, press “Save solve videos” in the panel and choose a folder. Nothing is recorded until you turn it on, and the videos are never uploaded.",
+          "On 3x3 the camera can look at your cube too. Press “Show your cube” in the panel and show it your solved cube. If the scramble doesn't match, the time won't start unless you press “Start anyway”. After the stop it tells you if the cube doesn't look solved. It never changes your time or adds a penalty.",
+          "The Camera Timer does not work in rooms."
         ]
       },
       "mobile": {
@@ -7122,6 +7150,7 @@
     "error_camera": "The camera feed stopped. Open the camera again.",
     "error_brain": "Hand tracking couldn't start. Reload the page and try again.",
     "warning_low_fps": "The camera gives {{fps}} frames per second and needs at least {{min}}. With a phone camera, set the resolution to 1080p or lower, and add more light.",
+    "warning_low_fps_phone": "The camera gives {{fps}} frames per second and needs at least {{min}}.",
     "warning_dark": "The picture is dark and your hands are hard to make out. Add more light.",
     "warning_low_res": "The camera resolution is low ({{height}}p). Try a higher-resolution camera.",
     "warning_slow": "Your computer can't keep up with hand tracking ({{ms}} ms per frame). Try closing other tabs.",
@@ -7130,10 +7159,44 @@
     "phone_scan": "Scan the QR code with your phone's camera. The phone and the computer need to be on the same Wi-Fi.",
     "phone_connecting": "Connecting to the phone",
     "phone_landscape": "Hold the phone sideways",
+    "placement": "Keep your wrists inside the frame. Move the phone back a little or tilt it down.",
     "phone_reconnect": "Reconnect",
-    "error_phone_lost": "Lost the connection to the phone. Is the page still open on the phone, and are both on the same Wi-Fi?",
+    "error_phone_lost": "Can't reach the phone. Is the page still open on it, and are both on the same Wi-Fi?",
     "torch_on": "Turn on the flashlight",
-    "torch_off": "Turn off the flashlight"
+    "torch_off": "Turn off the flashlight",
+    "clip_save": "Save solve videos",
+    "clip_save_hint": "Each solve's video is saved to a folder you choose on this computer and is never uploaded.",
+    "clip_saving": "Saving videos to {{folder}}",
+    "clip_folder": "Videos: {{folder}}",
+    "clip_change_folder": "Change",
+    "clip_stop": "Turn off",
+    "clip_error_permission": "Videos aren't being saved. The browser needs permission for {{folder}} again.",
+    "clip_allow": "Allow",
+    "clip_error_missing": "Videos aren't being saved. The folder {{folder}} can't be found.",
+    "clip_error_disk_full": "The last solve's video wasn't saved because the disk is full.",
+    "clip_error_write": "The last solve's video couldn't be saved.",
+    "clip_error_encoder": "This computer can't encode the camera video.",
+    "clip_error_stopped": "Videos aren't being saved. Recording failed several times in a row. Reload the page to try again.",
+    "stop_with_space": "The camera can't follow this solve any more. Stop it with the space bar.",
+    "missing_hand_left": "The camera can't see your left hand",
+    "missing_hand_right": "The camera can't see your right hand",
+    "cube_learn": "Show your cube",
+    "cube_learn_about": "The camera checks the scramble before the time starts, and whether the cube looks solved when it stops. Your cube's colors stay on this computer.",
+    "cube_check": "Cube check",
+    "cube_relearn": "Show it again",
+    "cube_learn_first": "Put your solved cube on the table with a corner facing the camera",
+    "cube_learn_second": "Now turn the cube upside down, again with a corner facing the camera",
+    "cube_learn_hint": "Scramble with white on top and green in front.",
+    "cube_learn_cancel": "Cancel",
+    "cube_learn_light": "There is glare or a shadow on the cube. Turn it a little or change the light.",
+    "cube_learn_restart": "Start over",
+    "cube_mismatch": "The scramble doesn't match",
+    "cube_orientation": "Scramble with white on top and green in front",
+    "cube_start_anyway": "Start anyway",
+    "cube_was_mismatch": "The scramble didn't match on this solve",
+    "cube_unsolved": "The cube doesn't look solved, a layer may be off",
+    "cube_colors": "Show your cube again",
+    "cube_failed": "The cube check couldn't load. Reload the page and try again."
   },
   "camera_link": {
     "title": "Camera Timer",
@@ -7153,7 +7216,9 @@
     "error_permission": "Camera access was blocked. Allow it in the browser settings and reload the page.",
     "error_camera": "The camera couldn't open. If another app is using it, close that app and try again.",
     "error_encoder": "This phone can't encode the video.",
-    "error_network": "Couldn't connect to the computer. Are the phone and the computer on the same Wi-Fi?"
+    "error_network": "Couldn't connect to the computer. Are the phone and the computer on the same Wi-Fi?",
+    "local_network": "Your phone may ask for permission for nearby devices. Allow it: the picture goes to your computer over Wi-Fi.",
+    "error_local_network": "Your phone doesn't let this browser connect to the local network. Open Settings > Apps > your browser > Permissions and allow Nearby devices."
   },
   "feature_tips": {
     "year_review_title": "Your 2026 in review",

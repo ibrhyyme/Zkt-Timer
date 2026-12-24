@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { CubeSays } from './cube_check';
 
 /**
  * Discrete Kamera Timer state for the rest of the timer page. Like the magnet's store, the
@@ -15,9 +16,13 @@ export interface CameraTimerStatus {
 	 * to hold the hands on the table. Shown during the next solves until a camera stop lands.
 	 */
 	holdHint: boolean;
+	/** What the cube check saw (cube_check.ts), until the hands are on the pads again. */
+	cubeSays: CubeSays | null;
+	/** That scramble keeps the camera from starting (CubeCheck.refused). */
+	startRefused: boolean;
 }
 
-const INITIAL: CameraTimerStatus = { engaged: false, green: false, holdHint: false };
+const INITIAL: CameraTimerStatus = { engaged: false, green: false, holdHint: false, cubeSays: null, startRefused: false };
 
 let status: CameraTimerStatus = INITIAL;
 const listeners = new Set<() => void>();
@@ -59,7 +64,7 @@ export function useCameraTimerStatus(): CameraTimerStatus {
 
 // The wall-clock time the running solve will stop at, while the hands sit in the stop pose and
 // the brain waits out its confirmation (pad timer pendingStopT). The display freezes there at
-// once instead of running on and jumping back ~0.4 s when the stop lands (owner, 2026-11-02).
+// once instead of running on and jumping back when the stop lands.
 // A plain variable, read by TimeDisplay's 33 ms tick: it changes on every frame.
 let pendingStopEpoch: number | null = null;
 

@@ -2062,6 +2062,8 @@
     "sounds_enabled_desc": "Deaktivieren, um alle Töne der App stummzuschalten",
     "smart_cube_scramble_sound": "Smart-Cube-Ton",
     "smart_cube_scramble_sound_desc": "Spielt einen kurzen Ton ab, sobald der Smart-Cube-Scramble fertig ist",
+    "camera_timer_sound": "Kamera-Timer-Ton",
+    "camera_timer_sound_desc": "Klickt kurz, wenn die Zeit startet, und piept, wenn die Kamera sie stoppt",
     "warmup_auto_save": "Automatisch speichern im Warm-up",
     "warmup_auto_save_desc": "Im Warm-up-Modus werden ausgewählte Solves automatisch gespeichert. Bis zum nächsten Solve kannst du das rückgängig machen.",
     "warmup_auto_save_off": "Aus",
@@ -6722,7 +6724,8 @@
       "qiyitimer": "QiYi-Timer, über Bluetooth verbunden.",
       "qiyiwired": "Kabelgebundener QiYi-Timer. Verbindet sich wie ein Stackmat-Timer über die Kopfhörerbuchse.",
       "magnet": "Der Timer startet beim Anheben des Cubes und stoppt beim Abstellen auf den Tisch, ganz ohne Displayberührung. Erfordert einen magnetischen Cube und die iOS- oder Android-App. Pro.",
-      "watch": "Trage deine Apple Watch und lege die Hand auf den Tisch: Die Zeit startet beim Anheben und stoppt beim Wiederauflegen. Das Handy zeigt die Zeit wie ein Stackmat-Display. Erfordert eine Apple Watch und die iPhone-App. Pro."
+      "watch": "Trage deine Apple Watch und lege die Hand auf den Tisch: Die Zeit startet beim Anheben und stoppt beim Wiederauflegen. Das Handy zeigt die Zeit wie ein Stackmat-Display. Erfordert eine Apple Watch und die iPhone-App. Pro.",
+      "camera": "Die Kamera achtet auf deine Hände. Die Zeit startet, wenn du eine Hand vom Tisch hebst, und stoppt, wenn du beide zurücklegst. Du brauchst einen Computer mit Chrome oder Edge und eine Kamera."
     },
     "sections": {
       "getting-started": {
@@ -6830,6 +6833,31 @@
           "Startet der Timer verzögert oder gar nicht, kalibriere den Cube neu: Tippe unter Einstellungen > Meine Cubes auf deinen Cube und drücke auf der Magnet-Kalibrierungskarte auf „Erneut kalibrieren“.",
           "Mit „Handy auf den Kopf“ in den Schnelleinstellungen kannst du das Handy umdrehen und den Cube zwischen dich und das Handy legen. Der Timer-Bildschirm und die Seitenmenüs drehen sich um 180 Grad.",
           "Ohne magnetischen Cube kannst du „Drop to Stop“ beim Touch-Timer nutzen: Wenn du fertig bist, leg den Cube oder deine Hände auf den Tisch. Das Handy erkennt die Erschütterung und stoppt den Timer. Aktiviere es oben in den Schnelleinstellungen und passe die Empfindlichkeit an deinen Tisch an. Erfordert Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Kamera-Timer",
+        "body": [
+          "Der Kamera-Timer achtet auf deine Hände. Hebst du eine Hand vom Tisch, startet die Zeit; legst du beide Hände zurück, stoppt sie. Einen Timer oder eine Matte auf dem Tisch brauchst du nicht.",
+          "Er läuft am Computer in Chrome oder Edge. Als Kamera dient eine am Computer angeschlossene Kamera oder dein Handy. Das Video wird auf deinem Computer verarbeitet und auf keinen Server hochgeladen."
+        ],
+        "steps": [
+          "Befestige die Kamera etwa auf Schulterhöhe mit Blick auf den Tisch. Beide Hände und der Cube sollten bequem ins Bild passen, und der Tisch sollte gut beleuchtet sein.",
+          "Wähle oben im Menü Kamera-Timer, klicke im Kamerafeld auf Kamera aktivieren und erlaube den Zugriff im Browser.",
+          "Lege den Cube vor dich und die Hände links und rechts davon flach auf den Tisch. Wenn die Ziffern grün werden, bist du bereit.",
+          "Hebe eine Hand, und die Zeit startet. Lege am Ende den Cube ab und beide Hände wieder flach auf den Tisch. Die Zeit stoppt, sobald die Kreise um deine Hände voll sind."
+        ],
+        "notes": [
+          "Das Warten auf die Kreise verlängert deine Zeit nicht: Gezählt wird bis zu dem Moment, in dem deine Hände den Tisch berührt haben.",
+          "Du kannst auch wie bei einem StackMat auf den Tisch schlagen und die Hände sofort wegziehen. Dafür muss der Cube auf dem Tisch liegen und für die Kamera sichtbar sein.",
+          "Legst du den Cube mitten im Solve ab und beide Hände flach auf den Tisch, stoppt die Zeit.",
+          "Um dein Handy als Kamera zu nutzen, klicke im Kamerafeld auf Handykamera und scanne den QR-Code mit dem Handy. Handy und Computer müssen im selben WLAN sein, aus einem anderen Netz klappt die Verbindung nicht. Befestige das Handy quer und lass beim Lösen die Seite offen und das Display an. Fragt ein Android-Handy nach der Berechtigung für Geräte in der Nähe, erlaube sie.",
+          "Die Leertaste startet den Kamera-Timer nicht, sie stoppt nur einen laufenden Solve. Wenn die Kamera deine Hände nicht erkennt, beende den Solve damit. Bei eingeschalteten Tönen hörst du einen kurzen Ton, wenn die Zeit startet und wenn die Kamera sie stoppt. Hörst du nichts, hat die Kamera deine Hände nicht erkannt. Ist die Zeit versehentlich gestartet, drücke Escape, dann wird der Solve nicht gespeichert.",
+          "Bei aktiver Inspektion startet das erste Anheben die Inspektion. Lege danach den Cube ab und die Hände wieder auf den Tisch; die Zeit startet, wenn du eine Hand hebst. +2 und DNF gelten wie gewohnt.",
+          "Ist das Bild zu dunkel oder sieht die Kamera deine Hände nicht, steht das im Kamerafeld. Beleuchte den Tisch oder richte die Kamera auf deine Hände. Mit der Handykamera kann auch der Knopf Taschenlampe einschalten erscheinen.",
+          "Du kannst von jedem Solve ein Video auf deinem Computer behalten. Drücke bei geöffneter Kamera im Kamerafeld auf „Solve-Videos speichern“ und wähle einen Ordner. Aufgenommen wird erst, wenn du es einschaltest, und die Videos werden nirgendwo hochgeladen.",
+          "Beim 3x3 kann die Kamera auch auf deinen Cube schauen. Drücke im Kamerafeld auf „Deinen Cube zeigen“ und zeig ihr deinen gelösten Cube. Stimmt der Scramble nicht, startet die Zeit nicht, solange du nicht auf „Trotzdem starten“ drückst. Sieht der Cube nicht gelöst aus, erfährst du es nach dem Stopp. Deine Zeit ändert sich dadurch nicht, und es gibt keine Strafe.",
+          "In Räumen funktioniert der Kamera-Timer nicht."
         ]
       },
       "mobile": {
@@ -7122,6 +7150,7 @@
     "error_camera": "Kamerabild unterbrochen. Öffne die Kamera erneut.",
     "error_brain": "Handerkennung konnte nicht gestartet werden. Lade die Seite neu und versuche es noch einmal.",
     "warning_low_fps": "Die Kamera liefert nur {{fps}} Bilder pro Sekunde, benötigt werden mindestens {{min}}. Nutze bei einer Handykamera maximal 1080p und sorge für mehr Licht.",
+    "warning_low_fps_phone": "Die Kamera liefert nur {{fps}} Bilder pro Sekunde, benötigt werden mindestens {{min}}.",
     "warning_dark": "Das Bild ist zu dunkel und deine Hände sind schwer zu erkennen. Sorge für mehr Licht.",
     "warning_low_res": "Die Kameraauflösung ist niedrig ({{height}}p). Versuche es mit einer höher auflösenden Kamera.",
     "warning_slow": "Dein Computer ist zu langsam für die Handerkennung ({{ms}} ms pro Frame). Schließe am besten andere Tabs.",
@@ -7130,10 +7159,44 @@
     "phone_scan": "Scanne den QR-Code mit der Handykamera. Handy und Computer müssen im selben WLAN sein.",
     "phone_connecting": "Verbindung zum Smartphone wird hergestellt",
     "phone_landscape": "Smartphone quer halten",
+    "placement": "Deine Handgelenke sollten im Rahmen bleiben. Stell das Smartphone etwas weiter weg oder neige es nach unten.",
     "phone_reconnect": "Erneut verbinden",
-    "error_phone_lost": "Verbindung zum Smartphone verloren. Ist die Seite dort noch offen und sind beide Geräte im selben WLAN?",
+    "error_phone_lost": "Keine Verbindung zum Handy. Ist die Seite dort noch offen und sind beide Geräte im selben WLAN?",
     "torch_on": "Taschenlampe einschalten",
-    "torch_off": "Taschenlampe ausschalten"
+    "torch_off": "Taschenlampe ausschalten",
+    "clip_save": "Solve-Videos speichern",
+    "clip_save_hint": "Das Video jedes Solves wird in einem Ordner gespeichert, den du auf diesem Computer auswählst, und nirgendwo hochgeladen.",
+    "clip_saving": "Videos werden in {{folder}} gespeichert",
+    "clip_folder": "Videos: {{folder}}",
+    "clip_change_folder": "Ändern",
+    "clip_stop": "Ausschalten",
+    "clip_error_permission": "Es werden keine Videos gespeichert. Der Browser braucht erneut Zugriff auf den Ordner {{folder}}.",
+    "clip_allow": "Erlauben",
+    "clip_error_missing": "Es werden keine Videos gespeichert. Der Ordner {{folder}} wurde nicht gefunden.",
+    "clip_error_disk_full": "Das Video des letzten Solves wurde nicht gespeichert, weil die Festplatte voll ist.",
+    "clip_error_write": "Das Video des letzten Solves konnte nicht gespeichert werden.",
+    "clip_error_encoder": "Dieser Computer kann das Kamerabild nicht als Video kodieren.",
+    "clip_error_stopped": "Es werden keine Videos gespeichert. Die Aufnahme ist mehrmals hintereinander fehlgeschlagen. Lade die Seite neu, um es noch einmal zu versuchen.",
+    "stop_with_space": "Die Kamera kann diesem Solve nicht mehr folgen. Stoppe ihn mit der Leertaste.",
+    "missing_hand_left": "Die Kamera sieht deine linke Hand nicht",
+    "missing_hand_right": "Die Kamera sieht deine rechte Hand nicht",
+    "cube_learn": "Deinen Cube zeigen",
+    "cube_learn_about": "Die Kamera prüft vor dem Start den Scramble und nach dem Stopp, ob der Cube gelöst aussieht. Die Farben deines Cubes bleiben auf diesem Computer.",
+    "cube_check": "Cube-Prüfung",
+    "cube_relearn": "Neu zeigen",
+    "cube_learn_first": "Leg deinen gelösten Cube mit einer Ecke zur Kamera auf den Tisch",
+    "cube_learn_second": "Dreh den Cube jetzt auf den Kopf, wieder mit einer Ecke zur Kamera",
+    "cube_learn_hint": "Scramble mit Weiß oben und Grün vorne.",
+    "cube_learn_cancel": "Abbrechen",
+    "cube_learn_light": "Auf dem Cube ist eine Spiegelung oder ein Schatten. Dreh ihn etwas oder ändere das Licht.",
+    "cube_learn_restart": "Von vorn beginnen",
+    "cube_mismatch": "Der Scramble stimmt nicht",
+    "cube_orientation": "Scramble mit Weiß oben und Grün vorne",
+    "cube_start_anyway": "Trotzdem starten",
+    "cube_was_mismatch": "Bei diesem Solve stimmte der Scramble nicht",
+    "cube_unsolved": "Der Cube sieht nicht gelöst aus, vielleicht ist eine Ebene verdreht",
+    "cube_colors": "Zeig deinen Cube noch einmal",
+    "cube_failed": "Die Cube-Prüfung konnte nicht geladen werden. Lade die Seite neu und versuche es noch einmal."
   },
   "camera_link": {
     "title": "Kamera-Timer",
@@ -7153,7 +7216,9 @@
     "error_permission": "Kamerazugriff wurde blockiert. Erlaube ihn in den Browser-Einstellungen und lade die Seite neu.",
     "error_camera": "Kamera konnte nicht geöffnet werden. Falls eine andere App darauf zugreift, schließe sie und versuche es erneut.",
     "error_encoder": "Dieses Smartphone kann das Video nicht codieren.",
-    "error_network": "Keine Verbindung zum Computer möglich. Befinden sich Smartphone und Computer im selben WLAN?"
+    "error_network": "Keine Verbindung zum Computer möglich. Befinden sich Smartphone und Computer im selben WLAN?",
+    "local_network": "Dein Handy fragt vielleicht nach der Berechtigung für Geräte in der Nähe. Erlaube sie, das Bild geht über WLAN an deinen Computer.",
+    "error_local_network": "Dein Handy lässt diesen Browser nicht ins lokale Netzwerk. Öffne Einstellungen > Apps > dein Browser > Berechtigungen und erlaube Geräte in der Nähe."
   },
   "feature_tips": {
     "year_review_title": "Dein 2026 im Rückblick",

@@ -336,6 +336,8 @@ const NO_INDEX_PATHS = [
 	'/redeem',
 	// Judge approval tool for competition helpers; nothing for a searcher.
 	'/judge/approve',
+	// Opened by a phone from the Kamera Timer's QR.
+	'/camera-link',
 	// One-time data bridge the native app opens in its WebView.
 	'/native-migrate',
 	// A signed-in user's own year in review.

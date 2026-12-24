@@ -2087,6 +2087,8 @@
     "sounds_enabled_desc": "Desative para silenciar todos os sons do app",
     "smart_cube_scramble_sound": "Som do cubo inteligente",
     "smart_cube_scramble_sound_desc": "Toca um bipe curto ao terminar o embaralhamento no cubo inteligente",
+    "camera_timer_sound": "Som do Timer por Câmera",
+    "camera_timer_sound_desc": "Toca um clique quando o tempo começa e um bipe quando a câmera o para",
     "warmup_auto_save": "Salvar automático no aquecimento",
     "warmup_auto_save_desc": "No modo aquecimento, as resoluções escolhidas são salvas sozinhas. Você pode desfazer até a próxima tentativa.",
     "warmup_auto_save_off": "Desativado",
@@ -6761,7 +6763,8 @@
       "qiyitimer": "O timer da QiYi, conectado via Bluetooth.",
       "qiyiwired": "O timer com fio da QiYi. Conecta pela entrada de fone de ouvido como um Stackmat.",
       "magnet": "O timer começa quando você levanta o cubo e para quando o apoia na mesa, sem tocar na tela. Exige um cubo magnético e o app para iOS ou Android. Pro.",
-      "watch": "Use o Apple Watch e apoie a mão na mesa. O tempo começa ao levantar a mão e para ao colocá-la de volta; o celular mostra o tempo como um visor de Stackmat. Exige um Apple Watch e o app para iPhone. Pro."
+      "watch": "Use o Apple Watch e apoie a mão na mesa. O tempo começa ao levantar a mão e para ao colocá-la de volta; o celular mostra o tempo como um visor de Stackmat. Exige um Apple Watch e o app para iPhone. Pro.",
+      "camera": "A câmera acompanha suas mãos. O tempo começa quando você levanta uma mão da mesa e para quando coloca as duas de volta. Precisa de um computador com Chrome ou Edge e de uma câmera."
     },
     "sections": {
       "getting-started": {
@@ -6869,6 +6872,31 @@
           "Se o timer demorar a iniciar ou não ligar, calibre o cubo de novo: em Configurações > Meus cubos, toque no seu cubo e selecione Calibrar novamente no cartão de calibração magnética.",
           "Com Celular invertido nos Ajustes rápidos, você pode virar o celular e colocar o cubo entre você e o aparelho. A tela do timer e os menus laterais giram 180 graus.",
           "Sem um cubo magnético, você pode usar Bater na mesa para parar com o timer de toque: ao terminar, coloque o cubo ou as mãos na mesa, e o celular detecta o impacto e para o timer. Ative isso no topo dos Ajustes rápidos e ajuste a sensibilidade para a sua mesa por lá. Requer Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Timer por Câmera",
+        "body": [
+          "O Timer por Câmera acompanha suas mãos. Levante uma mão da mesa e o tempo começa; coloque as duas de volta e ele para. Não precisa colocar um timer nem um tapete na mesa.",
+          "Funciona no computador, no Chrome ou no Edge. Você pode usar uma câmera ligada ao computador ou o seu celular. O vídeo é processado no seu computador e não é enviado para nenhum servidor."
+        ],
+        "steps": [
+          "Prenda a câmera na altura do ombro, voltada para a mesa. As duas mãos e o cubo devem caber com folga na imagem, e a mesa precisa estar bem iluminada.",
+          "Escolha Timer por Câmera no menu de cima, toque em Abrir câmera no painel da câmera e dê permissão no navegador.",
+          "Coloque o cubo na sua frente e as mãos espalmadas na mesa, uma de cada lado. Quando os números ficarem verdes, pode começar.",
+          "Levante uma mão e o tempo começa. Ao terminar, solte o cubo e coloque as duas mãos espalmadas na mesa de novo. O tempo para quando os anéis em volta das mãos se fecham."
+        ],
+        "notes": [
+          "Esperar os anéis não aumenta seu tempo: ele conta até o momento em que suas mãos tocaram a mesa.",
+          "Você também pode bater na mesa e tirar as mãos na hora, como em um StackMat. Para isso, o cubo precisa estar na mesa e visível para a câmera.",
+          "Se no meio da resolução você soltar o cubo e colocar as duas mãos espalmadas na mesa, o tempo para.",
+          "Para usar o celular como câmera, toque em Câmera do celular no painel e escaneie o código QR com o celular. O celular e o computador precisam estar no mesmo Wi-Fi; de outra rede ele não conecta. Prenda o celular na horizontal e, enquanto resolve, deixe a página aberta e a tela ligada. Se um celular Android pedir permissão para dispositivos por perto, permita.",
+          "A barra de espaço não inicia o Timer por Câmera, só para uma resolução em andamento. Se a câmera não enxergar suas mãos, termine com ela. Com os sons ligados, você ouve um som curto quando o tempo começa e quando a câmera o para. Se não ouvir, a câmera não enxergou suas mãos. Se o tempo começar sem querer, aperte Escape e a resolução não é salva.",
+          "Com a inspeção ligada, a primeira vez que você levanta a mão inicia a inspeção. Depois solte o cubo e volte as mãos para a mesa; o tempo começa quando você levantar uma mão. +2 e DNF valem normalmente.",
+          "O painel avisa quando a imagem está escura ou a câmera não vê suas mãos. Ilumine a mesa ou vire a câmera para as mãos. Com a câmera do celular, também pode aparecer o botão Ligar a lanterna.",
+          "Você pode guardar no computador um vídeo de cada resolução. Com a câmera aberta, clique em “Salvar vídeos das resoluções” no painel e escolha uma pasta. Nada é gravado até você ativar, e os vídeos não são enviados para lugar nenhum.",
+          "No 3x3, a câmera também pode olhar o cubo. Clique em “Mostrar seu cubo” no painel e mostre o cubo resolvido. Se o embaralhamento não confere, o tempo não começa, a menos que você clique em “Começar mesmo assim”. Depois de parar, ela avisa se o cubo não parece resolvido. Seu tempo não muda e nenhuma penalidade é aplicada.",
+          "O Timer por Câmera não funciona nas salas."
         ]
       },
       "mobile": {
@@ -7163,6 +7191,7 @@
     "error_camera": "O sinal da câmera foi interrompido. Abra a câmera novamente.",
     "error_brain": "Não foi possível iniciar o rastreamento das mãos. Recarregue a página e tente de novo.",
     "warning_low_fps": "A câmera está em {{fps}} quadros por segundo e precisa de pelo menos {{min}}. Se estiver usando o celular, ajuste a resolução para 1080p ou menos e ilumine melhor o ambiente.",
+    "warning_low_fps_phone": "A câmera está em {{fps}} quadros por segundo e precisa de pelo menos {{min}}.",
     "warning_dark": "A imagem está escura e difícil de identificar suas mãos. Ilumine melhor o ambiente.",
     "warning_low_res": "A resolução da câmera é baixa ({{height}}p). Tente usar uma câmera de maior resolução.",
     "warning_slow": "Seu computador não está dando conta do rastreamento das mãos ({{ms}} ms por quadro). Tente fechar outras abas.",
@@ -7171,10 +7200,44 @@
     "phone_scan": "Escaneie o código QR com a câmera do celular. O celular e o computador precisam estar no mesmo Wi-Fi.",
     "phone_connecting": "Conectando ao celular",
     "phone_landscape": "Segure o celular deitado",
+    "placement": "Mantenha os pulsos dentro da moldura. Afaste um pouco o celular ou incline-o para baixo.",
     "phone_reconnect": "Reconectar",
-    "error_phone_lost": "A conexão com o celular caiu. A página continua aberta no celular e os dois estão no mesmo Wi-Fi?",
+    "error_phone_lost": "Não foi possível conectar ao celular. A página continua aberta nele e os dois estão no mesmo Wi-Fi?",
     "torch_on": "Ligar a lanterna",
-    "torch_off": "Desligar a lanterna"
+    "torch_off": "Desligar a lanterna",
+    "clip_save": "Salvar vídeos das resoluções",
+    "clip_save_hint": "O vídeo de cada resolução é salvo na pasta que você escolher neste computador e não é enviado para lugar nenhum.",
+    "clip_saving": "Salvando vídeos em {{folder}}",
+    "clip_folder": "Vídeos: {{folder}}",
+    "clip_change_folder": "Trocar",
+    "clip_stop": "Desativar",
+    "clip_error_permission": "Os vídeos não estão sendo salvos. O navegador está pedindo permissão para {{folder}} de novo.",
+    "clip_allow": "Permitir",
+    "clip_error_missing": "Os vídeos não estão sendo salvos. A pasta {{folder}} não foi encontrada.",
+    "clip_error_disk_full": "O vídeo da última resolução não foi salvo porque o disco está cheio.",
+    "clip_error_write": "Não foi possível salvar o vídeo da última resolução.",
+    "clip_error_encoder": "Este computador não consegue codificar o vídeo da câmera.",
+    "clip_error_stopped": "Os vídeos não estão sendo salvos. A gravação falhou várias vezes seguidas. Recarregue a página para tentar de novo.",
+    "stop_with_space": "A câmera não consegue mais acompanhar esta resolução. Pare com a barra de espaço.",
+    "missing_hand_left": "A câmera não consegue ver sua mão esquerda",
+    "missing_hand_right": "A câmera não consegue ver sua mão direita",
+    "cube_learn": "Mostrar seu cubo",
+    "cube_learn_about": "A câmera confere o embaralhamento antes de o tempo começar e, quando ele para, se o cubo parece resolvido. As cores do seu cubo ficam neste computador.",
+    "cube_check": "Verificação do cubo",
+    "cube_relearn": "Mostrar de novo",
+    "cube_learn_first": "Coloque o cubo resolvido na mesa com um canto virado para a câmera",
+    "cube_learn_second": "Agora vire o cubo de cabeça para baixo, de novo com um canto virado para a câmera",
+    "cube_learn_hint": "Embaralhe com o branco em cima e o verde na frente.",
+    "cube_learn_cancel": "Cancelar",
+    "cube_learn_light": "Há um reflexo ou uma sombra no cubo. Vire-o um pouco ou mude a luz.",
+    "cube_learn_restart": "Começar de novo",
+    "cube_mismatch": "O embaralhamento não confere",
+    "cube_orientation": "Embaralhe com o branco em cima e o verde na frente",
+    "cube_start_anyway": "Começar mesmo assim",
+    "cube_was_mismatch": "Nesta resolução o embaralhamento não conferia",
+    "cube_unsolved": "O cubo não parece resolvido, uma camada pode estar fora do lugar",
+    "cube_colors": "Mostre seu cubo de novo",
+    "cube_failed": "Não foi possível carregar a verificação do cubo. Recarregue a página e tente de novo."
   },
   "camera_link": {
     "title": "Timer por Câmera",
@@ -7194,7 +7257,9 @@
     "error_permission": "O acesso à câmera foi bloqueado. Permita o acesso nas configurações do navegador e recarregue a página.",
     "error_camera": "Não foi possível abrir a câmera. Se outro app estiver usando ela, feche esse app e tente de novo.",
     "error_encoder": "Este celular não consegue codificar o vídeo.",
-    "error_network": "Não foi possível conectar ao computador. O celular e o computador estão no mesmo Wi-Fi?"
+    "error_network": "Não foi possível conectar ao computador. O celular e o computador estão no mesmo Wi-Fi?",
+    "local_network": "O celular pode pedir permissão para dispositivos por perto. Permita: a imagem vai para o computador pelo Wi-Fi.",
+    "error_local_network": "O celular não deixa este navegador se conectar à rede local. Abra Configurações > Apps > seu navegador > Permissões e permita Dispositivos por perto."
   },
   "feature_tips": {
     "year_review_title": "Seu 2026 em retrospectiva",

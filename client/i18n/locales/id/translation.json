@@ -2037,6 +2037,8 @@
     "sounds_enabled_desc": "Matikan untuk membisukan semua suara di aplikasi",
     "smart_cube_scramble_sound": "Suara smart cube",
     "smart_cube_scramble_sound_desc": "Bunyikan bip pendek saat acakan smart cube selesai",
+    "camera_timer_sound": "Suara Camera Timer",
+    "camera_timer_sound_desc": "Bunyi klik saat waktu mulai dan bip saat kamera menghentikannya",
     "warmup_auto_save": "Simpan otomatis saat pemanasan",
     "warmup_auto_save_desc": "Di mode pemanasan, solve yang kamu tentukan tersimpan otomatis. Kamu bisa membatalkannya sampai solve berikutnya.",
     "warmup_auto_save_off": "Mati",
@@ -6683,7 +6685,8 @@
       "qiyitimer": "Timer QiYi, terhubung lewat Bluetooth.",
       "qiyiwired": "Timer kabel QiYi. Terhubung lewat jack headphone seperti Stackmat.",
       "magnet": "Timer mulai saat kamu mengangkat kubus dan berhenti saat kamu meletakkannya di meja, tanpa menyentuh layar. Perlu kubus magnetik dan aplikasi iOS atau Android. Pro.",
-      "watch": "Pakai Apple Watch dan letakkan tanganmu di meja. Waktu mulai saat kamu mengangkat tangan dan berhenti saat kamu meletakkannya kembali; HP menampilkan waktunya seperti layar Stackmat. Perlu Apple Watch dan aplikasi iPhone. Pro."
+      "watch": "Pakai Apple Watch dan letakkan tanganmu di meja. Waktu mulai saat kamu mengangkat tangan dan berhenti saat kamu meletakkannya kembali; HP menampilkan waktunya seperti layar Stackmat. Perlu Apple Watch dan aplikasi iPhone. Pro.",
+      "camera": "Kamera mengamati tanganmu. Waktu mulai saat kamu mengangkat tangan dari meja dan berhenti saat kedua tangan diletakkan kembali. Perlu komputer dengan Chrome atau Edge dan sebuah kamera."
     },
     "sections": {
       "getting-started": {
@@ -6791,6 +6794,31 @@
           "Jika timer terasa telat mulai atau tidak merespons sama sekali, kalibrasi ulang rubikmu: di Pengaturan > Rubik Saya, ketuk rubikmu lalu tekan Kalibrasi lagi pada kartu kalibrasi Magnet.",
           "Dengan opsi Ponsel terbalik di Pengaturan Cepat, kamu bisa memutar ponsel dan menaruh kubus di antara kamu dan ponsel. Layar timer dan menu samping akan berputar 180 derajat.",
           "Tanpa smart cube, kamu bisa memakai Lepas untuk Berhenti dengan timer Sentuh: saat selesai, taruh kubus atau tanganmu di atas meja, lalu ponsel akan mendeteksi getarannya dan menghentikan timer. Aktifkan di bagian atas Pengaturan Cepat dan atur sensitivitasnya sesuai mejamu. Fitur ini butuh Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Camera Timer",
+        "body": [
+          "Camera Timer mengamati tanganmu. Angkat satu tangan dari meja dan waktu mulai; letakkan kembali kedua tangan dan waktu berhenti. Kamu tidak perlu menaruh timer atau alas di meja.",
+          "Berjalan di komputer, di Chrome atau Edge. Kamu bisa memakai kamera yang tersambung ke komputer atau HP-mu. Video diproses di komputermu dan tidak diunggah ke server mana pun."
+        ],
+        "steps": [
+          "Pasang kamera setinggi bahu, menghadap ke meja. Kedua tangan dan rubik harus muat dengan leluasa di gambar, dan meja harus cukup terang.",
+          "Pilih Camera Timer dari menu di atas, tekan Buka kamera di panel kamera, lalu beri izin di browser.",
+          "Taruh rubik di depanmu dan letakkan kedua tangan mendatar di meja, di kiri dan kanannya. Kamu siap saat angkanya berubah hijau.",
+          "Angkat satu tangan dan waktu mulai. Setelah selesai, taruh rubik dan letakkan lagi kedua tangan mendatar di meja. Waktu berhenti saat lingkaran di sekitar tanganmu penuh."
+        ],
+        "notes": [
+          "Menunggu lingkaran penuh tidak menambah waktumu: waktu dihitung sampai saat tanganmu menyentuh meja.",
+          "Kamu juga bisa menepuk meja lalu langsung menarik tangan, seperti di StackMat. Syaratnya, rubik sudah ada di meja dan terlihat oleh kamera.",
+          "Kalau di tengah solve kamu menaruh rubik dan meletakkan kedua tangan mendatar, waktu berhenti.",
+          "Untuk memakai HP sebagai kamera, tekan Kamera HP di panel lalu pindai kode QR dengan HP. HP dan komputer harus berada di Wi-Fi yang sama; dari jaringan lain tidak bisa tersambung. Pasang HP mendatar, dan biarkan halamannya terbuka serta layarnya menyala selama solve. Jika HP Android meminta izin untuk perangkat di sekitar, izinkan.",
+          "Spasi tidak memulai Camera Timer, hanya menghentikan solve yang sedang berjalan. Kalau kamera tidak melihat tanganmu, akhiri solve dengan spasi. Kalau suara aktif, kamu mendengar bunyi pendek saat waktu mulai dan saat kamera menghentikannya. Kalau tidak terdengar, kamera tidak melihat tanganmu. Kalau waktu mulai tanpa sengaja, tekan Escape dan solve itu tidak disimpan.",
+          "Saat inspeksi aktif, angkatan tangan pertama memulai inspeksi. Setelah itu taruh rubik dan letakkan lagi tanganmu di meja; waktu mulai saat kamu mengangkat tangan. +2 dan DNF berlaku seperti biasa.",
+          "Panel memberi tahu kalau gambar terlalu gelap atau kamera tidak melihat tanganmu. Terangi meja atau arahkan kamera ke tanganmu. Dengan kamera HP, tombol Nyalakan lampu senter juga bisa muncul.",
+          "Kamu bisa menyimpan video setiap solve di komputermu. Saat kamera terbuka, tekan “Simpan video solve” di panel lalu pilih folder. Tidak ada yang direkam sampai kamu menyalakannya, dan video tidak diunggah ke mana pun.",
+          "Untuk 3x3, kamera juga bisa melihat rubikmu. Tekan “Tunjukkan rubikmu” di panel dan perlihatkan rubik yang sudah selesai. Kalau scramble tidak cocok, waktu tidak akan mulai kecuali kamu menekan “Tetap mulai”. Kalau rubik terlihat belum selesai, kamu diberi tahu setelah waktu berhenti. Waktumu tidak berubah dan tidak ada penalti.",
+          "Camera Timer tidak berfungsi di room."
         ]
       },
       "mobile": {
@@ -7081,6 +7109,7 @@
     "error_camera": "Tampilan kamera terhenti. Buka kembali kamera.",
     "error_brain": "Pelacakan tangan gagal dimulai. Muat ulang halaman dan coba lagi.",
     "warning_low_fps": "Kamera menghasilkan {{fps}} fps dan membutuhkan minimal {{min}}. Jika menggunakan kamera HP, atur resolusi ke 1080p atau lebih rendah, dan tambahkan pencahayaan.",
+    "warning_low_fps_phone": "Kamera menghasilkan {{fps}} fps dan membutuhkan minimal {{min}}.",
     "warning_dark": "Gambar terlalu gelap dan tanganmu sulit terlihat. Tambahkan pencahayaan.",
     "warning_low_res": "Resolusi kamera terlalu rendah ({{height}}p). Coba gunakan kamera dengan resolusi lebih tinggi.",
     "warning_slow": "Komputermu lambat memproses pelacakan tangan ({{ms}} ms per frame). Coba tutup tab lain.",
@@ -7089,10 +7118,44 @@
     "phone_scan": "Pindai kode QR dengan kamera HP. HP dan komputer harus berada di jaringan Wi-Fi yang sama.",
     "phone_connecting": "Menghubungkan ke HP",
     "phone_landscape": "Pegang HP secara horizontal",
+    "placement": "Pastikan pergelangan tanganmu tetap di dalam bingkai. Mundurkan HP sedikit atau miringkan ke bawah.",
     "phone_reconnect": "Hubungkan ulang",
-    "error_phone_lost": "Koneksi ke HP terputus. Pastikan halaman di HP masih terbuka dan keduanya berada di Wi-Fi yang sama.",
+    "error_phone_lost": "Tidak bisa terhubung ke HP. Pastikan halaman di HP masih terbuka dan keduanya berada di Wi-Fi yang sama.",
     "torch_on": "Nyalakan lampu senter",
-    "torch_off": "Matikan lampu senter"
+    "torch_off": "Matikan lampu senter",
+    "clip_save": "Simpan video solve",
+    "clip_save_hint": "Video setiap solve disimpan di folder yang kamu pilih di komputer ini dan tidak diunggah ke mana pun.",
+    "clip_saving": "Video disimpan ke {{folder}}",
+    "clip_folder": "Video: {{folder}}",
+    "clip_change_folder": "Ganti",
+    "clip_stop": "Matikan",
+    "clip_error_permission": "Video tidak tersimpan. Browser meminta izin lagi untuk folder {{folder}}.",
+    "clip_allow": "Izinkan",
+    "clip_error_missing": "Video tidak tersimpan. Folder {{folder}} tidak ditemukan.",
+    "clip_error_disk_full": "Video solve terakhir tidak tersimpan karena disk penuh.",
+    "clip_error_write": "Video solve terakhir gagal disimpan.",
+    "clip_error_encoder": "Komputer ini tidak bisa mengodekan video dari kamera.",
+    "clip_error_stopped": "Video tidak tersimpan. Perekaman gagal beberapa kali berturut-turut. Muat ulang halaman untuk mencoba lagi.",
+    "stop_with_space": "Kamera tidak bisa mengikuti solve ini lagi. Hentikan dengan spasi.",
+    "missing_hand_left": "Kamera tidak bisa melihat tangan kirimu",
+    "missing_hand_right": "Kamera tidak bisa melihat tangan kananmu",
+    "cube_learn": "Tunjukkan rubikmu",
+    "cube_learn_about": "Kamera memeriksa scramble sebelum waktu mulai, dan saat waktu berhenti, apakah rubik terlihat selesai. Warna rubikmu tetap di komputer ini.",
+    "cube_check": "Pemeriksaan rubik",
+    "cube_relearn": "Tunjukkan lagi",
+    "cube_learn_first": "Letakkan rubik yang sudah selesai di meja dengan satu sudut menghadap kamera",
+    "cube_learn_second": "Sekarang balikkan rubik, tetap dengan satu sudut menghadap kamera",
+    "cube_learn_hint": "Lakukan scramble dengan putih di atas dan hijau di depan.",
+    "cube_learn_cancel": "Batal",
+    "cube_learn_light": "Ada pantulan cahaya atau bayangan di rubik. Putar sedikit atau ubah cahayanya.",
+    "cube_learn_restart": "Mulai dari awal",
+    "cube_mismatch": "Scramble tidak cocok",
+    "cube_orientation": "Lakukan scramble dengan putih di atas dan hijau di depan",
+    "cube_start_anyway": "Tetap mulai",
+    "cube_was_mismatch": "Scramble di solve ini tidak cocok",
+    "cube_unsolved": "Rubik terlihat belum selesai, mungkin ada satu lapisan yang bergeser",
+    "cube_colors": "Tunjukkan rubikmu lagi",
+    "cube_failed": "Pemeriksaan rubik gagal dimuat. Muat ulang halaman dan coba lagi."
   },
   "camera_link": {
     "title": "Camera Timer",
@@ -7112,7 +7175,9 @@
     "error_permission": "Akses kamera diblokir. Izinkan di pengaturan browser lalu muat ulang halaman.",
     "error_camera": "Kamera tidak bisa dibuka. Kalau ada aplikasi lain yang memakainya, tutup dulu aplikasi itu lalu coba lagi.",
     "error_encoder": "HP ini tidak bisa memproses video.",
-    "error_network": "Tidak bisa terhubung ke komputer. Pastikan HP dan komputer terhubung ke Wi-Fi yang sama."
+    "error_network": "Tidak bisa terhubung ke komputer. Pastikan HP dan komputer terhubung ke Wi-Fi yang sama.",
+    "local_network": "HP-mu mungkin meminta izin untuk perangkat di sekitar. Izinkan, karena gambar dikirim ke komputermu lewat Wi-Fi.",
+    "error_local_network": "HP-mu tidak mengizinkan browser ini terhubung ke jaringan lokal. Buka Setelan > Aplikasi > browser-mu > Izin, lalu izinkan Perangkat di sekitar."
   },
   "feature_tips": {
     "year_review_title": "Rangkuman 2026 kamu",

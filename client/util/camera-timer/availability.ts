@@ -15,6 +15,8 @@ export interface CameraTimerManifest {
 	brain: string;
 	/** MediaPipe version the brain loads, for the debug log. */
 	mediapipe: string;
+	/** The cube check's worker, scramble-<hash>.js; null when the server has none. */
+	scramble: string | null;
 }
 
 /** Validates a fetched manifest. Pure. */
@@ -24,11 +26,20 @@ export function parseCameraTimerManifest(raw: unknown): CameraTimerManifest | nu
 	if (m.v !== 1) return null;
 	// The worker URL is built from this name, so it has to be exactly a brain file.
 	if (typeof m.brain !== 'string' || !/^brain-[0-9a-f]{6,64}\.js$/.test(m.brain)) return null;
-	return { v: 1, brain: m.brain, mediapipe: typeof m.mediapipe === 'string' ? m.mediapipe : '' };
+	return {
+		v: 1,
+		brain: m.brain,
+		mediapipe: typeof m.mediapipe === 'string' ? m.mediapipe : '',
+		scramble: typeof m.scramble === 'string' && /^scramble-[0-9a-f]{6,64}\.js$/.test(m.scramble) ? m.scramble : null,
+	};
 }
 
 export function cameraBrainUrl(manifest: CameraTimerManifest): string {
 	return CAMERA_TIMER_BASE + manifest.brain;
+}
+
+export function cameraCubeUrl(file: string): string {
+	return CAMERA_TIMER_BASE + file;
 }
 
 let probe: Promise<CameraTimerManifest | null> | null = null;

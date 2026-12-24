@@ -3,18 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { Flashlight, VideoCamera } from 'phosphor-react';
 import block from '../../styles/bem';
 import Button, { CommonType } from '../common/button/Button';
+import Header from '../layout/header/Header';
+import { onNewLinkToken, readLinkToken } from '../../util/camera-timer/phone/link_token';
 import { PhoneSender, phoneSenderSupported, SenderStatus } from '../../util/camera-timer/phone/sender';
 import './CameraLink.scss';
 
 const b = block('camera-link');
-
-const TOKEN_RE = /^[A-Za-z0-9_-]{22}$/;
-
-function readToken(): string | null {
-	if (typeof window === 'undefined') return null;
-	const token = window.location.hash.slice(1);
-	return TOKEN_RE.test(token) ? token : null;
-}
 
 function usePortrait(): boolean {
 	const [portrait, setPortrait] = useState(false);
@@ -43,11 +37,21 @@ export default function CameraLink() {
 	const portrait = usePortrait();
 
 	useEffect(() => {
-		setToken(readToken());
+		setToken(readLinkToken());
 		setSupported(phoneSenderSupported());
-		return () => {
+		const close = () => {
 			senderRef.current?.close();
 			senderRef.current = null;
+		};
+		// Another QR in this tab: the old link and its camera close, and the page starts over.
+		const stop = onNewLinkToken((next) => {
+			close();
+			setStatus(null);
+			setToken(next);
+		});
+		return () => {
+			stop();
+			close();
 		};
 	}, []);
 
@@ -68,11 +72,12 @@ export default function CameraLink() {
 	else if (stage === 'idle') line = t('camera_link.intro');
 	else line = t(`camera_link.${stage}`);
 
-	const live = stage !== 'idle' && stage !== 'error' && stage !== 'expired';
-	const canStart = supported && !!token && (stage === 'idle' || stage === 'error');
+	const live = stage !== 'idle' && !status?.ended;
+	const canStart = supported && !!token && (stage === 'idle' || stage === 'error') && !status?.used;
 
 	return (
 		<div className={b()}>
+			<Header path="/camera-link" title={t('camera_link.title')} />
 			<div className={b('head')}>
 				<VideoCamera weight="bold" aria-hidden="true" />
 				<span>{t('camera_link.title')}</span>
@@ -83,6 +88,7 @@ export default function CameraLink() {
 			</div>
 
 			<p className={b('line', { warn: stage === 'error' || stage === 'expired' || stage === 'lost' })}>{line}</p>
+			{stage === 'error' && status?.used && <p className={b('line', { warn: true })}>{t('camera_link.expired')}</p>}
 			{stage === 'connected' && portrait && <p className={b('line', { warn: true })}>{t('camera_link.landscape')}</p>}
 			{stage === 'connected' && <p className={b('hint')}>{t('camera_link.keep_open')}</p>}
 

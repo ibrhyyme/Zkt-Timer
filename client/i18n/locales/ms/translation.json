@@ -2037,6 +2037,8 @@
     "sounds_enabled_desc": "Matikan ini untuk senyapkan semua bunyi dalam aplikasi",
     "smart_cube_scramble_sound": "Bunyi smart cube",
     "smart_cube_scramble_sound_desc": "Mainkan bunyi bip pendek apabila scramble smart cube selesai",
+    "camera_timer_sound": "Bunyi Pemasa Kamera",
+    "camera_timer_sound_desc": "Mainkan bunyi klik apabila masa bermula dan bip apabila kamera menghentikannya",
     "warmup_auto_save": "Simpan automatik semasa warm-up",
     "warmup_auto_save_desc": "Dalam mod warm-up, solve yang dipilih disimpan secara automatik. Anda boleh membatalkannya sehingga solve seterusnya.",
     "warmup_auto_save_off": "Mati",
@@ -6683,7 +6685,8 @@
       "qiyitimer": "Pemasa QiYi, disambungkan melalui Bluetooth.",
       "qiyiwired": "Pemasa berwayar QiYi. Disambungkan melalui bicu fon kepala seperti Stackmat.",
       "magnet": "Pemasa bermula bila anda angkat kiub dan berhenti bila anda letakkannya di atas meja, tanpa menyentuh skrin. Memerlukan kiub magnetik dan aplikasi iOS atau Android. Pro.",
-      "watch": "Pakai Apple Watch anda dan rehatkan tangan di atas meja. Masa bermula bila anda angkat tangan dan berhenti bila anda letakkannya semula; telefon memaparkannya seperti paparan Stackmat. Memerlukan Apple Watch dan aplikasi iPhone. Pro."
+      "watch": "Pakai Apple Watch anda dan rehatkan tangan di atas meja. Masa bermula bila anda angkat tangan dan berhenti bila anda letakkannya semula; telefon memaparkannya seperti paparan Stackmat. Memerlukan Apple Watch dan aplikasi iPhone. Pro.",
+      "camera": "Kamera memerhatikan tangan anda. Masa bermula apabila anda mengangkat tangan dari meja dan berhenti apabila kedua-dua tangan diletakkan semula. Memerlukan komputer dengan Chrome atau Edge dan sebuah kamera."
     },
     "sections": {
       "getting-started": {
@@ -6791,6 +6794,31 @@
           "Jika pemasa lambat bermula atau tidak bertindak balas, tentukur kiub sekali lagi: dalam Tetapan > Kiub Saya, ketik kiub anda dan tekan Tentukur semula pada bahagian Penentukuran magnet.",
           "Dengan Telefon terbalik dalam Tetapan Pantas, anda boleh pusingkan telefon dan letakkan kiub di antara anda dan telefon. Paparan timer dan menu sisi akan berputar 180 darjah.",
           "Tanpa smart cube magnetik, anda boleh guna Lepas untuk Berhenti dengan Touch timer: bila selesai, letakkan kiub atau tangan anda di atas meja, dan telefon akan mengesan impak tersebut lalu memberhentikan timer. Aktifkan ciri ini di bahagian atas Tetapan Pantas dan laraskan kepekaannya mengikut kesesuaian meja anda. Memerlukan Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Pemasa Kamera",
+        "body": [
+          "Pemasa Kamera memerhatikan tangan anda. Angkat sebelah tangan dari meja dan masa bermula; letakkan semula kedua-dua tangan dan masa berhenti. Anda tidak perlu meletakkan timer atau alas di atas meja.",
+          "Ia berfungsi pada komputer, dalam Chrome atau Edge. Anda boleh menggunakan kamera yang disambungkan ke komputer atau telefon anda. Video diproses pada komputer anda dan tidak dimuat naik ke mana-mana pelayan."
+        ],
+        "steps": [
+          "Pasang kamera pada paras bahu, menghadap ke meja. Kedua-dua tangan dan kiub perlu muat dengan selesa dalam gambar, dan meja perlu cukup terang.",
+          "Pilih Pemasa Kamera daripada menu di atas, tekan Buka kamera dalam panel kamera dan beri kebenaran dalam pelayar.",
+          "Letakkan kiub di hadapan anda dan kedua-dua tangan rata di atas meja, di kiri dan kanannya. Anda sudah sedia apabila angka bertukar hijau.",
+          "Angkat sebelah tangan dan masa bermula. Apabila selesai, letakkan kiub dan letakkan semula kedua-dua tangan rata di atas meja. Masa berhenti apabila bulatan di sekeliling tangan anda penuh."
+        ],
+        "notes": [
+          "Menunggu bulatan penuh tidak memanjangkan masa anda: masa dikira sehingga saat tangan anda menyentuh meja.",
+          "Anda juga boleh menepuk meja dan terus menarik tangan, seperti pada StackMat. Untuk itu kiub mesti berada di atas meja dan dapat dilihat oleh kamera.",
+          "Jika di tengah-tengah solve anda meletakkan kiub dan kedua-dua tangan rata di atas meja, masa akan berhenti.",
+          "Untuk menggunakan telefon sebagai kamera, tekan Kamera telefon dalam panel dan imbas kod QR dengan telefon. Telefon dan komputer mesti menggunakan Wi-Fi yang sama; dari rangkaian lain ia tidak dapat bersambung. Pasang telefon secara mendatar, dan biarkan halaman terbuka serta skrin menyala semasa anda menyelesaikan kiub. Jika telefon Android meminta kebenaran untuk peranti berdekatan, benarkan.",
+          "Spacebar tidak memulakan Pemasa Kamera, ia hanya menghentikan solve yang sedang berjalan. Jika kamera tidak nampak tangan anda, tamatkan solve dengannya. Jika bunyi dihidupkan, anda mendengar bunyi pendek apabila masa bermula dan apabila kamera menghentikannya. Jika tiada bunyi, kamera tidak nampak tangan anda. Jika masa bermula tanpa sengaja, tekan Escape dan solve itu tidak disimpan.",
+          "Jika pemeriksaan diaktifkan, angkatan tangan yang pertama memulakan pemeriksaan. Kemudian letakkan kiub dan tangan anda semula di atas meja; masa bermula apabila anda mengangkat tangan. +2 dan DNF terpakai seperti biasa.",
+          "Panel akan memberitahu jika gambar terlalu gelap atau kamera tidak nampak tangan anda. Terangkan meja atau halakan kamera ke tangan anda. Dengan kamera telefon, butang Hidupkan lampu suluh juga mungkin muncul.",
+          "Anda boleh menyimpan video setiap solve pada komputer anda. Semasa kamera terbuka, tekan “Simpan video solve” pada panel dan pilih folder. Tiada apa-apa dirakam sehingga anda menghidupkannya, dan video tidak dimuat naik ke mana-mana.",
+          "Untuk 3x3, kamera juga boleh melihat kiub anda. Tekan “Tunjukkan kiub anda” pada panel dan tunjukkan kiub yang sudah selesai. Jika scramble tidak sepadan, masa tidak akan bermula kecuali anda menekan “Mula juga”. Jika kiub kelihatan belum selesai, anda diberitahu selepas masa berhenti. Masa anda tidak berubah dan tiada penalti.",
+          "Pemasa Kamera tidak berfungsi dalam bilik."
         ]
       },
       "mobile": {
@@ -7081,6 +7109,7 @@
     "error_camera": "Suapan kamera terhenti. Buka kamera semula.",
     "error_brain": "Penjejakan tangan tidak dapat dimulakan. Muat semula halaman dan cuba lagi.",
     "warning_low_fps": "Kamera memberikan {{fps}} bingkai sesaat dan memerlukan sekurang-kurangnya {{min}}. Dengan kamera telefon, tetapkan resolusi kepada 1080p atau lebih rendah, dan tambahkan pencahayaan.",
+    "warning_low_fps_phone": "Kamera memberikan {{fps}} bingkai sesaat dan memerlukan sekurang-kurangnya {{min}}.",
     "warning_dark": "Imej terlalu gelap dan tangan anda sukar dilihat. Tambahkan pencahayaan.",
     "warning_low_res": "Resolusi kamera rendah ({{height}}p). Cuba gunakan kamera dengan resolusi lebih tinggi.",
     "warning_slow": "Komputer anda tidak dapat menampung penjejakan tangan ({{ms}} ms setiap bingkai). Cuba tutup tab lain.",
@@ -7089,10 +7118,44 @@
     "phone_scan": "Imbas kod QR dengan kamera telefon anda. Telefon dan komputer mesti disambungkan ke Wi-Fi yang sama.",
     "phone_connecting": "Menyambung ke telefon",
     "phone_landscape": "Pegang telefon secara melintang",
+    "placement": "Pastikan pergelangan tangan anda berada di dalam bingkai. Jauhkan telefon sedikit atau condongkan ke bawah.",
     "phone_reconnect": "Sambung semula",
-    "error_phone_lost": "Sambungan ke telefon terputus. Adakah halaman masih dibuka pada telefon, dan kedua-duanya menggunakan Wi-Fi yang sama?",
+    "error_phone_lost": "Tidak dapat menghubungi telefon. Adakah halaman masih dibuka pada telefon, dan kedua-duanya menggunakan Wi-Fi yang sama?",
     "torch_on": "Hidupkan lampu suluh",
-    "torch_off": "Matikan lampu suluh"
+    "torch_off": "Matikan lampu suluh",
+    "clip_save": "Simpan video solve",
+    "clip_save_hint": "Video setiap solve disimpan dalam folder yang anda pilih pada komputer ini dan tidak dimuat naik ke mana-mana.",
+    "clip_saving": "Video disimpan ke {{folder}}",
+    "clip_folder": "Video: {{folder}}",
+    "clip_change_folder": "Tukar",
+    "clip_stop": "Matikan",
+    "clip_error_permission": "Video tidak disimpan. Pelayar meminta kebenaran sekali lagi untuk folder {{folder}}.",
+    "clip_allow": "Benarkan",
+    "clip_error_missing": "Video tidak disimpan. Folder {{folder}} tidak ditemui.",
+    "clip_error_disk_full": "Video solve terakhir tidak disimpan kerana cakera penuh.",
+    "clip_error_write": "Video solve terakhir tidak dapat disimpan.",
+    "clip_error_encoder": "Komputer ini tidak dapat mengekod video kamera.",
+    "clip_error_stopped": "Video tidak disimpan. Rakaman gagal beberapa kali berturut-turut. Muat semula halaman untuk cuba lagi.",
+    "stop_with_space": "Kamera tidak dapat mengikuti solve ini lagi. Hentikannya dengan spacebar.",
+    "missing_hand_left": "Kamera tidak dapat melihat tangan kiri anda",
+    "missing_hand_right": "Kamera tidak dapat melihat tangan kanan anda",
+    "cube_learn": "Tunjukkan kiub anda",
+    "cube_learn_about": "Kamera menyemak scramble sebelum masa bermula, dan apabila masa berhenti, sama ada kiub kelihatan selesai. Warna kiub anda kekal pada komputer ini.",
+    "cube_check": "Semakan kiub",
+    "cube_relearn": "Tunjukkan semula",
+    "cube_learn_first": "Letakkan kiub yang sudah selesai di atas meja dengan satu bucu menghadap kamera",
+    "cube_learn_second": "Sekarang terbalikkan kiub, masih dengan satu bucu menghadap kamera",
+    "cube_learn_hint": "Buat scramble dengan putih di atas dan hijau di depan.",
+    "cube_learn_cancel": "Batal",
+    "cube_learn_light": "Ada pantulan cahaya atau bayang pada kiub. Pusingkannya sedikit atau ubah pencahayaan.",
+    "cube_learn_restart": "Mula semula",
+    "cube_mismatch": "Scramble tidak sepadan",
+    "cube_orientation": "Buat scramble dengan putih di atas dan hijau di depan",
+    "cube_start_anyway": "Mula juga",
+    "cube_was_mismatch": "Scramble untuk solve ini tidak sepadan",
+    "cube_unsolved": "Kiub kelihatan belum selesai, mungkin satu lapisan teranjak",
+    "cube_colors": "Tunjukkan kiub anda semula",
+    "cube_failed": "Semakan kiub tidak dapat dimuatkan. Muat semula halaman dan cuba lagi."
   },
   "camera_link": {
     "title": "Camera Timer",
@@ -7112,7 +7175,9 @@
     "error_permission": "Akses kamera disekat. Benarkan akses dalam tetapan pelayar dan muat semula halaman.",
     "error_camera": "Kamera tidak dapat dibuka. Jika aplikasi lain sedang menggunakannya, tutup aplikasi tersebut dan cuba lagi.",
     "error_encoder": "Telefon ini tidak dapat mengekod video.",
-    "error_network": "Tidak dapat menyambung ke komputer. Adakah telefon dan komputer menggunakan Wi-Fi yang sama?"
+    "error_network": "Tidak dapat menyambung ke komputer. Adakah telefon dan komputer menggunakan Wi-Fi yang sama?",
+    "local_network": "Telefon anda mungkin meminta kebenaran untuk peranti berdekatan. Benarkan, kerana gambar dihantar ke komputer anda melalui Wi-Fi.",
+    "error_local_network": "Telefon anda tidak membenarkan pelayar ini menyambung ke rangkaian setempat. Buka Tetapan > Apl > pelayar anda > Kebenaran dan benarkan Peranti berdekatan."
   },
   "feature_tips": {
     "year_review_title": "Imbasan 2026 anda",

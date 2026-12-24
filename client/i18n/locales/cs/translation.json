@@ -2112,6 +2112,8 @@
     "sounds_enabled_desc": "Vypni pro ztišení všech zvuků v aplikaci",
     "smart_cube_scramble_sound": "Zvuk smart kostky",
     "smart_cube_scramble_sound_desc": "Při dokončení scramble na smart kostce krátce pípne",
+    "camera_timer_sound": "Zvuk kamerového timeru",
+    "camera_timer_sound_desc": "Při startu času krátce klikne, a když ho kamera zastaví, pípne",
     "warmup_auto_save": "Automatické ukládání v rozcvičce",
     "warmup_auto_save_desc": "V režimu rozcvičky se vybraná složení ukládají sama. Můžeš to vrátit zpět až do dalšího složení.",
     "warmup_auto_save_off": "Vypnuto",
@@ -6800,7 +6802,8 @@
       "qiyitimer": "Časovač QiYi připojený přes Bluetooth.",
       "qiyiwired": "Kabelový časovač QiYi. Připojuje se přes sluchátkový konektor jako Stackmat.",
       "magnet": "Časovač se spustí, když kostku zvedneš, a zastaví se, když ji položíš na stůl: bez dotyku obrazovky. Vyžaduje magnetickou kostku a aplikaci pro iOS nebo Android. Pro.",
-      "watch": "Nasaď si Apple Watch a polož ruku na stůl. Čas se spustí při zvednutí ruky a zastaví při jejím položení; telefon funguje jako displej Stackmatu. Vyžaduje Apple Watch a aplikaci pro iPhone. Pro."
+      "watch": "Nasaď si Apple Watch a polož ruku na stůl. Čas se spustí při zvednutí ruky a zastaví při jejím položení; telefon funguje jako displej Stackmatu. Vyžaduje Apple Watch a aplikaci pro iPhone. Pro.",
+      "camera": "Kamera sleduje tvé ruce. Čas se spustí, když zvedneš ruku ze stolu, a zastaví, když položíš obě zpátky. Potřebuješ počítač s Chromem nebo Edgem a kameru."
     },
     "sections": {
       "getting-started": {
@@ -6908,6 +6911,31 @@
           "Pokud se časovač spouští se zpožděním nebo vůbec, kostku znovu zkalibruj: v Nastavení > Moje kostky klepni na svou kostku a na kartě Kalibrace magnetu stiskni Kalibrovat znovu.",
           "S funkcí Telefon vzhůru nohama v Rychlém nastavení můžeš telefon otočit a položit kostku mezi sebe a mobil. Obrazovka časovače i boční menu se otočí o 180 stupňů.",
           "Bez magnetické kostky můžeš u dotykového časovače použít Zastavení položením (Drop to Stop): když doskládáš, odlož kostku nebo ruce na stůl a telefon díky otřesu časovač zastaví. Zapni to nahoře v Rychlém nastavení, kde si nastavíš i citlivost podle stolu. Vyžaduje Pro."
+        ]
+      },
+      "camera-timer": {
+        "title": "Kamerový timer",
+        "body": [
+          "Kamerový timer sleduje tvé ruce. Zvedneš ruku ze stolu a čas běží, položíš obě zpátky a čas se zastaví. Na stole nemusí být žádný časovač ani podložka.",
+          "Funguje na počítači v Chromu nebo Edgi. Použít můžeš kameru připojenou k počítači nebo svůj telefon. Video se zpracovává na tvém počítači a na žádný server se nenahrává."
+        ],
+        "steps": [
+          "Upevni kameru ve výšce ramene tak, aby mířila na stůl. Obě ruce i kostka se mají do obrazu pohodlně vejít a stůl má být dobře osvětlený.",
+          "V horní nabídce vyber Kamerový timer, v panelu kamery klikni na Zapnout kameru a povol ji v prohlížeči.",
+          "Polož kostku před sebe a ruce dlaněmi na stůl po obou jejích stranách. Až číslice zezelenají, můžeš začít.",
+          "Zvedni ruku a čas se rozběhne. Po složení odlož kostku a znovu polož obě ruce dlaněmi na stůl. Čas se zastaví, až se kruhy kolem rukou naplní."
+        ],
+        "notes": [
+          "Čekání na kruhy ti čas neprodlouží: počítá se do chvíle, kdy se ruce dotkly stolu.",
+          "Můžeš taky plácnout do stolu a ruce hned stáhnout jako na StackMatu. Kostka přitom musí ležet na stole a kamera ji musí vidět.",
+          "Když uprostřed skládání odložíš kostku a položíš obě ruce dlaněmi na stůl, čas se zastaví.",
+          "Pokud chceš jako kameru použít telefon, klikni v panelu na Kamera v telefonu a naskenuj telefonem QR kód. Telefon i počítač musí být na stejné Wi-Fi, z jiné sítě se nepřipojí. Upevni telefon naležato a při skládání nech stránku otevřenou a displej zapnutý. Když se telefon s Androidem zeptá na povolení pro zařízení v okolí, povol ho.",
+          "Mezerník Kamerový timer nespouští, jen zastaví běžící složení. Když kamera tvé ruce nezachytí, ukonči složení mezerníkem. Se zapnutými zvuky uslyšíš krátký zvuk, když se čas spustí a když ho kamera zastaví. Pokud ho neslyšíš, kamera tvé ruce nezachytila. Když se čas spustí omylem, stiskni Escape a složení se neuloží.",
+          "Při zapnuté inspekci první zvednutí ruky spustí inspekci. Potom odlož kostku a vrať ruce na stůl; čas se rozběhne, když zvedneš ruku. +2 a DNF platí jako obvykle.",
+          "Když je obraz tmavý nebo kamera nevidí tvé ruce, panel to napíše. Osvětli stůl nebo natoč kameru k rukám. U kamery v telefonu se může objevit i tlačítko Rozsvítit svítilnu.",
+          "Video každého složení si můžeš nechat v počítači. Když je kamera zapnutá, klikni v panelu na „Ukládat videa složení“ a vyber složku. Dokud to nezapneš, nic se nenahrává, a videa se nikam neodesílají.",
+          "U 3x3 se kamera může dívat i na kostku. Klikni v panelu na „Ukázat kostku“ a ukaž jí složenou kostku. Když scramble nesedí, čas se nespustí, dokud neklikneš na „Přesto začít“. Když kostka nevypadá složená, dozvíš se to po zastavení. Tvůj čas se nemění a žádný trest se nepřidává.",
+          "V místnostech Kamerový timer nefunguje."
         ]
       },
       "mobile": {
@@ -7204,6 +7232,7 @@
     "error_camera": "Přenos z kamery se zastavil. Zapni kameru znovu.",
     "error_brain": "Nepodařilo se spustit sledování rukou. Obnov stránku a zkus to znovu.",
     "warning_low_fps": "Kamera dává {{fps}} snímků za sekundu, potřeba je aspoň {{min}}. U kamery v telefonu nastav rozlišení na 1080p nebo nižší a přidej světlo.",
+    "warning_low_fps_phone": "Kamera dává {{fps}} snímků za sekundu, potřeba je aspoň {{min}}.",
     "warning_dark": "Obraz je tmavý a ruce nejsou dobře vidět. Přidej víc světla.",
     "warning_low_res": "Rozlišení kamery je příliš nízké ({{height}}p). Zkus kameru s vyšším rozlišením.",
     "warning_slow": "Počítač nestíhá sledovat ruce ({{ms}} ms na snímek). Zkus zavřít ostatní panely.",
@@ -7212,10 +7241,44 @@
     "phone_scan": "Naskenuj QR kód fotoaparátem v telefonu. Telefon i počítač musí být na stejné Wi-Fi.",
     "phone_connecting": "Připojování k telefonu",
     "phone_landscape": "Otoč telefon na šířku",
+    "placement": "Zápěstí drž uvnitř rámečku. Dej telefon trochu dál nebo ho skloň dolů.",
     "phone_reconnect": "Znovu připojit",
-    "error_phone_lost": "Spojení s telefonem se přerušilo. Máš na telefonu stránku stále otevřenou a jste na stejné Wi-Fi?",
+    "error_phone_lost": "K telefonu se nejde připojit. Máš na něm stránku stále otevřenou a jsou obě zařízení na stejné Wi-Fi?",
     "torch_on": "Rozsvítit svítilnu",
-    "torch_off": "Zhasnout svítilnu"
+    "torch_off": "Zhasnout svítilnu",
+    "clip_save": "Ukládat videa složení",
+    "clip_save_hint": "Video každého složení se uloží do složky, kterou si na tomto počítači vybereš, a nikam se nenahrává.",
+    "clip_saving": "Videa se ukládají do složky {{folder}}",
+    "clip_folder": "Videa: {{folder}}",
+    "clip_change_folder": "Změnit",
+    "clip_stop": "Vypnout",
+    "clip_error_permission": "Videa se neukládají. Prohlížeč znovu potřebuje povolení pro složku {{folder}}.",
+    "clip_allow": "Povolit",
+    "clip_error_missing": "Videa se neukládají. Složka {{folder}} nebyla nalezena.",
+    "clip_error_disk_full": "Video posledního složení se neuložilo, protože je disk plný.",
+    "clip_error_write": "Video posledního složení se nepodařilo uložit.",
+    "clip_error_encoder": "Tento počítač neumí obraz z kamery převést na video.",
+    "clip_error_stopped": "Videa se neukládají. Nahrávání několikrát po sobě selhalo. Obnov stránku a zkus to znovu.",
+    "stop_with_space": "Kamera už nemůže toto složení sledovat. Zastav ho mezerníkem.",
+    "missing_hand_left": "Kamera nevidí tvou levou ruku",
+    "missing_hand_right": "Kamera nevidí tvou pravou ruku",
+    "cube_learn": "Ukázat kostku",
+    "cube_learn_about": "Kamera před startem času zkontroluje scramble a po zastavení se podívá, jestli kostka vypadá složená. Barvy tvé kostky zůstávají na tomto počítači.",
+    "cube_check": "Kontrola kostky",
+    "cube_relearn": "Ukázat znovu",
+    "cube_learn_first": "Polož složenou kostku na stůl rohem ke kameře",
+    "cube_learn_second": "Teď kostku otoč vzhůru nohama, zase rohem ke kameře",
+    "cube_learn_hint": "Scramble dělej s bílou nahoře a zelenou vpředu.",
+    "cube_learn_cancel": "Zrušit",
+    "cube_learn_light": "Na kostce je odlesk nebo stín. Trochu ji otoč nebo změň světlo.",
+    "cube_learn_restart": "Začít znovu",
+    "cube_mismatch": "Scramble nesedí",
+    "cube_orientation": "Dělej scramble s bílou nahoře a zelenou vpředu",
+    "cube_start_anyway": "Přesto začít",
+    "cube_was_mismatch": "U tohoto složení scramble neseděl",
+    "cube_unsolved": "Kostka nevypadá složená, možná je jedna vrstva pootočená",
+    "cube_colors": "Ukaž svou kostku znovu",
+    "cube_failed": "Kontrolu kostky se nepodařilo načíst. Obnov stránku a zkus to znovu."
   },
   "camera_link": {
     "title": "Kamerový časovač",
@@ -7235,7 +7298,9 @@
     "error_permission": "Přístup ke kameře byl zablokován. Povol ho v nastavení prohlížeče a obnov stránku.",
     "error_camera": "Kameru se nepodařilo otevřít. Pokud ji používá jiná aplikace, zavři ji a zkus to znovu.",
     "error_encoder": "Tento telefon nedokáže kódovat video.",
-    "error_network": "K počítači se nepodařilo připojit. Jsou telefon i počítač na stejné Wi-Fi?"
+    "error_network": "K počítači se nepodařilo připojit. Jsou telefon i počítač na stejné Wi-Fi?",
+    "local_network": "Telefon se může zeptat na povolení pro zařízení v okolí. Povol ho, obraz jde do počítače přes Wi-Fi.",
+    "error_local_network": "Telefon nedovoluje tomuto prohlížeči připojit se k místní síti. Otevři Nastavení > Aplikace > tvůj prohlížeč > Oprávnění a povol Zařízení v okolí."
   },
   "feature_tips": {
     "year_review_title": "Tvůj rok 2026",
