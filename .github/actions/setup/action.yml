@@ -1,0 +1,40 @@
+name: Set up the project
+description: Node, node_modules and the Prisma client, shared by the parallel verify jobs of deploy.yml
+
+outputs:
+  cache-hit:
+    description: '"true" when node_modules came from the cache'
+    value: ${{ steps.modules.outputs.cache-hit }}
+  cache-key:
+    description: Key to save node_modules under after a miss
+    value: ${{ steps.modules.outputs.cache-primary-key }}
+
+runs:
+  using: composite
+  steps:
+    # Matches both Dockerfile stages.
+    - name: Setup Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+
+    # The key covers everything an install reads, and there are no restore-keys: any change
+    # to these files installs from scratch, frozen-lockfile check included.
+    - name: Restore node_modules
+      id: modules
+      uses: actions/cache/restore@v6
+      with:
+        path: node_modules
+        key: node_modules-ubuntu-24.04-node24-${{ hashFiles('package.json', 'yarn.lock', 'vendor/**') }}
+
+    # Skipped on a hit: Yarn 1 would download every package again before it notices
+    # that node_modules is already right.
+    - name: Install dependencies
+      if: steps.modules.outputs.cache-hit != 'true'
+      run: yarn install --frozen-lockfile
+      shell: bash
+
+    # Explicit so tsc never depends on @prisma/client's postinstall having run.
+    - name: Generate Prisma client
+      run: npx prisma generate
+      shell: bash

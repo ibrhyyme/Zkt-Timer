@@ -13,10 +13,11 @@
 		"compile-server": "babel server --out-dir ./build/server --extensions \".ts,.js,.jsx,.tsx\" -s --config-file ./prod.babelrc --ignore \"**/__tests__/**\",\"**/__test__/**\"",
 		"compile-client": "babel client --out-dir ./build/client --extensions \".ts,.js,.jsx,.tsx\" -s --config-file ./prod.babelrc --ignore \"**/__tests__/**\",\"**/__test__/**\"",
 		"compile-shared": "babel shared --out-dir ./build/shared --extensions \".ts,.js,.jsx,.tsx\" -s --config-file ./prod.babelrc --ignore \"**/__tests__/**\",\"**/__test__/**\"",
+		"compile": "concurrently --kill-others-on-fail \"yarn compile-server\" \"yarn compile-client\" \"yarn compile-shared\"",
 		"stamp-sw": "node -e \"const fs=require('fs');const f='public/sw.js';const s=fs.readFileSync(f,'utf8');fs.writeFileSync(f,s.replace('__DEPLOY_VERSION__',process.env.RELEASE_NAME||Date.now().toString()));\"",
 		"bundle:native": "node build-native-bundle.js",
 		"bundle:ota": "node build-native-bundle.js && node build-ota-zip.js",
-		"deploy": "graphql-codegen && yarn build && yarn stamp-sw && yarn bundle:ota && yarn compile-server && yarn compile-client && yarn compile-shared"
+		"deploy": "graphql-codegen && concurrently --kill-others-on-fail \"yarn build && yarn stamp-sw && yarn bundle:ota\" \"yarn compile\""
 	},
 	"engines": {
 		"node": ">=20"

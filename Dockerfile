@@ -65,9 +65,18 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
+# Non-root user — container escape sonrasinda root erisim engeli
+# node:*-slim image'inda 'node' user'i (UID 1000) hazir gelir, onu kullaniyoruz.
+# Every file gets its owner while it is written: the install runs as node and each COPY
+# below carries --chown. Never a `chown -R /app` at the end: it copies all of node_modules
+# into a second layer (2-3.5 min per deploy, plus over a minute of image export).
+# /app must stay writable: the server writes sitemaps and uploads under it.
+RUN chown node:node /app
+USER node
+
 # Sadece production bağımlılıklarını yüklemek için package.json
-COPY package.json yarn.lock ./
-COPY vendor ./vendor
+COPY --chown=node:node package.json yarn.lock ./
+COPY --chown=node:node vendor ./vendor
 # --ignore-engines: Yarn 1.x'in engine uyumluluk taraması, --production filtrelemesinden
 # ÖNCE (Fetching packages aşamasında) yarn.lock'taki TÜM girdileri (devDependencies dahil)
 # kontrol ediyor. Runtime'da hiç kurulmayacak bir dev paketinin engines aralığı
@@ -78,42 +87,38 @@ RUN yarn install --production --frozen-lockfile --ignore-engines --network-timeo
 
 # Builder aşamasından derlenmiş dosyaları al
 # 1. Server kodu (Compiled JS)
-COPY --from=builder /app/build/server ./server
+COPY --chown=node:node --from=builder /app/build/server ./server
 # 2. Shared kodu (Compiled JS)
-COPY --from=builder /app/build/shared ./shared
+COPY --chown=node:node --from=builder /app/build/shared ./shared
 # 2b. Shared data (JSON dosyalari Babel tarafindan derlenmiyor — runtime'da require ile yukleniyor)
-COPY --from=builder /app/shared/data ./shared/data
+COPY --chown=node:node --from=builder /app/shared/data ./shared/data
 # 3. Client build dosyaları (Nginx için gerekli statik dosyalar)
-COPY --from=builder /app/dist ./dist
+COPY --chown=node:node --from=builder /app/dist ./dist
 # 3b. Ana paketin source map'i (esbuild.js yazar). dist/ disinda: public degil, yalniz
 # hata raporlarini cozmek icin sunucu okur (server/util/client_crash/source_map.ts).
-COPY --from=builder /app/sourcemaps ./sourcemaps
+COPY --chown=node:node --from=builder /app/sourcemaps ./sourcemaps
 # 4. Public klasörü (Resimler vs. için)
-COPY --from=builder /app/public ./public
+COPY --chown=node:node --from=builder /app/public ./public
 # 5. Prisma şeması ve client (Runtime'da gerekebilir)
-COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=builder /app/schema.prisma ./schema.prisma
-COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
+COPY --chown=node:node --from=builder /app/node_modules/.prisma ./node_modules/.prisma
+COPY --chown=node:node --from=builder /app/schema.prisma ./schema.prisma
+COPY --chown=node:node --from=builder /app/prisma.config.ts ./prisma.config.ts
 
 # KRITIK: Server kodu, runtime'da 'client/util/algorithms' klasörüne ihtiyaç duyuyor.
 # Bu yüzden derlenmiş client kodunu (build/client) değil, orijinal client kaynak kodunun bir kısmını da kopyalamalıyız.
 # Ancak build edilen server dosyasının içinde require yolu '../../../client/...' şeklindedir.
 # Bu yapıya uymak için 'client' klasörünü oluşturup içine gerekli dosyaları koymalıyız.
 # Not: 'build/client' zaten derlenmiş JS dosyalarıdır, server bunları kullanabilir.
-COPY --from=builder /app/build/client ./client
+COPY --chown=node:node --from=builder /app/build/client ./client
 # i18n çeviri JSON dosyaları (Babel bunları derlemiyor, runtime'da require ile yükleniyor)
-COPY --from=builder /app/client/i18n/locales ./client/i18n/locales
+COPY --chown=node:node --from=builder /app/client/i18n/locales ./client/i18n/locales
 
 # Entrypoint script - container başlarken prisma db push çalıştırır
-COPY docker-entrypoint.sh ./docker-entrypoint.sh
+COPY --chown=node:node docker-entrypoint.sh ./docker-entrypoint.sh
 RUN chmod +x ./docker-entrypoint.sh
 
-# Non-root user — container escape sonrasinda root erisim engeli
-# node:*-slim image'inda 'node' user'i (UID 1000) hazir gelir, onu kullaniyoruz.
 # /app/public/uploads klasoru kullanici tarafindan yazilabilir olmali (volume mount)
-RUN mkdir -p /app/public/uploads && \
-    chown -R node:node /app
-USER node
+RUN mkdir -p /app/public/uploads
 
 EXPOSE 3000
 

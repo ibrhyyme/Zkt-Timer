@@ -9,7 +9,7 @@
  *   yarn build && yarn bundle:native && node scripts/smoke-client-render.js
  *
  * Every request off the local origin is aborted, so CI never talks to production and
- * GraphQL calls fail the way they do offline. CHROME_PATH runs a system Chrome locally.
+ * GraphQL calls fail the way they do offline. CHROME_PATH runs a system Chrome (CI and locally).
  */
 const http = require('http');
 const fs = require('fs');
@@ -61,7 +61,9 @@ function serve() {
 	return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
-async function checkRoute(browser, origin, route) {
+const hasContent = () => document.querySelector('#app')?.childElementCount > 0;
+
+async function openRoute(browser, origin, route) {
 	const context = await browser.newContext();
 	await context.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
 	const page = await context.newPage();
@@ -69,15 +71,10 @@ async function checkRoute(browser, origin, route) {
 	page.on('pageerror', (e) => errors.push(e.stack || String(e)));
 
 	await page.goto(origin + route, {waitUntil: 'domcontentloaded'});
-	let rendered = await page
-		.waitForFunction(() => document.querySelector('#app')?.childElementCount > 0, null, {timeout: RENDER_TIMEOUT_MS})
+	const rendered = await page
+		.waitForFunction(hasContent, null, {timeout: RENDER_TIMEOUT_MS})
 		.then(() => true, () => false);
-	if (rendered) {
-		await page.waitForTimeout(SETTLE_MS);
-		rendered = await page.evaluate(() => document.querySelector('#app')?.childElementCount > 0);
-	}
-	await context.close();
-	return {route, rendered, errors};
+	return {route, page, rendered, errors};
 }
 
 (async () => {
@@ -89,9 +86,13 @@ async function checkRoute(browser, origin, route) {
 	const origin = `http://127.0.0.1:${server.address().port}`;
 	const browser = await chromium.launch({executablePath: process.env.CHROME_PATH || undefined});
 
+	// All routes load side by side; the settle wait starts once the slowest one has rendered.
+	const opened = await Promise.all(ROUTES.map((route) => openRoute(browser, origin, route)));
+	await new Promise((resolve) => setTimeout(resolve, SETTLE_MS));
+
 	let failed = false;
-	for (const route of ROUTES) {
-		const {rendered, errors} = await checkRoute(browser, origin, route);
+	for (const {route, page, rendered: renderedOnce, errors} of opened) {
+		const rendered = renderedOnce && (await page.evaluate(hasContent));
 		console.log(`${rendered ? 'OK  ' : 'FAIL'} ${route}`);
 		for (const e of errors) console.log(`     page error: ${e.split('\n').slice(0, 4).join('\n     ')}`);
 		if (!rendered) failed = true;

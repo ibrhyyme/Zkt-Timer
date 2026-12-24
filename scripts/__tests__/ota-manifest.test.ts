@@ -36,13 +36,13 @@ describe('buildFileManifest', () => {
 		fs.rmSync(tmp, {recursive: true, force: true});
 	});
 
-	it('lists every file with a forward-slash path relative to the bundle root', () => {
-		const names = buildFileManifest(bundle, filesDir).map((e) => e.file_name.replace(/\.br$/, ''));
+	it('lists every file with a forward-slash path relative to the bundle root', async () => {
+		const names = (await buildFileManifest(bundle, filesDir)).map((e) => e.file_name.replace(/\.br$/, ''));
 		expect(names.sort()).toEqual(['dist/locales/tr.json', 'index.html', 'public/images/a-copy.png', 'public/images/a.png']);
 	});
 
-	it('hashes the original bytes and serves a copy that restores them', () => {
-		for (const entry of buildFileManifest(bundle, filesDir)) {
+	it('hashes the original bytes and serves a copy that restores them', async () => {
+		for (const entry of await buildFileManifest(bundle, filesDir)) {
 			const original = fs.readFileSync(path.join(bundle, entry.file_name.replace(/\.br$/, '')));
 			const served = fs.readFileSync(path.join(filesDir, '..', entry.file));
 			const restored = entry.file_name.endsWith('.br') ? zlib.brotliDecompressSync(served) : served;
@@ -52,15 +52,15 @@ describe('buildFileManifest', () => {
 		}
 	});
 
-	it('brotli-compresses only when it makes the file smaller', () => {
-		const byName = Object.fromEntries(buildFileManifest(bundle, filesDir).map((e) => [e.file_name, e]));
+	it('brotli-compresses only when it makes the file smaller', async () => {
+		const byName = Object.fromEntries((await buildFileManifest(bundle, filesDir)).map((e) => [e.file_name, e]));
 		expect(byName['index.html.br']).toBeDefined();
 		expect(byName['public/images/a.png']).toBeDefined();
 		expect(byName['public/images/a.png'].file).toBe(`files/${byName['public/images/a.png'].file_hash}`);
 	});
 
-	it('names served files by content, so identical files share one download', () => {
-		const entries = buildFileManifest(bundle, filesDir);
+	it('names served files by content, so identical files share one download', async () => {
+		const entries = await buildFileManifest(bundle, filesDir);
 		const a = entries.find((e) => e.file_name === 'public/images/a.png');
 		const copy = entries.find((e) => e.file_name === 'public/images/a-copy.png');
 		expect(a.file).toBe(copy.file);

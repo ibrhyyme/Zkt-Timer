@@ -8,15 +8,17 @@ on:
   workflow_dispatch:
 
 jobs:
-  # esbuild does not typecheck and the server builds straight from git, so this
-  # is the only gate between a type error or a failing test and production.
-  # Node 24 matches both Dockerfile stages.
-  verify:
-    # The server always deploys origin/main, so verifying any other branch would
-    # check code that is not the code shipped. Skipping verify skips deploy too.
+  # esbuild does not typecheck and the server builds straight from git, so the three
+  # verify jobs are the only gate between a type error or a failing test and
+  # production. They run side by side and deploy needs all of them.
+  #
+  # The server always deploys origin/main, so verifying any other branch would
+  # check code that is not the code shipped. A skipped verify job skips deploy too.
+  #
+  # The runner is pinned: a move of ubuntu-latest once broke the browser check
+  # (2026-12-14). The node_modules cache key in .github/actions/setup names it too.
+  verify-types:
     if: github.ref == 'refs/heads/main'
-    # Pinned: ubuntu-latest moved to 26.04 and Playwright 1.58 cannot install
-    # Chromium there (2026-12-14). Move on together with a Playwright upgrade.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
 
@@ -24,24 +26,47 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v6
-      with:
-        node-version: '24'
-        cache: 'yarn'
-
-    - name: Install dependencies
-      run: yarn install --frozen-lockfile
-
-    # Explicit so tsc never depends on @prisma/client's postinstall having run.
-    - name: Generate Prisma client
-      run: npx prisma generate
+    - name: Set up the project
+      id: setup
+      uses: ./.github/actions/setup
 
     - name: Type check
       run: npx -y -p typescript@5.6 tsc --noEmit
 
+    # Saved from the shortest job only, so the upload never holds up the deploy.
+    - name: Save node_modules for the next run
+      if: steps.setup.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: node_modules
+        key: ${{ steps.setup.outputs.cache-key }}
+
+  verify-tests:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Set up the project
+      uses: ./.github/actions/setup
+
     - name: Tests
       run: yarn test --silent
+
+  verify-bundle:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Set up the project
+      uses: ./.github/actions/setup
 
     # tsc and Jest (ts-jest) never see the code production runs: the Docker build
     # compiles the server with babel (prod.babelrc), and babel can emit JS that tsc
@@ -49,9 +74,7 @@ jobs:
     # value kept its raw `@(...)`, and the site crash-looped). Compile the same way.
     - name: Compile like the Docker build
       run: |
-        yarn compile-server
-        yarn compile-shared
-        yarn compile-client
+        yarn compile
         npx babel scripts/emit-graphql-schema.ts --out-dir build/scripts --extensions .ts --config-file ./prod.babelrc
 
     - name: Syntax check compiled output
@@ -86,14 +109,14 @@ jobs:
         yarn build
         yarn bundle:native
 
-    - name: Install Chromium
-      run: npx playwright install --with-deps chromium
-
+    # The runner image ships Google Chrome, so no browser is downloaded.
     - name: Render check in a browser
+      env:
+        CHROME_PATH: /usr/bin/google-chrome
       run: node scripts/smoke-client-render.js
 
   deploy:
-    needs: verify
+    needs: [verify-types, verify-tests, verify-bundle]
     runs-on: ubuntu-latest
     timeout-minutes: 45
 

@@ -39,12 +39,15 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
+const {promisify} = require('util');
 const AdmZip = require('adm-zip');
 
 const ROOT = __dirname;
 const BUNDLE = path.join(ROOT, 'native-bundle');
 const OUT_DIR = path.join(ROOT, 'dist', 'ota');
 const FILES_SUBDIR = 'files';
+// The async call runs on libuv's thread pool, so files compress in parallel (same bytes as the sync one).
+const brotliCompress = promisify(zlib.brotliCompress);
 
 function listFiles(dir) {
 	return fs
@@ -58,15 +61,16 @@ function listFiles(dir) {
  * plus '.br' when the served copy is brotli), file_hash the lowercase hex SHA-256 of
  * the original bytes, file the served name relative to dist/ota/.
  */
-function buildFileManifest(bundleDir, filesDir) {
+async function buildFileManifest(bundleDir, filesDir) {
 	fs.mkdirSync(filesDir, {recursive: true});
-	return listFiles(bundleDir)
+	const rels = listFiles(bundleDir)
 		.map((abs) => path.relative(bundleDir, abs).split(path.sep).join('/'))
-		.sort()
-		.map((rel) => {
+		.sort();
+	return Promise.all(
+		rels.map(async (rel) => {
 			const raw = fs.readFileSync(path.join(bundleDir, rel));
 			const hash = crypto.createHash('sha256').update(raw).digest('hex');
-			const br = zlib.brotliCompressSync(raw, {
+			const br = await brotliCompress(raw, {
 				params: {
 					[zlib.constants.BROTLI_PARAM_QUALITY]: zlib.constants.BROTLI_MAX_QUALITY,
 					[zlib.constants.BROTLI_PARAM_SIZE_HINT]: raw.length,
@@ -81,10 +85,11 @@ function buildFileManifest(bundleDir, filesDir) {
 				file: `${FILES_SUBDIR}/${served}`,
 				size: useBr ? br.length : raw.length,
 			};
-		});
+		})
+	);
 }
 
-function main() {
+async function main() {
 	require('dotenv').config();
 
 	// First native version that ships the local-bundle architecture (Capgo plugin,
@@ -107,7 +112,7 @@ function main() {
 	zip.addLocalFolder(BUNDLE); // adds contents at zip root → index.html at root
 	zip.writeZip(path.join(OUT_DIR, fileName));
 
-	const files = buildFileManifest(BUNDLE, path.join(OUT_DIR, FILES_SUBDIR));
+	const files = await buildFileManifest(BUNDLE, path.join(OUT_DIR, FILES_SUBDIR));
 
 	const latest = {
 		version,
