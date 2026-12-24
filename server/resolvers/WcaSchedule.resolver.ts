@@ -12,12 +12,12 @@ import {
 } from '../schemas/WcaSchedule.schema';
 import {GraphQLContext} from '../@types/interfaces/server.interface';
 import {getIntegration} from '../models/integration';
-import {WcaApiService} from '../services/WcaApiService';
 import {buildCompetitionDetail, ZktViewerIdentity} from '../services/WcifTransformer';
-import {fetchDataFromCache, createRedisKey, RedisNamespace, deleteKeyInRedis, getValueFromRedis, setKeyInRedis} from '../services/redis';
+import {fetchDataFromCache, createRedisKey, RedisNamespace, deleteKeyInRedis, getValueFromRedis, setKeyIfAbsent} from '../services/redis';
 import {logger} from '../services/logger';
-import {getWcaLiveData as wcaLiveGetData, fetchLiveRoundView as wcaLiveFetchRound, fetchRecentRecords} from '../services/WcaLiveService';
+import {getWcaLiveData as wcaLiveGetData, fetchLiveRoundView as wcaLiveFetchRound, fetchRecentRecords, toZktRoundView} from '../services/WcaLiveService';
 import {isWcaV1Id, parseV1PersonId} from '../services/WcaV1LiveAdapter';
+import {readPageWcif, redisStore} from '../services/wca_page_cache';
 import {fetchV1Overview, fetchV1CompetitorResults} from '../services/WcaV1LiveService';
 import {ensureNotificationState} from '../services/WcaNotificationState';
 import {ensureLifecycleForViewer} from '../services/CompetitionLifecycleDiscovery';
@@ -26,14 +26,16 @@ import {ZktFederationService} from '../services/ZktFederationService';
 import {
 	isZktCompetitionId,
 	zktSlugOf,
+	applyZktOwnRegistration,
+	isKnownZktRegistration,
 	zktWcifLiveFields,
 	zktDetailToLiveOverview,
-	zktRoundToWcaLiveResults,
 	zktCompetitorToWcaLive,
 	zktRecordsToWcaLive,
 	zktRecordsToRecentFeed,
 	applyZktDualChance,
 } from '../services/ZktWcaAdapter';
+import {createRefusalReport, createRequestBudget, createResilientCache, isRefusal} from '../services/zkt_federation_cache';
 import {checkRateLimit} from '../services/rate_limit';
 import {federationUnavailableError} from '../util/federation_error';
 import GraphQLError from '../util/graphql_error';
@@ -49,15 +51,34 @@ function getErrorType(err: any): string {
 	return 'unknown';
 }
 
-const WCIF_CACHE_TTL = 60; // 60 seconds — assignments updated during live competition
 const WCA_LIVE_ROUND_TTL = 60;
-const WCA_LIVE_ROUND_FINISHED_TTL = 24 * 60 * 60; // 24 hours for finished rounds — results don't change
-const WCA_LIVE_OVERVIEW_TTL = 60;
+// A finished round is still reopened or corrected now and then.
+const WCA_LIVE_ROUND_FINISHED_TTL = 10 * 60;
+// Up to a request per round, so an overview we already have is shown at once
+// and renewed behind it. The requests themselves are budgeted where they go out.
+const overviewCache = createResilientCache({
+	store: redisStore,
+	budget: createRequestBudget({high: Infinity, normal: Infinity, low: Infinity}),
+	report: createRefusalReport('wca_overview'),
+});
+const OVERVIEW_FRESH_MS = 30 * 1000;
+const OVERVIEW_KEEP_S = 24 * 60 * 60;
 const WCA_LIVE_COMPETITOR_TTL = 60;
 
 const WCA_LIVE_ENDPOINT = process.env.WCA_LIVE_API_URL || 'https://live.worldcubeassociation.org/api';
 
 const WCA_RECENT_RECORDS_TTL = 3 * 60; // 3 minutes
+
+/** What `read` answers, or null when it fails or takes longer than `ms`. */
+function nullAfter<T>(ms: number, read: Promise<T>): Promise<T | null> {
+	return Promise.race([
+		read.catch((): null => null),
+		new Promise<null>((resolve) => {
+			const timer = setTimeout(() => resolve(null), ms);
+			(timer as any).unref?.();
+		}),
+	]);
+}
 
 @Resolver()
 export class WcaScheduleResolver {
@@ -158,13 +179,12 @@ export class WcaScheduleResolver {
 			}
 
 			// If user is registered and accepted, automatically set up notification state (fire-and-forget)
-			if (detail && wcaId && detail.myRegistrationStatus === 'accepted') {
-				const myPerson = (archive.wcif_data as any).persons?.find((p: any) => p.wcaId === wcaId);
+			if (detail && detail.myRegistrationStatus === 'accepted') {
+				const myPerson = (archive.wcif_data as any).persons?.find((p: any) => p.registrantId === detail.myRegistrantId);
 				ensureNotificationState(
 					ctx.user.id,
 					input.competitionId,
-					wcaId,
-					myPerson?.name || '',
+					{wcaId, registrantId: detail.myRegistrantId, name: myPerson?.name || ''},
 					(archive.wcif_data as any).schedule?.startDate || '',
 					(archive.wcif_data as any).schedule?.numberOfDays || 1,
 				).catch((err: any) => {
@@ -190,41 +210,38 @@ export class WcaScheduleResolver {
 		}
 
 		// 2. Archive doesn't exist — fetch current data (WCIF + Live)
-		const cacheKey = createRedisKey(RedisNamespace.WCA_WCIF, input.competitionId);
-
-		const wcifData = await fetchDataFromCache(
-			cacheKey,
-			() => WcaApiService.fetchCompetitionWcif(input.competitionId),
-			WCIF_CACHE_TTL
-		);
+		// Asked together, so the first viewer waits for the slower one and not for both.
+		const [wcifData, live] = await Promise.all([
+			readPageWcif(input.competitionId),
+			wcaLiveGetData(input.competitionId).catch((err: any) => {
+				if (!isRefusal(err)) {
+					logger.warn('[WcaLive] getWcaLiveData failed', {
+						competitionId: input.competitionId,
+						error: err?.message || String(err),
+						errorType: getErrorType(err),
+					});
+				}
+				return null;
+			}),
+		]);
 
 		if (!wcifData) return null;
 
 		const detail = buildCompetitionDetail(wcifData, wcaId, wcaUserId);
 
-		try {
-			const liveData = await wcaLiveGetData(input.competitionId);
-			if (liveData) {
-				detail.wcaLiveCompId = liveData.compId;
-				detail.wcaLiveCompetitors = liveData.competitors;
-				detail.wcaLiveRoundMap = liveData.roundMap;
-			}
-		} catch (err: any) {
-			logger.warn('[WcaLive] getWcaLiveData failed', {
-				competitionId: input.competitionId,
-				error: err?.message || String(err),
-				errorType: getErrorType(err),
-			});
+		if (live) {
+			detail.wcaLiveCompId = live.compId;
+			detail.wcaLiveCompetitors = live.competitors;
+			detail.wcaLiveRoundMap = live.roundMap;
 		}
 
 		// If user is registered and accepted, automatically set up notification state (fire-and-forget)
-		if (detail && wcaId && detail.myRegistrationStatus === 'accepted') {
-			const myPerson = (wcifData as any).persons?.find((p: any) => p.wcaId === wcaId);
+		if (detail && detail.myRegistrationStatus === 'accepted') {
+			const myPerson = (wcifData as any).persons?.find((p: any) => p.registrantId === detail.myRegistrantId);
 			ensureNotificationState(
 				ctx.user.id,
 				input.competitionId,
-				wcaId,
-				myPerson?.name || '',
+				{wcaId, registrantId: detail.myRegistrantId, name: myPerson?.name || ''},
 				(wcifData as any).schedule?.startDate || '',
 				(wcifData as any).schedule?.numberOfDays || 1,
 			).catch((err: any) => {
@@ -236,8 +253,7 @@ export class WcaScheduleResolver {
 		}
 
 		// Groups / schedule / official-results tracking for this viewer.
-		// Unlike the line above it needs no WCA id: a first-timer is matched on
-		// their WCA account id. Fire-and-forget, never throws.
+		// Fire-and-forget, never throws.
 		if (detail && detail.myRegistrationStatus === 'accepted') {
 			ensureLifecycleForViewer({
 				userId: ctx.user.id,
@@ -286,20 +302,19 @@ export class WcaScheduleResolver {
 				return overview as WcaLiveCompetitionOverview;
 			}
 
-			const cacheKey = createRedisKey(
-				RedisNamespace.WCA_WCIF,
-				`liveoverview:${input.competitionId}`
-			);
-
-			return await fetchDataFromCache(
-				cacheKey,
-				() => this.fetchLiveOverview(input.competitionId),
-				WCA_LIVE_OVERVIEW_TTL
+			return await overviewCache.read(
+				createRedisKey(RedisNamespace.WCA_WCIF, `overview:${input.competitionId}`).key,
+				() =>
+					this.fetchLiveOverview(input.competitionId).catch((err: any) => {
+						// One competition's failure, never a reason to pause the others.
+						throw Object.assign(new Error(err?.message), {status: 502});
+					}),
+				{freshMs: OVERVIEW_FRESH_MS, keepSeconds: OVERVIEW_KEEP_S}
 			);
 		} catch (err: any) {
 			// Deliberate errors (federation unavailable) go to the client as they are.
 			if (err instanceof GraphQLError) throw err;
-			logger.warn('[WcaLive] overview failed', {
+			if (!isRefusal(err)) logger.warn('[WcaLive] overview failed', {
 				competitionId: input.competitionId,
 				error: err?.message || String(err),
 				errorType: getErrorType(err),
@@ -320,7 +335,7 @@ export class WcaScheduleResolver {
 					input.liveRoundId
 				);
 				if (!r) return null;
-				return zktRoundToWcaLiveResults(r) as WcaLiveRoundResults;
+				return (await toZktRoundView(input.competitionId, r)) as WcaLiveRoundResults;
 			}
 
 			const cacheKey = createRedisKey(
@@ -328,32 +343,23 @@ export class WcaScheduleResolver {
 				`liveround:${input.competitionId}:${input.liveRoundId}`
 			);
 
-			// Manual cache: apply different TTL based on round.finished status
-			// Finished rounds never change → 24 hour cache; active rounds use 60 seconds
 			const cached = await getValueFromRedis(cacheKey);
-			let result: WcaLiveRoundResults | null;
-			if (cached) {
-				result = JSON.parse(cached);
-			} else {
-				result = await wcaLiveFetchRound(input.liveRoundId);
-				if (result && result.results && result.results.length > 0) {
-					const ttl = result.finished ? WCA_LIVE_ROUND_FINISHED_TTL : WCA_LIVE_ROUND_TTL;
-					await setKeyInRedis(cacheKey, JSON.stringify(result), ttl);
-				}
-			}
+			if (cached) return JSON.parse(cached);
 
-			// If empty/null result returned, clear cache so next request retries
-			if (!result || !result.results || result.results.length === 0) {
-				try {
-					await deleteKeyInRedis(cacheKey);
-				} catch (err: any) {
-					logger.warn('[WcaLive] cache delete failed', {error: err?.message});
+			const result: WcaLiveRoundResults | null = await wcaLiveFetchRound(input.liveRoundId);
+			// An empty round is not stored, so the next request asks again.
+			if (result?.results?.length > 0) {
+				const ttl = result.finished ? WCA_LIVE_ROUND_FINISHED_TTL : WCA_LIVE_ROUND_TTL;
+				if (!(await setKeyIfAbsent(cacheKey, JSON.stringify(result), ttl))) {
+					// The live poller stored a newer copy while this one was on its way.
+					const newer = await getValueFromRedis(cacheKey);
+					if (newer) return JSON.parse(newer);
 				}
 			}
 
 			return result;
 		} catch (err: any) {
-			logger.warn('[WcaLive] round results failed', {
+			if (!isRefusal(err)) logger.warn('[WcaLive] round results failed', {
 				liveRoundId: input.liveRoundId,
 				error: err?.message || String(err),
 				errorType: getErrorType(err),
@@ -421,7 +427,7 @@ export class WcaScheduleResolver {
 
 			return result;
 		} catch (err: any) {
-			logger.warn('[WcaLive] competitor results failed', {
+			if (!isRefusal(err)) logger.warn('[WcaLive] competitor results failed', {
 				personLiveId: input.personLiveId,
 				error: err?.message || String(err),
 				errorType: getErrorType(err),
@@ -455,18 +461,22 @@ export class WcaScheduleResolver {
 		// federation call. Capped so a slow federation never holds up a page that
 		// would otherwise come straight from the archive: without it the rounds just
 		// show no chance labels.
-		const fedDetail: Promise<any> = Promise.race([
-			ZktFederationService.fetchCompetitionDetail(slug).catch(() => null),
-			new Promise((resolve) => {
-				const timer = setTimeout(() => resolve(null), 3000);
-				(timer as any).unref?.();
-			}),
-		]);
+		const fedDetail: Promise<any> = nullAfter(3000, ZktFederationService.fetchCompetitionDetail(slug));
+
+		// The viewer's own entry for this competition. Personal, so it is read per
+		// member and never stored with the page. Asked only when the WCIF does not
+		// say, and a site that does not answer costs the label, not the page.
+		const readOwnRegistration = async (): Promise<any> => {
+			if (!zkt?.zktUserId || !process.env.ZKT_INTERNAL_API_SECRET) return null;
+			// Longer than the cache waits before it falls back to its last copy.
+			const mine: any = await nullAfter(5000, ZktFederationService.fetchAccountCompetitions(zkt.zktUserId));
+			return mine?.items?.find((c: any) => c.slug === slug || c.id === slug) ?? null;
+		};
 
 		const finishWith = async (wcif: any, liveOverride?: any): Promise<WcaCompetitionDetail | null> => {
 			const detail = buildCompetitionDetail(wcif, wcaId, wcaUserId, zkt);
 			if (!detail) return null;
-			applyZktDualChance(detail, await fedDetail);
+			applyZktDualChance(detail, await fedDetail, wcif);
 			detail.competitionId = competitionId; // keep the prefixed id for sub-routes
 			if (liveOverride) {
 				detail.wcaLiveCompId = liveOverride.compId;
@@ -489,8 +499,7 @@ export class WcaScheduleResolver {
 			// row, so the cron never had anything to notify them about.
 			// Gated on the RESOLVED person, not on wcaId: federation members have no
 			// WCA id, so the old `wcaId &&` guard silently skipped every one of them.
-			// The cron matches on wca_id OR person_name, and the name is what a ZKT
-			// row can supply.
+			// The cron finds a ZKT competitor by registration number (live_person_match.ts).
 			if (detail.myRegistrantId != null && detail.myRegistrationStatus === 'accepted') {
 				const myPerson = wcif?.persons?.find(
 					(p: any) => p.registrantId === detail.myRegistrantId
@@ -500,10 +509,8 @@ export class WcaScheduleResolver {
 					competitionId,
 					// No WCA id on a ZKT row: the federation publishes none, so storing
 					// the viewer's own would be a key that matches nothing here and
-					// reads as if the person competed under it. The cron falls back to
-					// person_name, which is what a ZKT result carries.
-					'',
-					myPerson?.name || '',
+					// reads as if the person competed under it.
+					{registrantId: detail.myRegistrantId, name: myPerson?.name || ''},
 					wcif?.schedule?.startDate || '',
 					wcif?.schedule?.numberOfDays || 1,
 				).catch((err: any) => {
@@ -522,6 +529,11 @@ export class WcaScheduleResolver {
 					identity: {wcaId, wcaUserId, zktUserId: zkt?.zktUserId, zktId: zkt?.zktId},
 				});
 			}
+			// After the wiring above, which needs the registration number of the WCIF.
+			applyZktOwnRegistration(
+				detail,
+				isKnownZktRegistration(detail.myRegistrationStatus) ? null : await readOwnRegistration()
+			);
 			return detail;
 		};
 

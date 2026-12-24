@@ -164,3 +164,12 @@ describe('buildZktAnnouncementText', () => {
 		expect(a.title).toBe('ZKT Ankara: registration is open');
 	});
 });
+
+it("names a group of the second day by its round's number on that day", () => {
+	const second = {...entry('333-r2-g1', 'competitor', '2026-11-08T08:00:00Z'), roundNumber: 1};
+	const text = (e: TimelineEntry) =>
+		new CompetitionGroupsPublishedNotification(stubInput, {...meta(), summary: {...summary, competing: [e]}}).detail();
+	expect(text(second)).toContain('3x3 1. Tur Grup 1');
+	// A row written before the number was kept falls back to the code.
+	expect(text(entry('333-r2-g1', 'competitor', '2026-11-08T08:00:00Z'))).toContain('3x3 2. Tur Grup 1');
+});

@@ -7,7 +7,8 @@ import {CompetitionFollow, FollowCompetitorInput} from '../schemas/CompetitionFo
 import {getPrisma} from '../database';
 import {getIntegration} from '../models/integration';
 import {Consts} from '../../shared/consts';
-import {getWcaLiveData, fetchLiveRoundResults} from '../services/WcaLiveService';
+import {ensureWatches} from '../services/CompetitionLifecycleDiscovery';
+import {baselineRounds} from '../services/WcaNotificationState';
 import {logger} from '../services/logger';
 
 @Resolver()
@@ -49,80 +50,56 @@ export class CompetitionFollowResolver {
 			}
 		}
 
-		// Limit check (max 5 per competition)
-		const existingCount = await getPrisma().competitionFollow.count({
-			where: {
-				user_id: user.id,
-				competition_id: competitionId,
-			},
-		});
-
 		// Existing follow check (idempotent)
-		const existing = await getPrisma().competitionFollow.findUnique({
-			where: {
-				user_id_competition_id_followed_registrant_id: {
-					user_id: user.id,
-					competition_id: competitionId,
-					followed_registrant_id: input.registrant_id,
-				},
-			},
-		});
-
-		if (existing) {
-			return existing as any;
-		}
-
-		if (existingCount >= Consts.MAX_COMPETITION_FOLLOWS) {
-			throw new GraphQLError(
-				ErrorCode.FORBIDDEN,
-				`Max ${Consts.MAX_COMPETITION_FOLLOWS} follows per competition`
-			);
-		}
-
-		const created = await getPrisma().competitionFollow.create({
-			data: {
+		const mine = {
+			user_id_competition_id_followed_registrant_id: {
 				user_id: user.id,
 				competition_id: competitionId,
 				followed_registrant_id: input.registrant_id,
-				followed_wca_id: input.wca_id ?? null,
-				followed_name: name,
 			},
-		});
+		};
+		const existing = await getPrisma().competitionFollow.findUnique({where: mine});
+		if (existing) return existing as any;
 
-		// Backfill: mark existing/finished rounds in competition as "notification sent"
-		// Otherwise, the next cron tick would send push for all past rounds (50+ notification spam)
+		// What this person already did there is not news to a new follower. Written
+		// together with the follow, so the cron never sees one without the other.
+		const known = await baselineRounds(competitionId, {wcaId: input.wca_id, registrantId: input.registrant_id, name});
+
+		let created: any;
 		try {
-			const liveData = await getWcaLiveData(competitionId).catch(() => null);
-			if (liveData?.roundMap?.length) {
-				await Promise.allSettled(
-					liveData.roundMap.map(async (rm: {activityCode: string; liveRoundId: string}) => {
-						const round = await fetchLiveRoundResults(rm.liveRoundId, competitionId).catch(() => null);
-						if (!round) return;
-						const hasResults = round.results?.some((r: {best: number}) => r.best && r.best > 0);
-						// Round finished OR has existing results → mark notification as sent
-						if (round.finished || hasResults) {
-							await getPrisma()
-								.competitionFollowNotifiedRound.create({
-									data: {
-										follow_id: created.id,
-										activity_code: rm.activityCode,
-										result_notified: true,
-										finish_notified: !!round.finished,
-									},
-								})
-								.catch(() => {/* unique constraint catch — idempotent */});
-						}
-					}),
-				);
-			}
-		} catch (err: any) {
-			logger.warn('[CompetitionFollow] backfill failed — user may receive old notifications', {
-				followId: created.id,
-				err: err?.message,
+			created = await getPrisma().$transaction(async (tx) => {
+				// One follow at a time per user, so parallel taps cannot pass the limit together.
+				await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`follow:${user.id}`}))`;
+				const count = await tx.competitionFollow.count({where: {user_id: user.id, competition_id: competitionId}});
+				if (count >= Consts.MAX_COMPETITION_FOLLOWS) {
+					throw new GraphQLError(
+						ErrorCode.FORBIDDEN,
+						`Max ${Consts.MAX_COMPETITION_FOLLOWS} follows per competition`
+					);
+				}
+				return tx.competitionFollow.create({
+					data: {
+						user_id: user.id,
+						competition_id: competitionId,
+						followed_registrant_id: input.registrant_id,
+						followed_wca_id: input.wca_id ?? null,
+						followed_name: name,
+						notified_rounds: {create: known},
+					},
+				});
 			});
+		} catch (err: any) {
+			// The same follow twice at once: the other request wrote it.
+			if (err?.code !== 'P2002') throw err;
+			created = await getPrisma().competitionFollow.findUnique({where: mine});
 		}
 
-		return created as any;
+		// The crons read the competition's dates from its watch.
+		ensureWatches([competitionId]).catch((err: any) =>
+			logger.warn('[CompetitionFollow] watch failed', {competitionId, err: err?.message})
+		);
+
+		return created;
 	}
 
 	@Authorized([Role.LOGGED_IN])

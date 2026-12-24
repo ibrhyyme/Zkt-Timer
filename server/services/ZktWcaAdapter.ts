@@ -37,17 +37,25 @@ export function chanceOfGroup(groupNumber: number | null | undefined, totalGroup
 	return groupNumber <= totalGroups / 2 ? 1 : 2;
 }
 
+/** Which federation round is behind each round code of its WCIF. */
+function wcifRoundMap(wcif: any): {activityCode: string; roundId: string}[] {
+	const ext = (wcif?.extensions || []).find((e: any) => typeof e?.id === 'string' && e.id.startsWith('org.zktimer'));
+	return ext?.data?.roundMap || [];
+}
+
 /**
  * Dual Chance rounds of a federation competition detail, keyed by the WCIF round
- * code ("333-r1") with the round's group count. A day-split event has two rounds
- * under one code; if either is a Dual Chance round its group count is the one kept.
+ * code ("333-r1") with the round's group count. On an event split over two days the
+ * WCIF counts the rounds on from day to day while the federation starts each day at 1,
+ * so the code comes from the WCIF's own round map when there is one.
  */
-export function zktDualChanceRounds(d: any): Map<string, number> {
+export function zktDualChanceRounds(d: any, wcif?: any): Map<string, number> {
+	const codes = new Map<string, string>(wcifRoundMap(wcif).map((m: any) => [m.roundId, m.activityCode]));
 	const out = new Map<string, number>();
 	for (const ev of d?.events || []) {
 		for (const r of ev.rounds || []) {
 			if (r?.dualChance !== true) continue;
-			out.set(`${ev.eventId}-r${r.roundNumber}`, (r.groups || []).length);
+			out.set(codes.get(r.roundId) ?? `${ev.eventId}-r${r.roundNumber}`, (r.groups || []).length);
 		}
 	}
 	return out;
@@ -62,8 +70,8 @@ const GROUP_CODE = /^(.+-r\d+)-g(\d+)$/;
  * federation unreachable and nothing cached) the page simply shows no chance
  * labels, which is what it showed before.
  */
-export function applyZktDualChance(detail: any, fed: any): void {
-	const dual = zktDualChanceRounds(fed);
+export function applyZktDualChance(detail: any, fed: any, wcif?: any): void {
+	const dual = zktDualChanceRounds(fed, wcif);
 	if (!detail || dual.size === 0) return;
 
 	const chanceOfCode = (activityCode: string | null | undefined): number | null => {
@@ -125,10 +133,7 @@ export function zktWcifLiveFields(
 	wcaLiveRoundMap: {activityCode: string; liveRoundId: string}[];
 	wcaLiveCompetitors: {wcaId?: string; liveId: string; name: string}[];
 } {
-	const ext = (wcif?.extensions || []).find(
-		(e: any) => typeof e?.id === 'string' && e.id.startsWith('org.zktimer')
-	);
-	const roundMap = (ext?.data?.roundMap || []).map((m: any) => ({
+	const roundMap = wcifRoundMap(wcif).map((m) => ({
 		activityCode: m.activityCode,
 		liveRoundId: m.roundId,
 	}));
@@ -252,9 +257,20 @@ export function zktDetailToLiveOverview(d: any, compId: string): any {
 		const fr = [...(ev.rounds || [])].sort((a: any, b: any) => b.roundNumber - a.roundNumber)[0];
 		if (fr) finalFormat.set(ev.eventId, fr.format);
 	}
+	// Days that each hold their own final crown one podium each. Only the day tells those
+	// apart, and only the day and the number lead back to the final they came from.
+	const dayFinalOf = (p: any) =>
+		p.dayLabel
+			? (d.events || [])
+					.find((ev: any) => ev.eventId === p.eventId)
+					?.rounds?.find((r: any) => r.isFinal && r.dayLabel === p.dayLabel)
+			: undefined;
 	const podiums = (d.podiums || []).map((p: any) => ({
 		eventId: p.eventId,
 		eventName: p.eventName || WcaApiService.getEventName(p.eventId),
+		dayLabel: p.dayLabel ?? undefined,
+		dayIndex: dayFinalOf(p)?.dayIndex,
+		roundNumber: dayFinalOf(p)?.roundNumber,
 		sortBy: sortByOf(finalFormat.get(p.eventId) || 'AO5'),
 		entries: (p.entries || []).map((e: any) => ({
 			ranking: e.ranking ?? undefined,
@@ -390,8 +406,35 @@ export function zktDetailToLiveOverview(d: any, compId: string): any {
 	return {compId, name: d.name || '', events, schedule, records: [], podiums};
 }
 
-/** federation PublicRoundResults → WcaLiveRoundResults */
-export function zktRoundToWcaLiveResults(r: any): any {
+/**
+ * The viewer's registration as the page shows it. The WCIF is public and names
+ * the approved only, so whoever is still waiting comes from `own`: their entry
+ * in the member's own list (fetchAccountCompetitions), which has no rejected or
+ * withdrawn entries. An older WCIF, or an archived one, still lists everyone.
+ */
+export function applyZktOwnRegistration(
+	detail: {
+		myRegistrationStatus: string | null;
+		myDayLabel: string | null;
+		days: {label: string; date: string}[];
+	},
+	own: {registrationStatus?: string; dayDate?: string | null} | null
+): void {
+	if (isKnownZktRegistration(detail.myRegistrationStatus)) return;
+	detail.myRegistrationStatus = own ? (own.registrationStatus === 'APPROVED' ? 'accepted' : 'pending') : null;
+	detail.myDayLabel = detail.days.find((d) => own?.dayDate?.startsWith(d.date))?.label ?? null;
+}
+
+export function isKnownZktRegistration(wcifStatus: string | null): boolean {
+	return wcifStatus === 'accepted' || wcifStatus === 'pending';
+}
+
+/**
+ * federation PublicRoundResults → WcaLiveRoundResults. The federation's rows name
+ * a competitor only by an opaque key; `registrantIds` (that key → registration
+ * number) is what lets a row say which of two namesakes it belongs to.
+ */
+export function zktRoundToWcaLiveResults(r: any, registrantIds?: Map<string, number>): any {
 	return {
 		roundActivityCode: `${r.eventId}-r${r.roundNumber}`,
 		roundName: roundName(r.roundNumber),
@@ -409,6 +452,7 @@ export function zktRoundToWcaLiveResults(r: any): any {
 			personWcaId: res.competitor?.wcaId || undefined,
 			personCountryIso2: res.competitor?.country || undefined,
 			personLiveId: String(res.competitor?.id ?? ''),
+			personRegistrantId: registrantIds?.get(res.competitor?.id),
 			singleRecordTag: res.recordTags?.single || undefined,
 			averageRecordTag: res.recordTags?.average || undefined,
 			// Federation already computes advancement: clinched = green, questionable = orange.
@@ -416,7 +460,7 @@ export function zktRoundToWcaLiveResults(r: any): any {
 			advancingQuestionable: !!res.questionable,
 			chances: chancesOf(res),
 		})),
-		liveEntries: liveEntriesOf(r),
+		liveEntries: liveEntriesOf(r, registrantIds),
 	};
 }
 
@@ -426,11 +470,12 @@ export function zktRoundToWcaLiveResults(r: any): any {
  * federation has already cut every card to what may be public, so nothing is
  * filtered here.
  */
-function liveEntriesOf(r: any): any[] | undefined {
+function liveEntriesOf(r: any, registrantIds?: Map<string, number>): any[] | undefined {
 	if (!Array.isArray(r?.liveEntries)) return undefined;
 	return r.liveEntries.map((e: any) => ({
 		personName: e.competitor?.name || '',
 		personLiveId: String(e.competitor?.id ?? ''),
+		personRegistrantId: registrantIds?.get(e.competitor?.id),
 		personCountryIso2: e.competitor?.country || undefined,
 		groupNumber: e.group ?? undefined,
 		chance: e.chance ?? 1,

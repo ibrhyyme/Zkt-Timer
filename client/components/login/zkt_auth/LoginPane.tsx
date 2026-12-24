@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Eye, EyeSlash, Check, ArrowRight } from 'phosphor-react';
 import { UserAccount } from '../../../@types/generated/graphql';
 import { useInput } from '../../../util/hooks/useInput';
-import { getRedirectLink } from '../../../util/auth/login';
+import { getRedirectLink, withRedirect } from '../../../util/auth/login';
 import block from '../../../styles/bem';
 import EmailSuggestionBanner from './EmailSuggestionBanner';
 import {timerPath} from '../../../util/timer_path';
@@ -103,7 +103,7 @@ export default function LoginPane({ onFieldFill, onSubmitSuccess, onSubmitError 
 			const gqlErr = err?.graphQLErrors?.[0];
 			if (gqlErr?.extensions?.code === 'EMAIL_NOT_VERIFIED') {
 				const targetEmail = (gqlErr.extensions?.email as string) || email;
-				window.location.href = `/verify-email?email=${encodeURIComponent(targetEmail)}`;
+				window.location.href = withRedirect(`/verify-email?email=${encodeURIComponent(targetEmail)}`, getRedirectLink());
 				return;
 			}
 			setError(err.message || t('zkt_auth.error_invalid_credentials'));

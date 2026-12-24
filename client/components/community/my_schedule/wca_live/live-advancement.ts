@@ -5,17 +5,22 @@
 // in zekakuputurkiye-site `lib/zkt/advancement.ts` (a port of wca-live
 // `advancing.ex`). The live standings exist only here, built from what the
 // public may see (live-status-rows.ts), so the same math runs on them here.
-// This file is that math, kept line-for-line with the site's version minus the
-// Çift Şans branch (a Çift Şans round keeps the group view, which has no
-// colours). Change one, change both; the site's test vectors are mirrored in
-// __tests__/live_advancement.test.ts.
+//
+// It must name the same people as the site's version, but it is not the same
+// text. The site takes scoring and ranking from its `calc.ts`; here the average
+// is the shared `cardAverage` (FMC times 100, past ten minutes to the second)
+// and best, comparison and ranking are small copies of `calc.ts`. The Çift Şans
+// branch is left out: those rounds get no colours while they run. A change to
+// `advancement.ts` or `calc.ts` on the site is repeated here; the site's test
+// vectors are mirrored in __tests__/live_advancement.test.ts.
+
+import {cardAverage} from '../../../../../shared/zkt_judge';
 
 export type ZktFormat = 'BO1' | 'BO2' | 'BO3' | 'MO3' | 'AO5' | 'AO12';
 export type ZktAdvancementType = 'RANKING' | 'PERCENT' | 'ATTEMPT_RESULT';
 
 // -1 = DNF, -2 = DNS.
 const DNF = -1;
-const DNS = -2;
 // Best possible attempt for the "everyone does their best" hypothetical.
 const BEST_CASE_CS = 1;
 
@@ -32,10 +37,6 @@ export interface AdvancementInput {
 
 function isValidAttempt(value: number | null | undefined): boolean {
 	return value !== null && value !== undefined && value > 0;
-}
-
-function isDnfOrDns(value: number | null | undefined): boolean {
-	return value === DNF || value === DNS;
 }
 
 export function getAttemptCount(format: ZktFormat): number {
@@ -69,36 +70,10 @@ function calculateBest(attempts: (number | null | undefined)[]): number | null {
 	return Math.min(...valid);
 }
 
-function calculateAverage(attempts: (number | null | undefined)[], format: ZktFormat): number | null {
-	if (!formatHasAverage(format)) return null;
-
-	const attemptCount = getAttemptCount(format);
-	const relevant = attempts.slice(0, attemptCount);
-	if (relevant.length < attemptCount || relevant.some((a) => a === null || a === undefined)) return null;
-
-	const values = relevant as number[];
-
-	if (format === 'MO3') {
-		if (values.some((v) => isDnfOrDns(v))) return DNF;
-		const sum = values.reduce((a, b) => a + b, 0);
-		return Math.round(sum / 3);
-	}
-
-	// AO5 / AO12: drop best + worst, average the middle n-2.
-	const dnfCount = values.filter((v) => isDnfOrDns(v)).length;
-	if (dnfCount >= 2) return DNF;
-	const sorted = [...values].sort((a, b) => {
-		if (isDnfOrDns(a)) return 1;
-		if (isDnfOrDns(b)) return -1;
-		return a - b;
-	});
-	const middle = sorted.slice(1, attemptCount - 1);
-	const sum = middle.reduce((a, b) => a + b, 0);
-	return Math.round(sum / (attemptCount - 2));
-}
-
-function scored(id: string, attempts: (number | null | undefined)[], format: ZktFormat) {
-	return {id, best: calculateBest(attempts), average: calculateAverage(attempts, format)};
+function scored(id: string, attempts: (number | null | undefined)[], format: ZktFormat, eventId: string) {
+	// Attempts a shorter format no longer counts stay on the card (9p2a).
+	const counted = attempts.slice(0, getAttemptCount(format));
+	return {id, best: calculateBest(counted), average: cardAverage(counted, format, eventId)};
 }
 
 function compareValue(a: number | null, b: number | null): number {
@@ -122,6 +97,12 @@ function compareResults(
 	return compareValue(a.best, b.best);
 }
 
+// Not entered yet, DNF and DNS cannot be ordered against each other: one value
+// for all three, so the tie key agrees with compareValue.
+function monotonicValue(v: number | null): number {
+	return v !== null && v > 0 ? v : Number.POSITIVE_INFINITY;
+}
+
 interface Ranked {
 	id: string;
 	best: number | null;
@@ -139,7 +120,7 @@ function rankResults(results: {id: string; best: number | null; average: number 
 	for (let i = 0; i < sorted.length; i++) {
 		const r = sorted[i];
 		const primary = sortByAverage ? r.average : r.best;
-		const key = `${primary}|${r.best}`;
+		const key = `${monotonicValue(primary)}|${monotonicValue(r.best)}`;
 		if (key !== lastKey) {
 			currentRank = i + 1;
 			lastKey = key;
@@ -241,6 +222,7 @@ function hasExpectedAttempts(
  *                      and takes the field as exactly the results given.
  * @param totalExpected the round's field size while it runs; competitors not in
  *                      `results` yet count as best-case rivals.
+ * @param eventId       FMC averages are move counts times 100; MBLD has none.
  */
 export function computeAdvancementStates(
 	results: AdvancementInput[],
@@ -250,13 +232,14 @@ export function computeAdvancementStates(
 	cutoffCs: number | null | undefined,
 	cutoffAttempts: number | null | undefined,
 	roundFinished: boolean,
-	totalExpected?: number
+	totalExpected?: number,
+	eventId = '333'
 ): Map<string, AdvancementState> {
 	const states = new Map<string, AdvancementState>();
 	if (results.length === 0) return states;
 
 	// 1) Current standings: who is in the top N right now.
-	const current = results.map((r) => scored(r.id, r.attempts, format));
+	const current = results.map((r) => scored(r.id, r.attempts, format, eventId));
 	const fieldSize = roundFinished ? results.length : Math.max(results.length, totalExpected ?? results.length);
 	const currentAdvancing = qualifyingIds(rankResults(current, format), advancementType, advancementLevel, format, fieldSize);
 
@@ -264,14 +247,14 @@ export function computeAdvancementStates(
 	//    Whoever still advances there AND has finished has clinched.
 	const hypothetical = results.map((r) => {
 		if (hasExpectedAttempts(r.attempts, format, cutoffCs, cutoffAttempts)) {
-			return scored(r.id, r.attempts, format);
+			return scored(r.id, r.attempts, format, eventId);
 		}
 		const filled = [...r.attempts];
 		const full = getAttemptCount(format);
 		for (let i = 0; i < full; i++) {
 			if (filled[i] === null || filled[i] === undefined) filled[i] = BEST_CASE_CS;
 		}
-		return scored(r.id, filled, format);
+		return scored(r.id, filled, format, eventId);
 	});
 	// Competitors who have not gone yet are rivals too.
 	const expectedAvg = formatHasAverage(format) ? BEST_CASE_CS : null;

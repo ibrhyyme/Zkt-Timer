@@ -1,4 +1,4 @@
-import {backoffDelayMs, createJudgeOutbox, nextDeviceSeq, OutboxItem, settleItem} from '../judge-outbox';
+import {backoffDelayMs, createJudgeOutbox, nextDeviceSeq, OutboxItem, OutboxNotice, settleItem} from '../judge-outbox';
 import {JudgeEntryItem, JudgeEntryResult} from '../../../shared/zkt_judge';
 
 // The judge outbox: a time typed on the entry card leaves the device copy only
@@ -24,6 +24,7 @@ function entry(id: string, attemptNo: number, seq: number, userId = USER) {
 
 function makeOutbox(send: (items: JudgeEntryItem[]) => Promise<JudgeEntryResult[]>, user: () => string | null = () => USER) {
 	let stored: OutboxItem[] = [];
+	let refused: OutboxNotice[] = [];
 	let clock = 1_000_000;
 	const settled: string[] = [];
 	const outbox = createJudgeOutbox({
@@ -31,6 +32,10 @@ function makeOutbox(send: (items: JudgeEntryItem[]) => Promise<JudgeEntryResult[
 			load: async () => stored,
 			save: async (items) => {
 				stored = items.map((i) => ({...i}));
+			},
+			loadNotices: async () => refused,
+			saveNotices: async (notices) => {
+				refused = notices.map((n) => ({...n}));
 			},
 		},
 		send,
@@ -201,6 +206,20 @@ describe('judge outbox', () => {
 		expect(second.stored().map((i) => [i.submissionId, i.state])).toEqual([['sub-00006', 'invalid']]);
 	});
 
+	it('flush while a call is on the way resolves when that call is done', async () => {
+		let answer!: (results: JudgeEntryResult[]) => void;
+		const {outbox} = makeOutbox(() => new Promise((resolve) => (answer = resolve)));
+		await outbox.enqueue(entry('a1234567', 1, 1));
+		await flushed();
+		let done = false;
+		const waiting = outbox.flush(true).then(() => (done = true));
+		await flushed();
+		expect(done).toBe(false);
+		answer([ok('a1234567')]);
+		await waiting;
+		expect(outbox.getSnapshot().items).toHaveLength(0);
+	});
+
 	it('a refusal leaves a notice and a new entry for the same attempt clears it', async () => {
 		let outcome: JudgeEntryResult['outcome'] = 'REJECTED_SENT';
 		const send = jest.fn(async (items: JudgeEntryItem[]) => items.map((i) => ok(i.submissionId, outcome)));
@@ -212,6 +231,50 @@ describe('judge outbox', () => {
 		outcome = 'APPLIED';
 		await outbox.enqueue(entry('sub-00009', 3, 2));
 		expect(outbox.getSnapshot().notices).toHaveLength(0);
+	});
+
+	it('a refusal says whose card it was and stays until it is dismissed or was read on the card', async () => {
+		const sent: JudgeEntryItem[] = [];
+		const {outbox} = makeOutbox(async (items) => {
+			sent.push(...items);
+			return items.map((i) => ok(i.submissionId, 'LATE'));
+		});
+		await outbox.enqueue({...entry('sub-00010', 4, 1), competitorName: 'Ada', eventId: '333'});
+		await outbox.enqueue({...entry('sub-00011', 5, 2), competitorName: 'Ada', eventId: '333'});
+		await outbox.flush(true);
+		expect(outbox.getSnapshot().notices).toMatchObject([
+			{attemptNo: 5, userId: USER, competitionId: 'zkt-test', competitorName: 'Ada', eventId: '333'},
+			{attemptNo: 4},
+		]);
+		expect(sent[0]).not.toHaveProperty('competitorName');
+		expect(sent[0]).not.toHaveProperty('eventId');
+		outbox.noticeRead('sub-00010');
+		expect(outbox.getSnapshot().notices).toMatchObject([{attemptNo: 5}, {attemptNo: 4, read: true}]);
+		outbox.dismissNotice('sub-00011');
+		expect(outbox.getSnapshot().notices).toMatchObject([{attemptNo: 4, read: true}]);
+	});
+
+	it('a card may be let go only when none of its times is still on the phone', async () => {
+		let answer: Partial<JudgeEntryResult> = {status: 503, error: 'UNAVAILABLE'};
+		const {outbox} = makeOutbox(async (items) => items.map((i) => ({...ok(i.submissionId), ...answer})));
+		expect(await outbox.sendCard('card-1')).toBe('sent');
+		await outbox.enqueue(entry('sub-00012', 1, 1));
+		// The site is up and would accept the end, but could not take the time.
+		expect(await outbox.sendCard('card-1')).toBe('waiting');
+		expect(await outbox.sendCard('card-2')).toBe('sent');
+		answer = {status: 200};
+		expect(await outbox.sendCard('card-1')).toBe('sent');
+	});
+
+	it('with score entry switched off a waiting time does not keep the judge on the card', async () => {
+		let answer: Partial<JudgeEntryResult> = {status: 409, error: 'DISABLED'};
+		const {outbox} = makeOutbox(async (items) => items.map((i) => ({...ok(i.submissionId), ...answer})));
+		await outbox.enqueue(entry('sub-00013', 1, 1));
+		expect(await outbox.sendCard('card-1')).toBe('off');
+		expect(outbox.getSnapshot().items).toHaveLength(1);
+		// Switched on again, but the site cannot take it this second.
+		answer = {status: 503, error: 'UNAVAILABLE'};
+		expect(await outbox.sendCard('card-1')).toBe('waiting');
 	});
 
 	it('a blocked entry goes again after the judge is approved for the card once more', async () => {

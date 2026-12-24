@@ -46,16 +46,18 @@ export interface CacheEnvelope<T> {
 }
 
 export interface CacheReadOptions {
-	/** How long a value counts as fresh, in milliseconds. */
-	freshMs: number;
+	/** How long a value counts as fresh, in milliseconds; a function decides by the value itself. */
+	freshMs: number | ((value: any) => number);
 	/**
 	 * `swr` (default): stale values are served at once and refreshed in the
 	 * background. `refresh`: a stale value is refreshed and the caller waits
 	 * for it (falling back to the stale value if the refresh cannot run). The
 	 * live poller uses `refresh`, because pushing the previous value again
-	 * would delay every live update by one poll.
+	 * would delay every live update by one poll. `require`: like `refresh`, but
+	 * a refresh that cannot run rejects instead of answering with the stale
+	 * value, for background work that would rather come back later.
 	 */
-	mode?: 'swr' | 'refresh';
+	mode?: 'swr' | 'refresh' | 'require';
 	/** Budget class for the upstream call this read may cause. */
 	priority?: FetchPriority;
 	/**
@@ -66,16 +68,59 @@ export interface CacheReadOptions {
 	keepSeconds?: number;
 }
 
-/** Thrown only when there is no value at all to fall back on. */
+/**
+ * Thrown only when there is no value at all to fall back on. `cooldown`: the
+ * upstream asked us to stop, `budget`: we stopped ourselves, `upstream`: the
+ * request went out and failed.
+ */
 export class FederationUnavailableError extends Error {
 	readonly reason: 'cooldown' | 'budget' | 'upstream';
 	readonly retryAfterS: number;
 
 	constructor(reason: 'cooldown' | 'budget' | 'upstream', retryAfterS: number, message?: string) {
-		super(message || `ZKT federation unavailable (${reason}), retry in ${retryAfterS}s`);
+		super(message || `upstream unavailable (${reason}), retry in ${retryAfterS}s`);
 		this.name = 'FederationUnavailableError';
 		this.reason = reason;
 		this.retryAfterS = retryAfterS;
+	}
+}
+
+/** Turned away for the number of requests, by the upstream or by our own budget. Logged once a minute, together. */
+export const isRefusal = (err: any): err is FederationUnavailableError =>
+	err instanceof FederationUnavailableError && err.reason !== 'upstream';
+
+/**
+ * Counts refusals into one log line a minute, so a busy Saturday reads as a
+ * rate and not as thousands of lines. Silent while nothing is refused.
+ */
+export function createRefusalReport(source: string): (what: string) => void {
+	let counts: Record<string, number> | null = null;
+	return (what) => {
+		if (!counts) {
+			counts = {};
+			setTimeout(() => {
+				logger.warn('[Upstream] requests refused in the last minute', {source, ...counts});
+				counts = null;
+			}, 60 * 1000).unref();
+		}
+		counts[what] = (counts[what] || 0) + 1;
+	};
+}
+
+/**
+ * Run a background read again once the upstream has room for it, until the
+ * deadline. Only for a refused call: a failed one is not repeated.
+ */
+export async function waitForBudget<T>(read: () => Promise<T>, deadline: number): Promise<T> {
+	for (;;) {
+		try {
+			return await read();
+		} catch (err: any) {
+			if (!isRefusal(err)) throw err;
+			const waitMs = err.retryAfterS * 1000;
+			if (Date.now() + waitMs > deadline) throw err;
+			await new Promise((resolve) => setTimeout(resolve, waitMs));
+		}
 	}
 }
 
@@ -196,10 +241,13 @@ export interface Backoff {
 
 export function createBackoff(now: () => number = Date.now): Backoff {
 	let until = 0;
+	// Set by a 429: a request that left before it can still come back fine, which
+	// says nothing about the slot the federation asked us to wait for.
+	let limitedUntil = 0;
 	let failures = 0;
 	return {
 		remainingMs(at = now()) {
-			return Math.max(0, until - at);
+			return Math.max(0, until - at, limitedUntil - at);
 		},
 		onSuccess() {
 			failures = 0;
@@ -211,6 +259,7 @@ export function createBackoff(now: () => number = Date.now): Backoff {
 				// The federation says exactly when a slot frees up. Trust it, but
 				// never retry sooner than a few seconds.
 				pauseS = Math.max(5, info.retryAfterS || RATE_LIMIT_DEFAULT_PAUSE_S);
+				limitedUntil = Math.max(limitedUntil, at + pauseS * 1000);
 			} else {
 				pauseS = Math.min(FAILURE_MAX_PAUSE_S, FAILURE_BASE_PAUSE_S * Math.pow(2, failures));
 			}
@@ -232,7 +281,7 @@ const KEEP_SECONDS = 3 * 24 * 60 * 60;
 export interface ResilientCache {
 	read<T>(key: string, fetcher: () => Promise<T>, options: CacheReadOptions): Promise<T>;
 	/** Store a value fetched elsewhere, so every reader sees it. */
-	prime<T>(key: string, value: T): Promise<void>;
+	prime<T>(key: string, value: T, keepSeconds?: number): Promise<void>;
 }
 
 export function parseEnvelope<T>(raw: string | null): CacheEnvelope<T> | null {
@@ -254,11 +303,13 @@ export function createResilientCache(deps: {
 	backoff?: Backoff;
 	now?: () => number;
 	keepSeconds?: number;
+	report?: (what: string) => void;
 }): ResilientCache {
 	const now = deps.now || Date.now;
 	const budget = deps.budget || createRequestBudget(() => budgetCapsFor(process.env), now);
 	const backoff = deps.backoff || createBackoff(now);
 	const keepSeconds = deps.keepSeconds || KEEP_SECONDS;
+	const report = deps.report || createRefusalReport('zkt');
 	const inflight = new Map<string, Promise<unknown>>();
 	// Pauses for failures that concern one key only (see isHostWideFailure).
 	// Removed on the key's next success; expired entries are pruned when the map
@@ -310,9 +361,11 @@ export function createResilientCache(deps: {
 
 		const pauseMs = Math.max(backoff.remainingMs(), keyPauseRemainingMs(key, now()));
 		if (pauseMs > 0) {
+			report('paused');
 			return Promise.reject(new FederationUnavailableError('cooldown', Math.ceil(pauseMs / 1000)));
 		}
 		if (!budget.tryAcquire(priority)) {
+			report(`budget_${priority}`);
 			return Promise.reject(new FederationUnavailableError('budget', budget.secondsUntilSlot()));
 		}
 
@@ -334,7 +387,8 @@ export function createResilientCache(deps: {
 				else onKeyFailure(key, at);
 				const pausedMs = Math.max(backoff.remainingMs(at), keyPauseRemainingMs(key, at));
 				const retryAfterS = Math.max(1, Math.ceil(pausedMs / 1000));
-				throw new FederationUnavailableError('upstream', retryAfterS, error?.message);
+				if (info.status === 429) report('status_429');
+				throw new FederationUnavailableError(info.status === 429 ? 'cooldown' : 'upstream', retryAfterS, error?.message);
 			} finally {
 				inflight.delete(key);
 			}
@@ -354,12 +408,16 @@ export function createResilientCache(deps: {
 			}
 
 			const age = at - envelope.t;
-			if (age < options.freshMs) return envelope.v;
+			const freshMs = typeof options.freshMs === 'function' ? options.freshMs(envelope.v) : options.freshMs;
+			if (age < freshMs) return envelope.v;
+			if (options.mode === 'require') {
+				return refresh(key, fetcher, options.priority || 'normal', options.keepSeconds);
+			}
 
 			const stale = envelope.v;
 			const background = () =>
 				refresh(key, fetcher, options.priority || 'normal', options.keepSeconds).catch((error: any) => {
-					if (!(error instanceof FederationUnavailableError) || error.reason === 'upstream') {
+					if (!isRefusal(error)) {
 						logger.warn('[ZktFedCache] refresh failed, serving stale', {key, err: error?.message});
 					}
 					return stale;
@@ -369,7 +427,7 @@ export function createResilientCache(deps: {
 				return background();
 			}
 
-			if (age < options.freshMs * SWR_WINDOW_FACTOR) {
+			if (age < freshMs * SWR_WINDOW_FACTOR) {
 				void background();
 				return stale;
 			}
@@ -388,8 +446,8 @@ export function createResilientCache(deps: {
 			}
 		},
 
-		async prime<T>(key: string, value: T): Promise<void> {
-			await writeEnvelope(key, value);
+		async prime<T>(key: string, value: T, keepFor?: number): Promise<void> {
+			await writeEnvelope(key, value, keepFor);
 		},
 	};
 }

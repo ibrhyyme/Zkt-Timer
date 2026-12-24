@@ -15,6 +15,8 @@ import {computeAdvancementStates, type ZktAdvancementType, type ZktFormat} from 
 export interface LiveStatusEntryInput {
 	personName?: string | null;
 	personLiveId?: string | null;
+	/** ZKT competitor number; missing on WCA, on older data and for someone just added. */
+	personRegistrantId?: number | null;
 	personCountryIso2?: string | null;
 	done?: number | null;
 	expected?: number | null;
@@ -28,6 +30,7 @@ export interface LiveStatusEntryInput {
 export interface OfficialResultInput {
 	personName?: string | null;
 	personLiveId?: string | null;
+	personRegistrantId?: number | null;
 	personWcaId?: string | null;
 	personCountryIso2?: string | null;
 	best?: number | null;
@@ -39,6 +42,7 @@ export type LiveStatusTag = 'official' | 'noShow' | 'progress';
 
 export interface LiveStatusRow {
 	personLiveId: string | null;
+	personRegistrantId: number | null;
 	personName: string;
 	personWcaId: string | null;
 	personCountryIso2: string | null;
@@ -122,6 +126,25 @@ export function droppedAttempts(values: readonly number[], numAttempts: number, 
 	return new Set([best, worst]);
 }
 
+/**
+ * How many competitors of a round have a result. A round's list also holds the ones
+ * who only qualified for it, with nothing entered yet; a DNF, a DNS and a no-show
+ * (stored as DNS) are results. `linkedRound` is the round on screen of a WCA dual
+ * pair, whose rows join two rounds: only its own column says who has done it.
+ */
+export function enteredCompetitors(
+	results: readonly {
+		attempts?: ({result?: number | null} | null)[] | null;
+		chances?: {chance?: number | null; attempts?: ({result?: number | null} | null)[] | null}[] | null;
+	}[],
+	linkedRound?: number
+): number {
+	return results.filter((r) => {
+		const attempts = linkedRound ? r.chances?.find((c) => c.chance === linkedRound)?.attempts : r.attempts;
+		return (attempts || []).some((a) => !!a?.result);
+	}).length;
+}
+
 /** WCA best: the fastest success, DNF when every attempt so far failed, null with none. */
 export function liveBest(values: readonly number[]): number | null {
 	if (values.length === 0) return null;
@@ -163,7 +186,7 @@ export function countingChanceEntries<T extends LiveStatusEntryInput>(
 ): T[] {
 	const format = sortBy === 'average' ? formatOf(numAttempts) : null;
 	const keyOf = (e: T): [number, number] => {
-		const values = e.noShow ? [] : results(e.attempts).map((a) => a.result);
+		const values = e.noShow ? [] : results((e.attempts || []).slice(0, numAttempts)).map((a) => a.result);
 		const avg = format ? cardAverage(values, format, eventId) : null;
 		return [avg !== null && avg > 0 ? avg : Number.POSITIVE_INFINITY, bestKey(liveBest(values))];
 	};
@@ -203,6 +226,9 @@ export function buildLiveStatusRows(
 	const officialById = new Map<string, OfficialResultInput>();
 	for (const r of official) if (r.personLiveId) officialById.set(r.personLiveId, r);
 
+	// A round whose format got shorter keeps the attempts it no longer counts.
+	const counted = (list: LiveStatusEntryInput['attempts']) => results((list || []).slice(0, numAttempts));
+
 	const rows: LiveStatusRow[] = [];
 	const seen = new Set<string>();
 
@@ -210,10 +236,11 @@ export function buildLiveStatusRows(
 	// view (owner's call: a ranked "Resmi" reads as a final place). It shows the
 	// same progress count as every other row.
 	const fromOfficial = (r: OfficialResultInput, noShow = false): LiveStatusRow => {
-		const attempts = results(r.attempts);
+		const attempts = counted(r.attempts);
 		const values = attempts.map((a) => a.result);
 		return {
 			personLiveId: r.personLiveId ?? null,
+			personRegistrantId: r.personRegistrantId ?? null,
 			personName: r.personName || '',
 			personWcaId: r.personWcaId ?? null,
 			personCountryIso2: r.personCountryIso2 ?? null,
@@ -241,10 +268,11 @@ export function buildLiveStatusRows(
 			rows.push({...fromOfficial(desk, !!e.noShow), chance: e.chance ?? null});
 			continue;
 		}
-		const attempts = e.noShow ? [] : results(e.attempts);
+		const attempts = e.noShow ? [] : counted(e.attempts);
 		const values = attempts.map((a) => a.result);
 		rows.push({
 			personLiveId: id,
+			personRegistrantId: e.personRegistrantId ?? desk?.personRegistrantId ?? null,
 			personName: e.personName || '',
 			personWcaId: desk?.personWcaId ?? null,
 			personCountryIso2: e.personCountryIso2 ?? desk?.personCountryIso2 ?? null,
@@ -301,7 +329,8 @@ export function buildLiveStatusRows(
 			cutoff?.result ?? null,
 			cutoff?.attempts ?? null,
 			false,
-			Math.max(fieldSize ?? 0, rows.length)
+			Math.max(fieldSize ?? 0, rows.length),
+			eventId
 		);
 		rows.forEach((r, i) => {
 			const st = states.get(String(i));

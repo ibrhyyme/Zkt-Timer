@@ -15,13 +15,28 @@ import {isNative} from './platform';
 import {getStore} from '../components/store';
 import {getCachedMe} from './auth/cached-me';
 import {sendJudgeEntries} from './judge-api';
-import {createJudgeOutbox, JudgeOutbox, OutboxItem, OutboxStorage} from './judge-outbox';
+import {createJudgeOutbox, JudgeOutbox, OutboxItem, OutboxNotice, OutboxStorage} from './judge-outbox';
 import {JudgeEntryResult} from '../../shared/zkt_judge';
 
 const IDB_NAME = 'zkt-judge-outbox';
 const IDB_STORE = 'entries';
 const MIRROR_KEY = 'zkt_judge_outbox_v1';
+const NOTICES_KEY = 'zkt_judge_refused_v1';
 const FOREGROUND_TICK_MS = 15000;
+// A device store that has not answered by now is not going to. iOS can lose the
+// WebView's connection to IndexedDB, and its requests then neither succeed nor
+// fail: every time typed waited behind them and none was sent.
+const STORE_DEADLINE_MS = 2000;
+
+function byDeadline<T>(work: Promise<T>, fallback: T, onLate?: () => void): Promise<T> {
+	return new Promise((resolve, reject) => {
+		const timer = setTimeout(() => {
+			onLate?.();
+			resolve(fallback);
+		}, STORE_DEADLINE_MS);
+		work.then(resolve, reject).finally(() => clearTimeout(timer));
+	});
+}
 
 function openDb(): Promise<IDBDatabase | null> {
 	return new Promise((resolve) => {
@@ -56,6 +71,14 @@ function txDone(tx: IDBTransaction): Promise<void> {
 	});
 }
 
+// Set once IndexedDB missed its deadline; the mirror carries this session. What
+// it still holds is read on the next start, and a time already delivered is
+// answered as the same one.
+let idbHung = false;
+const idbLate = () => {
+	idbHung = true;
+};
+
 async function idbLoad(): Promise<OutboxItem[]> {
 	try {
 		const database = await db();
@@ -70,12 +93,13 @@ async function idbLoad(): Promise<OutboxItem[]> {
 	}
 }
 
-async function idbSave(items: OutboxItem[]): Promise<void> {
+async function idbSave(items: OutboxItem[], gone: string[]): Promise<void> {
 	const database = await db();
 	if (!database) return;
 	const tx = database.transaction(IDB_STORE, 'readwrite');
 	const store = tx.objectStore(IDB_STORE);
-	store.clear();
+	// Entry by entry, never the whole store: another tab's times are in it too.
+	for (const id of gone) store.delete(id);
 	for (const item of items) store.put(item);
 	await txDone(tx);
 }
@@ -94,11 +118,15 @@ async function mirrorLoad(): Promise<OutboxItem[]> {
 	if (!raw && preferencesAvailable()) {
 		try {
 			const {Preferences} = await import('@capacitor/preferences');
-			raw = (await Preferences.get({key: MIRROR_KEY})).value;
+			raw = (await byDeadline(Preferences.get({key: MIRROR_KEY}), {value: null})).value;
 		} catch {
 			raw = null;
 		}
 	}
+	return parseList<OutboxItem>(raw);
+}
+
+function parseList<T>(raw: string | null): T[] {
 	try {
 		const parsed = raw ? JSON.parse(raw) : [];
 		return Array.isArray(parsed) ? parsed : [];
@@ -107,19 +135,28 @@ async function mirrorLoad(): Promise<OutboxItem[]> {
 	}
 }
 
-async function mirrorSave(items: OutboxItem[]): Promise<void> {
-	const raw = JSON.stringify(items);
+/** Write `list` into a stored list, drop `gone`, keep what another tab put there. */
+function mergeStored<T extends {submissionId: string}>(key: string, list: T[], gone: string[]): string {
+	const mine = new Set([...gone, ...list.map((i) => i.submissionId)]);
+	const others = parseList<T>(localStorage.getItem(key)).filter((i) => i && !mine.has(i.submissionId));
+	const raw = JSON.stringify([...others, ...list]);
+	localStorage.setItem(key, raw);
+	return raw;
+}
+
+async function mirrorSave(items: OutboxItem[], gone: string[]): Promise<void> {
+	let raw = JSON.stringify(items);
 	// localStorage first: it is synchronous, so the entry is on the device before
 	// anything else can go wrong.
 	try {
-		localStorage.setItem(MIRROR_KEY, raw);
+		raw = mergeStored(MIRROR_KEY, items, gone);
 	} catch {
 		// Storage full or blocked: IndexedDB and Preferences still hold it.
 	}
 	if (preferencesAvailable()) {
 		try {
 			const {Preferences} = await import('@capacitor/preferences');
-			await Preferences.set({key: MIRROR_KEY, value: raw});
+			await byDeadline(Preferences.set({key: MIRROR_KEY, value: raw}), undefined);
 		} catch {
 			// see above
 		}
@@ -128,15 +165,28 @@ async function mirrorSave(items: OutboxItem[]): Promise<void> {
 
 const deviceStorage: OutboxStorage = {
 	async load() {
-		const [fromIdb, fromMirror] = await Promise.all([idbLoad(), mirrorLoad()]);
+		const [fromIdb, fromMirror] = await Promise.all([byDeadline(idbLoad(), [], idbLate), mirrorLoad()]);
 		const byId = new Map<string, OutboxItem>();
 		for (const item of [...fromMirror, ...fromIdb]) {
 			if (item && typeof item.submissionId === 'string') byId.set(item.submissionId, item);
 		}
 		return [...byId.values()].sort((a, b) => a.deviceSeq - b.deviceSeq);
 	},
-	async save(items) {
-		await Promise.all([mirrorSave(items), idbSave(items).catch(() => {})]);
+	async save(items, gone) {
+		await Promise.all([
+			mirrorSave(items, gone),
+			idbHung ? null : byDeadline(idbSave(items, gone), undefined, idbLate).catch(() => {}),
+		]);
+	},
+	async loadNotices() {
+		try {
+			return parseList<OutboxNotice>(localStorage.getItem(NOTICES_KEY));
+		} catch {
+			return [];
+		}
+	},
+	async saveNotices(notices, gone) {
+		mergeStored(NOTICES_KEY, notices, gone);
 	},
 };
 

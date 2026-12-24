@@ -7,17 +7,18 @@ import block from '../../../../styles/bem';
 import Button, {CommonType} from '../../../common/button/Button';
 import AccountRequired from '../../../common/account_required/AccountRequired';
 import {useMe} from '../../../../util/hooks/useMe';
-import {endJudging, fetchJudgeBoard, judgeErrorKey} from '../../../../util/judge-api';
+import {endJudging, fetchJudgeBoard, judgeErrorKey, untilAnswered} from '../../../../util/judge-api';
 import {getJudgeOutbox, onJudgeResults, startJudgeOutbox} from '../../../../util/judge-outbox-device';
 import {judgePath, rememberJudgeMe} from '../../../../util/judge-session';
 import {b as scheduleBlock, localEventName} from '../shared';
+import {refusedElsewhere} from './judge-rows';
 import {useJudgeMe, useJudgeOutbox} from './useJudgeMe';
 import JudgePicker, {PickedCard, PickerSelection} from './JudgePicker';
 import JudgeRequest from './JudgeRequest';
 import JudgeCard, {JudgeCardHandle} from './JudgeCard';
 import JudgeSwitch from './JudgeSwitch';
 import JudgeScanner from './JudgeScanner';
-import {JudgeCard as JudgeCardData, JudgeMe} from '../../../../../shared/zkt_judge';
+import {formatJudgeValue, JudgeCard as JudgeCardData, JudgeMe} from '../../../../../shared/zkt_judge';
 import './Judge.scss';
 
 const b = block('judge');
@@ -69,17 +70,13 @@ export default function JudgePage({competitionId}: Props) {
 	const enabled = !!me?.linked && !!me?.enabled;
 	useEffect(() => {
 		if (!enabled) return;
-		let alive = true;
-		fetchJudgeBoard(competitionId)
-			.then((res) => {
-				if (!alive) return;
+		return untilAnswered(
+			() => fetchJudgeBoard(competitionId),
+			(res) => {
 				setCanApprove(!!res.canApprove);
 				setCanAssignHelpers(!!res.canAssignHelpers);
-			})
-			.catch(() => {});
-		return () => {
-			alive = false;
-		};
+			}
+		);
 	}, [competitionId, enabled]);
 
 	// The site's answer to a sent time carries the card as it is now.
@@ -239,6 +236,12 @@ export default function JudgePage({competitionId}: Props) {
 	} else {
 		const endedHere = cardId ? (me.ended || []).find((e) => e.cardId === cardId) : null;
 		const stray = outbox.items.filter((i) => i.userId === userId && i.competitionId === competitionId && i.state !== 'pending');
+		const refused = refusedElsewhere(
+			outbox,
+			userId,
+			competitionId,
+			cards.map((c) => c.cardId)
+		);
 		body = (
 			<div className={b('home')}>
 				{canApprove && (
@@ -293,6 +296,26 @@ export default function JudgePage({competitionId}: Props) {
 						})}
 					</p>
 				)}
+				{refused.map((n) => (
+					<p key={n.submissionId} className={b('notice', {error: true})}>
+						<strong>
+							{[
+								n.competitorName,
+								n.eventId && localEventName(t, n.eventId),
+								n.kind === 'NO_SHOW'
+									? t('zkt_comp.judge_no_show')
+									: t('zkt_comp.judge_permit_attempt', {no: n.attemptNo, value: formatJudgeValue(n.value, n.eventId || '')}),
+							]
+								.filter(Boolean)
+								.join(' · ')}
+						</strong>
+						<br />
+						{t(`zkt_comp.judge_refused_${n.outcome.toLowerCase()}`)}{' '}
+						<button type="button" className={b('link')} onClick={() => getJudgeOutbox().dismissNotice(n.submissionId)}>
+							{t('common.close')}
+						</button>
+					</p>
+				))}
 				{stray.length > 0 && !endedHere && (
 					<p className={b('notice', {warning: true})}>{t('zkt_comp.judge_stray_entries', {count: stray.length})}</p>
 				)}

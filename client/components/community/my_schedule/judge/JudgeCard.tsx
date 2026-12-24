@@ -25,8 +25,8 @@ import {allowScreenSleep, keepScreenAwake} from '../../../../util/native-plugins
 import {useKeyboardInset} from '../../../../util/hooks/useKeyboardInset';
 import {getJudgeOutbox} from '../../../../util/judge-outbox-device';
 import {JudgeCallError, judgeErrorKey, toJudgeError} from '../../../../util/judge-api';
-import {nextDeviceSeq, OutboxSnapshot} from '../../../../util/judge-outbox';
-import {buildRows, EXTRA_LINES, isEditable, isSent, Row} from './judge-rows';
+import {heldBySwitch, nextDeviceSeq, OutboxSnapshot, waitingFor} from '../../../../util/judge-outbox';
+import {buildRows, EXTRA_LINES, isEditable, isSent, markedNoShow, Row} from './judge-rows';
 import {b as scheduleBlock, formatWcaTime, localEventName} from '../shared';
 import JudgePermitSheet from './JudgePermitSheet';
 import {
@@ -51,6 +51,10 @@ import {
 } from '../../../../../shared/zkt_judge';
 
 const b = block('judge');
+
+// A refusal on a line for this long was read there. A round that finishes takes
+// the card off the screen within a second of the refusal; that one is not.
+const NOTICE_READ_MS = 3000;
 
 interface Props {
 	competitionId: string;
@@ -154,10 +158,21 @@ const JudgeCard = forwardRef<JudgeCardHandle, Props>(function JudgeCard(
 		((row.kind === 'attempt' && !row.replacedBy) || (row.kind === 'extra' && row.attemptNo !== null));
 	const correctable = rows.filter(requestable);
 
-	const waiting = rows.filter((r) => r.state === 'pending').length;
-	const noShowPending = outbox.items.some(
-		(i) => i.cardId === card.cardId && i.userId === userId && i.kind === 'NO_SHOW' && i.state === 'pending'
-	);
+	const refusedIds = rows.flatMap((r) => (r.refused && !r.refused.read ? [r.refused.submissionId] : [])).join(',');
+	useEffect(() => {
+		if (hidden || !refusedIds) return;
+		const timer = setTimeout(() => refusedIds.split(',').forEach((id) => getJudgeOutbox().noticeRead(id)), NOTICE_READ_MS);
+		return () => clearTimeout(timer);
+	}, [hidden, refusedIds]);
+
+	const noShow = markedNoShow(card, outbox, userId);
+	const unsent = waitingFor(outbox.items, card.cardId, userId);
+	const switchedOff = heldBySwitch(unsent);
+	const allSent = unsent.length === 0;
+	useEffect(() => {
+		// The time that held the end back has gone, and "no connection" with it.
+		if (allSent) setEndError(null);
+	}, [allSent]);
 	const nothingEntered = rows.every((r) => r.state === 'empty' || r.state === 'later' || r.state === 'locked' || r.state === 'unused');
 	const value = activeRow && mode !== 'unsupported' ? draftValue(draft, keypadMode) : null;
 
@@ -209,6 +224,8 @@ const JudgeCard = forwardRef<JudgeCardHandle, Props>(function JudgeCard(
 			deviceSeq: nextDeviceSeq(),
 			userId,
 			competitionId,
+			competitorName: card.competitor.name,
+			eventId: card.round.eventId,
 		});
 	}
 
@@ -226,6 +243,8 @@ const JudgeCard = forwardRef<JudgeCardHandle, Props>(function JudgeCard(
 			deviceSeq: nextDeviceSeq(),
 			userId,
 			competitionId,
+			competitorName: card.competitor.name,
+			eventId: card.round.eventId,
 		});
 	}
 
@@ -233,16 +252,25 @@ const JudgeCard = forwardRef<JudgeCardHandle, Props>(function JudgeCard(
 		setEnding(true);
 		setEndError(null);
 		try {
+			// A time still on its way goes in first: once the judging has ended the
+			// site no longer takes it for this card.
+			const left = await getJudgeOutbox().sendCard(card.cardId);
+			if (left === 'waiting') throw {code: 'NETWORK', retryable: true} as JudgeCallError;
+			// Score entry was switched off under the open question, which now says that
+			// the waiting time will not reach the card: ask again with that.
+			if (left === 'off' && !switchedOff) {
+				if (mounted.current) setEnding(false);
+				return;
+			}
 			await onEnd();
 		} catch (e) {
 			// Not ended (no signal, the site refused): the card stays, and says so.
 			if (mounted.current) setEndError(toJudgeError(e));
-		} finally {
-			// A successful end closes this card: nothing left to update then.
-			if (mounted.current) {
-				setEnding(false);
-				setAsking(null);
-			}
+		}
+		// A successful end closes this card: nothing left to update then.
+		if (mounted.current) {
+			setEnding(false);
+			setAsking(null);
 		}
 	}
 
@@ -487,7 +515,11 @@ const JudgeCard = forwardRef<JudgeCardHandle, Props>(function JudgeCard(
 					</p>
 				)}
 				{row.refused && (
-					<p className={b('row-note', {error: true})}>{t(`zkt_comp.judge_refused_${row.refused.toLowerCase()}`)}</p>
+					<p className={b('row-note', {error: true})}>
+						{/* The line shows another time: say which one was refused. */}
+						{row.value !== null && <strong>{formatJudgeValue(row.refused.value, card.round.eventId)} </strong>}
+						{t(`zkt_comp.judge_refused_${row.refused.outcome.toLowerCase()}`)}
+					</p>
 				)}
 				{(row.state === 'blocked' || row.state === 'invalid') && row.item && (
 					<p className={b('row-note', {error: true})}>
@@ -505,10 +537,12 @@ const JudgeCard = forwardRef<JudgeCardHandle, Props>(function JudgeCard(
 	const extraRows = rows.filter((r) => r.kind === 'extra');
 	const limit = card.round.timeLimitCs;
 	const cutoff = card.round.cutoffCs && card.round.cutoffAttempts ? card.round.cutoffCs : null;
-	const showNoShow = usable && nothingEntered && !card.noShow && !noShowPending;
+	const showNoShow = usable && nothingEntered && !noShow;
 	// Every line the card takes is in (or the competitor did not come): judges
 	// forgot to end their judging here, so the card asks for it (owner, 2026-11-14).
-	const cardDone = usable && (!activeRow || card.noShow || noShowPending);
+	// A time typed after "Gelmedi" takes the mark back, so its Gönder comes with it.
+	const typing = !!draft.digits || !!draft.special;
+	const cardDone = usable && (!activeRow || (noShow && !typing));
 	// The dock rides on the keyboard; under it the page keeps room for the dock.
 	const dockOpen = !!activeRow && !cardDone && !confirming && !permitAsk && !picking;
 	const doneOpen = cardDone && !confirming && !permitAsk && !asking && !picking;
@@ -598,12 +632,12 @@ const JudgeCard = forwardRef<JudgeCardHandle, Props>(function JudgeCard(
 			</header>
 
 			{outbox.paused === 'auth' && <p className={b('notice', {error: true})}>{t('zkt_comp.judge_error_auth')}</p>}
-			{outbox.paused !== 'auth' && outbox.offline && waiting + (noShowPending ? 1 : 0) > 0 && (
+			{outbox.paused !== 'auth' && outbox.offline && !allSent && (
 				<p className={b('notice', {warning: true})}>{t('zkt_comp.judge_offline')}</p>
 			)}
 			{card.cardStatus === 'ACCEPTED' && <p className={b('notice')}>{t('zkt_comp.judge_card_accepted')}</p>}
 			{card.cardStatus === 'CANCELLED' && <p className={b('notice')}>{t('zkt_comp.judge_card_cancelled')}</p>}
-			{(card.noShow || noShowPending) && <p className={b('notice')}>{t('zkt_comp.judge_no_show_marked')}</p>}
+			{noShow && <p className={b('notice')}>{t('zkt_comp.judge_no_show_marked')}</p>}
 			{mode === 'unsupported' && <p className={b('notice')}>{t('zkt_comp.judge_event_unsupported')}</p>}
 			{endError && <p className={b('notice', {error: true})}>{t(judgeErrorKey(endError.code))}</p>}
 
@@ -654,7 +688,7 @@ const JudgeCard = forwardRef<JudgeCardHandle, Props>(function JudgeCard(
 						<CheckCircle className={b('done-icon')} size={24} weight="fill" />
 						<span className={b('done-text')}>
 							<span className={b('done-title')}>
-								{t(card.noShow || noShowPending ? 'zkt_comp.judge_done_title_no_show' : 'zkt_comp.judge_done_title')}
+								{t(noShow ? 'zkt_comp.judge_done_title_no_show' : 'zkt_comp.judge_done_title')}
 							</span>
 							<span className={b('done-desc')}>{t('zkt_comp.judge_done_desc')}</span>
 						</span>
@@ -771,8 +805,8 @@ const JudgeCard = forwardRef<JudgeCardHandle, Props>(function JudgeCard(
 						<p className={b('sheet-text')}>
 							{asking === 'no_show'
 								? t('zkt_comp.judge_no_show_confirm', {name: card.competitor.name})
-								: waiting > 0
-									? t('zkt_comp.judge_end_confirm_waiting', {count: waiting})
+								: switchedOff
+									? t('zkt_comp.judge_end_confirm_waiting', {count: unsent.length})
 									: t('zkt_comp.judge_end_confirm')}
 						</p>
 						<div className={b('actions')}>

@@ -247,6 +247,17 @@ export class WcaRound {
 	@Field({nullable: true})
 	dualChance?: boolean;
 
+	/**
+	 * Two-day ZKT events: the round's number on its own day, which is the one to show.
+	 * `roundNumber` counts on from day to day and is only the round's address.
+	 */
+	@Field(() => Int, {nullable: true})
+	dayRoundNumber?: number;
+
+	/** The day a round of such an event is held on; empty on the shared final. */
+	@Field({nullable: true})
+	dayLabel?: string;
+
 	@Field(() => [WcaGroup])
 	groups: WcaGroup[];
 }
@@ -415,6 +426,10 @@ export class WcaLiveResult {
 
 	@Field()
 	personLiveId: string;
+
+	/** ZKT only: the registration number (WCIF registrantId), which tells namesakes apart. */
+	@Field(() => Int, {nullable: true})
+	personRegistrantId?: number;
 
 	@Field({nullable: true})
 	singleRecordTag?: string;
@@ -706,6 +721,19 @@ export class WcaLivePodium {
 	@Field()
 	sortBy: string;
 
+	/**
+	 * Only on a two-day ZKT event whose days each hold their own final: the day of
+	 * this podium, and the final it came from.
+	 */
+	@Field({nullable: true})
+	dayLabel?: string;
+
+	@Field(() => Int, {nullable: true})
+	dayIndex?: number;
+
+	@Field(() => Int, {nullable: true})
+	roundNumber?: number;
+
 	@Field(() => [WcaLivePodiumEntry])
 	entries: WcaLivePodiumEntry[];
 }
@@ -744,6 +772,10 @@ export class WcaLiveProvisionalEntry {
 	/** Same key as WcaLiveResult.personLiveId. */
 	@Field()
 	personLiveId: string;
+
+	/** Same number as WcaLiveResult.personRegistrantId. */
+	@Field(() => Int, {nullable: true})
+	personRegistrantId?: number;
 
 	@Field({nullable: true})
 	personCountryIso2?: string;

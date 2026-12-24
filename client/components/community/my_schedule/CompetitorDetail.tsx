@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useMemo} from 'react';
+import React, {useState, useMemo} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useHistory} from 'react-router-dom';
 import {CaretLeft, CalendarBlank, Users, Info, Warning} from 'phosphor-react';
@@ -6,8 +6,9 @@ import {useCompetitionData} from './CompetitionLoader';
 import FollowBellButton from './FollowBellButton';
 import {
 	b, I18N_LOCALE_MAP, ROLE_COLORS, formatTime, formatDayHeader, getRoleLabel,
-	EventIcon, countryFlag, WcaIdLink, localEventName, parseActivityCodeParts, ChanceTag,
+	EventIcon, countryFlag, WcaIdLink, localEventName, parseActivityCodeParts, ChanceTag, isViewer, localDayKey,
 } from './shared';
+import {goBackOr} from './page-history';
 import {useNow} from '../../../util/hooks/useNow';
 
 interface CompetitorDetailProps {
@@ -24,11 +25,21 @@ export default function CompetitorDetail({registrantId}: CompetitorDetailProps) 
 		return detail?.competitors?.find((c: any) => c.registrantId === registrantId) || null;
 	}, [detail, registrantId]);
 
+	const backButton = (
+		<button className={b('back-sm')} onClick={() => goBackOr(history, `/competitions/${detail.competitionId}`)}>
+			<CaretLeft size={16} weight="bold" />
+			{t('my_schedule.back_to_competitors')}
+		</button>
+	);
+
 	if (!selected) {
 		return (
-			<div className={b('info-banner')}>
-				<Info size={20} />
-				<span>{t('my_schedule.competitor_not_found')}</span>
+			<div className={b('competitor-detail')}>
+				{backButton}
+				<div className={b('info-banner')}>
+					<Info size={20} />
+					<span>{t('my_schedule.competitor_not_found')}</span>
+				</div>
 			</div>
 		);
 	}
@@ -47,18 +58,11 @@ export default function CompetitorDetail({registrantId}: CompetitorDetailProps) 
 			: null;
 	// Before the first group starts there are no results to open.
 	const resultsOpen = !isZkt || competitionStarted(detail, selected);
-	const myWcaId = detail.myWcaId;
-	const myRegistrantId = detail.myRegistrantId;
-	const isMe =
-		(myWcaId && selected.wcaId === myWcaId) ||
-		(!myWcaId && myRegistrantId && selected.registrantId === myRegistrantId);
+	const isMe = isViewer(selected, detail.myWcaId, detail.myRegistrantId);
 
 	return (
 		<div className={b('competitor-detail')}>
-			<button className={b('back-sm')} onClick={() => history.goBack()}>
-				<CaretLeft size={16} weight="bold" />
-				{t('my_schedule.back_to_competitors')}
-			</button>
+			{backButton}
 
 			<div className={b('competitor-profile')}>
 				{selected.avatar ? (
@@ -172,12 +176,14 @@ function competitionStarted(detail: any, person: any): boolean {
 function CompetitorDays({assignments, competitionId, locale, t}: any) {
 	const history = useHistory();
 	const now = useNow(60000);
-	const [openDays, setOpenDays] = useState<Set<string>>(new Set());
+	// What the reader opened or closed; every other day follows the default. Kept
+	// apart from it so a background refresh does not reopen what they closed.
+	const [toggled, setToggled] = useState<Record<string, boolean>>({});
 
 	const dayMap = useMemo(() => {
 		const map = new Map<string, any[]>();
 		for (const a of assignments) {
-			const date = a.startTime ? a.startTime.substring(0, 10) : 'unknown';
+			const date = a.startTime ? localDayKey(a.startTime) : 'unknown';
 			if (!map.has(date)) map.set(date, []);
 			map.get(date).push(a);
 		}
@@ -186,8 +192,7 @@ function CompetitorDays({assignments, competitionId, locale, t}: any) {
 
 	// Default acik gunler: bugun + tum gelecek gunler.
 	// 4+ saat eski gunler otomatik kapali.
-	useEffect(() => {
-		if (dayMap.length === 0 || openDays.size > 0) return;
+	const openByDefault = useMemo(() => {
 		const FOUR_HOURS = 4 * 60 * 60 * 1000;
 		const initialOpen = new Set<string>();
 		for (const [date, dayAssignments] of dayMap) {
@@ -212,8 +217,9 @@ function CompetitorDays({assignments, competitionId, locale, t}: any) {
 		if (initialOpen.size === 0 && dayMap.length > 0) {
 			initialOpen.add(dayMap[dayMap.length - 1][0]);
 		}
-		setOpenDays(initialOpen);
+		return initialOpen;
 	}, [dayMap]);
+	const isDayOpen = (date: string) => toggled[date] ?? openByDefault.has(date);
 
 	function isCurrent(a: any): boolean {
 		if (!a.startTime || !a.endTime) return false;
@@ -228,18 +234,13 @@ function CompetitorDays({assignments, competitionId, locale, t}: any) {
 	}
 
 	function toggleDay(date: string) {
-		setOpenDays((prev) => {
-			const next = new Set(prev);
-			if (next.has(date)) next.delete(date);
-			else next.add(date);
-			return next;
-		});
+		setToggled((prev) => ({...prev, [date]: !isDayOpen(date)}));
 	}
 
 	return (
 		<div className={b('assignment-days')}>
 			{dayMap.map(([date, dayAssignments]) => {
-				const isOpen = openDays.has(date);
+				const isOpen = isDayOpen(date);
 				return (
 					<div key={date} className={b('assignment-day')}>
 						<button className={b('assignment-day-header', {open: isOpen})} onClick={() => toggleDay(date)}>

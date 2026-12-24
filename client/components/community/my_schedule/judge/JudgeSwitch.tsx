@@ -4,7 +4,7 @@ import {Check} from 'phosphor-react';
 import block from '../../../../styles/bem';
 import {OutboxSnapshot} from '../../../../util/judge-outbox';
 import {JudgeCard as JudgeCardData} from '../../../../../shared/zkt_judge';
-import {buildRows, cardProgress, isEditable} from './judge-rows';
+import {buildRows, cardProgress, isEditable, markedNoShow} from './judge-rows';
 
 const b = block('judge');
 
@@ -36,7 +36,7 @@ export default function JudgeSwitch({cards, activeId, outbox, userId, onSwitch}:
 				const active = c.cardId === activeId;
 				const rows = buildRows(c, outbox, userId);
 				const {written, total} = cardProgress(rows);
-				const done = c.noShow || written >= total;
+				const done = markedNoShow(c, outbox, userId) || written >= total;
 				// An approved extra or correction waiting on the card behind (Bursa,
 				// 2026-11-15: the extra opened on the hidden card, the judge kept looking
 				// at the other one's attempt 5 and asked three times).

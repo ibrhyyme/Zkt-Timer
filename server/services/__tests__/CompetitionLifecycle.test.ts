@@ -501,3 +501,19 @@ describe('formatCompTime', () => {
 		expect(formatCompTime(null, 'Europe/Istanbul', 'en', 'time')).toBe('');
 	});
 });
+
+describe('a two-day ZKT competition', () => {
+	it("a group of the second day carries its round's number on that day", () => {
+		const doc = wcif([{registrantId: 1, assignments: [{activityId: 11, assignmentCode: 'competitor'}, {activityId: 31, assignmentCode: 'competitor'}]}]);
+		doc.schedule.venues[0].rooms[0].activities[2].childActivities = [activity(31, '333-r2-g1', '2026-11-08T08:00:00Z')];
+		const plain = buildPersonTimeline(doc, doc.persons[0]);
+		expect(plain.entries.map((e) => e.roundNumber)).toEqual([undefined, undefined]);
+
+		const day = (dayIndex: number) => [{id: 'org.zktimer.zktRound.v1', data: {dayIndex, roundNumber: 1}}];
+		doc.events = [{id: '333', rounds: [{id: '333-r1', extensions: day(1)}, {id: '333-r2', extensions: day(2)}]}];
+		const split = buildPersonTimeline(doc, doc.persons[0]);
+		expect(split.entries.map((e) => [e.activityCode, e.roundNumber])).toEqual([['333-r1-g1', 1], ['333-r2-g1', 1]]);
+		// Nobody is told their groups or times changed because of it.
+		expect([groupsHash(split), scheduleHash(split)]).toEqual([groupsHash(plain), scheduleHash(plain)]);
+	});
+});

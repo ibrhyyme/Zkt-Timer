@@ -115,10 +115,12 @@ export default function ZktScheduleTimeline({rows, locale, timezone, labels}: Pr
 						const rawEnd = row.end
 							? hourFloatInTz(row.end, timezone)
 							: startHour + FALLBACK_DURATION_HOURS;
-						// An end past midnight wraps to a small hour and would draw
-						// upwards; keep the block on the day it started.
-						const endHour =
-							rawEnd > startHour ? rawEnd : Math.min(24, startHour + FALLBACK_DURATION_HOURS);
+						// A block that runs past midnight fills its first day to the end;
+						// its end hour alone would draw it upwards or half an hour long.
+						const pastMidnight = !!row.end && dateKeyInTz(row.end, timezone) !== key && row.end > row.start!;
+						const endHour = pastMidnight
+							? 24
+							: rawEnd > startHour ? rawEnd : Math.min(24, startHour + FALLBACK_DURATION_HOURS);
 						min = Math.min(min, startHour);
 						max = Math.max(max, endHour);
 						return {row, startHour, endHour};

@@ -3,7 +3,7 @@
 // takes a new time. Pure (no React), so it is unit tested
 // (__tests__/judge_rows.test.ts); JudgeCard.tsx renders what this returns.
 
-import {OutboxItem, OutboxSnapshot} from '../../../../util/judge-outbox';
+import {OutboxItem, OutboxNotice, OutboxSnapshot, waitingFor} from '../../../../util/judge-outbox';
 import {cutoffMissed, JUDGE_DNF, JudgeCard as JudgeCardData} from '../../../../../shared/zkt_judge';
 /** A paper scorecard has two extra lines under the attempts; so does this one. */
 export const EXTRA_LINES = 2;
@@ -34,7 +34,7 @@ export interface Row {
 	/** The outbox entry behind a pending, blocked or invalid line. */
 	item?: OutboxItem;
 	/** Why the last time typed for this line did not land. */
-	refused?: string;
+	refused?: OutboxNotice;
 }
 
 export const isSent = (row: Row) => row.state === 'sent' || row.state === 'conflict';
@@ -52,6 +52,26 @@ const itemDnfTime = (item: OutboxItem) => (item.value === JUDGE_DNF ? (item.rawV
 
 function stateOf(slotState: string): RowState {
 	return slotState === 'conflict' ? 'conflict' : slotState === 'confirmed' || slotState === 'accepted' ? 'accepted' : 'sent';
+}
+
+/**
+ * Refused times of cards the judge no longer holds, not yet read on the card.
+ * A round that ended, or a judge replaced, while the phone was offline: no
+ * other screen, the desk's included, says that the time is not on the card.
+ */
+export function refusedElsewhere(outbox: OutboxSnapshot, userId: string, competitionId: string, heldCardIds: string[]): OutboxNotice[] {
+	return outbox.notices.filter(
+		(n) => n.userId === userId && n.competitionId === competitionId && !n.read && !heldCardIds.includes(n.cardId)
+	);
+}
+
+/**
+ * "Gelmedi" is what this phone last said about the competitor. A time typed
+ * after it lifts the mark, before either of them has reached the site.
+ */
+export function markedNoShow(card: JudgeCardData, outbox: OutboxSnapshot, userId: string): boolean {
+	const last = waitingFor(outbox.items, card.cardId, userId).sort((a, c) => c.deviceSeq - a.deviceSeq)[0];
+	return last ? last.kind === 'NO_SHOW' : card.noShow;
 }
 
 export function buildRows(card: JudgeCardData, outbox: OutboxSnapshot, userId: string): Row[] {
@@ -79,10 +99,18 @@ export function buildRows(card: JudgeCardData, outbox: OutboxSnapshot, userId: s
 		return i === -1 ? null : `E${i + 1}`;
 	};
 
+	// A refused time stays on the line it was typed on, also when that line now
+	// shows another phone's time; the next time sent for the attempt clears it.
+	// An extra whose approval is gone has no extra line left: the attempt line says it.
+	const refusedOn = (attemptNo: number, kind: Row['kind']) =>
+		outbox.notices.find((n) => {
+			if (n.cardId !== card.cardId || n.userId !== userId || n.kind !== 'ATTEMPT' || n.attemptNo !== attemptNo) return false;
+			const forExtra = n.permit === 'EXTRA' ? extraFor.includes(attemptNo) : n.permit === 'CORRECT' && onExtraLine(attemptNo);
+			return forExtra === (kind === 'extra');
+		});
+
 	const attemptRows: Row[] = card.attempts.map((slot) => {
-		const notice = outbox.notices.find(
-			(n) => n.cardId === card.cardId && n.kind === 'ATTEMPT' && n.attemptNo === slot.no
-		);
+		const refused = refusedOn(slot.no, 'attempt');
 		const replacedBy = extraLabel(slot.no);
 		const base = {id: `a${slot.no}`, kind: 'attempt' as const, label: String(slot.no), attemptNo: slot.no, replacedBy};
 		const item = newest(
@@ -93,10 +121,10 @@ export function buildRows(card: JudgeCardData, outbox: OutboxSnapshot, userId: s
 		if (item) return {...base, value: item.value, dnfTime: itemDnfTime(item), state: item.state === 'pending' ? 'pending' : item.state, permit, item};
 		if (replacedBy && slot.extra) {
 			// The site's value is the extra's; this line keeps what was written on it.
-			return {...base, value: slot.original ?? null, dnfTime: slot.originalDnfTime ?? null, state: 'sent', permit: null};
+			return {...base, value: slot.original ?? null, dnfTime: slot.originalDnfTime ?? null, state: 'sent', permit: null, refused};
 		}
-		if (slot.value !== null) return {...base, value: slot.value, dnfTime: slot.dnfTime ?? null, state: stateOf(slot.state), permit};
-		return {...base, value: null, state: 'empty', permit: null, refused: notice?.outcome};
+		if (slot.value !== null) return {...base, value: slot.value, dnfTime: slot.dnfTime ?? null, state: stateOf(slot.state), permit, refused};
+		return {...base, value: null, state: 'empty', permit: null, refused};
 	});
 
 	const extraRows: Row[] = Array.from({length: EXTRA_LINES}, (_, i) => {
@@ -110,9 +138,10 @@ export function buildRows(card: JudgeCardData, outbox: OutboxSnapshot, userId: s
 		const correction = permits.find((p) => p.purpose === 'CORRECT' && p.attemptNo === attemptNo);
 		const permit = correction && !(item && item.permit === 'CORRECT') ? ('CORRECT' as const) : null;
 		if (item) return {...base, value: item.value, dnfTime: itemDnfTime(item), state: item.state === 'pending' ? 'pending' : item.state, permit, item};
+		const refused = refusedOn(attemptNo, 'extra');
 		const slot = card.attempts.find((s) => s.no === attemptNo);
-		if (slot && slot.extra && slot.value !== null) return {...base, value: slot.value, dnfTime: slot.dnfTime ?? null, state: stateOf(slot.state), permit};
-		return {...base, value: null, state: 'unused', permit: 'EXTRA'};
+		if (slot && slot.extra && slot.value !== null) return {...base, value: slot.value, dnfTime: slot.dnfTime ?? null, state: stateOf(slot.state), permit, refused};
+		return {...base, value: null, state: 'unused', permit: 'EXTRA', refused};
 	});
 
 	// Once the cutoff attempts are in and none made it, the rest of the card is closed.

@@ -6,7 +6,7 @@ import {Info, Warning, ArrowClockwise} from 'phosphor-react';
 import i18n from '../../../../i18n/i18n';
 import {useCompetitionData} from '../CompetitionLoader';
 import {useWcaLiveOverview} from '../useLiveResults';
-import {b, EventIcon, localEventName, liveRoundLabel} from '../shared';
+import {b, EventIcon, localEventName, liveRoundLabel, liveRoundPath, parseActivityCodeParts} from '../shared';
 import {useIsMobile} from '../../../../util/hooks/useIsMobile';
 import WcaLiveEventDetail from './WcaLiveEventDetail';
 import WcaLiveSchedule from './WcaLiveSchedule';
@@ -117,6 +117,20 @@ function WcaLiveTabInner({eventId, roundNumber}: Props) {
 		);
 	}
 
+	const allRounds = overview.events.flatMap((ev: any) => ev?.rounds || []);
+	const hasRounds = allRounds.length > 0;
+	// None of the welcome blocks below has anything to draw (the schedule block
+	// lists rounds only).
+	const nothingToShow =
+		!allRounds.some((r: any) => r.active) &&
+		!overview.podiums?.length &&
+		!overview.records?.length &&
+		!(overview.schedule || []).some((venue: any) =>
+			(venue?.rooms || []).some((room: any) =>
+				(room?.activities || []).some((a: any) => a.startTime && parseActivityCodeParts(a.activityCode))
+			)
+		);
+
 	function handleEventClick(eid: string) {
 		history.push(`/competitions/${detail.competitionId}/wca-live/${eid}`);
 	}
@@ -185,7 +199,7 @@ function WcaLiveTabInner({eventId, roundNumber}: Props) {
 					</div>
 					{/* Active Rounds */}
 					{(() => {
-						const activeRounds: {eventId: string; eventName: string; roundName: string; roundNumber: number}[] = [];
+						const activeRounds: {eventId: string; eventName: string; roundName: string; roundNumber: number; dayIndex: number | null}[] = [];
 						for (const ev of overview.events || []) {
 							for (const r of ev.rounds || []) {
 								if (r.active) {
@@ -194,6 +208,7 @@ function WcaLiveTabInner({eventId, roundNumber}: Props) {
 										eventName: localEventName(t, ev.eventId, ev.eventName),
 										roundName: liveRoundLabel(t, r, isZkt),
 										roundNumber: r.number,
+										dayIndex: r.dayIndex || null,
 									});
 								}
 							}
@@ -205,9 +220,9 @@ function WcaLiveTabInner({eventId, roundNumber}: Props) {
 								<div className={b('wca-live-active-rounds-grid')}>
 									{activeRounds.map((ar) => (
 										<button
-											key={`${ar.eventId}-${ar.roundNumber}`}
+											key={`${ar.eventId}-${ar.roundNumber}-${ar.dayIndex}`}
 											className={b('wca-live-active-round-card')}
-											onClick={() => history.push(`/competitions/${detail.competitionId}/wca-live/${ar.eventId}/${ar.roundNumber}`)}
+											onClick={() => history.push(liveRoundPath(detail.competitionId, ar.eventId, ar.roundNumber, ar.dayIndex))}
 										>
 											<EventIcon eventId={ar.eventId} size={22} />
 											<span className={b('wca-live-active-round-name')}>{ar.roundName}</span>
@@ -223,6 +238,11 @@ function WcaLiveTabInner({eventId, roundNumber}: Props) {
 					<WcaLivePodiums podiums={overview.podiums || []} competitionId={detail.competitionId} />
 					<WcaLiveSchedule schedule={overview.schedule} competitionId={detail.competitionId} />
 					<WcaLiveRecords records={overview.records} competitionId={detail.competitionId} />
+					{nothingToShow && (
+						<div className={b('wca-live-empty')}>
+							{t(hasRounds ? 'my_schedule.wca_live_no_results' : 'my_schedule.wca_live_no_rounds')}
+						</div>
+					)}
 				</div>
 			)}
 		</div>

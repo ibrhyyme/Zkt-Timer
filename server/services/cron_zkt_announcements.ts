@@ -85,7 +85,8 @@ export async function runZktAnnouncementTick() {
 			return;
 		}
 
-		const rows = await syncRows(payload?.items || []);
+		const keepFrom = new Date(now.getTime() - RETENTION_DAYS * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+		const rows = await syncRows(payload?.items || [], keepFrom);
 		const budget = {wcifReads: MAX_WCIF_READS_PER_TICK};
 
 		for (const row of rows) {
@@ -110,7 +111,7 @@ export async function runZktAnnouncementTick() {
 
 		await getPrisma().zktCompetitionAnnouncement.deleteMany({
 			where: {
-				start_date: {not: '', lt: new Date(now.getTime() - RETENTION_DAYS * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)},
+				start_date: {not: '', lt: keepFrom},
 			},
 		});
 	} finally {
@@ -127,7 +128,7 @@ export async function runZktAnnouncementTick() {
  * time is pending announcement only when it is announceable; everything present
  * on the very first scan, or first seen past that stage, is seeded silently.
  */
-async function syncRows(items: any[]): Promise<Row[]> {
+async function syncRows(items: any[], keepFrom: string): Promise<Row[]> {
 	const prisma = getPrisma();
 	const rows = await loadRows();
 	const byId = new Map(rows.map((r) => [r.competition_id, r]));
@@ -146,6 +147,8 @@ async function syncRows(items: any[]): Promise<Row[]> {
 		};
 		const row = byId.get(item.id);
 		if (!row) {
+			// Past the retention: the end of this tick would delete it again.
+			if (fields.start_date && fields.start_date < keepFrom) continue;
 			const createdRow = await prisma.zktCompetitionAnnouncement.create({
 				data: {
 					competition_id: item.id,

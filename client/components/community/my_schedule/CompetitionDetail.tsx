@@ -11,8 +11,8 @@ import {useMe} from '../../../util/hooks/useMe';
 import {useJudgeMe} from './judge/useJudgeMe';
 import {judgePath} from '../../../util/judge-session';
 import {
-	b, I18N_LOCALE_MAP, formatTime, formatWcaTime,
-	getEventShortName, formatRoundFormat, localEventName, ChanceTag,
+	b, I18N_LOCALE_MAP, formatTimeRange, formatWcaTime, formatResult, formatDayMonth, compareResults, foldText, isViewer,
+	getEventShortName, formatRoundFormat, isMeanOf3, advancementLabel, localEventName, ChanceTag,
 } from './shared';
 
 type TabId = 'groups' | 'events' | 'rankings' | 'info' | 'wca-live' | 'schedule' | 'judge';
@@ -118,10 +118,7 @@ export default function CompetitionDetail() {
 									{/* An unnamed day is already called by its date; only a day
 									    the organizer named needs the date spelled out beside it. */}
 									{d.date && d.named
-										? `: ${new Date(d.date).toLocaleDateString(locale, {
-												day: 'numeric',
-												month: 'long',
-											})}`
+										? `: ${formatDayMonth(d.date, locale)}`
 										: ''}
 									{detail.myDayLabel === d.label ? ` (${t('zkt_comp.your_day')})` : ''}
 								</span>
@@ -228,21 +225,15 @@ function GroupsTab({competitors, myWcaId, myRegistrantId, competitionId, days, s
 		if (dayFilter) {
 			list = list.filter((c: any) => c.dayLabel === dayFilter);
 		}
-		if (searchQuery.trim()) {
-			const q = searchQuery.toLowerCase();
+		const q = foldText(searchQuery);
+		if (q) {
 			list = list.filter((c: any) =>
-				c.name.toLowerCase().includes(q) ||
+				foldText(c.name).includes(q) ||
 				(c.wcaId && c.wcaId.toLowerCase().includes(q)) ||
 				String(c.registrantId).includes(q)
 			);
 		}
-		// Both keys are tried on every row instead of picking one up front: on a ZKT
-		// competition the viewer can hold a WCA id while nobody in the list carries
-		// one, and the old `if (myWcaId) … else if` shape then never reached the
-		// registrantId comparison — the person stayed unpinned in their own list.
-		const isMine = (c: any) =>
-			(!!myWcaId && c.wcaId === myWcaId) ||
-			(myRegistrantId != null && c.registrantId === myRegistrantId);
+		const isMine = (c: any) => isViewer(c, myWcaId, myRegistrantId);
 		return [...list].sort((a: any, bx: any) => {
 			const aMine = isMine(a);
 			const bMine = isMine(bx);
@@ -292,8 +283,7 @@ function GroupsTab({competitors, myWcaId, myRegistrantId, competitionId, days, s
 
 			<div className={b('competitor-list')}>
 				{filtered.map((comp: any) => {
-					const isMe = (myWcaId && comp.wcaId === myWcaId) ||
-					(!myWcaId && myRegistrantId && comp.registrantId === myRegistrantId);
+					const isMe = isViewer(comp, myWcaId, myRegistrantId);
 					return (
 						<div
 							key={comp.registrantId}
@@ -351,6 +341,9 @@ function EventsTab({events, competitionId, locale, t}: any) {
 					// morning and the event would be over.
 					dayLabel: event.dayLabel || null,
 					roundNumber: round.roundNumber,
+					// Two-day event: the number and the day to show; the one above is the address.
+					shownNumber: round.dayRoundNumber ?? round.roundNumber,
+					roundDay: event.dayLabel ? null : round.dayLabel,
 					format: round.format,
 					groupCount: round.groups.length,
 					groups: round.groups,
@@ -394,7 +387,8 @@ function EventsTab({events, competitionId, locale, t}: any) {
 										)}
 									</td>
 									<td className={b('events-cell-center')}>
-										{row.roundNumber}
+										{row.shownNumber}
+										{row.roundDay && <span className={b('competitor-day')}>{row.roundDay}</span>}
 										{row.dualChance && <span className={b('chance-tag')}>{t('zkt_comp.dual_chance')}</span>}
 									</td>
 									<td className={b('events-cell-center')}>{row.groupCount}</td>
@@ -429,6 +423,7 @@ function EventsTab({events, competitionId, locale, t}: any) {
 
 function RoundPanel({row, competitionId, locale, t}: any) {
 	const history = useHistory();
+	const advancement = advancementLabel(t, row.advancementType, row.advancementLevel, row.eventId, isMeanOf3(row.format));
 
 	return (
 		<div className={b('round-panel')}>
@@ -449,17 +444,11 @@ function RoundPanel({row, competitionId, locale, t}: any) {
 				)}
 				{row.cutoff && (
 					<span className={b('round-info-item')}>
-						{t('my_schedule.cutoff')}: {formatWcaTime(row.cutoff)}
+						{t('my_schedule.cutoff')}: {formatResult(row.cutoff, row.eventId)}
 						{row.cutoffAttempts && ` (${t('my_schedule.cutoff_attempts', {count: row.cutoffAttempts})})`}
 					</span>
 				)}
-				{row.advancementType && row.advancementLevel && (
-					<span className={b('round-info-item')}>
-						{row.advancementType === 'percent'
-							? t('my_schedule.advancement_top_percent', {level: row.advancementLevel})
-							: t('my_schedule.advancement_top_ranking', {level: row.advancementLevel})}
-					</span>
-				)}
+				{advancement && <span className={b('round-info-item')}>{advancement}</span>}
 			</div>
 
 			{/* Grup kartlari */}
@@ -478,8 +467,7 @@ function RoundPanel({row, competitionId, locale, t}: any) {
 							</span>
 							{group.startTime && (
 								<span className={b('group-card-time')}>
-									{formatTime(group.startTime, locale)}
-									{group.endTime && ` - ${formatTime(group.endTime, locale)}`}
+									{formatTimeRange(group.startTime, group.endTime, locale)}
 								</span>
 							)}
 						</div>
@@ -508,11 +496,7 @@ function RankingsTab({allPersonalBests, competitionId, selectedEvent, setSelecte
 			? allPersonalBests.filter((pb: any) => pb.eventId === selectedEvent)
 			: allPersonalBests.filter((pb: any) => pb.eventId === (eventIds[0] || ''));
 
-		return [...rows].sort((a: any, b: any) => {
-			const aVal = a.single || Infinity;
-			const bVal = b.single || Infinity;
-			return aVal - bVal;
-		});
+		return [...rows].sort((a: any, z: any) => compareResults(a.single, z.single));
 	}, [allPersonalBests, selectedEvent, eventIds]);
 
 	const activeEvent = selectedEvent || eventIds[0] || null;
@@ -574,8 +558,8 @@ function RankingsTab({allPersonalBests, competitionId, selectedEvent, setSelecte
 										{row.wcaId && <span className={b('rank-id')}>{row.wcaId}</span>}
 									</div>
 								</td>
-								<td className={b('rank-time')}>{row.single ? formatWcaTime(row.single) : '-'}</td>
-								<td className={b('rank-time')}>{row.average ? formatWcaTime(row.average) : '-'}</td>
+								<td className={b('rank-time')}>{row.single ? formatResult(row.single, row.eventId) : '-'}</td>
+								<td className={b('rank-time')}>{row.average ? formatResult(row.average, row.eventId, true) : '-'}</td>
 								{!isZkt && <td className={b('rank-wr')}>{row.singleWorldRank || '-'}</td>}
 							</tr>
 						))}

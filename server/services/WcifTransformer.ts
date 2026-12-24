@@ -205,6 +205,9 @@ export interface RoundEntry {
 	advancementLevel: number | null;
 	/** ZKT Dual Chance round (set by applyZktDualChance). */
 	dualChance?: boolean;
+	/** Two-day ZKT events only (see dayRoundNumbers): the number to write, and the round's day. */
+	dayRoundNumber?: number | null;
+	dayLabel?: string | null;
 	groups: GroupEntry[];
 }
 
@@ -286,6 +289,32 @@ function zktPersonDayLabel(person: any): string | null {
 function zktEventDayLabel(event: any): string | null {
 	const ext = (event?.extensions || []).find((e: any) => e?.id === 'org.zktimer.zktEvent.v1');
 	return (ext?.data?.fixedDayLabel as string) || null;
+}
+
+function zktRoundData(round: any): any {
+	return (round?.extensions || []).find((e: any) => e?.id === 'org.zktimer.zktRound.v1')?.data;
+}
+
+/**
+ * The number people know a round by, for the events a ZKT competition splits over two days.
+ * Each day runs its own "1. Tur", but WCIF needs one id per round, so its codes count on from
+ * day to day: the second day's first round is "333-r2". The code stays the round's address;
+ * this is only what gets written. Keyed by code, empty for every other event and competition.
+ */
+export function dayRoundNumbers(events: any[] | null | undefined): Map<string, number> {
+	const out = new Map<string, number>();
+	for (const event of events || []) {
+		const own = (event?.rounds || []).map((r: any) => zktRoundData(r)?.roundNumber as number | undefined);
+		if (!own.some(Boolean)) continue;
+		// The shared final says no number of its own: it follows the longest day.
+		let last = 0;
+		own.forEach((n: number | undefined, i: number) => {
+			const number = n || last + 1;
+			last = Math.max(last, number);
+			out.set(`${event.id}-r${i + 1}`, number);
+		});
+	}
+	return out;
 }
 
 /** The competition's days, from the ZKT competition extension. */
@@ -399,7 +428,11 @@ function buildSchedule(wcifData: WcifData): ScheduleDay[] {
 
 // --- Tab 1: Competitors ---
 
-function buildCompetitorsList(persons: WcifPerson[], activityMap: Map<number, ActivityInfo>): CompetitorEntry[] {
+function buildCompetitorsList(
+	persons: WcifPerson[],
+	activityMap: Map<number, ActivityInfo>,
+	dayNumbers: Map<string, number>
+): CompetitorEntry[] {
 	const accepted = persons.filter((p) => p.registration?.status === 'accepted');
 
 	return accepted
@@ -413,7 +446,7 @@ function buildCompetitorsList(persons: WcifPerson[], activityMap: Map<number, Ac
 				assignments.push({
 					activityCode: activity?.activityCode || '',
 					eventName: parsed ? WcaApiService.getEventName(parsed.eventId) : '',
-					roundNumber: parsed?.roundNumber || 0,
+					roundNumber: parsed ? dayNumbers.get(`${parsed.eventId}-r${parsed.roundNumber}`) ?? parsed.roundNumber : 0,
 					groupNumber: parsed?.groupNumber || null,
 					assignmentCode: assignment.assignmentCode,
 					startTime: activity?.startTime || null,
@@ -505,6 +538,7 @@ function buildEventDetails(wcifData: WcifData, activityMap: Map<number, Activity
 	}
 
 	const events = wcifData.events || [];
+	const dayNumbers = dayRoundNumbers(events);
 
 	// Use previous round results as seed; build result map
 	const personBestMap = new Map<string, Map<number, number>>(); // eventId → registrantId → best
@@ -595,17 +629,17 @@ function buildEventDetails(wcifData: WcifData, activityMap: Map<number, Activity
 			// A ZKT-only format (Ao12) has no WCIF letter, so the federation ships
 			// the real one in a round extension. Without this the round shows up as
 			// "Ao5" everywhere the WCIF drives the UI.
-			const zktRoundExt = (round as any).extensions?.find(
-				(e: any) => e?.id === 'org.zktimer.zktRound.v1'
-			);
+			const zktRound = zktRoundData(round);
 			return {
 				roundNumber,
-				format: zktRoundExt?.data?.zktFormat || round.format || '',
+				format: zktRound?.zktFormat || round.format || '',
 				timeLimit: round.timeLimit?.centiseconds || null,
 				cutoff: round.cutoff?.attemptResult || null,
 				cutoffAttempts: round.cutoff?.numberOfAttempts || null,
 				advancementType: round.advancementCondition?.type || null,
 				advancementLevel: round.advancementCondition?.level || null,
+				dayRoundNumber: dayNumbers.get(key) ?? null,
+				dayLabel: zktRound?.dayLabel ?? null,
 				groups,
 			};
 		});
@@ -769,7 +803,7 @@ export function buildCompetitionDetail(
 		myRegisteredEvents: myPerson?.registration?.eventIds || [],
 		days: zktCompetitionDays(wcifData),
 		myDayLabel: zktPersonDayLabel(myPerson),
-		competitors: buildCompetitorsList(persons, activityMap),
+		competitors: buildCompetitorsList(persons, activityMap, dayRoundNumbers(wcifData.events)),
 		events: buildEventDetails(wcifData, activityMap),
 		schedule: buildSchedule(wcifData),
 		allPersonalBests: buildRankings(persons, new Set((wcifData.events || []).map((e) => e.id))),

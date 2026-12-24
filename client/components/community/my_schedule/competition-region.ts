@@ -29,6 +29,11 @@ function isRegion(value: string): boolean {
 	return value === '' || isCountry(value) || Object.values(COUNTRY_TO_CONTINENT).includes(value);
 }
 
+/** Translation key of a WCA continent id ('_North America'). */
+export function continentKey(id: string): string {
+	return `my_schedule.continent_${id.slice(1).toLowerCase().replace(' ', '_')}`;
+}
+
 export function matchesRegion(countryIso2: string | null | undefined, region: string): boolean {
 	if (!region) return true;
 	const code = (countryIso2 || '').toUpperCase();

@@ -125,11 +125,15 @@ async function notify(events: ZktFeedEvent[], recipients: string[]): Promise<voi
 		const body = digestBody(digest);
 		for (const admin of admins) {
 			try {
-				await new ZktAdminRegistrationNotification(
+				const notif = new ZktAdminRegistrationNotification(
 					{user: admin as any, triggeringUser: admin as any, sendEmail: false},
 					digest
-				).send();
-				await sendPushToUser(admin.id, digest.competition.name, body);
+				);
+				await notif.send();
+				await sendPushToUser(admin.id, digest.competition.name, body, {
+					type: notif.notificationType(),
+					link: notif.link(),
+				});
 			} catch (err: any) {
 				logger.warn('[ZktRegistrationNotify] notify failed', {adminId: admin.id, err: err?.message});
 			}

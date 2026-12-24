@@ -5,6 +5,7 @@ import {acquireRedisLock, createRedisKey, RedisNamespace, fetchDataFromCache} fr
 import {sendPushToUser} from './push';
 import {getWcaLiveData, fetchCompetitionRecords, formatRecordResult, WcaLiveRecordEntry} from './WcaLiveService';
 import {WcaApiService} from './WcaApiService';
+import {isRefusal, waitForBudget} from './zkt_federation_cache';
 import {watchMatchesRecord, WatchRule, RecordCandidate} from './record_radar_match';
 import {ZktFederationService} from './ZktFederationService';
 import {ZKT_PREFIX} from './ZktWcaAdapter';
@@ -12,6 +13,8 @@ import RecordBrokenNotification, {RecordSource} from '../resources/notification_
 import {SUPPORTED_LANGUAGES} from '../../shared/i18n_language';
 
 const TICK_LOCK_TTL_MS = 170_000; // < 3 min interval
+// Waiting for WCA's request budget stops here; what is left goes first next time.
+const WCA_SCAN_DEADLINE_MS = 140_000;
 const LOCK_KEY = createRedisKey(RedisNamespace.WCA_WCIF, 'record_radar_cron_lock');
 
 // The ZKT competition list changes far more slowly than the 3-minute tick, so
@@ -167,32 +170,45 @@ async function runWcaScan(
 
 	const activeComps = upcoming.filter((c: any) => {
 		if (!(c.start_date <= todayPlus1 && c.end_date >= todayMinus1)) return false;
+		// Scored in some other software: there is nowhere to read its records.
+		if (c.scoretaking_software === 'external') return false;
 		const eventIds: string[] = c.event_ids || [];
 		return eventIds.some((e) => watchedEvents.has(e));
 	});
 	if (activeComps.length === 0) return 0;
 
+	// The one waiting longest first, so a tick that runs out of time or budget
+	// never leaves the same competitions out twice.
+	const scans = await prisma.wcaRecordScanState.findMany({
+		where: {competition_id: {in: activeComps.map((c: any) => c.id)}},
+		select: {competition_id: true, last_scanned_at: true},
+	});
+	const lastScan = new Map<string, number>(scans.map((s: any) => [s.competition_id, s.last_scanned_at.getTime()]));
+	activeComps.sort((a: any, b: any) => (lastScan.get(a.id) ?? 0) - (lastScan.get(b.id) ?? 0));
+
 	let notifiedCount = 0;
+	const deadline = Date.now() + WCA_SCAN_DEADLINE_MS;
 
 	for (const comp of activeComps) {
+		if (Date.now() > deadline) break;
 		try {
 			// WCA needs the id translated: the records query keys on WCA Live's own
 			// numeric competition id, not the WCA competition id.
 			const liveData = await getWcaLiveData(comp.id).catch(() => null);
 			if (!liveData?.compId) continue;
 
-			const records = await fetchCompetitionRecords(liveData.compId);
+			const found = await waitForBudget(() => fetchCompetitionRecords(liveData.compId), deadline);
 
 			notifiedCount += await scanCompetition(prisma, {
 				source: 'WCA',
 				competitionId: comp.id,
 				competitionName: comp.name || '',
-				records,
+				...found,
 				watches,
 				sentTickKeys,
 			});
 		} catch (err: any) {
-			logger.warn('[RecordRadar] competition scan failed', {compId: comp.id, err: err?.message});
+			if (!isRefusal(err)) logger.warn('[RecordRadar] competition scan failed', {compId: comp.id, err: err?.message});
 		}
 	}
 
@@ -232,13 +248,13 @@ async function runZktScan(
 		// the string we already have.
 		const competitionId = `${ZKT_PREFIX}${comp.slug || comp.id}`;
 		try {
-			const records = await fetchCompetitionRecords(competitionId);
+			const found = await fetchCompetitionRecords(competitionId);
 
 			notifiedCount += await scanCompetition(prisma, {
 				source: 'ZKT',
 				competitionId,
 				competitionName: comp.name || '',
-				records,
+				...found,
 				watches,
 				sentTickKeys,
 			});
@@ -255,6 +271,7 @@ interface ScanArgs {
 	competitionId: string;
 	competitionName: string;
 	records: WcaLiveRecordEntry[];
+	complete: boolean;
 	watches: any[];
 	sentTickKeys: Set<string>;
 }
@@ -269,17 +286,18 @@ interface ScanArgs {
  * id. WCA ids never start with `zkt-`, so the two namespaces cannot collide.
  */
 async function scanCompetition(prisma: any, args: ScanArgs): Promise<number> {
-	const {source, competitionId, competitionName, records, watches, sentTickKeys} = args;
-	if (records.length === 0) return 0;
-
+	const {source, competitionId, competitionName, records, complete, watches, sentTickKeys} = args;
 	const scanState = await prisma.wcaRecordScanState.findUnique({
 		where: {competition_id: competitionId},
 	});
 
 	// FIRST SIGHT — seed baseline, notify nobody (retroactive-spam suppression).
 	// Both enumerations reach a competition a day before it starts, so in practice
-	// this seeds against an empty record set and the first real record still fires.
+	// this seeds against an empty record set and the first real record still fires. That
+	// empty first look has to be written down too, or the first records are the baseline.
+	// A look that missed a round is no baseline: its old records would come out as news.
 	if (!scanState) {
+		if (!complete) return 0;
 		await prisma.wcaRecordSeen.createMany({
 			data: records.map((r) => ({competition_id: competitionId, signature: recordSignature(r)})),
 			skipDuplicates: true,

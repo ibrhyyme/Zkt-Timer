@@ -3,10 +3,15 @@ import {logger} from './logger';
 import {WcaApiService} from './WcaApiService';
 import {getWcaLiveData, fetchLiveRoundResults, WcaLiveData, WcaLiveRoundData} from './WcaLiveService';
 import {getSearchClient, ARCHIVED_COMP_INDEX} from './search';
+import {waitForBudget} from './zkt_federation_cache';
 import {ZktFederationService} from './ZktFederationService';
 import {isZktCompetitionId, zktSlugOf} from './ZktWcaAdapter';
 
 const STALE_THRESHOLD_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+// A copy missing part of the live results is due again after a day.
+const RETRY_INCOMPLETE_MS = 24 * 60 * 60 * 1000;
+// A big competition is more requests than one minute allows; the copy can wait.
+const LIVE_READ_DEADLINE_MS = 5 * 60 * 1000;
 const FREEZE_AGE_DAYS = 30; // freeze competition 30 days after end_date
 
 export interface ArchiveMeta {
@@ -75,12 +80,29 @@ export function isCompetitionFinished(comp: {end_date: Date}): boolean {
  * @param meta Optional meta override (during bulk import comes from comp list)
  * @param prefetchedWcif if resolver already fetched this, reuse it — don't fetch again
  */
-export async function archiveCompetition(
+export function archiveCompetition(
 	competitionId: string,
 	meta?: ArchiveMeta,
 	prefetchedWcif?: any,
 	opts?: {onlyIfFinished?: boolean},
-): Promise<{success: boolean; error?: string}> {
+): Promise<ArchiveOutcome> {
+	// Every view of the page asks for it while the first one is still reading.
+	const running = archiving.get(competitionId);
+	if (running) return running;
+	const task = writeArchive(competitionId, meta, prefetchedWcif, opts).finally(() => archiving.delete(competitionId));
+	archiving.set(competitionId, task);
+	return task;
+}
+
+type ArchiveOutcome = {success: boolean; error?: string};
+const archiving = new Map<string, Promise<ArchiveOutcome>>();
+
+async function writeArchive(
+	competitionId: string,
+	meta?: ArchiveMeta,
+	prefetchedWcif?: any,
+	opts?: {onlyIfFinished?: boolean},
+): Promise<ArchiveOutcome> {
 	const prisma = getPrisma();
 
 	// 1. Fetch WCIF (if not prefetched)
@@ -101,30 +123,7 @@ export async function archiveCompetition(
 	}
 	if (!wcifData) return {success: false, error: 'wcif_empty'};
 
-	// 2. Fetch WCA Live (optional — may not exist for old competitions)
-	let liveDataPayload: ArchiveCacheLiveData | null = null;
-	try {
-		const liveData = await getWcaLiveData(competitionId);
-		if (liveData) {
-			const rounds: Record<string, WcaLiveRoundData | null> = {};
-			// Fetch all rounds in parallel
-			await Promise.all(
-				liveData.roundMap.map(async (rm) => {
-					try {
-						const round = await fetchLiveRoundResults(rm.liveRoundId, competitionId);
-						rounds[rm.activityCode] = round;
-					} catch {
-						rounds[rm.activityCode] = null;
-					}
-				}),
-			);
-			liveDataPayload = {wcaLiveData: liveData, rounds};
-		}
-	} catch (err: any) {
-		logger.warn('[Archive] WCA Live fetch failed (skipping)', {competitionId, err: err?.message});
-	}
-
-	// 3. Extract meta from WCIF or use override
+	// 2. Extract meta from WCIF or use override
 	const name = meta?.name || wcifData.name || competitionId;
 	const startDate = meta?.start_date || extractStartDate(wcifData);
 	const endDate = meta?.end_date || extractEndDate(wcifData);
@@ -141,13 +140,53 @@ export async function archiveCompetition(
 	// Only archive finished competitions when the caller requests it — upcoming
 	// and active comps have a moving registration list, so the snapshot would be
 	// stale. Those are always read live from WCA instead (see wcaCompetitionDetail).
+	// Decided before the live results are read: this runs on every page view, and
+	// reading them is a request per round.
 	if (opts?.onlyIfFinished && !isCompetitionFinished({end_date: endDate})) {
 		return {success: false, error: 'not_finished'};
 	}
 
-	// 4. Upsert to DB
+	// 3. Fetch WCA Live (optional — may not exist for old competitions)
+	let liveDataPayload: ArchiveCacheLiveData | null = null;
+	let complete = true;
 	try {
-		await prisma.archivedWcaCompetition.upsert({
+		const liveData = await getWcaLiveData(competitionId);
+		if (liveData) {
+			const rounds: Record<string, WcaLiveRoundData | null> = {};
+			const deadline = Date.now() + LIVE_READ_DEADLINE_MS;
+			// Fetch all rounds in parallel
+			await Promise.all(
+				liveData.roundMap.map(async (rm) => {
+					rounds[rm.activityCode] = await waitForBudget(
+						() => fetchLiveRoundResults(rm.liveRoundId, competitionId, 'low'),
+						deadline
+					).catch(() => {
+						complete = false;
+						return null;
+					});
+				}),
+			);
+			if (!complete) {
+				// What the last sync read beats a hole.
+				const saved = await prisma.archivedWcaCompetition.findUnique({
+					where: {id: competitionId},
+					select: {live_data: true},
+				});
+				const savedRounds = (saved?.live_data as unknown as ArchiveCacheLiveData)?.rounds;
+				for (const code of Object.keys(rounds)) rounds[code] ??= savedRounds?.[code] ?? null;
+			}
+			liveDataPayload = {wcaLiveData: liveData, rounds};
+		}
+	} catch (err: any) {
+		complete = false;
+		logger.warn('[Archive] WCA Live fetch failed (skipping)', {competitionId, err: err?.message});
+	}
+	const lastSyncedAt = new Date(complete ? Date.now() : Date.now() - STALE_THRESHOLD_MS + RETRY_INCOMPLETE_MS);
+
+	// 4. Upsert to DB
+	let row: {country_iso2: string | null; city: string | null};
+	try {
+		row = await prisma.archivedWcaCompetition.upsert({
 			where: {id: competitionId},
 			create: {
 				id: competitionId,
@@ -158,16 +197,18 @@ export async function archiveCompetition(
 				city,
 				wcif_data: wcifData,
 				live_data: (liveDataPayload as any) ?? undefined,
+				last_synced_at: lastSyncedAt,
 			},
 			update: {
 				name,
 				start_date: startDate,
 				end_date: endDate,
-				country_iso2: countryIso2,
-				city,
+				// Only the import knows these; a later sync keeps them.
+				country_iso2: countryIso2 ?? undefined,
+				city: city ?? undefined,
 				wcif_data: wcifData,
 				live_data: (liveDataPayload as any) ?? undefined,
-				last_synced_at: new Date(),
+				last_synced_at: lastSyncedAt,
 			},
 		});
 	} catch (err: any) {
@@ -181,8 +222,8 @@ export async function archiveCompetition(
 		name,
 		start_date: startDate,
 		end_date: endDate,
-		country_iso2: countryIso2,
-		city,
+		country_iso2: row.country_iso2,
+		city: row.city,
 		wcif_data: wcifData,
 	}).catch((err: any) => {
 		logger.warn('[Archive] ES index failed', {competitionId, err: err?.message});
@@ -234,17 +275,33 @@ async function indexCompetitionInES(archive: {
 /**
  * Mark archives as frozen if end_date is 30 days in the past.
  * Called daily from cron.
+ *
+ * A frozen copy is never read again, and until then only a page view renews
+ * one, so a copy with a hole in its live results gets one last try here.
  */
 export async function freezeOldArchives(): Promise<number> {
 	const cutoff = new Date();
 	cutoff.setDate(cutoff.getDate() - FREEZE_AGE_DAYS);
 	cutoff.setHours(0, 0, 0, 0);
 
-	const result = await getPrisma().archivedWcaCompetition.updateMany({
-		where: {
-			is_frozen: false,
-			end_date: {lt: cutoff},
-		},
+	const prisma = getPrisma();
+	const due = {is_frozen: false, end_date: {lt: cutoff}};
+	// An incomplete copy is dated back when it is written, so a recent date means a whole one.
+	const syncedBefore = new Date(Date.now() - STALE_THRESHOLD_MS + RETRY_INCOMPLETE_MS);
+	const suspects = await prisma.archivedWcaCompetition.findMany({
+		where: {...due, last_synced_at: {lte: syncedBefore}},
+		select: {id: true},
+	});
+	for (const {id} of suspects) {
+		const archive = await getArchivedCompetition(id);
+		const rounds = (archive?.live_data as unknown as ArchiveCacheLiveData)?.rounds;
+		if (rounds && Object.values(rounds).every(Boolean)) continue;
+		const res = await archiveCompetition(id);
+		if (!res.success) logger.warn('[Archive] last try before freezing failed', {competitionId: id, err: res.error});
+	}
+
+	const result = await prisma.archivedWcaCompetition.updateMany({
+		where: due,
 		data: {is_frozen: true},
 	});
 

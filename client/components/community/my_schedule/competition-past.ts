@@ -53,3 +53,8 @@ export function displayZktStatus(
 	if (runUp && comp.start_date && comp.start_date.slice(0, 10) <= todayStr) return 'REGISTRATION_CLOSED';
 	return status;
 }
+
+/** The viewer's own ZKT entry the organizer has not approved yet: not "registered". */
+export function awaitsApproval(comp: {registration_status?: string | null}): boolean {
+	return comp.registration_status === 'PENDING' || comp.registration_status === 'WAITLISTED';
+}

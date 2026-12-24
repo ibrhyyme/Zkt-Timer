@@ -20,6 +20,7 @@ import {initEmailLogRetentionCronJob} from './cron_email_log_retention';
 import {initLogRetentionCronJob} from './cron_log_retention';
 import {initMessageRetentionCronJob} from './cron_message_retention';
 import {freezeOldArchives} from './CompetitionArchiveService';
+import {cleanupEndedCompetitions} from './WcaNotificationState';
 import {getBucketEventKey, WARMUP_SOLVE_RETENTION_DAYS} from '../../shared/solve';
 import {rollupDailyActivity} from './activity_rollup';
 
@@ -179,44 +180,13 @@ function initArchiveFreezeCronJob() {
 }
 
 function initCompetitionFollowCleanupCronJob() {
-	// Her gun 03:30 — bitmis yarismalarin takip kayitlarini sil
-	// 1) state'i olan comps: end_date + 7 gun gecince
-	// 2) state'i olmayan comps (sadece takipci): created_at + 60 gun gecince fallback
+	// Every day at 03:30: notification rows and follows of competitions long over
 	const job = new CronJob(
 		'0 30 3 * * *',
 		async () => {
 			try {
-				const prisma = getPrisma();
-				const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-				const sixtyDaysAgo = new Date(Date.now() - 60 * 24 * 60 * 60 * 1000);
-
-				// 1. State-based: end_date'i 7+ gun gecmis yarismalardaki follow'lari sil
-				const expiredStates = await prisma.wcaCompetitionNotificationState.findMany({
-					where: {end_date: {lt: sevenDaysAgo}},
-					select: {competition_id: true},
-					distinct: ['competition_id'],
-				});
-				let stateBasedCount = 0;
-				if (expiredStates.length > 0) {
-					const ids = expiredStates.map((s) => s.competition_id);
-					const result = await prisma.competitionFollow.deleteMany({
-						where: {competition_id: {in: ids}},
-					});
-					stateBasedCount = result.count;
-				}
-
-				// 2. Fallback: 60+ gun once olusturulmus follow kayitlari (state yoksa)
-				// Cogu WCA yarismasi 1-3 gun, en uzunu da 7 gun. 60 gun guvenli sinir.
-				const orphanResult = await prisma.competitionFollow.deleteMany({
-					where: {created_at: {lt: sixtyDaysAgo}},
-				});
-
-				const total = stateBasedCount + orphanResult.count;
-				if (total > 0) {
-					logger.info(
-						`[CompFollowCleanup] removed ${stateBasedCount} state-based + ${orphanResult.count} orphan follow record(s)`,
-					);
-				}
+				const removed = await cleanupEndedCompetitions();
+				if (removed.states + removed.follows > 0) logger.info('[CompFollowCleanup] removed', removed);
 			} catch (e) {
 				logger.error('[CompFollowCleanup] cleanup failed', {error: e});
 			}

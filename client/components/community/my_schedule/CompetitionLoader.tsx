@@ -15,7 +15,7 @@ import {useMe} from '../../../util/hooks/useMe';
 import {useZktBadge} from '../../../util/hooks/useZktBadge';
 import {isPro} from '../../../lib/pro';
 import {classifyFetchError, retryDelayMs} from './fetch-error';
-import {peekCached, loadCached, storeCached, isOlderThan, markHydrated} from '../competition-cache';
+import {peekCached, loadCached, storeCached, isOlderThan, markHydrated, userScoped} from '../competition-cache';
 
 interface FollowEntry {
 	id: string;
@@ -97,7 +97,8 @@ const DEVICE_READ_TIMEOUT_MS = 300;
 // often while the page is visible. The server answers from its own cache, so
 // this costs the federation nothing extra.
 const ONGOING_REFRESH_MS = 2 * 60 * 1000;
-const detailKey = (competitionId: string) => `detail:${competitionId}`;
+// The detail carries the viewer's own registration, so it is kept per account.
+const detailKey = (competitionId: string) => userScoped(`detail:${competitionId}`);
 // "No schedule published yet" answers, kept in memory only and only while fresh.
 const noSchedule = new Map<string, number>();
 // One request per competition at a time, however many callers (page, prefetch,
@@ -105,7 +106,10 @@ const noSchedule = new Map<string, number>();
 const inflight = new Map<string, Promise<any>>();
 
 function fetchDetail(competitionId: string): Promise<any> {
-	const running = inflight.get(competitionId);
+	// The key is taken before the request: an answer that lands after a logout is
+	// still filed under the account that asked.
+	const key = detailKey(competitionId);
+	const running = inflight.get(key);
 	if (running) return running;
 	const request = gqlQueryTyped(WcaCompetitionDetailDocument, {input: {competitionId}}, {fetchPolicy: 'no-cache'})
 		.then((res) => {
@@ -115,7 +119,7 @@ function fetchDetail(competitionId: string): Promise<any> {
 			// programme is not out yet cost a request on every visit and every list
 			// prefetch, which is exactly what fills the per-user limit.
 			if (data) {
-				storeCached(detailKey(competitionId), data, 'idb');
+				storeCached(key, data, 'idb');
 				noSchedule.delete(competitionId);
 			} else {
 				noSchedule.set(competitionId, Date.now());
@@ -123,9 +127,9 @@ function fetchDetail(competitionId: string): Promise<any> {
 			return data;
 		})
 		.finally(() => {
-			inflight.delete(competitionId);
+			inflight.delete(key);
 		});
-	inflight.set(competitionId, request);
+	inflight.set(key, request);
 	return request;
 }
 
@@ -174,11 +178,11 @@ interface CompetitionLoaderProps {
 // Checks the device copy first: on a cold start memory is empty, and asking the
 // server for a competition opened a minute ago would only spend the per-user limit.
 export function prefetchCompetitionDetail(competitionId: string): void {
-	if (inflight.has(competitionId)) return;
+	if (inflight.has(detailKey(competitionId))) return;
 	getCachedFromDevice(competitionId)
 		.then((cached) => {
 			if (cached && !cached.isStale) return; // fresh, no need
-			if (inflight.has(competitionId)) return;
+			if (inflight.has(detailKey(competitionId))) return;
 			fetchDetail(competitionId).catch(() => {});
 		})
 		.catch(() => {});
@@ -249,7 +253,9 @@ export default function CompetitionLoader({competitionId, children}: Competition
 	// WCA Live overview prefetch — silently load in background when detail is ready
 	useEffect(() => {
 		if (detail?.wcaLiveCompId) {
-			prefetchWcaLiveOverview(competitionId).catch(() => {});
+			// A page already on a round loads that round itself.
+			const onRound = /\/wca-live\/./.test(window.location.pathname);
+			prefetchWcaLiveOverview(competitionId, !onRound).catch(() => {});
 		}
 	}, [detail?.wcaLiveCompId, competitionId]);
 
@@ -364,21 +370,10 @@ export default function CompetitionLoader({competitionId, children}: Competition
 		}
 	}, [competitionId, retry]);
 
-	// Back online: ask at once instead of waiting out the retry delay.
+	// Back in the app or back online: refresh what is stale, and retry at once if
+	// the page is still showing a failure.
 	useEffect(() => {
-		const onOnline = () => {
-			if (errorRef.current && errorRef.current !== 'auth_required' && errorRef.current !== 'my_schedule.no_wcif') {
-				retryNow();
-			}
-		};
-		window.addEventListener('online', onOnline);
-		return () => window.removeEventListener('online', onOnline);
-	}, [retryNow]);
-
-	// When user returns to app (resuming from background) refresh what is stale,
-	// and retry at once if the page is still showing a failure.
-	useEffect(() => {
-		const handleVisibility = () => {
+		const catchUp = () => {
 			if (document.visibilityState !== 'visible') return;
 			const cached = getCached(competitionId);
 			if (!cached) {
@@ -392,8 +387,12 @@ export default function CompetitionLoader({competitionId, children}: Competition
 				})
 				.catch(() => {});
 		};
-		document.addEventListener('visibilitychange', handleVisibility);
-		return () => document.removeEventListener('visibilitychange', handleVisibility);
+		document.addEventListener('visibilitychange', catchUp);
+		window.addEventListener('online', catchUp);
+		return () => {
+			document.removeEventListener('visibilitychange', catchUp);
+			window.removeEventListener('online', catchUp);
+		};
 	}, [competitionId, retryNow]);
 
 	// On competition day, keep groups and assignments current while the page is

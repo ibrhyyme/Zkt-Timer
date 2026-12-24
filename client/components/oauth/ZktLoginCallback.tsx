@@ -7,7 +7,7 @@ import {isNativeRelayState, buildNativeRelayDeepLink} from '../../util/oauth-nat
 import {isNative} from '../../util/platform';
 import {storePendingSignupToken} from '../../util/auth/pending-signup';
 import ZktAuthScene from '../login/zkt_auth/ZktAuthScene';
-import {timerPath} from '../../util/timer_path';
+import {takeLoginRedirect} from '../../util/auth/login';
 
 // Landing page for "sign in with Zeka Kupu Turkiye". Structurally the twin of
 // WcaLoginCallback — same native relay hop, same state validation, same staged
@@ -127,7 +127,7 @@ export default function ZktLoginCallback() {
 				setTimeout(() => {
 					if (result?.success && !result?.needsUsername) {
 						localStorage.setItem('zkt_has_auth', 'true');
-						window.location.href = timerPath();
+						window.location.href = takeLoginRedirect();
 					} else if (result?.needsUsername) {
 						// Native only (null on web, which clears any leftover): iOS
 						// drops the pending cookie, the username page sends this instead.

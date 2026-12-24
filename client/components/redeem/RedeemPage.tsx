@@ -158,7 +158,7 @@ export default function RedeemPage() {
 						redirectTo={here}
 						onFailure={(failure) => toastError(t(socialErrorKey(failure)))}
 					/>
-					<WcaSection mode="signup" />
+					<WcaSection mode="signup" redirectTo={here} />
 				</div>
 				<div className={b('links')}>
 					<a href={authLink('/signup')}>{t('zkt_auth.other_ways')}</a>

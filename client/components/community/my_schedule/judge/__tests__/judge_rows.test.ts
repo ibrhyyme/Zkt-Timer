@@ -1,4 +1,4 @@
-import {buildRows, cardProgress, isEditable, Row} from '../judge-rows';
+import {buildRows, cardProgress, isEditable, refusedElsewhere, Row} from '../judge-rows';
 import type {OutboxItem, OutboxSnapshot} from '../../../../../util/judge-outbox';
 import type {JudgeCard, JudgeSlot} from '../../../../../../shared/zkt_judge';
 
@@ -178,5 +178,63 @@ describe('progress on the card switch (owner, 14 Nov)', () => {
 	test('lines closed by a missed cutoff are not owed', () => {
 		const cut = card([sent(4000), sent(4100)], {round: {...card([]).round, cutoffCs: 3000, cutoffAttempts: 2}});
 		expect(cardProgress(buildRows(cut, outbox(), USER))).toEqual({written: 2, total: 2});
+	});
+});
+
+describe('refused times of cards no longer in hand', () => {
+	const notice = (submissionId: string, over = {}) => ({
+		submissionId,
+		userId: USER,
+		competitionId: 'zkt-x',
+		cardId: 'c1',
+		kind: 'ATTEMPT' as const,
+		attemptNo: 5,
+		value: 1300,
+		outcome: 'LATE' as const,
+		at: 0,
+		...over,
+	});
+
+	test('named on the judge page once the card is gone, unless read on the card', () => {
+		const box = {
+			...outbox(),
+			notices: [
+				notice('gone'),
+				notice('read', {read: true}),
+				notice('held', {cardId: 'c2'}),
+				notice('other-account', {userId: 'u2'}),
+				notice('other-competition', {competitionId: 'zkt-y'}),
+			],
+		};
+		expect(refusedElsewhere(box, USER, 'zkt-x', ['c2']).map((n) => n.submissionId)).toEqual(['gone']);
+		expect(refusedElsewhere(box, USER, 'zkt-x', []).map((n) => n.submissionId)).toEqual(['gone', 'held']);
+	});
+
+	test('the card shows the refusal on its line', () => {
+		expect(row(buildRows(card([]), {...outbox(), notices: [notice('n1', {attemptNo: 1})]}, USER), 'a1').refused?.submissionId).toBe('n1');
+	});
+
+	const refusedLines = (c: JudgeCard, ...notices: ReturnType<typeof notice>[]) =>
+		buildRows(c, {...outbox(), notices}, USER)
+			.filter((r) => r.refused)
+			.map((r) => [r.id, r.refused!.submissionId]);
+	const extraFor = (attemptNo: number) => ({grantId: 'p', purpose: 'EXTRA' as const, attemptNo, expiresAt: '2026-11-14T20:00:00.000Z'});
+
+	test('also on a line another phone filled, never for another account', () => {
+		expect(refusedLines(card([sent(1500)]), notice('n1', {attemptNo: 1}))).toEqual([['a1', 'n1']]);
+		expect(refusedLines(card([sent(1500)]), notice('n1', {attemptNo: 1, userId: 'u2'}))).toEqual([]);
+	});
+
+	test('a refused extra stands on the extra line, a refused plain time on the attempt it was typed for', () => {
+		const used = card([{value: 1450, extra: true, original: 1500, state: 'sent'}], {extraAttempts: [1]});
+		expect(refusedLines(used, notice('x', {attemptNo: 1, permit: 'EXTRA'}))).toEqual([['e1', 'x']]);
+		expect(refusedLines(used, notice('c', {attemptNo: 1, permit: 'CORRECT'}))).toEqual([['e1', 'c']]);
+		expect(refusedLines(used, notice('p', {attemptNo: 1, permit: null}))).toEqual([['a1', 'p']]);
+		// Approved again: the line is open for the new time.
+		expect(refusedLines(card([sent(1500)], {permits: [extraFor(1)]}), notice('x', {attemptNo: 1, permit: 'EXTRA'}))).toEqual([['e1', 'x']]);
+	});
+
+	test('an extra refused with its approval gone has no extra line: the attempt line says it', () => {
+		expect(refusedLines(card([sent(1500)]), notice('x', {attemptNo: 1, permit: 'EXTRA'}))).toEqual([['a1', 'x']]);
 	});
 });

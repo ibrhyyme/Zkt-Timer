@@ -206,7 +206,10 @@ export class WcaApiService {
 			// Swallowing the error and returning [] is dangerous — client treats this as "truly empty"
 			// and shows "not found". Throw to ensure client opens real error UI.
 			console.error('[WCA API] fetchUpcomingCompetitions error:', error.message);
-			throw new Error(`WCA API fetch failed: ${error.message}`);
+			throw Object.assign(new Error(`WCA API fetch failed: ${error.message}`), {
+				status: error.response?.status,
+				code: error.code,
+			});
 		}
 	}
 
@@ -280,11 +283,9 @@ export class WcaApiService {
 	 */
 	static async fetchCompetitionWcif(competitionId: string): Promise<any | null> {
 		try {
-			const response = await axios.get(`${this.BASE_URL}/competitions/${competitionId}/wcif/public`, {
-				timeout: 45000,
-			});
+			const wcif = await this.readCompetitionWcif(competitionId);
 			this.lastWcifError.delete(competitionId);
-			return response.data;
+			return wcif;
 		} catch (error) {
 			// Only log when the error message changes, so repeated cron failures
 			// for the same competition don't flood the logs.
@@ -293,6 +294,20 @@ export class WcaApiService {
 				console.error(`Failed to fetch WCIF for competition ${competitionId}:`, error.message);
 			}
 			return null;
+		}
+	}
+
+	/** The same read for a caller that needs to know a failure (throws) from "not public" (null). */
+	static async readCompetitionWcif(competitionId: string): Promise<any | null> {
+		try {
+			const response = await axios.get(`${this.BASE_URL}/competitions/${competitionId}/wcif/public`, {
+				timeout: 45000,
+			});
+			return response.data;
+		} catch (error) {
+			const status = error.response?.status;
+			if (status === 404) return null;
+			throw Object.assign(new Error(error.message), {status, code: error.code});
 		}
 	}
 
@@ -345,6 +360,8 @@ export class WcaApiService {
 	 * Fetch a single competition's public record (name, dates, venue, city).
 	 * Deliberately not the WCIF: WCIF payloads reach several MB for large
 	 * competitions, and the calendar export only needs the header fields.
+	 * Null means WCA does not know it; an outage throws, or the calendar would
+	 * remember "no such competition" for hours.
 	 */
 	static async fetchCompetitionInfo(competitionId: string): Promise<any | null> {
 		try {
@@ -353,8 +370,9 @@ export class WcaApiService {
 			});
 			return response.data || null;
 		} catch (error) {
+			if (error.response?.status === 404) return null;
 			console.error(`Failed to fetch WCA competition ${competitionId}:`, error.message);
-			return null;
+			throw error;
 		}
 	}
 

@@ -107,4 +107,51 @@ describe('computeAdvancementStates (site parity)', () => {
 		expect(m.get('ok1')).toEqual({advancing: true, questionable: false});
 		expect(m.get('m')!.advancing).toBe(false);
 	});
+
+	// The four places where this copy had drifted from the site's scoring.
+	const live = (rows: AdvancementInput[], type: 'RANKING' | 'ATTEMPT_RESULT', level: number, format: 'MO3' | 'AO5' | 'BO3', eventId: string) => {
+		const m = computeAdvancementStates(rows, type, level, format, null, null, false, rows.length, eventId);
+		return rows.filter((r) => m.get(r.id)!.advancing).map((r) => r.id);
+	};
+
+	it('scores an FMC average as the mean times 100', () => {
+		const rows = [
+			{id: 'a', attempts: [27, 27, 27]},
+			{id: 'b', attempts: [26, 27, 27]},
+			{id: 'c', attempts: [30, 30, 30]},
+			{id: 'd', attempts: [31, 31, 31]},
+		];
+		expect(live(rows, 'RANKING', 1, 'MO3', '333fm')).toEqual(['b']);
+		expect(live(rows, 'ATTEMPT_RESULT', 2900, 'MO3', '333fm')).toEqual(['a', 'b']);
+	});
+
+	it('rounds an average past ten minutes to the second, so the single splits the tie', () => {
+		const rows = [
+			{id: 'a', attempts: [61000, 61010, 61020]},
+			{id: 'b', attempts: [60990, 61000, 61070]},
+			{id: 'c', attempts: [70000, 70000, 70000]},
+			{id: 'd', attempts: [71000, 71000, 71000]},
+		];
+		expect(live(rows, 'RANKING', 1, 'MO3', '777')).toEqual(['b']);
+	});
+
+	it('ranks a DNF average and one not there yet as the same place', () => {
+		const rows = [
+			{id: 'open', attempts: [1000, 1200]},
+			{id: 'dnf', attempts: [1000, 1200, 1200, -1, -2]},
+			{id: 'c', attempts: [1100, 1200]},
+			{id: 'd', attempts: [1300, 1300]},
+		];
+		expect(live(rows, 'RANKING', 1, 'AO5', '333')).toEqual(['open', 'dnf']);
+	});
+
+	it('leaves out the attempts a shortened format no longer counts', () => {
+		const rows = [
+			{id: 'long', attempts: [1300, 1300, 1300, 500, 600]},
+			{id: 'b', attempts: [1000, 1100, 1200]},
+			{id: 'c', attempts: [1400, 1400, 1400]},
+			{id: 'd', attempts: [1500, 1500, 1500]},
+		];
+		expect(live(rows, 'RANKING', 1, 'BO3', '333bf')).toEqual(['b']);
+	});
 });

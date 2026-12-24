@@ -148,7 +148,7 @@ export default function ZktAuthScene({
 		if (mode === 'login' || mode === 'signup') {
 			const target = `/${mode}`;
 			if (window.location.pathname !== target) {
-				window.history.replaceState(null, '', target);
+				window.history.replaceState(null, '', target + window.location.search);
 			}
 		}
 	}, [mode]);

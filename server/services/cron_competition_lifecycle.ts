@@ -9,9 +9,10 @@
 // (computeNextCheckAt). Every send is claimed first (updateMany from null), so
 // two instances or a retried tick can never send the same notification twice.
 //
-// Never touches the WCIF cache key the competition page uses
-// (`cd:wca:wcif#<id>`): a long-lived cron write there would hold the page to
-// stale groups right when a "groups are out" push sends people to it.
+// The WCIF a WCA notification is decided on is handed to the competition page
+// first (storePageWcif), so the tap never opens on groups older than the push.
+// The stored copy carries its own time and ages like one the page read. ZKT
+// needs none of this: page and cron read the same federation cache.
 
 import {CronJob} from 'cron';
 import {Prisma} from '@prisma/client';
@@ -20,6 +21,7 @@ import {logger} from './logger';
 import {acquireRedisLock, createRedisKey, getValueFromRedis, RedisNamespace, setKeyInRedis} from './redis';
 import {sendPushToUser} from './push';
 import {WcaApiService} from './WcaApiService';
+import {storePageWcif} from './wca_page_cache';
 import {ZktFederationService} from './ZktFederationService';
 import {zktSlugOf} from './ZktWcaAdapter';
 import {getUserIdsWithPrefDisabled} from '../models/notification_preference';
@@ -250,6 +252,7 @@ async function processWatch(watch: Watch, now: Date): Promise<number> {
 	};
 
 	if (matched.length && !isPastCompetition(fresh.end_date, now)) {
+		if (fresh.source === 'wca') await storePageWcif(fresh.competition_id, wcif);
 		const userIds = matched.map((m) => m.state.user_id);
 		const groupsOff = await getUserIdsWithPrefDisabled(userIds, 'competition_groups_published');
 		const scheduleOff = await getUserIdsWithPrefDisabled(userIds, 'competition_schedule_changed');
@@ -662,6 +665,11 @@ async function cleanup(now: Date) {
 	await everyAtMost('cleanup', CLEANUP_SECONDS, async () => {
 		const prisma = getPrisma();
 
+		// The result and countdown crons read a followed competition's dates here;
+		// its follows go a week after it ends (cleanupEndedCompetitions).
+		const followed = await prisma.competitionFollow.findMany({distinct: ['competition_id'], select: {competition_id: true}});
+		const notFollowed = {competition_id: {notIn: followed.map((f) => f.competition_id)}};
+
 		// Results never turned official (or we never heard): stop asking.
 		const expired = await prisma.competitionLifecycleWatch.deleteMany({
 			where: {end_date: {lt: new Date(now.getTime() - RESULTS_GIVE_UP_DAYS * DAY_MS)}},
@@ -669,13 +677,14 @@ async function cleanup(now: Date) {
 		// Everyone told, with a few days' margin for a late page-view row.
 		const done = await prisma.competitionLifecycleWatch.deleteMany({
 			where: {
+				...notFollowed,
 				results_official_at: {lt: new Date(now.getTime() - 3 * DAY_MS)},
 				states: {none: {results_notified_at: null}},
 			},
 		});
 		// Over, and nobody here was registered.
 		const empty = await prisma.competitionLifecycleWatch.deleteMany({
-			where: {end_date: {lt: new Date(now.getTime() - 2 * DAY_MS)}, states: {none: {}}},
+			where: {...notFollowed, end_date: {lt: new Date(now.getTime() - 2 * DAY_MS)}, states: {none: {}}},
 		});
 
 		if (expired.count || done.count || empty.count) {

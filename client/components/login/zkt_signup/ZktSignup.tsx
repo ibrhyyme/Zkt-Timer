@@ -11,7 +11,7 @@ import {ZKT_BADGE_ON_DARK} from '../../../util/hooks/useZktBadge';
 import block from '../../../styles/bem';
 import {clearPendingSignupToken, readPendingSignupToken} from '../../../util/auth/pending-signup';
 import {getGqlErrorMessage} from '../../../util/gql-error';
-import {timerPath} from '../../../util/timer_path';
+import {takeLoginRedirect} from '../../../util/auth/login';
 
 // Last step of "sign in with Zeka Kupu Turkiye" for somebody who has no
 // Zkt-Timer account yet: pick a username, accept the terms, done. Everything
@@ -101,7 +101,7 @@ export default function ZktSignup() {
 			clearPendingSignupToken('zkt');
 			localStorage.setItem('zkt_has_auth', 'true');
 			setRedirecting(true);
-			window.location.href = timerPath();
+			window.location.href = takeLoginRedirect();
 		} catch (err: any) {
 			flashError(getGqlErrorMessage(err, t, 'zkt_signup.session_expired'));
 		}

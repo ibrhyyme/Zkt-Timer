@@ -1,4 +1,4 @@
-import {displayZktStatus, isPastCompetition, localTodayStr} from '../competition-past';
+import {awaitsApproval, displayZktStatus, isPastCompetition, localTodayStr} from '../competition-past';
 
 const TODAY = '2026-09-08';
 
@@ -66,5 +66,12 @@ describe('displayZktStatus', () => {
 		expect(displayZktStatus({start_date: '2026-09-20', end_date: '2026-09-20', status: 'REGISTRATION_OPEN'}, TODAY)).toBe('REGISTRATION_OPEN');
 		expect(displayZktStatus({start_date: '2026-08-15', end_date: '2026-08-16', status: 'PUBLISHED'}, TODAY)).toBe('PUBLISHED');
 		expect(displayZktStatus({start_date: '2026-08-15', end_date: '2026-08-16', status: 'CANCELLED'}, TODAY)).toBe('CANCELLED');
+	});
+});
+
+describe('the pill on the viewer\'s own card', () => {
+	it('is "registered" only once the entry is approved, or where no status comes with it (WCA)', () => {
+		expect(['PENDING', 'WAITLISTED', 'APPROVED', null, undefined, ''].map((registration_status) => awaitsApproval({registration_status})))
+			.toEqual([true, true, false, false, false, false]);
 	});
 });

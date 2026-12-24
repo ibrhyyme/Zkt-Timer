@@ -1,7 +1,7 @@
 import React from 'react';
 import {useTranslation} from 'react-i18next';
 import {useHistory} from 'react-router-dom';
-import {b, formatResult, countryFlag, EventIcon, RecordTag, localEventName} from '../shared';
+import {b, formatResult, countryFlag, EventIcon, RecordTag, localEventName, liveRoundPath} from '../shared';
 
 interface Props {
 	podiums: any[];
@@ -16,8 +16,13 @@ export default function WcaLivePodiums({podiums, competitionId}: Props) {
 
 	if (!podiums || podiums.length === 0) return null;
 
-	function handleEventClick(eventId: string) {
-		history.push(`/competitions/${competitionId}/wca-live/${eventId}`);
+	// A podium of one day opens that day's final; any other opens the event.
+	function handlePodiumClick(podium: any) {
+		history.push(
+			podium.roundNumber
+				? liveRoundPath(competitionId, podium.eventId, podium.roundNumber, podium.dayIndex)
+				: `/competitions/${competitionId}/wca-live/${podium.eventId}`
+		);
 	}
 
 	return (
@@ -28,21 +33,22 @@ export default function WcaLivePodiums({podiums, competitionId}: Props) {
 					const sortBy = podium.sortBy || 'best';
 					return (
 						<div
-							key={podium.eventId}
+							key={`${podium.eventId}-${podium.dayLabel || ''}`}
 							className={b('wca-live-podium-card')}
-							onClick={() => handleEventClick(podium.eventId)}
+							onClick={() => handlePodiumClick(podium)}
 						>
 							<div className={b('wca-live-podium-header')}>
 								<EventIcon eventId={podium.eventId} size={18} />
 								<span className={b('wca-live-podium-event-name')}>{localEventName(t, podium.eventId, podium.eventName)}</span>
+								{podium.dayLabel && <span className={b('competitor-day')}>{podium.dayLabel}</span>}
 							</div>
 							<div className={b('wca-live-podium-entries')}>
-								{podium.entries.map((entry: any) => {
+								{podium.entries.map((entry: any, i: number) => {
 									const value = sortBy === 'average' ? entry.average : entry.best;
 									const recordTag = sortBy === 'average' ? entry.averageRecordTag : entry.singleRecordTag;
 									return (
 										<div
-											key={entry.ranking}
+											key={i}
 											className={b('wca-live-podium-entry', {[`rank-${entry.ranking}`]: true})}
 										>
 											<span className={b('wca-live-podium-medal')}>{MEDAL_LABELS[entry.ranking] || ''}</span>

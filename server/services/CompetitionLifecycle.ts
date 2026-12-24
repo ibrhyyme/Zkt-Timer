@@ -8,7 +8,7 @@
 // database, Redis or the network.
 
 import crypto from 'crypto';
-import {flattenActivities, parseActivityCode, WcifData, WcifPerson, WcifVenue} from './WcifTransformer';
+import {dayRoundNumbers, flattenActivities, parseActivityCode, WcifData, WcifPerson, WcifVenue} from './WcifTransformer';
 import {LANGUAGE_INFO, SupportedLanguage} from '../../shared/i18n_language';
 
 export type LifecycleSource = 'wca' | 'zkt';
@@ -95,6 +95,8 @@ export interface TimelineEntry {
 	// which the federation is free to regenerate.
 	key: string;
 	activityCode: string;
+	/** Set only where the number to write differs from the code's (two-day ZKT events, dayRoundNumbers). */
+	roundNumber?: number;
 	assignmentCode: string; // 'competitor' | 'staff-judge' | ... | 'registered'
 	name: string | null;
 	start: string | null;
@@ -131,6 +133,11 @@ function withStableKeys(raw: Omit<TimelineEntry, 'key'>[]): TimelineEntry[] {
 export function buildPersonTimeline(wcif: WcifData, person: WcifPerson | null | undefined): PersonTimeline {
 	const venues = venuesOf(wcif);
 	const activityMap = flattenActivities(venues);
+	const dayNumbers = dayRoundNumbers(wcif?.events);
+	const numberOf = (code: string) => {
+		const roundNumber = dayNumbers.get(code.replace(/-g\d+.*$/, ''));
+		return roundNumber ? {roundNumber} : {};
+	};
 
 	const assigned: Omit<TimelineEntry, 'key'>[] = [];
 	for (const a of person?.assignments || []) {
@@ -138,6 +145,7 @@ export function buildPersonTimeline(wcif: WcifData, person: WcifPerson | null | 
 		if (!act?.activityCode) continue;
 		assigned.push({
 			activityCode: act.activityCode,
+			...numberOf(act.activityCode),
 			assignmentCode: a.assignmentCode || 'competitor',
 			name: act.name || null,
 			start: act.startTime || null,
@@ -162,6 +170,7 @@ export function buildPersonTimeline(wcif: WcifData, person: WcifPerson | null | 
 				if (!prev) {
 					byRound.set(code, {
 						activityCode: code,
+						...numberOf(code),
 						assignmentCode: 'registered',
 						name: act.name || null,
 						start: act.startTime || null,

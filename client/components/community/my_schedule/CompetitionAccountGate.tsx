@@ -66,7 +66,11 @@ export default function CompetitionAccountGate({competitionId}: Props) {
 				</p>
 				<p className={b('description')}>{t('account_required.competition_detail')}</p>
 				<div className={b('providers')}>
-					{competitionId.startsWith('zkt-') ? <ZktSection mode="signup" /> : <WcaSection mode="signup" />}
+					{competitionId.startsWith('zkt-') ? (
+						<ZktSection mode="signup" redirectTo={here} />
+					) : (
+						<WcaSection mode="signup" redirectTo={here} />
+					)}
 					<SocialSection
 						providers={providers}
 						mode="signup"

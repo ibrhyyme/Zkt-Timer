@@ -9,6 +9,7 @@ import {
 	WcaLiveCompetitorResultsQuery,
 } from '../../../@types/generated/graphql';
 import {socketClient} from '../../../util/socket/socketio';
+import {onVisibilityChange} from '../../../util/app-visibility';
 import {retryDelayMs} from './fetch-error';
 import {peekCached, loadCached, storeCached, isOlderThan, CacheEntry} from '../competition-cache';
 
@@ -37,7 +38,7 @@ function shown<T>(entry: CacheEntry<T> | null): CacheEntry<T> | null {
 }
 
 // Silent prefetch — can be called externally, populates cache
-export async function prefetchWcaLiveOverview(competitionId: string): Promise<LiveOverviewData | null> {
+export async function prefetchWcaLiveOverview(competitionId: string, withRound = true): Promise<LiveOverviewData | null> {
 	if (!competitionId) return null;
 	const cached = await loadCached<LiveOverviewData>(overviewKey(competitionId));
 	if (cached && !isOlderThan(cached, OVERVIEW_CACHE_TTL)) {
@@ -53,7 +54,7 @@ export async function prefetchWcaLiveOverview(competitionId: string): Promise<Li
 		if (overview) {
 			storeCached(overviewKey(competitionId), overview, 'idb');
 			// Also prefetch default round of first event (silent)
-			const firstEvent = overview.events?.[0];
+			const firstEvent = withRound ? overview.events?.[0] : null;
 			if (firstEvent && firstEvent.rounds?.length > 0) {
 				const active = firstEvent.rounds.find((r: any) => r.active);
 				const finishedRounds = firstEvent.rounds.filter((r: any) => r.finished);
@@ -181,162 +182,200 @@ export function useWcaLiveOverview(competitionId: string, enabled: boolean) {
 	return {data, loading, lastUpdated, refresh, failed};
 }
 
+/** What the page already knows about the round from the overview. */
+export interface LiveRoundInfo {
+	activityCode: string;
+	active: boolean;
+	finished: boolean;
+}
+
+interface ShownRound {
+	key: string;
+	data: LiveRoundData;
+	ts: number;
+	/** Came from the server while this round was open, not from a kept copy. */
+	live: boolean;
+}
+
+/**
+ * Does a pushed update belong to this round? The server leaves the old round's
+ * room a moment after the reader moved on, so an update of it can still arrive.
+ * WCA payloads carry the live round id as their code, ZKT ones the activity
+ * code; `liveRoundId` settles it where the server sends it (a day-split
+ * competition has two rounds with one code).
+ */
+function isUpdateOf(update: any, liveRoundId: string, activityCode: string | undefined): boolean {
+	if (update.liveRoundId) return update.liveRoundId === liveRoundId;
+	const code = update.roundActivityCode;
+	return !code || !activityCode || code === liveRoundId || code === activityCode;
+}
+
 export function useLiveRoundResults(
 	competitionId: string,
 	liveRoundId: string | null,
-	enabled: boolean
+	enabled: boolean,
+	round?: LiveRoundInfo
 ) {
-	const [data, setData] = useState<LiveRoundData | null>(null);
+	const key = enabled && competitionId && liveRoundId ? roundKey(competitionId, liveRoundId) : null;
+	const [entry, setEntry] = useState<ShownRound | null>(null);
 	const [loading, setLoading] = useState(false);
-	const [lastUpdated, setLastUpdated] = useState<number | null>(null);
 	const [lastError, setLastError] = useState<number | null>(null);
+	// Raised by every request, every pushed update and every round change: an
+	// answer whose number is no longer the latest is older than what is shown.
 	const requestIdRef = useRef(0);
-	const intervalRef = useRef<any>(null);
+	// The round whose first request is out. Until the effect below has run for a
+	// round it is still loading, not a round without results.
+	const startedKeyRef = useRef<string | null>(null);
+	const activityCodeRef = useRef(round?.activityCode);
+	activityCodeRef.current = round?.activityCode;
 
-	const doFetch = useCallback(async (myRequestId: number, retry: number = 0): Promise<void> => {
-		if (!competitionId || !liveRoundId) return;
-		try {
-			const res = await gqlQueryTyped(
-				WcaLiveRoundResultsDocument,
-				{input: {competitionId, liveRoundId}},
-				{fetchPolicy: 'no-cache'}
-			);
-			if (myRequestId !== requestIdRef.current) return;
+	// The state may still hold the round being left; it never shows under this one.
+	const current = entry && entry.key === key ? entry : null;
+	const data = current?.data ?? null;
+	const lastUpdated = current?.ts ?? null;
+	// Running or over: the round's own answer knows it first, the overview runs up
+	// to two minutes behind. A kept copy can be older than either, so the overview
+	// decides until the server has answered for this round.
+	const status = (current?.live ? data : round) || data;
+	const isActive = !!status?.active;
+	const isFinished = !!status?.finished;
 
-			const result = res?.data?.wcaLiveRoundResults || null;
+	const take = useCallback((result: LiveRoundData) => {
+		if (!key) return;
+		const {ts} = storeCached(key, result, 'idb');
+		setEntry({key, data: result, ts, live: true});
+		setLastError(null);
+		setLoading(false);
+	}, [key]);
 
-			if (!result && retry < 2) {
-				const delay = 800 * Math.pow(2, retry);
-				setTimeout(() => doFetch(myRequestId, retry + 1), delay);
-				return;
+	const request = useCallback(() => {
+		if (!key || !liveRoundId) return;
+		const myRequestId = ++requestIdRef.current;
+		const isLatest = () => myRequestId === requestIdRef.current;
+
+		const ask = async (attempt: number): Promise<void> => {
+			const askAgainIn = (ms: number) => setTimeout(() => isLatest() && ask(attempt + 1), ms);
+			try {
+				const res = await gqlQueryTyped(
+					WcaLiveRoundResultsDocument,
+					{input: {competitionId, liveRoundId}},
+					{fetchPolicy: 'no-cache'}
+				);
+				if (!isLatest()) return;
+				const result = res?.data?.wcaLiveRoundResults || null;
+				if (result) take(result);
+				else if (attempt < 2) askAgainIn(800 * Math.pow(2, attempt));
+				else setLoading(false);
+			} catch {
+				if (!isLatest()) return;
+				if (attempt < 1) {
+					askAgainIn(1000);
+					return;
+				}
+				setLastError(Date.now());
+				setLoading(false);
 			}
-
-			if (result) {
-				storeCached(roundKey(competitionId, liveRoundId), result, 'idb');
-				setData(result);
-				setLastUpdated(Date.now());
-				setLastError(null);
-			}
-			setLoading(false);
-		} catch {
-			if (myRequestId !== requestIdRef.current) return;
-			if (retry < 1) {
-				setTimeout(() => doFetch(myRequestId, retry + 1), 1000);
-				return;
-			}
-			setLastError(Date.now());
-			setLoading(false);
-		}
-	}, [competitionId, liveRoundId]);
+		};
+		ask(0);
+	}, [competitionId, liveRoundId, key, take]);
 
 	useEffect(() => {
-		// The round's last table is drawn at once (memory, else the device), the
-		// fresh one replaces it. An empty skeleton on every round switch made the
-		// results feel slow even when the server answered quickly.
-		const memory = competitionId && liveRoundId
-			? shown(peekCached<LiveRoundData>(roundKey(competitionId, liveRoundId)))
-			: null;
-		setData(memory?.data || null);
-		setLastUpdated(memory?.ts ?? null);
 		setLastError(null);
-
-		if (!enabled || !competitionId || !liveRoundId) {
+		if (!key || !liveRoundId) {
 			setLoading(false);
 			return;
 		}
 
-		const myRequestId = ++requestIdRef.current;
-		if (!memory) {
-			loadCached<LiveRoundData>(roundKey(competitionId, liveRoundId)).then((stored) => {
-				const usable = shown(stored);
-				if (!usable || myRequestId !== requestIdRef.current) return;
-				setData((prev) => prev || usable.data);
-				setLastUpdated((prev) => prev ?? usable.ts);
-			});
-		}
+		// The round's last table is drawn at once (memory, else the device), the
+		// fresh one replaces it. An empty skeleton on every round switch made the
+		// results feel slow even when the server answered quickly.
+		let left = false;
+		// Back on a round whose table was never replaced: only a copy by now.
+		setEntry((prev) => (prev?.key === key && prev.live ? {...prev, live: false} : prev));
+		const drawCopy = (copy: CacheEntry<LiveRoundData> | null) => {
+			const usable = shown(copy);
+			if (!usable || left) return;
+			setEntry((prev) => (prev?.key === key ? prev : {key, data: usable.data, ts: usable.ts, live: false}));
+		};
+		const memory = peekCached<LiveRoundData>(key);
+		if (memory) drawCopy(memory);
+		else loadCached<LiveRoundData>(key).then(drawCopy);
+
 		setLoading(true);
-		doFetch(myRequestId);
+		startedKeyRef.current = key;
+		request();
 
-		// Socket.IO subscription — real-time update via server push
+		// Real-time updates pushed by the server. It forgets the subscription when
+		// the connection drops (the app in the background, the network gone), and
+		// what was pushed meanwhile is lost: every new connection subscribes again
+		// and asks for the newest result.
 		const socket = socketClient();
-		socket.emit('wca-live:subscribe', {competitionId, liveRoundId});
-
-		const handleUpdate = (data: LiveRoundData) => {
-			if (!data) return;
-			storeCached(roundKey(competitionId, liveRoundId), data, 'idb');
-			setData(data);
-			setLastUpdated(Date.now());
-			setLastError(null);
-			setLoading(false);
+		const subscribe = () => socket.emit('wca-live:subscribe', {competitionId, liveRoundId});
+		const onConnect = () => {
+			subscribe();
+			request();
 		};
-		socket.on('wca-live:round-update', handleUpdate);
+		const onUpdate = (update: LiveRoundData) => {
+			if (!update || !isUpdateOf(update, liveRoundId, activityCodeRef.current)) return;
+			requestIdRef.current += 1;
+			take(update);
+		};
+		if (socket.connected) subscribe();
+		socket.on('connect', onConnect);
+		socket.on('wca-live:round-update', onUpdate);
+		// The phone may have slept through the pushes without the connection
+		// closing, and the poll below is up to a minute away.
+		const stopWatching = onVisibilityChange((visible) => {
+			if (visible) request();
+		});
 
 		return () => {
-			socket.emit('wca-live:unsubscribe', {liveRoundId});
-			socket.off('wca-live:round-update', handleUpdate);
-			if (intervalRef.current) clearInterval(intervalRef.current);
+			left = true;
+			requestIdRef.current += 1;
+			stopWatching();
+			socket.off('connect', onConnect);
+			socket.off('wca-live:round-update', onUpdate);
+			if (socket.connected) socket.emit('wca-live:unsubscribe', {liveRoundId});
 		};
-	}, [competitionId, liveRoundId, enabled, doFetch]);
+	}, [competitionId, liveRoundId, key, request, take]);
 
-	// Polling: ONLY on active round
+	// The overview noticed the round open or finish before this table did. Not
+	// while a request is out: its answer is newer than the overview.
+	const known = data && !loading ? `${!!data.active}:${!!data.finished}` : null;
+	const announced = round ? `${round.active}:${round.finished}` : null;
+	const knownRef = useRef(known);
+	knownRef.current = known;
 	useEffect(() => {
-		if (intervalRef.current) {
-			clearInterval(intervalRef.current);
-			intervalRef.current = null;
-		}
-		if (!enabled || !data?.active || data?.finished) return;
+		if (announced && knownRef.current && announced !== knownRef.current) request();
+	}, [announced, request]);
 
-		intervalRef.current = setInterval(() => {
-			// Skip polling while the tab is hidden — socket.io still pushes updates when
-			// visible, and a backgrounded tab shouldn't drain battery/network.
+	// Fallback for a client the pushes do not reach: only while the round runs and
+	// somebody is looking.
+	const running = !isFinished && !!(isActive || round?.active);
+	useEffect(() => {
+		if (!key || !running) return;
+		const id = setInterval(() => {
 			if (typeof document !== 'undefined' && document.hidden) return;
-
-			// Guard against a slow/stale poll response overwriting fresher data: bump the
-			// shared request id and ignore this response if a newer fetch/poll superseded it.
-			const myRequestId = ++requestIdRef.current;
-			gqlQueryTyped(
-				WcaLiveRoundResultsDocument,
-				{input: {competitionId, liveRoundId: liveRoundId!}},
-				{fetchPolicy: 'no-cache'}
-			)
-				.then((res) => {
-					if (myRequestId !== requestIdRef.current) return;
-					const result = res?.data?.wcaLiveRoundResults || null;
-					if (result) {
-						storeCached(roundKey(competitionId, liveRoundId!), result, 'idb');
-						setData(result);
-						setLastUpdated(Date.now());
-						setLastError(null);
-					}
-				})
-				.catch(() => {
-					if (myRequestId !== requestIdRef.current) return;
-					setLastError(Date.now());
-				});
+			request();
 		}, ROUND_POLL_INTERVAL);
-
-		return () => {
-			if (intervalRef.current) clearInterval(intervalRef.current);
-			intervalRef.current = null;
-		};
-	}, [enabled, data?.active, data?.finished, competitionId, liveRoundId]);
+		return () => clearInterval(id);
+	}, [key, running, request]);
 
 	const refresh = useCallback(() => {
-		if (!enabled || !competitionId || !liveRoundId) return;
-		const myRequestId = ++requestIdRef.current;
+		if (!key) return;
 		setLoading(true);
-		doFetch(myRequestId);
-	}, [enabled, competitionId, liveRoundId, doFetch]);
+		request();
+	}, [key, request]);
 
 	return {
 		data,
-		loading,
+		loading: loading || (!!key && startedKeyRef.current !== key),
 		lastUpdated,
 		lastError,
 		refresh,
 		isLive: !!data,
-		isActive: !!data?.active,
-		isFinished: !!data?.finished,
+		isActive,
+		isFinished,
 	};
 }
 
@@ -352,7 +391,7 @@ export function useCompetitorLiveResults(
 		if (!enabled || !personLiveId) return null;
 		return shown(peekCached<LiveCompetitorData>(cacheKey))?.data || null;
 	});
-	const [loading, setLoading] = useState(false);
+	const [loading, setLoading] = useState(enabled && !!personLiveId);
 	const [lastUpdated, setLastUpdated] = useState<number | null>(
 		() => shown(peekCached<LiveCompetitorData>(cacheKey))?.ts ?? null
 	);
@@ -427,6 +466,11 @@ export function useCompetitorLiveResults(
 		setLoading(true);
 		doFetch(myRequestId);
 	}, [enabled, competitionId, personLiveId, cacheKey, doFetch]);
+
+	// Back in the app after a while: the results moved on while it was away.
+	useEffect(() => onVisibilityChange((visible) => {
+		if (visible && isOlderThan(peekCached(cacheKey), COMPETITOR_CACHE_TTL)) refresh();
+	}), [cacheKey, refresh]);
 
 	return {data, loading, lastUpdated, lastError, refresh};
 }

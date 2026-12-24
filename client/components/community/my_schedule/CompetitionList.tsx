@@ -11,11 +11,11 @@ import {MagnifyingGlass, Trophy, Bell, CaretRight} from 'phosphor-react';
 import {resourceUri} from '../../../util/storage';
 import {LINKED_SERVICES} from '../../../../shared/integration';
 import {oauthRedirectUri, openOAuthAuthorize, markNativeOAuthState} from '../../../util/oauth-native';
-import {b, I18N_LOCALE_MAP, formatDateRange, countryFlag} from './shared';
-import {displayZktStatus, isPastCompetition, localTodayStr} from './competition-past';
+import {b, I18N_LOCALE_MAP, formatDateRange, formatDayMonth, foldText, countryFlag} from './shared';
+import {awaitsApproval, displayZktStatus, isPastCompetition, localTodayStr} from './competition-past';
 import CompEventFilter from './CompEventFilter';
 import {getEventFilter, setEventFilter} from './eventFilterStorage';
-import {getHomeCountry, getRegionFilter, isCountry, matchesRegion, setHomeCountry, setRegionFilter} from './competition-region';
+import {continentKey, getHomeCountry, getRegionFilter, isCountry, matchesRegion, setHomeCountry, setRegionFilter} from './competition-region';
 import SelectMenu from '../../common/select_menu/SelectMenu';
 import {WCA_CONTINENTS, WCA_COUNTRIES} from '../../../../shared/wca_geo';
 import {countryName} from '../../../util/country-name';
@@ -139,7 +139,7 @@ export default function CompetitionList() {
 	const [loadError, setLoadError] = useState<string | null>(null);
 	// The ZKT list failed and there is nothing cached to show in its place.
 	const [zktError, setZktError] = useState(false);
-	const [eventFilter, setEventFilterState] = useState<string[]>(() => getEventFilter());
+	const [eventFilter, setEventFilterState] = useState<string[]>(() => (canReadPersistedSync() ? getEventFilter() : []));
 	// Device preferences read before hydration would not match the server markup;
 	// the mount effect fills them in on the web.
 	const [region, setRegionState] = useState<string>(() => (canReadPersistedSync() ? getRegionFilter() : ''));
@@ -190,16 +190,16 @@ export default function CompetitionList() {
 		setEventFilter([]);
 	}
 
-	const todayStr = useMemo(() => localTodayStr(), []);
+	// Read again on every return to the app: left open overnight, the list kept
+	// yesterday's countdowns and "ongoing" marks.
+	const [todayStr, setTodayStr] = useState(() => localTodayStr());
 
 	const filteredCompetitions = useMemo(() => {
 		if (!competitions) return [];
 		let list = competitions;
-		if (compSearch.trim()) {
-			const q = compSearch.toLowerCase();
-			list = list.filter(
-				(c: any) => c.name.toLowerCase().includes(q) || c.city?.toLowerCase().includes(q)
-			);
+		const q = foldText(compSearch);
+		if (q) {
+			list = list.filter((c: any) => foldText(c.name).includes(q) || foldText(c.city || '').includes(q));
 		}
 		if (eventFilter.length > 0) {
 			list = list.filter(matchesEventFilter);
@@ -279,6 +279,8 @@ export default function CompetitionList() {
 	}, []);
 
 	useEffect(() => {
+		// The filter is kept per account, and the account can arrive after the page.
+		setEventFilterState(getEventFilter());
 		if (me) {
 			setMyComps((prev) => prev ?? shownList(myWcaKey()));
 			setMyZktComps((prev) => prev ?? shownList(myZktKey()));
@@ -330,18 +332,28 @@ export default function CompetitionList() {
 		}
 	}
 
+	// Coming back fires focus and visibilitychange together, both before the first
+	// answer is in: a list already being asked for is not asked for twice.
+	const refreshingRef = useRef(new Set<string>());
+	function once(list: string, run: () => Promise<void>) {
+		if (refreshingRef.current.has(list)) return;
+		refreshingRef.current.add(list);
+		run().finally(() => refreshingRef.current.delete(list));
+	}
+
 	// App resume / tab focus: silently refresh in background — so users see new competitions
 	// without manually refreshing
 	useEffect(() => {
 		const silentRefresh = () => {
 			if (document.visibilityState !== 'visible') return;
+			setTodayStr(localTodayStr());
 			// If last fetch was older than 2 minutes, refetch (avoid excessive requests)
-			if (isOlderThan(peekCached(WCA_LIST_KEY), RESUME_REFRESH_MS)) fetchCompetitions();
+			if (isOlderThan(peekCached(WCA_LIST_KEY), RESUME_REFRESH_MS)) once('wca', fetchCompetitions);
 			if (me) {
-				if (isOlderThan(peekCached(myWcaKey()), RESUME_REFRESH_MS)) fetchMyCompetitions();
-				if (isOlderThan(peekCached(myZktKey()), RESUME_REFRESH_MS)) fetchMyZktCompetitions();
+				if (isOlderThan(peekCached(myWcaKey()), RESUME_REFRESH_MS)) once('my-wca', fetchMyCompetitions);
+				if (isOlderThan(peekCached(myZktKey()), RESUME_REFRESH_MS)) once('my-zkt', fetchMyZktCompetitions);
 			}
-			if (isOlderThan(peekCached(ZKT_LIST_KEY), RESUME_REFRESH_MS)) fetchZktCompetitions();
+			if (isOlderThan(peekCached(ZKT_LIST_KEY), RESUME_REFRESH_MS)) once('zkt', fetchZktCompetitions);
 		};
 		window.addEventListener('focus', silentRefresh);
 		window.addEventListener('online', silentRefresh);
@@ -413,7 +425,9 @@ export default function CompetitionList() {
 			} else {
 				console.warn('[CompetitionList] wcaCompetitions returned empty array — cache not written');
 			}
-			if (mountedRef.current) setCompetitions(data);
+			// An empty answer over a full list is a hiccup at WCA, not a world without
+			// competitions.
+			if (mountedRef.current) setCompetitions((prev) => (data.length > 0 || !prev ? data : prev));
 		} catch (err: any) {
 			console.warn('[CompetitionList] wcaCompetitions fetch failed:', err);
 			// A failed refresh keeps the list that is already on screen; the error
@@ -436,12 +450,16 @@ export default function CompetitionList() {
 	}
 
 	const searchTimerRef = useRef<any>(null);
+	// Raised by every keystroke: an answer for text no longer in the box is dropped.
+	const searchIdRef = useRef(0);
 	function handleSearchChange(value: string) {
 		setCompSearch(value);
 		setSearchResults(null);
+		clearTimeout(searchTimerRef.current);
+		const searchId = ++searchIdRef.current;
+		setSearching(false);
 
 		if (value.trim().length >= 3) {
-			clearTimeout(searchTimerRef.current);
 			searchTimerRef.current = setTimeout(async () => {
 				setSearching(true);
 				const q = value.trim();
@@ -456,6 +474,7 @@ export default function CompetitionList() {
 						.then((r: any) => r?.data?.zktPublicCompetitions?.items || [])
 						.catch(() => []),
 				]);
+				if (searchId !== searchIdRef.current || !mountedRef.current) return;
 				// ZKT results lead: a Turkish user searching in Zkt-Timer is far more
 				// likely to mean the ZKT competition than a same-named WCA one.
 				setSearchResults([...zktRes.map(normalizeZktComp), ...wcaRes]);
@@ -499,7 +518,7 @@ export default function CompetitionList() {
 		// Competitions above, with their day and countdown on it. While a search is
 		// typed that section is hidden, so the competition belongs here again.
 		const registeredIds = searchActive ? new Set<string>() : new Set((myZktComps || []).map((c: any) => c.id));
-		const q = query.toLowerCase();
+		const q = foldText(query);
 		return (
 			(zktComps || [])
 				.filter((c: any) => !registeredIds.has(c.id))
@@ -510,7 +529,7 @@ export default function CompetitionList() {
 				// on the last day. Past ZKT competitions remain reachable by search
 				// and from the federation site.
 				.filter((c: any) => !isPastCompetition(c, todayStr))
-				.filter((c: any) => !q || c.name.toLowerCase().includes(q) || c.city?.toLowerCase().includes(q))
+				.filter((c: any) => !q || foldText(c.name).includes(q) || foldText(c.city || '').includes(q))
 				.filter(matchesEventFilter)
 				.filter(inRegion)
 				// Soonest first — the next competition is the one people look for.
@@ -572,7 +591,6 @@ export default function CompetitionList() {
 		() => countryOptions.filter((o) => countriesAhead.has(o.value)),
 		[countryOptions, countriesAhead]
 	);
-	const continentKey = (id: string) => `my_schedule.continent_${id.slice(1).toLowerCase().replace(' ', '_')}`;
 
 	// Compact row for the long discovery lists (upcoming + search results), where
 	// dozens of competitions have to stay scannable. Cards the viewer has a stake
@@ -679,8 +697,8 @@ export default function CompetitionList() {
 						)}
 						{opts.mine && (
 							<span className={b('zkt-card-mine-tag')}>
-								<Trophy weight="fill" size={11} style={{marginRight: 4}} />
-								{t('my_schedule.registered')}
+								{!awaitsApproval(comp) && <Trophy weight="fill" size={11} style={{marginRight: 4}} />}
+								{t(awaitsApproval(comp) ? 'my_schedule.registration_pending' : 'my_schedule.registered')}
 							</span>
 						)}
 						{statusKey && (
@@ -701,10 +719,7 @@ export default function CompetitionList() {
 						<span className={b('zkt-card-day')}>
 							{t('zkt_comp.attending_day')}: {comp.zkt_day_label}
 							{comp.zkt_day_date
-								? ` (${new Date(comp.zkt_day_date).toLocaleDateString(locale, {
-										day: 'numeric',
-										month: 'long',
-									})})`
+								? ` (${formatDayMonth(comp.zkt_day_date, locale)})`
 								: ''}
 						</span>
 					)}

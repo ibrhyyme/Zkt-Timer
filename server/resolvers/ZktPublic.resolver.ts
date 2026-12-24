@@ -73,20 +73,23 @@ export class ZktPublicResolver {
 	@Query(() => [ZktPublicMyListItem])
 	async zktPublicMyCompetitions(@Ctx() ctx: GraphQLContext): Promise<ZktPublicMyListItem[]> {
 		const zktIntegration = await getIntegration(ctx.user, 'zkt');
+		// By the account (OAuth subject): a newcomer has no ZKT ID before their first
+		// results are published, and the list by ZKT ID is public, so it names the
+		// approved only and a pending entry would be missing. That one stands in when
+		// this server has no secret, and when the account has nothing: two accounts
+		// merged on the site leave the id stored here pointing at the deleted one
+		// until the member signs in again, while their ZKT ID moves to the other.
+		const accountKey = process.env.ZKT_INTERNAL_API_SECRET ? zktIntegration?.zkt_user_id || null : null;
 		const personKey = zktIntegration?.zkt_id || null;
-		// A newcomer has no ZKT ID before their first results are published, so
-		// their first competition is found by the account (OAuth subject) instead.
-		const accountKey = !personKey && process.env.ZKT_INTERNAL_API_SECRET ? zktIntegration?.zkt_user_id || null : null;
 		if (!personKey && !accountKey) return [];
 		// A failure is an error, not an empty list: answering [] made the viewer's
 		// own registered competition vanish from "My competitions" while the
 		// federation was refusing us, and the client replaced what it showed.
-		const payload = (await federationRead('my_competitions', () =>
-			personKey
-				? ZktFederationService.fetchPersonCompetitions(personKey)
-				: ZktFederationService.fetchAccountCompetitions(accountKey!)
-		)) as {items?: ZktPublicMyListItem[]} | null;
-		return payload?.items || [];
+		const read = async (fetch: () => Promise<unknown>) =>
+			((await federationRead('my_competitions', fetch)) as {items?: ZktPublicMyListItem[]} | null)?.items || [];
+		const byAccount = accountKey ? await read(() => ZktFederationService.fetchAccountCompetitions(accountKey)) : [];
+		if (byAccount.length > 0 || !personKey) return byAccount;
+		return read(() => ZktFederationService.fetchPersonCompetitions(personKey));
 	}
 
 	/**

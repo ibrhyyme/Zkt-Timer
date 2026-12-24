@@ -17,6 +17,7 @@ import {
 	ZktJudgeSelfGrantDocument,
 	ZktJudgeSubmitEntriesDocument,
 } from '../@types/generated/graphql';
+import {backoffDelayMs} from './judge-outbox';
 import {
 	JUDGE_KNOWN_ERRORS,
 	JudgeApprovalPreview,
@@ -96,6 +97,41 @@ export async function fetchJudgeBoard(competitionId: string, roundId?: string | 
 		gqlQueryTyped(ZktJudgeBoardDocument, {competitionId, roundId: roundId || null}, {fetchPolicy: 'no-cache'})
 	);
 	return objectOrFail<JudgeBoard>(res.data?.zktJudgeBoard);
+}
+
+/**
+ * Ask until the site answers; returns how to stop. For what a screen asks once
+ * and cannot work without: the site restarts with every deploy, and a round list
+ * asked for in those seconds never came, so the organiser's QR reader and the
+ * card list stayed away until the page was opened again.
+ */
+export function untilAnswered<T>(
+	ask: () => Promise<T>,
+	onAnswer: (value: T) => void,
+	onError?: (error: JudgeCallError) => void
+): () => void {
+	let stopped = false;
+	let failures = 0;
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const attempt = async () => {
+		let value: T;
+		try {
+			value = await ask();
+		} catch (e) {
+			if (stopped) return;
+			const error = toJudgeError(e);
+			onError?.(error);
+			failures += 1;
+			if (error.retryable) timer = setTimeout(attempt, backoffDelayMs(failures, Math.random()));
+			return;
+		}
+		if (!stopped) onAnswer(value);
+	};
+	void attempt();
+	return () => {
+		stopped = true;
+		clearTimeout(timer);
+	};
 }
 
 export interface JudgeCardRequest {

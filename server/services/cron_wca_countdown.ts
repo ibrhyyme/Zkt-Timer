@@ -1,22 +1,30 @@
 import {CronJob} from 'cron';
 import {getPrisma} from '../database';
 import {logger} from './logger';
-import {acquireRedisLock, createRedisKey, RedisNamespace, fetchDataFromCache} from './redis';
+import {acquireRedisLock, createRedisKey, RedisNamespace} from './redis';
 import {sendPushToUser} from './push';
 import {WcaApiService} from './WcaApiService';
+import {isZktCompetitionId} from './ZktWcaAdapter';
+import {acceptedPersons, dateInTimeZone, wcifDates, zktWcifStatus} from './CompetitionLifecycle';
+import {ensureWatches, readWcifForBackground, upsertWatchFromWcif} from './CompetitionLifecycleDiscovery';
+import type {WatchedPerson} from './live_person_match';
+import type {WcifPerson} from './WcifTransformer';
+import Notification from '../resources/notification_types/notification';
 import WcaCompetitionCountdownNotification from '../resources/notification_types/wca_competition_countdown';
 import WcaFollowCountdownNotification from '../resources/notification_types/wca_follow_countdown';
+import {isPro, isProEnabled} from '../lib/pro';
 import {SUPPORTED_LANGUAGES} from '../../shared/i18n_language';
 
-const TICK_LOCK_TTL_MS = 60 * 60 * 1000; // 1 saat
+const TICK_LOCK_TTL_MS = 55 * 60 * 1000; // under the gap between the two runs
 const LOCK_KEY = createRedisKey(RedisNamespace.WCA_WCIF, 'countdown_cron_lock');
 const DAYS_BEFORE = [7, 3, 1];
-const WCIF_CACHE_TTL = 60 * 60; // 1 saat
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 export function initWcaCompetitionCountdownCronJob() {
-	// Her gun 09:00 (America/Los_Angeles) — TR saatiyle ~19:00
+	// Every day at 09:00 Los Angeles, 19:00 in Turkey. The run an hour later sends
+	// only what a restart or a failed read left out.
 	const job = new CronJob(
-		'0 0 9 * * *',
+		'0 0 9,10 * * *',
 		async () => {
 			try {
 				await runTick();
@@ -31,132 +39,42 @@ export function initWcaCompetitionCountdownCronJob() {
 	logger.debug('[WcaCountdown] cron initialized', {running: job.running});
 }
 
+/** Whole days from today to a stored date, both read as UTC calendar days. */
+function daysUntil(date: Date): number {
+	return Math.floor(date.getTime() / DAY_MS) - Math.floor(Date.now() / DAY_MS);
+}
+
 async function runTick() {
 	const lock = await acquireRedisLock(LOCK_KEY, TICK_LOCK_TTL_MS);
 	if (!lock) {
-		logger.info('[WcaCountdown] tick skipped — busy');
+		logger.info('[WcaCountdown] tick skipped, busy');
 		return;
 	}
 
 	try {
 		const prisma = getPrisma();
-
-		// Hedef tarihler: bugun + 7 / + 3 / + 1
-		const today = new Date();
-		today.setHours(0, 0, 0, 0);
-
-		const targetDates = DAYS_BEFORE.map((days) => {
-			const d = new Date(today);
-			d.setDate(d.getDate() + days);
-			return {days, date: d};
-		});
-
-		// Tek query: tum hedef tarihlerde baslayan state'leri cek
-		const minDate = targetDates[0].date; // en uzak (7 gun sonra)
-		const maxDate = targetDates[targetDates.length - 1].date; // en yakin (1 gun sonra)
-		const rangeMin = minDate < maxDate ? minDate : maxDate;
-		const rangeMax = minDate < maxDate ? maxDate : minDate;
-
 		const states = await prisma.wcaCompetitionNotificationState.findMany({
-			where: {
-				start_date: {gte: rangeMin, lte: rangeMax},
-			},
-			include: {
-				notified_countdowns: true,
-				user: {include: {settings: true}},
-			},
+			distinct: ['competition_id'],
+			select: {competition_id: true},
 		});
+		const follows = await prisma.competitionFollow.findMany({
+			distinct: ['competition_id'],
+			select: {competition_id: true},
+		});
+		const ids = [...new Set([...states, ...follows].map((r) => r.competition_id))];
 
 		let pushed = 0;
-		const wcifCache = new Map<string, any>();
-
-		for (const state of states) {
+		for (const [competitionId, watch] of await ensureWatches(ids)) {
 			try {
-				// Hangi gune duser? (start_date - today)
-				const stateStartDate = new Date(state.start_date);
-				stateStartDate.setHours(0, 0, 0, 0);
-				const diffMs = stateStartDate.getTime() - today.getTime();
-				const daysUntil = Math.round(diffMs / (1000 * 60 * 60 * 24));
-
-				if (!DAYS_BEFORE.includes(daysUntil)) continue;
-
-				// Daha once bu gun icin gonderilmis mi?
-				const alreadySent = state.notified_countdowns.some((n) => n.days_before === daysUntil);
-				if (alreadySent) continue;
-
-				// WCIF'ten baslangic saatini cek (cache'li)
-				let wcif = wcifCache.get(state.competition_id);
-				if (!wcif) {
-					// Own key, not the page's `cd:wca:wcif#<id>`: whichever caller misses
-					// first sets the TTL, and this cron's hour would pin the competition
-					// page to hour-old groups and times.
-					wcif = await fetchDataFromCache(
-						createRedisKey(RedisNamespace.WCA_WCIF, `countdown:${state.competition_id}`),
-						() => WcaApiService.fetchCompetitionWcif(state.competition_id),
-						WCIF_CACHE_TTL,
-					);
-					wcifCache.set(state.competition_id, wcif);
+				await syncStateDates(competitionId, watch);
+				if (DAYS_BEFORE.includes(daysUntil(watch.start_date))) {
+					pushed += await remindCompetition(competitionId, watch);
 				}
-
-				const startTime = extractFirstDayStartTime(wcif, state.start_date);
-				const compName = wcif?.name || wcif?.shortName || state.competition_id;
-				const locale = getUserLocale(state);
-
-				const notif = new WcaCompetitionCountdownNotification(
-					{
-						user: state.user as any,
-						triggeringUser: state.user as any,
-						sendEmail: false,
-					},
-					{
-						competitionId: state.competition_id,
-						competitionName: compName,
-						daysBefore: daysUntil,
-						startTime: startTime || undefined,
-						locale,
-					},
-				);
-
-				await notif.send().catch((err: any) => {
-					logger.warn('[WcaCountdown] DB notif write failed', {
-						userId: state.user_id,
-						compId: state.competition_id,
-						err: err?.message,
-					});
-				});
-
-				await sendPushToUser(state.user_id, notif.subject(), notif.inAppMessage(), {
-					type: 'wca_competition_countdown',
-					competitionId: state.competition_id,
-					daysBefore: String(daysUntil),
-				}).catch((err: any) => {
-					logger.warn('[WcaCountdown] push send failed', {
-						userId: state.user_id,
-						compId: state.competition_id,
-						err: err?.message,
-					});
-				});
-
-				await prisma.wcaCompetitionCountdownNotified.create({
-					data: {
-						state_id: state.id,
-						days_before: daysUntil,
-					},
-				});
-
-				pushed++;
 			} catch (err: any) {
-				logger.warn('[WcaCountdown] state failed', {
-					stateId: state.id,
-					err: err?.message,
-				});
+				logger.warn('[WcaCountdown] competition failed', {competitionId, err: err?.message});
 			}
 		}
-
-		// ===== Takipci countdown bildirimleri (Pro) =====
-		const followPushed = await runFollowCountdowns(today, targetDates, wcifCache);
-
-		logger.info('[WcaCountdown] tick done', {states: states.length, pushed, followPushed});
+		logger.info('[WcaCountdown] tick done', {competitions: ids.length, pushed});
 	} finally {
 		try {
 			await (lock as any).release();
@@ -166,174 +84,171 @@ async function runTick() {
 	}
 }
 
+/** A postponed competition: its rows carry the dates of the day they were written. */
+async function syncStateDates(competitionId: string, {start_date, end_date}: {start_date: Date; end_date: Date}) {
+	await getPrisma().wcaCompetitionNotificationState.updateMany({
+		where: {
+			competition_id: competitionId,
+			OR: [{start_date: {not: start_date}}, {end_date: {not: end_date}}],
+		},
+		data: {start_date, end_date},
+	});
+}
+
+async function remindCompetition(competitionId: string, watch: {name: string; start_date: Date}): Promise<number> {
+	const prisma = getPrisma();
+
+	// The watch can be hours old. Without a WCIF the reminder still goes out, just
+	// without the start time.
+	const wcif = await readWcifForBackground(competitionId);
+	const dates = wcif && wcifDates(wcif);
+	const days = daysUntil(dates?.start ?? watch.start_date);
+	if (dates) {
+		const fresh = await upsertWatchFromWcif(competitionId, wcif);
+		if (fresh) await syncStateDates(competitionId, fresh);
+	}
+	if (!DAYS_BEFORE.includes(days)) return 0;
+	if (await isCancelled(competitionId, wcif)) return 0;
+
+	const competitionName = wcif?.name || watch.name || competitionId;
+	const startTime = firstStartTime(wcif) || undefined;
+	const persons = acceptedPersons(wcif);
+	const lifecycle = await prisma.competitionLifecycleState.findMany({
+		where: {competition_id: competitionId},
+		select: {user_id: true, registrant_id: true},
+	});
+	const registrants = new Map(lifecycle.map((r) => [r.user_id, r.registrant_id]));
+
+	let pushed = 0;
+	const attempt = async (userId: string, fn: () => Promise<void>) => {
+		try {
+			await fn();
+			pushed++;
+		} catch (err: any) {
+			// P2002: another run took it.
+			if (err?.code !== 'P2002') logger.warn('[WcaCountdown] reminder failed', {competitionId, userId, err: err?.message});
+		}
+	};
+
+	// Each reminder is claimed first and sent after: a tick that dies halfway must
+	// not send it again an hour later.
+	const states = await prisma.wcaCompetitionNotificationState.findMany({
+		where: {competition_id: competitionId},
+		include: {notified_countdowns: true, user: {include: {settings: true}}},
+	});
+	for (const state of states) {
+		if (state.notified_countdowns.some((n) => n.days_before === days)) continue;
+		const person = {wcaId: state.wca_id, registrantId: registrants.get(state.user_id), name: state.person_name};
+		if (!isRegistered(persons, person)) continue;
+
+		await attempt(state.user_id, async () => {
+			await prisma.wcaCompetitionCountdownNotified.create({data: {state_id: state.id, days_before: days}});
+			await deliver(
+				new WcaCompetitionCountdownNotification(recipient(state.user), {
+					competitionId,
+					competitionName,
+					daysBefore: days,
+					startTime,
+					locale: getUserLocale(state),
+				}),
+				competitionId,
+				days
+			);
+		});
+	}
+
+	// Followers (Pro): one reminder per user, however many people they follow there.
+	const follows = await prisma.competitionFollow.findMany({
+		where: {competition_id: competitionId},
+		include: {notified_countdowns: true, user: {include: {settings: true}}},
+		orderBy: {created_at: 'asc'},
+	});
+	for (const userId of new Set(follows.map((f) => f.user_id))) {
+		const theirs = follows.filter((f) => f.user_id === userId);
+		if (isProEnabled() && !isPro(theirs[0].user as any)) continue;
+		if (theirs.some((f) => f.notified_countdowns.some((n) => n.days_before === days))) continue;
+		const coming = theirs.filter((f) =>
+			isRegistered(persons, {wcaId: f.followed_wca_id, registrantId: f.followed_registrant_id, name: f.followed_name})
+		);
+		if (coming.length === 0) continue;
+
+		await attempt(userId, async () => {
+			await prisma.competitionFollowCountdownNotified.create({data: {follow_id: theirs[0].id, days_before: days}});
+			await deliver(
+				new WcaFollowCountdownNotification(recipient(theirs[0].user), {
+					competitionId,
+					competitionName,
+					daysBefore: days,
+					followedCount: coming.length,
+					locale: getUserLocale(theirs[0]),
+				}),
+				competitionId,
+				days
+			);
+		});
+	}
+	return pushed;
+}
+
+async function isCancelled(competitionId: string, wcif: any): Promise<boolean> {
+	if (isZktCompetitionId(competitionId)) return zktWcifStatus(wcif) === 'CANCELLED';
+	const info = await WcaApiService.fetchCompetitionInfo(competitionId).catch(() => null);
+	return !!info?.cancelled_at;
+}
+
+/** Still on the accepted list. An empty list is an unread WCIF, not everyone withdrawing. */
+function isRegistered(persons: WcifPerson[], {wcaId, registrantId, name}: WatchedPerson): boolean {
+	if (persons.length === 0) return true;
+	return persons.some((p) =>
+		registrantId != null ? p.registrantId === registrantId : wcaId ? p.wcaId === wcaId : p.name === name
+	);
+}
+
+const recipient = (user: any) => ({user, triggeringUser: user, sendEmail: false});
+
+/** In-app row, then push. A failure in either is logged and never escapes. */
+async function deliver(notif: Notification, competitionId: string, days: number) {
+	const userId = notif.input.user.id;
+	const type = notif.notificationType();
+	await notif.send().catch((err: any) => {
+		logger.warn('[WcaCountdown] notification row write failed', {userId, competitionId, err: err?.message});
+	});
+	await sendPushToUser(userId, notif.subject(), notif.inAppMessage(), {
+		type,
+		competitionId,
+		daysBefore: String(days),
+		link: `/competitions/${competitionId}`,
+	}).catch((err: any) => {
+		logger.warn('[WcaCountdown] push failed', {userId, competitionId, err: err?.message});
+	});
+}
+
 function getUserLocale(state: {user?: any}): string {
 	const locale = state.user?.settings?.locale;
 	return locale && (SUPPORTED_LANGUAGES as readonly string[]).includes(locale) ? locale : 'en';
 }
 
-// Takipci icin: yarisma start_date'i target gunlerden birine duser mi?
-// Cron her gun calistigindan, sadece dogru gunde tetiklenmesi yeterli.
-// Her (user, competition) ciftine tek countdown bildirimi (kac yarismaci takip ettiginden bagimsiz).
-async function runFollowCountdowns(
-	today: Date,
-	_targetDates: {days: number; date: Date}[],
-	wcifCache: Map<string, any>,
-): Promise<number> {
-	const prisma = getPrisma();
-	const allFollows = await prisma.competitionFollow.findMany({
-		include: {
-			user: {include: {settings: true}},
-			notified_countdowns: true,
-		},
-	});
+/** When the first day starts, "HH:mm" on the venue's own clock. */
+function firstStartTime(wcif: any): string | null {
+	const startDate = wcif?.schedule?.startDate;
+	let earliest: {ms: number; timezone: string} | null = null;
 
-	if (allFollows.length === 0) return 0;
-
-	// (user_id, competition_id) -> follows[]
-	const userCompMap = new Map<string, typeof allFollows>();
-	for (const f of allFollows) {
-		const key = `${f.user_id}::${f.competition_id}`;
-		const arr = userCompMap.get(key) ?? [];
-		arr.push(f);
-		userCompMap.set(key, arr);
-	}
-
-	let pushed = 0;
-	for (const [key, follows] of userCompMap) {
-		const [, competitionId] = key.split('::');
-		const firstFollow = follows[0];
-
-		try {
-			let wcif = wcifCache.get(competitionId);
-			if (!wcif) {
-				wcif = await fetchDataFromCache(
-					createRedisKey(RedisNamespace.WCA_WCIF, competitionId),
-					() => WcaApiService.fetchCompetitionWcif(competitionId),
-					WCIF_CACHE_TTL,
-				);
-				wcifCache.set(competitionId, wcif);
-			}
-
-			const startDateIso = wcif?.schedule?.startDate;
-			if (!startDateIso) continue;
-
-			const compStartDate = new Date(startDateIso);
-			compStartDate.setHours(0, 0, 0, 0);
-			const diffMs = compStartDate.getTime() - today.getTime();
-			const daysUntil = Math.round(diffMs / (1000 * 60 * 60 * 24));
-
-			if (!DAYS_BEFORE.includes(daysUntil)) continue;
-
-			// Bu user+comp+gun icin daha onceden bildirim gitti mi? (herhangi bir follow uzerinden)
-			const alreadySent = follows.some((f) =>
-				f.notified_countdowns.some((n) => n.days_before === daysUntil),
-			);
-			if (alreadySent) continue;
-
-			const compName = wcif?.name || wcif?.shortName || competitionId;
-			const locale = getUserLocale(firstFollow);
-
-			const notif = new WcaFollowCountdownNotification(
-				{
-					user: firstFollow.user as any,
-					triggeringUser: firstFollow.user as any,
-					sendEmail: false,
-				},
-				{
-					competitionId,
-					competitionName: compName,
-					daysBefore: daysUntil,
-					followedCount: follows.length,
-					locale,
-				},
-			);
-
-			await notif.send().catch((err: any) => {
-				logger.warn('[WcaCountdown] follow notif DB write failed', {
-					userId: firstFollow.user_id,
-					competitionId,
-					err: err?.message,
-				});
-			});
-
-			await sendPushToUser(firstFollow.user_id, notif.subject(), notif.inAppMessage(), {
-				type: 'wca_follow_countdown',
-				competitionId,
-				daysBefore: String(daysUntil),
-			}).catch((err: any) => {
-				logger.warn('[WcaCountdown] follow push send failed', {
-					userId: firstFollow.user_id,
-					competitionId,
-					err: err?.message,
-				});
-			});
-
-			// Dedup'i ilk follow uzerine yaz — bu user+comp+gun icin tekrar atilmaz
-			await prisma.competitionFollowCountdownNotified.create({
-				data: {
-					follow_id: firstFollow.id,
-					days_before: daysUntil,
-				},
-			});
-
-			pushed++;
-		} catch (err: any) {
-			logger.warn('[WcaCountdown] follow tick failed', {
-				userCompKey: key,
-				err: err?.message,
-			});
+	for (const venue of wcif?.schedule?.venues || []) {
+		const timezone = typeof venue.timezone === 'string' && venue.timezone ? venue.timezone : 'UTC';
+		for (const activity of (venue.rooms || []).flatMap((room: any) => room.activities || [])) {
+			const ms = new Date(activity?.startTime).getTime();
+			if (isNaN(ms) || (earliest && ms >= earliest.ms)) continue;
+			// The venue's calendar day: the first morning in Australia is still the
+			// day before in UTC.
+			if (dateInTimeZone(new Date(ms), timezone) !== startDate) continue;
+			earliest = {ms, timezone};
 		}
 	}
-
-	return pushed;
-}
-
-// WCIF schedule'dan ilk gunun en erken activity startTime'ini cek
-// WCA API UTC dondurur; venue.timezone ile yerel saate cevirip goster
-function extractFirstDayStartTime(wcif: any, startDate: Date): string | null {
-	const venues = wcif?.schedule?.venues;
-	if (!Array.isArray(venues) || venues.length === 0) return null;
-
-	const targetDateStr = startDate.toISOString().slice(0, 10); // "YYYY-MM-DD"
-	let earliestMs: number | null = null;
-	let venueTimezone: string | null = null;
-
-	for (const venue of venues) {
-		const tz = typeof venue.timezone === 'string' ? venue.timezone : null;
-		for (const room of venue.rooms || []) {
-			for (const activity of room.activities || []) {
-				const iso = activity?.startTime;
-				if (typeof iso !== 'string') continue;
-				if (!iso.startsWith(targetDateStr)) continue;
-				const ms = new Date(iso).getTime();
-				if (isNaN(ms)) continue;
-				if (earliestMs === null || ms < earliestMs) {
-					earliestMs = ms;
-					venueTimezone = tz;
-				}
-			}
-		}
-	}
-
-	if (earliestMs === null) return null;
-
-	if (venueTimezone) {
-		try {
-			const parts = new Intl.DateTimeFormat('en-GB', {
-				timeZone: venueTimezone,
-				hour: '2-digit',
-				minute: '2-digit',
-				hour12: false,
-			}).formatToParts(new Date(earliestMs));
-			const hour = parts.find((p) => p.type === 'hour')?.value;
-			const minute = parts.find((p) => p.type === 'minute')?.value;
-			if (hour && minute) return `${hour}:${minute}`;
-		} catch {
-			// bilinmeyen timezone ise UTC'ye duser
-		}
-	}
-
-	// Fallback: UTC saat (timezone yoksa veya hatali)
-	const utcMatch = new Date(earliestMs).toISOString().match(/T(\d{2}):(\d{2})/);
-	return utcMatch ? `${utcMatch[1]}:${utcMatch[2]}` : null;
+	if (!earliest) return null;
+	return new Intl.DateTimeFormat('en-GB', {
+		timeZone: earliest.timezone,
+		hour: '2-digit',
+		minute: '2-digit',
+		hourCycle: 'h23',
+	}).format(new Date(earliest.ms));
 }

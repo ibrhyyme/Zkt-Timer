@@ -9,6 +9,7 @@ import {useDelayedFlag} from './useDelayedFlag';
 import {peekShown, readDeviceCopy, storeCached, markHydrated} from '../competition-cache';
 import {ZKT_SHOWN_MAX_AGE} from '../zkt_competitions/shared';
 import {b, formatResult, getEventShortName, WcaIdLink, WCA_EVENT_ORDER} from './shared';
+import {goBackOr} from './page-history';
 
 interface PersonalBestsProps {
 	/** WCA id on a WCA competition; ZKT id, or registration number, on a ZKT one. */
@@ -78,6 +79,8 @@ export default function PersonalBests({wcaId}: PersonalBestsProps) {
 		return zktKey && shown ? {key: zktKey, pbs: shown} : null;
 	});
 	const [zktSettled, setZktSettled] = useState<string | null>(null);
+	// The request failed: not the same as a person without records.
+	const [zktFailed, setZktFailed] = useState(false);
 
 	useEffect(() => {
 		if (!zktKey || !zktId) return;
@@ -98,8 +101,10 @@ export default function PersonalBests({wcaId}: PersonalBestsProps) {
 				}));
 				storeCached(zktKey, pbs, 'idb');
 				setZktPbs({key: zktKey, pbs});
+				setZktFailed(false);
 			} catch {
-				// keep what is shown
+				// Keep what is shown.
+				if (!cancelled) setZktFailed(true);
 			} finally {
 				if (!cancelled) setZktSettled(zktKey);
 			}
@@ -153,7 +158,7 @@ export default function PersonalBests({wcaId}: PersonalBestsProps) {
 	if (!person) {
 		return (
 			<div className={b('personal-bests')}>
-				<button className={b('back-sm')} onClick={() => history.goBack()}>
+				<button className={b('back-sm')} onClick={() => goBackOr(history, `/competitions/${detail.competitionId}`)}>
 					<CaretLeft size={16} weight="bold" />
 					{t('my_schedule.back_to_competitors')}
 				</button>
@@ -192,7 +197,7 @@ export default function PersonalBests({wcaId}: PersonalBestsProps) {
 		body = (
 			<div className={b('info-banner')}>
 				<Info size={18} />
-				<span>{t(isZkt ? 'my_schedule.no_personal_records' : 'my_schedule.no_rankings')}</span>
+				<span>{t(!isZkt ? 'my_schedule.no_rankings' : zktFailed && !shownZktPbs ? 'my_schedule.results_error' : 'my_schedule.no_personal_records')}</span>
 			</div>
 		);
 	} else {
@@ -230,7 +235,7 @@ export default function PersonalBests({wcaId}: PersonalBestsProps) {
 
 	return (
 		<div className={b('personal-bests')}>
-			<button className={b('back-sm')} onClick={() => history.goBack()}>
+			<button className={b('back-sm')} onClick={() => goBackOr(history, `/competitions/${detail.competitionId}`)}>
 				<CaretLeft size={16} weight="bold" />
 				{t('my_schedule.back_to_competitors')}
 			</button>

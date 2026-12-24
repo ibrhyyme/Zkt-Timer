@@ -75,11 +75,12 @@ export default abstract class CompetitionLifecycleNotification extends Notificat
 	protected activityLabel(entry: TimelineEntry): string {
 		const parsed = parseActivityCode(entry.activityCode);
 		let label: string;
-		if (parsed.roundNumber) {
+		const roundNumber = entry.roundNumber ?? parsed.roundNumber;
+		if (roundNumber) {
 			const eventName = WcaApiService.getShortEventName(parsed.eventId);
 			label = parsed.groupNumber
-				? this.t('notif_activity_group', {eventName, roundNumber: parsed.roundNumber, groupNumber: parsed.groupNumber})
-				: this.t('notif_activity_round', {eventName, roundNumber: parsed.roundNumber});
+				? this.t('notif_activity_group', {eventName, roundNumber, groupNumber: parsed.groupNumber})
+				: this.t('notif_activity_round', {eventName, roundNumber});
 		} else {
 			label = entry.name || entry.activityCode;
 		}

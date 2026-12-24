@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { SocialProvider } from '../../../../shared/social_auth';
 import { SocialSignInDocument } from '../../../@types/generated/graphql';
 import { gqlMutateTyped } from '../../api';
-import { getRedirectLink } from '../../../util/auth/login';
+import { getRedirectLink, storeLoginRedirect, takeLoginRedirect } from '../../../util/auth/login';
 import { storePendingSignupToken } from '../../../util/auth/pending-signup';
 import {
 	getSocialLoginFlow,
@@ -53,6 +53,7 @@ export default function SocialSection({ providers, mode, onTrigger, onFailure, r
 		if (busy) return;
 		if (onTrigger) onTrigger();
 		setBusy(provider);
+		storeLoginRedirect(redirectTo);
 
 		const flow = getSocialLoginFlow(provider);
 		if (flow === 'web-redirect') {
@@ -93,7 +94,7 @@ export default function SocialSection({ providers, mode, onTrigger, onFailure, r
 			const result = res?.data?.socialSignIn;
 			if (result?.success && !result.needsUsername) {
 				localStorage.setItem('zkt_has_auth', 'true');
-				window.location.href = redirectTo || getRedirectLink();
+				window.location.href = takeLoginRedirect();
 			} else if (result?.needsUsername) {
 				// iOS drops the pending cookie on cross-origin calls; the token rides in
 				// sessionStorage to the completion screen instead (see pending-signup.ts).

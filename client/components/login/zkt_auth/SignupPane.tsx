@@ -8,6 +8,7 @@ import { Eye, EyeSlash, ArrowRight } from 'phosphor-react';
 import { UserAccount } from '../../../@types/generated/graphql';
 import { useInput } from '../../../util/hooks/useInput';
 import { validateStrongPassword } from '../../../util/auth/password';
+import { getRedirectLink, withRedirect } from '../../../util/auth/login';
 import PasswordStrength from '../../common/password_strength/PasswordStrength';
 import block from '../../../styles/bem';
 import EmailSuggestionBanner from './EmailSuggestionBanner';
@@ -120,7 +121,7 @@ export default function SignupPane({ onFieldFill, onSubmitSuccess, onSubmitError
 
 			onSubmitSuccess();
 			setTimeout(() => {
-				window.location.href = `/verify-email?email=${encodeURIComponent(email.trim())}`;
+				window.location.href = withRedirect(`/verify-email?email=${encodeURIComponent(email.trim())}`, getRedirectLink());
 			}, 900);
 		} catch (err: any) {
 			setError(err.message);

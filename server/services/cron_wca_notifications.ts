@@ -2,9 +2,19 @@ import {CronJob} from 'cron';
 import {getPrisma} from '../database';
 import {logger} from './logger';
 import {acquireRedisLock} from './redis';
+import {isRefusal} from './zkt_federation_cache';
 import {createRedisKey, RedisNamespace} from './redis';
 import {sendPushToUser} from './push';
-import {getWcaLiveData, fetchLiveRoundResults, formatCentiseconds, WcaLiveRoundData} from './WcaLiveService';
+import {
+	getWcaLiveData,
+	fetchLiveRoundResults,
+	fetchLiveRoundStates,
+	formatRecordResult,
+	WcaLiveRoundData,
+	WcaLiveRoundResult,
+} from './WcaLiveService';
+import {matchWatchers, WatchedPerson} from './live_person_match';
+import Notification from '../resources/notification_types/notification';
 import WcaResultEnteredNotification from '../resources/notification_types/wca_result_entered';
 import WcaRoundFinishedNotification from '../resources/notification_types/wca_round_finished';
 import WcaFollowResultEnteredNotification from '../resources/notification_types/wca_follow_result_entered';
@@ -14,10 +24,21 @@ import {isZktCompetitionId} from './ZktWcaAdapter';
 import {judgedOnPhone, resultReadyToNotify} from './result_notify_ready';
 import {createI18nInstance} from '../i18n_server';
 import {archiveCompetition} from './CompetitionArchiveService';
+import {isBaselinePending, settleBaseline} from './WcaNotificationState';
+import {isPro, isProEnabled} from '../lib/pro';
 import {SUPPORTED_LANGUAGES} from '../../shared/i18n_language';
 
 const TICK_LOCK_TTL_MS = 55_000;
 const LOCK_KEY = createRedisKey(RedisNamespace.WCA_WCIF, 'notifications_cron_lock');
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// A slow live source can hold a tick past its lock.
+let running = false;
+// Finished rounds whose notifications are all out, and competitions archived
+// since their last round finished. Forgotten on a restart, which only costs one
+// more read: what was sent is claimed in the database.
+const settledRounds = new Set<string>();
+const archivedCompetitions = new Set<string>();
 
 export function initWcaCompetitionNotificationCronJob() {
 	const job = new CronJob(
@@ -37,6 +58,16 @@ export function initWcaCompetitionNotificationCronJob() {
 }
 
 async function runTick() {
+	if (running) return;
+	running = true;
+	try {
+		await runLockedTick();
+	} finally {
+		running = false;
+	}
+}
+
+async function runLockedTick() {
 	const lock = await acquireRedisLock(LOCK_KEY, TICK_LOCK_TTL_MS);
 	if (!lock) {
 		logger.info('[WcaNotify] tick skipped — busy');
@@ -46,19 +77,13 @@ async function runTick() {
 	try {
 		const prisma = getPrisma();
 
-		// Active window: today -1 to +2 days (timezone tolerance)
-		const today = new Date();
-		today.setHours(0, 0, 0, 0);
-		today.setDate(today.getDate() - 1);
-		const tomorrow = new Date();
-		tomorrow.setHours(23, 59, 59, 999);
-		tomorrow.setDate(tomorrow.getDate() + 2);
+		// Yesterday to two days ahead: a competition day starts and ends at
+		// different moments around the world.
+		const midnight = Math.floor(Date.now() / DAY_MS) * DAY_MS;
+		const window = {start_date: {lte: new Date(midnight + 2 * DAY_MS)}, end_date: {gte: new Date(midnight - DAY_MS)}};
 
 		const states = await prisma.wcaCompetitionNotificationState.findMany({
-			where: {
-				start_date: {lte: tomorrow},
-				end_date: {gte: today},
-			},
+			where: window,
 			include: {
 				notified_rounds: true,
 				user: {
@@ -69,11 +94,20 @@ async function runTick() {
 			},
 		});
 
-		// Followed competitions — cron must process even if user isn't registered
-		const followCompIdsRaw = await prisma.competitionFollow.findMany({
-			distinct: ['competition_id'],
-			select: {competition_id: true},
+		// Followed competitions count even when nobody here is registered. Their
+		// dates come from the watch; one without a watch yet is not ruled out.
+		const followed = (
+			await prisma.competitionFollow.findMany({distinct: ['competition_id'], select: {competition_id: true}})
+		).map((f) => f.competition_id);
+		const watches = await prisma.competitionLifecycleWatch.findMany({
+			where: {competition_id: {in: followed}},
+			select: {competition_id: true, start_date: true, end_date: true},
 		});
+		const notNow = new Set(
+			watches
+				.filter((w) => w.start_date > window.start_date.lte || w.end_date < window.end_date.gte)
+				.map((w) => w.competition_id)
+		);
 
 		// Group by competition
 		const byComp = new Map<string, typeof states>();
@@ -82,8 +116,8 @@ async function runTick() {
 			byComp.get(s.competition_id)!.push(s);
 		}
 		// Add followed competitions to the list (even if no state exists)
-		for (const f of followCompIdsRaw) {
-			if (!byComp.has(f.competition_id)) byComp.set(f.competition_id, []);
+		for (const id of followed) {
+			if (!notNow.has(id) && !byComp.has(id)) byComp.set(id, []);
 		}
 
 		if (byComp.size === 0) {
@@ -124,48 +158,78 @@ async function loadStates() {
 	});
 }
 
-function getUserLocale(state: StateRow): string {
-	const locale = (state.user as any)?.settings?.locale;
+function getUserLocale({user}: {user: any}): string {
+	const locale = user?.settings?.locale;
 	return locale && (SUPPORTED_LANGUAGES as readonly string[]).includes(locale) ? locale : 'en';
 }
 
 async function processCompetition(compId: string, states: StateRow[]): Promise<number> {
 	const liveData = await getWcaLiveData(compId).catch(() => null);
-	if (!liveData) return 0;
+	if (!liveData || liveData.roundMap.length === 0) return 0;
 
-	// Maps for fast access — reject empty string keys
-	const byWcaId = new Map<string, StateRow>();
-	const byName = new Map<string, StateRow>();
-	for (const s of states) {
-		if (s.wca_id && s.wca_id.trim()) byWcaId.set(s.wca_id, s);
-		if (s.person_name && s.person_name.trim()) byName.set(s.person_name, s);
+	const prisma = getPrisma();
+	const zkt = isZktCompetitionId(compId);
+	const watch = await prisma.competitionLifecycleWatch.findUnique({
+		where: {competition_id: compId},
+		select: {name: true},
+	});
+	const compName = watch?.name || '';
+
+	// A ZKT row carries only a name; the registration number that settles a
+	// namesake is on the same person's lifecycle row.
+	const registrants = new Map<string, number | null>();
+	if (zkt && states.length > 0) {
+		const rows = await prisma.competitionLifecycleState.findMany({
+			where: {competition_id: compId, user_id: {in: states.map((s) => s.user_id)}},
+			select: {user_id: true, registrant_id: true},
+		});
+		for (const r of rows) registrants.set(r.user_id, r.registrant_id);
 	}
+	const registeredPerson = (s: StateRow): WatchedPerson => ({
+		wcaId: s.wca_id,
+		registrantId: registrants.get(s.user_id),
+		name: s.person_name,
+	});
+	const statesOf = matchWatchers(
+		states.filter((s) => !isBaselinePending(s)),
+		registeredPerson,
+		liveData.competitors,
+		zkt
+	);
 
-	// Followers for this competition (Pro feature) — same competitor can be followed by multiple users
-	const follows = await getPrisma().competitionFollow.findMany({
+	// Followers for this competition (Pro feature): one competitor can have several.
+	const follows = await prisma.competitionFollow.findMany({
 		where: {competition_id: compId},
 		include: {
 			user: {include: {settings: true}},
 			notified_rounds: true,
 		},
 	});
-	const followsByWcaId = new Map<string, typeof follows>();
-	const followsByName = new Map<string, typeof follows>();
-	const followsByRegistrant = new Map<number, typeof follows>();
-	for (const f of follows) {
-		if (f.followed_wca_id && f.followed_wca_id.trim()) {
-			const arr = followsByWcaId.get(f.followed_wca_id) ?? [];
-			arr.push(f);
-			followsByWcaId.set(f.followed_wca_id, arr);
+	const followedPerson = (f: FollowRow): WatchedPerson => ({
+		wcaId: f.followed_wca_id,
+		registrantId: f.followed_registrant_id,
+		name: f.followed_name,
+	});
+	const followsOf = matchWatchers(
+		follows.filter((f) => !isBaselinePending(f)),
+		followedPerson,
+		liveData.competitors,
+		zkt
+	);
+
+	// Rows written while the live source was down take part from the next tick on.
+	const settling = [
+		...states.filter(isBaselinePending).map((s) =>
+			settleBaseline(compId, registeredPerson(s), prisma.wcaCompetitionNotifiedRound, {state_id: s.id})
+		),
+		...follows.filter(isBaselinePending).map((f) =>
+			settleBaseline(compId, followedPerson(f), prisma.competitionFollowNotifiedRound, {follow_id: f.id})
+		),
+	];
+	for (const outcome of await Promise.allSettled(settling)) {
+		if (outcome.status === 'rejected' && !isRefusal(outcome.reason)) {
+			logger.warn('[WcaNotify] baseline still pending', {compId, err: outcome.reason?.message});
 		}
-		if (f.followed_name && f.followed_name.trim()) {
-			const arr = followsByName.get(f.followed_name) ?? [];
-			arr.push(f);
-			followsByName.set(f.followed_name, arr);
-		}
-		const arr = followsByRegistrant.get(f.followed_registrant_id) ?? [];
-		arr.push(f);
-		followsByRegistrant.set(f.followed_registrant_id, arr);
 	}
 
 	// Max round number per event (for final detection)
@@ -174,25 +238,31 @@ async function processCompetition(compId: string, states: StateRow[]): Promise<n
 		const m = rm.activityCode.match(/^(.+)-r(\d+)$/);
 		if (!m) continue;
 		const [, eventId, n] = m;
-		const num = parseInt(n, 10);
-		if (!maxRoundByEvent.has(eventId) || maxRoundByEvent.get(eventId)! < num) {
-			maxRoundByEvent.set(eventId, num);
-		}
+		maxRoundByEvent.set(eventId, Math.max(maxRoundByEvent.get(eventId) ?? 0, parseInt(n, 10)));
 	}
+
+	const roundStates = await fetchLiveRoundStates(compId, liveData.compId).catch(() => null);
 
 	let pushed = 0;
 	let allFinished = true;
 
 	for (const rm of liveData.roundMap) {
+		const roundKey = `${compId}|${rm.liveRoundId}`;
+		const standing = roundStates?.[rm.liveRoundId];
+		if (standing && !standing.finished) {
+			settledRounds.delete(roundKey);
+			allFinished = false;
+			if (!standing.started) continue;
+		}
+		if (standing?.finished && settledRounds.has(roundKey)) continue;
+
 		let round: WcaLiveRoundData | null;
 		try {
 			round = await fetchLiveRoundResults(rm.liveRoundId, compId);
 		} catch (err: any) {
-			logger.warn('[WcaNotify] round fetch failed', {
-				compId,
-				liveRoundId: rm.liveRoundId,
-				err: err?.message,
-			});
+			if (!isRefusal(err)) {
+				logger.warn('[WcaNotify] round fetch failed', {compId, liveRoundId: rm.liveRoundId, err: err?.message});
+			}
 			allFinished = false;
 			continue;
 		}
@@ -202,285 +272,195 @@ async function processCompetition(compId: string, states: StateRow[]): Promise<n
 		}
 		if (!round.finished) allFinished = false;
 
-		// Activity code parsing
 		const m = rm.activityCode.match(/^(.+)-r(\d+)$/);
 		if (!m) continue;
 		const [, eventId, roundNumStr] = m;
-		const roundNumber = parseInt(roundNumStr, 10);
-		const eventName = WcaApiService.getShortEventName(eventId);
-		const isFinal = maxRoundByEvent.get(eventId) === roundNumber;
+		const where: RoundRef = {
+			competitionId: compId,
+			competitionName: compName,
+			eventId,
+			eventName: WcaApiService.getShortEventName(eventId),
+			roundNumber: parseInt(roundNumStr, 10),
+		};
+		const isFinal = maxRoundByEvent.get(eventId) === where.roundNumber;
+
+		let settled = true;
+		const attempt = async (what: string, userId: string, fn: () => Promise<boolean>) => {
+			try {
+				if (await fn()) pushed++;
+			} catch (err: any) {
+				settled = false;
+				logger.warn(`[WcaNotify] ${what} failed`, {compId, userId, err: err?.message});
+			}
+		};
 
 		for (const result of round.results) {
-			const state =
-				(result.personWcaId && byWcaId.get(result.personWcaId)) ||
-				byName.get(result.personName);
-			if (state) {
-				const existingNr = state.notified_rounds.find((nr) => nr.activity_code === rm.activityCode);
+			const ready = resultReadyToNotify(result, round, zkt);
+			// Judged on a phone card: the unofficial result push stands in for it.
+			// Marked done without a push, so the round's end does not send it either.
+			// A ZKT round carries the phone cards as `liveEntries` (ZktWcaAdapter), outside this type.
+			const onPhone = zkt && judgedOnPhone(result, round as {liveEntries?: {personLiveId?: string}[]});
+			// Whoever never turned up has a row without a ranking, and nothing to be told.
+			const placed = round.finished && !!result.ranking;
 
-				// --- Result entered notification ---
-				// Judged on a phone card: the unofficial result push stands in for it.
-				// Marked done without a push, so the round's end does not send it either.
-				// A ZKT round carries the phone cards as `liveEntries` (ZktWcaAdapter), outside this type.
-				if (isZktCompetitionId(compId) && judgedOnPhone(result, round as {liveEntries?: {personLiveId?: string}[]})) {
-					if (!existingNr?.result_notified) {
-						await upsertNotifiedRound(state.id, rm.activityCode, {result_notified: true}).catch((err: any) =>
-							logger.warn('[WcaNotify] phone-card mark failed', {compId, userId: state.user_id, err: err?.message})
-						);
-					}
-				} else if (resultReadyToNotify(result, round, isZktCompetitionId(compId)) && !existingNr?.result_notified) {
-					try {
-						await sendResultEntered(
-							state,
-							compId,
-							eventId,
-							eventName,
-							roundNumber,
-							result,
-							round.numberOfAttempts,
-						);
-						await upsertNotifiedRound(state.id, rm.activityCode, {result_notified: true});
-						pushed++;
-					} catch (err: any) {
-						logger.warn('[WcaNotify] result push failed', {
-							compId,
-							userId: state.user_id,
-							err: err?.message,
-						});
-					}
+			const mine = statesOf(result);
+			for (const state of mine) {
+				const done = state.notified_rounds.find((nr) => nr.activity_code === rm.activityCode);
+				const claim = (field: NotifiedField) =>
+					claimRound(prisma.wcaCompetitionNotifiedRound, {state_id: state.id}, rm.activityCode, field);
+
+				if ((onPhone || ready) && !done?.result_notified) {
+					await attempt('result push', state.user_id, async () => {
+						if (!(await claim('result_notified')) || onPhone) return false;
+						await sendResultEntered(state, where, result, round.numberOfAttempts);
+						return true;
+					});
 				}
-
-				// --- Round finished notification ---
-				if (round.finished && !existingNr?.finish_notified) {
-					try {
-						await sendRoundFinished(
-							state,
-							compId,
-							eventId,
-							eventName,
-							roundNumber,
-							result,
-							isFinal,
-						);
-						await upsertNotifiedRound(state.id, rm.activityCode, {finish_notified: true});
-						pushed++;
-					} catch (err: any) {
-						logger.warn('[WcaNotify] finish push failed', {
-							compId,
-							userId: state.user_id,
-							err: err?.message,
-						});
-					}
+				if (placed && !done?.finish_notified) {
+					await attempt('finish push', state.user_id, async () => {
+						if (!(await claim('finish_notified'))) return false;
+						await sendRoundFinished(state, where, result, isFinal);
+						return true;
+					});
 				}
 			}
 
-			// --- Follower notifications (Pro) ---
-			const matchedFollows =
-				(result.personWcaId && followsByWcaId.get(result.personWcaId)) ||
-				followsByName.get(result.personName) ||
-				[];
+			for (const follow of followsOf(result)) {
+				// Someone following themselves already heard it as the competitor.
+				if (mine.some((state) => state.user_id === follow.user_id)) continue;
 
-			for (const follow of matchedFollows) {
-				// Self-notification protection: if user has both state and follow for this person,
-				// already notified via state, skip follow
-				if (state && state.user_id === follow.user_id) continue;
+				const done = follow.notified_rounds.find((nr) => nr.activity_code === rm.activityCode);
+				const claim = (field: NotifiedField) =>
+					claimRound(prisma.competitionFollowNotifiedRound, {follow_id: follow.id}, rm.activityCode, field);
+				// Follow notifications are Pro. Without it a round is marked and not
+				// sent, so a renewal brings back the next result and not all of these.
+				const silent = isProEnabled() && !isPro(follow.user as any);
 
-				const existingFollowNr = follow.notified_rounds.find(
-					(nr) => nr.activity_code === rm.activityCode,
-				);
-
-				if (resultReadyToNotify(result, round, isZktCompetitionId(compId)) && !existingFollowNr?.result_notified) {
-					try {
-						await sendFollowResultEntered(
-							follow,
-							compId,
-							eventId,
-							eventName,
-							roundNumber,
-							result,
-							round.numberOfAttempts,
-						);
-						await upsertFollowNotifiedRound(follow.id, rm.activityCode, {result_notified: true});
-						pushed++;
-					} catch (err: any) {
-						logger.warn('[WcaNotify] follow result push failed', {
-							compId,
-							followId: follow.id,
-							err: err?.message,
-						});
-					}
+				if (ready && !done?.result_notified) {
+					await attempt('follow result push', follow.user_id, async () => {
+						if (!(await claim('result_notified')) || silent) return false;
+						await sendFollowResultEntered(follow, where, result, round.numberOfAttempts);
+						return true;
+					});
 				}
-
-				if (round.finished && !existingFollowNr?.finish_notified) {
-					try {
-						await sendFollowRoundFinished(
-							follow,
-							compId,
-							eventId,
-							eventName,
-							roundNumber,
-							result,
-							isFinal,
-						);
-						await upsertFollowNotifiedRound(follow.id, rm.activityCode, {finish_notified: true});
-						pushed++;
-					} catch (err: any) {
-						logger.warn('[WcaNotify] follow finish push failed', {
-							compId,
-							followId: follow.id,
-							err: err?.message,
-						});
-					}
+				if (placed && !done?.finish_notified) {
+					await attempt('follow finish push', follow.user_id, async () => {
+						if (!(await claim('finish_notified')) || silent) return false;
+						await sendFollowRoundFinished(follow, where, result, isFinal);
+						return true;
+					});
 				}
 			}
 		}
+
+		if (round.finished && settled) settledRounds.add(roundKey);
 	}
 
-	// --- Auto-cleanup: all rounds finished and competition date passed ---
-	if (allFinished && states.length > 0) {
-		const endDate = states[0].end_date;
-		const now = new Date();
-		now.setHours(0, 0, 0, 0);
-		const cleanupCutoff = new Date(endDate);
-		cleanupCutoff.setDate(cleanupCutoff.getDate() + 1);
-
-		if (now > cleanupCutoff) {
-			await getPrisma().wcaCompetitionNotificationState.deleteMany({
-				where: {competition_id: compId},
+	// Every round is finished: keep a copy, also when nobody here was registered
+	// (there may be followers only). Once, and again only after a round reopened.
+	if (!allFinished) {
+		archivedCompetitions.delete(compId);
+	} else if (!archivedCompetitions.has(compId)) {
+		archivedCompetitions.add(compId);
+		archiveCompetition(compId)
+			.catch((err: any) => ({success: false, error: err?.message}))
+			.then((res) => {
+				if (res.success) return;
+				archivedCompetitions.delete(compId);
+				logger.warn('[Archive] auto-archive failed', {compId, err: res.error});
 			});
-			logger.info('[WcaNotify] comp auto-cleaned', {compId});
-		}
-	}
-
-	// --- Auto-archive: all competition rounds finished, write/update in DB (idempotent) ---
-	// no states.length check — archive even if user not registered (may be followers only)
-	if (allFinished) {
-		archiveCompetition(compId).catch((err: any) => {
-			logger.warn('[Archive] auto-archive failed', {compId, err: err?.message});
-		});
 	}
 
 	return pushed;
 }
 
-async function sendResultEntered(
-	state: StateRow,
-	competitionId: string,
-	eventId: string,
-	eventName: string,
-	roundNumber: number,
-	result: {best: number; average: number},
-	numberOfAttempts: number,
-) {
-	const locale = getUserLocale(state);
-	const i18n = createI18nInstance(locale);
-	const t = (key: string, vars?: any) => i18n.t(`my_schedule.${key}`, vars) as string;
+type NotifiedField = 'result_notified' | 'finish_notified';
 
-	const bestText = formatCentiseconds(result.best, eventId);
-	const hasAverage = result.average && result.average > 0;
-	const avgText = hasAverage ? formatCentiseconds(result.average, eventId) : '';
-	const isBo1 = numberOfAttempts === 1;
-
-	const body = isBo1 || !hasAverage
-		? t('notif_result_body_single_only', {single: bestText})
-		: t('notif_result_body_avg_single', {avg: avgText, single: bestText});
-
-	const notif = new WcaResultEnteredNotification(
-		{
-			user: state.user as any,
-			triggeringUser: state.user as any,
-			sendEmail: false,
-		},
-		{
-			competitionId,
-			competitionName: '',
-			eventId,
-			eventName,
-			roundNumber,
-			resultText: body,
-			locale,
-		},
-	);
-
-	const title = notif.subject();
-
-	await notif.send().catch((err: any) => {
-		logger.warn('[WcaNotify] result notif DB write failed', {err: err?.message});
-	});
-
-	await sendPushToUser(state.user_id, title, body, {
-		type: 'wca_result_entered',
-		competitionId,
-		eventId,
-		roundNumber: String(roundNumber),
-	}).catch((err: any) => {
-		logger.warn('[WcaNotify] result push send failed', {err: err?.message});
-	});
-}
-
-async function sendRoundFinished(
-	state: StateRow,
-	competitionId: string,
-	eventId: string,
-	eventName: string,
-	roundNumber: number,
-	result: {ranking?: number; advancing: boolean; advancingQuestionable: boolean},
-	isFinal: boolean,
-) {
-	const locale = getUserLocale(state);
-	const ranking = result.ranking ?? 0;
-
-	const notif = new WcaRoundFinishedNotification(
-		{
-			user: state.user as any,
-			triggeringUser: state.user as any,
-			sendEmail: false,
-		},
-		{
-			competitionId,
-			competitionName: '',
-			eventId,
-			eventName,
-			roundNumber,
-			ranking,
-			advancing: result.advancing,
-			advancingQuestionable: result.advancingQuestionable,
-			isFinal,
-			locale,
-		},
-	);
-
-	const title = notif.subject();
-	const body = notif.inAppMessage();
-
-	await notif.send().catch((err: any) => {
-		logger.warn('[WcaNotify] finish notif DB write failed', {err: err?.message});
-	});
-
-	await sendPushToUser(state.user_id, title, body, {
-		type: 'wca_round_finished',
-		competitionId,
-		eventId,
-		roundNumber: String(roundNumber),
-	}).catch((err: any) => {
-		logger.warn('[WcaNotify] finish push send failed', {err: err?.message});
-	});
-}
-
-async function upsertNotifiedRound(
-	stateId: string,
+/**
+ * Take one notification for one person and round. True for exactly one caller,
+ * whatever overlaps; the push comes after. A failure here sends nothing and is
+ * tried again on the next tick, where marking after the push would repeat it.
+ */
+async function claimRound(
+	table: {updateMany(args: any): Promise<{count: number}>; create(args: any): Promise<unknown>},
+	owner: {state_id: string} | {follow_id: string},
 	activityCode: string,
-	patch: {result_notified?: boolean; finish_notified?: boolean},
-) {
-	await getPrisma().wcaCompetitionNotifiedRound.upsert({
-		where: {state_id_activity_code: {state_id: stateId, activity_code: activityCode}},
-		create: {
-			state_id: stateId,
-			activity_code: activityCode,
-			result_notified: patch.result_notified ?? false,
-			finish_notified: patch.finish_notified ?? false,
-		},
-		update: patch,
+	field: NotifiedField
+): Promise<boolean> {
+	const {count} = await table.updateMany({
+		where: {...owner, activity_code: activityCode, [field]: false},
+		data: {[field]: true},
 	});
+	if (count > 0) return true;
+	try {
+		await table.create({data: {...owner, activity_code: activityCode, [field]: true}});
+		return true;
+	} catch (err: any) {
+		if (err?.code === 'P2002') return false; // already taken
+		throw err;
+	}
+}
+
+interface RoundRef {
+	competitionId: string;
+	competitionName: string;
+	eventId: string;
+	eventName: string;
+	roundNumber: number;
+}
+
+/** In-app row, then push. A failure in either is logged and never escapes. */
+async function deliver(notif: Notification, title: string, body: string, where: RoundRef) {
+	const userId = notif.input.user.id;
+	const type = notif.notificationType();
+	await notif.send().catch((err: any) => {
+		logger.warn('[WcaNotify] notification row write failed', {userId, type, err: err?.message});
+	});
+	await sendPushToUser(userId, title, body, {
+		type,
+		competitionId: where.competitionId,
+		eventId: where.eventId,
+		roundNumber: String(where.roundNumber),
+		link: `/competitions/${where.competitionId}/wca-live/${where.eventId}/${where.roundNumber}`,
+	}).catch((err: any) => {
+		logger.warn('[WcaNotify] push failed', {userId, type, err: err?.message});
+	});
+}
+
+function resultText(result: WcaLiveRoundResult, eventId: string, numberOfAttempts: number, locale: string): string {
+	const i18n = createI18nInstance(locale);
+	const single = formatRecordResult(result.best, eventId, false);
+	return numberOfAttempts === 1 || !(result.average > 0)
+		? (i18n.t('my_schedule.notif_result_body_single_only', {single}) as string)
+		: (i18n.t('my_schedule.notif_result_body_avg_single', {
+				avg: formatRecordResult(result.average, eventId, true),
+				single,
+			}) as string);
+}
+
+const recipient = (user: any) => ({user, triggeringUser: user, sendEmail: false});
+
+async function sendResultEntered(state: StateRow, where: RoundRef, result: WcaLiveRoundResult, numberOfAttempts: number) {
+	const locale = getUserLocale(state);
+	const body = resultText(result, where.eventId, numberOfAttempts, locale);
+	const notif = new WcaResultEnteredNotification(recipient(state.user), {...where, resultText: body, locale});
+	await deliver(notif, notif.subject(), body, where);
+}
+
+const standingOf = (result: WcaLiveRoundResult, isFinal: boolean) => ({
+	ranking: result.ranking ?? 0,
+	advancing: result.advancing,
+	advancingQuestionable: result.advancingQuestionable,
+	isFinal,
+});
+
+async function sendRoundFinished(state: StateRow, where: RoundRef, result: WcaLiveRoundResult, isFinal: boolean) {
+	const notif = new WcaRoundFinishedNotification(recipient(state.user), {
+		...where,
+		...standingOf(result, isFinal),
+		locale: getUserLocale(state),
+	});
+	await deliver(notif, notif.subject(), notif.inAppMessage(), where);
 }
 
 // ===== Follower (Pro) notifications =====
@@ -492,131 +472,23 @@ async function loadFollows() {
 	});
 }
 
-function getFollowLocale(follow: FollowRow): string {
-	const locale = (follow.user as any)?.settings?.locale;
-	return locale && (SUPPORTED_LANGUAGES as readonly string[]).includes(locale) ? locale : 'en';
+async function sendFollowResultEntered(follow: FollowRow, where: RoundRef, result: WcaLiveRoundResult, numberOfAttempts: number) {
+	const locale = getUserLocale(follow);
+	const notif = new WcaFollowResultEnteredNotification(recipient(follow.user), {
+		...where,
+		resultText: resultText(result, where.eventId, numberOfAttempts, locale),
+		followedName: follow.followed_name,
+		locale,
+	});
+	await deliver(notif, notif.subject(), notif.inAppMessage(), where);
 }
 
-async function sendFollowResultEntered(
-	follow: FollowRow,
-	competitionId: string,
-	eventId: string,
-	eventName: string,
-	roundNumber: number,
-	result: {best: number; average: number},
-	numberOfAttempts: number,
-) {
-	const locale = getFollowLocale(follow);
-	const i18n = createI18nInstance(locale);
-	const t = (key: string, vars?: any) => i18n.t(`my_schedule.${key}`, vars) as string;
-
-	const bestText = formatCentiseconds(result.best, eventId);
-	const hasAverage = result.average && result.average > 0;
-	const avgText = hasAverage ? formatCentiseconds(result.average, eventId) : '';
-	const isBo1 = numberOfAttempts === 1;
-
-	const resultText = isBo1 || !hasAverage
-		? t('notif_result_body_single_only', {single: bestText})
-		: t('notif_result_body_avg_single', {avg: avgText, single: bestText});
-
-	const notif = new WcaFollowResultEnteredNotification(
-		{
-			user: follow.user as any,
-			triggeringUser: follow.user as any,
-			sendEmail: false,
-		},
-		{
-			competitionId,
-			competitionName: '',
-			eventId,
-			eventName,
-			roundNumber,
-			resultText,
-			followedName: follow.followed_name,
-			locale,
-		},
-	);
-
-	const title = notif.subject();
-	const body = notif.inAppMessage();
-
-	await notif.send().catch((err: any) => {
-		logger.warn('[WcaNotify] follow result notif DB write failed', {err: err?.message});
+async function sendFollowRoundFinished(follow: FollowRow, where: RoundRef, result: WcaLiveRoundResult, isFinal: boolean) {
+	const notif = new WcaFollowRoundFinishedNotification(recipient(follow.user), {
+		...where,
+		...standingOf(result, isFinal),
+		followedName: follow.followed_name,
+		locale: getUserLocale(follow),
 	});
-
-	await sendPushToUser(follow.user_id, title, body, {
-		type: 'wca_follow_result_entered',
-		competitionId,
-		eventId,
-		roundNumber: String(roundNumber),
-	}).catch((err: any) => {
-		logger.warn('[WcaNotify] follow result push send failed', {err: err?.message});
-	});
-}
-
-async function sendFollowRoundFinished(
-	follow: FollowRow,
-	competitionId: string,
-	eventId: string,
-	eventName: string,
-	roundNumber: number,
-	result: {ranking?: number; advancing: boolean; advancingQuestionable: boolean},
-	isFinal: boolean,
-) {
-	const locale = getFollowLocale(follow);
-	const ranking = result.ranking ?? 0;
-
-	const notif = new WcaFollowRoundFinishedNotification(
-		{
-			user: follow.user as any,
-			triggeringUser: follow.user as any,
-			sendEmail: false,
-		},
-		{
-			competitionId,
-			competitionName: '',
-			eventId,
-			eventName,
-			roundNumber,
-			ranking,
-			advancing: result.advancing,
-			advancingQuestionable: result.advancingQuestionable,
-			isFinal,
-			followedName: follow.followed_name,
-			locale,
-		},
-	);
-
-	const title = notif.subject();
-	const body = notif.inAppMessage();
-
-	await notif.send().catch((err: any) => {
-		logger.warn('[WcaNotify] follow finish notif DB write failed', {err: err?.message});
-	});
-
-	await sendPushToUser(follow.user_id, title, body, {
-		type: 'wca_follow_round_finished',
-		competitionId,
-		eventId,
-		roundNumber: String(roundNumber),
-	}).catch((err: any) => {
-		logger.warn('[WcaNotify] follow finish push send failed', {err: err?.message});
-	});
-}
-
-async function upsertFollowNotifiedRound(
-	followId: string,
-	activityCode: string,
-	patch: {result_notified?: boolean; finish_notified?: boolean},
-) {
-	await getPrisma().competitionFollowNotifiedRound.upsert({
-		where: {follow_id_activity_code: {follow_id: followId, activity_code: activityCode}},
-		create: {
-			follow_id: followId,
-			activity_code: activityCode,
-			result_notified: patch.result_notified ?? false,
-			finish_notified: patch.finish_notified ?? false,
-		},
-		update: patch,
-	});
+	await deliver(notif, notif.subject(), notif.inAppMessage(), where);
 }

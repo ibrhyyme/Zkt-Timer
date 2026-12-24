@@ -1,8 +1,9 @@
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {useMemo, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useHistory} from 'react-router-dom';
 import {CaretLeft, ArrowClockwise, Warning, Info} from 'phosphor-react';
-import {b, formatResult, formatAttempts, formatTimeAgo, countryFlag, EventIcon, RecordTag, WcaIdLink, localEventName, liveRoundLabel} from '../shared';
+import {b, formatResult, formatAttempts, UpdatedAgo, countryFlag, EventIcon, RecordTag, WcaIdLink, localEventName, liveRoundLabel, isFinalOfCompetitor} from '../shared';
+import {goBackOr} from '../page-history';
 import {useCompetitionData} from '../CompetitionLoader';
 import {useCompetitorLiveResults} from '../useLiveResults';
 import {useIsMobile} from '../../../../util/hooks/useIsMobile';
@@ -38,10 +39,13 @@ export default function CompetitorLiveResults({registrantId}: Props) {
 			const byWcaId = detail.wcaLiveCompetitors.find((c: any) => c.wcaId === selected.wcaId);
 			if (byWcaId) return byWcaId;
 		}
-		if (selected?.name) {
-			return detail.wcaLiveCompetitors.find((c: any) => c.name === selected.name) || null;
-		}
-		return null;
+		// By name only for somebody one of the two lists has no id for: two ids
+		// under one name are two people.
+		return (
+			detail.wcaLiveCompetitors.find(
+				(c: any) => !!selected?.name && c.name === selected.name && !(c.wcaId && selected.wcaId)
+			) || null
+		);
 	}, [detail, selected]);
 
 	const competitionId: string = detail?.competitionId || '';
@@ -53,13 +57,6 @@ export default function CompetitorLiveResults({registrantId}: Props) {
 		!!personLiveId && !!competitionId
 	);
 	const showSkeleton = useDelayedFlag(loading && !data);
-
-	// "Tick" — last updated metnini her 30s yenile
-	const [, forceTick] = useState(0);
-	useEffect(() => {
-		const id = setInterval(() => forceTick((x) => x + 1), 30000);
-		return () => clearInterval(id);
-	}, []);
 
 	// Sonuclari event ID'ye gore grupla
 	const eventGroups = useMemo(() => {
@@ -74,11 +71,24 @@ export default function CompetitorLiveResults({registrantId}: Props) {
 		return Array.from(groups.values());
 	}, [data, t]);
 
+	const backButton = (
+		<button
+			className={b('back-sm')}
+			onClick={() => goBackOr(history, `/competitions/${competitionId}${selected ? `/persons/${registrantId}` : ''}`)}
+		>
+			<CaretLeft size={16} weight="bold" />
+			{t(selected ? 'my_schedule.back_to_competitor' : 'my_schedule.back_to_competitors')}
+		</button>
+	);
+
 	if (!selected) {
 		return (
-			<div className={b('info-banner')}>
-				<Info size={20} />
-				<span>{t('my_schedule.competitor_not_found')}</span>
+			<div className={b('competitor-detail')}>
+				{backButton}
+				<div className={b('info-banner')}>
+					<Info size={20} />
+					<span>{t('my_schedule.competitor_not_found')}</span>
+				</div>
 			</div>
 		);
 	}
@@ -86,10 +96,7 @@ export default function CompetitorLiveResults({registrantId}: Props) {
 	if (!liveCompetitor) {
 		return (
 			<div className={b('competitor-detail')}>
-				<button className={b('back-sm')} onClick={() => history.goBack()}>
-					<CaretLeft size={16} weight="bold" />
-					{t('my_schedule.back_to_competitor')}
-				</button>
+				{backButton}
 				<div className={b('info-banner')}>
 					<Info size={20} />
 					<span>{t('my_schedule.no_competitor_results')}</span>
@@ -105,8 +112,17 @@ export default function CompetitorLiveResults({registrantId}: Props) {
 	}
 
 	// A ZKT round is named in the viewer's language; a WCA one keeps WCA Live's name.
+	const isZkt = competitionId.startsWith('zkt-');
 	const roundLabel = (entry: any) =>
-		liveRoundLabel(t, {number: entry.roundNumber, name: entry.roundName}, competitionId.startsWith('zkt-'));
+		liveRoundLabel(
+			t,
+			{
+				number: entry.roundNumber,
+				name: entry.roundName,
+				isFinal: isZkt && isFinalOfCompetitor(detail?.events, entry.eventId, entry.roundNumber, selected?.dayLabel),
+			},
+			isZkt
+		);
 
 	function handleRowClick(entry: any) {
 		const numAttempts = entry.format?.numberOfAttempts || (entry.attempts?.length || 0);
@@ -126,10 +142,7 @@ export default function CompetitorLiveResults({registrantId}: Props) {
 
 	return (
 		<div className={b('competitor-detail')}>
-			<button className={b('back-sm')} onClick={() => history.goBack()}>
-				<CaretLeft size={16} weight="bold" />
-				{t('my_schedule.back_to_competitor')}
-			</button>
+			{backButton}
 
 			{/* Header */}
 			<div className={b('competitor-results-header')}>
@@ -170,7 +183,7 @@ export default function CompetitorLiveResults({registrantId}: Props) {
 			{/* Last updated */}
 			{lastUpdated && (
 				<div className={b('wca-live-last-updated')}>
-					{formatTimeAgo(lastUpdated, t)}
+					<UpdatedAgo timestamp={lastUpdated} t={t} />
 				</div>
 			)}
 
@@ -184,7 +197,7 @@ export default function CompetitorLiveResults({registrantId}: Props) {
 			)}
 
 			{/* Empty state */}
-			{!loading && data && eventGroups.length === 0 && (
+			{!loading && !lastError && eventGroups.length === 0 && (
 				<div className={b('wca-live-empty')}>{t('my_schedule.no_competitor_results')}</div>
 			)}
 

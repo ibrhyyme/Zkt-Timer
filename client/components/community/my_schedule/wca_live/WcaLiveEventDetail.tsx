@@ -2,11 +2,13 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useHistory, useLocation} from 'react-router-dom';
 import {ArrowClockwise, Warning} from 'phosphor-react';
-import {b, formatWcaTime, formatResult, formatAttempts, formatTimeAgo, rankingMedal, RecordTag, EventIcon, localEventName, liveRoundLabel} from '../shared';
+import {b, formatWcaTime, formatResult, formatAttempts, rankingMedal, RecordTag, EventIcon, UpdatedAgo, localEventName, liveRoundLabel, liveFormatLabel, liveRoundPath, liveRowResolver, advancementLabel, isViewer} from '../shared';
+import {replacePage} from '../page-history';
+import {localTodayStr} from '../competition-past';
 import {useLiveRoundResults} from '../useLiveResults';
 import {useCompetitionData} from '../CompetitionLoader';
 import ResultModal from './ResultModal';
-import {buildLiveStatusRows, countingChanceEntries, droppedAttempts} from './live-status-rows';
+import {buildLiveStatusRows, countingChanceEntries, droppedAttempts, enteredCompetitors} from './live-status-rows';
 import type {ZktAdvancementType} from './live-advancement';
 import {useDelayedFlag} from '../useDelayedFlag';
 
@@ -27,34 +29,13 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 	// on the tab, "3. Tur" in the heading); both read from here now.
 	const roundLabel = (round: any) => liveRoundLabel(t, round, isZkt);
 
-	// Competitor → registrantId mapping (for redirecting to competition results page)
-	const findRegistrantId = useMemo(() => {
-		const byWcaId = new Map<string, number>();
-		const byName = new Map<string, number>();
-		for (const c of detail?.competitors || []) {
-			if (c.wcaId) byWcaId.set(c.wcaId, c.registrantId);
-			if (c.name) byName.set(c.name, c.registrantId);
-		}
-		return (personWcaId?: string | null, personName?: string | null): number | null => {
-			if (personWcaId && byWcaId.has(personWcaId)) return byWcaId.get(personWcaId)!;
-			if (personName && byName.has(personName)) return byName.get(personName)!;
-			return null;
-		};
-	}, [detail?.competitors]);
-
-	// Find logged-in user's name in WCIF (for highlighting even if WCA ID doesn't match).
-	// registrantId is checked too: on a ZKT competition nobody carries a wcaId, so
-	// keying on it alone left the viewer's own row unhighlighted in their own
-	// competition.
-	const myName = useMemo(() => {
-		if (!detail?.competitors) return null;
-		const me = detail.competitors.find(
-			(c: any) =>
-				(detail.myWcaId && c.wcaId === detail.myWcaId) ||
-				(detail.myRegistrantId != null && c.registrantId === detail.myRegistrantId)
-		);
-		return me?.name || null;
-	}, [detail?.myWcaId, detail?.myRegistrantId, detail?.competitors]);
+	// Result row → the competitor on this competition's own list.
+	const competitorOf = useMemo(() => liveRowResolver(detail?.competitors), [detail?.competitors]);
+	const isMyRow = (r: any): boolean => {
+		if (detail?.myWcaId && r.personWcaId === detail.myWcaId) return true;
+		const competitor = competitorOf(r);
+		return !!competitor && isViewer(competitor, detail?.myWcaId, detail?.myRegistrantId);
+	};
 
 	// ── Competition day (day-split ZKT competitions only)
 	// Such an event runs a whole chain per day, so it has two rounds numbered 1
@@ -77,8 +58,8 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 		if (urlDay !== null) return urlDay;
 		// On competition day the reader is standing in one of these days; start
 		// there. Otherwise the day the viewer is registered for, else the first.
-		const today = new Date().toDateString();
-		const running = compDays.find((d) => d.date && new Date(d.date).toDateString() === today);
+		const today = localTodayStr();
+		const running = compDays.find((d) => d.date?.slice(0, 10) === today);
 		if (running) return running.position;
 		const mine = detail?.myDayLabel
 			? compDays.find((d) => d.label === detail.myDayLabel)
@@ -116,11 +97,8 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 
 	/** Path to a round, carrying the day so a shared link opens the right one. */
 	const roundPath = useCallback(
-		(round: any) => {
-			const base = `/competitions/${competitionId}/wca-live/${event?.eventId}/${round.number}`;
-			const day = round.dayIndex || (isDaySplit ? selectedDay : 0);
-			return day ? `${base}?day=${day}` : base;
-		},
+		(round: any) =>
+			liveRoundPath(competitionId, event?.eventId, round.number, round.dayIndex || (isDaySplit ? selectedDay : 0)),
 		[competitionId, event?.eventId, isDaySplit, selectedDay]
 	);
 
@@ -130,7 +108,7 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 		// day being left, which would otherwise show the other day's results.
 		const stillVisible = visibleRounds.some((r: any) => r.number === roundNumber);
 		if ((!roundNumber || !stillVisible) && defaultRound) {
-			history.replace(roundPath(defaultRound));
+			replacePage(history, roundPath(defaultRound));
 		}
 	}, [roundNumber, defaultRound, visibleRounds, history, roundPath]);
 
@@ -139,15 +117,17 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 	}, [selectedRound?.liveRoundId]);
 
 	const liveRoundId = selectedRound?.liveRoundId || null;
-	const {data: roundResults, loading, lastUpdated, lastError, refresh, isActive} = useLiveRoundResults(competitionId, liveRoundId, !!liveRoundId);
+	const {data: roundResults, loading, lastUpdated, lastError, refresh, isActive, isFinished} = useLiveRoundResults(
+		competitionId,
+		liveRoundId,
+		!!liveRoundId,
+		selectedRound && {
+			activityCode: `${event.eventId}-r${selectedRound.number}`,
+			active: !!selectedRound.active,
+			finished: !!selectedRound.finished,
+		}
+	);
 	const showSkeleton = useDelayedFlag(loading && !roundResults);
-
-	// "Tick" — refresh "last updated" text every 30s
-	const [, forceTick] = useState(0);
-	useEffect(() => {
-		const id = setInterval(() => forceTick((x) => x + 1), 30000);
-		return () => clearInterval(id);
-	}, []);
 
 	// A second scrollbar ABOVE the table. A long round (ZKT Ao12 has twelve
 	// attempt columns) scrolls sideways; on a phone that is a swipe, but on a
@@ -189,6 +169,10 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 	if (!selectedRound) {
 		return <div className={b('wca-live-empty')}>{t('my_schedule.wca_live_no_results')}</div>;
 	}
+
+	// The round on screen has a fresher source than the overview the others use.
+	const statusOf = (round: any) =>
+		round.liveRoundId === selectedRound.liveRoundId ? {...round, active: isActive, finished: isFinished} : round;
 
 	function getRoundStatusLabel(round: any) {
 		if (round.finished) return t('my_schedule.round_status_done');
@@ -232,33 +216,28 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 
 	function formatCutoffLabel(): string | null {
 		if (!selectedRound.cutoff) return null;
-		const time = formatWcaTime(selectedRound.cutoff.attemptResult);
+		const time = formatResult(selectedRound.cutoff.attemptResult, event.eventId);
 		return `${t('my_schedule.cutoff')}: ${time} / ${selectedRound.cutoff.numberOfAttempts}`;
 	}
 
-	function formatAdvancementLabel(): string | null {
-		if (!selectedRound.advancementCondition) return null;
-		const {type, level} = selectedRound.advancementCondition;
-		if (type === 'percent') {
-			return t('my_schedule.advancement_top_percent', {level});
-		}
-		if (type === 'attemptResult') {
-			return `${t('my_schedule.advancement')}: < ${formatWcaTime(level)}`;
-		}
-		return t('my_schedule.advancement_top_ranking', {level});
-	}
+	const advancementText = advancementLabel(
+		t,
+		selectedRound.advancementCondition?.type,
+		selectedRound.advancementCondition?.level,
+		event.eventId,
+		sortBy === 'average'
+	);
 
-	function handlePersonClick(personWcaId: string | null | undefined, personName: string | null | undefined) {
-		const registrantId = findRegistrantId(personWcaId, personName);
-		if (registrantId != null) {
-			history.push(`/competitions/${competitionId}/persons/${registrantId}/results`);
-		} else if (personWcaId) {
-			history.push(`/competitions/${competitionId}/personal-bests/${personWcaId}`);
+	function handlePersonClick(row: any) {
+		const competitor = competitorOf(row);
+		if (competitor) {
+			history.push(`/competitions/${competitionId}/persons/${competitor.registrantId}/results`);
+		} else if (row.personWcaId) {
+			history.push(`/competitions/${competitionId}/personal-bests/${row.personWcaId}`);
 		}
 	}
 
 	const allResults = roundResults?.results || [];
-	const isFinished = selectedRound.finished;
 	// Judges' unchecked times: only a ZKT round whose competition shows them
 	// carries any. Without them the page is exactly what it was.
 	const liveEntries = (isZkt && roundResults?.liveEntries) || [];
@@ -325,7 +304,9 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 	// Scoring progress. The live results are the freshest count of who has been
 	// scored, so prefer them over the overview's snapshot; the field size only
 	// exists on the overview.
-	const enteredCount = allResults.length || selectedRound.numEntered || 0;
+	const enteredCount = roundResults
+		? enteredCompetitors(allResults, dualChance && !isZkt ? selectedRound.number : undefined)
+		: selectedRound.numEntered || 0;
 	const expectedCount = selectedRound.numResults || 0;
 	const showStaleBanner = lastError && lastUpdated && (lastError - lastUpdated > 0) && (Date.now() - lastError < 5 * 60 * 1000);
 
@@ -378,8 +359,8 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 							onClick={() => history.push(roundPath(round))}
 						>
 							<span className={b('wca-live-round-name')}>{roundLabel(round)}</span>
-							<span className={b('wca-live-status-badge', {[getRoundStatusModifier(round)]: true})}>
-								{getRoundStatusLabel(round)}
+							<span className={b('wca-live-status-badge', {[getRoundStatusModifier(statusOf(round))]: true})}>
+								{getRoundStatusLabel(statusOf(round))}
 							</span>
 						</button>
 					);
@@ -391,7 +372,7 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 				<div className={b('wca-live-round-info')}>
 					{selectedRound.format && (
 						<span className={b('wca-live-round-info-item')}>
-							{numAttempts === 1 ? 'Bo1' : sortBy === 'average' ? `Ao${numAttempts}` : `Mo${numAttempts}`}
+							{liveFormatLabel(numAttempts, sortBy)}
 						</span>
 					)}
 					{dualChance && (
@@ -405,9 +386,7 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 					{formatCutoffLabel() && (
 						<span className={b('wca-live-round-info-item')}>{formatCutoffLabel()}</span>
 					)}
-					{formatAdvancementLabel() && (
-						<span className={b('wca-live-round-info-item')}>{formatAdvancementLabel()}</span>
-					)}
+					{advancementText && <span className={b('wca-live-round-info-item')}>{advancementText}</span>}
 				</div>
 			)}
 			{dualChance && (
@@ -448,7 +427,7 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 			{lastUpdated && (
 				<div className={b('wca-live-last-updated')}>
 					{isActive && <span className={b('wca-live-live-dot')} />}
-					{formatTimeAgo(lastUpdated, t)}
+					<UpdatedAgo timestamp={lastUpdated} t={t} />
 				</div>
 			)}
 
@@ -507,16 +486,13 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 									const attempts = formatAttempts(r.attempts || [], numAttempts, event.eventId);
 									// The attempts a full trimmed average leaves out, in brackets (Anlık durum only).
 									const dropped = statusTable ? droppedAttempts((r.attempts || []).map((a: {result: number}) => a.result), numAttempts, sortBy === 'average') : new Set<number>();
-									const hasTarget = !!r.personWcaId || !!findRegistrantId(r.personWcaId, r.personName);
+									const hasTarget = !!r.personWcaId || !!competitorOf(r);
 									const clickable = isMobile || hasTarget;
 									// Unchecked times win no medal and set no record. Their
 									// advancement colours are the live forecast (green clinched,
 									// orange may still change), like the official table's mid-round.
 									const medal = isFinished && !statusTable ? rankingMedal(r.ranking) : '';
-									const isMe = !!(
-										(detail?.myWcaId && r.personWcaId && detail.myWcaId === r.personWcaId) ||
-										(myName && r.personName && myName === r.personName)
-									);
+									const isMe = isMyRow(r);
 									return (
 										<tr
 											key={r.personLiveId || `${r.ranking}-${r.personName}`}
@@ -535,7 +511,7 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 														attempts,
 														numAttempts,
 														eventId: event.eventId,
-														personRegistrantId: findRegistrantId(r.personWcaId, r.personName),
+														personRegistrantId: competitorOf(r)?.registrantId ?? null,
 														chanceRows: showChances
 															? [1, 2].map((n) => {
 																const {c, value, counting} = chanceOf(r, n);
@@ -549,7 +525,7 @@ export default function WcaLiveEventDetail({event, competitionId, roundNumber, i
 															: undefined,
 													});
 												} else {
-													handlePersonClick(r.personWcaId, r.personName);
+													handlePersonClick(r);
 												}
 											}}
 										>

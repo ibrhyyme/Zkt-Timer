@@ -2,7 +2,7 @@ import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import block from '../../../../styles/bem';
 import ChoiceGroup from '../../../common/choice_group/ChoiceGroup';
-import {fetchJudgeBoard, JudgeCallError, judgeErrorKey, toJudgeError} from '../../../../util/judge-api';
+import {fetchJudgeBoard, JudgeCallError, judgeErrorKey, untilAnswered} from '../../../../util/judge-api';
 import {b as scheduleBlock, localEventName} from '../shared';
 import JudgeRoundChooser from './JudgeRoundChooser';
 import {chancesOf, groupsOfChance, shownCompetitors} from './judge-people';
@@ -54,10 +54,10 @@ export default function JudgePicker({competitionId, onPick, initial, onSelection
 	const [error, setError] = useState<JudgeCallError | null>(null);
 
 	useEffect(() => {
-		let alive = true;
-		fetchJudgeBoard(competitionId)
-			.then((res) => {
-				if (!alive) return;
+		return untilAnswered(
+			() => fetchJudgeBoard(competitionId),
+			(res) => {
+				setError(null);
 				// A finished round takes no judges.
 				const open = (res.rounds || []).filter((r) => r.status !== 'FINISHED');
 				setRounds(open);
@@ -68,11 +68,9 @@ export default function JudgePicker({competitionId, onPick, initial, onSelection
 					if (running.length === 1) return running[0].id;
 					return open.length === 1 ? open[0].id : null;
 				});
-			})
-			.catch((e) => alive && setError(toJudgeError(e)));
-		return () => {
-			alive = false;
-		};
+			},
+			setError
+		);
 	}, [competitionId]);
 
 	useEffect(() => {
@@ -85,24 +83,22 @@ export default function JudgePicker({competitionId, onPick, initial, onSelection
 			setGroupId(null);
 			return;
 		}
-		let alive = true;
 		setBoard(null);
 		if (keepGroup.current) keepGroup.current = false;
 		else setGroupId(null);
 		setError(null);
-		fetchJudgeBoard(competitionId, roundId)
-			.then((res) => {
-				if (!alive) return;
+		return untilAnswered(
+			() => fetchJudgeBoard(competitionId, roundId),
+			(res) => {
+				setError(null);
 				setBoard(res);
 				setGroupId((current) => {
 					if (current && res.groups?.some((g) => g.id === current)) return current;
 					return res.groups?.length === 1 ? res.groups[0].id : null;
 				});
-			})
-			.catch((e) => alive && setError(toJudgeError(e)));
-		return () => {
-			alive = false;
-		};
+			},
+			setError
+		);
 	}, [competitionId, roundId]);
 
 	const group = board?.groups?.find((g) => g.id === groupId) || null;

@@ -4,7 +4,7 @@ import { createAdapter } from '@socket.io/redis-adapter';
 import { listenForFriendlyRoomEvents } from '../friendly_room';
 import { listenForBattleEvents, initBattleRealtime } from '../battle/events';
 import { getUserFromClient, broadcastOnlineUsersChanged, ADMIN_ONLINE_WATCHERS_ROOM, getOnlineUsers, userRoom } from './socket_util';
-import { subscribeRound, unsubscribeRound, unsubscribeAllRounds, setPollerIOGetter } from './WcaLivePoller';
+import { listenForWcaLiveEvents, setPollerIOGetter } from './WcaLivePoller';
 import { handleSocketTransition } from './dm_presence';
 import { listenForCameraLinkEvents } from '../camera_link/events';
 import { isVisitorId } from '../../shared/visitor_id';
@@ -57,6 +57,11 @@ export function initSocket(server: any) {
 		const visitorId = client.handshake.auth?.visitorId;
 		if (isVisitorId(visitorId)) client.data.visitorId = visitorId;
 
+		// WCA Live round subscription. Attached before the user lookup below: the
+		// client subscribes as soon as it connects.
+		let identified: () => void;
+		listenForWcaLiveEvents(client, new Promise<void>((resolve) => (identified = resolve)));
+
 		// Online sayaci icin userId attach et (anonymous ise null kalir)
 		try {
 			const user = await getUserFromClient(client);
@@ -75,6 +80,7 @@ export function initSocket(server: any) {
 		} catch (err) {
 			// Auth fail durumunda anonymous olarak devam
 		}
+		identified();
 
 		// Friendly Room events
 		listenForFriendlyRoomEvents(client);
@@ -84,19 +90,6 @@ export function initSocket(server: any) {
 
 		// Kamera Timer phone pairing (signaling only)
 		listenForCameraLinkEvents(client);
-
-		// WCA Live round subscription
-		client.on('wca-live:subscribe', ({competitionId, liveRoundId}: {competitionId: string; liveRoundId: string}) => {
-			if (!client.data.userId || !competitionId || !liveRoundId) return;
-			client.join(`wca-live-round:${liveRoundId}`);
-			subscribeRound(client.id, competitionId, liveRoundId);
-		});
-
-		client.on('wca-live:unsubscribe', ({liveRoundId}: {liveRoundId: string}) => {
-			if (!liveRoundId) return;
-			client.leave(`wca-live-round:${liveRoundId}`);
-			unsubscribeRound(client.id, liveRoundId);
-		});
 
 		// Admin dashboard "Su An Online" panel — sadece admin/mod, push-based.
 		// ack callback ile initial state doner, sonraki guncellemeler broadcast ile.
@@ -120,7 +113,6 @@ export function initSocket(server: any) {
 		});
 
 		client.on('disconnect', () => {
-			unsubscribeAllRounds(client.id);
 			const userId = (client as any).userId;
 			if (userId) {
 				broadcastOnlineUsersChanged();

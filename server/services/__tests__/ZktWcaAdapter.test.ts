@@ -499,6 +499,37 @@ describe('Dual Chance', () => {
 		expect(detail.schedule[0].assignments[0].chance).toBe(2);
 	});
 
+	it('marks the right rounds of an event split over two days', () => {
+		// Day 1's first round, day 2's first round, the shared final: r1, r2, r3 in the WCIF,
+		// 1, 1, 2 on the site. Day 2 and the final are Dual Chance rounds here.
+		const groups = (n: number) => Array.from({length: n}, (_, i) => ({groupNumber: i + 1}));
+		const fed = {
+			events: [
+				{
+					eventId: '333',
+					rounds: [
+						{roundId: 'a', roundNumber: 1, dayIndex: 1, groups: groups(2)},
+						{roundId: 'b', roundNumber: 1, dayIndex: 2, dualChance: true, groups: groups(4)},
+						{roundId: 'f', roundNumber: 2, dayIndex: 0, dualChance: true, groups: groups(2)},
+					],
+				},
+			],
+		};
+		const roundMap = ['a', 'b', 'f'].map((roundId, i) => ({activityCode: `333-r${i + 1}`, roundId}));
+		const wcif = {extensions: [{id: 'org.zktimer.zktCompetition.v1', data: {roundMap}}]};
+		const page: any = {
+			events: [{eventId: '333', rounds: [2, 4, 2].map((n, i) => ({roundNumber: i + 1, groups: groups(n)}))}],
+			competitors: [{assignments: ['333-r1-g2', '333-r2-g2', '333-r2-g3', '333-r3-g2'].map((activityCode) => ({activityCode}))}],
+		};
+		applyZktDualChance(page, fed, wcif);
+		expect(page.events[0].rounds.map((r: any) => [r.dualChance, r.groups.map((g: any) => g.chance)])).toEqual([
+			[undefined, [undefined, undefined]],
+			[true, [1, 1, 2, 2]],
+			[true, [1, 2]],
+		]);
+		expect(page.competitors[0].assignments.map((a: any) => a.chance)).toEqual([undefined, 1, 2, 2]);
+	});
+
 	it('leaves the detail as it was when the federation detail is unavailable', () => {
 		const detail: any = {events: [{eventId: '333', rounds: [{roundNumber: 1, groups: [{groupNumber: 1}]}]}]};
 		applyZktDualChance(detail, null);
@@ -566,5 +597,26 @@ describe('zktRoundToWcaLiveResults: judges\' unchecked times (online skor giriş
 				official: false,
 			},
 		]);
+	});
+});
+
+describe('zktDetailToLiveOverview: podiums of a two-day event', () => {
+	const final = (roundId: string, dayIndex: number, dayLabel: string | null, roundNumber = 1) => ({
+		roundId, roundNumber, status: 'FINISHED', format: 'AO5', dayIndex, dayLabel, isFinal: true, groups: [],
+	});
+	const podium = (eventId: string, dayLabel: string | null) => ({eventId, eventName: eventId, dayLabel, format: 'AO5', entries: []});
+	const of = (events: any[], podiums: any[]) =>
+		zktDetailToLiveOverview({...detail, events, podiums}, 'zkt-test').podiums.map((p: any) => [p.eventId, p.dayLabel, p.dayIndex, p.roundNumber]);
+
+	it("says whose day a podium is, and which round it came from", () => {
+		const events = [{eventId: '222', rounds: [{...final('x', 1, 'Cmt'), isFinal: false}, final('a', 1, 'Cmt', 2), final('b', 2, 'Paz')]}];
+		expect(of(events, [podium('222', 'Cmt'), podium('222', 'Paz')])).toEqual([
+			['222', 'Cmt', 1, 2],
+			['222', 'Paz', 2, 1],
+		]);
+	});
+
+	it('adds nothing to an event with one final', () => {
+		expect(of([{eventId: '333', rounds: [final('f', 0, null, 2)]}], [podium('333', null)])).toEqual([['333', undefined, undefined, undefined]]);
 	});
 });

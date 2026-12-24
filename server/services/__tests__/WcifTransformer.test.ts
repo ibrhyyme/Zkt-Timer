@@ -104,3 +104,51 @@ describe('buildCompetitionDetail: one round under several activities', () => {
 		expect(g1.endTime).toBe('2026-10-10T11:50:00Z');
 	});
 });
+
+// A two-day ZKT competition runs the event once per day and meets in one final. WCIF numbers
+// the rounds end to end (r1, r2, r3); the site says which number each day's round really has.
+describe('buildCompetitionDetail: an event split over two days', () => {
+	const dayRound = (code: string, dayIndex: number, roundNumber: number) => ({
+		id: code,
+		format: 'a',
+		results: [],
+		extensions: [{id: 'org.zktimer.zktRound.v1', data: {dayIndex, dayLabel: `Gün ${dayIndex}`, roundNumber}}],
+	});
+	const act = (id: number, n: number) => ({
+		id,
+		name: '3x3',
+		activityCode: `333-r${n}`,
+		startTime: `2026-12-2${n}T09:00:00Z`,
+		endTime: `2026-12-2${n}T10:00:00Z`,
+		childActivities: [{...group(id + 1, 1, `2026-12-2${n}T09:00:00Z`, `2026-12-2${n}T10:00:00Z`), activityCode: `333-r${n}-g1`}],
+	});
+	const split: any = {
+		...wcif,
+		persons: [person(1, 11), person(2, 21), person(3, 31)],
+		events: [{id: '333', rounds: [dayRound('333-r1', 1, 1), dayRound('333-r2', 2, 1), {id: '333-r3', format: 'a', results: []}]}],
+		schedule: {
+			...wcif.schedule,
+			venues: [{...wcif.schedule.venues[0], rooms: [{...wcif.schedule.venues[0].rooms[0], activities: [act(10, 1), act(20, 2), act(30, 3)]}]}],
+		},
+	};
+
+	it("writes the round's number on its day, and keeps the code of the address", () => {
+		const detail = buildCompetitionDetail(split, '')!;
+		expect(detail.competitors.map((c) => c.assignments.map((a) => [a.activityCode, a.roundNumber])[0])).toEqual([
+			['333-r1-g1', 1],
+			['333-r2-g1', 1],
+			['333-r3-g1', 2],
+		]);
+		expect(detail.events[0].rounds.map((r) => [r.roundNumber, r.dayRoundNumber, r.dayLabel])).toEqual([
+			[1, 1, 'Gün 1'],
+			[2, 1, 'Gün 2'],
+			[3, 2, null],
+		]);
+	});
+
+	it('changes nothing on any other competition', () => {
+		const detail = buildCompetitionDetail(wcif, '')!;
+		expect(detail.competitors[0].assignments[0].roundNumber).toBe(1);
+		expect(detail.events[0].rounds.map((r) => [r.roundNumber, r.dayRoundNumber, r.dayLabel])).toEqual([[1, null, null]]);
+	});
+});

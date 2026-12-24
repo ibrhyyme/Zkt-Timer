@@ -4,6 +4,7 @@ import { LINKED_SERVICES } from '../../../../shared/integration';
 import { resourceUri } from '../../../util/storage';
 import { ZKT_BADGE_ON_DARK } from '../../../util/hooks/useZktBadge';
 import { createAndStoreOAuthState } from '../../../util/oauth_state';
+import { storeLoginRedirect } from '../../../util/auth/login';
 import { oauthRedirectUri, openOAuthAuthorize } from '../../../util/oauth-native';
 import block from '../../../styles/bem';
 
@@ -13,6 +14,8 @@ interface Props {
 	onTrigger?: () => void;
 	/** Signup tab says "sign up", not "log in" — same button, different promise. */
 	mode?: 'login' | 'signup';
+	/** Where a signed-in member lands. Default: the page's own `?redirect=`. */
+	redirectTo?: string;
 }
 
 /**
@@ -22,7 +25,7 @@ interface Props {
  * Turkish competitor now (it is what their competition results are keyed on),
  * and WCA is the older door.
  */
-export default function ZktSection({ onTrigger, mode = 'login' }: Props) {
+export default function ZktSection({ onTrigger, mode = 'login', redirectTo }: Props) {
 	const { t } = useTranslation();
 	const [loading, setLoading] = useState(false);
 
@@ -31,6 +34,7 @@ export default function ZktSection({ onTrigger, mode = 'login' }: Props) {
 		if (onTrigger) onTrigger();
 		setLoading(true);
 
+		storeLoginRedirect(redirectTo);
 		const oauthState = createAndStoreOAuthState();
 		const service = LINKED_SERVICES.zkt;
 		const params = new URLSearchParams({

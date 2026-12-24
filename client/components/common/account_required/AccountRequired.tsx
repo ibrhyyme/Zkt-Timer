@@ -9,8 +9,10 @@
 
 import React from 'react';
 import {useTranslation} from 'react-i18next';
+import {useLocation} from 'react-router-dom';
 import {UserCirclePlus} from 'phosphor-react';
 import ProBlurOverlay from '../pro_blur_overlay/ProBlurOverlay';
+import {withRedirect} from '../../../util/auth/login';
 
 interface Props {
 	/** i18n key for the sentence explaining what this particular page offers. */
@@ -20,6 +22,7 @@ interface Props {
 
 export default function AccountRequired({descriptionKey, minHeight}: Props) {
 	const {t} = useTranslation();
+	const location = useLocation();
 
 	return (
 		<ProBlurOverlay
@@ -27,7 +30,7 @@ export default function AccountRequired({descriptionKey, minHeight}: Props) {
 			title={t('account_required.title')}
 			description={t(descriptionKey)}
 			ctaLabel={t('account_required.cta')}
-			ctaTo="/signup"
+			ctaTo={withRedirect('/signup', location.pathname + location.search)}
 			minHeight={minHeight || 420}
 		/>
 	);

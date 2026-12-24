@@ -8,9 +8,11 @@
 
 import {getPrisma} from '../database';
 import {logger} from './logger';
-import {createRedisKey, getValueFromRedis, RedisNamespace, setKeyInRedis} from './redis';
+import {createRedisKey, fetchDataFromCache, getValueFromRedis, RedisNamespace, setKeyInRedis} from './redis';
+import {WcaApiService} from './WcaApiService';
+import {ZktFederationService} from './ZktFederationService';
 import {findPersonInWcif, WcifData, WcifIdentity, WcifPerson} from './WcifTransformer';
-import {isZktCompetitionId} from './ZktWcaAdapter';
+import {isZktCompetitionId, zktSlugOf} from './ZktWcaAdapter';
 import {
 	acceptedPersons,
 	buildPersonTimeline,
@@ -108,6 +110,46 @@ export async function rememberWcaCompetitions(
 		}
 	}
 	return count;
+}
+
+// Long enough that a cron and its retry share one read.
+const BACKGROUND_WCIF_TTL = 60 * 60;
+
+/**
+ * A competition's WCIF for background work, WCA or ZKT, null when it cannot be
+ * read (which is not remembered). Its own key, not the page's: an
+ * hour is fine for a reminder and too old for the page's groups and times.
+ */
+export async function readWcifForBackground(competitionId: string): Promise<any | null> {
+	try {
+		return await fetchDataFromCache(
+			createRedisKey(RedisNamespace.WCA_WCIF, `countdown:${competitionId}`),
+			async () => {
+				const wcif = isZktCompetitionId(competitionId)
+					? await ZktFederationService.fetchWcif(zktSlugOf(competitionId))
+					: await WcaApiService.fetchCompetitionWcif(competitionId);
+				if (!wcif) throw new Error('empty WCIF');
+				return wcif;
+			},
+			BACKGROUND_WCIF_TTL
+		);
+	} catch (err: any) {
+		logger.warn('[Lifecycle] WCIF read failed', {competitionId, err: err?.message});
+		return null;
+	}
+}
+
+/** The watches of these competitions, started for the ones that have none yet. */
+export async function ensureWatches(competitionIds: string[]): Promise<Map<string, WatchRow>> {
+	const existing = await getPrisma().competitionLifecycleWatch.findMany({where: {competition_id: {in: competitionIds}}});
+	const watches = new Map<string, WatchRow>(existing.map((w) => [w.competition_id, w]));
+	for (const id of competitionIds) {
+		if (watches.has(id)) continue;
+		const wcif = await readWcifForBackground(id);
+		const watch = wcif && (await upsertWatchFromWcif(id, wcif));
+		if (watch) watches.set(id, watch);
+	}
+	return watches;
 }
 
 type WatchRow = NonNullable<Awaited<ReturnType<typeof upsertWatch>>>;

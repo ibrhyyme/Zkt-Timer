@@ -113,7 +113,8 @@ async function fetchJson<T>(path: string, base: string = BASE_URL): Promise<T | 
 		} else {
 			reason = String(error);
 		}
-		logger.warn('[ZktFederation] fetch failed', {path, reason, retryAfterS});
+		// Refusals are counted into one line a minute (createRefusalReport).
+		if (status !== 429) logger.warn('[ZktFederation] fetch failed', {path, reason});
 		throw new FederationHttpError(`ZKT federation request failed (${reason}): ${path}`, status, retryAfterS, code);
 	}
 }

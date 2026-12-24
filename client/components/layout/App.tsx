@@ -47,6 +47,7 @@ import {notifyRouteChange} from '../../util/activity-heartbeat';
 import {trackVisitorPage} from '../../util/visitor-ping';
 import {saveCachedMe, getCachedMe, clearCachedMe} from '../../util/auth/cached-me';
 import {clearSessionToken} from '../../util/auth/session-token';
+import {loginLinkFromHere} from '../../util/auth/login';
 import {isNetworkError} from '../../util/network-error';
 import {isLocalShell} from '../../util/api-base';
 import {initNativeShellBoot} from '../../util/native-shell-boot';
@@ -102,7 +103,7 @@ async function verifyCachedIdentity(dispatch: any): Promise<void> {
 	localStorage.removeItem('zkt_has_auth');
 	clearCachedMe();
 	await clearSessionToken();
-	window.location.href = '/login?redirect=' + encodeURIComponent(window.location.pathname);
+	window.location.href = loginLinkFromHere();
 }
 
 const IDENTITY_RECHECK_MS = 3000;
@@ -361,7 +362,7 @@ export default function App(props: Props = {}) {
 							await clearSessionToken();
 							// If we had a flag and failed, force login.
 							if (hasAuth) {
-								window.location.href = '/login?redirect=' + encodeURIComponent(window.location.pathname);
+								window.location.href = loginLinkFromHere();
 							} else {
 								initAnonymousAppData(appInitiated);
 							}
@@ -379,7 +380,7 @@ export default function App(props: Props = {}) {
 							await clearSessionToken();
 							// Only redirect to login if we had a flag. If we were just checking standalone, maybe go to welcome?
 							if (hasAuth) {
-								window.location.href = '/login?redirect=' + encodeURIComponent(window.location.pathname);
+								window.location.href = loginLinkFromHere();
 							} else {
 								// getMeFromStore being null means we are NOT logged in.
 								// This runs unconditionally: skipping it on /welcome left
@@ -505,7 +506,7 @@ export default function App(props: Props = {}) {
 			if (!authResolved) {
 				return null;
 			}
-			window.location.href = '/login?redirect=' + encodeURIComponent(window.location.pathname);
+			window.location.href = loginLinkFromHere();
 			return null;
 		}
 	}

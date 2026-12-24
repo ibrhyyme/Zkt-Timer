@@ -115,6 +115,9 @@ export async function loadCached<T>(key: string): Promise<CacheEntry<T> | null> 
 		return local;
 	}
 	const stored = await idbGet<T>(key);
+	// A fresh copy may have been kept while the device was being read.
+	const newer = memory.get(key);
+	if (newer) return newer;
 	if (stored) remember(key, stored);
 	return stored;
 }

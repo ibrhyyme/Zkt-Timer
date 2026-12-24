@@ -1,7 +1,7 @@
 import {Resolver, Query, Arg, Ctx, Authorized} from 'type-graphql';
 import {WcaCompetition, WcaCompetitionFilterInput} from '../schemas/WcaCompetition.schema';
 import {WcaApiService} from '../services/WcaApiService';
-import {createRedisKey, RedisNamespace, getValueFromRedis, setKeyInRedis} from '../services/redis';
+import {readUpcomingCompetitions} from '../services/wca_page_cache';
 import {GraphQLContext} from '../@types/interfaces/server.interface';
 import {getAuthToken} from '../integrations/oauth';
 import {checkRateLimit} from '../services/rate_limit';
@@ -10,8 +10,6 @@ import GraphQLError from '../util/graphql_error';
 import {ErrorCode} from '../constants/errors';
 import {rememberWcaCompetitions} from '../services/CompetitionLifecycleDiscovery';
 import {logger} from '../services/logger';
-
-const CACHE_TTL_SECONDS = 2 * 60 * 60; // 2 hours
 
 /**
  * Drop competitions whose last day is behind us.
@@ -25,11 +23,13 @@ const CACHE_TTL_SECONDS = 2 * 60 * 60; // 2 hours
  * someone is deliberately asking for them.
  *
  * A competition stays in the list all through its final day: results are being
- * entered that evening and that is exactly when people open it.
+ * entered that evening and that is exactly when people open it. That day is the
+ * venue's: in the Americas the last evening is already tomorrow in UTC. Its
+ * longitude gives the hour closely enough (15 degrees each).
  */
-function dropFinished<T extends {end_date?: string}>(comps: T[]): T[] {
-	const today = new Date().toISOString().split('T')[0];
-	return comps.filter((c) => !c.end_date || c.end_date >= today);
+function dropFinished<T extends {end_date?: string; longitude_degrees?: number}>(comps: T[]): T[] {
+	const dayAt = (longitude = 0) => new Date(Date.now() + (longitude / 15) * 60 * 60 * 1000).toISOString().slice(0, 10);
+	return comps.filter((c) => !c.end_date || c.end_date >= dayAt(c.longitude_degrees ?? 0));
 }
 
 @Resolver()
@@ -38,48 +38,11 @@ export class WcaCompetitionResolver {
 	async wcaCompetitions(
 		@Arg('filter', () => WcaCompetitionFilterInput, {nullable: true}) filter?: WcaCompetitionFilterInput
 	): Promise<WcaCompetition[]> {
-		const country = filter?.country_iso2 || '';
-		const cacheKey = createRedisKey(RedisNamespace.WCA_COMPETITIONS, country || 'all3');
-
-		// Cache hit?
-		const cached = await getValueFromRedis(cacheKey);
-		if (cached) {
-			const parsed = JSON.parse(cached);
-			if (Array.isArray(parsed) && parsed.length > 0) {
-				// Filtered on read, not on write: the cache lives for two hours and
-				// spans midnight, so a competition that ended yesterday would keep
-				// coming back out of a still-valid entry.
-				return dropFinished(parsed);
-			}
-			// Empty array cached (old deploy bug) — ignore, fetch fresh
-		}
-
-		const raw = await WcaApiService.fetchUpcomingCompetitions(country || undefined);
-		const mapped = raw.map((c) => ({
-			id: c.id,
-			name: c.name,
-			city: c.city,
-			country_iso2: c.country_iso2,
-			venue: c.venue || '',
-			start_date: c.start_date,
-			end_date: c.end_date,
-			date_range: c.date_range,
-			event_ids: c.event_ids || [],
-			latitude_degrees: c.latitude_degrees,
-			longitude_degrees: c.longitude_degrees,
-			url: c.url,
-			competitor_limit: c.competitor_limit || null,
-		}));
-
-		// Only real data is cached. If WCA API fails and an empty array is written
-		// to cache, everyone will see "not found" for 2 hours.
-		if (mapped.length > 0) {
-			await setKeyInRedis(cacheKey, JSON.stringify(mapped), CACHE_TTL_SECONDS);
-		} else {
-			console.warn('[wcaCompetitions] WCA API returned empty list — cache skipped');
-		}
-
-		return dropFinished(mapped);
+		const country = filter?.country_iso2 || undefined;
+		// Public query: the code ends up in a cache key and a request to WCA.
+		if (country && !/^[A-Za-z]{2}$/.test(country)) return [];
+		// Filtered on read, not on write: a stored list spans midnight.
+		return dropFinished(await readUpcomingCompetitions(country?.toUpperCase()));
 	}
 
 	// The viewer's country from Cloudflare's CF-IPCountry, so the list can lead with

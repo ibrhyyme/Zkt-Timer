@@ -9,7 +9,7 @@ import {clearPendingSignupToken, readPendingSignupToken} from '../../../util/aut
 import {getGqlErrorMessage} from '../../../util/gql-error';
 import SocialLogo from '../social/SocialLogo';
 import {SOCIAL_PROVIDER_NAME, SocialSignupParams, readSocialSignupParams} from '../social/social-flow';
-import {timerPath} from '../../../util/timer_path';
+import {takeLoginRedirect} from '../../../util/auth/login';
 
 // The one screen a first Google or Apple sign-in shows (owner, 2026-12-11): the
 // username prefilled from the provider's name, the single consent box, "Devam".
@@ -85,7 +85,7 @@ export default function SocialSignup() {
 			});
 			clearPendingSignupToken('social');
 			localStorage.setItem('zkt_has_auth', 'true');
-			window.location.href = timerPath();
+			window.location.href = takeLoginRedirect();
 		} catch (err: any) {
 			setLoading(false);
 			flashError(getGqlErrorMessage(err, t, 'social_login.session_expired'));

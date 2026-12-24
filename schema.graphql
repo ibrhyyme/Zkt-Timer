@@ -1384,6 +1384,8 @@ type WcaRound {
   advancementType: String
   advancementLevel: Int
   dualChance: Boolean
+  dayRoundNumber: Int
+  dayLabel: String
   groups: [WcaGroup]
 }
 
@@ -1458,6 +1460,7 @@ type WcaLiveResult {
   personWcaId: String
   personCountryIso2: String
   personLiveId: String
+  personRegistrantId: Int
   singleRecordTag: String
   averageRecordTag: String
   advancing: Boolean
@@ -1573,6 +1576,9 @@ type WcaLivePodium {
   eventId: String
   eventName: String
   sortBy: String
+  dayLabel: String
+  dayIndex: Int
+  roundNumber: Int
   entries: [WcaLivePodiumEntry]
 }
 
@@ -1588,6 +1594,7 @@ type WcaLiveCompetitionOverview {
 type WcaLiveProvisionalEntry {
   personName: String
   personLiveId: String
+  personRegistrantId: Int
   personCountryIso2: String
   groupNumber: Int
   chance: Int

@@ -18,6 +18,7 @@ import JudgeApprovePage from './judge/JudgeApprovePage';
 // Code splitting: WCA Live tab should load only when used
 const WcaLiveTab = React.lazy(() => import('./wca_live/WcaLiveTab'));
 import {b} from './shared';
+import {goBackOr} from './page-history';
 import FeatureGuard from '../../common/page_disabled/FeatureGuard';
 import './MySchedule.scss';
 
@@ -135,9 +136,9 @@ function MyScheduleInner() {
 		if (matchPersonalBests) {
 			child = <PersonalBests wcaId={matchPersonalBests.params.wcaId} />;
 		} else if (matchCompetitorResults) {
-			child = <CompetitorLiveResults registrantId={parseInt(matchCompetitorResults.params.registrantId, 10)} />;
+			child = <CompetitorLiveResults key={matchCompetitorResults.params.registrantId} registrantId={parseInt(matchCompetitorResults.params.registrantId, 10)} />;
 		} else if (matchPerson) {
-			child = <CompetitorDetail registrantId={parseInt(matchPerson.params.registrantId, 10)} />;
+			child = <CompetitorDetail key={matchPerson.params.registrantId} registrantId={parseInt(matchPerson.params.registrantId, 10)} />;
 		} else if (matchActivity) {
 			child = <ActivityDetail activityCode={matchActivity.params.activityCode} />;
 		} else if (matchWcaLiveRound || matchWcaLiveEvent || matchWcaLive) {
@@ -154,7 +155,7 @@ function MyScheduleInner() {
 							{t('my_schedule.back_to_competition')}
 						</button>
 					) : (
-						<button className={b('back')} onClick={() => history.goBack()}>
+						<button className={b('back')} onClick={() => goBackOr(history, `/competitions/${competitionId}/wca-live`)}>
 							<CaretLeft size={18} weight="bold" />
 							{t('my_schedule.back')}
 						</button>
@@ -181,7 +182,7 @@ function MyScheduleInner() {
 		return (
 			<div className={b()}>
 				<div className={b('content', {wide: !!matchCompetitorResults})}>
-					<CompetitionLoader competitionId={competitionId}>
+					<CompetitionLoader key={competitionId} competitionId={competitionId}>
 						{child}
 					</CompetitionLoader>
 				</div>

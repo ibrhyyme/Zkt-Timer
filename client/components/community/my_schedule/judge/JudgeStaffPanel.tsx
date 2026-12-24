@@ -6,7 +6,7 @@ import block from '../../../../styles/bem';
 import AccountRequired from '../../../common/account_required/AccountRequired';
 import {anchorOf, useActionMenu} from '../../../common/action_menu/ActionMenu';
 import {useMe} from '../../../../util/hooks/useMe';
-import {endJudging, fetchJudgeBoard, JudgeCallError, judgeErrorKey, toJudgeError} from '../../../../util/judge-api';
+import {endJudging, fetchJudgeBoard, JudgeCallError, judgeErrorKey, toJudgeError, untilAnswered} from '../../../../util/judge-api';
 import {judgePath} from '../../../../util/judge-session';
 import {b as scheduleBlock} from '../shared';
 import JudgeRoundChooser from './JudgeRoundChooser';
@@ -85,9 +85,10 @@ export default function JudgeStaffPanel({competitionId}: Props) {
 
 	useEffect(() => {
 		if (!me) return;
-		fetchJudgeBoard(competitionId)
-			.then((res) => {
-				if (!alive.current) return;
+		return untilAnswered(
+			() => fetchJudgeBoard(competitionId),
+			(res) => {
+				setError(null);
 				setAllowed(res.canApprove);
 				const list = res.rounds || [];
 				setRounds(list);
@@ -96,8 +97,9 @@ export default function JudgeStaffPanel({competitionId}: Props) {
 				setRoundId(
 					(current) => current || (remembered || running[0] || list.find((r) => r.status !== 'FINISHED') || null)?.id || null
 				);
-			})
-			.catch((e) => alive.current && setError(toJudgeError(e)));
+			},
+			setError
+		);
 	}, [competitionId, me?.id]);
 
 	const load = useCallback(async () => {
@@ -106,6 +108,8 @@ export default function JudgeStaffPanel({competitionId}: Props) {
 			const res = await fetchJudgeBoard(competitionId, roundId);
 			if (!alive.current) return;
 			setBoard(res);
+			// The right can be taken away while the panel is open.
+			setAllowed(res.canApprove);
 			setError(null);
 		} catch (e) {
 			if (alive.current) setError(toJudgeError(e));
@@ -276,7 +280,7 @@ export default function JudgeStaffPanel({competitionId}: Props) {
 			<h2 className={b('title')}>{t('zkt_comp.judge_staff_title')}</h2>
 			{body}
 			{menu.element}
-			{scanning && (
+			{scanning && allowed !== false && (
 				<JudgeScanner
 					onClose={() => {
 						setScanning(false);

@@ -4,9 +4,10 @@ import {useHistory} from 'react-router-dom';
 import {CaretLeft, ArrowLeft, ArrowRight, Info, MapPin} from 'phosphor-react';
 import {useCompetitionData} from './CompetitionLoader';
 import {
-	b, I18N_LOCALE_MAP, formatTime, formatWcaTime, getRoleLabel,
-	parseActivityCodeLabel, parseActivityCodeParts, formatRoundFormat, ChanceTag,
+	b, I18N_LOCALE_MAP, formatTimeRange, formatWcaTime, formatResult, formatSeed, getRoleLabel,
+	parseActivityCodeLabel, parseActivityCodeParts, formatRoundFormat, isMeanOf3, advancementLabel, ChanceTag,
 } from './shared';
+import {goBackOr, replacePage} from './page-history';
 
 const ROLE_HEADER_COLORS: Record<string, string> = {
 	competitor: 'rgba(34, 197, 94, 0.2)',
@@ -36,7 +37,7 @@ export default function ActivityDetail({activityCode}: ActivityDetailProps) {
 	const {detail} = useCompetitionData();
 	const locale = I18N_LOCALE_MAP[i18n.language] || i18n.language;
 
-	const parsed = parseActivityCodeParts(activityCode);
+	const parsed = useMemo(() => parseActivityCodeParts(activityCode), [activityCode]);
 
 	const roundMeta = useMemo(() => {
 		if (!parsed || !detail?.events) return null;
@@ -49,13 +50,13 @@ export default function ActivityDetail({activityCode}: ActivityDetailProps) {
 		if (!parsed || !detail?.events) return {prevCode: null, nextCode: null, navLabel: 'group' as const};
 
 		if (parsed.groupNumber && roundMeta) {
-			// Grup seviyesi: prev/next grup
-			const maxGroup = roundMeta.groups.length;
+			// Neighbours come from the list, not from number ± 1: a deleted group
+			// leaves a gap in the numbers.
+			const numbers: number[] = roundMeta.groups.map((g: any) => g.groupNumber);
+			const codeOf = (n: number | undefined) => (n ? `${parsed.eventId}-r${parsed.roundNumber}-g${n}` : null);
 			return {
-				prevCode: parsed.groupNumber > 1
-					? `${parsed.eventId}-r${parsed.roundNumber}-g${parsed.groupNumber - 1}` : null,
-				nextCode: parsed.groupNumber < maxGroup
-					? `${parsed.eventId}-r${parsed.roundNumber}-g${parsed.groupNumber + 1}` : null,
+				prevCode: codeOf(numbers.filter((n) => n < parsed.groupNumber).pop()),
+				nextCode: codeOf(numbers.find((n) => n > parsed.groupNumber)),
 				navLabel: 'group' as const,
 			};
 		}
@@ -136,15 +137,28 @@ export default function ActivityDetail({activityCode}: ActivityDetailProps) {
 		return sorted;
 	}, [peopleInActivity, seedMap]);
 
-	const timeInfo = peopleInActivity[0]?.assignment;
+	const group = parsed?.groupNumber
+		? roundMeta?.groups?.find((g: any) => g.groupNumber === parsed.groupNumber)
+		: null;
+	// A whole round (no group in the code) runs from its first group to its last;
+	// one person's own group used to stand in for it.
+	const timeInfo = useMemo(() => {
+		const own = peopleInActivity.map((p: any) => p.assignment);
+		const slots = own.length > 0 ? own : group ? [group] : [];
+		if (slots.length === 0) return null;
+		const starts = slots.map((s: any) => s.startTime).filter(Boolean).sort();
+		const ends = slots.map((s: any) => s.endTime).filter(Boolean).sort();
+		const rooms = new Set(slots.map((s: any) => s.roomName).filter(Boolean));
+		return {startTime: starts[0], endTime: ends[ends.length - 1], roomName: rooms.size === 1 ? [...rooms][0] as string : null};
+	}, [peopleInActivity, group]);
 
 	// Stepping to a sibling group or round REPLACES the history entry instead of
 	// pushing one. Otherwise three "Next group" presses left three entries behind,
-	// and "Go back" (history.goBack) walked back through the groups instead of
+	// and "Go back" walked back through the groups instead of
 	// returning to the page the user came from. The device back button follows
 	// the same history, so it is fixed by the same change.
 	function goToSibling(code: string) {
-		history.replace(`/competitions/${detail.competitionId}/activities/${code}`);
+		replacePage(history, `/competitions/${detail.competitionId}/activities/${code}`);
 	}
 
 	// Klavye kisayollari: Sol/Sag ok tuslari
@@ -156,26 +170,13 @@ export default function ActivityDetail({activityCode}: ActivityDetailProps) {
 		document.addEventListener('keydown', handleKeydown);
 		return () => document.removeEventListener('keydown', handleKeydown);
 	}, [prevCode, nextCode, detail?.competitionId]);
-	const activityLabel = parseActivityCodeLabel(activityCode);
+	const activityLabel = parseActivityCodeLabel(activityCode, roundMeta?.dayRoundNumber);
 	// ZKT Dual Chance: which chance this group runs.
-	const groupChance = parsed?.groupNumber
-		? roundMeta?.groups?.find((g: any) => g.groupNumber === parsed.groupNumber)?.chance ?? null
+	const groupChance = group?.chance ?? null;
+	const eventId = parsed?.eventId || '';
+	const advancement = roundMeta
+		? advancementLabel(t, roundMeta.advancementType, roundMeta.advancementLevel, eventId, isMeanOf3(roundMeta.format))
 		: null;
-
-	if (peopleInActivity.length === 0) {
-		return (
-			<div className={b('activity-detail')}>
-				<h2 className={b('activity-title')}>
-					{activityLabel}
-					<ChanceTag chance={groupChance} t={t} />
-				</h2>
-				<div className={b('info-banner')}>
-					<Info size={18} />
-					<span>{t('my_schedule.no_people_in_activity')}</span>
-				</div>
-			</div>
-		);
-	}
 
 	function goToPerson(registrantId: number) {
 		history.push(`/competitions/${detail.competitionId}/persons/${registrantId}`);
@@ -183,7 +184,7 @@ export default function ActivityDetail({activityCode}: ActivityDetailProps) {
 
 	return (
 		<div className={b('activity-detail')}>
-			<button className={b('back-sm')} onClick={() => history.goBack()}>
+			<button className={b('back-sm')} onClick={() => goBackOr(history, `/competitions/${detail.competitionId}`)}>
 				<CaretLeft size={16} weight="bold" />
 				{t('my_schedule.back_to_competitors')}
 			</button>
@@ -219,8 +220,7 @@ export default function ActivityDetail({activityCode}: ActivityDetailProps) {
 				<div className={b('activity-meta')}>
 					{timeInfo.startTime && (
 						<span className={b('activity-time')}>
-							{formatTime(timeInfo.startTime, locale)}
-							{timeInfo.endTime && ` - ${formatTime(timeInfo.endTime, locale)}`}
+							{formatTimeRange(timeInfo.startTime, timeInfo.endTime, locale)}
 						</span>
 					)}
 					{timeInfo.roomName && (
@@ -247,20 +247,21 @@ export default function ActivityDetail({activityCode}: ActivityDetailProps) {
 					)}
 					{roundMeta.cutoff && (
 						<span className={b('round-info-item')}>
-							{t('my_schedule.cutoff')}: {formatWcaTime(roundMeta.cutoff)}
+							{t('my_schedule.cutoff')}: {formatResult(roundMeta.cutoff, eventId)}
 						</span>
 					)}
-					{roundMeta.advancementType && roundMeta.advancementLevel && (
-						<span className={b('round-info-item')}>
-							{roundMeta.advancementType === 'percent'
-								? t('my_schedule.advancement_top_percent', {level: roundMeta.advancementLevel})
-								: t('my_schedule.advancement_top_ranking', {level: roundMeta.advancementLevel})}
-						</span>
-					)}
+					{advancement && <span className={b('round-info-item')}>{advancement}</span>}
 				</div>
 			)}
 
-			<div className={b('competitor-count')}>
+			{peopleInActivity.length === 0 && (
+				<div className={b('info-banner')}>
+					<Info size={18} />
+					<span>{t('my_schedule.no_people_in_activity')}</span>
+				</div>
+			)}
+
+			{peopleInActivity.length > 0 && <div className={b('competitor-count')}>
 				<span>{t('my_schedule.activity_people_count', {count: peopleInActivity.length})}</span>
 				{byRole.size > 1 && (
 					<span className={b('role-breakdown')}>
@@ -271,7 +272,7 @@ export default function ActivityDetail({activityCode}: ActivityDetailProps) {
 						)).reduce((prev: any, curr: any, i: number) => i === 0 ? [curr] : [...prev, <span key={`sep-${i}`} className={b('role-sep')}>&middot;</span>, curr], [])}
 					</span>
 				)}
-			</div>
+			</div>}
 
 			{/* Role sections */}
 			{Array.from(byRole.entries()).map(([role, people]) => {
@@ -312,7 +313,7 @@ export default function ActivityDetail({activityCode}: ActivityDetailProps) {
 											>
 												<td>{p.name}</td>
 												<td className={b('seed-result')}>
-													{seedMap.get(p.registrantId) ? formatWcaTime(seedMap.get(p.registrantId)) : '-'}
+													{seedMap.get(p.registrantId) ? formatSeed(seedMap.get(p.registrantId), eventId) : '-'}
 												</td>
 												{anyHasStation && <td className={b('events-cell-center')}>{p.assignment.stationNumber || '-'}</td>}
 											</tr>

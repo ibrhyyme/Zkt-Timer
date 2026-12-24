@@ -189,11 +189,13 @@ export async function getKeyTTLFromRedis({key}: generatedRedisKey): Promise<numb
 
 export async function setKeyInRedis({key}: generatedRedisKey, value: string, expireSeconds?: number): Promise<string> {
 	const client = getRedisPubClient();
-	const res = await client.set(key, value);
-	if (expireSeconds) {
-		await client.expire(key, expireSeconds);
-	}
-	return res;
+	// In one command: a restart between the two would leave a key that never expires.
+	return expireSeconds ? client.set(key, value, 'EX', expireSeconds) : client.set(key, value);
+}
+
+/** Stores the value only if the key is empty. False: someone else stored one first. */
+export async function setKeyIfAbsent({key}: generatedRedisKey, value: string, expireSeconds: number): Promise<boolean> {
+	return (await getRedisPubClient().set(key, value, 'EX', expireSeconds, 'NX')) === 'OK';
 }
 
 export async function deleteKeyInRedis({key}: generatedRedisKey): Promise<number> {

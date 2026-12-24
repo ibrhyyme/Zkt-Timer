@@ -3,12 +3,14 @@ import {
 	DEFAULT_BUDGET,
 	TRUSTED_BUDGET,
 	createBackoff,
+	createRefusalReport,
 	createRequestBudget,
 	createResilientCache,
 	EnvelopeStore,
 	FederationUnavailableError,
 	parseEnvelope,
 } from '../zkt_federation_cache';
+import {logger} from '../logger';
 
 jest.mock('../logger', () => ({logger: {warn: jest.fn(), debug: jest.fn(), error: jest.fn(), info: jest.fn()}}));
 
@@ -77,11 +79,20 @@ describe('budgetCapsFor', () => {
 });
 
 describe('createBackoff', () => {
+	it('a request that left before the 429 does not lift its pause by succeeding', () => {
+		const backoff = createBackoff(() => 0);
+		backoff.onFailure({status: 429, retryAfterS: 40}, 0);
+		backoff.onSuccess();
+		expect(backoff.remainingMs(0)).toBe(40000);
+		expect(backoff.remainingMs(40000)).toBe(0);
+	});
+
 	it('honours Retry-After on 429 with a floor of 5 seconds', () => {
 		const c = clock();
 		const backoff = createBackoff(c.now);
 		backoff.onFailure({status: 429, retryAfterS: 42});
 		expect(backoff.remainingMs()).toBe(42_000);
+		c.advance(42_000);
 		backoff.onSuccess();
 		backoff.onFailure({status: 429, retryAfterS: 1});
 		expect(backoff.remainingMs()).toBe(5_000);
@@ -272,4 +283,26 @@ describe('createResilientCache', () => {
 		});
 		expect(await cache.read('k', async () => ({n: 1}), {freshMs: 1_000})).toEqual({n: 1});
 	});
+});
+
+it('refusals make one log line a minute, however many there are', async () => {
+	jest.useFakeTimers({doNotFake: ['performance']} as any);
+	const warn = logger.warn as jest.Mock;
+	warn.mockClear();
+	const {now} = clock();
+	const cache = createResilientCache({
+		store: memoryStore(),
+		now,
+		budget: createRequestBudget({high: 1, normal: 1, low: 1}, now),
+		backoff: createBackoff(now),
+		report: createRefusalReport('test'),
+	});
+	const read = (key: string, fetcher: any) => cache.read(key, fetcher, {freshMs: 1}).catch(() => {});
+	await read('a', async () => 1);
+	for (let i = 0; i < 50; i++) await read(`b${i}`, async () => 1);
+	expect(warn).not.toHaveBeenCalled();
+	jest.advanceTimersByTime(60_000);
+	jest.advanceTimersByTime(600_000);
+	expect(warn.mock.calls).toEqual([[expect.any(String), {source: 'test', budget_high: 50}]]);
+	jest.useRealTimers();
 });

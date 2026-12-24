@@ -1,4 +1,4 @@
-import {buildLiveStatusRows, countingChanceEntries, liveBest, averageRange, droppedAttempts} from '../wca_live/live-status-rows';
+import {buildLiveStatusRows, countingChanceEntries, liveBest, averageRange, droppedAttempts, enteredCompetitors} from '../wca_live/live-status-rows';
 
 const att = (...v: number[]) => v.map((result) => ({result}));
 const opts = {numAttempts: 5, sortBy: 'average', eventId: '444'};
@@ -107,6 +107,48 @@ describe('buildLiveStatusRows', () => {
 	});
 });
 
+describe('buildLiveStatusRows identity', () => {
+	it('keeps two people with one name apart by their competitor number', () => {
+		const name = 'Ali Yılmaz';
+		const rows = buildLiveStatusRows(
+			[
+				{personLiveId: '9f2c1ab04d7e6633', personRegistrantId: 4, personName: name, attempts: att(1000)},
+				// The card came without the number (an open page's older push): the desk row knows it.
+				{personLiveId: '11aa22bb33cc44dd', personName: 'Veli', attempts: att(1100)},
+				{personLiveId: '55ee66ff77aa88bb', personRegistrantId: null, personName: 'Can', attempts: att(1200)},
+			],
+			[
+				{personLiveId: 'c0ffee0011223344', personRegistrantId: 7, personName: name, attempts: att(900)},
+				{personLiveId: '11aa22bb33cc44dd', personRegistrantId: 9, personName: 'Veli', attempts: att(1100)},
+			],
+			opts
+		);
+		expect(rows.map((r) => [r.personName, r.personRegistrantId])).toEqual([
+			[name, 7],
+			[name, 4],
+			['Veli', 9],
+			['Can', null],
+		]);
+	});
+});
+
+describe('buildLiveStatusRows after a format change', () => {
+	it('ranks and shows only the attempts the format counts', () => {
+		const rows = buildLiveStatusRows(
+			[
+				{personLiveId: 'a', personName: 'Long', attempts: att(1300, 1300, 1300, 500, 600)},
+				{personLiveId: 'b', personName: 'B', attempts: att(1000, 1100, 1200)},
+			],
+			[],
+			{numAttempts: 3, sortBy: 'best', eventId: '333bf'}
+		);
+		expect(rows.map((r) => [r.personName, r.best, r.attempts.length])).toEqual([
+			['B', 1000, 3],
+			['Long', 1300, 3],
+		]);
+	});
+});
+
 describe('buildLiveStatusRows advancement colours', () => {
 	const colour = (r: {advancing: boolean; advancingQuestionable: boolean}) =>
 		r.advancing ? (r.advancingQuestionable ? 'orange' : 'green') : '-';
@@ -210,6 +252,20 @@ describe('buildLiveStatusRows advancement colours', () => {
 			{numAttempts: 3, sortBy: 'best', eventId: '333bf', advancement: {type: 'PERCENT', level: 50}, fieldSize: 4}
 		);
 		expect(rows.map(colour)).toEqual(['green', 'green', '-', '-']);
+	});
+
+	it('judges an FMC average by moves times 100', () => {
+		const rows = buildLiveStatusRows(
+			[
+				{personLiveId: 'a', personName: 'A', attempts: att(25, 25, 25)},
+				{personLiveId: 'b', personName: 'B', attempts: att(30, 30, 30)},
+				{personLiveId: 'c', personName: 'C', attempts: att(31, 31, 31)},
+				{personLiveId: 'd', personName: 'D', attempts: att(32, 32, 32)},
+			],
+			[],
+			{numAttempts: 3, sortBy: 'average', eventId: '333fm', advancement: {type: 'ATTEMPT_RESULT', level: 2900}, fieldSize: 4}
+		);
+		expect(rows.map(colour)).toEqual(['green', '-', '-', '-']);
 	});
 });
 
@@ -323,5 +379,33 @@ describe('droppedAttempts', () => {
 		expect(droppedAttempts([307, 800, 415], 3, true).size).toBe(0);
 		expect(droppedAttempts([307, 800, 415], 3, false).size).toBe(0);
 		expect(droppedAttempts([307, 800, 415, 465, 378], 5, false).size).toBe(0);
+	});
+});
+
+describe('enteredCompetitors', () => {
+	it('does not count the ones who only qualified for the round', () => {
+		expect(enteredCompetitors([{attempts: att(0, 0, 0, 0, 0)}, {attempts: []}, {}])).toBe(0);
+	});
+
+	it('counts a time, a DNF, a DNS and a no-show', () => {
+		expect(
+			enteredCompetitors([
+				{attempts: att(1234, 0, 0, 0, 0)},
+				{attempts: att(-1, 0, 0, 0, 0)},
+				{attempts: att(-2, 0, 0, 0, 0)},
+				{attempts: att(-2, -2, -2, -2, -2)},
+				{attempts: att(0, 0, 0, 0, 0)},
+			])
+		).toBe(4);
+	});
+
+	it('counts only the round on screen of a WCA dual pair', () => {
+		const rows = [
+			{attempts: att(900), chances: [{chance: 1, attempts: att(900)}, {chance: 2, attempts: att(0)}]},
+			{attempts: att(800), chances: [{chance: 1, attempts: att(950)}, {chance: 2, attempts: att(800)}]},
+		];
+		expect(enteredCompetitors(rows, 1)).toBe(2);
+		expect(enteredCompetitors(rows, 2)).toBe(1);
+		expect(enteredCompetitors(rows)).toBe(2);
 	});
 });

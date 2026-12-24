@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useHistory} from 'react-router-dom';
 import {CalendarBlank} from 'phosphor-react';
-import {b, I18N_LOCALE_MAP, formatTime, formatDayHeader, parseActivityCodeParts, EventIcon} from '../shared';
+import {b, I18N_LOCALE_MAP, formatTimeRange, formatDayHeader, parseActivityCodeParts, EventIcon, localDayKey, liveRoundPath, scheduleRoundTitle} from '../shared';
 
 interface Props {
 	schedule: any[];
@@ -26,7 +26,7 @@ export default function WcaLiveSchedule({schedule, competitionId}: Props) {
 					// Show only competition rounds (filter out check-in, tutorial, lunch, etc.)
 					const parsed = parseActivityCodeParts(activity.activityCode);
 					if (!parsed) continue;
-					const date = activity.startTime.substring(0, 10);
+					const date = localDayKey(activity.startTime);
 					if (!dayMap.has(date)) dayMap.set(date, []);
 					dayMap.get(date)!.push({
 						...activity,
@@ -46,10 +46,10 @@ export default function WcaLiveSchedule({schedule, competitionId}: Props) {
 			}));
 	}, [schedule]);
 
-	function handleActivityClick(activityCode: string) {
-		const parsed = parseActivityCodeParts(activityCode);
+	function handleActivityClick(activity: any) {
+		const parsed = parseActivityCodeParts(activity.activityCode);
 		if (parsed) {
-			history.push(`/competitions/${competitionId}/wca-live/${parsed.eventId}/${parsed.roundNumber}`);
+			history.push(liveRoundPath(competitionId, parsed.eventId, parsed.roundNumber, activity.dayIndex));
 		}
 	}
 
@@ -69,17 +69,17 @@ export default function WcaLiveSchedule({schedule, competitionId}: Props) {
 							<div
 								key={a.activityId}
 								className={b('wca-live-schedule-card', {clickable: true})}
-								onClick={() => handleActivityClick(a.activityCode)}
+								onClick={() => handleActivityClick(a)}
 							>
 								<div className={b('wca-live-schedule-card-name')}>
 									{a.eventId && <EventIcon eventId={a.eventId} size={16} />}
-									<span>{a.name}</span>
+									<span>{scheduleRoundTitle(t, a.eventId, a)}</span>
 								</div>
 								<div className={b('wca-live-schedule-card-time')}>
 									{a.roomColor && (
 										<span className={b('wca-live-schedule-room-dot')} style={{backgroundColor: a.roomColor}} />
 									)}
-									{formatTime(a.startTime, locale)} - {formatTime(a.endTime, locale)}
+									{formatTimeRange(a.startTime, a.endTime, locale)}
 								</div>
 							</div>
 						))}

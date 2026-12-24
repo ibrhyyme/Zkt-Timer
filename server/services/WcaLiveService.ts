@@ -3,17 +3,20 @@ import {logger} from './logger';
 import {ZktFederationService} from './ZktFederationService';
 import {isZktCompetitionId, zktSlugOf, zktRoundToWcaLiveResults, zktRecordsToRecordEntries} from './ZktWcaAdapter';
 import {isWcaV1Id} from './WcaV1LiveAdapter';
-import {fetchV1LiveData, fetchV1RoundResults, fetchV1RoundView, fetchV1Records} from './WcaV1LiveService';
+import {isRefusal, type FetchPriority} from './zkt_federation_cache';
+import {fetchV1LiveData, fetchV1RoundResults, fetchV1RoundStates, fetchV1RoundView, fetchV1Records} from './WcaV1LiveService';
 
 const WCA_LIVE_ENDPOINT = process.env.WCA_LIVE_API_URL || 'https://live.worldcubeassociation.org/api';
 const WCA_LIVE_CACHE_TTL = 60 * 60; // 1 saat
+const CLASSIC_LIST_TTL = 10 * 60;
 // Shorter than the WCA one: a ZKT competition's rounds are created/edited during
 // the event itself, so a stale hour-long map would hide rounds from the cron.
 const ZKT_LIVE_DATA_CACHE_TTL = 2 * 60;
 
 export interface WcaLiveData {
 	compId: string;
-	competitors: {wcaId: string | null; liveId: string; name: string}[];
+	/** `personKey` (ZKT): the id the result rows carry, where `liveId` is the registration number. */
+	competitors: {wcaId: string | null; liveId: string; name: string; personKey?: string}[];
 	roundMap: {activityCode: string; liveRoundId: string}[];
 }
 
@@ -90,10 +93,28 @@ async function fetchZktLiveData(competitionId: string): Promise<WcaLiveData | nu
 		competitors: (detail.competitors || []).map((c: any) => ({
 			wcaId: c.wcaId || null,
 			liveId: String(c.registrationNumber ?? ''),
+			personKey: String(c.id ?? ''),
 			name: c.name || '',
 		})),
 		roundMap,
 	};
+}
+
+/**
+ * A ZKT round as the app shows it, each row carrying its registration number.
+ * The numbers come from the cached competition data, so a round costs the site
+ * no request of its own. Without them the round is still shown.
+ */
+export async function toZktRoundView(competitionId: string, raw: any): Promise<any> {
+	const registrantIds = new Map<string, number>();
+	try {
+		for (const c of (await getWcaLiveData(competitionId))?.competitors ?? []) {
+			if (c.personKey && c.liveId) registrantIds.set(c.personKey, Number(c.liveId));
+		}
+	} catch (err: any) {
+		if (!isRefusal(err)) logger.warn('[WcaLive] registration numbers unavailable', {competitionId, error: err?.message});
+	}
+	return zktRoundToWcaLiveResults(raw, registrantIds);
 }
 
 /**
@@ -123,11 +144,19 @@ async function fetchWcaLiveData(competitionId: string): Promise<WcaLiveData | nu
 async function fetchClassicWcaLiveData(competitionId: string): Promise<WcaLiveData | null> {
 	const axios = (await import('axios')).default;
 
-	const listRes = await axios.post(WCA_LIVE_ENDPOINT, {
-		query: `{ competitions { id wcaId } }`,
-	}, {timeout: 5000});
-
-	const allComps = listRes.data?.data?.competitions || [];
+	// Every competition of the classic app in one answer, asked again for each
+	// competition that is not in it.
+	const allComps = await fetchDataFromCache<any[]>(
+		createRedisKey(RedisNamespace.WCA_WCIF, 'classic_competitions'),
+		async () => {
+			const listRes = await axios.post(WCA_LIVE_ENDPOINT, {
+				query: `{ competitions { id wcaId } }`,
+			}, {timeout: 5000});
+			if (!listRes.data?.data?.competitions) throw new Error('WCA Live returned no competition list');
+			return listRes.data.data.competitions;
+		},
+		CLASSIC_LIST_TTL
+	);
 	const liveComp = allComps.find((c: any) => c.wcaId === competitionId);
 
 	if (!liveComp?.id) return null;
@@ -161,6 +190,48 @@ async function fetchClassicWcaLiveData(competitionId: string): Promise<WcaLiveDa
 	};
 }
 
+export interface LiveRoundState {
+	/** The round has results or can get them. */
+	started: boolean;
+	finished: boolean;
+}
+
+/**
+ * Where every round of a competition stands, by live round id, in one request.
+ * It lets the per-minute cron read only the rounds something can have happened
+ * in. Null when the source does not say.
+ */
+export async function fetchLiveRoundStates(
+	competitionId: string,
+	liveCompId: string
+): Promise<Record<string, LiveRoundState> | null> {
+	if (isZktCompetitionId(competitionId)) {
+		const detail: any = await ZktFederationService.fetchCompetitionDetail(zktSlugOf(competitionId));
+		if (!detail) return null;
+		const states: Record<string, LiveRoundState> = {};
+		for (const round of (detail.events || []).flatMap((ev: any) => ev.rounds || [])) {
+			states[String(round.roundId)] = {
+				started: round.status !== 'UPCOMING' || (round.numEntered ?? 0) > 0,
+				finished: round.status === 'FINISHED',
+			};
+		}
+		return states;
+	}
+	if (isWcaV1Id(liveCompId)) return fetchV1RoundStates(liveCompId);
+
+	const axios = (await import('axios')).default;
+	const res = await axios.post(WCA_LIVE_ENDPOINT, {
+		query: `{ competition(id: "${liveCompId}") { competitionEvents { rounds { id open finished } } } }`,
+	}, {timeout: 8000});
+	const events = res.data?.data?.competition?.competitionEvents;
+	if (!events) return null;
+	const states: Record<string, LiveRoundState> = {};
+	for (const round of events.flatMap((ce: any) => ce.rounds || [])) {
+		states[String(round.id)] = {started: !!round.open || !!round.finished, finished: !!round.finished};
+	}
+	return states;
+}
+
 export interface WcaLiveRecordEntry {
 	type: string; // 'single' | 'average'
 	tag: string; // 'WR' | 'CR' | 'NR'
@@ -171,6 +242,12 @@ export interface WcaLiveRecordEntry {
 	roundNumber?: number;
 	/** Only the ZKT source sets this; it ships its own event names, including formats the WCA map has no entry for. */
 	eventName?: string;
+}
+
+export interface CompetitionRecords {
+	records: WcaLiveRecordEntry[];
+	/** False when a round could not be read, so a record in it may be missing. */
+	complete: boolean;
 }
 
 /**
@@ -189,10 +266,10 @@ export interface WcaLiveRecordEntry {
  * on the live results screen. That badge sits on still-editable data; this does
  * not.
  */
-export async function fetchCompetitionRecords(liveCompId: string): Promise<WcaLiveRecordEntry[]> {
+export async function fetchCompetitionRecords(liveCompId: string): Promise<CompetitionRecords> {
 	if (isZktCompetitionId(liveCompId)) {
 		const raw = await ZktFederationService.fetchCompetitionRecords(zktSlugOf(liveCompId));
-		return zktRecordsToRecordEntries((raw as any)?.items || []) as WcaLiveRecordEntry[];
+		return {records: zktRecordsToRecordEntries((raw as any)?.items || []) as WcaLiveRecordEntry[], complete: true};
 	}
 	if (isWcaV1Id(liveCompId)) return fetchV1Records(liveCompId);
 
@@ -210,8 +287,10 @@ export async function fetchCompetitionRecords(liveCompId: string): Promise<WcaLi
 		} }`,
 	}, {timeout: 8000});
 
-	const records = res.data?.data?.competition?.competitionRecords || [];
-	return records
+	// An error answer (HTTP 200) must not read as "no records yet".
+	const competition = res.data?.data?.competition;
+	if (!competition) throw new Error('WCA Live returned no competition');
+	const records = (competition.competitionRecords || [])
 		.map((rec: any): WcaLiveRecordEntry => ({
 			type: rec.type || '',
 			tag: rec.tag || '',
@@ -222,6 +301,7 @@ export async function fetchCompetitionRecords(liveCompId: string): Promise<WcaLi
 			roundNumber: rec.result?.round?.number ?? undefined,
 		}))
 		.filter((r: WcaLiveRecordEntry) => r.eventId && (r.tag === 'WR' || r.tag === 'CR' || r.tag === 'NR'));
+	return {records, complete: true};
 }
 
 export interface WcaRecentRecordEntry {
@@ -293,14 +373,17 @@ export async function fetchRecentRecords(): Promise<WcaRecentRecordEntry[]> {
  */
 export async function fetchLiveRoundResults(
 	liveRoundId: string,
-	competitionId?: string
+	competitionId?: string,
+	priority?: FetchPriority
 ): Promise<WcaLiveRoundData | null> {
 	if (competitionId && isZktCompetitionId(competitionId)) {
 		const raw = await ZktFederationService.fetchRoundResults(zktSlugOf(competitionId), liveRoundId);
 		return raw ? (zktRoundToWcaLiveResults(raw) as WcaLiveRoundData) : null;
 	}
 	// A WCA website round id carries its competition, so this works without one.
-	if (isWcaV1Id(liveRoundId)) return fetchV1RoundResults(liveRoundId);
+	if (isWcaV1Id(liveRoundId)) return fetchV1RoundResults(liveRoundId, priority);
+	// The id is written into the query below and can come from a client.
+	if (!/^\d+$/.test(liveRoundId)) return null;
 
 	const axios = (await import('axios')).default;
 
@@ -353,10 +436,10 @@ export async function fetchLiveRoundResults(
  */
 export async function fetchLiveRoundView(
 	liveRoundId: string,
-	competitionId?: string
+	v1Options?: Parameters<typeof fetchV1RoundView>[1]
 ): Promise<WcaLiveRoundData | null> {
-	if (isWcaV1Id(liveRoundId)) return fetchV1RoundView(liveRoundId);
-	return fetchLiveRoundResults(liveRoundId, competitionId);
+	if (isWcaV1Id(liveRoundId)) return fetchV1RoundView(liveRoundId, v1Options);
+	return fetchLiveRoundResults(liveRoundId);
 }
 
 // MBLD (3x3 Multi-Blind) result decoding — mirrors client shared.tsx formatMbldResult.
@@ -391,34 +474,4 @@ export function formatRecordResult(result: number, eventId: string, isAverage: b
 		? `${minutes}:${seconds.toString().padStart(2, '0')}.${cs.toString().padStart(2, '0')}`
 		: `${seconds}.${cs.toString().padStart(2, '0')}`;
 }
-
-// Centiseconds → "MM:SS.cs" / "SS.cs" formati
-// BLD/FMC/MBLD v1'de basit formatlanir, gelistirme sonraki iterasyonda
-export function formatCentiseconds(cs: number, eventId?: string): string {
-	if (!cs || cs <= 0) return '-';
-	if (cs === -1) return 'DNF';
-	if (cs === -2) return 'DNS';
-
-	// FMC: en iyi 0.01 birimi = move sayisi (orn. 2800 = 28.00 moves)
-	if (eventId === '333fm') {
-		return (cs / 100).toFixed(2);
-	}
-
-	// MBLD: kompleks, sonraki iterasyonda
-	if (eventId === '333mbf') {
-		return String(cs);
-	}
-
-	const totalSeconds = Math.floor(cs / 100);
-	const centis = cs % 100;
-	const minutes = Math.floor(totalSeconds / 60);
-	const seconds = totalSeconds % 60;
-
-	const centiStr = centis.toString().padStart(2, '0');
-	if (minutes > 0) {
-		return `${minutes}:${seconds.toString().padStart(2, '0')}.${centiStr}`;
-	}
-	return `${seconds}.${centiStr}`;
-}
-
 export {logger};

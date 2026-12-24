@@ -13,7 +13,7 @@ import {
 	socialSignupUrl,
 } from '../login/social/social-flow';
 import ZktAuthScene from '../login/zkt_auth/ZktAuthScene';
-import {timerPath} from '../../util/timer_path';
+import {takeLoginRedirect} from '../../util/auth/login';
 
 /**
  * Return leg of Apple sign-in on Android (flow 'native-browser', see
@@ -71,7 +71,7 @@ export default function SocialLoginCallback() {
 				if (body?.success && !body.needsUsername) {
 					if (body.sessionToken) await setSessionToken(body.sessionToken);
 					localStorage.setItem('zkt_has_auth', 'true');
-					window.location.href = timerPath();
+					window.location.href = takeLoginRedirect();
 				} else if (body?.needsUsername) {
 					storePendingSignupToken('social', body.pendingToken);
 					window.location.href = socialSignupUrl(provider, body.suggestedUsername, body.isPrivateRelay);

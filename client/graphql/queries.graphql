@@ -449,6 +449,8 @@ query wcaCompetitionDetail($input: WcaScheduleInput!) {
 				advancementType
 				advancementLevel
 				dualChance
+				dayRoundNumber
+				dayLabel
 				groups {
 					groupNumber
 					activityCode
@@ -596,6 +598,9 @@ query wcaLiveCompetitionOverview($input: WcaLiveOverviewInput!) {
 			eventId
 			eventName
 			sortBy
+			dayLabel
+			dayIndex
+			roundNumber
 			entries {
 				ranking
 				personName
@@ -629,6 +634,7 @@ query wcaLiveRoundResults($input: WcaLiveRoundInput!) {
 			personWcaId
 			personCountryIso2
 			personLiveId
+			personRegistrantId
 			singleRecordTag
 			averageRecordTag
 			advancing
@@ -647,6 +653,7 @@ query wcaLiveRoundResults($input: WcaLiveRoundInput!) {
 		liveEntries {
 			personName
 			personLiveId
+			personRegistrantId
 			personCountryIso2
 			groupNumber
 			chance

@@ -22,7 +22,7 @@ interface Options {
  */
 export function useJudgeMe(competitionId: string, userId: string | null | undefined, options: Options = {}) {
 	const {pollMs = 0, jti = null, skip = false} = options;
-	const [me, setMe] = useState<JudgeMe | null>(() => (skip ? null : peekJudgeMe(competitionId)));
+	const [me, putMe] = useState<JudgeMe | null>(() => (skip ? null : peekJudgeMe(competitionId)));
 	const [error, setError] = useState<JudgeCallError | null>(null);
 	const [loaded, setLoaded] = useState(false);
 	const jtiRef = useRef(jti);
@@ -30,6 +30,14 @@ export function useJudgeMe(competitionId: string, userId: string | null | undefi
 	const inflight = useRef<Promise<JudgeMe | null> | null>(null);
 	const again = useRef<Promise<JudgeMe | null> | null>(null);
 	const alive = useRef(true);
+	// Counts the changes made here. An answer asked for before the last one does
+	// not know of it: a poll already on its way showed a delivered time as empty,
+	// or took a card just approved off the screen.
+	const changes = useRef(0);
+	const setMe = useCallback((next: React.SetStateAction<JudgeMe | null>) => {
+		changes.current += 1;
+		putMe(next);
+	}, []);
 
 	/**
 	 * Ask the site now. A call made while one is on the way is never dropped: it
@@ -41,13 +49,14 @@ export function useJudgeMe(competitionId: string, userId: string | null | undefi
 		if (skip || !userId) return Promise.resolve(null);
 		const start = (): Promise<JudgeMe | null> => {
 			const run = (async () => {
+				const asked = changes.current;
 				try {
 					const fresh = await fetchJudgeMe(competitionId, jtiRef.current);
-					rememberJudgeMe(competitionId, userId, fresh);
-					if (alive.current) {
-						setMe(fresh);
-						setError(null);
+					if (asked === changes.current) {
+						rememberJudgeMe(competitionId, userId, fresh);
+						if (alive.current) putMe(fresh);
 					}
+					if (alive.current) setError(null);
 					return fresh;
 				} catch (e) {
 					if (alive.current) setError(toJudgeError(e));
@@ -75,7 +84,7 @@ export function useJudgeMe(competitionId: string, userId: string | null | undefi
 		markHydrated();
 		if (skip || !userId) return;
 		// The server render knows nothing of the device copy; pick it up now.
-		setMe((current) => current || peekJudgeMe(competitionId));
+		putMe((current) => current || peekJudgeMe(competitionId));
 		void refresh();
 		if (!pollMs) return;
 		const timer = setInterval(() => {

@@ -1,16 +1,18 @@
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import SelectMenu from '../../common/select_menu/SelectMenu';
 import {useDispatch} from 'react-redux';
 import {useTranslation} from 'react-i18next';
 import {useHistory} from 'react-router-dom';
-import {CaretLeft, Trash, Plus, Bell, Crown} from 'phosphor-react';
+import {CaretLeft, Trash, Plus, Bell, Crown, Info} from 'phosphor-react';
 import {WCA_EVENT_IDS, WCA_CONTINENTS, WCA_COUNTRIES, COUNTRY_TO_CONTINENT} from '../../../../shared/wca_geo';
 import {Consts} from '../../../../shared/consts';
 import {useMe} from '../../../util/hooks/useMe';
 import {isPro} from '../../../lib/pro';
 import {openProOnlyModal} from '../../common/pro_only/openProOnlyModal';
 import {toastError, toastSuccess} from '../../../util/toast';
-import {b, EventIcon, getEventShortName, countryFlag} from './shared';
+import {countryName} from '../../../util/country-name';
+import {continentKey} from './competition-region';
+import {b, I18N_LOCALE_MAP, EventIcon, getEventShortName, countryFlag} from './shared';
 import {
 	RecordWatchEntry,
 	fetchRecordWatches,
@@ -48,6 +50,8 @@ export default function RecordRadar() {
 
 	const [tab, setTab] = useState<Tab>('recent');
 	const [watches, setWatches] = useState<RecordWatchEntry[] | null>(null);
+	// The list could not be loaded; "no notifications yet" would be a false answer.
+	const [watchesFailed, setWatchesFailed] = useState(false);
 	const [saving, setSaving] = useState(false);
 
 	// New-watch builder state
@@ -55,19 +59,26 @@ export default function RecordRadar() {
 	const [scope, setScope] = useState<Scope>('WR');
 	const [region, setRegion] = useState<string>('');
 
+	const loadWatches = useCallback(() => {
+		setWatchesFailed(false);
+		return fetchRecordWatches()
+			.then(setWatches)
+			.catch(() => setWatchesFailed(true));
+	}, []);
+
 	useEffect(() => {
-		if (!me) {
-			setWatches([]);
-			return;
-		}
-		let mounted = true;
-		fetchRecordWatches()
-			.then((w) => mounted && setWatches(w))
-			.catch(() => mounted && setWatches([]));
-		return () => {
-			mounted = false;
-		};
-	}, [me]);
+		if (me?.id) loadWatches();
+		else setWatches([]);
+	}, [me?.id, loadWatches]);
+
+	const locale = I18N_LOCALE_MAP[i18n.language] || i18n.language;
+	const countryOptions = useMemo(
+		() =>
+			WCA_COUNTRIES.map((c) => ({value: c.iso2, label: countryName(c.iso2, locale)})).sort((x, y) =>
+				x.label.localeCompare(y.label, locale)
+			),
+		[locale]
+	);
 
 	// When scope changes, seed a sensible default region.
 	function onScopeChange(next: Scope) {
@@ -122,7 +133,8 @@ export default function RecordRadar() {
 				scope,
 				region: scope === 'WR' ? undefined : region,
 			});
-			setWatches((prev) => [...(prev || []), created]);
+			if (watches) setWatches([...watches, created]);
+			else loadWatches();
 			setEvents(new Set());
 			setScope('WR');
 			setRegion('');
@@ -162,21 +174,19 @@ export default function RecordRadar() {
 		} catch {
 			toastError(t('my_schedule.radar_save_error'));
 			// reload authoritative state
-			fetchRecordWatches().then(setWatches).catch(() => {});
+			loadWatches();
 		}
 	}
 
 	function scopeRegionLabel(w: RecordWatchEntry): React.ReactNode {
 		if (w.scope === 'WR') return t('my_schedule.radar_scope_wr');
 		if (w.scope === 'CR') {
-			const c = WCA_CONTINENTS.find((x) => x.id === w.region);
-			return `${t('my_schedule.radar_scope_cr')} · ${c?.name || w.region}`;
+			return `${t('my_schedule.radar_scope_cr')} · ${t(continentKey(w.region))}`;
 		}
 		// NR
-		const country = WCA_COUNTRIES.find((x) => x.iso2 === w.region);
 		return (
 			<>
-				{t('my_schedule.radar_scope_nr')} · {countryFlag(w.region)} {country?.name || w.region}
+				{t('my_schedule.radar_scope_nr')} · {countryFlag(w.region)} {countryName(w.region, locale)}
 			</>
 		);
 	}
@@ -274,7 +284,7 @@ export default function RecordRadar() {
 							value={region}
 							onChange={setRegion}
 							ariaLabel={t('my_schedule.radar_scope_cr')}
-							options={WCA_CONTINENTS.map((c) => ({value: c.id, label: c.name}))}
+							options={WCA_CONTINENTS.map((c) => ({value: c.id, label: t(continentKey(c.id))}))}
 						/>
 					)}
 
@@ -286,7 +296,7 @@ export default function RecordRadar() {
 							ariaLabel={t('my_schedule.radar_select_country')}
 							options={[
 								{value: '', label: t('my_schedule.radar_select_country')},
-								...WCA_COUNTRIES.map((c) => ({value: c.iso2, label: c.name})),
+								...countryOptions,
 							]}
 						/>
 					)}
@@ -299,7 +309,17 @@ export default function RecordRadar() {
 
 				{/* Existing watches */}
 				<h3 className={b('section-title')}>{t('my_schedule.radar_my_watches')}</h3>
-				{watches === null ? (
+				{watchesFailed ? (
+					<div className={b('info-banner', {error: true})}>
+						<Info size={18} />
+						<div className={b('info-banner-body')}>
+							<span>{t('my_schedule.radar_save_error')}</span>
+							<button className={b('info-banner-retry')} onClick={loadWatches}>
+								{t('my_schedule.retry')}
+							</button>
+						</div>
+					</div>
+				) : watches === null ? (
 					<p className={b('my-competitions-empty')}>{t('my_schedule.loading')}</p>
 				) : watches.length === 0 ? (
 					<p className={b('empty')}>{t('my_schedule.radar_empty')}</p>

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { LINKED_SERVICES } from '../../../../shared/integration';
 import { resourceUri } from '../../../util/storage';
 import { createAndStoreOAuthState } from '../../../util/oauth_state';
+import { storeLoginRedirect } from '../../../util/auth/login';
 import { oauthRedirectUri, openOAuthAuthorize } from '../../../util/oauth-native';
 import block from '../../../styles/bem';
 
@@ -12,9 +13,11 @@ interface Props {
 	onTrigger?: () => void;
 	/** Signup tab says "sign up", not "log in" — same button, different promise. */
 	mode?: 'login' | 'signup';
+	/** Where a signed-in member lands. Default: the page's own `?redirect=`. */
+	redirectTo?: string;
 }
 
-export default function WcaSection({ onTrigger, mode = 'login' }: Props) {
+export default function WcaSection({ onTrigger, mode = 'login', redirectTo }: Props) {
 	const { t } = useTranslation();
 	const [loading, setLoading] = useState(false);
 
@@ -23,6 +26,7 @@ export default function WcaSection({ onTrigger, mode = 'login' }: Props) {
 		if (onTrigger) onTrigger();
 		setLoading(true);
 
+		storeLoginRedirect(redirectTo);
 		const oauthState = createAndStoreOAuthState();
 		const service = LINKED_SERVICES.wca;
 		const params = new URLSearchParams({
