@@ -20,12 +20,32 @@ export function languageFromQuery(value: unknown): SupportedLanguage | null {
 	return typeof value === 'string' ? matchSupportedLanguage(value) : null;
 }
 
+/**
+ * Pages that are not an address of their own. The timer is the site root on the web and /timer
+ * 301s to it (router.tsx); /trainer/modes is the trainer hub's second screen, and its title and
+ * text are the hub's. Search engines drop canonical and hreflang targets that redirect.
+ */
+const CANONICAL_PATHS: Record<string, string> = {
+	'/timer': '/',
+	'/trainer/modes': '/trainer',
+};
+
 /** Address of `path` (no query) in `lang`. */
 export function localizedPath(path: string, lang: SupportedLanguage): string {
-	// The timer is the site root on the web and /timer 301s to it (router.tsx), so "/" is
-	// its address: search engines drop canonical and hreflang targets that redirect.
-	const target = path === '/timer' ? '/' : path;
+	const target = CANONICAL_PATHS[path] ?? path;
 	return lang === FALLBACK_LANGUAGE ? target : `${target}?${LANGUAGE_QUERY_PARAM}=${lang}`;
+}
+
+/**
+ * Where a menu link points: on a translation's own address (`?lang=de`) the target page's
+ * translation, so a crawler walks from one German page to the next instead of falling into
+ * English on every link. The language is the one on screen, not the one in the address: the
+ * visitor may have picked another since the page loaded. Without `?lang=` the cookie carries
+ * the language and links stay bare.
+ */
+export function menuPath(link: string, currentSearch: string, uiLanguage: string): string {
+	const pinned = languageFromQuery(new URLSearchParams(currentSearch).get(LANGUAGE_QUERY_PARAM));
+	return pinned ? localizedPath(link, matchSupportedLanguage(uiLanguage) || pinned) : link;
 }
 
 /**

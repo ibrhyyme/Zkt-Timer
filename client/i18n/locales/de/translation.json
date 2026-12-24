@@ -769,7 +769,7 @@
     "landing_algorithms_title": "Algorithmen-Trainer",
     "landing_algorithms_desc": "Übe OLL, PLL, F2L und mehr. Behalte Zeit und Fortschritt für jeden Fall im Blick.",
     "landing_algorithms_features": "Highlights",
-    "landing_algorithms_feat1": "43 Kategorien für 6 Puzzles",
+    "landing_algorithms_feat1": "Algorithmen für 2x2, 3x3, 4x4, Pyraminx, Square-1 und mehr",
     "landing_algorithms_feat2": "Bestzeit, Ao5 und Ao12 für jeden Fall",
     "landing_algorithms_feat3": "Algorithmus mit einem Tippen zu einem Set hinzufügen",
     "landing_algorithms_feat4": "Mit Smart Cube üben",
@@ -979,6 +979,274 @@
       "preset_delete": "Vorlage löschen",
       "guide_practice_button": "Üben",
       "pb_mastered": "Gemeistert"
+    },
+    "cat_page": {
+      "heading": "{{name}}-Algorithmen: alle {{count}} Fälle",
+      "how_to": "Wähle die Fälle aus, die du üben willst, und tippe auf Training starten. Bestzeit und Ao5 werden für jeden Algorithmus gespeichert.",
+      "pattern_label": "{{name}}, {{group}}, von oben gesehen",
+      "related": "Verwandte Sets",
+      "text": {
+        "oll": {
+          "intro": "OLL (Orientierung der letzten Ebene) macht die ganze Oberseite einfarbig, wenn die ersten beiden Ebenen fertig sind. Unten findest du alle 57 Fälle, jeden mit Bild und Algorithmus.",
+          "sections": [
+            {
+              "title": "So sind die Fälle gruppiert",
+              "body": [
+                "Die Gruppen richten sich danach, wie viele Kanten schon nach oben zeigen. In manchen Fällen sind es alle vier. In anderen, etwa bei den L-, T-, P- und W-Mustern, sind es zwei. Bei den Punkt-Fällen ist es keine."
+              ]
+            },
+            {
+              "title": "Womit du anfängst",
+              "body": [
+                "Wenn du 2-Look OLL kannst, kennst du schon 9 oder 10 davon. Fang mit den Fällen an, deren Kanten orientiert sind, und mach dann mit den T- und L-Mustern weiter. Viele Algorithmen sind Spiegelungen oder Umkehrungen voneinander, deshalb lernen sie sich paarweise leichter. Die Punkt-Fälle sind meist die langsamsten, und die meisten heben sie sich für den Schluss auf."
+              ]
+            },
+            {
+              "title": "Algorithmen lesen",
+              "body": [
+                "Kleinbuchstaben (r, l, f) drehen zwei Ebenen zusammen. M und S drehen die mittlere Ebene: M liegt zwischen L und R, S zwischen F und B."
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "PLL (Permutation der letzten Ebene) ist der letzte Schritt von CFOP. Die Oberseite ist schon einfarbig, und einer dieser 21 Algorithmen bringt ihre Steine an den richtigen Platz.",
+          "sections": [
+            {
+              "title": "Fälle an den Headlights erkennen",
+              "body": [
+                "Headlights sind zwei Ecken derselben Farbe auf einer Seite der oberen Ebene. Zähl, auf wie vielen Seiten du sie siehst:"
+              ],
+              "list": [
+                "Auf allen vier Seiten: Nur die Kanten sitzen falsch. Der Fall ist H, Z, Ua oder Ub.",
+                "Auf einer Seite: ein A-, F-, G-, J-, R- oder T-Perm.",
+                "Auf keiner Seite: E, Na, Nb, V oder Y."
+              ],
+              "after": [
+                "Such dann eine Seite, auf der alle drei Steine gleich sind. Die gibt es nur bei Ua, Ub, F, Ja und Jb."
+              ]
+            },
+            {
+              "title": "Womit du anfängst",
+              "body": [
+                "PLL hat weniger Fälle als OLL und kommt in fast jedem Solve vor, deshalb lernen die meisten es zuerst. Wenn du 2-Look PLL kannst, hast du schon sechs der 21: die vier Kantenfälle, Aa und Y. Die G-Perms sind am schwersten auseinanderzuhalten und kommen meist zuletzt.",
+                "Aa, Ab, E und Ja beginnen mit x oder x', das dreht den ganzen Würfel. M dreht die mittlere Ebene zwischen L und R."
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "F2L (die ersten zwei Ebenen) kommt in CFOP direkt nach dem Kreuz. Du verbindest eine Ecke mit ihrer Kante und setzt beide zusammen in ihren Slot ein. Es gibt 41 Fälle, jeder wird für alle vier Slots gezeigt, das ergibt 164 Algorithmen.",
+          "sections": [
+            {
+              "title": "Deinen Fall finden",
+              "body": [
+                "Such die Ecke und die Kante, die in den Slot gehören, und schau, wo sie liegen:"
+              ],
+              "list": [
+                "Beide oben, drei oder vier Züge vor dem Einsetzen: freie Paare, Fälle 1 bis 4.",
+                "Beide oben und aneinander, aber falsch gepaart: verbundene Paare, 10 Fälle.",
+                "Beide oben und getrennt: getrennte Paare, 10 Fälle.",
+                "Ecke schon im Slot, Kante oben: 6 Fälle.",
+                "Kante schon im Slot, Ecke oben: 6 Fälle.",
+                "Beide im Slot, aber falsch: 5 Fälle."
+              ]
+            },
+            {
+              "title": "Zuerst die kurzen Inserts",
+              "body": [
+                "Die Fälle 1 bis 4 solltest du verstehen, bevor du irgendetwas auswendig lernst. Von den übrigen 148 Algorithmen enden 108 mit derselben Art von Insert: eine Seite drehen, die obere Ebene drehen, die Seite zurückdrehen, wie bei R U R'."
+              ]
+            },
+            {
+              "title": "Die hinteren Slots",
+              "body": [
+                "Für die hinteren Slots gibt es eigene Algorithmen, du musst den Würfel also nicht erst drehen. Keiner der 164 enthält eine Würfelrotation. Kleinbuchstaben wie d und f drehen zwei Ebenen zusammen."
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "2-Look OLL macht die Oberseite in zwei Schritten einfarbig: erst ein Kreuz, dann die Ecken. Dafür reichen 9 Algorithmen, das volle OLL hat 57.",
+          "sections": [
+            {
+              "title": "Schritt 1: das Kreuz",
+              "body": [
+                "Schau nur auf die Kanten oben."
+              ],
+              "list": [
+                "Linie: Halte sie von links nach rechts und mach Bar.",
+                "L: Halte es hinten und links und mach L shape.",
+                "Punkt, keine Kante zeigt nach oben: Mach Bar, dann U2, dann L shape."
+              ],
+              "after": [
+                "Ist das Kreuz schon da, geh direkt zu den Ecken."
+              ]
+            },
+            {
+              "title": "Schritt 2: die Ecken",
+              "body": [
+                "Zähl die Ecken, die schon nach oben zeigen. Keine heißt H oder Pi, eine heißt Sune oder Antisune, zwei heißt T, U oder L. Welcher Fall es genau ist, zeigt das Bild."
+              ]
+            },
+            {
+              "title": "Weiter zum vollen OLL",
+              "body": [
+                "Diese neun Fälle gehören zum vollen Set. Bar und L shape sind OLL 45 und 44, die Eckenfälle sind OLL 21 bis 27. Damit bleiben noch 48 Fälle."
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "2-Look PLL beendet den Solve in zwei Schritten, erst die Ecken, dann die Kanten. Für den Anfang brauchst du 6 Algorithmen, das volle PLL kann warten.",
+          "sections": [
+            {
+              "title": "Schritt 1: die Ecken",
+              "body": [
+                "Such nach Headlights, also zwei Ecken derselben Farbe auf einer Seite."
+              ],
+              "list": [
+                "Auf einer Seite: Halte sie nach hinten und mach Matching Corners. Das ist der häufigste Fall, etwa vier von sechs Solves.",
+                "Auf keiner Seite: Mach No Matching, egal aus welchem Winkel.",
+                "Auf allen vier Seiten: Die Ecken sind fertig."
+              ]
+            },
+            {
+              "title": "Schritt 2: die Kanten",
+              "body": [
+                "Ist eine Seite einfarbig, halte sie nach hinten und schau auf die vordere Kante. Hat sie die Farbe der rechten Seite, mach Ua. Hat sie die Farbe der linken Seite, mach Ub.",
+                "Ist keine Seite einfarbig, ist es H oder Z. Bei H hat die Kante zwischen den Headlights die Farbe der gegenüberliegenden Seite, bei Z die einer Nachbarseite."
+              ]
+            },
+            {
+              "title": "Was du vom vollen PLL schon hast",
+              "body": [
+                "Matching Corners löst das Aa-Perm und No Matching das Y-Perm. Mit den vier Kantenfällen sind das 6 der 21, es bleiben also 15."
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "CLL (Ecken der letzten Ebene) beendet einen 2x2 mit einem einzigen Algorithmus, sobald die untere Ebene gelöst ist. Die 40 Fälle verteilen sich auf 7 Gruppen.",
+          "sections": [
+            {
+              "title": "Die Gruppe finden",
+              "body": [
+                "Zähl die Ecken, deren obere Farbe schon nach oben zeigt:"
+              ],
+              "list": [
+                "Keine: H (4 Fälle) oder Pi (6).",
+                "Eine: Sune oder Antisune (je 6).",
+                "Zwei: T, U oder L (je 6)."
+              ],
+              "after": [
+                "Innerhalb einer Gruppe sieht die Oberseite bei jedem Fall gleich aus. Unterscheiden kannst du sie an den Farben der Seiten."
+              ]
+            },
+            {
+              "title": "Fünf, die du vielleicht vom 3x3 kennst",
+              "body": [
+                "Einige CLL-Algorithmen sind OLL-Algorithmen vom 3x3, höchstens mit einem Zug der oberen Ebene davor. CLL Sune 6 ist OLL 27, CLL AS 1 ist OLL 26, CLL T 1 ist OLL 33, CLL U 1 ist OLL 45 und CLL L 4 ist OLL 35."
+              ]
+            },
+            {
+              "title": "Nach CLL",
+              "body": [
+                "EG-1 und EG-2 sind für Solves, in denen du nur eine Seite gebaut hast und die unteren Ecken noch vertauscht sind. EG-1 löst zwei benachbarte vertauschte Ecken, EG-2 zwei diagonale."
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "PBL (Permutation beider Ebenen) ist der letzte Schritt der Ortega-Methode für den 2x2. Ober- und Unterseite sind jeweils einfarbig, und ein Algorithmus bringt die Ecken beider Ebenen an ihren Platz.",
+          "sections": [
+            {
+              "title": "Was die Namen bedeuten",
+              "body": [
+                "Das erste Wort steht für die obere Ebene, das zweite für die untere. Adj heißt, dass zwei benachbarte Ecken vertauscht sind, Diag, dass es zwei diagonale sind. Ein einzelnes Wort heißt, dass die untere Ebene schon gelöst ist.",
+                "Um eine Ebene zu lesen, schau rundum auf die Seiten und such einen Balken, also zwei gleiche Farben nebeneinander. Eine Adj-Ebene hat einen Balken, eine Diag-Ebene keinen und eine gelöste Ebene vier."
+              ],
+              "table": {
+                "head": [
+                  "Fall",
+                  "So hältst du ihn",
+                  "Häufigkeit"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "Balken links",
+                    "8 von 36"
+                  ],
+                  [
+                    "Diag",
+                    "Beliebige Seite",
+                    "2 von 36"
+                  ],
+                  [
+                    "Adj Adj",
+                    "Beide Balken hinten",
+                    "16 von 36"
+                  ],
+                  [
+                    "Adj Diag",
+                    "Oberer Balken vorne",
+                    "8 von 36, zusammen mit Diag Adj"
+                  ],
+                  [
+                    "Diag Adj",
+                    "Unterer Balken links",
+                    "8 von 36, zusammen mit Adj Diag"
+                  ],
+                  [
+                    "Diag Diag",
+                    "Beliebige Seite",
+                    "1 von 36"
+                  ]
+                ]
+              },
+              "after": [
+                "Stimmt nur die untere Ebene nicht, dreh den Würfel um, dann ist es Adj oder Diag."
+              ]
+            },
+            {
+              "title": "Lern Adj Adj zuerst",
+              "body": [
+                "Der Fall kommt in fast der Hälfte aller Solves vor und braucht sieben Züge. Diag Diag ist der seltenste und kürzeste: R2 F2 R2."
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "PLL-Parity hinterlässt die letzte Ebene eines 4x4 in einer Stellung, die es auf dem 3x3 nie gibt, weil jede 4x4-Kante aus zwei Teilen besteht. Sie kommt in etwa der Hälfte aller Solves vor. Jeder dieser 22 Algorithmen löst Parity und PLL zusammen.",
+          "sections": [
+            {
+              "title": "Ist es Parity?",
+              "body": [
+                "Ist die Oberseite einfarbig und der Fall keiner der 21 PLLs, dann ist es Parity. Headlights grenzen die Auswahl ein, wie beim 3x3:"
+              ],
+              "list": [
+                "Auf allen vier Seiten: OPP Parity (zwei gegenüberliegende Kanten vertauscht), Adj Parity (zwei benachbarte Kanten vertauscht), CwO, CcwO oder W.",
+                "Auf keiner Seite: Diag C, Q, Sa, Sb oder X.",
+                "Auf einer Seite: die übrigen 12."
+              ]
+            },
+            {
+              "title": "Fang mit OPP Parity an",
+              "body": [
+                "Ihre sechs Züge sind 2R2 U2 2R2 Uw2 2R2 Uw2, und 18 der 22 Algorithmen enthalten sie oder eine ganz ähnliche Variante. Einige sind ein PLL, das du kennst, plus diese Züge: Pj beginnt mit dem T-Perm, Pa mit dem Jb-Perm, Sa und Sb mit dem Y-Perm.",
+                "Solange du nicht das ganze Set kannst, mach zuerst OPP Parity. Übrig bleibt ein normales PLL."
+              ]
+            },
+            {
+              "title": "Algorithmen lesen",
+              "body": [
+                "2R ist die innere Ebene neben R, allein gedreht. Rw dreht die beiden äußeren Ebenen und 3Rw die drei äußeren. Das kleine u ist dasselbe wie Uw."
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2847,6 +3115,28 @@
     "music_stop": "Stopp",
     "music_rate_limit": "Bitte warte kurz vor der nächsten Suche",
     "scramble_the_cube": "Cube scrambeln",
+    "intro_sections": [
+      {
+        "title": "Tritt mit demselben Scramble gegen Freunde an",
+        "body": [
+          "In einem Raum bekommen alle denselben Scramble. Du löst deinen eigenen Cube, wo immer du bist, und deine Zeit erscheint auf allen Bildschirmen, sobald du fertig bist. Wenn alle gelöst haben, kommt der nächste Scramble von selbst.",
+          "Erstelle einen Raum, schick deinen Freunden den Link und starte, wenn sie da sind. Ein neuer Raum fasst 8 Personen, du kannst auf 16 erhöhen. Ist er voll, können andere anfragen, und du entscheidest. Ohne Passwort kann jeder beitreten."
+        ]
+      },
+      {
+        "title": "Womit du antreten kannst",
+        "body": [
+          "In Räumen gibt es 2x2 bis 7x7, Clock, Megaminx, Pyraminx, Skewb, Square-1 und FTO. Du kannst mit der Tastatur, dem Touchscreen oder einem StackMat stoppen oder deine Zeit eintippen. Smart Cubes, der GAN Timer und der QiYi Timer funktionieren in Räumen ebenfalls, mit einer Pro-Mitgliedschaft."
+        ]
+      },
+      {
+        "title": "Während des Rennens",
+        "body": [
+          "Die Tabelle zeigt jede Runde mit dem Durchschnitt und den Siegen aller Teilnehmer. Tippe auf eine Runde, um ihren Scramble noch einmal zu sehen. Ist deine letzte Zeit falsch, kannst du sie korrigieren, und die Tabelle markiert sie als bearbeitet. Jeder Raum hat einen Chat, und du kannst jemanden zum Moderator machen, der dir hilft. Wer nur zusehen will, wechselt zu Zuschauer, und die Runde wartet nicht auf ihn.",
+          "Zum Beitreten brauchst du ein Konto. Ein Raum schließt, wenn die letzte Person geht."
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "Raumtemperatur",
       "level": {
@@ -3958,7 +4248,7 @@
     "trainer_title": "Zauberwürfel-Algorithmen-Trainer: OLL, PLL, F2L, ZBLL, PLL-Erkennung und Cross | ZKT Timer",
     "trainer_description": "Übe OLL, PLL, F2L, ZBLL und mehr, erstelle eigene Algorithmen-Sets und teile sie. PLL-Erkennung, Cross- und XCross-Training, Zug-für-Zug-Tracking mit Smart Cube. Jeder Algorithmus speichert eigene Zeiten.",
     "trainer_algorithms_title": "Algorithmen-Trainer: OLL, PLL, F2L und mehr | ZKT Timer",
-    "trainer_algorithms_description": "Übe OLL, PLL, F2L, ZBLL und 43 weitere Kategorien, erstelle eigene Sets und teile sie.",
+    "trainer_algorithms_description": "Übe OLL, PLL, F2L, ZBLL und viele weitere Kategorien, erstelle eigene Sets und teile sie.",
     "trainer_category_title": "{{name}}-Trainer: {{count}} Algorithmen | ZKT Timer",
     "trainer_category_heading": "{{longName}} ({{name}})",
     "trainer_category_description": "{{heading}}. {{lead}} Alle {{count}} Fälle mit Bildern und Algorithmen. Übe sie mit Timer; jeder Algorithmus speichert eigene Zeiten.",
@@ -4032,7 +4322,7 @@
       {
         "id": "what-is",
         "q": "Was ist ZKT Timer?",
-        "a": "ZKT Timer ist eine der fortschrittlichsten Online-Zauberwürfel-Timer-Plattformen. Die App misst deine Speedcubing-Solve-Zeiten millisekundengenau, liefert offizielle WCA-Scrambles, detaillierte Statistiken und Leistungsanalysen. Zu den Features gehören Live-Rennräume, Smart Cube-Unterstützung und ein Algorithmen-Trainer."
+        "a": "ZKT Timer ist ein Zauberwürfel-Timer für Web, iOS und Android. Die App misst deine Speedcubing-Solve-Zeiten millisekundengenau, erzeugt Scrambles für die WCA-Puzzles, liefert detaillierte Statistiken und Leistungsanalysen. Zu den Features gehören Live-Rennräume, Smart Cube-Unterstützung und ein Algorithmen-Trainer."
       },
       {
         "id": "how-works",
@@ -4042,7 +4332,7 @@
       {
         "id": "cube-types",
         "q": "Welche Cube-Typen werden unterstützt?",
-        "a": "ZKT Timer unterstützt alle offiziellen WCA-Kategorien: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded und mehr. Für jede Kategorie kommen offizielle WCA-Scramble-Algorithmen zum Einsatz."
+        "a": "ZKT Timer unterstützt alle offiziellen WCA-Kategorien: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded und mehr. Jedes Puzzle hat seinen eigenen Scramble-Generator."
       },
       {
         "id": "offline",
@@ -4052,12 +4342,12 @@
       {
         "id": "wca-official",
         "q": "Ist ZKT Timer ein offizieller WCA-Timer?",
-        "a": "ZKT Timer nutzt offizielle WCA-Scramble-Algorithmen und wurde fürs Training entwickelt. Bei offiziellen WCA-Wettbewerben sind physische Stackmat Timer vorgeschrieben. ZKT Timer ist ideal fürs Üben, Trainieren und Auswerten von Statistiken."
+        "a": "Nein. ZKT Timer ist ein Trainingswerkzeug. Bei offiziellen WCA-Wettbewerben sind physische Stackmat Timer vorgeschrieben. ZKT Timer ist ideal fürs Üben, Trainieren und Auswerten von Statistiken."
       },
       {
         "id": "devices",
         "q": "Welche Geräte werden unterstützt?",
-        "a": "ZKT Timer läuft auf allen modernen Browsern unter Windows, macOS, Linux, Android und iOS. Du kannst die App auf deinem Smartphone als PWA installieren. Außerdem ist sie mit Smart Cubes (GAN, MoYu) und dem Stackmat Timer kompatibel."
+        "a": "ZKT Timer läuft auf allen modernen Browsern unter Windows, macOS, Linux, Android und iOS. Du kannst die App auf deinem Smartphone als PWA installieren. Außerdem ist sie mit Smart Cubes (GAN, MoYu, QiYi und weiteren) und dem Stackmat Timer kompatibel."
       },
       {
         "id": "data-safety",
@@ -4077,7 +4367,7 @@
       {
         "id": "smart-cube",
         "q": "Wie verbinde ich einen Smart Cube?",
-        "a": "ZKT Timer unterstützt Smart Cubes von GAN, Giiker und Particula über Bluetooth. Aktiviere auf dem Smartphone Bluetooth und nutze das Capacitor BLE-Plugin; im Browser benötigst du Chrome oder Edge mit Web-Bluetooth-Unterstützung. Öffne das Smart-Cube-Menü im Timer, tippe auf „Scannen“ und verbinde dein Gerät. Nach dem Koppeln startet und stoppt der Timer automatisch anhand des Cube-Status."
+        "a": "ZKT Timer verbindet sich per Bluetooth mit Smart Cubes. Unterstützte Marken: {{brands}}. Im Browser brauchst du Chrome oder Edge, weil Safari kein Web Bluetooth unterstützt. Für die Apps auf iOS und Android gilt diese Einschränkung nicht. Wähle auf der Timer-Seite Smart Cube als Timer-Typ, tippe auf Verbinden und such deinen Cube in der Liste aus. Beim ersten Mal bringst du den Cube in den gelösten Zustand und synchronisierst ihn. Nach dem Scramblen startet die Zeit mit deinem ersten Zug und stoppt, sobald der Cube gelöst ist."
       },
       {
         "id": "stackmat",
@@ -4112,7 +4402,7 @@
       {
         "id": "scramble-algo",
         "q": "Welchen Scramble-Algorithmus nutzt ZKT Timer?",
-        "a": "ZKT Timer nutzt dieselbe Scramble-Engine wie csTimer, den Standard im Speedcubing. Dazu gehören WCA-konforme Random-State-Scrambler für 2x2, 3x3, 4x4, Pyraminx, Megaminx, Skewb, Square-1, Clock und mehr. Alle Scrambles entsprechen den WCA-Regeln."
+        "a": "Die Scramble-Generatoren stammen aus csTimer und wurden angepasst. Für 2x2, 3x3, Pyraminx, Skewb, Square-1, Clock und FTO wählt ZKT Timer eine zufällige Stellung und berechnet die Züge, die dorthin führen (Random State). Scrambles für 4x4, 5x5, 6x6, 7x7 und Megaminx sind Folgen zufälliger Züge, beim 4x4 sind es 40. Alle sind fürs Üben gedacht. Offizielle Wettbewerbe nutzen Scrambles aus dem eigenen Programm der WCA."
       },
       {
         "id": "battle",
@@ -5306,7 +5596,7 @@
   "welcome_inside": {
     "title": "Das steckt in der App",
     "lede": "Alles auf dieser Liste gibt es heute in ZKT Timer. Pro-Funktionen sind mit einer Pro-Mitgliedschaft verfügbar.",
-    "platforms": "Im Web, auf iOS und Android, auf Türkisch, Englisch, Spanisch, Russisch und Chinesisch.",
+    "platforms": "ZKT Timer läuft im Browser und als App auf iOS und Android, in {{languages}} Sprachen.",
     "timer": {
       "title": "Timer",
       "inspection": "15 Sekunden WCA-Inspektion mit automatischem +2 und DNF",
@@ -6798,7 +7088,7 @@
         "steps": [
           "Schalte den Cube ein und halte ihn nah an dein Gerät.",
           "Wähle auf der Timer-Seite im Menü für den Timer-Typ „Smart Cube“ aus.",
-          "Tippe auf „Scannen“ und wähle deinen Cube aus der Liste.",
+          "Tippe auf „Verbinden“ und wähle deinen Cube aus der Liste.",
           "Bringe den Cube bei der ersten Verbindung in den gelösten Zustand und synchronisiere ihn."
         ],
         "notes": [

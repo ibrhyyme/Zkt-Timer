@@ -21,7 +21,7 @@ jest.mock('../../../client/components/layout/Routes', () => ({
 	],
 }));
 
-import {getDefaultSiteMapUrls} from '../sitemap';
+import {getDefaultSiteMapUrls, getMovedSiteMapUrls} from '../sitemap';
 import {SUPPORTED_LANGUAGES} from '../../../shared/i18n_language';
 
 const at = (path: string, lang: string) => `https://zktimer.app${path}${lang === 'en' ? '' : `?lang=${lang}`}`;
@@ -42,6 +42,17 @@ describe('site sitemap languages', () => {
 		]);
 		expect(locations).toContain('https://zktimer.app/?lang=de');
 		expect(locations.some((l) => l.includes('/welcome'))).toBe(false);
+	});
+
+	it('does not claim a page changed on the day of the run', () => {
+		expect(getDefaultSiteMapUrls().some((u) => u.lastmod)).toBe(false);
+	});
+
+	it('lists the old timer addresses with the day they moved, without hreflang', () => {
+		const moved = getMovedSiteMapUrls();
+		expect(moved.map((u) => u.location)).toEqual(SUPPORTED_LANGUAGES.map((lang) => at('/timer', lang)));
+		expect(moved).toHaveLength(23);
+		expect(moved.every((u) => u.lastmod === '2026-12-20' && !u.alternates)).toBe(true);
 	});
 
 	it('gives each entry the full hreflang set with x-default on English', () => {

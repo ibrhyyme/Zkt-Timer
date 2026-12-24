@@ -2,9 +2,14 @@ import React from 'react';
 import {useTranslation} from 'react-i18next';
 import {useBattleLaunch} from '../../battle/useBattleLaunch';
 import {getSiteNavItems, isNoIndexPath, resolvePageSeo} from '../header/Header';
-import {FALLBACK_LANGUAGE, matchSupportedLanguage} from '../../../../shared/i18n_language';
+import {FALLBACK_LANGUAGE, SupportedLanguage, matchSupportedLanguage} from '../../../../shared/i18n_language';
 import {localizedPath} from '../../../../shared/seo_language';
 import {useTrainerCategorySeo} from '../../../util/trainer/useTrainerCategorySeo';
+import type {TrainerCategorySeo} from '../../../util/trainer/category_seo';
+import {categoryHeading, categoryText} from '../../../util/trainer/category_page';
+import {subsetLabel} from '../../../util/trainer/subset_label';
+import {categoryToSlug} from '../../../util/trainer/url/category_slug';
+import InfoSections from '../../common/info_sections/InfoSections';
 import block from '../../../styles/bem';
 
 // Styles live in LoadingCover.scss: this body only exists under that cover.
@@ -15,6 +20,48 @@ interface Props {
 	path: string;
 }
 
+/** A category page's text, every case with its algorithm, and the related categories. */
+function CategorySummary({category, page, lang}: TrainerCategorySeo & {lang: SupportedLanguage}) {
+	const {t} = useTranslation();
+	const text = categoryText(category, t);
+	if (!page || !text) return null;
+
+	return (
+		<>
+			{text.intro.map((paragraph) => (
+				<p key={paragraph}>{paragraph}</p>
+			))}
+			{page.groups.map((group) => {
+				const label = subsetLabel(t, group.subset);
+				return (
+					<section key={group.subset}>
+						{label ? <h2>{label}</h2> : null}
+						<ul>
+							{group.cases.map((item) => (
+								// One string: two expressions would put a comment node between them in the HTML.
+								<li key={item.name}>{`${item.name}: ${item.algorithm}`}</li>
+							))}
+						</ul>
+					</section>
+				);
+			})}
+			<InfoSections sections={text.sections} />
+			{page.related.length > 0 && (
+				<section>
+					<h2>{t('trainer.cat_page.related')}</h2>
+					<ul>
+						{page.related.map((name) => (
+							<li key={name}>
+								<a href={localizedPath(`/trainer/algorithms/${categoryToSlug(name)}`, lang)}>{name}</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
+		</>
+	);
+}
+
 /**
  * Plain-text body for an app page until the app has booted.
  *
@@ -22,7 +69,8 @@ interface Props {
  * DB), so a crawler that runs no JavaScript (GPTBot, ClaudeBot, PerplexityBot) got an
  * empty body on /timer, /trainer, /competitions and the rest. This prints the page's
  * own title and description, the same strings as its <title> and meta description
- * (resolvePageSeo), plus the site's main sections as real links.
+ * (resolvePageSeo), plus the site's main sections as real links. A trainer category page and
+ * /rooms add the text a visitor reads there.
  *
  * It sits under the opaque LoadingCover and unmounts the moment the app is ready, so
  * people never see it. Server and first client render get the same path, language and
@@ -49,8 +97,12 @@ export default function PageSummary({path}: Props) {
 
 	return (
 		<div className={b()}>
-			<h1 className={b('title')}>{title}</h1>
+			<h1 className={b('title')}>
+				{trainerCategory ? categoryHeading(trainerCategory.category, trainerCategory.caseCount, t) : title}
+			</h1>
 			{description && <p className={b('description')}>{description}</p>}
+			{trainerCategory && <CategorySummary {...trainerCategory} lang={lang} />}
+			{path === '/rooms' && <InfoSections sections={t('rooms.intro_sections', {returnObjects: true})} />}
 			<nav>
 				<ul className={b('links')}>
 					{links.map((link) => (

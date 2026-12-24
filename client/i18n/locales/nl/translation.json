@@ -769,7 +769,7 @@
     "landing_algorithms_title": "Algoritmetrainer",
     "landing_algorithms_desc": "Oefen OLL, PLL, F2L en meer. Zie je tijd en voortgang voor elke case.",
     "landing_algorithms_features": "Inbegrepen",
-    "landing_algorithms_feat1": "43 categorieën verdeeld over 6 puzzels",
+    "landing_algorithms_feat1": "Algoritmes voor 2x2, 3x3, 4x4, Pyraminx, Square-1 en meer",
     "landing_algorithms_feat2": "Beste tijd, Ao5 en Ao12 voor elke case",
     "landing_algorithms_feat3": "Voeg met één tik een algoritme toe aan een set",
     "landing_algorithms_feat4": "Oefen met een smart cube",
@@ -979,6 +979,274 @@
       "preset_delete": "Preset verwijderen",
       "guide_practice_button": "Oefenen",
       "pb_mastered": "Beheerst"
+    },
+    "cat_page": {
+      "heading": "{{name}}-algoritmes: alle {{count}} cases",
+      "how_to": "Kies de cases die je wilt oefenen en druk op Start training. Je beste tijd en Ao5 worden per algoritme bewaard.",
+      "pattern_label": "{{name}}, {{group}}, van boven gezien",
+      "related": "Verwante sets",
+      "text": {
+        "oll": {
+          "intro": "OLL (oriëntatie van de laatste laag) maakt het hele bovenvlak één kleur zodra de eerste twee lagen zijn opgelost. Hieronder staan alle 57 cases, elk met een afbeelding en een algoritme.",
+          "sections": [
+            {
+              "title": "Hoe de cases zijn ingedeeld",
+              "body": [
+                "De groepen hangen af van hoeveel edges al naar boven wijzen. Bij sommige cases zijn dat ze alle vier. Bij andere, zoals de L-, T-, P- en W-vormen, zijn het er twee. Bij de dot-cases is het er geen."
+              ]
+            },
+            {
+              "title": "Waar je begint",
+              "body": [
+                "Als je 2-Look OLL kent, weet je er al 9 of 10. Begin met de cases waarvan de edges goed liggen en ga daarna door naar de T- en L-vormen. Veel algoritmes zijn elkaars spiegelbeeld of omgekeerde, dus in paren leren helpt. Dot-cases zijn meestal het langzaamst en de meesten bewaren ze voor het laatst."
+              ]
+            },
+            {
+              "title": "Algoritmes lezen",
+              "body": [
+                "Kleine letters (r, l, f) draaien twee lagen tegelijk. M en S draaien de middelste laag: M ligt tussen L en R, S tussen F en B."
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "PLL (permutatie van de laatste laag) is de laatste stap van CFOP. Het bovenvlak is al één kleur en een van deze 21 algoritmes zet de stukjes op hun plek.",
+          "sections": [
+            {
+              "title": "Een case herkennen aan de headlights",
+              "body": [
+                "Headlights zijn twee hoeken van dezelfde kleur aan één zijkant van de bovenste laag. Tel aan hoeveel kanten je ze ziet:"
+              ],
+              "list": [
+                "Aan alle vier de kanten: alleen de edges zitten verkeerd. De case is H, Z, Ua of Ub.",
+                "Aan één kant: een A-, F-, G-, J-, R- of T-perm.",
+                "Aan geen enkele kant: E, Na, Nb, V of Y."
+              ],
+              "after": [
+                "Zoek daarna een kant waar alle drie de stukjes gelijk zijn. Alleen Ua, Ub, F, Ja en Jb hebben die."
+              ]
+            },
+            {
+              "title": "Waar je begint",
+              "body": [
+                "PLL heeft minder cases dan OLL en komt in bijna elke solve voor, dus de meesten leren het eerst. Als je 2-Look PLL kent, heb je er al zes van de 21: de vier edge-cases, Aa en Y. G-perms zijn het lastigst uit elkaar te houden en komen meestal als laatste.",
+                "Aa, Ab, E en Ja beginnen met x of x', waarmee je de hele kubus draait. M draait de middelste laag tussen L en R."
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "F2L (de eerste twee lagen) komt in CFOP direct na het kruis. Je koppelt een hoek aan zijn edge en zet ze samen in hun slot. Er zijn 41 cases, elk getoond voor alle vier de slots, dus 164 algoritmes.",
+          "sections": [
+            {
+              "title": "Je case vinden",
+              "body": [
+                "Zoek de hoek en de edge die in het slot horen en kijk waar ze zitten:"
+              ],
+              "list": [
+                "Allebei boven, drie of vier zetten van het slot: vrije paren, cases 1 tot en met 4.",
+                "Allebei boven en tegen elkaar, maar verkeerd gekoppeld: verbonden paren, 10 cases.",
+                "Allebei boven en los van elkaar: gesplitste paren, 10 cases.",
+                "Hoek al in het slot, edge boven: 6 cases.",
+                "Edge al in het slot, hoek boven: 6 cases.",
+                "Allebei in het slot, maar verkeerd: 5 cases."
+              ]
+            },
+            {
+              "title": "Leer eerst de korte inserts",
+              "body": [
+                "Cases 1 tot en met 4 zijn het waard om te begrijpen voordat je iets uit je hoofd leert. Van de andere 148 algoritmes eindigen er 108 met hetzelfde soort insert: een zijkant draaien, de bovenste laag draaien en de zijkant terugdraaien, zoals in R U R'."
+              ]
+            },
+            {
+              "title": "De achterste slots",
+              "body": [
+                "De achterste slots hebben eigen algoritmes, dus je hoeft de kubus niet eerst te draaien. Geen van de 164 bevat een kubusrotatie. Kleine letters zoals d en f draaien twee lagen tegelijk."
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "2-Look OLL maakt het bovenvlak in twee stappen één kleur: eerst een kruis, dan de hoeken. Je hebt er 9 algoritmes voor nodig, tegen 57 voor volledige OLL.",
+          "sections": [
+            {
+              "title": "Stap 1: het kruis",
+              "body": [
+                "Kijk alleen naar de edges bovenop."
+              ],
+              "list": [
+                "Lijn: houd hem van links naar rechts en doe Bar.",
+                "L: houd hem achter en links en doe L shape.",
+                "Punt, zonder edge die naar boven wijst: doe Bar, dan U2, dan L shape."
+              ],
+              "after": [
+                "Is het kruis er al, ga dan meteen door naar de hoeken."
+              ]
+            },
+            {
+              "title": "Stap 2: de hoeken",
+              "body": [
+                "Tel de hoeken die al naar boven wijzen. Geen betekent H of Pi, één betekent Sune of Antisune, twee betekent T, U of L. Aan de afbeelding zie je welke het is."
+              ]
+            },
+            {
+              "title": "Door naar volledige OLL",
+              "body": [
+                "Deze negen horen bij de volledige set. Bar en L shape zijn OLL 45 en 44, en de hoek-cases zijn OLL 21 tot en met 27, dus er blijven 48 cases over om te leren."
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "2-Look PLL maakt de kubus in twee stappen af, eerst de hoeken en dan de edges. Je hebt 6 algoritmes nodig om te beginnen, en volledige PLL kan wachten.",
+          "sections": [
+            {
+              "title": "Stap 1: de hoeken",
+              "body": [
+                "Zoek headlights, twee hoeken van dezelfde kleur aan één kant."
+              ],
+              "list": [
+                "Aan één kant: houd ze achter en doe Matching Corners. Dit komt het vaakst voor, in ongeveer vier van de zes solves.",
+                "Aan geen enkele kant: doe No Matching, vanuit elke hoek.",
+                "Aan alle vier de kanten: de hoeken zijn klaar."
+              ]
+            },
+            {
+              "title": "Stap 2: de edges",
+              "body": [
+                "Is één kant helemaal één kleur, houd die dan achter en kijk naar de voorste edge. Heeft die de kleur van de rechterkant, doe dan Ua. Heeft die de kleur van de linkerkant, doe dan Ub.",
+                "Is geen enkele kant één kleur, dan is het H of Z. Bij H heeft de edge tussen de headlights de kleur van de overkant, bij Z die van een kant ernaast."
+              ]
+            },
+            {
+              "title": "Wat je al hebt van volledige PLL",
+              "body": [
+                "Matching Corners lost de Aa-perm op en No Matching de Y-perm. Met de vier edge-cases zijn dat er 6 van de 21, dus er blijven er 15 over."
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "CLL (hoeken van de laatste laag) maakt een 2x2 af met één algoritme zodra de onderste laag is opgelost. De 40 cases zijn verdeeld in 7 groepen.",
+          "sections": [
+            {
+              "title": "De groep vinden",
+              "body": [
+                "Tel de hoeken waarvan de bovenkleur al naar boven wijst:"
+              ],
+              "list": [
+                "Geen: H (4 cases) of Pi (6).",
+                "Eén: Sune of Antisune (elk 6).",
+                "Twee: T, U of L (elk 6)."
+              ],
+              "after": [
+                "Binnen een groep ziet de bovenkant er bij elke case hetzelfde uit. Aan de kleuren op de zijkanten zie je welke het is."
+              ]
+            },
+            {
+              "title": "Vijf die je misschien kent van de 3x3",
+              "body": [
+                "Sommige CLL-algoritmes zijn OLL-algoritmes van de 3x3, hooguit met één draai van de bovenste laag ervoor. CLL Sune 6 is OLL 27, CLL AS 1 is OLL 26, CLL T 1 is OLL 33, CLL U 1 is OLL 45 en CLL L 4 is OLL 35."
+              ]
+            },
+            {
+              "title": "Na CLL",
+              "body": [
+                "EG-1 en EG-2 gebruik je als je maar één vlak hebt gebouwd en de onderste hoeken nog verwisseld zijn. EG-1 is voor twee hoeken naast elkaar, EG-2 voor twee diagonale."
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "PBL (permutatie van beide lagen) is de laatste stap van de Ortega-methode op de 2x2. Het boven- en ondervlak hebben elk al één kleur, en één algoritme zet de hoeken van beide lagen op hun plek.",
+          "sections": [
+            {
+              "title": "Wat de namen betekenen",
+              "body": [
+                "Het eerste woord is de bovenste laag, het tweede de onderste. Adj betekent dat twee hoeken naast elkaar verwisseld zijn, Diag dat het twee diagonale zijn. Eén woord betekent dat de onderste laag al is opgelost.",
+                "Om een laag te lezen kijk je rondom naar de zijkanten en zoek je een balk: twee gelijke kleuren naast elkaar. Een Adj-laag heeft één balk, een Diag-laag geen en een opgeloste laag vier."
+              ],
+              "table": {
+                "head": [
+                  "Case",
+                  "Hoe je hem vasthoudt",
+                  "Hoe vaak"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "Balk links",
+                    "8 op 36"
+                  ],
+                  [
+                    "Diag",
+                    "Maakt niet uit",
+                    "2 op 36"
+                  ],
+                  [
+                    "Adj Adj",
+                    "Beide balken achter",
+                    "16 op 36"
+                  ],
+                  [
+                    "Adj Diag",
+                    "Bovenste balk voor",
+                    "8 op 36, samen met Diag Adj"
+                  ],
+                  [
+                    "Diag Adj",
+                    "Onderste balk links",
+                    "8 op 36, samen met Adj Diag"
+                  ],
+                  [
+                    "Diag Diag",
+                    "Maakt niet uit",
+                    "1 op 36"
+                  ]
+                ]
+              },
+              "after": [
+                "Is alleen de onderste laag verkeerd, draai de kubus dan om en het wordt Adj of Diag."
+              ]
+            },
+            {
+              "title": "Leer eerst Adj Adj",
+              "body": [
+                "Die komt in bijna de helft van alle solves voor en kost zeven zetten. Diag Diag is de zeldzaamste en de kortste: R2 F2 R2."
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "PLL parity laat de laatste laag van een 4x4 achter in een stand die op een 3x3 nooit voorkomt, omdat elke 4x4-edge uit twee stukjes bestaat. Het gebeurt in ongeveer de helft van alle solves. Elk van deze 22 algoritmes lost de parity en de PLL samen op.",
+          "sections": [
+            {
+              "title": "Is het parity?",
+              "body": [
+                "Is de bovenkant één kleur en hoort de case niet bij de 21 PLL's, dan is het parity. Headlights beperken de keuze, net als op de 3x3:"
+              ],
+              "list": [
+                "Aan alle vier de kanten: OPP Parity (twee edges tegenover elkaar verwisseld), Adj Parity (twee edges naast elkaar verwisseld), CwO, CcwO of W.",
+                "Aan geen enkele kant: Diag C, Q, Sa, Sb of X.",
+                "Aan één kant: de andere 12."
+              ]
+            },
+            {
+              "title": "Begin met OPP Parity",
+              "body": [
+                "De zes zetten zijn 2R2 U2 2R2 Uw2 2R2 Uw2, en 18 van de 22 algoritmes bevatten die of een heel vergelijkbare variant. Een aantal is een PLL die je kent met deze zetten erbij: Pj begint met de T-perm, Pa met de Jb-perm, Sa en Sb met de Y-perm.",
+                "Zolang je de hele set niet kent, doe je eerst OPP Parity. Wat overblijft is een gewone PLL."
+              ]
+            },
+            {
+              "title": "Algoritmes lezen",
+              "body": [
+                "2R is de binnenste laag naast R, los gedraaid. Rw draait de buitenste twee lagen en 3Rw de buitenste drie. Een kleine u is hetzelfde als Uw."
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2847,6 +3115,28 @@
     "music_stop": "Stoppen",
     "music_rate_limit": "Even wachten voordat je opnieuw zoekt",
     "scramble_the_cube": "Scramble de kubus",
+    "intro_sections": [
+      {
+        "title": "Race met vrienden op dezelfde scramble",
+        "body": [
+          "In een room krijgt iedereen dezelfde scramble. Je lost je eigen kubus op waar je ook bent, en je tijd verschijnt op ieders scherm als je klaar bent. Zodra iedereen klaar is, komt de volgende scramble vanzelf.",
+          "Maak een room, stuur je vrienden de link en start als ze er zijn. Een nieuwe room heeft plek voor 8 personen en je kunt dat verhogen naar 16. Is hij vol, dan kunnen anderen vragen of ze mee mogen doen en beslis jij. Iedereen kan meedoen, tenzij je een wachtwoord instelt."
+        ]
+      },
+      {
+        "title": "Waarmee je kunt racen",
+        "body": [
+          "In rooms vind je 2x2 tot 7x7, Clock, Megaminx, Pyraminx, Skewb, Square-1 en FTO. Je kunt timen met het toetsenbord, het touchscreen of een StackMat, of je tijd zelf intypen. Smart cubes, de GAN Timer en de QiYi Timer werken ook in rooms, met een Pro-lidmaatschap."
+        ]
+      },
+      {
+        "title": "Tijdens de race",
+        "body": [
+          "De tabel toont elke ronde, met ieders gemiddelde en aantal gewonnen rondes. Tik op een ronde om de scramble nog eens te zien. Klopt je laatste tijd niet, dan kun je hem verbeteren en de tabel markeert hem als bewerkt. Elke room heeft een chat, en je kunt iemand moderator maken om je te helpen. Wie alleen wil kijken, kan toeschouwer worden, en de ronde wacht niet op hen.",
+          "Je hebt een account nodig om mee te doen. Een room sluit als de laatste persoon weggaat."
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "Kamertemperatuur",
       "level": {
@@ -3958,7 +4248,7 @@
     "trainer_title": "Rubik's kubus algoritme-trainer: OLL, PLL, F2L, ZBLL, PLL-herkenning en Cross | ZKT Timer",
     "trainer_description": "Oefen OLL, PLL, F2L, ZBLL en meer, maak je eigen algoritmesets en deel ze. PLL-herkenning, Cross- en xcross-training, zet-voor-zet tracking met een smart cube. Elk algoritme houdt zijn eigen tijden bij.",
     "trainer_algorithms_title": "Algoritme-trainer: OLL, PLL, F2L en meer | ZKT Timer",
-    "trainer_algorithms_description": "Oefen OLL, PLL, F2L, ZBLL en nog 43 andere categorieën, stel je eigen sets samen en deel ze.",
+    "trainer_algorithms_description": "Oefen OLL, PLL, F2L, ZBLL en veel andere categorieën, stel je eigen sets samen en deel ze.",
     "trainer_category_title": "{{name}} trainer: {{count}} algoritmes | ZKT Timer",
     "trainer_category_heading": "{{longName}} ({{name}})",
     "trainer_category_description": "{{heading}}. {{lead}} Alle {{count}} cases met afbeeldingen en algoritmes. Oefen ze met een timer; elk algoritme houdt zijn eigen tijden bij.",
@@ -4032,7 +4322,7 @@
       {
         "id": "what-is",
         "q": "Wat is ZKT Timer?",
-        "a": "ZKT Timer is een van de meest geavanceerde online Rubik's kubus timers. Het meet je speedcube-tijden tot op de milliseconde nauwkeurig, biedt officiële WCA-scrambles, gedetailleerde statistieken en prestatie-analyses. Met functies zoals live race rooms, ondersteuning voor smart cubes en een algoritme-trainer."
+        "a": "ZKT Timer is een Rubik's kubus timer voor web, iOS en Android. Het meet je speedcube-tijden tot op de milliseconde nauwkeurig, maakt scrambles voor de WCA-puzzels, biedt gedetailleerde statistieken en prestatie-analyses. Met functies zoals live race rooms, ondersteuning voor smart cubes en een algoritme-trainer."
       },
       {
         "id": "hoe-werkt-het",
@@ -4042,7 +4332,7 @@
       {
         "id": "kubustypes",
         "q": "Welke soorten kubussen worden ondersteund?",
-        "a": "ZKT Timer ondersteunt alle officiële WCA-onderdelen: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded en meer. Voor elk onderdeel worden officiële WCA-scramble-algoritmes gebruikt."
+        "a": "ZKT Timer ondersteunt alle officiële WCA-onderdelen: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded en meer. Elke puzzel heeft zijn eigen scramblegenerator."
       },
       {
         "id": "offline",
@@ -4052,12 +4342,12 @@
       {
         "id": "wca-officieel",
         "q": "Is dit een officiële WCA-timer?",
-        "a": "ZKT Timer gebruikt officiële WCA-scramble-algoritmes en is gemaakt voor trainingsdoeleinden. Fysieke Stackmat Timers zijn verplicht bij officiële WCA-wedstrijden. ZKT Timer is ideaal voor oefenen, training en het bijhouden van statistieken."
+        "a": "Nee. ZKT Timer is een trainingstool. Fysieke Stackmat Timers zijn verplicht bij officiële WCA-wedstrijden. ZKT Timer is ideaal voor oefenen, training en het bijhouden van statistieken."
       },
       {
         "id": "apparaten",
         "q": "Welke apparaten worden ondersteund?",
-        "a": "ZKT Timer werkt in alle moderne browsers. Windows, macOS, Linux, Android en iOS worden ondersteund. Je kunt de app als PWA installeren op je telefoon. Hij werkt ook met smart cubes (GAN, MoYu) en de Stackmat Timer."
+        "a": "ZKT Timer werkt in alle moderne browsers. Windows, macOS, Linux, Android en iOS worden ondersteund. Je kunt de app als PWA installeren op je telefoon. Hij werkt ook met smart cubes (GAN, MoYu, QiYi en andere) en de Stackmat Timer."
       },
       {
         "id": "gegevensbeveiliging",
@@ -4077,7 +4367,7 @@
       {
         "id": "smart-cube",
         "q": "Hoe verbind ik een smart cube?",
-        "a": "ZKT Timer ondersteunt smart cubes van GAN, Giiker en Particula via Bluetooth. Zet op mobiel Bluetooth aan en gebruik de Capacitor BLE-plugin; gebruik in browsers Chrome of Edge met Web Bluetooth-ondersteuning. Open het Smart Cube-menu in de timer, tik op Scannen en koppel je apparaat. Zodra de kubus verbonden is, start en stopt de timer automatisch op basis van de toestand van de kubus."
+        "a": "ZKT Timer maakt via Bluetooth verbinding met smart cubes. Ondersteunde merken: {{brands}}. Gebruik in een browser Chrome of Edge, want Safari ondersteunt geen Web Bluetooth. De apps voor iOS en Android hebben die beperking niet. Kies op de timerpagina Smart Cube als timertype, druk op Verbinden en kies je kubus uit de lijst. Zorg de eerste keer dat de kubus opgelost is en synchroniseer hem. Na het scramblen start de tijd bij je eerste draai en stopt hij zodra de kubus is opgelost."
       },
       {
         "id": "stackmat",
@@ -4112,7 +4402,7 @@
       {
         "id": "scramble-algoritme",
         "q": "Welk scramble-algoritme gebruikt ZKT Timer?",
-        "a": "ZKT Timer gebruikt dezelfde scramble-engine als csTimer, dé standaard binnen speedcubing. Dit omvat WCA-conforme random-state scrambles voor 2x2, 3x3, 4x4, Pyraminx, Megaminx, Skewb, Square-1, Clock en meer. Alle scrambles voldoen aan de WCA-reglementen."
+        "a": "De scramblegeneratoren zijn overgenomen uit csTimer. Voor 2x2, 3x3, Pyraminx, Skewb, Square-1, Clock en FTO kiest ZKT Timer een willekeurige stand en berekent het de zetten die daarheen leiden (random state). Scrambles voor 4x4, 5x5, 6x6, 7x7 en Megaminx zijn reeksen willekeurige zetten; een 4x4-scramble heeft er 40. Ze zijn allemaal bedoeld om te oefenen. Officiële wedstrijden gebruiken scrambles uit het eigen programma van de WCA."
       },
       {
         "id": "battle",
@@ -5306,7 +5596,7 @@
   "welcome_inside": {
     "title": "Wat zit er in de app",
     "lede": "Alles op deze lijst zit vandaag al in ZKT Timer. Regels met Pro zijn inbegrepen bij een Pro-lidmaatschap.",
-    "platforms": "Op het web, iOS en Android, in het Turks, Engels, Spaans, Russisch en Chinees.",
+    "platforms": "ZKT Timer werkt in de browser en als app op iOS en Android, in {{languages}} talen.",
     "timer": {
       "title": "Timer",
       "inspection": "15 seconden WCA-inspectie met automatische +2 en DNF",
@@ -6798,7 +7088,7 @@
         "steps": [
           "Zet de kubus aan en houd hem dicht bij je apparaat.",
           "Kies op de timerpagina voor Smart Cube in het menu voor timertype.",
-          "Druk op Scannen en kies je kubus uit de lijst.",
+          "Druk op Verbinden en kies je kubus uit de lijst.",
           "Zet de kubus bij de eerste verbinding op opgelost en synchroniseer hem."
         ],
         "notes": [

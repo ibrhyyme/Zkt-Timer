@@ -748,7 +748,7 @@
     "landing_algorithms_title": "Trainer Rumus",
     "landing_algorithms_desc": "Latih OLL, PLL, F2L, dan lainnya. Pantau waktu dan progresmu di setiap kasus.",
     "landing_algorithms_features": "Fitur utama",
-    "landing_algorithms_feat1": "43 kategori di 6 puzzle",
+    "landing_algorithms_feat1": "Rumus untuk 2x2, 3x3, 4x4, Pyraminx, Square-1, dan lainnya",
     "landing_algorithms_feat2": "Waktu terbaik, Ao5, dan Ao12 untuk setiap kasus",
     "landing_algorithms_feat3": "Tambah rumus ke dalam set dengan satu ketukan",
     "landing_algorithms_feat4": "Latihan dengan smart cube",
@@ -958,6 +958,274 @@
       "preset_delete": "Hapus preset",
       "guide_practice_button": "Latihan",
       "pb_mastered": "Dikuasai"
+    },
+    "cat_page": {
+      "heading": "Rumus {{name}}: semua {{count}} kasus",
+      "how_to": "Pilih kasus yang ingin kamu latih lalu tekan Mulai Latihan. Waktu terbaik dan Ao5 disimpan untuk setiap rumus.",
+      "pattern_label": "{{name}}, {{group}}, dilihat dari atas",
+      "related": "Set terkait",
+      "text": {
+        "oll": {
+          "intro": "OLL (Orientation of the Last Layer) membuat seluruh sisi atas menjadi satu warna setelah dua lapisan pertama selesai. Di bawah ini ada semua 57 kasus, masing-masing dengan gambar dan rumusnya.",
+          "sections": [
+            {
+              "title": "Cara kasus dikelompokkan",
+              "body": [
+                "Kelompoknya mengikuti jumlah edge yang sudah menghadap ke atas. Di beberapa kasus keempatnya sudah. Di kasus lain, seperti bentuk L, T, P, dan W, ada dua. Di kasus dot tidak ada sama sekali."
+              ]
+            },
+            {
+              "title": "Mulai dari mana",
+              "body": [
+                "Kalau kamu sudah tahu 2-Look OLL, 9 atau 10 di antaranya sudah kamu hafal. Mulai dari kasus yang edge-nya sudah terorientasi, lalu lanjut ke bentuk T dan L. Banyak rumus merupakan cerminan atau kebalikan satu sama lain, jadi belajar berpasangan akan membantu. Kasus dot biasanya paling lambat dan kebanyakan orang menyimpannya untuk terakhir."
+              ]
+            },
+            {
+              "title": "Cara membaca rumus",
+              "body": [
+                "Huruf kecil (r, l, f) memutar dua lapisan sekaligus. M dan S memutar lapisan tengah: M ada di antara L dan R, S di antara F dan B."
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "PLL (Permutation of the Last Layer) adalah langkah terakhir CFOP. Sisi atas sudah satu warna, dan salah satu dari 21 rumus ini memindahkan kepingannya ke tempat yang benar.",
+          "sections": [
+            {
+              "title": "Mengenali kasus dari headlights",
+              "body": [
+                "Headlights adalah dua corner sewarna di satu sisi lapisan atas. Hitung ada di berapa sisi:"
+              ],
+              "list": [
+                "Keempat sisi: hanya edge yang salah tempat. Kasusnya H, Z, Ua, atau Ub.",
+                "Satu sisi: A, F, G, J, R, atau T perm.",
+                "Tidak ada: E, Na, Nb, V, atau Y."
+              ],
+              "after": [
+                "Lalu cari sisi yang ketiga kepingannya sewarna. Hanya Ua, Ub, F, Ja, dan Jb yang punya."
+              ]
+            },
+            {
+              "title": "Mulai dari mana",
+              "body": [
+                "Kasus PLL lebih sedikit daripada OLL dan muncul di hampir setiap solve, jadi kebanyakan orang mempelajarinya lebih dulu. Kalau kamu tahu 2-Look PLL, kamu sudah punya enam dari 21: empat kasus edge, Aa, dan Y. G perm paling sulit dibedakan dan biasanya dipelajari terakhir.",
+                "Aa, Ab, E, dan Ja dimulai dengan x atau x', yang memutar seluruh cube. M memutar lapisan tengah di antara L dan R."
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "F2L (First Two Layers) dikerjakan tepat setelah cross di CFOP. Kamu memasangkan corner dengan edge-nya lalu memasukkan keduanya ke slot bersamaan. Ada 41 kasus, masing-masing ditampilkan untuk keempat slot, jadi totalnya 164 rumus.",
+          "sections": [
+            {
+              "title": "Mencari kasusmu",
+              "body": [
+                "Cari corner dan edge yang menjadi milik slot itu, lalu lihat posisinya:"
+              ],
+              "list": [
+                "Keduanya di atas, tiga atau empat langkah lagi masuk: free pair, kasus 1 sampai 4.",
+                "Keduanya di atas dan menempel, tapi pasangannya salah: connected pair, 10 kasus.",
+                "Keduanya di atas dan terpisah: split pair, 10 kasus.",
+                "Corner sudah di slot, edge di atas: 6 kasus.",
+                "Edge sudah di slot, corner di atas: 6 kasus.",
+                "Keduanya di slot, tapi salah: 5 kasus."
+              ]
+            },
+            {
+              "title": "Pelajari insert pendek lebih dulu",
+              "body": [
+                "Kasus 1 sampai 4 sebaiknya kamu pahami sebelum menghafal apa pun. Dari 148 rumus lainnya, 108 berakhir dengan jenis insert yang sama: putar sisi samping, putar lapisan atas, lalu kembalikan sisi samping, seperti R U R'."
+              ]
+            },
+            {
+              "title": "Menyelesaikan slot belakang",
+              "body": [
+                "Slot belakang punya rumus sendiri, jadi kamu tidak perlu memutar cube dulu. Tidak satu pun dari 164 rumus ini memuat rotasi cube. Huruf kecil seperti d dan f memutar dua lapisan sekaligus."
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "2-Look OLL membuat sisi atas satu warna dalam dua langkah: cross dulu, lalu corner. Cukup 9 rumus, sedangkan OLL lengkap ada 57.",
+          "sections": [
+            {
+              "title": "Langkah 1: cross",
+              "body": [
+                "Lihat edge di atas saja."
+              ],
+              "list": [
+                "Line: pegang dari kiri ke kanan, lalu lakukan Bar.",
+                "L: pegang supaya ada di belakang dan kiri, lalu lakukan L shape.",
+                "Dot, tanpa edge yang menghadap ke atas: lakukan Bar, lalu U2, lalu L shape."
+              ],
+              "after": [
+                "Kalau cross sudah ada, langsung ke corner."
+              ]
+            },
+            {
+              "title": "Langkah 2: corner",
+              "body": [
+                "Hitung corner yang sudah menghadap ke atas. Tidak ada berarti H atau Pi, satu berarti Sune atau Antisune, dua berarti T, U, atau L. Gambarnya menunjukkan yang mana."
+              ]
+            },
+            {
+              "title": "Lanjut ke OLL lengkap",
+              "body": [
+                "Sembilan kasus ini bagian dari set lengkap. Bar dan L shape adalah OLL 45 dan 44, dan kasus corner adalah OLL 21 sampai 27, jadi tinggal 48 kasus lagi."
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "2-Look PLL menyelesaikan cube dalam dua langkah, corner lalu edge. Kamu butuh 6 rumus untuk mulai, dan PLL lengkap bisa menyusul.",
+          "sections": [
+            {
+              "title": "Langkah 1: corner",
+              "body": [
+                "Cari headlights, yaitu dua corner sewarna di satu sisi."
+              ],
+              "list": [
+                "Ada di satu sisi: pegang di belakang dan lakukan Matching Corners. Ini yang paling sering, sekitar empat dari enam solve.",
+                "Tidak ada: lakukan No Matching, dari arah mana saja.",
+                "Ada di keempat sisi: corner sudah selesai."
+              ]
+            },
+            {
+              "title": "Langkah 2: edge",
+              "body": [
+                "Kalau ada satu sisi yang satu warna, pegang di belakang dan lihat edge depan. Kalau warnanya sama dengan sisi kanan, lakukan Ua. Kalau sama dengan sisi kiri, lakukan Ub.",
+                "Kalau tidak ada sisi yang satu warna, kasusnya H atau Z. Di H, edge di antara headlights berwarna sisi seberang; di Z, warna sisi sebelahnya."
+              ]
+            },
+            {
+              "title": "Yang sudah kamu punya dari PLL lengkap",
+              "body": [
+                "Matching Corners menyelesaikan Aa perm dan No Matching menyelesaikan Y perm. Ditambah empat kasus edge, itu 6 dari 21, jadi tinggal 15."
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "CLL (Corners of the Last Layer) menyelesaikan 2x2 dengan satu rumus setelah lapisan bawah selesai. 40 kasusnya terbagi dalam 7 kelompok.",
+          "sections": [
+            {
+              "title": "Mencari kelompoknya",
+              "body": [
+                "Hitung corner yang warna atasnya sudah menghadap ke atas:"
+              ],
+              "list": [
+                "Tidak ada: H (4 kasus) atau Pi (6).",
+                "Satu: Sune atau Antisune (masing-masing 6).",
+                "Dua: T, U, atau L (masing-masing 6)."
+              ],
+              "after": [
+                "Sisi atas terlihat sama untuk setiap kasus dalam satu kelompok. Warna di sisi samping yang membedakannya."
+              ]
+            },
+            {
+              "title": "Lima yang mungkin sudah kamu tahu dari 3x3",
+              "body": [
+                "Beberapa rumus CLL adalah rumus OLL 3x3, paling-paling ditambah satu putaran lapisan atas di depan. CLL Sune 6 adalah OLL 27, CLL AS 1 adalah OLL 26, CLL T 1 adalah OLL 33, CLL U 1 adalah OLL 45, dan CLL L 4 adalah OLL 35."
+              ]
+            },
+            {
+              "title": "Setelah CLL",
+              "body": [
+                "EG-1 dan EG-2 dipakai saat kamu baru membuat satu sisi dan corner bawah masih tertukar. EG-1 untuk dua corner yang bersebelahan, EG-2 untuk yang diagonal."
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "PBL (Permutation of Both Layers) adalah langkah terakhir metode Ortega di 2x2. Sisi atas dan bawah sudah satu warna, dan satu rumus menempatkan corner di kedua lapisan.",
+          "sections": [
+            {
+              "title": "Arti namanya",
+              "body": [
+                "Kata pertama adalah lapisan atas dan kata kedua lapisan bawah. Adj berarti dua corner bersebelahan tertukar, Diag berarti dua corner diagonal. Kalau hanya satu kata, lapisan bawah sudah selesai.",
+                "Untuk membaca satu lapisan, lihat sisi-sisi sampingnya dan cari bar, yaitu dua warna sama yang bersebelahan. Lapisan Adj punya satu bar, lapisan Diag tidak punya, dan lapisan yang selesai punya empat."
+              ],
+              "table": {
+                "head": [
+                  "Kasus",
+                  "Cara memegang",
+                  "Seberapa sering"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "Bar di kiri",
+                    "8 dari 36"
+                  ],
+                  [
+                    "Diag",
+                    "Dari sisi mana saja",
+                    "2 dari 36"
+                  ],
+                  [
+                    "Adj Adj",
+                    "Kedua bar di belakang",
+                    "16 dari 36"
+                  ],
+                  [
+                    "Adj Diag",
+                    "Bar atas di depan",
+                    "8 dari 36, digabung dengan Diag Adj"
+                  ],
+                  [
+                    "Diag Adj",
+                    "Bar bawah di kiri",
+                    "8 dari 36, digabung dengan Adj Diag"
+                  ],
+                  [
+                    "Diag Diag",
+                    "Dari sisi mana saja",
+                    "1 dari 36"
+                  ]
+                ]
+              },
+              "after": [
+                "Kalau hanya lapisan bawah yang salah, balikkan cube dan kasusnya menjadi Adj atau Diag."
+              ]
+            },
+            {
+              "title": "Pelajari Adj Adj lebih dulu",
+              "body": [
+                "Kasus ini muncul di hampir separuh solve dan butuh tujuh langkah. Diag Diag paling jarang dan paling pendek: R2 F2 R2."
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "PLL parity membuat lapisan terakhir 4x4 berada di posisi yang tidak mungkin ada di 3x3, karena setiap edge 4x4 terdiri dari dua kepingan. Ini terjadi di sekitar separuh solve. Setiap rumus dari 22 ini menyelesaikan parity dan PLL sekaligus.",
+          "sections": [
+            {
+              "title": "Apakah ini parity?",
+              "body": [
+                "Kalau sisi atas sudah satu warna dan kasusnya bukan salah satu dari 21 PLL, berarti itu parity. Headlights mempersempit pilihan, seperti di 3x3:"
+              ],
+              "list": [
+                "Di keempat sisi: OPP Parity (dua edge berseberangan tertukar), Adj Parity (dua edge bersebelahan tertukar), CwO, CcwO, atau W.",
+                "Tidak ada: Diag C, Q, Sa, Sb, atau X.",
+                "Di satu sisi: 12 kasus lainnya."
+              ]
+            },
+            {
+              "title": "Mulai dari OPP Parity",
+              "body": [
+                "Enam langkahnya adalah 2R2 U2 2R2 Uw2 2R2 Uw2, dan 18 dari 22 rumus memuatnya atau variasi yang sangat mirip. Beberapa adalah PLL yang sudah kamu kenal ditambah langkah ini: Pj dimulai dengan T perm, Pa dengan Jb perm, Sa dan Sb dengan Y perm.",
+                "Selama belum hafal semuanya, lakukan OPP Parity dulu. Sisanya PLL biasa."
+              ]
+            },
+            {
+              "title": "Cara membaca rumus",
+              "body": [
+                "2R adalah lapisan dalam di sebelah R, diputar sendirian. Rw memutar dua lapisan terluar dan 3Rw tiga lapisan terluar. Huruf kecil u sama dengan Uw."
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2818,6 +3086,28 @@
     "music_stop": "Berhenti",
     "music_rate_limit": "Tunggu sebentar sebelum mencari lagi",
     "scramble_the_cube": "Acak kubus",
+    "intro_sections": [
+      {
+        "title": "Balapan dengan teman di scramble yang sama",
+        "body": [
+          "Semua orang di dalam room mendapat scramble yang sama. Kamu menyelesaikan cube milikmu dari mana saja, dan waktumu muncul di layar semua orang begitu kamu selesai. Setelah semua selesai, scramble berikutnya muncul sendiri.",
+          "Buat room, kirim tautannya ke teman, dan mulai saat mereka sudah masuk. Room baru menampung 8 orang dan bisa kamu naikkan sampai 16. Kalau penuh, orang lain bisa meminta bergabung dan kamu yang memutuskan. Siapa pun bisa masuk kecuali kamu memasang kata sandi."
+        ]
+      },
+      {
+        "title": "Bisa balapan pakai apa saja",
+        "body": [
+          "Room mendukung 2x2 sampai 7x7, Clock, Megaminx, Pyraminx, Skewb, Square-1, dan FTO. Kamu bisa memakai keyboard, layar sentuh, atau StackMat, atau mengetik waktunya sendiri. Smart cube, GAN Timer, dan QiYi Timer juga bisa dipakai di room, dengan keanggotaan Pro."
+        ]
+      },
+      {
+        "title": "Selama balapan",
+        "body": [
+          "Tabel menampilkan setiap ronde, lengkap dengan rata-rata dan jumlah kemenangan tiap orang. Ketuk satu ronde untuk melihat scramble-nya lagi. Kalau waktu terakhirmu salah, kamu bisa memperbaikinya dan tabel menandainya sebagai sudah diedit. Setiap room punya chat, dan kamu bisa menjadikan seseorang moderator untuk membantu mengelolanya. Yang hanya ingin menonton bisa pindah menjadi penonton, dan ronde tidak menunggu mereka.",
+          "Kamu butuh akun untuk bergabung. Room ditutup saat orang terakhir keluar."
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "Suhu ruangan",
       "level": {
@@ -3923,7 +4213,7 @@
     "trainer_title": "Trainer Rumus Rubik: OLL, PLL, F2L, ZBLL, Pengenalan PLL, dan Cross | ZKT Timer",
     "trainer_description": "Latihan OLL, PLL, F2L, ZBLL, dan lainnya, buat set rumus kamu sendiri lalu bagikan. Latihan pengenalan PLL, Cross, dan XCross, pelacakan langkah demi langkah pakai smart cube. Tiap rumus mencatat waktunya sendiri.",
     "trainer_algorithms_title": "Trainer Rumus: OLL, PLL, F2L, dan lainnya | ZKT Timer",
-    "trainer_algorithms_description": "Latihan OLL, PLL, F2L, ZBLL, dan 43 kategori lainnya, buat set kamu sendiri dan bagikan.",
+    "trainer_algorithms_description": "Latihan OLL, PLL, F2L, ZBLL, dan banyak kategori lain, buat set kamu sendiri dan bagikan.",
     "trainer_category_title": "Trainer {{name}}: {{count}} rumus | ZKT Timer",
     "trainer_category_heading": "{{longName}} ({{name}})",
     "trainer_category_description": "{{heading}}. {{lead}} Semua {{count}} kasus lengkap dengan gambar dan rumus. Latih di timer; setiap rumus mencatat waktunya sendiri.",
@@ -3996,7 +4286,7 @@
       {
         "id": "what-is",
         "q": "Apa itu ZKT Timer?",
-        "a": "ZKT Timer adalah salah satu platform timer rubik online tercanggih. Aplikasi ini mengukur waktu solve speedcubing kamu dengan presisi milidetik, menyediakan acakan resmi WCA, statistik detail, dan analisis performa. Fiturnya meliputi room balapan langsung, dukungan smart cube, serta trainer rumus."
+        "a": "ZKT Timer adalah timer rubik untuk web, iOS, dan Android. Aplikasi ini mengukur waktu solve speedcubing kamu dengan presisi milidetik, membuat scramble untuk puzzle WCA, serta menyediakan statistik detail dan analisis performa. Fiturnya meliputi room balapan langsung, dukungan smart cube, serta trainer rumus."
       },
       {
         "id": "how-works",
@@ -4006,7 +4296,7 @@
       {
         "id": "cube-types",
         "q": "Jenis rubik apa saja yang didukung?",
-        "a": "ZKT Timer mendukung semua kategori resmi WCA: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded, dan lainnya. Rumus scramble resmi WCA digunakan untuk setiap kategori."
+        "a": "ZKT Timer mendukung semua kategori resmi WCA: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded, dan lainnya. Setiap puzzle punya generator scramble sendiri."
       },
       {
         "id": "offline",
@@ -4016,12 +4306,12 @@
       {
         "id": "wca-official",
         "q": "Apakah ini timer resmi WCA?",
-        "a": "ZKT Timer memakai rumus scramble resmi WCA dan dibuat untuk latihan. Stackmat Timer fisik tetap diwajibkan untuk kompetisi resmi WCA. ZKT Timer sangat pas untuk latihan, melatih kecepatan, dan memantau statistik."
+        "a": "Tidak. ZKT Timer adalah alat untuk latihan. Stackmat Timer fisik tetap diwajibkan untuk kompetisi resmi WCA. ZKT Timer sangat pas untuk latihan, melatih kecepatan, dan memantau statistik."
       },
       {
         "id": "devices",
         "q": "Perangkat apa saja yang didukung?",
-        "a": "ZKT Timer berjalan di semua browser modern. Mendukung Windows, macOS, Linux, Android, dan iOS. Bisa juga diinstal sebagai PWA di HP kamu. Kompatibel pula dengan Smart Cube (GAN, MoYu) dan Stackmat Timer."
+        "a": "ZKT Timer berjalan di semua browser modern. Mendukung Windows, macOS, Linux, Android, dan iOS. Bisa juga diinstal sebagai PWA di HP kamu. Kompatibel pula dengan smart cube (GAN, MoYu, QiYi, dan lainnya) dan Stackmat Timer."
       },
       {
         "id": "data-safety",
@@ -4041,7 +4331,7 @@
       {
         "id": "smart-cube",
         "q": "Bagaimana cara menghubungkan smart cube?",
-        "a": "ZKT Timer mendukung smart cube GAN, Giiker, dan Particula via Bluetooth. Di HP, aktifkan Bluetooth dan gunakan plugin Capacitor BLE; di browser web, gunakan Chrome atau Edge yang mendukung Web Bluetooth. Buka menu Smart Cube dari timer, tekan Scan, lalu pasangkan dengan perangkatmu. Setelah terhubung, timer akan otomatis mulai dan berhenti sesuai kondisi kubus."
+        "a": "ZKT Timer terhubung ke smart cube lewat Bluetooth. Merek yang didukung: {{brands}}. Di browser, pakai Chrome atau Edge, karena Safari tidak mendukung Web Bluetooth. Aplikasi iOS dan Android tidak punya batasan ini. Di halaman timer, pilih Smart Cube sebagai tipe timer, tekan Hubungkan, lalu pilih cube kamu dari daftar. Saat pertama kali, pastikan cube dalam keadaan selesai lalu sinkronkan. Setelah kamu mengacak, waktu mulai dari putaran pertamamu dan berhenti saat cube selesai."
       },
       {
         "id": "stackmat",
@@ -4076,7 +4366,7 @@
       {
         "id": "scramble-algo",
         "q": "Rumus scramble apa yang dipakai ZKT Timer?",
-        "a": "ZKT Timer menggunakan mesin scramble yang sama dengan csTimer, standar utama di dunia speedcubing. Termasuk pengacak random-state standar WCA untuk 2x2, 3x3, 4x4, Pyraminx, Megaminx, Skewb, Square-1, Clock, dan lainnya. Semua scramble sesuai regulasi WCA."
+        "a": "Generator scramble diadaptasi dari csTimer. Untuk 2x2, 3x3, Pyraminx, Skewb, Square-1, Clock, dan FTO, ZKT Timer memilih satu posisi acak lalu menghitung langkah menuju posisi itu (random state). Scramble 4x4, 5x5, 6x6, 7x7, dan Megaminx berupa rangkaian langkah acak; untuk 4x4 ada 40 langkah. Semuanya untuk latihan. Kompetisi resmi memakai scramble dari program milik WCA sendiri."
       },
       {
         "id": "battle",
@@ -5270,7 +5560,7 @@
   "welcome_inside": {
     "title": "Fitur di aplikasi",
     "lede": "Semua fitur di daftar ini sudah ada di ZKT Timer sekarang. Fitur bertanda Pro tersedia dengan langganan Pro.",
-    "platforms": "Tersedia di web, iOS, dan Android dalam bahasa Turki, Inggris, Spanyol, Rusia, dan Mandarin.",
+    "platforms": "ZKT Timer berjalan di browser dan sebagai aplikasi di iOS dan Android, dalam {{languages}} bahasa.",
     "timer": {
       "title": "Timer",
       "inspection": "Inspeksi 15 detik WCA dengan +2 dan DNF otomatis",
@@ -6759,7 +7049,7 @@
         "steps": [
           "Nyalakan rubik dan dekatkan ke perangkatmu.",
           "Di halaman timer, pilih Smart Cube dari menu jenis timer.",
-          "Tekan Pindai dan pilih rubik milikmu dari daftar.",
+          "Tekan Hubungkan dan pilih rubik milikmu dari daftar.",
           "Saat pertama kali menghubungkan, pastikan rubik dalam kondisi solved lalu sinkronkan."
         ],
         "notes": [

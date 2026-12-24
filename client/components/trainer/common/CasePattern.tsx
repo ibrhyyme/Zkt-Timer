@@ -55,6 +55,8 @@ export interface CasePatternProps {
 	/** Stretch a 3D fallback player to the box (small thumbnails). */
 	fit?: boolean;
 	className?: string;
+	/** What the picture shows, in words. Without it the picture is decoration (its name stands next to it). */
+	label?: string;
 }
 
 /** Which picture a case gets; `use3D` when no pattern file has it. */
@@ -88,6 +90,7 @@ export default function CasePattern({
 	size,
 	fit = false,
 	className,
+	label,
 }: CasePatternProps) {
 	const kind = casePatternKind(category, algorithm);
 	const {isIso, isLL, isometricPattern, puzzlePattern, puzzlePatternType} = kind;
@@ -196,11 +199,14 @@ export default function CasePattern({
 			);
 		}
 	} else if (image) {
-		body = <img className={b('snapshot')} src={image} alt="" draggable={false} />;
+		body = <img className={b('snapshot')} src={image} alt={label ?? ''} draggable={false} />;
 	}
 
+	// An <img> carries the words itself; a drawn pattern has no alt, so its box does.
+	const spoken = !label ? {'aria-hidden': true} : image && !isometricPattern && !llPattern && !puzzlePattern ? {} : {role: 'img', 'aria-label': label};
+
 	return (
-		<div ref={boxRef} className={className ? `${b({fit})} ${className}` : b({fit})} style={style} aria-hidden="true">
+		<div ref={boxRef} className={className ? `${b({fit})} ${className}` : b({fit})} style={style} {...spoken}>
 			{body}
 		</div>
 	);

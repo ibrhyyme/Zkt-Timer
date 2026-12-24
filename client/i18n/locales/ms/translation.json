@@ -748,7 +748,7 @@
     "landing_algorithms_title": "Trainer Formula",
     "landing_algorithms_desc": "Latih OLL, PLL, F2L dan lain-lain. Pantau masa dan kemajuan bagi setiap kes.",
     "landing_algorithms_features": "Kandungan",
-    "landing_algorithms_feat1": "43 kategori merangkumi 6 puzzle",
+    "landing_algorithms_feat1": "Formula untuk 2x2, 3x3, 4x4, Pyraminx, Square-1 dan lain-lain",
     "landing_algorithms_feat2": "Masa terbaik, Ao5 dan Ao12 untuk setiap kes",
     "landing_algorithms_feat3": "Tambah formula ke dalam set dengan satu ketukan",
     "landing_algorithms_feat4": "Berlatih dengan smart cube",
@@ -958,6 +958,274 @@
       "preset_delete": "Padam pratetap",
       "guide_practice_button": "Latih",
       "pb_mastered": "Dikuasai"
+    },
+    "cat_page": {
+      "heading": "Formula {{name}}: kesemua {{count}} kes",
+      "how_to": "Pilih kes yang anda mahu latih dan tekan Mula Latihan. Masa terbaik dan Ao5 disimpan bagi setiap formula.",
+      "pattern_label": "{{name}}, {{group}}, dilihat dari atas",
+      "related": "Set berkaitan",
+      "text": {
+        "oll": {
+          "intro": "OLL (Orientation of the Last Layer) menjadikan seluruh muka atas satu warna selepas dua lapisan pertama siap. Kesemua 57 kes ada di bawah, setiap satu dengan gambar dan formulanya.",
+          "sections": [
+            {
+              "title": "Cara kes dikumpulkan",
+              "body": [
+                "Kumpulan mengikut bilangan edge yang sudah menghadap ke atas. Dalam sesetengah kes, keempat-empatnya sudah. Dalam kes lain, seperti bentuk L, T, P dan W, ada dua. Dalam kes titik, tiada langsung."
+              ]
+            },
+            {
+              "title": "Mula dari mana",
+              "body": [
+                "Jika anda tahu 2-Look OLL, anda sudah tahu 9 atau 10 daripadanya. Mula dengan kes yang edgenya sudah berorientasi, kemudian beralih ke bentuk T dan L. Banyak formula ialah cerminan atau songsangan antara satu sama lain, jadi belajar secara berpasangan memang membantu. Kes titik biasanya paling lambat dan ramai yang meninggalkannya untuk akhir."
+              ]
+            },
+            {
+              "title": "Cara membaca formula",
+              "body": [
+                "Huruf kecil (r, l, f) memusing dua lapisan serentak. M dan S memusing lapisan tengah: M terletak antara L dan R, S antara F dan B."
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "PLL (Permutation of the Last Layer) ialah langkah terakhir CFOP. Muka atas sudah satu warna, dan salah satu daripada 21 formula ini membawa kepingannya ke tempat yang betul.",
+          "sections": [
+            {
+              "title": "Mengecam kes melalui headlights",
+              "body": [
+                "Headlights ialah dua bucu yang sama warna pada satu sisi lapisan atas. Kira berapa sisi yang memilikinya:"
+              ],
+              "list": [
+                "Keempat-empat sisi: hanya edge yang salah tempat. Kesnya H, Z, Ua atau Ub.",
+                "Satu sisi: A, F, G, J, R atau T perm.",
+                "Tiada sisi: E, Na, Nb, V atau Y."
+              ],
+              "after": [
+                "Kemudian cari sisi yang ketiga-tiga kepingannya sama warna. Hanya Ua, Ub, F, Ja dan Jb yang ada."
+              ]
+            },
+            {
+              "title": "Mula dari mana",
+              "body": [
+                "PLL kurang kes berbanding OLL dan muncul dalam hampir setiap solve, jadi kebanyakan orang belajar PLL dahulu. Jika anda tahu 2-Look PLL, anda sudah ada enam daripada 21: empat kes edge, Aa dan Y. G perm paling sukar dibezakan dan biasanya dipelajari paling akhir.",
+                "Aa, Ab, E dan Ja bermula dengan x atau x', iaitu memusing seluruh kiub. M memusing lapisan tengah antara L dan R."
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "F2L (First Two Layers) datang sejurus selepas cross dalam CFOP. Anda padankan bucu dengan edgenya dan masukkan kedua-duanya ke dalam slot serentak. Ada 41 kes, setiap satu ditunjukkan untuk keempat-empat slot, menjadikan 164 formula.",
+          "sections": [
+            {
+              "title": "Mencari kes anda",
+              "body": [
+                "Cari bucu dan edge milik slot itu, kemudian lihat kedudukannya:"
+              ],
+              "list": [
+                "Kedua-duanya di atas, tiga atau empat langkah lagi untuk masuk: pasangan bebas, kes 1 hingga 4.",
+                "Kedua-duanya di atas dan bersentuhan, tetapi salah padanan: pasangan bersambung, 10 kes.",
+                "Kedua-duanya di atas dan berjauhan: pasangan terpisah, 10 kes.",
+                "Bucu sudah dalam slot, edge di atas: 6 kes.",
+                "Edge sudah dalam slot, bucu di atas: 6 kes.",
+                "Kedua-duanya dalam slot, tetapi salah: 5 kes."
+              ]
+            },
+            {
+              "title": "Pelajari insert pendek dahulu",
+              "body": [
+                "Kes 1 hingga 4 elok difahami sebelum anda menghafal apa-apa. Daripada 148 formula yang lain, 108 berakhir dengan jenis insert yang sama: pusing sisi, pusing lapisan atas, kemudian pusing sisi itu semula, seperti R U R'."
+              ]
+            },
+            {
+              "title": "Menyelesaikan slot belakang",
+              "body": [
+                "Slot belakang ada formula sendiri, jadi anda tidak perlu memusing kiub dahulu. Tiada satu pun daripada 164 formula ini yang memerlukan pusingan seluruh kiub. Huruf kecil seperti d dan f memusing dua lapisan serentak."
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "2-Look OLL menjadikan muka atas satu warna dalam dua langkah: cross dahulu, kemudian bucu. Cukup 9 formula, sedangkan OLL penuh ada 57.",
+          "sections": [
+            {
+              "title": "Langkah 1: cross",
+              "body": [
+                "Lihat edge di atas sahaja."
+              ],
+              "list": [
+                "Garis: pegang dari kiri ke kanan dan buat Bar.",
+                "L: pegang supaya ia di belakang dan kiri, kemudian buat L shape.",
+                "Titik, tiada edge menghadap ke atas: buat Bar, kemudian U2, kemudian L shape."
+              ],
+              "after": [
+                "Jika cross sudah ada, terus ke bucu."
+              ]
+            },
+            {
+              "title": "Langkah 2: bucu",
+              "body": [
+                "Kira bucu yang sudah menghadap ke atas. Tiada bermakna H atau Pi, satu bermakna Sune atau Antisune, dua bermakna T, U atau L. Gambar menunjukkan yang mana satu."
+              ]
+            },
+            {
+              "title": "Beralih ke OLL penuh",
+              "body": [
+                "Sembilan kes ini sebahagian daripada set penuh. Bar dan L shape ialah OLL 45 dan 44, dan kes bucu ialah OLL 21 hingga 27, jadi tinggal 48 kes untuk dipelajari."
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "2-Look PLL menyiapkan kiub dalam dua langkah, bucu kemudian edge. Anda perlukan 6 formula untuk bermula, dan PLL penuh boleh menunggu.",
+          "sections": [
+            {
+              "title": "Langkah 1: bucu",
+              "body": [
+                "Cari headlights, iaitu dua bucu yang sama warna pada satu sisi."
+              ],
+              "list": [
+                "Pada satu sisi: pegang di belakang dan buat Matching Corners. Ini yang paling biasa, kira-kira empat daripada enam solve.",
+                "Tiada pada mana-mana sisi: buat No Matching, dari arah mana pun.",
+                "Pada keempat-empat sisi: bucu sudah siap."
+              ]
+            },
+            {
+              "title": "Langkah 2: edge",
+              "body": [
+                "Jika satu sisi semuanya satu warna, pegang di belakang dan lihat edge depan. Jika warnanya sama dengan sisi kanan, buat Ua. Jika sama dengan sisi kiri, buat Ub.",
+                "Jika tiada sisi yang satu warna, ia H atau Z. Dalam H, edge di antara headlights berwarna sisi bertentangan; dalam Z, warna sisi sebelahnya."
+              ]
+            },
+            {
+              "title": "Apa yang anda sudah ada daripada PLL penuh",
+              "body": [
+                "Matching Corners menyelesaikan Aa perm dan No Matching menyelesaikan Y perm. Bersama empat kes edge, itu 6 daripada 21, jadi tinggal 15."
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "CLL (Corners of the Last Layer) menyiapkan 2x2 dengan satu formula selepas lapisan bawah selesai. 40 kesnya terbahagi kepada 7 kumpulan.",
+          "sections": [
+            {
+              "title": "Mencari kumpulan",
+              "body": [
+                "Kira bucu yang warna atasnya sudah menghadap ke atas:"
+              ],
+              "list": [
+                "Tiada: H (4 kes) atau Pi (6).",
+                "Satu: Sune atau Antisune (6 setiap satu).",
+                "Dua: T, U atau L (6 setiap satu)."
+              ],
+              "after": [
+                "Muka atas kelihatan sama bagi setiap kes dalam satu kumpulan. Warna di sisi yang membezakannya."
+              ]
+            },
+            {
+              "title": "Lima yang mungkin anda tahu daripada 3x3",
+              "body": [
+                "Sesetengah formula CLL ialah formula OLL 3x3, paling banyak pun ditambah satu pusingan lapisan atas di hadapan. CLL Sune 6 ialah OLL 27, CLL AS 1 ialah OLL 26, CLL T 1 ialah OLL 33, CLL U 1 ialah OLL 45 dan CLL L 4 ialah OLL 35."
+              ]
+            },
+            {
+              "title": "Selepas CLL",
+              "body": [
+                "EG-1 dan EG-2 digunakan apabila anda hanya menyiapkan satu muka dan bucu bawah masih bertukar tempat. EG-1 untuk dua bucu yang bersebelahan, EG-2 untuk yang bertentangan secara pepenjuru."
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "PBL (Permutation of Both Layers) ialah langkah terakhir kaedah Ortega pada 2x2. Muka atas dan bawah masing-masing sudah satu warna, dan satu formula meletakkan bucu kedua-dua lapisan di tempatnya.",
+          "sections": [
+            {
+              "title": "Maksud nama kes",
+              "body": [
+                "Perkataan pertama ialah lapisan atas dan yang kedua lapisan bawah. Adj bermaksud dua bucu bersebelahan bertukar tempat, Diag bermaksud dua bucu pepenjuru. Satu perkataan sahaja bermaksud lapisan bawah sudah selesai.",
+                "Untuk membaca satu lapisan, lihat sekeliling sisinya dan cari bar, iaitu dua warna sama yang bersebelahan. Lapisan Adj ada satu bar, lapisan Diag tiada, dan lapisan yang selesai ada empat."
+              ],
+              "table": {
+                "head": [
+                  "Kes",
+                  "Cara memegang",
+                  "Kekerapan"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "Bar di kiri",
+                    "8 daripada 36"
+                  ],
+                  [
+                    "Diag",
+                    "Mana-mana arah",
+                    "2 daripada 36"
+                  ],
+                  [
+                    "Adj Adj",
+                    "Kedua-dua bar di belakang",
+                    "16 daripada 36"
+                  ],
+                  [
+                    "Adj Diag",
+                    "Bar atas di depan",
+                    "8 daripada 36, bersama Diag Adj"
+                  ],
+                  [
+                    "Diag Adj",
+                    "Bar bawah di kiri",
+                    "8 daripada 36, bersama Adj Diag"
+                  ],
+                  [
+                    "Diag Diag",
+                    "Mana-mana arah",
+                    "1 daripada 36"
+                  ]
+                ]
+              },
+              "after": [
+                "Jika hanya lapisan bawah yang salah, terbalikkan kiub dan ia menjadi Adj atau Diag."
+              ]
+            },
+            {
+              "title": "Pelajari Adj Adj dahulu",
+              "body": [
+                "Ia muncul dalam hampir separuh daripada semua solve dan mengambil tujuh langkah. Diag Diag paling jarang dan paling pendek: R2 F2 R2."
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "PLL parity meninggalkan lapisan terakhir 4x4 dalam kedudukan yang mustahil pada 3x3, kerana setiap edge 4x4 terdiri daripada dua kepingan. Ia berlaku dalam kira-kira separuh daripada semua solve. Setiap satu daripada 22 formula ini membetulkan parity dan PLL serentak.",
+          "sections": [
+            {
+              "title": "Adakah ini parity?",
+              "body": [
+                "Jika muka atas satu warna dan kesnya bukan salah satu daripada 21 PLL, itu parity. Headlights mengecilkan pilihan, sama seperti pada 3x3:"
+              ],
+              "list": [
+                "Pada keempat-empat sisi: OPP Parity (dua edge bertentangan bertukar tempat), Adj Parity (dua edge bersebelahan bertukar tempat), CwO, CcwO atau W.",
+                "Tiada pada mana-mana sisi: Diag C, Q, Sa, Sb atau X.",
+                "Pada satu sisi: 12 kes selebihnya."
+              ]
+            },
+            {
+              "title": "Mula dengan OPP Parity",
+              "body": [
+                "Enam langkahnya ialah 2R2 U2 2R2 Uw2 2R2 Uw2, dan 18 daripada 22 formula mengandunginya atau variasi yang hampir sama. Beberapa daripadanya ialah PLL yang anda tahu ditambah langkah ini: Pj bermula dengan T perm, Pa dengan Jb perm, Sa dan Sb dengan Y perm.",
+                "Selagi anda belum tahu set penuh, buat OPP Parity dahulu. Yang tinggal ialah PLL biasa."
+              ]
+            },
+            {
+              "title": "Cara membaca formula",
+              "body": [
+                "2R ialah lapisan dalam di sebelah R, dipusing sendirian. Rw memusing dua lapisan luar dan 3Rw tiga lapisan luar. Huruf kecil u sama dengan Uw."
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2818,6 +3086,28 @@
     "music_stop": "Henti",
     "music_rate_limit": "Sila tunggu sebentar sebelum cari lagi",
     "scramble_the_cube": "Scramble kiub anda",
+    "intro_sections": [
+      {
+        "title": "Berlumba dengan rakan pada scramble yang sama",
+        "body": [
+          "Semua orang dalam bilik mendapat scramble yang sama. Anda menyelesaikan kiub anda sendiri di mana sahaja anda berada, dan masa anda muncul pada skrin semua orang sebaik sahaja anda selesai. Apabila semua sudah selesai, scramble seterusnya muncul sendiri.",
+          "Cipta bilik, hantar pautannya kepada rakan dan mula apabila mereka sudah masuk. Bilik baharu memuatkan 8 orang dan anda boleh menaikkannya kepada 16. Jika penuh, orang lain boleh meminta untuk masuk dan anda yang memutuskan. Sesiapa sahaja boleh masuk melainkan anda menetapkan kata laluan."
+        ]
+      },
+      {
+        "title": "Boleh berlumba dengan apa",
+        "body": [
+          "Bilik menyokong 2x2 hingga 7x7, Clock, Megaminx, Pyraminx, Skewb, Square-1 dan FTO. Anda boleh mengambil masa dengan papan kekunci, skrin sentuh atau StackMat, atau menaip masa sendiri. Smart cube, GAN Timer dan QiYi Timer juga boleh digunakan dalam bilik, dengan keahlian Pro."
+        ]
+      },
+      {
+        "title": "Semasa perlumbaan",
+        "body": [
+          "Jadual menyenaraikan setiap pusingan, dengan purata dan bilangan kemenangan setiap orang. Ketik pada satu pusingan untuk melihat scramblenya semula. Jika masa terakhir anda salah, anda boleh membetulkannya dan jadual menandakannya sebagai diedit. Setiap bilik ada sembang, dan anda boleh melantik seseorang sebagai penyederhana untuk membantu menguruskannya. Sesiapa yang hanya mahu menonton boleh bertukar menjadi penonton, dan pusingan tidak menunggu mereka.",
+          "Anda perlukan akaun untuk menyertai. Bilik ditutup apabila orang terakhir keluar."
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "Suhu bilik",
       "level": {
@@ -3923,7 +4213,7 @@
     "trainer_title": "Trainer Formula Kiub Rubik: OLL, PLL, F2L, ZBLL, Pengecaman PLL dan Cross | ZKT Timer",
     "trainer_description": "Latih OLL, PLL, F2L, ZBLL dan banyak lagi, bina set formula anda sendiri dan kongsikannya. Latihan pengecaman PLL, Cross dan XCross, pemantauan setiap pergerakan dengan smart cube. Setiap formula ada rekod masanya tersendiri.",
     "trainer_algorithms_title": "Trainer Formula: OLL, PLL, F2L dan banyak lagi | ZKT Timer",
-    "trainer_algorithms_description": "Latih OLL, PLL, F2L, ZBLL dan baki 43 kategori lain, bina set formula anda sendiri dan kongsikannya.",
+    "trainer_algorithms_description": "Latih OLL, PLL, F2L, ZBLL dan banyak kategori lain, bina set formula anda sendiri dan kongsikannya.",
     "trainer_category_title": "Trainer {{name}}: {{count}} formula | ZKT Timer",
     "trainer_category_heading": "{{longName}} ({{name}})",
     "trainer_category_description": "{{heading}}. {{lead}} Kesemua {{count}} kes lengkap dengan gambar dan formula. Latih semuanya dengan timer; setiap formula menyimpan rekod masanya tersendiri.",
@@ -3996,7 +4286,7 @@
       {
         "id": "apa-itu",
         "q": "Apakah itu ZKT Timer?",
-        "a": "ZKT Timer ialah salah satu platform timer kiub Rubik dalam talian yang paling maju. Ia mengira masa solve speedcubing anda dengan jitu sehingga milisaat, menyediakan formula scramble rasmi WCA, statistik terperinci dan analisis prestasi. Ciri-cirinya merangkumi bilik perlumbaan langsung, sokongan smart cube, dan trainer formula."
+        "a": "ZKT Timer ialah timer kiub Rubik untuk web, iOS dan Android. Ia mengira masa solve speedcubing anda dengan jitu sehingga milisaat, menjana scramble untuk puzzle WCA serta menyediakan statistik terperinci dan analisis prestasi. Ciri-cirinya merangkumi bilik perlumbaan langsung, sokongan smart cube, dan trainer formula."
       },
       {
         "id": "cara-berfungsi",
@@ -4006,7 +4296,7 @@
       {
         "id": "jenis-kiub",
         "q": "Apakah jenis kiub yang disokong?",
-        "a": "ZKT Timer menyokong semua kategori rasmi WCA: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded dan banyak lagi. Formula scramble rasmi WCA digunakan untuk setiap kategori."
+        "a": "ZKT Timer menyokong semua kategori rasmi WCA: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded dan banyak lagi. Setiap puzzle ada penjana scramble sendiri."
       },
       {
         "id": "offline",
@@ -4016,12 +4306,12 @@
       {
         "id": "wca-official",
         "q": "Adakah ini timer rasmi WCA?",
-        "a": "ZKT Timer menggunakan formula scramble rasmi WCA dan direka khas untuk tujuan latihan. Stackmat Timer fizikal diperlukan untuk pertandingan rasmi WCA. ZKT Timer amat sesuai untuk latihan biasa, training dan menjejaki statistik."
+        "a": "Tidak. ZKT Timer ialah alat latihan. Stackmat Timer fizikal diperlukan untuk pertandingan rasmi WCA. ZKT Timer amat sesuai untuk latihan biasa, training dan menjejaki statistik."
       },
       {
         "id": "devices",
         "q": "Peranti mana yang disokong?",
-        "a": "ZKT Timer berfungsi pada semua pelayar moden. Windows, macOS, Linux, Android dan iOS disokong sepenuhnya. Ia boleh dipasang sebagai PWA pada telefon anda. Ia juga serasi dengan Smart Cube (GAN, MoYu) dan Stackmat Timer."
+        "a": "ZKT Timer berfungsi pada semua pelayar moden. Windows, macOS, Linux, Android dan iOS disokong sepenuhnya. Ia boleh dipasang sebagai PWA pada telefon anda. Ia juga serasi dengan smart cube (GAN, MoYu, QiYi dan lain-lain) dan Stackmat Timer."
       },
       {
         "id": "data-safety",
@@ -4041,7 +4331,7 @@
       {
         "id": "smart-cube",
         "q": "Bagaimana cara menyambungkan smart cube?",
-        "a": "ZKT Timer menyokong smart cube GAN, Giiker, dan Particula melalui Bluetooth. Pada telefon, aktifkan Bluetooth dan gunakan pemalam Capacitor BLE; pada pelayar web, gunakan Chrome atau Edge yang menyokong Web Bluetooth. Buka menu Smart Cube daripada timer, tekan Imbas, dan pasangkan dengan peranti anda. Sebaik disambungkan, pemasa akan bermula dan berhenti secara automatik mengikut pergerakan kiub."
+        "a": "ZKT Timer bersambung dengan smart cube melalui Bluetooth. Jenama yang disokong: {{brands}}. Dalam pelayar, gunakan Chrome atau Edge kerana Safari tidak menyokong Web Bluetooth. Aplikasi iOS dan Android tiada had ini. Di halaman timer, pilih Smart Cube sebagai jenis timer, tekan Sambung dan pilih kiub anda daripada senarai. Pada kali pertama, pastikan kiub sudah selesai dan segerakkannya. Selepas anda melakukan scramble, masa bermula dengan pusingan pertama anda dan berhenti apabila kiub selesai."
       },
       {
         "id": "stackmat",
@@ -4076,7 +4366,7 @@
       {
         "id": "scramble-algo",
         "q": "Formula scramble manakah yang digunakan oleh ZKT Timer?",
-        "a": "ZKT Timer menggunakan enjin scramble yang sama seperti csTimer, standard utama dalam dunia speedcubing. Ini termasuk penjana scramble keadaan rawak yang mematuhi piawaian WCA untuk 2x2, 3x3, 4x4, Pyraminx, Megaminx, Skewb, Square-1, Clock dan banyak lagi. Semua scramble mematuhi peraturan WCA."
+        "a": "Penjana scramble diadaptasi daripada csTimer. Bagi 2x2, 3x3, Pyraminx, Skewb, Square-1, Clock dan FTO, ZKT Timer memilih satu kedudukan rawak lalu mengira langkah untuk sampai ke situ (random state). Scramble 4x4, 5x5, 6x6, 7x7 dan Megaminx ialah turutan langkah rawak; scramble 4x4 ada 40 langkah. Semuanya untuk latihan. Pertandingan rasmi menggunakan scramble daripada program WCA sendiri."
       },
       {
         "id": "battle",
@@ -5270,7 +5560,7 @@
   "welcome_inside": {
     "title": "Apa yang ada dalam aplikasi",
     "lede": "Semua dalam senarai ini sedia ada di ZKT Timer hari ini. Ciri bertanda Pro disertakan dengan langganan Pro.",
-    "platforms": "Di web, iOS dan Android, dalam bahasa Turki, Inggeris, Sepanyol, Rusia dan Mandarin.",
+    "platforms": "ZKT Timer berfungsi dalam pelayar dan sebagai aplikasi pada iOS dan Android, dalam {{languages}} bahasa.",
     "timer": {
       "title": "Timer",
       "inspection": "Pemeriksaan (inspection) WCA 15 saat dengan +2 dan DNF automatik",
@@ -6759,7 +7049,7 @@
         "steps": [
           "Hidupkan kiub dan letakkan berdekatan peranti anda.",
           "Pada halaman pemasa, pilih Smart Cube daripada menu jenis pemasa.",
-          "Tekan Imbas dan pilih kiub anda daripada senarai.",
+          "Tekan Sambung dan pilih kiub anda daripada senarai.",
           "Semasa sambungan pertama, pastikan kiub dalam keadaan siap selesaikan dan segerakkannya."
         ],
         "notes": [

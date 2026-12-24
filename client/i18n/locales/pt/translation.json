@@ -790,7 +790,7 @@
     "landing_algorithms_title": "Treinador de algoritmos",
     "landing_algorithms_desc": "Treine OLL, PLL, F2L e mais. Acompanhe seus tempos e evolução caso a caso.",
     "landing_algorithms_features": "O que inclui",
-    "landing_algorithms_feat1": "43 categorias em 6 puzzles",
+    "landing_algorithms_feat1": "Algoritmos para 2x2, 3x3, 4x4, Pyraminx, Square-1 e outros",
     "landing_algorithms_feat2": "Melhor tempo, Ao5 e Ao12 para cada caso",
     "landing_algorithms_feat3": "Adicione um algoritmo a um set com um toque",
     "landing_algorithms_feat4": "Treine com um cubo inteligente",
@@ -1000,6 +1000,274 @@
       "preset_delete": "Excluir preset",
       "guide_practice_button": "Treinar",
       "pb_mastered": "Dominado"
+    },
+    "cat_page": {
+      "heading": "Algoritmos de {{name}}: todos os {{count}} casos",
+      "how_to": "Escolha os casos que você quer praticar e toque em Começar treino. Seu melhor tempo e seu Ao5 ficam salvos para cada algoritmo.",
+      "pattern_label": "{{name}}, {{group}}, visto de cima",
+      "related": "Conjuntos relacionados",
+      "text": {
+        "oll": {
+          "intro": "A OLL (orientação da última camada) deixa a face de cima toda de uma cor depois que as duas primeiras camadas estão prontas. Abaixo estão os 57 casos, cada um com sua imagem e seu algoritmo.",
+          "sections": [
+            {
+              "title": "Como os casos são agrupados",
+              "body": [
+                "Os grupos dependem de quantos meios já estão virados para cima. Em alguns casos são os quatro. Em outros, como os formatos L, T, P e W, são dois. Nos casos de ponto não há nenhum."
+              ]
+            },
+            {
+              "title": "Por onde começar",
+              "body": [
+                "Se você sabe 2-Look OLL, já conhece 9 ou 10 deles. Comece pelos casos com os meios orientados e depois passe para os formatos T e L. Muitos algoritmos são o espelho ou o inverso de outro, então aprender em pares ajuda. Os casos de ponto costumam ser os mais lentos, e quase todo mundo deixa para o final."
+              ]
+            },
+            {
+              "title": "Como ler os algoritmos",
+              "body": [
+                "Letras minúsculas (r, l, f) giram duas camadas juntas. M e S giram a camada do meio: M fica entre L e R, e S entre F e B."
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "A PLL (permutação da última camada) é a última etapa do CFOP. A face de cima já está de uma cor só, e um destes 21 algoritmos leva as peças para o lugar certo.",
+          "sections": [
+            {
+              "title": "Reconhecer o caso pelos faróis",
+              "body": [
+                "Faróis (headlights) são dois cantos da mesma cor em um lado da camada de cima. Conte em quantos lados eles aparecem:"
+              ],
+              "list": [
+                "Nos quatro lados: só os meios estão fora do lugar. O caso é H, Z, Ua ou Ub.",
+                "Em um lado: uma perm A, F, G, J, R ou T.",
+                "Em nenhum: E, Na, Nb, V ou Y."
+              ],
+              "after": [
+                "Depois procure um lado com as três peças iguais. Só Ua, Ub, F, Ja e Jb têm um."
+              ]
+            },
+            {
+              "title": "Por onde começar",
+              "body": [
+                "A PLL tem menos casos que a OLL e aparece em quase toda resolução, por isso a maioria aprende a PLL primeiro. Se você sabe 2-Look PLL, já tem seis dos 21: os quatro casos de meios, Aa e Y. As perms G são as mais difíceis de diferenciar e geralmente ficam por último.",
+                "Aa, Ab, E e Ja começam com x ou x', que gira o cubo inteiro. M gira a camada do meio, entre L e R."
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "O F2L (duas primeiras camadas) vem logo depois da cruz no CFOP. Você junta um canto ao seu meio e coloca os dois no slot de uma vez. São 41 casos, cada um mostrado para os quatro slots, o que dá 164 algoritmos.",
+          "sections": [
+            {
+              "title": "Encontrar o seu caso",
+              "body": [
+                "Ache o canto e o meio que pertencem ao slot e veja onde estão:"
+              ],
+              "list": [
+                "Os dois em cima, a três ou quatro movimentos de entrar: pares livres, casos 1 a 4.",
+                "Os dois em cima e encostados, mas pareados errado: pares juntos, 10 casos.",
+                "Os dois em cima e afastados: pares separados, 10 casos.",
+                "Canto já no slot, meio em cima: 6 casos.",
+                "Meio já no slot, canto em cima: 6 casos.",
+                "Os dois no slot, mas errados: 5 casos."
+              ]
+            },
+            {
+              "title": "Primeiro as inserções curtas",
+              "body": [
+                "Vale a pena entender os casos 1 a 4 antes de decorar qualquer coisa. Dos outros 148 algoritmos, 108 terminam com o mesmo tipo de inserção: gira um lado, gira a camada de cima e volta o lado, como em R U R'."
+              ]
+            },
+            {
+              "title": "Os slots de trás",
+              "body": [
+                "Os slots de trás têm algoritmos próprios, então você não precisa girar o cubo antes. Nenhum dos 164 tem rotação do cubo. Letras minúsculas como d e f giram duas camadas juntas."
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "A 2-Look OLL deixa a face de cima de uma cor só em duas etapas: primeiro a cruz, depois os cantos. Bastam 9 algoritmos; a OLL completa tem 57.",
+          "sections": [
+            {
+              "title": "Etapa 1: a cruz",
+              "body": [
+                "Olhe só para os meios de cima."
+              ],
+              "list": [
+                "Linha: segure da esquerda para a direita e faça Bar.",
+                "L: segure com ele atrás e à esquerda e faça L shape.",
+                "Ponto, sem nenhum meio virado para cima: faça Bar, depois U2, depois L shape."
+              ],
+              "after": [
+                "Se a cruz já estiver pronta, vá direto para os cantos."
+              ]
+            },
+            {
+              "title": "Etapa 2: os cantos",
+              "body": [
+                "Conte os cantos que já estão virados para cima. Nenhum é H ou Pi, um é Sune ou Antisune, dois são T, U ou L. A imagem mostra qual deles é."
+              ]
+            },
+            {
+              "title": "Passar para a OLL completa",
+              "body": [
+                "Estes nove casos fazem parte do conjunto completo. Bar e L shape são OLL 45 e 44, e os casos de cantos são OLL 21 a 27, então faltam 48 casos."
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "A 2-Look PLL termina o cubo em duas etapas, cantos e depois meios. Você precisa de 6 algoritmos para começar, e a PLL completa pode esperar.",
+          "sections": [
+            {
+              "title": "Etapa 1: os cantos",
+              "body": [
+                "Procure faróis, dois cantos da mesma cor em um lado."
+              ],
+              "list": [
+                "Em um lado: segure com eles atrás e faça Matching Corners. É o mais comum, cerca de quatro em cada seis resoluções.",
+                "Em nenhum lado: faça No Matching, de qualquer ângulo.",
+                "Nos quatro lados: os cantos estão prontos."
+              ]
+            },
+            {
+              "title": "Etapa 2: os meios",
+              "body": [
+                "Se um lado é todo de uma cor, segure com ele atrás e olhe o meio da frente. Se ele tem a cor do lado direito, faça Ua. Se tem a cor do lado esquerdo, faça Ub.",
+                "Se nenhum lado é todo de uma cor, é H ou Z. Na H, o meio entre os faróis tem a cor do lado oposto; na Z, a de um lado vizinho."
+              ]
+            },
+            {
+              "title": "O que você já tem da PLL completa",
+              "body": [
+                "Matching Corners resolve a perm Aa e No Matching resolve a perm Y. Com os quatro casos de meios, são 6 dos 21, então faltam 15."
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "O CLL (cantos da última camada) termina o 2x2 com um algoritmo só, depois que a camada de baixo está resolvida. Os 40 casos se dividem em 7 grupos.",
+          "sections": [
+            {
+              "title": "Encontrar o grupo",
+              "body": [
+                "Conte os cantos cuja cor de cima já está virada para cima:"
+              ],
+              "list": [
+                "Nenhum: H (4 casos) ou Pi (6).",
+                "Um: Sune ou Antisune (6 cada).",
+                "Dois: T, U ou L (6 cada)."
+              ],
+              "after": [
+                "A face de cima é igual em todos os casos de um grupo. As cores dos lados mostram qual é o caso."
+              ]
+            },
+            {
+              "title": "Cinco que você talvez conheça do 3x3",
+              "body": [
+                "Alguns algoritmos de CLL são algoritmos de OLL do 3x3, no máximo com um giro da camada de cima na frente. CLL Sune 6 é OLL 27, CLL AS 1 é OLL 26, CLL T 1 é OLL 33, CLL U 1 é OLL 45 e CLL L 4 é OLL 35."
+              ]
+            },
+            {
+              "title": "Depois do CLL",
+              "body": [
+                "EG-1 e EG-2 servem para quando você montou só uma face e os cantos de baixo ainda estão trocados. EG-1 cobre a troca de dois cantos vizinhos, e EG-2 a de dois na diagonal."
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "O PBL (permutação de ambas as camadas) é a última etapa do método Ortega no 2x2. As faces de cima e de baixo já têm uma cor cada, e um algoritmo coloca os cantos das duas camadas no lugar.",
+          "sections": [
+            {
+              "title": "O que os nomes querem dizer",
+              "body": [
+                "A primeira palavra é a camada de cima e a segunda é a de baixo. Adj quer dizer que dois cantos vizinhos estão trocados; Diag, que são dois na diagonal. Uma palavra só quer dizer que a camada de baixo já está resolvida.",
+                "Para ler uma camada, olhe em volta dos lados e procure uma barra: duas cores iguais juntas. Uma camada Adj tem uma barra, uma camada Diag não tem nenhuma e uma camada resolvida tem quatro."
+              ],
+              "table": {
+                "head": [
+                  "Caso",
+                  "Como segurar",
+                  "Frequência"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "Barra à esquerda",
+                    "8 em 36"
+                  ],
+                  [
+                    "Diag",
+                    "Qualquer lado",
+                    "2 em 36"
+                  ],
+                  [
+                    "Adj Adj",
+                    "As duas barras atrás",
+                    "16 em 36"
+                  ],
+                  [
+                    "Adj Diag",
+                    "Barra de cima na frente",
+                    "8 em 36, junto com Diag Adj"
+                  ],
+                  [
+                    "Diag Adj",
+                    "Barra de baixo à esquerda",
+                    "8 em 36, junto com Adj Diag"
+                  ],
+                  [
+                    "Diag Diag",
+                    "Qualquer lado",
+                    "1 em 36"
+                  ]
+                ]
+              },
+              "after": [
+                "Se só a camada de baixo estiver errada, vire o cubo de cabeça para baixo e o caso passa a ser Adj ou Diag."
+              ]
+            },
+            {
+              "title": "Comece por Adj Adj",
+              "body": [
+                "Ele aparece em quase metade das resoluções e tem sete movimentos. Diag Diag é o mais raro e o mais curto: R2 F2 R2."
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "A paridade de PLL deixa a última camada do 4x4 em uma posição que não existe no 3x3, porque cada meio do 4x4 é feito de duas peças. Ela aparece em cerca de metade das resoluções. Cada um destes 22 algoritmos resolve a paridade e a PLL juntas.",
+          "sections": [
+            {
+              "title": "É paridade?",
+              "body": [
+                "Se a face de cima é de uma cor só e o caso não é um dos 21 PLLs, é paridade. Os faróis reduzem as opções, como no 3x3:"
+              ],
+              "list": [
+                "Nos quatro lados: OPP Parity (dois meios opostos trocados), Adj Parity (dois meios vizinhos trocados), CwO, CcwO ou W.",
+                "Em nenhum lado: Diag C, Q, Sa, Sb ou X.",
+                "Em um lado: os outros 12."
+              ]
+            },
+            {
+              "title": "Comece por OPP Parity",
+              "body": [
+                "Os seis movimentos dela são 2R2 U2 2R2 Uw2 2R2 Uw2, e 18 dos 22 algoritmos têm essa sequência ou uma variação bem próxima. Vários são uma PLL que você conhece com esses movimentos a mais: Pj começa com a perm T, Pa com a perm Jb, Sa e Sb com a perm Y.",
+                "Enquanto você não sabe o conjunto completo, faça OPP Parity primeiro. O que sobra é uma PLL comum."
+              ]
+            },
+            {
+              "title": "Como ler os algoritmos",
+              "body": [
+                "2R é a camada interna ao lado de R, girada sozinha. Rw gira as duas camadas externas e 3Rw as três externas. O u minúsculo é igual a Uw."
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2876,6 +3144,28 @@
     "music_stop": "Parar",
     "music_rate_limit": "Aguarde antes de buscar novamente",
     "scramble_the_cube": "Embaralhe o cubo",
+    "intro_sections": [
+      {
+        "title": "Corra com os amigos no mesmo embaralhamento",
+        "body": [
+          "Todo mundo na sala recebe o mesmo embaralhamento. Você resolve o seu próprio cubo de onde estiver, e seu tempo aparece na tela de todos quando você termina. Quando todos resolvem, o próximo embaralhamento aparece sozinho.",
+          "Crie uma sala, mande o link para os amigos e comece quando eles entrarem. Uma sala nova comporta 8 pessoas, e você pode aumentar para 16. Se ela encher, outras pessoas podem pedir para entrar e você decide. Qualquer um pode entrar, a menos que você defina uma senha."
+        ]
+      },
+      {
+        "title": "Com o que dá para correr",
+        "body": [
+          "As salas têm de 2x2 a 7x7, Clock, Megaminx, Pyraminx, Skewb, Square-1 e FTO. Você pode marcar o tempo com o teclado, a tela de toque ou um StackMat, ou digitar o tempo. Cubos inteligentes, o GAN Timer e o QiYi Timer também funcionam nas salas, com a assinatura Pro."
+        ]
+      },
+      {
+        "title": "Durante a corrida",
+        "body": [
+          "A tabela mostra cada rodada, com a média e o número de vitórias de cada pessoa. Toque em uma rodada para rever o embaralhamento. Se o seu último tempo estiver errado, você pode corrigir, e a tabela marca como editado. Toda sala tem chat, e você pode tornar alguém moderador para ajudar a cuidar dela. Quem só quer assistir pode virar espectador, e a rodada não espera por ele.",
+          "Você precisa de uma conta para entrar. A sala fecha quando a última pessoa sai."
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "Temperatura da sala",
       "level": {
@@ -3993,7 +4283,7 @@
     "trainer_title": "Treinador de algoritmos de cubo mágico: OLL, PLL, F2L, ZBLL, reconhecimento de PLL e Cross | ZKT Timer",
     "trainer_description": "Treine OLL, PLL, F2L, ZBLL e mais, monte seus próprios conjuntos de algoritmos e compartilhe. Reconhecimento de PLL, treino de Cross e XCross, rastreamento movimento a movimento com cubo inteligente. Cada algoritmo salva seus próprios tempos.",
     "trainer_algorithms_title": "Treinador de algoritmos: OLL, PLL, F2L e mais | ZKT Timer",
-    "trainer_algorithms_description": "Treine OLL, PLL, F2L, ZBLL e mais 43 categorias, monte seus próprios conjuntos e compartilhe.",
+    "trainer_algorithms_description": "Treine OLL, PLL, F2L, ZBLL e muitas outras categorias, monte seus próprios conjuntos e compartilhe.",
     "trainer_category_title": "Treinador de {{name}}: {{count}} algoritmos | ZKT Timer",
     "trainer_category_heading": "{{longName}} ({{name}})",
     "trainer_category_description": "{{heading}}. {{lead}} Todos os {{count}} casos com imagens e algoritmos. Pratique no timer: cada algoritmo salva seus próprios tempos.",
@@ -4068,7 +4358,7 @@
       {
         "id": "o-que-e",
         "q": "O que é o ZKT Timer?",
-        "a": "O ZKT Timer é uma das plataformas online mais avançadas de cronômetro para cubo mágico. Ele mede o tempo das suas resoluções com precisão de milissegundos, traz embaralhamentos oficiais da WCA, estatísticas detalhadas e análises de desempenho. Também conta com salas de corrida ao vivo, suporte a cubo inteligente e treinador de algoritmos."
+        "a": "O ZKT Timer é um cronômetro para cubo mágico na web, no iOS e no Android. Ele mede o tempo das suas resoluções com precisão de milissegundos, gera embaralhamentos para os puzzles da WCA, traz estatísticas detalhadas e análises de desempenho. Também conta com salas de corrida ao vivo, suporte a cubo inteligente e treinador de algoritmos."
       },
       {
         "id": "como-funciona",
@@ -4078,7 +4368,7 @@
       {
         "id": "tipos-de-cubo",
         "q": "Quais tipos de cubo são suportados?",
-        "a": "O ZKT Timer suporta todas as categorias oficiais da WCA: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 OH, 3x3 Blindfolded e mais. Algoritmos oficiais de embaralhamento da WCA são usados em cada categoria."
+        "a": "O ZKT Timer suporta todas as categorias oficiais da WCA: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 OH, 3x3 Blindfolded e mais. Cada puzzle tem seu próprio gerador de embaralhamentos."
       },
       {
         "id": "offline",
@@ -4088,12 +4378,12 @@
       {
         "id": "wca-oficial",
         "q": "É um timer oficial da WCA?",
-        "a": "O ZKT Timer usa algoritmos oficiais de embaralhamento da WCA e foi feito para treinos. Em competições oficiais da WCA, são exigidos cronômetros físicos Stackmat. O ZKT Timer é perfeito para praticar, treinar e acompanhar estatísticas."
+        "a": "Não. O ZKT Timer é uma ferramenta de treino. Em competições oficiais da WCA, são exigidos cronômetros físicos Stackmat. O ZKT Timer é perfeito para praticar, treinar e acompanhar estatísticas."
       },
       {
         "id": "dispositivos",
         "q": "Quais dispositivos são suportados?",
-        "a": "O ZKT Timer funciona em todos os navegadores modernos, com suporte a Windows, macOS, Linux, Android e iOS. Pode ser instalado como PWA no celular e também é compatível com cubos inteligentes (GAN, MoYu) e Stackmat."
+        "a": "O ZKT Timer funciona em todos os navegadores modernos, com suporte a Windows, macOS, Linux, Android e iOS. Pode ser instalado como PWA no celular e também é compatível com cubos inteligentes (GAN, MoYu, QiYi e outros) e Stackmat."
       },
       {
         "id": "seguranca-dados",
@@ -4113,7 +4403,7 @@
       {
         "id": "cubo-inteligente",
         "q": "Como conecto um cubo inteligente?",
-        "a": "O ZKT Timer é compatível com cubos inteligentes GAN, Giiker e Particula via Bluetooth. No celular, ative o Bluetooth e use o plugin BLE do Capacitor; no computador, use navegadores como Chrome ou Edge, que suportam Web Bluetooth. Abra o menu Cubo Inteligente no timer, toque em Buscar e pareie seu dispositivo. Conectado, o cronômetro inicia e para sozinho conforme o estado do cubo."
+        "a": "O ZKT Timer se conecta a cubos inteligentes por Bluetooth. Marcas compatíveis: {{brands}}. No navegador, use Chrome ou Edge, porque o Safari não é compatível com Web Bluetooth. Os aplicativos para iOS e Android não têm essa limitação. Na página do timer, escolha Cubo inteligente como tipo de timer, toque em Conectar e selecione seu cubo na lista. Na primeira vez, deixe o cubo resolvido e sincronize. Depois que você embaralha, o tempo começa no seu primeiro giro e para quando o cubo está resolvido."
       },
       {
         "id": "stackmat",
@@ -4148,7 +4438,7 @@
       {
         "id": "algoritmo-embaralhamento",
         "q": "Qual algoritmo de embaralhamento o ZKT Timer usa?",
-        "a": "O ZKT Timer usa o mesmo mecanismo de scrambles do csTimer, o padrão do speedcubing. Isso inclui geradores de estado aleatório de acordo com as regras da WCA para 2x2, 3x3, 4x4, Pyraminx, Megaminx, Skewb, Square-1, Clock e mais. Todos os embaralhamentos seguem o regulamento da WCA."
+        "a": "Os geradores de embaralhamento foram adaptados do csTimer. Para 2x2, 3x3, Pyraminx, Skewb, Square-1, Clock e FTO, o ZKT Timer sorteia uma posição e calcula os movimentos que levam até ela (random state). Os embaralhamentos de 4x4, 5x5, 6x6, 7x7 e Megaminx são sequências de movimentos aleatórios; o do 4x4 tem 40. Todos servem para treino. Competições oficiais usam embaralhamentos feitos com o programa da própria WCA."
       },
       {
         "id": "batalha",
@@ -5342,7 +5632,7 @@
   "welcome_inside": {
     "title": "O que tem no app",
     "lede": "Tudo nesta lista já está no ZKT Timer hoje. Itens marcados com Pro fazem parte da assinatura Pro.",
-    "platforms": "Na web, iOS e Android, em turco, inglês, espanhol, russo e chinês.",
+    "platforms": "O ZKT Timer funciona no navegador e como aplicativo para iOS e Android, em {{languages}} idiomas.",
     "timer": {
       "title": "Timer",
       "inspection": "Inspeção WCA de 15 segundos com +2 e DNF automáticos",
@@ -6837,7 +7127,7 @@
         "steps": [
           "Ligue o cubo e deixe-o perto do seu aparelho.",
           "Na tela do timer, escolha Cubo Inteligente no menu de tipos de timer.",
-          "Toque em Buscar e selecione o seu cubo na lista.",
+          "Toque em Conectar e selecione o seu cubo na lista.",
           "Na primeira conexão, deixe o cubo resolvido e sincronize."
         ],
         "notes": [

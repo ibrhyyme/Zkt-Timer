@@ -14,10 +14,13 @@ interface Props {
 	/** Keep the title on a computer too (K6: a content page carries one 30px title on
 	 * every screen). Without it the title is phone-only, as the top nav names the page. */
 	desktop?: boolean;
+	/** False when the page has its own h1 in the content: this bar then only names the page. */
+	heading?: boolean;
 }
 
 export default function PageTitle(props: Props) {
-	const { pageName, children, icon, inline, desktop } = props;
+	const { pageName, children, icon, inline, desktop, heading = true } = props;
+	const Title = heading ? 'h1' : 'div';
 
 	let iconBody = null;
 	if (icon) {
@@ -26,7 +29,7 @@ export default function PageTitle(props: Props) {
 
 	return (
 		<div className={b({ inline: !!inline, desktop: !!desktop })}>
-			<h1 className={b('title')}>
+			<Title className={b('title')}>
 				<span className={b('title-text')}>
 					{iconBody}
 					{pageName}
@@ -37,7 +40,7 @@ export default function PageTitle(props: Props) {
 						<AccountDropdown />
 					</div>
 				</div>
-			</h1>
+			</Title>
 
 			{children ? <div className={b('content')}>{children}</div> : null}
 		</div>

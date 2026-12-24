@@ -1,4 +1,4 @@
-import {isSingleLanguagePath, languageAlternates, languageFromQuery, localizedPath} from '../seo_language';
+import {isSingleLanguagePath, languageAlternates, languageFromQuery, localizedPath, menuPath} from '../seo_language';
 
 describe('localizedPath', () => {
 	it('keeps the bare path for the fallback language', () => {
@@ -17,6 +17,30 @@ describe('localizedPath', () => {
 		expect(localizedPath('/timer', 'tr')).toBe('/?lang=tr');
 		expect(localizedPath('/welcome', 'en')).toBe('/welcome');
 		expect(localizedPath('/welcome', 'tr')).toBe('/welcome?lang=tr');
+	});
+
+	it('gives the trainer hub\'s second screen the hub as its address', () => {
+		expect(localizedPath('/trainer/modes', 'en')).toBe('/trainer');
+		expect(localizedPath('/trainer/modes', 'tr')).toBe('/trainer?lang=tr');
+	});
+});
+
+describe('menuPath', () => {
+	it('keeps the menu in the language of a translated address', () => {
+		expect(menuPath('/trainer', '?lang=tr', 'tr')).toBe('/trainer?lang=tr');
+		expect(menuPath('/', '?utm=x&lang=de', 'de')).toBe('/?lang=de');
+	});
+
+	it('leaves links bare when the language came from the cookie', () => {
+		expect(menuPath('/trainer', '', 'tr')).toBe('/trainer');
+		expect(menuPath('/timer', '', 'tr')).toBe('/timer');
+		expect(menuPath('/trainer', '?mode=smart', 'tr')).toBe('/trainer');
+		expect(menuPath('/trainer', '?lang=sv', 'en')).toBe('/trainer');
+	});
+
+	it('follows the language on screen once the visitor picked another', () => {
+		expect(menuPath('/trainer', '?lang=tr', 'de')).toBe('/trainer?lang=de');
+		expect(menuPath('/trainer', '?lang=tr', 'en')).toBe('/trainer');
 	});
 });
 

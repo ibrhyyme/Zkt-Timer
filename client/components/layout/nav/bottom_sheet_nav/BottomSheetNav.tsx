@@ -6,7 +6,7 @@
 // kez durmasi fazlalikti.
 
 import React from 'react';
-import {Link, useRouteMatch} from 'react-router-dom';
+import {Link, useLocation, useRouteMatch} from 'react-router-dom';
 import {List, UserCirclePlus} from 'phosphor-react';
 import {useTranslation} from 'react-i18next';
 import EdgeDrawer from '../edge_drawer/EdgeDrawer';
@@ -17,6 +17,7 @@ import {useMe} from '../../../../util/hooks/useMe';
 import {prefetchConversations} from '../../../messages/conversation_cache';
 import {hapticImpact} from '../../../../util/native-plugins';
 import block from '../../../../styles/bem';
+import {menuPath} from '../../../../../shared/seo_language';
 
 const b = block('edge-drawer');
 
@@ -26,7 +27,8 @@ const MESSAGES_LINK = '/messages';
 
 export default function BottomSheetNav() {
 	const match = useRouteMatch();
-	const {t} = useTranslation();
+	const {search} = useLocation();
+	const {t, i18n} = useTranslation();
 	const inbox = useInbox();
 	const me = useMe();
 	// Sıralama joins the grid only once Online Battle is public (nav_links launchOnly).
@@ -49,7 +51,7 @@ export default function BottomSheetNav() {
 			{/* The header with its sign-up button is not drawn on a phone, so without an account
 			    this row is the only fixed way to one. */}
 			{!me && (
-				<Link to="/signup" className={b('item', {account: true})} onClick={() => hapticImpact('light')}>
+				<Link to={menuPath('/signup', search, i18n.language)} className={b('item', {account: true})} onClick={() => hapticImpact('light')}>
 					<div className={b('item-icon')}>
 						<UserCirclePlus size={22} weight="regular" />
 					</div>
@@ -64,7 +66,7 @@ export default function BottomSheetNav() {
 					// and on a phone viewport this drawer is the only site nav in the DOM.
 					<Link
 						key={link.link}
-						to={link.link}
+						to={menuPath(link.link, search, i18n.language)}
 						className={b('item', {active: isActive})}
 						aria-current={isActive ? 'page' : undefined}
 						onClick={(e) => {

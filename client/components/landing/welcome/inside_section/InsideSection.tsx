@@ -2,6 +2,7 @@ import React, {useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import block from '../../../../styles/bem';
 import {SUPPORTED_SMART_CUBE_BRANDS} from '../../../timer/smart_cube/bluetooth/supported_cubes';
+import {SUPPORTED_LANGUAGES} from '../../../../../shared/i18n_language';
 import {STICKER, Face, stickerTint} from '../landing-data';
 import NotationHeading from '../notation_heading/NotationHeading';
 import {useBattleLaunch} from '../../../battle/useBattleLaunch';
@@ -190,7 +191,7 @@ export default function InsideSection() {
 							label={t('welcome_inside.title')}
 						/>
 
-						<p className={b('platforms')}>{t('welcome_inside.platforms')}</p>
+						<p className={b('platforms')}>{t('welcome_inside.platforms', {languages: SUPPORTED_LANGUAGES.length})}</p>
 					</div>
 				</div>
 			</div>

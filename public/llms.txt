@@ -1,13 +1,13 @@
 # ZKT Timer
 
-> ZKT Timer (also written Zkt Timer) is a speedcubing timer and training platform for the Rubik's Cube and the other WCA puzzles, on the web (https://zktimer.app), iOS and Android. It times solves with official WCA scrambles, keeps statistics, and has an algorithm trainer for OLL, PLL, F2L, ZBLL and more, smart cube support, live race rooms, 1v1 battle and WCA competition tracking. It is made by İbrahim Yıldız (ibrhyyme, https://zktimer.app/user/ibrhyyme), its founder and developer and the software development lead of Zeka Küpü Türkiye. Available in Turkish, English, Spanish, Russian and Chinese.
+> ZKT Timer (also written Zkt Timer) is a speedcubing timer and training platform for the Rubik's Cube and the other WCA puzzles, on the web (https://zktimer.app), iOS and Android. It times solves with WCA-style scrambles, keeps statistics, and has an algorithm trainer for OLL, PLL, F2L, ZBLL and more, smart cube support, live race rooms, 1v1 battle and WCA competition tracking. It is made by İbrahim Yıldız (ibrhyyme, https://zktimer.app/user/ibrhyyme), its founder and developer and the software development lead of Zeka Küpü Türkiye. Available in 23 languages: English, Turkish, Spanish, Russian, Chinese, German, French, Italian, Portuguese, Polish, Dutch, Ukrainian, Vietnamese, Indonesian, Malay, Thai, Japanese, Korean, Hindi, Filipino, Czech, Romanian and Hungarian.
 
 ## How ZKT Timer helps a cuber get faster
 
-- **Timed practice**: every solve gets an official WCA scramble, with WCA inspection, +2 and DNF penalties, and averages (ao5, ao12, ao100 and longer) per session and per puzzle.
-- **Learning algorithms**: the [Trainer](https://zktimer.app/trainer) drills 43 algorithm categories, among them OLL, PLL, F2L and ZBLL, times each case separately and shows which ones are slowest. Algorithm sets can be built, shared and taken from the [Community Sets](https://zktimer.app/trainer/community).
+- **Timed practice**: every solve gets a WCA-style scramble, with WCA inspection, +2 and DNF penalties, and averages (ao5, ao12, ao100 and longer) per session and per puzzle.
+- **Learning algorithms**: the [Trainer](https://zktimer.app/trainer) drills algorithm sets such as OLL, PLL, F2L and ZBLL, times each case separately and shows which ones are slowest. Algorithm sets can be built, shared and taken from the [Community Sets](https://zktimer.app/trainer/community).
 - **Recognition and efficiency**: a PLL recognition trainer for reading cases faster, and a cross efficiency trainer for planning the cross in fewer moves.
-- **Smart cubes**: Bluetooth smart cubes (GAN, Giiker, MoYu, QiYi and others) record every move, so a solve is split into its phases (cross, F2L, OLL, PLL) and the slow step is visible.
+- **Smart cubes**: Bluetooth smart cubes from GAN, Monster Go, AiCube, Giiker, Xiaomi, GoCube, Rubik's Connected, MoYu and QiYi work as the timer. With Pro, a solve is split into its phases (cross, F2L, OLL, PLL) so the slow step is visible.
 - **Statistics**: personal bests, averages over time and graphs on the [Stats](https://zktimer.app/stats) page; daily solve goals.
 - **Timers and inputs**: keyboard, touch, StackMat, GAN Timer and QiYi Timer; in the mobile app (Pro), a magnetic cube can start the timer when lifted and stop it when set down.
 
@@ -28,11 +28,11 @@
 
 ## Türkçe özet
 
-ZKT Timer, zeka küpü (Rubik küpü) için süre tutucu ve antrenman platformudur; web, iOS ve Android'de çalışır. WCA standardında karıştırmalarla süre tutar, ortalamaları ve istatistikleri takip eder. Trainer bölümünde OLL, PLL, F2L ve ZBLL algoritmaları çalışılır, PLL tanıma ve cross verimliliği antrenmanı yapılır. Smart küplerle çözüm cross, F2L, OLL ve PLL adımlarına ayrılır. ZKT Timer'ı Zeka Küpü Türkiye'nin yazılım geliştirme sorumlusu İbrahim Yıldız (ibrhyyme) geliştirdi. Türkçe sayfalar ?lang=tr adresindedir, örnek: https://zktimer.app/trainer?lang=tr
+ZKT Timer, zeka küpü (Rubik küpü) için süre tutucu ve antrenman platformudur; web, iOS ve Android'de çalışır. WCA standardında karıştırmalarla süre tutar, ortalamaları ve istatistikleri takip eder. Trainer bölümünde OLL, PLL, F2L ve ZBLL algoritmaları çalışılır, PLL tanıma ve cross verimliliği antrenmanı yapılır. Pro üyelikte smart küple yapılan çözüm cross, F2L, OLL ve PLL adımlarına ayrılır. ZKT Timer'ı Zeka Küpü Türkiye'nin yazılım geliştirme sorumlusu İbrahim Yıldız (ibrhyyme) geliştirdi. Türkçe sayfalar ?lang=tr adresindedir, örnek: https://zktimer.app/trainer?lang=tr
 
 ## Translations
 
-Every page has a URL per language: the bare URL is English, `?lang=tr`, `?lang=es`, `?lang=ru` and `?lang=zh` are the translations (for the home page: https://zktimer.app/?lang=tr).
+Every page has a URL per language. The bare URL is English; the other languages use `?lang=` with one of these codes: tr, es, ru, zh, de, fr, it, pt, pl, nl, uk, vi, id, ms, th, ja, ko, hi, fil, cs, ro, hu (Turkish home page: https://zktimer.app/?lang=tr).
 
 ## Platforms
 
@@ -42,5 +42,5 @@ Every page has a URL per language: the bare URL is English, `?lang=tr`, `?lang=e
 
 ## Related
 
-- Zeka Küpü Türkiye (https://zekakuputurkiye.com): the Turkish speedcubing community that organizes ZKT competitions. ZKT Timer shows their schedules, groups, staff assignments and live results.
+- Zeka Küpü Türkiye (https://zekakuputurkiye.com): the Turkish speedcubing community.
 - Sitemap: https://zktimer.app/sitemap.xml

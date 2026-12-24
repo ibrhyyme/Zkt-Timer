@@ -11,7 +11,7 @@ import ReactDOM from 'react-dom/server';
 import Helmet from 'react-helmet';
 import {I18nextProvider} from 'react-i18next';
 import {createI18nInstance} from '../../../../../server/i18n_server';
-import Header from '../Header';
+import Header, {canonicalSpelling} from '../Header';
 
 /** The <head> link tags react-helmet produces for `path` rendered in `lang`, as SSR sends them. */
 function headLinks(path: string, lang: string): string {
@@ -48,6 +48,29 @@ describe('Header language URLs', () => {
 			expect(links).not.toContain('hrefLang');
 		}
 		expect(headLinks('/competitions/records', 'tr')).toContain('rel="canonical" href="https://zktimer.app/competitions/records?lang=tr"');
+	});
+});
+
+describe('canonicalSpelling', () => {
+	it('drops the trailing slash and the capitals of a fixed address', () => {
+		expect(canonicalSpelling('/trainer/')).toBe('/trainer');
+		expect(canonicalSpelling('/Competitions')).toBe('/competitions');
+		expect(canonicalSpelling('/Trainer/Algorithms/OLL/')).toBe('/trainer/algorithms/oll');
+		expect(headLinks('/trainer/', 'tr')).toContain('rel="canonical" href="https://zktimer.app/trainer?lang=tr"');
+		expect(headLinks('/Trainer/Modes', 'en')).toContain('rel="canonical" href="https://zktimer.app/trainer"');
+	});
+
+	it('leaves the timer and an empty path as they were', () => {
+		expect(canonicalSpelling('/')).toBe('/');
+		expect(canonicalSpelling('')).toBe('');
+	});
+
+	it('keeps the letters of names and codes', () => {
+		for (const path of ['/user/IbrHyyme', '/competitions/WC2025', '/trainer/sets/my-OLL-aB3x', '/solve/aZ09Q']) {
+			expect(canonicalSpelling(path)).toBe(path);
+			expect(canonicalSpelling(`${path}/`)).toBe(path);
+		}
+		expect(canonicalSpelling('/Competitions/WC2025')).toBe('/competitions/WC2025');
 	});
 });
 

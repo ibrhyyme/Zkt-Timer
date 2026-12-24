@@ -769,7 +769,7 @@
     "landing_algorithms_title": "Algorithm Trainer",
     "landing_algorithms_desc": "Mag-practice ng OLL, PLL, F2L, at iba pa. Tingnan ang oras at progress mo sa bawat case.",
     "landing_algorithms_features": "Mga Tampok",
-    "landing_algorithms_feat1": "43 categories sa 6 na puzzle",
+    "landing_algorithms_feat1": "Algorithms para sa 2x2, 3x3, 4x4, Pyraminx, Square-1, at iba pa",
     "landing_algorithms_feat2": "Best time, Ao5, at Ao12 sa bawat case",
     "landing_algorithms_feat3": "Magdagdag ng algorithm sa set sa isang tap lang",
     "landing_algorithms_feat4": "Mag-practice gamit ang smart cube",
@@ -979,6 +979,274 @@
       "preset_delete": "Burahin ang preset",
       "guide_practice_button": "Mag-practice",
       "pb_mastered": "Mastered"
+    },
+    "cat_page": {
+      "heading": "{{name}} algorithms: lahat ng {{count}} cases",
+      "how_to": "Piliin ang cases na gusto mong i-practice at pindutin ang Simulan ang Training. Nase-save ang best time at Ao5 mo sa bawat algorithm.",
+      "pattern_label": "{{name}}, {{group}}, kita mula sa itaas",
+      "related": "Mga kaugnay na set",
+      "text": {
+        "oll": {
+          "intro": "Ginagawang iisang kulay ng OLL (Orientation of the Last Layer) ang buong top face kapag tapos na ang unang dalawang layers. Nasa ibaba ang lahat ng 57 cases, may larawan at algorithm ang bawat isa.",
+          "sections": [
+            {
+              "title": "Paano naka-grupo ang cases",
+              "body": [
+                "Nakabatay ang mga grupo sa dami ng edges na nakaharap na sa itaas. Sa ilang cases, apat na. Sa iba, tulad ng L, T, P, at W shapes, dalawa. Sa dot cases, wala."
+              ]
+            },
+            {
+              "title": "Saan magsisimula",
+              "body": [
+                "Kung alam mo ang 2-Look OLL, alam mo na ang 9 o 10 sa mga ito. Unahin ang cases na oriented na ang edges, saka lumipat sa T at L shapes. Maraming algorithms ang mirror o inverse ng isa't isa, kaya nakakatulong na aralin nang magkapares. Karaniwang pinakamabagal ang dot cases at inihuhuli ng karamihan."
+              ]
+            },
+            {
+              "title": "Paano basahin ang algorithms",
+              "body": [
+                "Dalawang layers nang sabay ang iniikot ng maliliit na titik (r, l, f). Middle layer ang iniikot ng M at S: nasa pagitan ng L at R ang M, at nasa pagitan ng F at B ang S."
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "Ang PLL (Permutation of the Last Layer) ang huling step ng CFOP. Iisang kulay na ang top face, at isa sa 21 algorithms na ito ang maglalagay ng pieces sa tamang puwesto.",
+          "sections": [
+            {
+              "title": "Pagkilala sa case gamit ang headlights",
+              "body": [
+                "Ang headlights ay dalawang corners na magkapareho ng kulay sa isang side ng top layer. Bilangin kung ilang sides ang mayroon nito:"
+              ],
+              "list": [
+                "Lahat ng apat na sides: edges lang ang wala sa puwesto. H, Z, Ua, o Ub ang case.",
+                "Isang side: A, F, G, J, R, o T perm.",
+                "Walang side: E, Na, Nb, V, o Y."
+              ],
+              "after": [
+                "Pagkatapos, hanapin ang side na magkakapareho ang tatlong pieces. Mayroon lang nito ang Ua, Ub, F, Ja, at Jb."
+              ]
+            },
+            {
+              "title": "Saan magsisimula",
+              "body": [
+                "Mas kaunti ang cases ng PLL kaysa OLL at lumalabas ito sa halos bawat solve, kaya ito ang inuuna ng karamihan. Kung alam mo ang 2-Look PLL, hawak mo na ang anim sa 21: ang apat na edge cases, Aa, at Y. Pinakamahirap pag-ibahin ang G perms at karaniwang huli itong inaaral.",
+                "Nagsisimula ang Aa, Ab, E, at Ja sa x o x', na umiikot sa buong cube. Iniikot ng M ang middle layer sa pagitan ng L at R."
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "Kasunod agad ng cross ang F2L (First Two Layers) sa CFOP. Ipapares mo ang corner sa edge nito at sabay silang ilalagay sa slot. May 41 cases, at ipinapakita ang bawat isa para sa apat na slots, kaya 164 algorithms ang kabuuan.",
+          "sections": [
+            {
+              "title": "Paghahanap ng case mo",
+              "body": [
+                "Hanapin ang corner at edge na para sa slot, saka tingnan kung nasaan sila:"
+              ],
+              "list": [
+                "Parehong nasa itaas, tatlo o apat na moves na lang bago pumasok: free pairs, cases 1 hanggang 4.",
+                "Parehong nasa itaas at magkadikit, pero mali ang pares: connected pairs, 10 cases.",
+                "Parehong nasa itaas at magkahiwalay: split pairs, 10 cases.",
+                "Nasa slot na ang corner, nasa itaas ang edge: 6 cases.",
+                "Nasa slot na ang edge, nasa itaas ang corner: 6 cases.",
+                "Parehong nasa slot, pero mali: 5 cases."
+              ]
+            },
+            {
+              "title": "Aralin muna ang maiikling insert",
+              "body": [
+                "Magandang intindihin muna ang cases 1 hanggang 4 bago ka magkabisado ng kahit ano. Sa natitirang 148 algorithms, 108 ang nagtatapos sa parehong klase ng insert: ikot ng side, ikot ng top layer, at balik ng side, tulad ng R U R'."
+              ]
+            },
+            {
+              "title": "Pag-solve ng back slots",
+              "body": [
+                "May sariling algorithms ang back slots, kaya hindi mo kailangang paikutin muna ang cube. Walang cube rotation ang alinman sa 164. Dalawang layers nang sabay ang iniikot ng maliliit na titik tulad ng d at f."
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "Ginagawang iisang kulay ng 2-Look OLL ang top face sa dalawang steps: cross muna, saka corners. 9 algorithms lang ang kailangan, kumpara sa 57 ng full OLL.",
+          "sections": [
+            {
+              "title": "Step 1: cross",
+              "body": [
+                "Edges lang sa itaas ang tingnan mo."
+              ],
+              "list": [
+                "Line: hawakan nang pakaliwa-pakanan at gawin ang Bar.",
+                "L: hawakan nang nasa likod at kaliwa at gawin ang L shape.",
+                "Dot, walang edge na nakaharap sa itaas: gawin ang Bar, saka U2, saka L shape."
+              ],
+              "after": [
+                "Kung may cross na, dumiretso sa corners."
+              ]
+            },
+            {
+              "title": "Step 2: corners",
+              "body": [
+                "Bilangin ang corners na nakaharap na sa itaas. Kapag wala, H o Pi. Kapag isa, Sune o Antisune. Kapag dalawa, T, U, o L. Makikita sa larawan kung alin."
+              ]
+            },
+            {
+              "title": "Paglipat sa full OLL",
+              "body": [
+                "Kasama sa full set ang siyam na ito. OLL 45 at 44 ang Bar at L shape, at OLL 21 hanggang 27 ang corner cases, kaya 48 cases na lang ang aaralin."
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "Tinatapos ng 2-Look PLL ang cube sa dalawang steps, corners muna saka edges. 6 algorithms ang kailangan mo para magsimula, at puwedeng ipagpaliban ang full PLL.",
+          "sections": [
+            {
+              "title": "Step 1: corners",
+              "body": [
+                "Humanap ng headlights, dalawang corners na magkapareho ng kulay sa isang side."
+              ],
+              "list": [
+                "Nasa isang side: hawakan sa likod at gawin ang Matching Corners. Ito ang pinakamadalas, mga apat sa bawat anim na solves.",
+                "Wala sa alinmang side: gawin ang No Matching, kahit anong anggulo.",
+                "Nasa lahat ng apat na sides: tapos na ang corners."
+              ]
+            },
+            {
+              "title": "Step 2: edges",
+              "body": [
+                "Kung may side na iisang kulay, hawakan ito sa likod at tingnan ang front edge. Kung kakulay nito ang right side, gawin ang Ua. Kung kakulay nito ang left side, gawin ang Ub.",
+                "Kung walang side na iisang kulay, H o Z ito. Sa H, kulay ng katapat na side ang edge sa pagitan ng headlights; sa Z, kulay ng katabing side."
+              ]
+            },
+            {
+              "title": "Ang alam mo na sa full PLL",
+              "body": [
+                "Aa perm ang nilulutas ng Matching Corners at Y perm ang sa No Matching. Kasama ang apat na edge cases, 6 na iyon sa 21, kaya 15 na lang ang natitira."
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "Tinatapos ng CLL (Corners of the Last Layer) ang 2x2 sa isang algorithm kapag solved na ang bottom layer. Nahahati sa 7 grupo ang 40 cases.",
+          "sections": [
+            {
+              "title": "Paghahanap ng grupo",
+              "body": [
+                "Bilangin ang corners na nakaharap na sa itaas ang top color:"
+              ],
+              "list": [
+                "Wala: H (4 cases) o Pi (6).",
+                "Isa: Sune o Antisune (tig-6).",
+                "Dalawa: T, U, o L (tig-6)."
+              ],
+              "after": [
+                "Magkakamukha ang itaas ng lahat ng cases sa isang grupo. Ang mga kulay sa sides ang nagpapaiba sa kanila."
+              ]
+            },
+            {
+              "title": "Lima na baka alam mo na mula sa 3x3",
+              "body": [
+                "May CLL algorithms na 3x3 OLL algorithms din, na minsan ay may isang ikot ng top layer sa unahan. Ang CLL Sune 6 ay OLL 27, ang CLL AS 1 ay OLL 26, ang CLL T 1 ay OLL 33, ang CLL U 1 ay OLL 45, at ang CLL L 4 ay OLL 35."
+              ]
+            },
+            {
+              "title": "Pagkatapos ng CLL",
+              "body": [
+                "Ginagamit ang EG-1 at EG-2 kapag isang face pa lang ang nabuo mo at nagkapalit pa ang bottom corners. EG-1 ang para sa dalawang magkatabing corners, EG-2 ang para sa magka-diagonal."
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "Ang PBL (Permutation of Both Layers) ang huling step ng Ortega method sa 2x2. Tig-iisang kulay na ang top at bottom faces, at isang algorithm ang mag-aayos sa corners ng parehong layers.",
+          "sections": [
+            {
+              "title": "Ano ang ibig sabihin ng mga pangalan",
+              "body": [
+                "Top layer ang unang salita at bottom layer ang pangalawa. Adj ang tawag kapag nagkapalit ang dalawang magkatabing corners, Diag kapag dalawang magka-diagonal. Kapag isang salita lang, solved na ang bottom layer.",
+                "Para mabasa ang isang layer, tingnan ang paligid nito at humanap ng bar, dalawang magkaparehong kulay na magkatabi. May isang bar ang Adj layer, wala ang Diag layer, at apat ang solved layer."
+              ],
+              "table": {
+                "head": [
+                  "Case",
+                  "Paano hawakan",
+                  "Gaano kadalas"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "Bar sa kaliwa",
+                    "8 sa 36"
+                  ],
+                  [
+                    "Diag",
+                    "Kahit anong side",
+                    "2 sa 36"
+                  ],
+                  [
+                    "Adj Adj",
+                    "Parehong bar sa likod",
+                    "16 sa 36"
+                  ],
+                  [
+                    "Adj Diag",
+                    "Top bar sa harap",
+                    "8 sa 36, kasama ang Diag Adj"
+                  ],
+                  [
+                    "Diag Adj",
+                    "Bottom bar sa kaliwa",
+                    "8 sa 36, kasama ang Adj Diag"
+                  ],
+                  [
+                    "Diag Diag",
+                    "Kahit anong side",
+                    "1 sa 36"
+                  ]
+                ]
+              },
+              "after": [
+                "Kung bottom layer lang ang mali, baligtarin ang cube at magiging Adj o Diag ito."
+              ]
+            },
+            {
+              "title": "Unahin ang Adj Adj",
+              "body": [
+                "Lumalabas ito sa halos kalahati ng lahat ng solves at pitong moves lang. Pinakabihira at pinakamaikli ang Diag Diag: R2 F2 R2."
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "Iniiwan ng PLL parity ang last layer ng 4x4 sa position na hindi kailanman mangyayari sa 3x3, dahil gawa sa dalawang pieces ang bawat edge ng 4x4. Nangyayari ito sa halos kalahati ng lahat ng solves. Sabay na inaayos ng bawat isa sa 22 algorithms na ito ang parity at ang PLL.",
+          "sections": [
+            {
+              "title": "Parity ba ito?",
+              "body": [
+                "Kung iisang kulay na ang top at wala sa 21 PLLs ang case, parity ito. Pinakikitid ng headlights ang pagpipilian, tulad ng sa 3x3:"
+              ],
+              "list": [
+                "Nasa lahat ng apat na sides: OPP Parity (nagkapalit ang dalawang magkatapat na edges), Adj Parity (nagkapalit ang dalawang magkatabing edges), CwO, CcwO, o W.",
+                "Wala sa alinmang side: Diag C, Q, Sa, Sb, o X.",
+                "Nasa isang side: ang natitirang 12."
+              ]
+            },
+            {
+              "title": "Magsimula sa OPP Parity",
+              "body": [
+                "2R2 U2 2R2 Uw2 2R2 Uw2 ang anim na moves nito, at 18 sa 22 algorithms ang may ganito o halos kapareho nito. Ang ilan ay PLL na alam mo na dinagdagan ng moves na ito: nagsisimula ang Pj sa T perm, ang Pa sa Jb perm, at ang Sa at Sb sa Y perm.",
+                "Habang hindi mo pa alam ang buong set, gawin muna ang OPP Parity. Ordinaryong PLL na ang matitira."
+              ]
+            },
+            {
+              "title": "Paano basahin ang algorithms",
+              "body": [
+                "2R ang inner layer sa tabi ng R, at mag-isa itong iniikot. Dalawang outer layers ang iniikot ng Rw at tatlo ang sa 3Rw. Pareho lang ang maliit na u at Uw."
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2847,6 +3115,28 @@
     "music_stop": "Ihinto",
     "music_rate_limit": "Maghintay muna bago maghanap ulit",
     "scramble_the_cube": "I-scramble ang cube",
+    "intro_sections": [
+      {
+        "title": "Makipagkarera sa mga kaibigan sa parehong scramble",
+        "body": [
+          "Pare-pareho ang scramble ng lahat ng nasa room. Sino-solve mo ang sarili mong cube nasaan ka man, at lalabas ang time mo sa screen ng lahat kapag natapos ka. Kapag tapos na ang lahat, kusang lalabas ang susunod na scramble.",
+          "Gumawa ng room, ipadala ang link sa mga kaibigan mo, at magsimula kapag nakapasok na sila. 8 tao ang kasya sa bagong room at puwede mo itong itaas hanggang 16. Kapag napuno, puwedeng humiling na sumali ang iba at ikaw ang magpapasya. Kahit sino ay puwedeng sumali maliban kung maglagay ka ng password."
+        ]
+      },
+      {
+        "title": "Ano ang puwedeng gamitin sa karera",
+        "body": [
+          "May 2x2 hanggang 7x7, Clock, Megaminx, Pyraminx, Skewb, Square-1, at FTO sa mga room. Puwede kang mag-time gamit ang keyboard, touch screen, o StackMat, o i-type ang time mo. Gumagana rin sa mga room ang smart cube, GAN Timer, at QiYi Timer, kung may Pro membership ka."
+        ]
+      },
+      {
+        "title": "Habang nagkakarera",
+        "body": [
+          "Nakalista sa table ang bawat round, kasama ang average at bilang ng panalo ng bawat isa. I-tap ang isang round para makita ulit ang scramble nito. Kung mali ang huli mong time, puwede mo itong itama at mamarkahan ito ng table bilang edited. May chat sa bawat room, at puwede kang gumawa ng moderator na tutulong sa iyo. Ang gustong manood lang ay puwedeng lumipat sa spectator, at hindi sila hihintayin ng round.",
+          "Kailangan mo ng account para sumali. Nagsasara ang room kapag umalis ang huling tao."
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "Temperatura ng room",
       "level": {
@@ -3958,7 +4248,7 @@
     "trainer_title": "Rubik's Cube Algorithm Trainer: OLL, PLL, F2L, ZBLL, PLL Recognition at Cross | ZKT Timer",
     "trainer_description": "Mag-practice ng OLL, PLL, F2L, ZBLL at marami pa. Gumawa ng sariling algorithm sets at i-share ang mga ito. May PLL recognition, Cross at XCross practice, at move by move tracking gamit ang smart cube. May hiwalay na oras ang bawat algorithm.",
     "trainer_algorithms_title": "Algorithm Trainer: OLL, PLL, F2L at marami pa | ZKT Timer",
-    "trainer_algorithms_description": "Mag-practice ng OLL, PLL, F2L, ZBLL at iba pa sa 43 categories. Gumawa ng sarili mong sets at i-share ang mga ito.",
+    "trainer_algorithms_description": "Mag-practice ng OLL, PLL, F2L, ZBLL, at marami pang category. Gumawa ng sarili mong sets at i-share ang mga ito.",
     "trainer_category_title": "{{name}} Trainer: {{count}} algorithms | ZKT Timer",
     "trainer_category_heading": "{{longName}} ({{name}})",
     "trainer_category_description": "{{heading}}. {{lead}} Lahat ng {{count}} cases na may kasamang pictures at algorithms. I-practice sa timer; may sariling time tracking ang bawat algorithm.",
@@ -4032,7 +4322,7 @@
       {
         "id": "what-is",
         "q": "Ano ang ZKT Timer?",
-        "a": "Ang ZKT Timer ay isa sa mga pinaka-advanced na online Rubik's cube timer. Sinusukat nito ang speedcubing solve times mo gamit ang millisecond precision, nagbibigay ng official WCA scramble algorithms, detalyadong statistics, at performance analysis. Kasama rin sa features ang live race rooms, smart cube support, at algorithm trainer."
+        "a": "Ang ZKT Timer ay isang Rubik's cube timer para sa web, iOS, at Android. Sinusukat nito ang speedcubing solve times mo gamit ang millisecond precision, gumagawa ng scrambles para sa WCA puzzles, at nagbibigay ng detalyadong statistics at performance analysis. Kasama rin sa features ang live race rooms, smart cube support, at algorithm trainer."
       },
       {
         "id": "how-works",
@@ -4042,7 +4332,7 @@
       {
         "id": "cube-types",
         "q": "Anong mga cube type ang supported?",
-        "a": "Suportado ng ZKT Timer ang lahat ng opisyal na WCA categories: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded, at iba pa. Opisyal na WCA scramble algorithms ang ginagamit sa bawat category."
+        "a": "Suportado ng ZKT Timer ang lahat ng opisyal na WCA categories: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded, at iba pa. May sariling scramble generator ang bawat puzzle."
       },
       {
         "id": "offline",
@@ -4052,12 +4342,12 @@
       {
         "id": "wca-official",
         "q": "Opisyal ba itong WCA timer?",
-        "a": "Gumagamit ang ZKT Timer ng mga opisyal na WCA scramble algorithm at ginawa para sa training. Kailangan pa rin ng physical na Stackmat Timer sa mga opisyal na WCA competition. Bagay na bagay ang ZKT Timer para sa practice, training, at pag-track ng statistics."
+        "a": "Hindi. Training tool ang ZKT Timer. Kailangan pa rin ng physical na Stackmat Timer sa mga opisyal na WCA competition. Bagay na bagay ang ZKT Timer para sa practice, training, at pag-track ng statistics."
       },
       {
         "id": "devices",
         "q": "Anong mga device ang suportado?",
-        "a": "Gumagana ang ZKT Timer sa lahat ng modernong browser. Suportado ang Windows, macOS, Linux, Android, at iOS. Puwede itong i-install bilang PWA sa phone mo. Compatible din ito sa mga Smart Cube (GAN, MoYu) at Stackmat Timer."
+        "a": "Gumagana ang ZKT Timer sa lahat ng modernong browser. Suportado ang Windows, macOS, Linux, Android, at iOS. Puwede itong i-install bilang PWA sa phone mo. Compatible din ito sa mga smart cube (GAN, MoYu, QiYi, at iba pa) at Stackmat Timer."
       },
       {
         "id": "data-safety",
@@ -4077,7 +4367,7 @@
       {
         "id": "smart-cube",
         "q": "Paano mag-connect ng smart cube?",
-        "a": "Suportado ng ZKT Timer ang GAN, Giiker, at Particula smart cubes via Bluetooth. Sa mobile, i-on ang Bluetooth at gamitin ang Capacitor BLE plugin; sa web browsers, gumamit ng Chrome o Edge na may Web Bluetooth support. Buksan ang Smart Cube menu sa timer, pindutin ang Scan, at i-pair sa device mo. Kapag connected na, kusa nang magsisimula at hihinto ang timer base sa galaw ng cube."
+        "a": "Kumokonekta ang ZKT Timer sa mga smart cube gamit ang Bluetooth. Mga suportadong brand: {{brands}}. Sa browser, gumamit ng Chrome o Edge dahil hindi suportado ng Safari ang Web Bluetooth. Walang ganitong limitasyon ang iOS at Android app. Sa timer page, piliin ang Smart Cube bilang timer type, pindutin ang Ikonekta, at piliin ang cube mo sa listahan. Sa unang beses, i-solve muna ang cube at i-sync ito. Pagkatapos mong mag-scramble, magsisimula ang oras sa una mong turn at hihinto kapag solved na ang cube."
       },
       {
         "id": "stackmat",
@@ -4112,7 +4402,7 @@
       {
         "id": "scramble-algo",
         "q": "Anong scramble algorithm ang gamit ng ZKT Timer?",
-        "a": "Gamit ng ZKT Timer ang scramble engine ng csTimer, ang de facto standard sa speedcubing. Kasama rito ang WCA-compliant random-state scramblers para sa 2x2, 3x3, 4x4, Pyraminx, Megaminx, Skewb, Square-1, Clock, at marami pang iba. Pasok sa WCA regulations ang lahat ng scrambles."
+        "a": "Galing sa csTimer ang mga scramble generator. Sa 2x2, 3x3, Pyraminx, Skewb, Square-1, Clock, at FTO, pumipili ang ZKT Timer ng random na position at kinukuwenta ang moves papunta roon (random state). Magkakasunod na random moves naman ang scramble ng 4x4, 5x5, 6x6, 7x7, at Megaminx; 40 moves ang sa 4x4. Pang-practice ang lahat ng ito. Sa mga opisyal na competition, scrambles na gawa ng sariling program ng WCA ang ginagamit."
       },
       {
         "id": "battle",
@@ -5306,7 +5596,7 @@
   "welcome_inside": {
     "title": "Ano'ng nasa loob ng app",
     "lede": "Lahat ng nasa listahang ito ay nasa ZKT Timer na ngayon. Ang may markang Pro ay para sa Pro members.",
-    "platforms": "Sa web, iOS, at Android, sa Turkish, English, Spanish, Russian, at Chinese.",
+    "platforms": "Gumagana ang ZKT Timer sa browser at bilang app sa iOS at Android, sa {{languages}} wika.",
     "timer": {
       "title": "Timer",
       "inspection": "15-segundong WCA inspection na may awtomatikong +2 at DNF",
@@ -6798,7 +7088,7 @@
         "steps": [
           "Buhayin ang cube at ilapit ito sa device mo.",
           "Sa timer page, piliin ang Smart Cube sa timer type menu.",
-          "Pindutin ang Scan at piliin ang cube mo sa listahan.",
+          "Pindutin ang Ikonekta at piliin ang cube mo sa listahan.",
           "Sa unang connection, i-solve muna ang cube bago ito i-sync."
         ],
         "notes": [

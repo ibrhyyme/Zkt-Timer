@@ -11,12 +11,22 @@ import type {TFunction} from 'i18next';
 import {categoryToSlug} from './url/category_slug';
 import {categoryInfoKey, categoryLongName} from './catalog';
 
+/** The category page's path in Routes.ts. */
+export const TRAINER_CATEGORY_ROUTE = '/trainer/algorithms/:category';
+
 export const TRAINER_CATEGORY_SSR_KEY = 'trainer_category';
 
 export interface TrainerCategorySeo {
 	slug: string;
 	category: string;
 	caseCount: number;
+	/** Every case written out and the categories to link to, on the pages with a text (category_page.ts). */
+	page?: {groups: CategoryCaseGroup[]; related: string[]};
+}
+
+export interface CategoryCaseGroup {
+	subset: string;
+	cases: {name: string; algorithm: string}[];
 }
 
 /** The part of a library category this needs: the served library's mains fit it. */

@@ -811,7 +811,7 @@
     "landing_algorithms_title": "Trenažér algoritmů",
     "landing_algorithms_desc": "Trénuj OLL, PLL, F2L a další. Sleduj svůj čas a pokrok u každého případu.",
     "landing_algorithms_features": "Co v něm najdeš",
-    "landing_algorithms_feat1": "43 kategorií pro 6 různých kostek",
+    "landing_algorithms_feat1": "Algoritmy pro 2x2, 3x3, 4x4, Pyraminx, Square-1 a další",
     "landing_algorithms_feat2": "Nejlepší čas, Ao5 a Ao12 pro každý případ",
     "landing_algorithms_feat3": "Přidání algoritmu do setu jedním klepnutím",
     "landing_algorithms_feat4": "Trénink se smart kostkou",
@@ -1021,6 +1021,274 @@
       "preset_delete": "Smazat předvolbu",
       "guide_practice_button": "Procvičovat",
       "pb_mastered": "Zvládnuto"
+    },
+    "cat_page": {
+      "heading": "Algoritmy {{name}}: všechny případy ({{count}})",
+      "how_to": "Vyber případy, které chceš procvičit, a stiskni Začít trénink. Nejlepší čas a Ao5 se ukládají pro každý algoritmus zvlášť.",
+      "pattern_label": "{{name}}, {{group}}, pohled shora",
+      "related": "Související sady",
+      "text": {
+        "oll": {
+          "intro": "OLL (orientace poslední vrstvy) sjednotí barvu celé horní strany, když jsou první dvě vrstvy hotové. Níže najdeš všech 57 případů, každý s obrázkem a algoritmem.",
+          "sections": [
+            {
+              "title": "Jak jsou případy rozdělené",
+              "body": [
+                "Skupiny vycházejí z toho, kolik hran už směřuje nahoru. V některých případech jsou to všechny čtyři. V jiných, třeba u tvarů L, T, P a W, dvě. U tečkových případů žádná."
+              ]
+            },
+            {
+              "title": "Kde začít",
+              "body": [
+                "Pokud umíš 2-Look OLL, znáš už 9 nebo 10 z nich. Začni případy, kde jsou hrany zorientované, a pak přejdi na tvary T a L. Mnoho algoritmů je navzájem zrcadlových nebo inverzních, takže se vyplatí učit se je po dvojicích. Tečkové případy bývají nejpomalejší a většina lidí si je nechává na konec."
+              ]
+            },
+            {
+              "title": "Jak číst algoritmy",
+              "body": [
+                "Malá písmena (r, l, f) otáčejí dvěma vrstvami najednou. M a S otáčejí prostřední vrstvou: M leží mezi L a R, S mezi F a B."
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "PLL (permutace poslední vrstvy) je poslední krok metody CFOP. Horní strana už má jednu barvu a jeden z těchto 21 algoritmů dostane její dílky na místo.",
+          "sections": [
+            {
+              "title": "Jak poznat případ podle světel",
+              "body": [
+                "Světla (headlights) jsou dva rohy stejné barvy na jedné straně horní vrstvy. Spočítej, na kolika stranách je vidíš:"
+              ],
+              "list": [
+                "Na všech čtyřech: na místě nejsou jen hrany. Je to H, Z, Ua nebo Ub.",
+                "Na jedné: A, F, G, J, R nebo T perm.",
+                "Na žádné: E, Na, Nb, V nebo Y."
+              ],
+              "after": [
+                "Potom hledej stranu, kde jsou všechny tři dílky stejné. Mají ji jen Ua, Ub, F, Ja a Jb."
+              ]
+            },
+            {
+              "title": "Kde začít",
+              "body": [
+                "PLL má méně případů než OLL a objeví se skoro v každém složení, proto se ho většina lidí učí jako první. Pokud umíš 2-Look PLL, máš už šest z 21: čtyři hranové případy, Aa a Y. G permy se rozlišují nejhůř a obvykle přicházejí na řadu poslední.",
+                "Aa, Ab, E a Ja začínají x nebo x', tedy otočením celé kostky. M otáčí prostřední vrstvou mezi L a R."
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "F2L (první dvě vrstvy) přichází v CFOP hned po kříži. Spojíš roh s jeho hranou a oba společně zasuneš do slotu. Případů je 41, každý je ukázaný pro všechny čtyři sloty, takže algoritmů je 164.",
+          "sections": [
+            {
+              "title": "Jak najít svůj případ",
+              "body": [
+                "Najdi roh a hranu, které patří do slotu, a podívej se, kde jsou:"
+              ],
+              "list": [
+                "Oba nahoře, tři nebo čtyři tahy od zasunutí: volné páry, případy 1 až 4.",
+                "Oba nahoře a u sebe, ale špatně spárované: spojené páry, 10 případů.",
+                "Oba nahoře a od sebe: rozdělené páry, 10 případů.",
+                "Roh už ve slotu, hrana nahoře: 6 případů.",
+                "Hrana už ve slotu, roh nahoře: 6 případů.",
+                "Oba ve slotu, ale špatně: 5 případů."
+              ]
+            },
+            {
+              "title": "Nejdřív krátká zasunutí",
+              "body": [
+                "Případy 1 až 4 je dobré pochopit dřív, než se začneš něco učit nazpaměť. Ze zbylých 148 algoritmů jich 108 končí stejným typem zasunutí: otočíš bokem, otočíš horní vrstvou a bok vrátíš zpět, jako v R U R'."
+              ]
+            },
+            {
+              "title": "Zadní sloty",
+              "body": [
+                "Zadní sloty mají vlastní algoritmy, takže kostku nemusíš nejdřív otáčet. Žádný ze 164 neobsahuje otočení celé kostky. Malá písmena jako d a f otáčejí dvěma vrstvami najednou."
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "2-Look OLL sjednotí barvu horní strany ve dvou krocích: nejdřív kříž, potom rohy. Stačí 9 algoritmů, kompletní OLL jich má 57.",
+          "sections": [
+            {
+              "title": "Krok 1: kříž",
+              "body": [
+                "Dívej se jen na hrany nahoře."
+              ],
+              "list": [
+                "Čára: drž ji zleva doprava a udělej Bar.",
+                "L: drž ho vzadu a vlevo a udělej L shape.",
+                "Tečka, žádná hrana nesměřuje nahoru: udělej Bar, pak U2, pak L shape."
+              ],
+              "after": [
+                "Pokud už kříž máš, přejdi rovnou k rohům."
+              ]
+            },
+            {
+              "title": "Krok 2: rohy",
+              "body": [
+                "Spočítej rohy, které už směřují nahoru. Žádný znamená H nebo Pi, jeden Sune nebo Antisune, dva T, U nebo L. Který z nich to je, poznáš podle obrázku."
+              ]
+            },
+            {
+              "title": "Přechod na kompletní OLL",
+              "body": [
+                "Těchto devět případů patří do kompletní sady. Bar a L shape jsou OLL 45 a 44, případy s rohy jsou OLL 21 až 27, takže se zbývá naučit 48."
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "2-Look PLL dokončí kostku ve dvou krocích: rohy a potom hrany. Na začátek potřebuješ 6 algoritmů, kompletní PLL může počkat.",
+          "sections": [
+            {
+              "title": "Krok 1: rohy",
+              "body": [
+                "Hledej světla, tedy dva rohy stejné barvy na jedné straně."
+              ],
+              "list": [
+                "Na jedné straně: drž je vzadu a udělej Matching Corners. To je nejčastější, zhruba čtyři složení ze šesti.",
+                "Na žádné straně: udělej No Matching z libovolné strany.",
+                "Na všech čtyřech stranách: rohy jsou hotové."
+              ]
+            },
+            {
+              "title": "Krok 2: hrany",
+              "body": [
+                "Pokud má jedna strana celou jednu barvu, drž ji vzadu a podívej se na přední hranu. Když má barvu pravé strany, udělej Ua. Když má barvu levé strany, udělej Ub.",
+                "Pokud žádná strana nemá jednu barvu, je to H nebo Z. U H má hrana mezi světly barvu protější strany, u Z barvu sousední."
+              ]
+            },
+            {
+              "title": "Co už umíš z kompletního PLL",
+              "body": [
+                "Matching Corners řeší Aa perm a No Matching řeší Y perm. Se čtyřmi hranovými případy je to 6 z 21, takže zbývá 15."
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "CLL (rohy poslední vrstvy) dokončí 2x2 jediným algoritmem, když je spodní vrstva složená. Celkem 40 případů se dělí do 7 skupin.",
+          "sections": [
+            {
+              "title": "Jak najít skupinu",
+              "body": [
+                "Spočítej rohy, jejichž horní barva už směřuje nahoru:"
+              ],
+              "list": [
+                "Žádný: H (4 případy) nebo Pi (6).",
+                "Jeden: Sune nebo Antisune (po 6).",
+                "Dva: T, U nebo L (po 6)."
+              ],
+              "after": [
+                "Horní strana vypadá u všech případů jedné skupiny stejně. Rozlišíš je podle barev na bocích."
+              ]
+            },
+            {
+              "title": "Pět, které možná znáš z 3x3",
+              "body": [
+                "Některé algoritmy CLL jsou algoritmy OLL z 3x3, nanejvýš s jedním otočením horní vrstvy na začátku. CLL Sune 6 je OLL 27, CLL AS 1 je OLL 26, CLL T 1 je OLL 33, CLL U 1 je OLL 45 a CLL L 4 je OLL 35."
+              ]
+            },
+            {
+              "title": "Co po CLL",
+              "body": [
+                "EG-1 a EG-2 použiješ, když máš složenou jen jednu stranu a spodní rohy jsou ještě prohozené. EG-1 řeší prohození dvou sousedních rohů, EG-2 dvou diagonálních."
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "PBL (permutace obou vrstev) je poslední krok metody Ortega na 2x2. Horní i dolní strana už mají každá jednu barvu a jeden algoritmus dostane na místo rohy obou vrstev.",
+          "sections": [
+            {
+              "title": "Co znamenají názvy",
+              "body": [
+                "První slovo je horní vrstva, druhé dolní. Adj znamená, že jsou prohozené dva sousední rohy, Diag dva diagonální. Jediné slovo znamená, že spodní vrstva už je složená.",
+                "Vrstvu přečteš tak, že si prohlédneš její boky a najdeš pruh, tedy dvě stejné barvy vedle sebe. Vrstva Adj má jeden pruh, vrstva Diag žádný a složená vrstva čtyři."
+              ],
+              "table": {
+                "head": [
+                  "Případ",
+                  "Jak držet",
+                  "Jak často"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "Pruh vlevo",
+                    "8 z 36"
+                  ],
+                  [
+                    "Diag",
+                    "Libovolná strana",
+                    "2 z 36"
+                  ],
+                  [
+                    "Adj Adj",
+                    "Oba pruhy vzadu",
+                    "16 z 36"
+                  ],
+                  [
+                    "Adj Diag",
+                    "Horní pruh vpředu",
+                    "8 z 36, společně s Diag Adj"
+                  ],
+                  [
+                    "Diag Adj",
+                    "Dolní pruh vlevo",
+                    "8 z 36, společně s Adj Diag"
+                  ],
+                  [
+                    "Diag Diag",
+                    "Libovolná strana",
+                    "1 z 36"
+                  ]
+                ]
+              },
+              "after": [
+                "Pokud je špatně jen spodní vrstva, otoč kostku vzhůru nohama a bude z toho Adj nebo Diag."
+              ]
+            },
+            {
+              "title": "Nejdřív Adj Adj",
+              "body": [
+                "Objeví se skoro v polovině složení a má sedm tahů. Diag Diag je nejvzácnější a nejkratší: R2 F2 R2."
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "PLL parita nechá poslední vrstvu 4x4 ve stavu, který na 3x3 nikdy nenastane, protože každá hrana 4x4 se skládá ze dvou dílků. Stává se to zhruba v polovině složení. Každý z těchto 22 algoritmů vyřeší paritu i PLL najednou.",
+          "sections": [
+            {
+              "title": "Je to parita?",
+              "body": [
+                "Pokud má horní strana jednu barvu a případ není mezi 21 PLL, je to parita. Světla zúží výběr stejně jako na 3x3:"
+              ],
+              "list": [
+                "Na všech čtyřech stranách: OPP Parity (prohozené dvě protější hrany), Adj Parity (prohozené dvě sousední hrany), CwO, CcwO nebo W.",
+                "Na žádné straně: Diag C, Q, Sa, Sb nebo X.",
+                "Na jedné straně: zbylých 12."
+              ]
+            },
+            {
+              "title": "Začni s OPP Parity",
+              "body": [
+                "Jeho šest tahů je 2R2 U2 2R2 Uw2 2R2 Uw2 a 18 z 22 algoritmů je obsahuje, případně ve velmi podobné podobě. Několik z nich je PLL, které znáš, s přidanými těmito tahy: Pj začíná T permem, Pa Jb permem, Sa a Sb Y permem.",
+                "Dokud neumíš celou sadu, udělej nejdřív OPP Parity. Zbude obyčejné PLL."
+              ]
+            },
+            {
+              "title": "Jak číst algoritmy",
+              "body": [
+                "2R je vnitřní vrstva vedle R, otáčí se samostatně. Rw otáčí dvěma vnějšími vrstvami a 3Rw třemi vnějšími. Malé u je totéž co Uw."
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2905,6 +3173,28 @@
     "music_stop": "Zastavit",
     "music_rate_limit": "Před dalším vyhledáváním chvíli počkej",
     "scramble_the_cube": "Zamíchej kostku podle scramble",
+    "intro_sections": [
+      {
+        "title": "Závoď s kamarády na stejném scramblu",
+        "body": [
+          "V místnosti dostanou všichni stejný scramble. Skládáš vlastní kostku, ať jsi kdekoli, a tvůj čas se po dokončení objeví všem na obrazovce. Jakmile mají složeno všichni, další scramble se objeví sám.",
+          "Vytvoř místnost, pošli kamarádům odkaz a začni, až dorazí. Do nové místnosti se vejde 8 lidí a limit můžeš zvýšit na 16. Když se zaplní, ostatní mohou požádat o vstup a rozhoduješ ty. Pokud nenastavíš heslo, může vstoupit kdokoli."
+        ]
+      },
+      {
+        "title": "S čím můžeš závodit",
+        "body": [
+          "V místnostech jsou kostky od 2x2 do 7x7, Clock, Megaminx, Pyraminx, Skewb, Square-1 a FTO. Měřit můžeš klávesnicí, dotykem na obrazovce nebo přes StackMat, případně čas zapsat ručně. Smart kostky, GAN Timer a QiYi Timer v místnostech fungují také, s členstvím Pro."
+        ]
+      },
+      {
+        "title": "Během závodu",
+        "body": [
+          "Tabulka ukazuje každé kolo a u každého hráče průměr a počet výher. Klepnutím na kolo znovu zobrazíš jeho scramble. Pokud je tvůj poslední čas špatně, můžeš ho opravit a tabulka ho označí jako upravený. V každé místnosti je chat a někoho můžeš jmenovat moderátorem, aby ti s ní pomohl. Kdo se chce jen dívat, může se přepnout na diváka a kolo na něj nečeká.",
+          "Ke vstupu potřebuješ účet. Místnost se zavře, když odejde poslední člověk."
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "Teplota v místnosti",
       "level": {
@@ -4028,7 +4318,7 @@
     "trainer_title": "Trenažér algoritmů na Rubikovu kostku: OLL, PLL, F2L, ZBLL, rozpoznávání PLL a kříž | ZKT Timer",
     "trainer_description": "Trénuj OLL, PLL, F2L, ZBLL a další, vytvářej si vlastní sady algoritmů a sdílej je. Rozpoznávání PLL, trénink Cross a xcross, sledování tah po tahu se smart kostkou. Každý algoritmus si pamatuje své časy.",
     "trainer_algorithms_title": "Trenažér algoritmů: OLL, PLL, F2L a další | ZKT Timer",
-    "trainer_algorithms_description": "Trénuj OLL, PLL, F2L, ZBLL a zbytek ze 43 kategorií, vytvářej vlastní sady a sdílej je.",
+    "trainer_algorithms_description": "Trénuj OLL, PLL, F2L, ZBLL a mnoho dalších kategorií, vytvářej vlastní sady a sdílej je.",
     "trainer_category_title": "{{name}} trenažér: {{count}} algoritmů | ZKT Timer",
     "trainer_category_heading": "{{longName}} ({{name}})",
     "trainer_category_description": "{{heading}}. {{lead}} Všech {{count}} případů s obrázky a algoritmy. Trénuj je s časovačem; každý algoritmus si pamatuje své časy.",
@@ -4104,7 +4394,7 @@
       {
         "id": "co-je",
         "q": "Co je ZKT Timer?",
-        "a": "ZKT Timer je jedna z nejpokročilejších online platforem s časovačem na Rubikovu kostku. Měří časy speedcubingových složení s přesností na milisekundy, nabízí oficiální WCA scramble algoritmy, podrobné statistiky i analýzu výkonu. Mezi funkce patří místnosti pro živé závody, podpora smart kostek a trenažér algoritmů."
+        "a": "ZKT Timer je časovač na Rubikovu kostku pro web, iOS a Android. Měří časy speedcubingových složení s přesností na milisekundy, generuje scrambly pro hlavolamy WCA, nabízí podrobné statistiky i analýzu výkonu. Mezi funkce patří místnosti pro živé závody, podpora smart kostek a trenažér algoritmů."
       },
       {
         "id": "jak-funguje",
@@ -4114,7 +4404,7 @@
       {
         "id": "typy-kostek",
         "q": "Jaké typy kostek jsou podporovány?",
-        "a": "ZKT Timer podporuje všechny oficiální WCA kategorie: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded a další. Pro každou kategorii se používají oficiální WCA scramble algoritmy."
+        "a": "ZKT Timer podporuje všechny oficiální WCA kategorie: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded a další. Každý hlavolam má vlastní generátor scramblů."
       },
       {
         "id": "offline",
@@ -4124,12 +4414,12 @@
       {
         "id": "wca-official",
         "q": "Je to oficiální WCA časovač?",
-        "a": "ZKT Timer používá oficiální WCA scramble algoritmy a je vytvořený pro tréninkové účely. Na oficiálních soutěžích WCA jsou vyžadovány fyzické Stackmat stopky. ZKT Timer je ideální na trénink, procvičování a sledování statistik."
+        "a": "Ne. ZKT Timer je tréninkový nástroj. Na oficiálních soutěžích WCA jsou vyžadovány fyzické Stackmat stopky. ZKT Timer je ideální na trénink, procvičování a sledování statistik."
       },
       {
         "id": "devices",
         "q": "Která zařízení jsou podporována?",
-        "a": "ZKT Timer funguje ve všech moderních prohlížečích. Podporovány jsou Windows, macOS, Linux, Android i iOS. Na telefon si ho můžeš nainstalovat jako PWA. Je kompatibilní také se smart kostkami (GAN, MoYu) a Stackmat časovačem."
+        "a": "ZKT Timer funguje ve všech moderních prohlížečích. Podporovány jsou Windows, macOS, Linux, Android i iOS. Na telefon si ho můžeš nainstalovat jako PWA. Je kompatibilní také se smart kostkami (GAN, MoYu, QiYi a dalšími) a Stackmat časovačem."
       },
       {
         "id": "data-safety",
@@ -4149,7 +4439,7 @@
       {
         "id": "smart-cube",
         "q": "Jak připojím smart kostku?",
-        "a": "ZKT Timer podporuje smart kostky GAN, Giiker a Particula přes Bluetooth. Na mobilu zapni Bluetooth a použij plugin Capacitor BLE; v prohlížeči použij Chrome nebo Edge s podporou Web Bluetooth. V časovači otevři nabídku Smart kostka, klepni na Hledat a spáruj zařízení. Po připojení se časovač automaticky spouští a zastavuje podle stavu kostky."
+        "a": "ZKT Timer se připojuje ke smart kostkám přes Bluetooth. Podporované značky: {{brands}}. V prohlížeči použij Chrome nebo Edge, protože Safari Web Bluetooth nepodporuje. Aplikace pro iOS a Android toto omezení nemají. Na stránce časovače zvol jako typ časovače Smart kostka, stiskni Připojit a vyber svou kostku ze seznamu. Poprvé měj kostku složenou a synchronizuj ji. Po zamíchání se čas spustí tvým prvním tahem a zastaví se, jakmile je kostka složená."
       },
       {
         "id": "stackmat",
@@ -4184,7 +4474,7 @@
       {
         "id": "scramble-algo",
         "q": "Jaký scramble algoritmus ZKT Timer používá?",
-        "a": "ZKT Timer používá stejný scramble engine jako csTimer, který je standardem ve speedcubingu. Zahrnuje generátory náhodných stavů odpovídající pravidlům WCA pro 2x2, 3x3, 4x4, Pyraminx, Megaminx, Skewb, Square-1, Clock a další. Všechny scrambly splňují pravidla WCA."
+        "a": "Generátory scramblů jsou převzaté z csTimeru. Pro 2x2, 3x3, Pyraminx, Skewb, Square-1, Clock a FTO ZKT Timer vybere náhodný stav a spočítá tahy, které k němu vedou (random state). Scrambly pro 4x4, 5x5, 6x6, 7x7 a Megaminx jsou řady náhodných tahů, na 4x4 jich je 40. Všechny slouží k tréninku. Na oficiálních soutěžích se používají scrambly z vlastního programu WCA."
       },
       {
         "id": "battle",
@@ -5378,7 +5668,7 @@
   "welcome_inside": {
     "title": "Co v aplikaci najdeš",
     "lede": "Vše na tomto seznamu je v ZKT Timer už dnes. Položky označené Pro jsou součástí členství Pro.",
-    "platforms": "Na webu, iOS a Androidu, v turečtině, angličtině, španělštině, ruštině a čínštině.",
+    "platforms": "ZKT Timer funguje v prohlížeči i jako aplikace pro iOS a Android. Počet jazyků: {{languages}}.",
     "timer": {
       "title": "Časovač",
       "inspection": "15sekundová WCA inspekce s automatickými penalizacemi +2 a DNF",
@@ -6876,7 +7166,7 @@
         "steps": [
           "Zapni kostku a měj ji poblíž zařízení.",
           "Na stránce časovače zvol v nabídce typů časovače možnost Smart kostka.",
-          "Klepni na Hledat a vyber svou kostku ze seznamu.",
+          "Klepni na Připojit a vyber svou kostku ze seznamu.",
           "Při prvním připojení slož kostku do vyřešeného stavu a synchronizuj ji."
         ],
         "notes": [

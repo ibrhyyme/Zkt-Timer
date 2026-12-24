@@ -148,7 +148,7 @@ export default function Privacy() {
 
 			<hr />
 
-			<h1>{t('privacy.cookie_title')}</h1>
+			<h2 className={b('part-title')}>{t('privacy.cookie_title')}</h2>
 			<p>{t('privacy.cookie_intro')}</p>
 
 			<h2>{t('privacy.cookie_section_1_title')}</h2>

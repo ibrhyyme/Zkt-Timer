@@ -151,7 +151,8 @@ function TrainerContent() {
 		);
 	}
 
-	// Category list, or one category's page. Keyed by view so each opens at the top of its list.
+	// Category list, or one category's page. Keyed so each list and each category (they link to
+	// each other) opens at its top.
 	const switchRow = !locked && studySwitchPlacement(state.view, mobileMode) === 'row';
 	return (
 		<div className={bh('sheet')}>
@@ -164,12 +165,19 @@ function TrainerContent() {
 			{locked ? (
 				<div className={bh('scroll')}>{accountRequired}</div>
 			) : (
-				<div key={state.view} className={b('selection-layout')}>
+				<div key={state.view === 'selection' ? state.selectedCategory : state.view} className={b('selection-layout')}>
 					{state.view === 'catalog' ? <AlgorithmCatalog /> : <AlgorithmSelector />}
 				</div>
 			)}
 		</div>
 	);
+}
+
+/** The bar on a phone. A category page has its own h1 (AlgorithmSelector), so the bar only names it. */
+function TrainerTitle() {
+	const {state} = useTrainerContext();
+	const category = state.view === 'selection' ? state.selectedCategory : '';
+	return <PageTitle pageName={category || 'Trainer'} heading={!category} />;
 }
 
 export default function Trainer() {
@@ -203,7 +211,7 @@ export default function Trainer() {
 		<FeatureGuard feature="trainer_enabled" pageNameKey="nav.trainer">
 		<TrainerProvider>
 			<div className={b()}>
-				<PageTitle pageName="Trainer" />
+				<TrainerTitle />
 				<TrainerContent />
 			</div>
 		</TrainerProvider>

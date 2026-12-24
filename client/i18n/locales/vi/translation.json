@@ -748,7 +748,7 @@
     "landing_algorithms_title": "Trình luyện công thức",
     "landing_algorithms_desc": "Luyện OLL, PLL, F2L và nhiều hơn nữa. Xem thời gian và tiến độ cho từng trường hợp.",
     "landing_algorithms_features": "Nội dung bao gồm",
-    "landing_algorithms_feat1": "43 thể loại trên 6 loại puzzle",
+    "landing_algorithms_feat1": "Công thức cho 2x2, 3x3, 4x4, Pyraminx, Square-1 và nhiều loại khác",
     "landing_algorithms_feat2": "Thời gian tốt nhất, Ao5 và Ao12 cho từng trường hợp",
     "landing_algorithms_feat3": "Thêm một công thức vào bộ chỉ với một lần chạm",
     "landing_algorithms_feat4": "Luyện tập cùng smart cube",
@@ -958,6 +958,274 @@
       "preset_delete": "Xóa cài đặt sẵn",
       "guide_practice_button": "Luyện tập",
       "pb_mastered": "Đã thành thạo"
+    },
+    "cat_page": {
+      "heading": "Công thức {{name}}: đủ {{count}} trường hợp",
+      "how_to": "Chọn các trường hợp bạn muốn tập rồi nhấn Bắt đầu luyện tập. Thời gian tốt nhất và Ao5 được lưu riêng cho từng công thức.",
+      "pattern_label": "{{name}}, {{group}}, nhìn từ trên xuống",
+      "related": "Bộ công thức liên quan",
+      "text": {
+        "oll": {
+          "intro": "OLL (định hướng tầng cuối) đưa toàn bộ mặt trên về một màu sau khi hai tầng đầu đã xong. Bên dưới là đủ 57 trường hợp, mỗi trường hợp có hình và công thức.",
+          "sections": [
+            {
+              "title": "Các trường hợp được chia nhóm thế nào",
+              "body": [
+                "Các nhóm chia theo số viên cạnh đã hướng lên trên. Có trường hợp cả bốn cạnh đều đúng. Có trường hợp hai cạnh đúng, như các dạng chữ L, T, P và W. Ở các trường hợp dấu chấm thì không có cạnh nào."
+              ]
+            },
+            {
+              "title": "Nên bắt đầu từ đâu",
+              "body": [
+                "Nếu đã biết 2-Look OLL, bạn đã thuộc 9 hoặc 10 trường hợp trong số này. Hãy bắt đầu với các trường hợp có cạnh đã đúng hướng, rồi chuyển sang dạng chữ T và L. Nhiều công thức là bản đối xứng hoặc nghịch đảo của nhau, nên học theo cặp sẽ dễ hơn. Các trường hợp dấu chấm thường chậm nhất và đa số để lại học sau cùng."
+              ]
+            },
+            {
+              "title": "Cách đọc công thức",
+              "body": [
+                "Chữ thường (r, l, f) là xoay hai tầng cùng lúc. M và S là xoay tầng giữa: M nằm giữa L và R, S nằm giữa F và B."
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "PLL (hoán vị tầng cuối) là bước cuối của CFOP. Mặt trên đã cùng màu, và một trong 21 công thức này sẽ đưa các viên về đúng chỗ.",
+          "sections": [
+            {
+              "title": "Nhận diện trường hợp qua headlights",
+              "body": [
+                "Headlights là hai góc cùng màu trên một mặt bên của tầng trên. Hãy đếm số mặt có headlights:"
+              ],
+              "list": [
+                "Cả bốn mặt: chỉ còn các cạnh sai chỗ. Đó là H, Z, Ua hoặc Ub.",
+                "Một mặt: A, F, G, J, R hoặc T perm.",
+                "Không mặt nào: E, Na, Nb, V hoặc Y."
+              ],
+              "after": [
+                "Sau đó tìm mặt bên có cả ba viên cùng màu. Chỉ Ua, Ub, F, Ja và Jb có mặt như vậy."
+              ]
+            },
+            {
+              "title": "Nên bắt đầu từ đâu",
+              "body": [
+                "PLL có ít trường hợp hơn OLL và gần như lượt giải nào cũng gặp, nên đa số học PLL trước. Nếu biết 2-Look PLL, bạn đã có sẵn sáu trong 21 trường hợp: bốn trường hợp cạnh, Aa và Y. Các G perm khó phân biệt nhất và thường được học sau cùng.",
+                "Aa, Ab, E và Ja bắt đầu bằng x hoặc x', tức là xoay cả khối. M là xoay tầng giữa nằm giữa L và R."
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "F2L (hai tầng đầu tiên) là bước ngay sau cross trong CFOP. Bạn ghép một góc với cạnh của nó rồi đưa cả hai vào slot cùng lúc. Có 41 trường hợp, mỗi trường hợp hiển thị cho cả bốn slot, tổng cộng 164 công thức.",
+          "sections": [
+            {
+              "title": "Tìm trường hợp của bạn",
+              "body": [
+                "Tìm góc và cạnh thuộc về slot, rồi xem chúng đang ở đâu:"
+              ],
+              "list": [
+                "Cả hai ở tầng trên, còn ba hoặc bốn bước là vào slot: cặp tự do, trường hợp 1 đến 4.",
+                "Cả hai ở tầng trên và dính nhau nhưng ghép sai: cặp dính liền, 10 trường hợp.",
+                "Cả hai ở tầng trên và rời nhau: cặp tách rời, 10 trường hợp.",
+                "Góc đã ở trong slot, cạnh ở tầng trên: 6 trường hợp.",
+                "Cạnh đã ở trong slot, góc ở tầng trên: 6 trường hợp.",
+                "Cả hai ở trong slot nhưng sai: 5 trường hợp."
+              ]
+            },
+            {
+              "title": "Học các cách đưa vào ngắn trước",
+              "body": [
+                "Bạn nên hiểu rõ trường hợp 1 đến 4 trước khi học thuộc bất cứ thứ gì. Trong 148 công thức còn lại, 108 công thức kết thúc bằng cùng một kiểu đưa vào: xoay mặt bên, xoay tầng trên rồi trả mặt bên về, như R U R'."
+              ]
+            },
+            {
+              "title": "Giải các slot phía sau",
+              "body": [
+                "Các slot phía sau có công thức riêng, nên bạn không cần xoay cả khối trước. Không công thức nào trong 164 công thức phải xoay cả khối. Chữ thường như d và f là xoay hai tầng cùng lúc."
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "2-Look OLL đưa mặt trên về một màu qua hai bước: cross trước, rồi đến các góc. Chỉ cần 9 công thức, trong khi OLL đầy đủ có 57.",
+          "sections": [
+            {
+              "title": "Bước 1: cross",
+              "body": [
+                "Chỉ nhìn các viên cạnh ở mặt trên."
+              ],
+              "list": [
+                "Vạch thẳng: cầm sao cho vạch nằm từ trái sang phải rồi làm Bar.",
+                "Chữ L: cầm sao cho nó nằm ở phía sau và bên trái rồi làm L shape.",
+                "Dấu chấm, không có cạnh nào hướng lên: làm Bar, rồi U2, rồi L shape."
+              ],
+              "after": [
+                "Nếu đã có sẵn cross, chuyển thẳng sang các góc."
+              ]
+            },
+            {
+              "title": "Bước 2: các góc",
+              "body": [
+                "Đếm số góc đã hướng lên trên. Không có góc nào là H hoặc Pi, một góc là Sune hoặc Antisune, hai góc là T, U hoặc L. Nhìn hình để biết chính xác là trường hợp nào."
+              ]
+            },
+            {
+              "title": "Chuyển sang OLL đầy đủ",
+              "body": [
+                "Chín trường hợp này nằm trong bộ đầy đủ. Bar và L shape là OLL 45 và 44, các trường hợp góc là OLL 21 đến 27, nên bạn còn 48 trường hợp để học."
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "2-Look PLL hoàn thành khối qua hai bước, góc trước rồi đến cạnh. Bạn cần 6 công thức để bắt đầu, PLL đầy đủ học sau cũng được.",
+          "sections": [
+            {
+              "title": "Bước 1: các góc",
+              "body": [
+                "Tìm headlights, tức là hai góc cùng màu trên một mặt bên."
+              ],
+              "list": [
+                "Có ở một mặt: để mặt đó phía sau rồi làm Matching Corners. Đây là trường hợp hay gặp nhất, khoảng bốn trong sáu lượt giải.",
+                "Không có ở mặt nào: làm No Matching, cầm hướng nào cũng được.",
+                "Có ở cả bốn mặt: các góc đã xong."
+              ]
+            },
+            {
+              "title": "Bước 2: các cạnh",
+              "body": [
+                "Nếu có một mặt bên cùng một màu, để mặt đó phía sau và nhìn cạnh phía trước. Nếu cạnh đó có màu của mặt phải, làm Ua. Nếu có màu của mặt trái, làm Ub.",
+                "Nếu không mặt nào cùng một màu thì là H hoặc Z. Ở H, cạnh nằm giữa headlights có màu của mặt đối diện; ở Z là màu của mặt kề bên."
+              ]
+            },
+            {
+              "title": "Bạn đã có bao nhiêu phần của PLL đầy đủ",
+              "body": [
+                "Matching Corners giải Aa perm và No Matching giải Y perm. Cộng với bốn trường hợp cạnh là 6 trong 21, vậy còn 15."
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "CLL (góc tầng cuối) hoàn thành khối 2x2 bằng một công thức khi tầng dưới đã xong. 40 trường hợp được chia thành 7 nhóm.",
+          "sections": [
+            {
+              "title": "Tìm nhóm",
+              "body": [
+                "Đếm số góc có màu của mặt trên đã hướng lên:"
+              ],
+              "list": [
+                "Không có: H (4 trường hợp) hoặc Pi (6).",
+                "Một góc: Sune hoặc Antisune (mỗi nhóm 6).",
+                "Hai góc: T, U hoặc L (mỗi nhóm 6)."
+              ],
+              "after": [
+                "Trong cùng một nhóm, mặt trên của mọi trường hợp đều giống nhau. Màu ở các mặt bên cho biết đó là trường hợp nào."
+              ]
+            },
+            {
+              "title": "Năm công thức có thể bạn đã biết từ 3x3",
+              "body": [
+                "Một số công thức CLL chính là công thức OLL của 3x3, cùng lắm chỉ thêm một bước xoay tầng trên ở đầu. CLL Sune 6 là OLL 27, CLL AS 1 là OLL 26, CLL T 1 là OLL 33, CLL U 1 là OLL 45 và CLL L 4 là OLL 35."
+              ]
+            },
+            {
+              "title": "Sau CLL",
+              "body": [
+                "EG-1 và EG-2 dùng khi bạn mới chỉ xong một mặt và các góc dưới vẫn còn bị đổi chỗ. EG-1 dành cho hai góc kề nhau, EG-2 dành cho hai góc chéo nhau."
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "PBL (hoán vị cả hai tầng) là bước cuối của phương pháp Ortega trên 2x2. Mặt trên và mặt dưới đều đã cùng màu, một công thức sẽ đưa góc của cả hai tầng về đúng chỗ.",
+          "sections": [
+            {
+              "title": "Ý nghĩa của tên gọi",
+              "body": [
+                "Từ đầu tiên là tầng trên, từ thứ hai là tầng dưới. Adj nghĩa là hai góc kề nhau bị đổi chỗ, Diag là hai góc chéo nhau. Nếu chỉ có một từ thì tầng dưới đã xong.",
+                "Để đọc một tầng, hãy nhìn quanh các mặt bên và tìm một thanh, tức là hai ô cùng màu nằm cạnh nhau. Tầng Adj có một thanh, tầng Diag không có thanh nào, tầng đã xong có bốn thanh."
+              ],
+              "table": {
+                "head": [
+                  "Trường hợp",
+                  "Cách cầm",
+                  "Tần suất"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "Thanh ở bên trái",
+                    "8 trong 36"
+                  ],
+                  [
+                    "Diag",
+                    "Hướng nào cũng được",
+                    "2 trong 36"
+                  ],
+                  [
+                    "Adj Adj",
+                    "Cả hai thanh ở phía sau",
+                    "16 trong 36"
+                  ],
+                  [
+                    "Adj Diag",
+                    "Thanh trên ở phía trước",
+                    "8 trong 36, tính chung với Diag Adj"
+                  ],
+                  [
+                    "Diag Adj",
+                    "Thanh dưới ở bên trái",
+                    "8 trong 36, tính chung với Adj Diag"
+                  ],
+                  [
+                    "Diag Diag",
+                    "Hướng nào cũng được",
+                    "1 trong 36"
+                  ]
+                ]
+              },
+              "after": [
+                "Nếu chỉ tầng dưới sai, hãy lật ngược khối lại, khi đó nó trở thành Adj hoặc Diag."
+              ]
+            },
+            {
+              "title": "Học Adj Adj trước",
+              "body": [
+                "Trường hợp này xuất hiện trong gần một nửa số lượt giải và chỉ mất bảy bước. Diag Diag hiếm nhất và cũng ngắn nhất: R2 F2 R2."
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "PLL parity để lại tầng cuối của 4x4 ở một trạng thái mà 3x3 không bao giờ có, vì mỗi cạnh của 4x4 gồm hai viên. Nó xảy ra trong khoảng một nửa số lượt giải. Mỗi công thức trong 22 công thức này giải cả parity lẫn PLL cùng lúc.",
+          "sections": [
+            {
+              "title": "Có phải parity không?",
+              "body": [
+                "Nếu mặt trên đã cùng màu mà trường hợp không nằm trong 21 PLL thì đó là parity. Headlights giúp bạn thu hẹp lựa chọn, giống như trên 3x3:"
+              ],
+              "list": [
+                "Có ở cả bốn mặt: OPP Parity (hai cạnh đối diện đổi chỗ), Adj Parity (hai cạnh kề nhau đổi chỗ), CwO, CcwO hoặc W.",
+                "Không có ở mặt nào: Diag C, Q, Sa, Sb hoặc X.",
+                "Có ở một mặt: 12 trường hợp còn lại."
+              ]
+            },
+            {
+              "title": "Bắt đầu với OPP Parity",
+              "body": [
+                "Sáu bước của nó là 2R2 U2 2R2 Uw2 2R2 Uw2, và 18 trong 22 công thức có chứa các bước này hoặc một biến thể rất gần. Vài công thức là một PLL bạn đã biết cộng thêm các bước này: Pj bắt đầu bằng T perm, Pa bằng Jb perm, Sa và Sb bằng Y perm.",
+                "Khi chưa thuộc cả bộ, hãy làm OPP Parity trước. Phần còn lại là một PLL bình thường."
+              ]
+            },
+            {
+              "title": "Cách đọc công thức",
+              "body": [
+                "2R là tầng trong nằm cạnh R, xoay riêng một mình. Rw xoay hai tầng ngoài, 3Rw xoay ba tầng ngoài. Chữ u thường giống với Uw."
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2818,6 +3086,28 @@
     "music_stop": "Dừng",
     "music_rate_limit": "Vui lòng đợi một lát rồi tìm lại",
     "scramble_the_cube": "Tráo khối Rubik theo scramble",
+    "intro_sections": [
+      {
+        "title": "Đua với bạn bè trên cùng một scramble",
+        "body": [
+          "Mọi người trong phòng nhận cùng một scramble. Bạn giải khối rubik của mình ở bất cứ đâu, và khi bạn xong, thời gian hiện lên màn hình của tất cả. Khi ai cũng giải xong, scramble tiếp theo tự động xuất hiện.",
+          "Tạo phòng, gửi liên kết cho bạn bè và bắt đầu khi mọi người đã vào. Phòng mới chứa 8 người, bạn có thể nâng lên 16. Nếu phòng đầy, người khác có thể xin vào và bạn là người quyết định. Nếu bạn không đặt mật khẩu, ai cũng vào được."
+        ]
+      },
+      {
+        "title": "Bạn có thể đua với những gì",
+        "body": [
+          "Phòng hỗ trợ từ 2x2 đến 7x7, Clock, Megaminx, Pyraminx, Skewb, Square-1 và FTO. Bạn có thể bấm giờ bằng bàn phím, màn hình cảm ứng hoặc StackMat, hoặc tự gõ thời gian. Smart cube, GAN Timer và QiYi Timer cũng dùng được trong phòng, với gói thành viên Pro."
+        ]
+      },
+      {
+        "title": "Trong lúc đua",
+        "body": [
+          "Bảng ghi lại từng vòng, cùng với trung bình và số vòng thắng của mỗi người. Chạm vào một vòng để xem lại scramble. Nếu thời gian gần nhất của bạn bị sai, bạn có thể sửa và bảng sẽ đánh dấu là đã sửa. Phòng nào cũng có khung chat, và bạn có thể đặt ai đó làm quản trị viên để cùng quản lý phòng. Ai chỉ muốn xem có thể chuyển sang khán giả, vòng đua sẽ không chờ họ.",
+          "Bạn cần có tài khoản để tham gia. Phòng đóng lại khi người cuối cùng rời đi."
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "Nhiệt độ phòng",
       "level": {
@@ -3923,7 +4213,7 @@
     "trainer_title": "Trình luyện tập công thức Rubik: OLL, PLL, F2L, ZBLL, nhận diện PLL và Cross | ZKT Timer",
     "trainer_description": "Luyện OLL, PLL, F2L, ZBLL và nhiều hơn nữa, tự tạo bộ công thức của riêng bạn và chia sẻ. Luyện nhận diện PLL, Cross và XCross, theo dõi từng bước đi với smart cube. Từng công thức đều lưu thời gian riêng.",
     "trainer_algorithms_title": "Trình luyện tập công thức: OLL, PLL, F2L và hơn thế nữa | ZKT Timer",
-    "trainer_algorithms_description": "Luyện tập OLL, PLL, F2L, ZBLL cùng 43 danh mục khác, tự tạo bộ công thức của riêng bạn và chia sẻ.",
+    "trainer_algorithms_description": "Luyện tập OLL, PLL, F2L, ZBLL cùng nhiều danh mục khác, tự tạo bộ công thức của riêng bạn và chia sẻ.",
     "trainer_category_title": "Luyện tập {{name}}: {{count}} công thức | ZKT Timer",
     "trainer_category_heading": "{{longName}} ({{name}})",
     "trainer_category_description": "{{heading}}. {{lead}} Toàn bộ {{count}} trường hợp kèm hình ảnh và công thức. Luyện tập với timer; mỗi công thức đều lưu thời gian riêng.",
@@ -3996,7 +4286,7 @@
       {
         "id": "what-is",
         "q": "ZKT Timer là gì?",
-        "a": "ZKT Timer là một trong những nền tảng đồng hồ bấm giờ Rubik trực tuyến tiên tiến nhất. Nền tảng đo thời gian giải speedcubing với độ chính xác mili giây, cung cấp công thức scramble WCA chính thức, thống kê chi tiết và phân tích hiệu suất. Các tính năng bao gồm phòng đua trực tiếp, hỗ trợ smart cube và trình luyện tập công thức."
+        "a": "ZKT Timer là đồng hồ bấm giờ Rubik cho web, iOS và Android. Ứng dụng đo thời gian giải speedcubing với độ chính xác mili giây, tạo scramble cho các loại rubik trong nội dung WCA, có thống kê chi tiết và phân tích hiệu suất. Các tính năng bao gồm phòng đua trực tiếp, hỗ trợ smart cube và trình luyện tập công thức."
       },
       {
         "id": "how-works",
@@ -4006,7 +4296,7 @@
       {
         "id": "cube-types",
         "q": "Những loại khối Rubik nào được hỗ trợ?",
-        "a": "ZKT Timer hỗ trợ đầy đủ các nội dung thi đấu WCA chính thức: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded và nhiều hơn nữa. Tất cả các nội dung đều sử dụng công thức scramble chuẩn WCA."
+        "a": "ZKT Timer hỗ trợ đầy đủ các nội dung thi đấu WCA chính thức: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded và nhiều hơn nữa. Mỗi loại rubik có bộ tạo scramble riêng."
       },
       {
         "id": "offline",
@@ -4016,12 +4306,12 @@
       {
         "id": "wca-official",
         "q": "Đây có phải là timer WCA chính thức không?",
-        "a": "ZKT Timer sử dụng các công thức scramble chuẩn WCA và được phát triển cho mục đích luyện tập. Tại các giải đấu WCA chính thức, bạn bắt buộc phải dùng thiết bị bấm giờ Stackmat vật lý. ZKT Timer là lựa chọn lý tưởng để luyện tập, cải thiện tốc độ và theo dõi thống kê."
+        "a": "Không. ZKT Timer là công cụ để luyện tập. Tại các giải đấu WCA chính thức, bạn bắt buộc phải dùng thiết bị bấm giờ Stackmat vật lý. ZKT Timer là lựa chọn lý tưởng để luyện tập, cải thiện tốc độ và theo dõi thống kê."
       },
       {
         "id": "devices",
         "q": "Những thiết bị nào được hỗ trợ?",
-        "a": "ZKT Timer hoạt động mượt mà trên mọi trình duyệt hiện đại, hỗ trợ Windows, macOS, Linux, Android và iOS. Bạn có thể cài đặt dưới dạng PWA trên điện thoại. Ứng dụng cũng tương thích với Rubik thông minh (GAN, MoYu) và Stackmat Timer."
+        "a": "ZKT Timer hoạt động mượt mà trên mọi trình duyệt hiện đại, hỗ trợ Windows, macOS, Linux, Android và iOS. Bạn có thể cài đặt dưới dạng PWA trên điện thoại. Ứng dụng cũng tương thích với smart cube (GAN, MoYu, QiYi và các hãng khác) và Stackmat Timer."
       },
       {
         "id": "data-safety",
@@ -4041,7 +4331,7 @@
       {
         "id": "smart-cube",
         "q": "Làm thế nào để kết nối Rubik thông minh?",
-        "a": "ZKT Timer hỗ trợ Rubik thông minh GAN, Giiker và Particula qua Bluetooth. Trên điện thoại, hãy bật Bluetooth; trên máy tính, dùng trình duyệt Chrome hoặc Edge có hỗ trợ Web Bluetooth. Mở menu Smart Cube từ timer, nhấn Quét và ghép nối thiết bị. Khi đã kết nối, timer sẽ tự động đếm và dừng theo trạng thái khối Rubik."
+        "a": "ZKT Timer kết nối với smart cube qua Bluetooth. Các hãng được hỗ trợ: {{brands}}. Trên trình duyệt, hãy dùng Chrome hoặc Edge vì Safari không hỗ trợ Web Bluetooth. Ứng dụng iOS và Android không bị giới hạn này. Ở trang timer, chọn loại timer là Smart Cube, nhấn Kết nối rồi chọn khối của bạn trong danh sách. Lần đầu tiên, hãy để khối ở trạng thái đã giải và đồng bộ. Sau khi bạn xáo xong, thời gian bắt đầu chạy từ bước xoay đầu tiên và dừng khi khối được giải xong."
       },
       {
         "id": "stackmat",
@@ -4076,7 +4366,7 @@
       {
         "id": "scramble-algo",
         "q": "ZKT Timer sử dụng thuật toán scramble nào?",
-        "a": "ZKT Timer sử dụng cùng công cụ scramble với csTimer, chuẩn mực chung trong giới speedcubing. Hệ thống bao gồm bộ tạo trạng thái ngẫu nhiên chuẩn WCA cho 2x2, 3x3, 4x4, Pyraminx, Megaminx, Skewb, Square-1, Clock và nhiều nội dung khác. Mọi scramble đều tuân thủ đúng quy định WCA."
+        "a": "Bộ tạo scramble được chuyển từ csTimer sang. Với 2x2, 3x3, Pyraminx, Skewb, Square-1, Clock và FTO, ZKT Timer chọn một trạng thái ngẫu nhiên rồi tính các bước xoay dẫn đến trạng thái đó (random state). Scramble của 4x4, 5x5, 6x6, 7x7 và Megaminx là chuỗi bước xoay ngẫu nhiên, riêng 4x4 có 40 bước. Tất cả đều dùng để luyện tập. Các giải đấu chính thức dùng scramble do phần mềm riêng của WCA tạo ra."
       },
       {
         "id": "battle",
@@ -5270,7 +5560,7 @@
   "welcome_inside": {
     "title": "Khám phá các tính năng",
     "lede": "Mọi tính năng trong danh sách này đều đã có trên ZKT Timer. Các mục gắn nhãn Pro dành cho gói Pro.",
-    "platforms": "Hỗ trợ web, iOS và Android, bằng tiếng Thổ Nhĩ Kỳ, Anh, Tây Ban Nha, Nga và Trung.",
+    "platforms": "ZKT Timer chạy trên trình duyệt và có ứng dụng cho iOS và Android, với {{languages}} ngôn ngữ.",
     "timer": {
       "title": "Timer",
       "inspection": "Thời gian quan sát 15 giây chuẩn WCA, tự động tính +2 và DNF",
@@ -6759,7 +7049,7 @@
         "steps": [
           "Bật nguồn khối Rubik và đặt gần thiết bị của bạn.",
           "Trên trang timer, chọn Smart Cube từ menu loại timer.",
-          "Nhấn Quét và chọn khối Rubik của bạn từ danh sách.",
+          "Nhấn Kết nối và chọn khối Rubik của bạn từ danh sách.",
           "Trong lần kết nối đầu tiên, hãy đưa khối Rubik về trạng thái đã giải rồi đồng bộ."
         ],
         "notes": [

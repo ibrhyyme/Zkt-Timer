@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useMemo, useCallback, useRef} from 'react';
 import SelectMenu from '../../../common/select_menu/SelectMenu';
 import {useDispatch as useReduxDispatch} from 'react-redux';
+import {Link, useLocation} from 'react-router-dom';
 import block from '../../../../styles/bem';
 import {useTrainerContext} from '../../TrainerContext';
 import Checkbox from '../../../common/checkbox/Checkbox';
@@ -19,7 +20,12 @@ import {isPro} from '../../../../lib/pro';
 import {openProOnlyModal} from '../../../common/pro_only/openProOnlyModal';
 import {algSetCaseKey} from '../../../../../shared/trainer/alg_sets';
 import {LARGE_CATEGORIES, categoryInfoKey} from '../../../../util/trainer/catalog';
-import {checkedKey} from '../../../../util/trainer/set_queue';
+import {canStudyWithSmartCube, checkedKey} from '../../../../util/trainer/set_queue';
+import {categoryHeading, categoryText, hasCategoryText, relatedCategories} from '../../../../util/trainer/category_page';
+import {buildAlgorithmsPath, keepLanguageParam} from '../../../../util/trainer/url/trainer_url';
+import {categoryToSlug} from '../../../../util/trainer/url/category_slug';
+import InfoSections from '../../../common/info_sections/InfoSections';
+import '../../../common/info_sections/InfoSections.scss';
 import {isHiddenSubset, subsetLabel} from '../../../../util/trainer/subset_label';
 import {openAddToSet} from '../../sets/AddToSetSheet';
 import {toAddItems} from '../../sets/add_items';
@@ -43,7 +49,8 @@ export default function AlgorithmSelector() {
 	const {state, dispatch} = useTrainerContext();
 	const {selectedCategory, selectedSubsets, checkedAlgorithms, options} = state;
 	const me = useMe();
-	const {getSubsets, getAlgorithmsWithSubset} = useAlgorithmData();
+	const {search} = useLocation();
+	const {categories, getSubsets, getCaseCount, getAlgorithmsWithSubset} = useAlgorithmData();
 	const [pdfLoading, setPdfLoading] = useState(false);
 	const pdfMenu = useActionMenu();
 	const isLL = isLLCategory(selectedCategory);
@@ -120,6 +127,26 @@ export default function AlgorithmSelector() {
 		observer.observe(sentinel);
 		return () => observer.disconnect();
 	}, [hasMoreCards, cardLimit]);
+
+	const text = categoryText(selectedCategory, t);
+	const caseCount = useMemo(() => getCaseCount(selectedCategory), [getCaseCount, selectedCategory]);
+	// Pages with a text put the drawn cards under their group names; the rest stay one grid (ZBLS
+	// has 42 groups of one case).
+	const cardGroups = useMemo(() => {
+		const drawn = visibleCards.slice(0, cardLimit);
+		if (!hasCategoryText(selectedCategory)) return [{subset: '', cards: drawn}];
+		const groups: {subset: string; cards: typeof drawn}[] = [];
+		for (const card of drawn) {
+			const last = groups[groups.length - 1];
+			if (last?.subset === card.subset) last.cards.push(card);
+			else groups.push({subset: card.subset, cards: [card]});
+		}
+		return groups;
+	}, [visibleCards, cardLimit, selectedCategory]);
+	// Smart Cube mode turns a category it cannot run back to the list.
+	const related = relatedCategories(selectedCategory, categories).filter(
+		(name) => state.mode !== 'smart' || canStudyWithSmartCube(name)
+	);
 
 	// Checked cards by `category::name`: algorithm text is not unique across categories.
 	const checkedAlgSet = useMemo(
@@ -364,7 +391,8 @@ export default function AlgorithmSelector() {
 	const allAlgsSelected = filteredAlgorithmsWithSubset.length > 0 &&
 		filteredAlgorithmsWithSubset.every((g) => g.algorithms.every((a) => isChecked(a.name)));
 
-	const hasCatInfo = !!catInfoTitle && !!catInfoDesc;
+	// A page with its own text would say the same thing twice.
+	const hasCatInfo = !text && !!catInfoTitle && !!catInfoDesc;
 	const cubeShape = isCubeShapePuzzle(selectedCategory);
 
 	// A cold category address, until the library names the category.
@@ -373,6 +401,14 @@ export default function AlgorithmSelector() {
 	return (
 		<div className={b('selector')}>
 			{pdfMenu.element}
+			<header className={b('cat-intro')}>
+				<h1 className={b('cat-heading')}>{categoryHeading(selectedCategory, caseCount, t)}</h1>
+				{text?.intro.map((paragraph) => (
+					<p key={paragraph} className={b('cat-intro-text')}>
+						{paragraph}
+					</p>
+				))}
+			</header>
 			{/* Phone: the category's long name opens its description (the side panel is hidden there). */}
 			{hasCatInfo && (
 				<button type="button" className={b('cat-info-btn')} onClick={() => setShowCatInfo(true)}>
@@ -534,24 +570,55 @@ export default function AlgorithmSelector() {
 							</button>
 						</div>
 					</div>
-					<div className={b('selector-algs')}>
-						{visibleCards.slice(0, cardLimit).map(({alg, subset}) => (
-							<AlgorithmCard
-								key={alg.name}
-								name={alg.name}
-								algorithm={alg.algorithm}
-								category={selectedCategory}
-								subset={subset}
-								checked={isChecked(alg.name)}
-								onToggle={handleAlgToggle}
-								onDetail={handleAlgDetail}
-								topFace={options.topFace}
-								frontFace={effectiveFrontFace}
-							/>
-						))}
-					</div>
+					{cardGroups.map((group) => {
+						const groupName = subsetLabel(t, group.subset);
+						return (
+							<React.Fragment key={group.subset}>
+								{groupName ? <h2 className={b('selector-group')}>{groupName}</h2> : null}
+								<div className={b('selector-algs')}>
+									{group.cards.map(({alg, subset}) => (
+										<AlgorithmCard
+											key={alg.name}
+											name={alg.name}
+											algorithm={alg.algorithm}
+											category={selectedCategory}
+											subset={subset}
+											checked={isChecked(alg.name)}
+											onToggle={handleAlgToggle}
+											onDetail={handleAlgDetail}
+											topFace={options.topFace}
+											frontFace={effectiveFrontFace}
+										/>
+									))}
+								</div>
+							</React.Fragment>
+						);
+					})}
 					{hasMoreCards ? <div ref={moreCardsRef} className={b('selector-more')} aria-hidden="true" /> : null}
 				</div>
+			)}
+			{text ? <InfoSections sections={text.sections} /> : null}
+			{related.length > 0 && (
+				<nav className={b('cat-related')} aria-labelledby="trainer-related-sets">
+					<h2 id="trainer-related-sets" className={b('selector-group')}>
+						{t('trainer.cat_page.related')}
+					</h2>
+					<ul className={b('cat-related-list')}>
+						{related.map((name) => (
+							<li key={name}>
+								<Link
+									className={b('cat-related-link')}
+									to={keepLanguageParam(
+										buildAlgorithmsPath(null, {cat: categoryToSlug(name), mode: state.mode === 'smart' ? 'smart' : null}),
+										search
+									)}
+								>
+									{name}
+								</Link>
+							</li>
+						))}
+					</ul>
+				</nav>
 			)}
 		{showCatInfo && catInfoTitle && catInfoDesc && (
 				<div className={b('cat-info-overlay')} {...catInfoBackdrop}>

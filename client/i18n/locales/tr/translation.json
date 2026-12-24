@@ -755,7 +755,7 @@
     "landing_algorithms_title": "Algoritma Trainer",
     "landing_algorithms_desc": "OLL, PLL, F2L ve daha fazlasını çalış. Her vakada süreni ve gelişimini gör.",
     "landing_algorithms_features": "Neler var",
-    "landing_algorithms_feat1": "6 bulmacada 43 kategori",
+    "landing_algorithms_feat1": "2x2, 3x3, 4x4, Pyraminx, Square-1 ve diğerleri için algoritmalar",
     "landing_algorithms_feat2": "Her vaka için en iyi süre, Ao5 ve Ao12",
     "landing_algorithms_feat3": "Çalıştığın algoritmayı tek dokunuşla sete ekle",
     "landing_algorithms_feat4": "Smart küple çalış",
@@ -972,6 +972,274 @@
       "preset_delete": "Preseti sil",
       "guide_practice_button": "Çalış",
       "pb_mastered": "Fethedildi"
+    },
+    "cat_page": {
+      "heading": "{{name}} algoritmaları: {{count}} vaka",
+      "how_to": "Çalışmak istediğin vakaları seç, Eğitime Başla'ya bas. En iyi süren ve Ao5'in her algoritma için ayrı tutulur.",
+      "pattern_label": "{{name}}, {{group}}, üstten görünüm",
+      "related": "İlgili setler",
+      "text": {
+        "oll": {
+          "intro": "OLL (Son Katmanı Yönlendirme), ilk iki katman bittikten sonra üst yüzün tamamını tek renk yapar. 57 vakanın resmi ve algoritması aşağıda.",
+          "sections": [
+            {
+              "title": "Vakalar nasıl gruplanıyor",
+              "body": [
+                "Gruplar, üst yüzde doğru duran kenar sayısına göre ayrılır. Bazı vakalarda dört kenar da doğrudur. L, T, P ve W şekilleri gibi vakalarda iki kenar doğrudur. Nokta vakalarında doğru kenar yoktur."
+              ]
+            },
+            {
+              "title": "Nereden başlamalı",
+              "body": [
+                "2-Look OLL biliyorsan bunların 9 ya da 10 tanesini zaten biliyorsun. Önce kenarları doğru olan vakaları öğren, sonra T ve L şekillerine geç. Algoritmaların çoğu birbirinin aynası ya da tersi, çiftler hâlinde öğrenmek işini kolaylaştırır. Nokta vakaları genelde en yavaş olanlardır, çoğu kişi onları sona bırakır."
+              ]
+            },
+            {
+              "title": "Algoritmalar nasıl okunur",
+              "body": [
+                "Küçük harfler (r, l, f) iki katmanı birlikte çevirir. M ve S orta katmanı çevirir: M, L ile R'nin; S, F ile B'nin arasındadır."
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "PLL (Son Katmanı Yerleştirme), CFOP'un son adımı. Üst yüz artık tek renktir, bu 21 algoritmadan biri parçaları yerine koyar.",
+          "sections": [
+            {
+              "title": "Vakayı farlardan tanımak",
+              "body": [
+                "Far, üst katmanın bir yan yüzünde aynı renkte duran iki köşedir. Kaç yüzde far olduğunu say:"
+              ],
+              "list": [
+                "Dört yüzde de var: yalnız kenarlar yanlış yerde. Vaka H, Z, Ua ya da Ub.",
+                "Tek yüzde var: A, F, G, J, R ya da T perm.",
+                "Hiçbir yüzde yok: E, Na, Nb, V ya da Y."
+              ],
+              "after": [
+                "Sonra üç parçası da aynı renk olan bir yan yüz ara. Bu yalnız Ua, Ub, F, Ja ve Jb'de bulunur."
+              ]
+            },
+            {
+              "title": "Nereden başlamalı",
+              "body": [
+                "PLL'in vakası OLL'den azdır ve neredeyse her çözümde karşına çıkar, bu yüzden çoğu kişi önce onu öğrenir. 2-Look PLL biliyorsan 21 vakanın altısı hazır: dört kenar vakası, Aa ve Y. Birbirinden ayırması en zor olanlar G perm'ler, genelde sona kalırlar.",
+                "Aa, Ab, E ve Ja, küpün tamamını çeviren x ya da x' ile başlar. M, L ile R arasındaki orta katmanı çevirir."
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "F2L (İlk İki Katman), CFOP'ta cross'tan hemen sonra gelir. Bir köşeyi eşi olan kenarla birleştirip ikisini birden yuvasına koyarsın. 41 vaka var, her biri dört yuva için ayrı gösterilir; toplam 164 algoritma eder.",
+          "sections": [
+            {
+              "title": "Vakanı bulmak",
+              "body": [
+                "Yuvaya ait köşeyle kenarı bul, sonra nerede durduklarına bak:"
+              ],
+              "list": [
+                "İkisi de üstte, üç dört hamlede yerine girecek durumda: serbest çiftler, 1-4 numaralı vakalar.",
+                "İkisi de üstte ve bitişik ama yanlış eşleşmiş: birleşik çiftler, 10 vaka.",
+                "İkisi de üstte ve ayrı: ayrık çiftler, 10 vaka.",
+                "Köşe yuvada, kenar üstte: 6 vaka.",
+                "Kenar yuvada, köşe üstte: 6 vaka.",
+                "İkisi de yuvada ama yanlış: 5 vaka."
+              ]
+            },
+            {
+              "title": "Önce kısa yerleştirmeler",
+              "body": [
+                "Ezbere geçmeden önce ilk dört vakayı anlamaya değer. Kalan 148 algoritmanın 108'i aynı tür yerleştirmeyle biter: yan yüzü çevir, üst katmanı çevir, yan yüzü geri al. R U R' gibi."
+              ]
+            },
+            {
+              "title": "Arka yuvalar",
+              "body": [
+                "Arka yuvaların kendi algoritmaları var, önce küpü döndürmen gerekmez. 164 algoritmanın hiçbirinde küp çevirme yok. d ve f gibi küçük harfler iki katmanı birlikte çevirir."
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "2-Look OLL (2 Adımlı OLL), üst yüzü iki adımda tek renk yapar: önce cross, sonra köşeler. 9 algoritma yeter, tam OLL'de 57 tane var.",
+          "sections": [
+            {
+              "title": "1. adım: cross",
+              "body": [
+                "Yalnız üst yüzdeki kenarlara bak."
+              ],
+              "list": [
+                "Çizgi: soldan sağa uzanacak şekilde tut, Bar'ı yap.",
+                "L: kolları arkada ve solda kalacak şekilde tut, L shape'i yap.",
+                "Nokta, yani hiçbir kenar doğru değil: önce Bar, sonra U2, sonra L shape."
+              ],
+              "after": [
+                "Cross zaten varsa doğrudan köşelere geç."
+              ]
+            },
+            {
+              "title": "2. adım: köşeler",
+              "body": [
+                "Üst yüzde doğru duran köşeleri say. Hiç yoksa H ya da Pi, bir taneyse Sune ya da Antisune, iki taneyse T, U ya da L. Hangisi olduğunu resimden ayırırsın."
+              ]
+            },
+            {
+              "title": "Tam OLL'e geçmek",
+              "body": [
+                "Bu dokuz vaka tam setin parçası. Bar ile L shape, OLL 45 ve 44; köşe vakaları OLL 21-27. Öğrenecek 48 vaka kalır."
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "2-Look PLL (2 Adımlı PLL), küpü iki adımda bitirir: önce köşeler, sonra kenarlar. Başlamak için 6 algoritma yeter, tam PLL sonraya kalabilir.",
+          "sections": [
+            {
+              "title": "1. adım: köşeler",
+              "body": [
+                "Far ara, yani bir yan yüzde aynı renkte iki köşe."
+              ],
+              "list": [
+                "Tek yüzde var: farı arkada tut, Matching Corners'ı yap. En sık bu çıkar, altı çözümün yaklaşık dördünde.",
+                "Hiçbir yüzde yok: hangi yönden tutarsan tut, No Matching'i yap.",
+                "Dört yüzde de var: köşeler tamam."
+              ]
+            },
+            {
+              "title": "2. adım: kenarlar",
+              "body": [
+                "Tek renk olmuş bir yan yüz varsa onu arkada tut ve öndeki kenara bak. Sağ yüzün rengindeyse Ua, sol yüzün rengindeyse Ub.",
+                "Tek renk yüz yoksa vaka H ya da Z'dir. H'de farların arasındaki kenar karşı yüzün rengindedir, Z'de komşu yüzün."
+              ]
+            },
+            {
+              "title": "Tam PLL'in ne kadarı hazır",
+              "body": [
+                "Matching Corners, Aa perm'i; No Matching, Y perm'i çözer. Dört kenar vakasıyla birlikte 21 vakanın 6'sı eder, geriye 15 kalır."
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "CLL (Son Katman Köşeleri), alt katmanı çözülmüş bir 2x2'yi tek algoritmayla bitirir. 40 vaka 7 gruba ayrılır.",
+          "sections": [
+            {
+              "title": "Grubu bulmak",
+              "body": [
+                "Üst rengi yukarı bakan köşeleri say:"
+              ],
+              "list": [
+                "Hiç yok: H (4 vaka) ya da Pi (6).",
+                "Bir tane: Sune ya da Antisune (altışar).",
+                "İki tane: T, U ya da L (altışar)."
+              ],
+              "after": [
+                "Bir gruptaki bütün vakaların üst yüzü aynı görünür. Hangisi olduğunu yan renkler belli eder."
+              ]
+            },
+            {
+              "title": "3x3'ten bildiğin beş algoritma",
+              "body": [
+                "Bazı CLL algoritmaları 3x3'ün OLL algoritmalarıyla aynıdır, en fazla başlarına bir üst katman hamlesi eklenir. CLL Sune 6, OLL 27'dir; CLL AS 1, OLL 26; CLL T 1, OLL 33; CLL U 1, OLL 45; CLL L 4 ise OLL 35."
+              ]
+            },
+            {
+              "title": "CLL'den sonra",
+              "body": [
+                "EG-1 ve EG-2, yalnız bir yüzü yaptığında ve alttaki köşeler hâlâ yer değiştirmiş durumdayken kullanılır. EG-1 komşu iki köşenin, EG-2 çapraz iki köşenin yer değiştirdiği durumlar içindir."
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "PBL (İki Katmanı Birden Yerleştirme), 2x2'de Ortega yönteminin son adımı. Üst ve alt yüz tek renk olmuştur, tek algoritma iki katmanın köşelerini birden yerine koyar.",
+          "sections": [
+            {
+              "title": "Adlar ne anlatıyor",
+              "body": [
+                "İlk kelime üst katman, ikincisi alt katman. Adj, komşu iki köşenin; Diag, çapraz iki köşenin yer değiştirdiğini söyler. Tek kelimeyse alt katman zaten çözülüdür.",
+                "Bir katmanı okumak için yanlarına bak ve çubuk ara: yan yana duran aynı renkte iki parça. Adj katmanda bir çubuk vardır, Diag katmanda hiç yoktur, çözülü katmanda dört tane vardır."
+              ],
+              "table": {
+                "head": [
+                  "Vaka",
+                  "Nasıl tutulur",
+                  "Ne sıklıkta"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "Çubuk solda",
+                    "36'da 8"
+                  ],
+                  [
+                    "Diag",
+                    "Fark etmez",
+                    "36'da 2"
+                  ],
+                  [
+                    "Adj Adj",
+                    "İki çubuk da arkada",
+                    "36'da 16"
+                  ],
+                  [
+                    "Adj Diag",
+                    "Üstteki çubuk önde",
+                    "36'da 8, Diag Adj ile birlikte"
+                  ],
+                  [
+                    "Diag Adj",
+                    "Alttaki çubuk solda",
+                    "36'da 8, Adj Diag ile birlikte"
+                  ],
+                  [
+                    "Diag Diag",
+                    "Fark etmez",
+                    "36'da 1"
+                  ]
+                ]
+              },
+              "after": [
+                "Yalnız alt katman yanlışsa küpü ters çevir, vaka Adj ya da Diag olur."
+              ]
+            },
+            {
+              "title": "Önce Adj Adj",
+              "body": [
+                "Çözümlerin neredeyse yarısında bu çıkar ve yedi hamle sürer. En nadir ve en kısa olanı Diag Diag: R2 F2 R2."
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "PLL paritesi, 4x4'ün son katmanını 3x3'te hiç oluşmayacak bir konumda bırakır, çünkü 4x4'te her kenar iki parçadan oluşur. Çözümlerin yaklaşık yarısında çıkar. Bu 22 algoritmanın her biri pariteyi ve PLL'i birlikte çözer.",
+          "sections": [
+            {
+              "title": "Parite mi, değil mi?",
+              "body": [
+                "Üst yüz tek renkse ve vaka 21 PLL'den biri değilse paritedir. 3x3'teki gibi burada da farlar seçenekleri azaltır:"
+              ],
+              "list": [
+                "Dört yüzde de var: OPP Parity (karşılıklı iki kenar yer değiştirmiş), Adj Parity (komşu iki kenar yer değiştirmiş), CwO, CcwO ya da W.",
+                "Hiçbir yüzde yok: Diag C, Q, Sa, Sb ya da X.",
+                "Tek yüzde var: kalan 12 vaka."
+              ]
+            },
+            {
+              "title": "Önce OPP Parity",
+              "body": [
+                "Altı hamlesi var: 2R2 U2 2R2 Uw2 2R2 Uw2. 22 algoritmanın 18'i bu hamleleri ya da çok benzerini içerir. Bazıları bildiğin bir PLL'e bu hamlelerin eklenmiş hâlidir: Pj, T perm ile; Pa, Jb perm ile; Sa ve Sb, Y perm ile başlar.",
+                "Setin tamamını öğrenene kadar önce OPP Parity'yi yap, geriye normal bir PLL kalır."
+              ]
+            },
+            {
+              "title": "Algoritmalar nasıl okunur",
+              "body": [
+                "2R, R'nin yanındaki iç katmandır ve tek başına döner. Rw dıştaki iki katmanı, 3Rw dıştaki üç katmanı çevirir. Küçük u, Uw ile aynıdır."
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2832,6 +3100,28 @@
     "music_stop": "Durdur",
     "music_rate_limit": "Tekrar aramadan önce bekle",
     "scramble_the_cube": "Küpü karıştır",
+    "intro_sections": [
+      {
+        "title": "Arkadaşlarınla aynı karıştırmada yarış",
+        "body": [
+          "Odadaki herkese aynı karıştırma gelir. Nerede olursan ol kendi küpünü çözersin, bitirdiğinde süren herkesin ekranında görünür. Herkes çözünce sıradaki karıştırma kendiliğinden gelir.",
+          "Bir oda aç, bağlantısını arkadaşlarına gönder, herkes girince başlat. Yeni oda 8 kişiliktir, 16'ya kadar çıkarabilirsin. Dolarsa başkaları katılma isteği gönderir, kararı sen verirsin. Şifre koymadığın odaya herkes katılabilir."
+        ]
+      },
+      {
+        "title": "Neyle yarışabilirsin",
+        "body": [
+          "Odalarda 2x2'den 7x7'ye kadar bütün küpler, Clock, Megaminx, Pyraminx, Skewb, Square-1 ve FTO var. Süreyi klavyeyle, dokunmatik ekranla ya da StackMat'le tutabilir, istersen elle yazabilirsin. Smart küp, GAN Timer ve QiYi Timer da odalarda çalışır, bunlar için Pro üyelik gerekir."
+        ]
+      },
+      {
+        "title": "Yarış sırasında",
+        "body": [
+          "Tabloda her tur, herkesin ortalaması ve kazandığı tur sayısı yazar. Bir tura dokunursan karıştırmasını yeniden görürsün. Son süren yanlışsa düzeltebilirsin, tabloda düzeltildiği belli olur. Her odada sohbet var. Odayı birlikte yönetmek istersen birini moderatör yapabilirsin. Yalnız izlemek isteyen izleyici olur, tur onu beklemez.",
+          "Katılmak için hesap gerekir. Son kişi çıkınca oda kapanır."
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "Oda sıcaklığı",
       "level": {
@@ -3909,7 +4199,7 @@
     "select_people": "{{count}} Kişi Seç"
   },
   "seo": {
-    "home_title": "ZKT Timer: Speed Cube Timer, WCA Live, Algoritma Antrenörü ve Smart Küp Platformu",
+    "home_title": "ZKT Timer: Zeka Küpü Timer, WCA Live, Algoritma Antrenörü ve Smart Küp Platformu",
     "home_description": "Profesyonel speedcubing platformu: küp timer, OLL/PLL/ZBLL antrenörü, canlı WCA yarışma takibi, 1v1 battle modu, smart küp desteği ve faz analizi. Tüm WCA bulmacaları, tek bir uygulamada.",
     "timer_title": "Smart Küp ve WCA Scramble Destekli Zeka Küpü Timer - ZKT Timer",
     "timer_description": "Profesyonel zeka küpü timer: milisaniye hassasiyeti, WCA standardında scramble, smart küp (GAN) desteği, faz analizi (Cross/F2L/OLL/PLL) ve detaylı çözüm takibi.",
@@ -3939,7 +4229,7 @@
     "trainer_title": "Zeka Küpü Algoritma Trainer: OLL, PLL, F2L, ZBLL, PLL Tanıma ve Cross | ZKT Timer",
     "trainer_description": "OLL, PLL, F2L, ZBLL ve daha fazla algoritmayı çalış, kendi setlerini kur ve paylaş. PLL tanıma, Cross ve XCross çalışması, smart küple hamle hamle takip. Her algoritmanın süresi ayrı tutulur.",
     "trainer_algorithms_title": "Algoritma Trainer: OLL, PLL, F2L ve daha fazlası | ZKT Timer",
-    "trainer_algorithms_description": "OLL, PLL, F2L, ZBLL ve 43 kategoriyi çalış, kendi setlerini kur ve paylaş.",
+    "trainer_algorithms_description": "OLL, PLL, F2L, ZBLL ve daha birçok kategoriyi çalış, kendi setlerini kur ve paylaş.",
     "trainer_category_title": "{{name}} Trainer: {{count}} algoritma | ZKT Timer",
     "trainer_category_heading": "{{longName}} ({{name}})",
     "trainer_category_description": "{{heading}}. {{lead}} {{count}} vakanın hepsini resmi ve algoritmasıyla gör, timer'la çalış. Her algoritmanın süreleri ayrı tutulur.",
@@ -4012,7 +4302,7 @@
       {
         "id": "what-is",
         "q": "ZKT Timer nedir ve ne işe yarar?",
-        "a": "ZKT Timer, dünyanın en gelişmiş zeka küpü (Rubik Küp) timer platformlarından biridir. Speedcubing çözüm sürelerinizi milisaniye hassasiyetinde ölçer, WCA resmi scramble algoritmaları sunar, detaylı istatistikler ve performans analizi sağlar. Canlı yarış odaları, smart küp desteği ve algoritma öğreticisi gibi profesyonel özellikler içerir."
+        "a": "ZKT Timer web, iOS ve Android için bir zeka küpü (Rubik Küp) zamanlayıcısıdır. Speedcubing çözüm sürelerinizi milisaniye hassasiyetinde ölçer, WCA bulmacaları için karıştırma üretir, detaylı istatistikler ve performans analizi sağlar. Canlı yarış odaları, smart küp desteği ve algoritma öğreticisi gibi özellikler içerir."
       },
       {
         "id": "how-works",
@@ -4022,7 +4312,7 @@
       {
         "id": "cube-types",
         "q": "Hangi zeka küpü türlerini destekler?",
-        "a": "ZKT Timer tüm WCA resmi kategorilerini destekler: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 Tek El, 3x3 Gözü Kapalı ve daha fazlası. Her kategori için WCA resmi scramble algoritmaları kullanılır."
+        "a": "ZKT Timer tüm WCA resmi kategorilerini destekler: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 Tek El, 3x3 Gözü Kapalı ve daha fazlası. Her bulmacanın kendi karıştırma üreticisi vardır."
       },
       {
         "id": "offline",
@@ -4032,12 +4322,12 @@
       {
         "id": "wca-official",
         "q": "WCA resmi bir timer mı?",
-        "a": "ZKT Timer, WCA resmi scramble algoritmalarını kullanan bir antrenman platformudur. Resmi WCA yarışmalarında fiziksel Stackmat Timer zorunludur. ZKT Timer antrenman, pratik ve istatistik takibi için idealdir."
+        "a": "Hayır. ZKT Timer bir antrenman aracıdır. Resmi WCA yarışmalarında fiziksel Stackmat Timer zorunludur. ZKT Timer antrenman, pratik ve istatistik takibi için idealdir."
       },
       {
         "id": "devices",
         "q": "Hangi cihazlarda çalışır?",
-        "a": "ZKT Timer tüm modern tarayıcılarda çalışır. Windows, macOS, Linux, Android ve iOS desteklenir. PWA olarak telefonunuza uygulama gibi yüklenebilir. Smart Cube (GAN, MoYu) ve Stackmat Timer ile de uyumludur."
+        "a": "ZKT Timer tüm modern tarayıcılarda çalışır. Windows, macOS, Linux, Android ve iOS desteklenir. PWA olarak telefonunuza uygulama gibi yüklenebilir. Smart küpler (GAN, MoYu, QiYi ve diğerleri) ve Stackmat Timer ile de uyumludur."
       },
       {
         "id": "data-safety",
@@ -4057,7 +4347,7 @@
       {
         "id": "smart-cube",
         "q": "Smart küpü nasıl bağlarım?",
-        "a": "ZKT Timer GAN, Giiker ve Particula smart küplerini Bluetooth ile destekler. Mobilde Bluetooth'u açıp Capacitor BLE plugin'ini kullanın; web tarayıcısında Web Bluetooth destekleyen Chrome veya Edge kullanın. Timer'dan Smart Cube menüsünü açın, Tara'ya basın ve cihazınızla eşleştirin. Bağlandıktan sonra timer küpün durumuna göre otomatik başlar ve durur."
+        "a": "ZKT Timer, smart küplere Bluetooth ile bağlanır. Desteklenen markalar: {{brands}}. Tarayıcıda Chrome ya da Edge kullanın, Safari Web Bluetooth'u desteklemez. iOS ve Android uygulamasında böyle bir kısıt yok. Timer sayfasında timer tipi olarak Smart Küp'ü seçin, Bağlan'a basın ve listeden küpünüzü seçin. İlk bağlantıda küpü çözülmüş konuma getirip senkronlayın. Karıştırmayı bitirdikten sonra süre ilk hamlenizle başlar, küp çözülünce durur."
       },
       {
         "id": "stackmat",
@@ -4092,7 +4382,7 @@
       {
         "id": "scramble-algo",
         "q": "ZKT Timer hangi scramble algoritmasını kullanıyor?",
-        "a": "ZKT Timer, speedcubing'de standart olan cstimer ile aynı scramble motorunu kullanır. Bu 2x2, 3x3, 4x4, Pyraminx, Megaminx, Skewb, Square-1, Clock ve daha fazlası için WCA uyumlu random-state scramble üreticileri içerir. Tüm scramble'lar WCA kurallarına uygundur."
+        "a": "Karıştırma üreticileri csTimer'dan uyarlandı. 2x2, 3x3, Pyraminx, Skewb, Square-1, Clock ve FTO'da ZKT Timer rastgele bir konum seçer ve o konuma götüren hamleleri hesaplar (random state). 4x4, 5x5, 6x6, 7x7 ve Megaminx karıştırmaları rastgele hamlelerden oluşur, 4x4'te 40 hamle vardır. Hepsi antrenman içindir. Resmî yarışmalarda WCA'nın kendi programıyla üretilen karıştırmalar kullanılır."
       },
       {
         "id": "battle",
@@ -5284,7 +5574,7 @@
   "welcome_inside": {
     "title": "Uygulamada neler var",
     "lede": "Bu listedeki her şey bugün ZKT Timer'da. Pro işaretli satırlar Pro üyelikle gelir.",
-    "platforms": "Web, iOS ve Android'de; Türkçe, İngilizce, İspanyolca, Rusça ve Çince.",
+    "platforms": "ZKT Timer tarayıcıda, iOS ve Android uygulamasında, {{languages}} dilde çalışır.",
     "timer": {
       "title": "Timer",
       "inspection": "Otomatik +2 ve DNF'li 15 saniyelik WCA incelemesi",
@@ -6776,7 +7066,7 @@
         "steps": [
           "Küpü aç ve cihazına yakın tut.",
           "Timer sayfasında timer tipi menüsünden Smart Küp'ü seç.",
-          "Tara'ya bas ve listeden küpünü seç.",
+          "Bağlan'a bas ve listeden küpünü seç.",
           "İlk bağlantıda küpü çözülmüş konuma getirip senkronla."
         ],
         "notes": [

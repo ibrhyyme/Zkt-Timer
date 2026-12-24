@@ -790,7 +790,7 @@
     "landing_algorithms_title": "Trainer algoritmi",
     "landing_algorithms_desc": "Exersează OLL, PLL, F2L și multe altele. Vezi timpul și progresul pentru fiecare caz.",
     "landing_algorithms_features": "Ce include",
-    "landing_algorithms_feat1": "43 de categorii pentru 6 puzzle-uri",
+    "landing_algorithms_feat1": "Algoritmi pentru 2x2, 3x3, 4x4, Pyraminx, Square-1 și altele",
     "landing_algorithms_feat2": "Cel mai bun timp, Ao5 și Ao12 pentru fiecare caz",
     "landing_algorithms_feat3": "Adaugă un algoritm într-un set cu o singură atingere",
     "landing_algorithms_feat4": "Exersează cu un smart cube",
@@ -1000,6 +1000,274 @@
       "preset_delete": "Șterge presetul",
       "guide_practice_button": "Exersează",
       "pb_mastered": "Stăpânit"
+    },
+    "cat_page": {
+      "heading": "Algoritmi {{name}}: toate cazurile ({{count}})",
+      "how_to": "Alege cazurile pe care vrei să le exersezi și apasă Începe antrenamentul. Cel mai bun timp și Ao5 se păstrează pentru fiecare algoritm.",
+      "pattern_label": "{{name}}, {{group}}, văzut de sus",
+      "related": "Seturi similare",
+      "text": {
+        "oll": {
+          "intro": "OLL (orientarea ultimului strat) aduce toată fața de sus la o singură culoare după ce primele două straturi sunt gata. Mai jos sunt toate cele 57 de cazuri, fiecare cu imagine și algoritm.",
+          "sections": [
+            {
+              "title": "Cum sunt grupate cazurile",
+              "body": [
+                "Grupele depind de câte muchii sunt deja orientate în sus. În unele cazuri sunt toate patru. În altele, cum ar fi formele L, T, P și W, sunt două. În cazurile punct nu e niciuna."
+              ]
+            },
+            {
+              "title": "De unde să începi",
+              "body": [
+                "Dacă știi 2-Look OLL, cunoști deja 9 sau 10 dintre ele. Începe cu cazurile în care muchiile sunt orientate, apoi treci la formele T și L. Mulți algoritmi sunt oglinda sau inversul altora, așa că e mai ușor să-i înveți în perechi. Cazurile punct sunt de obicei cele mai lente și majoritatea le lasă la final."
+              ]
+            },
+            {
+              "title": "Cum citești algoritmii",
+              "body": [
+                "Literele mici (r, l, f) rotesc două straturi împreună. M și S rotesc stratul din mijloc: M e între L și R, iar S între F și B."
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "PLL (permutarea ultimului strat) este ultimul pas din CFOP. Fața de sus are deja o singură culoare, iar unul dintre acești 21 de algoritmi îi duce piesele la locul lor.",
+          "sections": [
+            {
+              "title": "Cum recunoști cazul după faruri",
+              "body": [
+                "Farurile (headlights) sunt două colțuri de aceeași culoare pe o latură a stratului de sus. Numără pe câte laturi le vezi:"
+              ],
+              "list": [
+                "Pe toate patru: doar muchiile nu sunt la locul lor. Cazul este H, Z, Ua sau Ub.",
+                "Pe una: o permutare A, F, G, J, R sau T.",
+                "Pe niciuna: E, Na, Nb, V sau Y."
+              ],
+              "after": [
+                "Apoi caută o latură pe care toate cele trei piese sunt la fel. O au doar Ua, Ub, F, Ja și Jb."
+              ]
+            },
+            {
+              "title": "De unde să începi",
+              "body": [
+                "PLL are mai puține cazuri decât OLL și apare la aproape fiecare rezolvare, de aceea cei mai mulți îl învață primul. Dacă știi 2-Look PLL, ai deja șase din cele 21: cele patru cazuri de muchii, Aa și Y. Cazurile G sunt cel mai greu de deosebit și vin de obicei ultimele.",
+                "Aa, Ab, E și Ja încep cu x sau x', care rotește tot cubul. M rotește stratul din mijloc, între L și R."
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "F2L (primele două straturi) vine imediat după cruce în CFOP. Îmbini un colț cu muchia lui și le pui împreună în slot. Sunt 41 de cazuri, fiecare arătat pentru toate cele patru sloturi, adică 164 de algoritmi.",
+          "sections": [
+            {
+              "title": "Cum îți găsești cazul",
+              "body": [
+                "Găsește colțul și muchia care aparțin slotului și vezi unde se află:"
+              ],
+              "list": [
+                "Ambele sus, la trei sau patru mutări de intrare: perechi libere, cazurile 1-4.",
+                "Ambele sus și lipite, dar împerecheate greșit: perechi unite, 10 cazuri.",
+                "Ambele sus și despărțite: perechi separate, 10 cazuri.",
+                "Colțul deja în slot, muchia sus: 6 cazuri.",
+                "Muchia deja în slot, colțul sus: 6 cazuri.",
+                "Ambele în slot, dar greșit: 5 cazuri."
+              ]
+            },
+            {
+              "title": "Mai întâi inserările scurte",
+              "body": [
+                "Merită să înțelegi cazurile 1-4 înainte să memorezi ceva. Dintre ceilalți 148 de algoritmi, 108 se termină cu același tip de inserare: rotești o latură, rotești stratul de sus și aduci latura înapoi, ca în R U R'."
+              ]
+            },
+            {
+              "title": "Sloturile din spate",
+              "body": [
+                "Sloturile din spate au algoritmii lor, deci nu trebuie să întorci mai întâi cubul. Niciunul dintre cei 164 nu conține o rotație a cubului. Literele mici, cum ar fi d și f, rotesc două straturi împreună."
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "2-Look OLL aduce fața de sus la o singură culoare în doi pași: întâi crucea, apoi colțurile. Îți ajung 9 algoritmi, față de 57 la OLL complet.",
+          "sections": [
+            {
+              "title": "Pasul 1: crucea",
+              "body": [
+                "Uită-te doar la muchiile de sus."
+              ],
+              "list": [
+                "Linie: ține-o de la stânga la dreapta și fă Bar.",
+                "L: ține-l în spate și în stânga și fă L shape.",
+                "Punct, nicio muchie orientată în sus: fă Bar, apoi U2, apoi L shape."
+              ],
+              "after": [
+                "Dacă ai deja crucea, treci direct la colțuri."
+              ]
+            },
+            {
+              "title": "Pasul 2: colțurile",
+              "body": [
+                "Numără colțurile deja orientate în sus. Niciunul înseamnă H sau Pi, unul înseamnă Sune sau Antisune, două înseamnă T, U sau L. Imaginea îți arată care este."
+              ]
+            },
+            {
+              "title": "Trecerea la OLL complet",
+              "body": [
+                "Aceste nouă cazuri fac parte din setul complet. Bar și L shape sunt OLL 45 și 44, iar cazurile de colțuri sunt OLL 21-27, deci mai rămân 48 de învățat."
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "2-Look PLL termină cubul în doi pași, colțurile și apoi muchiile. Ai nevoie de 6 algoritmi ca să începi, iar PLL complet poate aștepta.",
+          "sections": [
+            {
+              "title": "Pasul 1: colțurile",
+              "body": [
+                "Caută faruri, adică două colțuri de aceeași culoare pe o latură."
+              ],
+              "list": [
+                "Pe o latură: ține-le în spate și fă Matching Corners. E cazul cel mai des întâlnit, cam patru rezolvări din șase.",
+                "Pe nicio latură: fă No Matching, din orice unghi.",
+                "Pe toate cele patru laturi: colțurile sunt gata."
+              ]
+            },
+            {
+              "title": "Pasul 2: muchiile",
+              "body": [
+                "Dacă o latură are o singură culoare, ține-o în spate și uită-te la muchia din față. Dacă are culoarea laturii din dreapta, fă Ua. Dacă are culoarea laturii din stânga, fă Ub.",
+                "Dacă nicio latură nu are o singură culoare, e H sau Z. La H, muchia dintre faruri are culoarea laturii opuse, la Z pe cea a unei laturi vecine."
+              ]
+            },
+            {
+              "title": "Ce știi deja din PLL complet",
+              "body": [
+                "Matching Corners rezolvă permutarea Aa, iar No Matching permutarea Y. Cu cele patru cazuri de muchii ai 6 din 21, deci mai rămân 15."
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "CLL (colțurile ultimului strat) termină un 2x2 cu un singur algoritm, după ce stratul de jos e rezolvat. Cele 40 de cazuri se împart în 7 grupe.",
+          "sections": [
+            {
+              "title": "Cum găsești grupa",
+              "body": [
+                "Numără colțurile a căror culoare de sus e deja orientată în sus:"
+              ],
+              "list": [
+                "Niciunul: H (4 cazuri) sau Pi (6).",
+                "Unul: Sune sau Antisune (câte 6).",
+                "Două: T, U sau L (câte 6)."
+              ],
+              "after": [
+                "Fața de sus arată la fel la toate cazurile dintr-o grupă. Le deosebești după culorile de pe laturi."
+              ]
+            },
+            {
+              "title": "Cinci pe care poate le știi de la 3x3",
+              "body": [
+                "Unii algoritmi CLL sunt algoritmi OLL de la 3x3, cel mult cu o rotație a stratului de sus în față. CLL Sune 6 este OLL 27, CLL AS 1 este OLL 26, CLL T 1 este OLL 33, CLL U 1 este OLL 45, iar CLL L 4 este OLL 35."
+              ]
+            },
+            {
+              "title": "După CLL",
+              "body": [
+                "EG-1 și EG-2 se folosesc când ai făcut doar o față, iar colțurile de jos sunt încă schimbate între ele. EG-1 e pentru două colțuri vecine, EG-2 pentru două pe diagonală."
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "PBL (permutarea ambelor straturi) este ultimul pas din metoda Ortega pentru 2x2. Fețele de sus și de jos au deja câte o singură culoare, iar un algoritm pune la loc colțurile din ambele straturi.",
+          "sections": [
+            {
+              "title": "Ce înseamnă numele",
+              "body": [
+                "Primul cuvânt e stratul de sus, al doilea cel de jos. Adj înseamnă că două colțuri vecine sunt schimbate între ele, Diag că sunt două pe diagonală. Un singur cuvânt înseamnă că stratul de jos e deja rezolvat.",
+                "Ca să citești un strat, uită-te la laturile lui și caută o bară, adică două culori identice alăturate. Un strat Adj are o bară, un strat Diag nu are niciuna, iar un strat rezolvat are patru."
+              ],
+              "table": {
+                "head": [
+                  "Caz",
+                  "Cum îl ții",
+                  "Cât de des"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "Bara în stânga",
+                    "8 din 36"
+                  ],
+                  [
+                    "Diag",
+                    "Orice latură",
+                    "2 din 36"
+                  ],
+                  [
+                    "Adj Adj",
+                    "Ambele bare în spate",
+                    "16 din 36"
+                  ],
+                  [
+                    "Adj Diag",
+                    "Bara de sus în față",
+                    "8 din 36, împreună cu Diag Adj"
+                  ],
+                  [
+                    "Diag Adj",
+                    "Bara de jos în stânga",
+                    "8 din 36, împreună cu Adj Diag"
+                  ],
+                  [
+                    "Diag Diag",
+                    "Orice latură",
+                    "1 din 36"
+                  ]
+                ]
+              },
+              "after": [
+                "Dacă doar stratul de jos e greșit, întoarce cubul cu susul în jos și devine Adj sau Diag."
+              ]
+            },
+            {
+              "title": "Învață mai întâi Adj Adj",
+              "body": [
+                "Apare la aproape jumătate din rezolvări și are șapte mutări. Diag Diag e cel mai rar și cel mai scurt: R2 F2 R2."
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "Paritatea PLL lasă ultimul strat de la 4x4 într-o poziție imposibilă pe 3x3, pentru că fiecare muchie de 4x4 e formată din două piese. Apare cam la jumătate din rezolvări. Fiecare dintre acești 22 de algoritmi rezolvă paritatea și PLL-ul împreună.",
+          "sections": [
+            {
+              "title": "E paritate?",
+              "body": [
+                "Dacă fața de sus are o singură culoare și cazul nu e printre cele 21 de PLL-uri, e paritate. Farurile restrâng variantele, ca la 3x3:"
+              ],
+              "list": [
+                "Pe toate cele patru laturi: OPP Parity (două muchii opuse schimbate), Adj Parity (două muchii vecine schimbate), CwO, CcwO sau W.",
+                "Pe nicio latură: Diag C, Q, Sa, Sb sau X.",
+                "Pe o latură: celelalte 12."
+              ]
+            },
+            {
+              "title": "Începe cu OPP Parity",
+              "body": [
+                "Cele șase mutări sunt 2R2 U2 2R2 Uw2 2R2 Uw2, iar 18 din cei 22 de algoritmi le conțin, la fel sau aproape la fel. Câțiva sunt un PLL pe care îl știi, cu aceste mutări adăugate: Pj începe cu permutarea T, Pa cu permutarea Jb, Sa și Sb cu permutarea Y.",
+                "Până înveți tot setul, fă mai întâi OPP Parity. Ce rămâne e un PLL obișnuit."
+              ]
+            },
+            {
+              "title": "Cum citești algoritmii",
+              "body": [
+                "2R este stratul interior de lângă R, rotit singur. Rw rotește cele două straturi exterioare, iar 3Rw pe cele trei exterioare. Litera mică u e același lucru cu Uw."
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2876,6 +3144,28 @@
     "music_stop": "Oprește",
     "music_rate_limit": "Așteaptă puțin înainte de a căuta din nou",
     "scramble_the_cube": "Amestecă cubul",
+    "intro_sections": [
+      {
+        "title": "Întrece-te cu prietenii pe același scramble",
+        "body": [
+          "Într-o cameră toți primesc același scramble. Îți rezolvi propriul cub oriunde ai fi, iar timpul tău apare pe ecranul tuturor când termini. După ce au rezolvat toți, următorul scramble apare singur.",
+          "Creează o cameră, trimite-le prietenilor linkul și începe când au intrat. O cameră nouă are 8 locuri și poți urca până la 16. Dacă se umple, alții pot cere să intre și tu decizi. Dacă nu pui parolă, poate intra oricine."
+        ]
+      },
+      {
+        "title": "Cu ce te poți întrece",
+        "body": [
+          "În camere găsești cuburi de la 2x2 la 7x7, Clock, Megaminx, Pyraminx, Skewb, Square-1 și FTO. Poți cronometra cu tastatura, ecranul tactil sau un StackMat, ori poți scrie timpul de mână. Smart cube-urile, GAN Timer și QiYi Timer merg și ele în camere, cu un abonament Pro."
+        ]
+      },
+      {
+        "title": "În timpul cursei",
+        "body": [
+          "Tabelul arată fiecare rundă, cu media și numărul de victorii ale fiecăruia. Atinge o rundă ca să-i vezi din nou scramble-ul. Dacă ultimul tău timp e greșit, îl poți corecta, iar tabelul îl marchează ca editat. Fiecare cameră are chat și poți numi un moderator care să te ajute. Cine vrea doar să se uite poate trece la spectator, iar runda nu îl așteaptă.",
+          "Ai nevoie de cont ca să intri. Camera se închide când pleacă ultima persoană."
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "Temperatura camerei",
       "level": {
@@ -3993,7 +4283,7 @@
     "trainer_title": "Trainer algoritmi cub Rubik: OLL, PLL, F2L, ZBLL, recunoaștere PLL și Cross | ZKT Timer",
     "trainer_description": "Exersează OLL, PLL, F2L, ZBLL și altele, creează-ți propriile seturi de algoritmi și distribuie-le. Recunoaștere PLL, antrenament Cross și XCross, urmărire mutare cu mutare cu un smart cube. Fiecare algoritm își păstrează proprii timpi.",
     "trainer_algorithms_title": "Trainer de algoritmi: OLL, PLL, F2L și multe altele | ZKT Timer",
-    "trainer_algorithms_description": "Exersează OLL, PLL, F2L, ZBLL și restul celor 43 de categorii, creează-ți propriile seturi și distribuie-le.",
+    "trainer_algorithms_description": "Exersează OLL, PLL, F2L, ZBLL și multe alte categorii, creează-ți propriile seturi și distribuie-le.",
     "trainer_category_title": "Trainer {{name}}: {{count}} algoritmi | ZKT Timer",
     "trainer_category_heading": "{{longName}} ({{name}})",
     "trainer_category_description": "{{heading}}. {{lead}} Toate cele {{count}} cazuri cu imagini și algoritmi. Exersează-le cu un timer; fiecare algoritm își ține proprii timpi.",
@@ -4068,7 +4358,7 @@
       {
         "id": "what-is",
         "q": "Ce este ZKT Timer?",
-        "a": "ZKT Timer este una dintre cele mai avansate platforme online de cronometrare pentru cubul Rubik. Îți măsoară timpii de rezolvare cu precizie la milisecundă, generează scramble-uri oficiale WCA, oferă statistici detaliate și analize de performanță. Include camere de cursă live, suport pentru smart cube și un trainer dedicat de algoritmi."
+        "a": "ZKT Timer este un cronometru de cub Rubik pentru web, iOS și Android. Îți măsoară timpii de rezolvare cu precizie la milisecundă, generează scramble-uri pentru puzzle-urile WCA, oferă statistici detaliate și analize de performanță. Include camere de cursă live, suport pentru smart cube și un trainer dedicat de algoritmi."
       },
       {
         "id": "how-works",
@@ -4078,7 +4368,7 @@
       {
         "id": "cube-types",
         "q": "Ce tipuri de puzzle-uri sunt suportate?",
-        "a": "ZKT Timer suportă toate probele oficiale WCA: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded și altele. Pentru fiecare probă se folosesc algoritmi oficiali de amestecare WCA."
+        "a": "ZKT Timer suportă toate probele oficiale WCA: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded și altele. Fiecare puzzle are propriul generator de scramble."
       },
       {
         "id": "offline",
@@ -4088,12 +4378,12 @@
       {
         "id": "wca-official",
         "q": "Este un cronometru oficial WCA?",
-        "a": "ZKT Timer folosește algoritmi oficiali de scramble WCA și este creat pentru antrenament. Pentru competițiile oficiale WCA este nevoie de cronometre fizice Stackmat. ZKT Timer este ideal pentru exercițiu, antrenament și urmărirea statisticilor."
+        "a": "Nu. ZKT Timer este un instrument de antrenament. Pentru competițiile oficiale WCA este nevoie de cronometre fizice Stackmat. ZKT Timer este ideal pentru exercițiu, antrenament și urmărirea statisticilor."
       },
       {
         "id": "devices",
         "q": "Ce dispozitive sunt suportate?",
-        "a": "ZKT Timer funcționează pe toate browserele moderne. Sunt suportate Windows, macOS, Linux, Android și iOS. Poate fi instalat ca PWA pe telefon. Este de asemenea compatibil cu smart cube-uri (GAN, MoYu) și Stackmat Timer."
+        "a": "ZKT Timer funcționează pe toate browserele moderne. Sunt suportate Windows, macOS, Linux, Android și iOS. Poate fi instalat ca PWA pe telefon. Este de asemenea compatibil cu smart cube-uri (GAN, MoYu, QiYi și altele) și Stackmat Timer."
       },
       {
         "id": "data-safety",
@@ -4113,7 +4403,7 @@
       {
         "id": "smart-cube",
         "q": "Cum conectez un smart cube?",
-        "a": "ZKT Timer suportă smart cube-uri GAN, Giiker și Particula prin Bluetooth. Pe mobil, activează Bluetooth și folosește pluginul Capacitor BLE; în browser, folosește Chrome sau Edge, care suportă Web Bluetooth. Deschide meniul Smart Cube din timer, apasă Scanează și asociază dispozitivul. Odată conectat, timerul pornește și se oprește automat în funcție de starea cubului."
+        "a": "ZKT Timer se conectează la smart cube-uri prin Bluetooth. Mărci suportate: {{brands}}. În browser folosește Chrome sau Edge, pentru că Safari nu suportă Web Bluetooth. Aplicațiile pentru iOS și Android nu au această limitare. Pe pagina timerului alege Smart Cube ca tip de timer, apasă Conectează și selectează cubul tău din listă. Prima dată, adu cubul în starea rezolvată și sincronizează-l. După ce amesteci cubul, timpul pornește la prima ta mutare și se oprește când cubul e rezolvat."
       },
       {
         "id": "stackmat",
@@ -4148,7 +4438,7 @@
       {
         "id": "scramble-algo",
         "q": "Ce algoritm de amestecare folosește ZKT Timer?",
-        "a": "ZKT Timer folosește același motor de scramble ca csTimer, standardul de facto în speedcubing. Include generatoare conforme WCA bazate pe stări aleatorii pentru 2x2, 3x3, 4x4, Pyraminx, Megaminx, Skewb, Square-1, Clock și altele. Toate amestecările respectă regulamentul WCA."
+        "a": "Generatoarele de scramble sunt preluate din csTimer. Pentru 2x2, 3x3, Pyraminx, Skewb, Square-1, Clock și FTO, ZKT Timer alege o poziție aleatorie și calculează mutările care duc la ea (random state). Scramble-urile de 4x4, 5x5, 6x6, 7x7 și Megaminx sunt șiruri de mutări aleatorii; cel de 4x4 are 40. Toate sunt pentru antrenament. Competițiile oficiale folosesc scramble-uri create cu programul propriu al WCA."
       },
       {
         "id": "battle",
@@ -5342,7 +5632,7 @@
   "welcome_inside": {
     "title": "Ce găsești în aplicație",
     "lede": "Totul din această listă este disponibil în ZKT Timer azi. Opțiunile marcate cu Pro sunt incluse cu abonamentul Pro.",
-    "platforms": "Pe web, iOS și Android, în turcă, engleză, spaniolă, rusă și chineză.",
+    "platforms": "ZKT Timer merge în browser și ca aplicație pe iOS și Android. Limbi disponibile: {{languages}}.",
     "timer": {
       "title": "Timer",
       "inspection": "Inspecție WCA de 15 secunde cu +2 și DNF automate",
@@ -6837,7 +7127,7 @@
         "steps": [
           "Pornește cubul și ține-l aproape de dispozitiv.",
           "Pe pagina timerului, alege Smart Cube din meniul cu tipuri de timer.",
-          "Apasă pe Scanează și alege-ți cubul din listă.",
+          "Apasă pe Conectează și alege-ți cubul din listă.",
           "La prima conectare, adu cubul în starea rezolvată și sincronizează-l."
         ],
         "notes": [

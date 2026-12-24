@@ -1,0 +1,65 @@
+@import '../../../styles/config';
+
+// Reading text under a tool: one column at a comfortable line length, on the page itself.
+.#{$namespace}-info-sections {
+	display: flex;
+	flex-direction: column;
+	gap: $zt-space-5;
+	max-width: 68ch;
+	color: rgb(var(--text-color));
+
+	&__section {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-2;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 1.125rem;
+		font-weight: 700;
+		line-height: 1.35;
+		color: rgb(var(--text-color));
+	}
+
+	&__text,
+	&__list,
+	&__table {
+		margin: 0;
+		font-size: 0.9375rem;
+		line-height: 1.6;
+		color: rgba(var(--text-color), 0.85);
+	}
+
+	&__list {
+		padding-left: 1.25rem;
+		list-style: disc;
+
+		// The global li rule paints full text colour.
+		li {
+			color: inherit;
+		}
+
+		li + li {
+			margin-top: $zt-space-1;
+		}
+	}
+
+	&__table {
+		width: 100%;
+		border-collapse: collapse;
+
+		th,
+		td {
+			padding: $zt-space-2 $zt-space-3 $zt-space-2 0;
+			text-align: left;
+			vertical-align: top;
+			border-bottom: 1px solid $zt-card-border;
+		}
+
+		th {
+			font-weight: 600;
+			color: rgb(var(--text-color));
+		}
+	}
+}

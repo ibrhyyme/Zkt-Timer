@@ -420,6 +420,13 @@ export function useAlgorithmData() {
 		[dbVersion]
 	);
 
+	/** Cases in a category, without expanding every algorithm (1LLL has 3,397). */
+	const getCaseCount = useCallback(
+		(category: string): number =>
+			(getSavedAlgorithms()[category] || []).reduce((sum, subset) => sum + subset.algorithms.length, 0),
+		[dbVersion]
+	);
+
 	const getAlgorithms = useCallback(
 		(category: string, subsets: string[]): AlgorithmEntry[] => {
 			const saved = getSavedAlgorithms();
@@ -467,6 +474,7 @@ export function useAlgorithmData() {
 	return {
 		categories,
 		getSubsets,
+		getCaseCount,
 		getAlgorithms,
 		getAlgorithmsWithSubset,
 		saveAlgorithm,

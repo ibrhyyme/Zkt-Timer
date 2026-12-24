@@ -769,7 +769,7 @@
     "landing_algorithms_title": "Algorithm Trainer",
     "landing_algorithms_desc": "Practice OLL, PLL, F2L and more. See your time and progress on every case.",
     "landing_algorithms_features": "What's inside",
-    "landing_algorithms_feat1": "43 categories across 6 puzzles",
+    "landing_algorithms_feat1": "Algorithms for 2x2, 3x3, 4x4, Pyraminx, Square-1 and more",
     "landing_algorithms_feat2": "Best time, Ao5 and Ao12 for every case",
     "landing_algorithms_feat3": "Add an algorithm to a set with one tap",
     "landing_algorithms_feat4": "Practice with a smart cube",
@@ -979,6 +979,274 @@
       "preset_delete": "Delete preset",
       "guide_practice_button": "Practice",
       "pb_mastered": "Mastered"
+    },
+    "cat_page": {
+      "heading": "{{name}} algorithms: all {{count}} cases",
+      "how_to": "Select the cases you want to practice and press Start Training. Best time and Ao5 are kept for each algorithm.",
+      "pattern_label": "{{name}}, {{group}}, seen from above",
+      "related": "Related sets",
+      "text": {
+        "oll": {
+          "intro": "OLL (Orientation of the Last Layer) turns the whole top face one color once the first two layers are solved. Each of the 57 cases is below with its picture and algorithm.",
+          "sections": [
+            {
+              "title": "How the cases are grouped",
+              "body": [
+                "The groups follow how many edges already face up. In some cases all four do. In others, such as the L, T, P and W shapes, two do. In the dot cases none do."
+              ]
+            },
+            {
+              "title": "Where to start",
+              "body": [
+                "If you know 2-Look OLL, you already know 9 or 10 of these. Start with the cases whose edges are oriented, then move on to the T and L shapes. Many algorithms are mirrors or inverses of each other, so learning them in pairs helps. Dot cases are usually the slowest, and most people leave them for last."
+              ]
+            },
+            {
+              "title": "Reading the algorithms",
+              "body": [
+                "Lowercase letters (r, l, f) turn two layers together. M and S turn the middle layer: M sits between L and R, S between F and B."
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "PLL (Permutation of the Last Layer) is the last step of CFOP. The top face is already one color, and one of these 21 algorithms moves its pieces into place.",
+          "sections": [
+            {
+              "title": "Recognizing a case by its headlights",
+              "body": [
+                "Headlights are two corners of the same color on one side of the top layer. Count the sides that have them:"
+              ],
+              "list": [
+                "All four sides: only the edges are out of place. The case is H, Z, Ua or Ub.",
+                "One side: an A, F, G, J, R or T perm.",
+                "No side: E, Na, Nb, V or Y."
+              ],
+              "after": [
+                "Then look for a side where all three pieces match. Only Ua, Ub, F, Ja and Jb have one."
+              ]
+            },
+            {
+              "title": "Where to start",
+              "body": [
+                "PLL has fewer cases than OLL and comes up in almost every solve, so most people learn it first. If you know 2-Look PLL, you already have six of the 21: the four edge cases, Aa and Y. G perms are the hardest to tell apart and usually come last.",
+                "Aa, Ab, E and Ja start with x or x', which turns the whole cube. M turns the middle layer between L and R."
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "F2L (First Two Layers) comes right after the cross in CFOP. You pair a corner with its edge and put both into their slot together. There are 41 cases, each shown for all four slots, which makes 164 algorithms.",
+          "sections": [
+            {
+              "title": "Finding your case",
+              "body": [
+                "Find the corner and the edge that belong to the slot, then see where they sit:"
+              ],
+              "list": [
+                "Both on top, three or four moves from going in: free pairs, cases 1 to 4.",
+                "Both on top and touching, but paired the wrong way: connected pairs, 10 cases.",
+                "Both on top and apart: split pairs, 10 cases.",
+                "Corner already in the slot, edge on top: 6 cases.",
+                "Edge already in the slot, corner on top: 6 cases.",
+                "Both in the slot, but wrong: 5 cases."
+              ]
+            },
+            {
+              "title": "Learn the short inserts first",
+              "body": [
+                "Cases 1 to 4 are worth understanding before you memorize anything. Of the other 148 algorithms, 108 end with the same kind of insert: a side turn, a turn of the top layer, and the side turned back, as in R U R'."
+              ]
+            },
+            {
+              "title": "Solving the back slots",
+              "body": [
+                "The back slots have their own algorithms, so you do not have to turn the cube around first. None of the 164 contains a cube rotation. Lowercase letters such as d and f turn two layers together."
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "2-Look OLL makes the top face one color in two steps: a cross first, then the corners. It takes 9 algorithms, against 57 for full OLL.",
+          "sections": [
+            {
+              "title": "Step 1: the cross",
+              "body": [
+                "Look only at the edges on top."
+              ],
+              "list": [
+                "Line: hold it from left to right and do Bar.",
+                "L: hold it at the back and left and do L shape.",
+                "Dot, with no edge facing up: do Bar, then U2, then L shape."
+              ],
+              "after": [
+                "If the cross is already there, go straight to the corners."
+              ]
+            },
+            {
+              "title": "Step 2: the corners",
+              "body": [
+                "Count the corners that already face up. None means H or Pi, one means Sune or Antisune, two means T, U or L. The picture settles which one it is."
+              ]
+            },
+            {
+              "title": "Moving on to full OLL",
+              "body": [
+                "These nine are part of the full set. Bar and L shape are OLL 45 and 44, and the corner cases are OLL 21 to 27, so 48 cases are left to learn."
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "2-Look PLL finishes the cube in two steps, corners and then edges. You need 6 algorithms to start, and full PLL can wait.",
+          "sections": [
+            {
+              "title": "Step 1: the corners",
+              "body": [
+                "Look for headlights, two corners of the same color on one side."
+              ],
+              "list": [
+                "On one side: hold them at the back and do Matching Corners. This is the usual case, about four solves in six.",
+                "On no side: do No Matching, from any angle.",
+                "On all four sides: the corners are done."
+              ]
+            },
+            {
+              "title": "Step 2: the edges",
+              "body": [
+                "If one side is a single color, hold it at the back and look at the front edge. When it has the color of the right side, do Ua. When it has the color of the left side, do Ub.",
+                "If no side is a single color, it is H or Z. In H the edge between the headlights has the opposite side's color, in Z a neighboring side's."
+              ]
+            },
+            {
+              "title": "What you already have of full PLL",
+              "body": [
+                "Matching Corners solves the Aa perm and No Matching solves the Y perm. With the four edge cases that makes 6 of the 21, so 15 are left."
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "CLL (Corners of the Last Layer) finishes a 2x2 with one algorithm once the bottom layer is solved. The 40 cases come in 7 groups.",
+          "sections": [
+            {
+              "title": "Finding the group",
+              "body": [
+                "Count the corners whose top color already faces up:"
+              ],
+              "list": [
+                "None: H (4 cases) or Pi (6).",
+                "One: Sune or Antisune (6 each).",
+                "Two: T, U or L (6 each)."
+              ],
+              "after": [
+                "The top looks the same for every case in a group. The colors on the sides tell them apart."
+              ]
+            },
+            {
+              "title": "Five you may know from the 3x3",
+              "body": [
+                "Some CLL algorithms are 3x3 OLL algorithms, at most with a turn of the top layer in front. CLL Sune 6 is OLL 27, CLL AS 1 is OLL 26, CLL T 1 is OLL 33, CLL U 1 is OLL 45 and CLL L 4 is OLL 35."
+              ]
+            },
+            {
+              "title": "After CLL",
+              "body": [
+                "EG-1 and EG-2 work when you have built only one face and the bottom corners are still swapped. EG-1 covers a swap of two neighboring corners, EG-2 a diagonal one."
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "PBL (Permutation of Both Layers) is the last step of the Ortega method on the 2x2. The top and bottom faces are each one color, and one algorithm puts the corners of both layers in place.",
+          "sections": [
+            {
+              "title": "What the names mean",
+              "body": [
+                "The first word is the top layer and the second is the bottom. Adj means two neighboring corners are swapped, Diag means two diagonal ones. A single word means the bottom layer is already solved.",
+                "To read a layer, look around its sides for a bar, two matching colors next to each other. An Adj layer has one bar, a Diag layer has none, and a solved layer has four."
+              ],
+              "table": {
+                "head": [
+                  "Case",
+                  "How to hold it",
+                  "How often"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "Bar on the left",
+                    "8 in 36"
+                  ],
+                  [
+                    "Diag",
+                    "Any side",
+                    "2 in 36"
+                  ],
+                  [
+                    "Adj Adj",
+                    "Both bars at the back",
+                    "16 in 36"
+                  ],
+                  [
+                    "Adj Diag",
+                    "Top bar at the front",
+                    "8 in 36, together with Diag Adj"
+                  ],
+                  [
+                    "Diag Adj",
+                    "Bottom bar on the left",
+                    "8 in 36, together with Adj Diag"
+                  ],
+                  [
+                    "Diag Diag",
+                    "Any side",
+                    "1 in 36"
+                  ]
+                ]
+              },
+              "after": [
+                "If only the bottom layer is wrong, turn the cube over and it becomes Adj or Diag."
+              ]
+            },
+            {
+              "title": "Learn Adj Adj first",
+              "body": [
+                "It comes up in almost half of all solves and takes seven moves. Diag Diag is the rarest and the shortest: R2 F2 R2."
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "PLL parity leaves the last layer of a 4x4 in a position a 3x3 can never reach, because each 4x4 edge is made of two pieces. It happens in about half of all solves. Each of these 22 algorithms fixes the parity and the PLL together.",
+          "sections": [
+            {
+              "title": "Is it parity?",
+              "body": [
+                "If the top is one color and the case is not one of the 21 PLLs, it is parity. Headlights narrow it down, as they do on the 3x3:"
+              ],
+              "list": [
+                "On all four sides: OPP Parity (two opposite edges swapped), Adj Parity (two neighboring edges swapped), CwO, CcwO or W.",
+                "On no side: Diag C, Q, Sa, Sb or X.",
+                "On one side: the other 12."
+              ]
+            },
+            {
+              "title": "Start with OPP Parity",
+              "body": [
+                "Its six moves are 2R2 U2 2R2 Uw2 2R2 Uw2, and 18 of the 22 algorithms contain them or a close variation. Several are a PLL you know with these moves added: Pj starts with the T perm, Pa with the Jb perm, Sa and Sb with the Y perm.",
+                "Until you know the full set, do OPP Parity first. What is left is an ordinary PLL."
+              ]
+            },
+            {
+              "title": "Reading the algorithms",
+              "body": [
+                "2R is the inner layer next to R, turned alone. Rw turns the outer two layers and 3Rw the outer three. Lowercase u is the same as Uw."
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2847,6 +3115,28 @@
     "music_stop": "Stop",
     "music_rate_limit": "Please wait before searching again",
     "scramble_the_cube": "Scramble the cube",
+    "intro_sections": [
+      {
+        "title": "Race friends on the same scramble",
+        "body": [
+          "A room gives everyone in it the same scramble. You solve your own cube wherever you are, and your time appears on everyone's screen when you finish. Once everybody has solved, the next scramble comes up by itself.",
+          "Create a room, send your friends the link and start when they are in. A new room holds 8 people and you can raise that to 16. If it fills up, others can ask to join and you decide. Anyone can join a room unless you set a password."
+        ]
+      },
+      {
+        "title": "What you can race with",
+        "body": [
+          "Rooms cover 2x2 to 7x7, Clock, Megaminx, Pyraminx, Skewb, Square-1 and FTO. You can time with the keyboard, the touch screen or a StackMat, or type your time in. Smart cubes, the GAN Timer and the QiYi Timer also work in rooms, with a Pro membership."
+        ]
+      },
+      {
+        "title": "During the race",
+        "body": [
+          "The table lists every round, with each person's average and number of wins. Tap a round to see its scramble again. If your last time is wrong you can correct it, and the table marks it as edited. There is a chat in every room, and you can make someone a moderator to help you run it. Anyone who only wants to watch can switch to spectator, and the round does not wait for them.",
+          "You need an account to join. A room closes when the last person leaves."
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "Room temperature",
       "level": {
@@ -3958,7 +4248,7 @@
     "trainer_title": "Rubik's Cube Algorithm Trainer: OLL, PLL, F2L, ZBLL, PLL Recognition and Cross | ZKT Timer",
     "trainer_description": "Practice OLL, PLL, F2L, ZBLL and more, build your own algorithm sets and share them. PLL recognition, Cross and XCross practice, move by move tracking with a smart cube. Every algorithm keeps its own times.",
     "trainer_algorithms_title": "Algorithm Trainer: OLL, PLL, F2L and more | ZKT Timer",
-    "trainer_algorithms_description": "Practice OLL, PLL, F2L, ZBLL and the rest of 43 categories, build your own sets and share them.",
+    "trainer_algorithms_description": "Practice OLL, PLL, F2L, ZBLL and many other categories, build your own sets and share them.",
     "trainer_category_title": "{{name}} Trainer: {{count}} algorithms | ZKT Timer",
     "trainer_category_heading": "{{longName}} ({{name}})",
     "trainer_category_description": "{{heading}}. {{lead}} All {{count}} cases with pictures and algorithms. Practice them on a timer; every algorithm keeps its own times.",
@@ -4032,7 +4322,7 @@
       {
         "id": "what-is",
         "q": "What is ZKT Timer?",
-        "a": "ZKT Timer is one of the most advanced online Rubik's cube timer platforms. It measures your speedcubing solve times with millisecond precision, provides official WCA scramble algorithms, detailed statistics and performance analysis. Features include live race rooms, smart cube support, and an algorithm trainer."
+        "a": "ZKT Timer is a Rubik's cube timer for the web, iOS and Android. It measures your speedcubing solve times with millisecond precision, generates scrambles for the WCA puzzles, and gives you detailed statistics and performance analysis. Features include live race rooms, smart cube support, and an algorithm trainer."
       },
       {
         "id": "how-works",
@@ -4042,7 +4332,7 @@
       {
         "id": "cube-types",
         "q": "Which cube types are supported?",
-        "a": "ZKT Timer supports all official WCA categories: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded and more. Official WCA scramble algorithms are used for each category."
+        "a": "ZKT Timer supports all official WCA categories: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded and more. Each puzzle has its own scramble generator."
       },
       {
         "id": "offline",
@@ -4052,12 +4342,12 @@
       {
         "id": "wca-official",
         "q": "Is it an official WCA timer?",
-        "a": "ZKT Timer uses official WCA scramble algorithms and is built for training purposes. Physical Stackmat Timers are required for official WCA competitions. ZKT Timer is ideal for practice, training, and statistics tracking."
+        "a": "No. ZKT Timer is a training tool. Physical Stackmat Timers are required for official WCA competitions. ZKT Timer is ideal for practice, training, and statistics tracking."
       },
       {
         "id": "devices",
         "q": "Which devices are supported?",
-        "a": "ZKT Timer works on all modern browsers. Windows, macOS, Linux, Android and iOS are supported. It can be installed as a PWA on your phone. It's also compatible with Smart Cubes (GAN, MoYu) and Stackmat Timer."
+        "a": "ZKT Timer works on all modern browsers. Windows, macOS, Linux, Android and iOS are supported. It can be installed as a PWA on your phone. It's also compatible with smart cubes (GAN, MoYu, QiYi and others) and Stackmat Timer."
       },
       {
         "id": "data-safety",
@@ -4077,7 +4367,7 @@
       {
         "id": "smart-cube",
         "q": "How do I connect a smart cube?",
-        "a": "ZKT Timer supports GAN, Giiker, and Particula smart cubes via Bluetooth. On mobile, enable Bluetooth and use the Capacitor BLE plugin; on web browsers, use Chrome or Edge which support Web Bluetooth. Open the Smart Cube menu from the timer, press Scan, and pair with your device. Once connected, the timer auto-starts and stops based on the cube state."
+        "a": "ZKT Timer connects to smart cubes over Bluetooth. Supported brands: {{brands}}. In a browser, use Chrome or Edge, because Safari does not support Web Bluetooth. The iOS and Android apps have no such limit. On the timer page, choose Smart Cube as the timer type, press Connect and pick your cube from the list. The first time, set the cube to solved and sync it. After you scramble, the timer starts with your first move and stops when the cube is solved."
       },
       {
         "id": "stackmat",
@@ -4112,7 +4402,7 @@
       {
         "id": "scramble-algo",
         "q": "Which scramble algorithm does ZKT Timer use?",
-        "a": "ZKT Timer uses the same scramble engine as cstimer, the de facto standard in speedcubing. This includes WCA-compliant random-state scramblers for 2x2, 3x3, 4x4, Pyraminx, Megaminx, Skewb, Square-1, Clock, and more. All scrambles meet WCA regulations."
+        "a": "The scramble generators are ported from csTimer. For 2x2, 3x3, Pyraminx, Skewb, Square-1, Clock and FTO, ZKT Timer picks a random position and works out the moves that lead to it (random state). 4x4, 5x5, 6x6, 7x7 and Megaminx scrambles are sequences of random moves; a 4x4 scramble has 40. All of them are meant for practice. Official competitions use scrambles made with the WCA's own program."
       },
       {
         "id": "battle",
@@ -5306,7 +5596,7 @@
   "welcome_inside": {
     "title": "What's in the app",
     "lede": "Everything on this list is in ZKT Timer today. Lines marked Pro come with a Pro membership.",
-    "platforms": "On the web, iOS and Android, in Turkish, English, Spanish, Russian and Chinese.",
+    "platforms": "ZKT Timer runs in the browser and as an app on iOS and Android, in {{languages}} languages.",
     "timer": {
       "title": "Timer",
       "inspection": "15-second WCA inspection with automatic +2 and DNF",
@@ -6798,7 +7088,7 @@
         "steps": [
           "Turn the cube on and keep it near your device.",
           "On the timer page, pick Smart Cube from the timer type menu.",
-          "Press Scan and choose your cube from the list.",
+          "Press Connect and choose your cube from the list.",
           "On the first connection, set the cube to solved and sync it."
         ],
         "notes": [

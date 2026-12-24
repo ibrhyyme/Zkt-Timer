@@ -3,7 +3,7 @@ import { useEventListener } from '../../../util/event_handler';
 import { ITimerContext } from '../Timer';
 import { getSinglePB } from '../../../db/solves/stats/solves/single/single_pb';
 import { getAveragePB } from '../../../db/solves/stats/solves/average/average_pb';
-import { FilterSolvesOptions } from '../../../db/solves/query';
+import { FilterSolvesOptions, fetchSolveCount } from '../../../db/solves/query';
 import { displayTimerAlert } from './notification';
 import { getCubeTypeInfoById } from '../../../util/cubes/util';
 import { getSetting } from '../../../db/settings/query';
@@ -19,6 +19,23 @@ export function pbMessageKey(kind: PbKind): string {
 
 function pbMessage(kind: PbKind, cube: string): string {
 	return i18n.t(pbMessageKey(kind), { cube });
+}
+
+const REVIEW_MIN_SOLVES = 50;
+const REVIEW_MIN_AGE_MS = 3 * 24 * 60 * 60 * 1000;
+
+/**
+ * Whether this person knows the app well enough to be asked for a rating: 50 solves made
+ * here, the first of them at least 3 days ago. The second solve ever can already be a PB,
+ * and the stores only show the prompt a few times a year. Imported solves (bulk) don't
+ * count: a csTimer import would pass both on day one.
+ */
+function isReadyForReview(): boolean {
+	const own: FilterSolvesOptions = { from_timer: true, bulk: { $ne: true } };
+	return (
+		fetchSolveCount(own) >= REVIEW_MIN_SOLVES &&
+		fetchSolveCount({ ...own, started_at: { $lte: Date.now() - REVIEW_MIN_AGE_MS } }) > 0
+	);
 }
 
 let lastConfetti: Date = null;
@@ -61,8 +78,11 @@ export function listenForPbEvents(context: ITimerContext) {
 			text: msg,
 			backgroundColor: 'green',
 		});
-		// PB mutlu an — kullanicidan degerlendirme iste (session basina 1 kez)
-		setTimeout(() => requestInAppReview(), 3000);
+		// A PB is a happy moment to ask for a rating (at most once per session). The solves are
+		// counted after the wait, away from the stop of the timer.
+		setTimeout(() => {
+			if (isReadyForReview()) requestInAppReview();
+		}, 3000);
 	}
 
 	useEventListener(

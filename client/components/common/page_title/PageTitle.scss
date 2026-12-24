@@ -26,6 +26,7 @@
 		flex-direction: row;
 		font-family: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 		align-items: center;
+		color: rgb(var(--text-color));
 		font-weight: 700;
 		// Scales down on narrow phones so two-word titles ("Hesap Ayarları",
 		// "Account Settings") stay on one line.

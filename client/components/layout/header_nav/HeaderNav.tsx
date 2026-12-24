@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { useDispatch } from 'react-redux';
-import { Link, useRouteMatch } from 'react-router-dom';
+import { Link, useLocation, useRouteMatch } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import './HeaderNav.scss';
@@ -29,6 +29,7 @@ import { resourceUri } from '../../../util/storage';
 import { isPro } from '../../../util/pro';
 import { isMobileViewport } from '../../../util/is-mobile-viewport';
 import useIsomorphicLayoutEffect from '../../../util/hooks/useIsomorphicLayoutEffect';
+import { menuPath } from '../../../../shared/seo_language';
 
 const b = block('header-nav');
 
@@ -51,8 +52,8 @@ interface HeaderNavLinkProps extends NavLinkProps {
 
 function HeaderNavLink(props: HeaderNavLinkProps) {
 	const { name, icon, newTag, loginRequired, selected, compact } = props;
-	let link = props.link;
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
+	const link = menuPath(props.link, useLocation().search, i18n.language);
 	const me = useMe();
 
 	const linkClasses = [
@@ -117,6 +118,7 @@ export default function HeaderNav(props: Props = {}) {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
 	const match = useRouteMatch();
+	const location = useLocation();
 	const me = useMe();
 	// The Sıralama tab appears only once Online Battle is public (nav_links launchOnly).
 	const rankingsLaunched = useBattleLaunch()?.launched === true;
@@ -369,8 +371,8 @@ export default function HeaderNav(props: Props = {}) {
 	// LoginNav because that component is laid out for the vertical sidebar.
 	const authButtons = me ? null : (
 		<div className={b('auth')}>
-			<Button text={t('nav.login')} to="/login" gray />
-			<Button text={t('nav.signup')} to="/signup" primary />
+			<Button text={t('nav.login')} to={menuPath('/login', location.search, i18n.language)} gray />
+			<Button text={t('nav.signup')} to={menuPath('/signup', location.search, i18n.language)} primary />
 		</div>
 	);
 
@@ -378,7 +380,7 @@ export default function HeaderNav(props: Props = {}) {
 	// while signed out. The timer works signed out and so do its settings, so a signed
 	// out visitor still needs a way in.
 	const settingsLink = me ? null : (
-		<Link to="/settings" className={b('settings-link')} aria-label={t('settings.page_title')}>
+		<Link to={menuPath('/settings', location.search, i18n.language)} className={b('settings-link')} aria-label={t('settings.page_title')}>
 			<Gear weight="bold" />
 		</Link>
 	);
@@ -404,7 +406,7 @@ export default function HeaderNav(props: Props = {}) {
 				{/* Left side - Brand Link with Animated Cube */}
 				<div ref={leftRef} className={b('left')}>
 					<Link
-						to="/"
+						to={menuPath('/', location.search, i18n.language)}
 						className="text-text hover:text-text font-bold tracking-tight select-none text-2xl flex items-center gap-2"
 					>
 						{/* The Logo component, not a hand-copied pair of <img> tags. The copy

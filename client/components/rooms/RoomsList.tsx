@@ -20,6 +20,8 @@ import PageTitle from '../common/page_title/PageTitle';
 import FeatureGuard from '../common/page_disabled/FeatureGuard';
 import OfflineGuard from '../common/offline_guard/OfflineGuard';
 import AccountRequired from '../common/account_required/AccountRequired';
+import InfoSections from '../common/info_sections/InfoSections';
+import '../common/info_sections/InfoSections.scss';
 import './RoomsList.scss';
 
 export default function RoomsList() {
@@ -33,6 +35,9 @@ export default function RoomsList() {
             <div className="rooms-list-page">
                 <PageTitle pageName={t('rooms.page_title')} />
                 <AccountRequired descriptionKey="account_required.rooms" />
+                <div className="rooms-list-page__intro">
+                    <InfoSections sections={t('rooms.intro_sections', { returnObjects: true })} />
+                </div>
             </div>
         );
     }

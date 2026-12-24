@@ -27,6 +27,7 @@ import { LANGUAGE_SWITCH_KEY, NO_LANGUAGE_SWITCH, pickLanguageSwitch } from '../
 import { seedBattleLaunch } from './services/battle_launch_ssr';
 import { seedSiteConfig } from './services/site_config_ssr';
 import { seedTrainerCategory } from './services/trainer_category_ssr';
+import { TRAINER_CATEGORY_ROUTE } from '../client/util/trainer/category_seo';
 
 if (process.env.NODE_ENV !== "production") {
 	loadDevMessages();
@@ -236,8 +237,13 @@ function appUseRouteForPage(routePath, route: PageContext) {
 		// Online Battle launch flags for the menu, /ranks noindex and /battle (every page has the menu),
 		// and the site config itself so feature-guarded pages know their flags on the first frame.
 		await Promise.all([seedBattleLaunch(store, me), seedSiteConfig(store, me)]);
-		// A trainer category page names its category in the title, description and h1.
-		seedTrainerCategory(store, req.path);
+		// A trainer category page names its category in the title, description and h1. An address
+		// with no such category used to answer 200 with the catalog's copy (Soft 404).
+		const knownCategory = seedTrainerCategory(store, req.path);
+		if (routePath === TRAINER_CATEGORY_ROUTE && !knownCategory) {
+			res.status(404).sendFile(`${__dirname}/resources/not_found.html`);
+			return;
+		}
 
 		let code = 200;
 		try {

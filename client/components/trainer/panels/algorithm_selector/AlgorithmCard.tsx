@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import block from '../../../../styles/bem';
 import { algToId } from '../../../../util/trainer/algorithm_engine';
@@ -6,6 +6,7 @@ import { getBestTime, averageOfFive, getLearnedStatus, setLearnedStatus, getLast
 import { useTrainerDb } from '../../../../util/hooks/useTrainerDb';
 import { BookmarkSimple, Check, PencilSimple, Plus } from 'phosphor-react';
 import CasePattern from '../../common/CasePattern';
+import { casePictureLabel, hasCategoryText } from '../../../../util/trainer/category_page';
 import type { CubeFace, LearnedStatus } from '../../types';
 
 const b = block('trainer');
@@ -58,13 +59,31 @@ export default function AlgorithmCard({
 		[algId, learned]
 	);
 
+	// Pages with a text write each algorithm out, to read and copy. Selecting it must not tick the
+	// card: a drag that ends elsewhere on the card clicks the card itself, so what counts is where
+	// the press began.
+	const writtenOut = hasCategoryText(category);
+	const cardRef = useRef<HTMLDivElement>(null);
+	const algRef = useRef<HTMLParagraphElement>(null);
+	const pressedOnAlg = useRef(false);
+	const handleCardClick = () => {
+		if (pressedOnAlg.current) return;
+		const selection = window.getSelection();
+		if (selection && !selection.isCollapsed && cardRef.current?.contains(selection.anchorNode)) return;
+		onToggle(algorithm, name, !checked);
+	};
+
 	const learnedColor =
 		learned === 2 ? 'var(--green-color, #66bb6a)' : learned === 1 ? '#ffa726' : undefined;
 
 	return (
 		<div
+			ref={cardRef}
 			className={b('alg-card', { checked })}
-			onClick={() => onToggle(algorithm, name, !checked)}
+			onPointerDown={(e) => {
+				pressedOnAlg.current = !!algRef.current?.contains(e.target as Node);
+			}}
+			onClick={handleCardClick}
 		>
 			<div className={b('alg-card-header')}>
 				<span className={b('alg-card-name')} title={algorithm}>
@@ -96,8 +115,20 @@ export default function AlgorithmCard({
 			</div>
 
 			<div className={b('alg-card-preview')}>
-				<CasePattern category={category} algorithm={algorithm} topFace={topFace} frontFace={frontFace} />
+				<CasePattern
+					category={category}
+					algorithm={algorithm}
+					topFace={topFace}
+					frontFace={frontFace}
+					label={writtenOut ? casePictureLabel(category, name, subset, t) : undefined}
+				/>
 			</div>
+
+			{writtenOut && (
+				<p ref={algRef} className={b('alg-card-alg')}>
+					{algorithm}
+				</p>
+			)}
 
 			<div className={b('alg-card-toggle')}>
 				<div className={b('alg-card-checkbox', { checked })}>

@@ -13,12 +13,15 @@ jest.mock('../../../client/components/layout/Routes', () => ({
 		{path: '/trainer/algorithms/sets', redirect: '/trainer/sets'},
 		{path: '/trainer/algorithms/:category'},
 		{path: '/trainer/algorithms'},
+		{path: '/trainer/modes'},
 		{path: '/trainer/sets'},
 		{path: '/trainer/sets/:code'},
+		{path: '/trainer'},
 		{path: '/judge/approve'},
 		{path: '/native-migrate'},
 		{path: '/links'},
 		{path: '/solves'},
+		{path: '/redeem'},
 		{path: '/help'},
 	],
 }));
@@ -41,7 +44,7 @@ describe('site sitemap trainer categories', () => {
 			.filter((path) => !path.includes('?lang='));
 
 	it('lists one page per served category next to the catalog, nothing for study or sets', () => {
-		expect(englishPaths()).toEqual(['/trainer/algorithms/oll', '/trainer/algorithms/2x2-cll', '/trainer/algorithms', '/help']);
+		expect(englishPaths()).toEqual(['/trainer/algorithms/oll', '/trainer/algorithms/2x2-cll', '/trainer/algorithms', '/trainer', '/help']);
 	});
 
 	it('gives a category page its translations and hreflang set', () => {
@@ -50,11 +53,18 @@ describe('site sitemap trainer categories', () => {
 		expect(tr?.alternates).toHaveLength(SUPPORTED_LANGUAGES.length + 1);
 	});
 
-	it('leaves out the judge tool, the native data bridge, the link-in-bio page and the solve history', () => {
+	it('lists the hub once, with its own priority, although /trainer/modes comes first in the routes', () => {
+		const hub = getDefaultSiteMapUrls(false, []).filter((u) => u.location === 'https://zktimer.app/trainer');
+		expect(hub).toHaveLength(1);
+		expect(hub[0]).toMatchObject({priority: 0.9, changeFrequency: 'daily'});
+	});
+
+	it('leaves out the gift code page, the judge tool, the native data bridge, the link-in-bio page and the solve history', () => {
 		const paths = englishPaths();
 		expect(paths).not.toContain('/judge/approve');
 		expect(paths).not.toContain('/native-migrate');
 		expect(paths).not.toContain('/links');
 		expect(paths).not.toContain('/solves');
+		expect(paths).not.toContain('/redeem');
 	});
 });

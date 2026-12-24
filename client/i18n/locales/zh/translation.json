@@ -748,7 +748,7 @@
     "landing_algorithms_title": "公式训练器",
     "landing_algorithms_desc": "练习 OLL、PLL、F2L 等公式。查看每个情况的用时和进步。",
     "landing_algorithms_features": "包含内容",
-    "landing_algorithms_feat1": "6 种魔方，43 个类别",
+    "landing_algorithms_feat1": "适用于 2x2、3x3、4x4、Pyraminx、Square-1 等的公式",
     "landing_algorithms_feat2": "每个情况的最好成绩、Ao5 和 Ao12",
     "landing_algorithms_feat3": "一键把公式加入公式集",
     "landing_algorithms_feat4": "用智能魔方练习",
@@ -958,6 +958,274 @@
       "preset_delete": "删除预设",
       "guide_practice_button": "练习",
       "pb_mastered": "已掌握"
+    },
+    "cat_page": {
+      "heading": "{{name}} 公式：全部 {{count}} 种情况",
+      "how_to": "选出想练的情况，然后点“开始训练”。每个公式都会单独记录最快成绩和 Ao5。",
+      "pattern_label": "{{name}}，{{group}}，俯视图",
+      "related": "相关公式集",
+      "text": {
+        "oll": {
+          "intro": "OLL（顶层朝向）是在前两层还原之后，把整个顶面变成同一种颜色。下面是全部 57 种情况，每种都配有图和公式。",
+          "sections": [
+            {
+              "title": "情况是怎么分组的",
+              "body": [
+                "分组看的是顶层已经有几个棱块朝上。有的情况四个都朝上。有的只有两个，比如 L、T、P、W 形。点状情况一个都没有。"
+              ]
+            },
+            {
+              "title": "从哪里开始",
+              "body": [
+                "如果你会 2-Look OLL，这里面的 9 到 10 个你已经掌握了。先学棱块已经朝上的情况，再学 T 形和 L 形。很多公式互为镜像或逆序，成对学会更轻松。点状情况通常最慢，大多数人都留到最后。"
+              ]
+            },
+            {
+              "title": "怎么看公式",
+              "body": [
+                "小写字母（r、l、f）表示两层一起转。M 和 S 转的是中间层：M 在 L 和 R 之间，S 在 F 和 B 之间。"
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "PLL（顶层排列）是 CFOP 的最后一步。这时顶面已经是同一种颜色，用这 21 个公式中的一个，就能让各个块归位。",
+          "sections": [
+            {
+              "title": "用 headlights 识别情况",
+              "body": [
+                "headlights 指的是顶层某个侧面上的两个角块颜色相同。数一数有几个侧面是这样："
+              ],
+              "list": [
+                "四面都有：只有棱块不在位置上。情况是 H、Z、Ua 或 Ub。",
+                "一面有：A、F、G、J、R 或 T perm。",
+                "都没有：E、Na、Nb、V 或 Y。"
+              ],
+              "after": [
+                "然后找三个块颜色全都一样的侧面。只有 Ua、Ub、F、Ja 和 Jb 才有。"
+              ]
+            },
+            {
+              "title": "从哪里开始",
+              "body": [
+                "PLL 的情况比 OLL 少，而且几乎每次还原都会遇到，所以大多数人先学它。如果你会 2-Look PLL，21 个里已经有六个了：四种棱块情况、Aa 和 Y。G perm 最难区分，通常放在最后学。",
+                "Aa、Ab、E 和 Ja 以 x 或 x' 开头，表示转动整个魔方。M 转的是 L 和 R 之间的中间层。"
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "F2L（前两层）在 CFOP 中紧接在十字之后。你把一个角块和对应的棱块配成一对，再一起放进槽位。共有 41 种情况，每种都给出四个槽位的做法，合计 164 个公式。",
+          "sections": [
+            {
+              "title": "找到你遇到的情况",
+              "body": [
+                "先找到属于这个槽位的角块和棱块，再看它们在哪里："
+              ],
+              "list": [
+                "都在顶层，再转三四步就能放进去：自由块对，第 1 到 4 种。",
+                "都在顶层而且挨在一起，但配错了：相连块对，10 种。",
+                "都在顶层但分开：分离块对，10 种。",
+                "角块已在槽位，棱块在顶层：6 种。",
+                "棱块已在槽位，角块在顶层：6 种。",
+                "都在槽位但位置或朝向不对：5 种。"
+              ]
+            },
+            {
+              "title": "先学短的插入手法",
+              "body": [
+                "在背任何公式之前，值得先弄懂第 1 到 4 种。其余 148 个公式里，有 108 个都以同一类插入结尾：转侧面，转顶层，再把侧面转回来，比如 R U R'。"
+              ]
+            },
+            {
+              "title": "后面的槽位",
+              "body": [
+                "后面的槽位有专门的公式，所以不用先把魔方转过来。这 164 个公式里没有一个需要转动整个魔方。d、f 这样的小写字母表示两层一起转。"
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "2-Look OLL 分两步把顶面变成同一种颜色：先做十字，再做角块。只要 9 个公式，而完整的 OLL 有 57 个。",
+          "sections": [
+            {
+              "title": "第 1 步：十字",
+              "body": [
+                "只看顶层的棱块。"
+              ],
+              "list": [
+                "线：让它左右横着，做 Bar。",
+                "L 形：让它在后面和左面，做 L shape。",
+                "点，也就是没有棱块朝上：先做 Bar，再做 U2，最后做 L shape。"
+              ],
+              "after": [
+                "如果十字已经有了，直接去做角块。"
+              ]
+            },
+            {
+              "title": "第 2 步：角块",
+              "body": [
+                "数一数已经朝上的角块。没有就是 H 或 Pi，一个是 Sune 或 Antisune，两个是 T、U 或 L。具体是哪一种，对照图就能看出来。"
+              ]
+            },
+            {
+              "title": "过渡到完整的 OLL",
+              "body": [
+                "这九种都属于完整的公式集。Bar 和 L shape 是 OLL 45 和 44，角块情况是 OLL 21 到 27，所以还剩 48 种要学。"
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "2-Look PLL 分两步完成魔方：先角块，后棱块。入门只需要 6 个公式，完整的 PLL 可以以后再学。",
+          "sections": [
+            {
+              "title": "第 1 步：角块",
+              "body": [
+                "找 headlights，也就是同一侧面上两个颜色相同的角块。"
+              ],
+              "list": [
+                "一面有：把这一面放在后面，做 Matching Corners。这是最常见的情况，大约六次还原里有四次。",
+                "都没有：做 No Matching，从哪个方向都行。",
+                "四面都有：角块已经完成。"
+              ]
+            },
+            {
+              "title": "第 2 步：棱块",
+              "body": [
+                "如果有一个侧面整面同色，把它放在后面，看前面的棱块。它和右面同色就做 Ua，和左面同色就做 Ub。",
+                "如果没有整面同色的侧面，就是 H 或 Z。H 中，夹在 headlights 之间的棱块是对面的颜色；Z 中是相邻面的颜色。"
+              ]
+            },
+            {
+              "title": "完整 PLL 里你已经会的部分",
+              "body": [
+                "Matching Corners 就是 Aa perm，No Matching 就是 Y perm。加上四种棱块情况，21 个里已经有 6 个，还剩 15 个。"
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "CLL（顶层角块）在底层还原之后，用一个公式就能完成二阶。40 种情况分成 7 组。",
+          "sections": [
+            {
+              "title": "找到所在的组",
+              "body": [
+                "数一数顶面颜色已经朝上的角块："
+              ],
+              "list": [
+                "没有：H（4 种）或 Pi（6 种）。",
+                "一个：Sune 或 Antisune（各 6 种）。",
+                "两个：T、U 或 L（各 6 种）。"
+              ],
+              "after": [
+                "同一组里，每种情况的顶面看起来都一样。要靠侧面的颜色来区分。"
+              ]
+            },
+            {
+              "title": "三阶里你可能已经会的五个",
+              "body": [
+                "有些 CLL 公式就是三阶的 OLL 公式，最多在前面多转一下顶层。CLL Sune 6 是 OLL 27，CLL AS 1 是 OLL 26，CLL T 1 是 OLL 33，CLL U 1 是 OLL 45，CLL L 4 是 OLL 35。"
+              ]
+            },
+            {
+              "title": "学完 CLL 之后",
+              "body": [
+                "如果只做好了一个面，底层角块还互换着，就用 EG-1 和 EG-2。EG-1 对应两个相邻角块互换，EG-2 对应两个对角角块互换。"
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "PBL（两层排列）是二阶 Ortega 方法的最后一步。这时顶面和底面各自都是同一种颜色，一个公式就能让两层的角块归位。",
+          "sections": [
+            {
+              "title": "名字是什么意思",
+              "body": [
+                "第一个词指顶层，第二个词指底层。Adj 表示两个相邻角块互换，Diag 表示两个对角角块互换。只有一个词时，底层已经还原好了。",
+                "判断某一层时，看一圈侧面，找“条”，也就是并排的两个相同颜色。Adj 的层有一条，Diag 的层没有，还原好的层有四条。"
+              ],
+              "table": {
+                "head": [
+                  "情况",
+                  "怎么拿",
+                  "出现频率"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "条在左边",
+                    "36 次中 8 次"
+                  ],
+                  [
+                    "Diag",
+                    "哪个方向都行",
+                    "36 次中 2 次"
+                  ],
+                  [
+                    "Adj Adj",
+                    "两条都在后面",
+                    "36 次中 16 次"
+                  ],
+                  [
+                    "Adj Diag",
+                    "上面的条在前面",
+                    "36 次中 8 次，与 Diag Adj 合计"
+                  ],
+                  [
+                    "Diag Adj",
+                    "下面的条在左边",
+                    "36 次中 8 次，与 Adj Diag 合计"
+                  ],
+                  [
+                    "Diag Diag",
+                    "哪个方向都行",
+                    "36 次中 1 次"
+                  ]
+                ]
+              },
+              "after": [
+                "如果只有底层不对，把魔方上下翻过来，就变成 Adj 或 Diag。"
+              ]
+            },
+            {
+              "title": "先学 Adj Adj",
+              "body": [
+                "将近一半的还原会遇到它，只要七步。Diag Diag 最少见，也最短：R2 F2 R2。"
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "PLL 奇偶校验会让四阶的最后一层出现三阶上不可能有的状态，因为四阶的每个棱由两块组成。大约一半的还原会遇到。这 22 个公式都能同时解决奇偶校验和 PLL。",
+          "sections": [
+            {
+              "title": "这是奇偶校验吗？",
+              "body": [
+                "如果顶面已经同色，但情况不在 21 种 PLL 之中，那就是奇偶校验。和三阶一样，headlights 能帮你缩小范围："
+              ],
+              "list": [
+                "四面都有：OPP Parity（两个相对的棱互换）、Adj Parity（两个相邻的棱互换）、CwO、CcwO 或 W。",
+                "都没有：Diag C、Q、Sa、Sb 或 X。",
+                "一面有：其余 12 种。"
+              ]
+            },
+            {
+              "title": "从 OPP Parity 开始",
+              "body": [
+                "它的六步是 2R2 U2 2R2 Uw2 2R2 Uw2，22 个公式里有 18 个包含这几步或非常接近的变体。有几个就是你会的 PLL 再加上这几步：Pj 以 T perm 开头，Pa 以 Jb perm 开头，Sa 和 Sb 以 Y perm 开头。",
+                "还没学完整套之前，先做 OPP Parity。剩下的就是普通的 PLL。"
+              ]
+            },
+            {
+              "title": "怎么看公式",
+              "body": [
+                "2R 是紧挨着 R 的内层，单独转动。Rw 转最外面两层，3Rw 转最外面三层。小写 u 和 Uw 一样。"
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2821,6 +3089,28 @@
     "music_stop": "停止",
     "music_rate_limit": "请稍后再试",
     "scramble_the_cube": "打乱魔方",
+    "intro_sections": [
+      {
+        "title": "和朋友比同一个打乱",
+        "body": [
+          "房间里所有人拿到的打乱都一样。不管你在哪里，都用自己的魔方还原，做完后成绩会显示在每个人的屏幕上。所有人都还原完，下一个打乱会自动出现。",
+          "建一个房间，把链接发给朋友，等大家进来就开始。新房间可以容纳 8 个人，你可以调到 16。房间满了，别人可以申请加入，由你决定。不设密码的话，谁都可以进。"
+        ]
+      },
+      {
+        "title": "可以用什么来比",
+        "body": [
+          "房间支持 2x2 到 7x7、Clock、Megaminx、Pyraminx、Skewb、Square-1 和 FTO。可以用键盘、触摸屏或 StackMat 计时，也可以手动输入成绩。智能魔方、GAN Timer 和 QiYi Timer 在房间里也能用，需要 Pro 会员。"
+        ]
+      },
+      {
+        "title": "比赛过程中",
+        "body": [
+          "表格里列出每一轮，以及每个人的平均和获胜次数。点某一轮就能再看一遍它的打乱。如果你最近一次的成绩不对，可以改正，表格会标明已修改。每个房间都有聊天，你还可以让别人当管理员，帮你一起管理。只想看的人可以切换成观众，每一轮不会等观众。",
+          "加入房间需要账号。最后一个人离开后，房间就会关闭。"
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "室温",
       "level": {
@@ -3924,7 +4214,7 @@
     "trainer_title": "魔方公式训练器：OLL、PLL、F2L、ZBLL、PLL 识别和 Cross | ZKT Timer",
     "trainer_description": "练习 OLL、PLL、F2L、ZBLL 等公式，创建自己的公式集并分享。PLL 识别、Cross 和 XCross 练习，用智能魔方逐步跟踪每一步。每个公式单独记录用时。",
     "trainer_algorithms_title": "公式训练器：OLL、PLL、F2L 等 | ZKT Timer",
-    "trainer_algorithms_description": "练习 OLL、PLL、F2L、ZBLL 等共 43 个类别，创建并分享你自己的公式集。",
+    "trainer_algorithms_description": "练习 OLL、PLL、F2L、ZBLL 等众多类别，创建并分享你自己的公式集。",
     "trainer_category_title": "{{name}} 训练器：{{count}} 个公式 | ZKT Timer",
     "trainer_category_heading": "{{longName}}（{{name}}）",
     "trainer_category_description": "{{heading}}。{{lead}}全部 {{count}} 种情况，均附图案和公式。用计时器练习，每个公式单独记录成绩。",
@@ -3997,7 +4287,7 @@
       {
         "id": "what-is",
         "q": "什么是ZKT Timer？",
-        "a": "ZKT Timer是最先进的在线魔方计时器平台之一。它以毫秒级精度测量您的速拧还原时间，提供官方WCA打乱公式、详细统计和性能分析。功能包括实时竞速房间、智能魔方支持和公式训练器。"
+        "a": "ZKT Timer是一款魔方计时器，支持网页、iOS和Android。它以毫秒级精度测量您的速拧还原时间，为WCA项目的各种魔方生成打乱，并提供详细统计和性能分析。功能包括实时竞速房间、智能魔方支持和公式训练器。"
       },
       {
         "id": "how-works",
@@ -4007,7 +4297,7 @@
       {
         "id": "cube-types",
         "q": "支持哪些类型的魔方？",
-        "a": "ZKT Timer支持所有官方WCA类别：2x2、3x3、4x4、5x5、6x6、7x7；金字塔、十二面体、Skewb、Square-1、Clock；3x3单手、3x3盲拧等。每个类别均使用官方WCA打乱公式。"
+        "a": "ZKT Timer支持所有官方WCA类别：2x2、3x3、4x4、5x5、6x6、7x7；金字塔、十二面体、Skewb、Square-1、Clock；3x3单手、3x3盲拧等。每种魔方都有自己的打乱生成器。"
       },
       {
         "id": "offline",
@@ -4017,12 +4307,12 @@
       {
         "id": "wca-official",
         "q": "它是一个官方WCA计时器吗？",
-        "a": "ZKT Timer使用官方WCA打乱公式，并为训练目的而构建。官方WCA比赛需要实体Stackmat计时器。ZKT Timer非常适合练习、训练和统计追踪。"
+        "a": "不是。ZKT Timer是一款训练工具。官方WCA比赛需要实体Stackmat计时器。ZKT Timer非常适合练习、训练和统计追踪。"
       },
       {
         "id": "devices",
         "q": "支持哪些设备？",
-        "a": "ZKT Timer可在所有现代浏览器上运行。支持Windows、macOS、Linux、Android和iOS。它可以作为PWA安装在您的手机上。它还兼容智能魔方（GAN、MoYu）和Stackmat计时器。"
+        "a": "ZKT Timer可在所有现代浏览器上运行。支持Windows、macOS、Linux、Android和iOS。它可以作为PWA安装在您的手机上。它还兼容智能魔方（GAN、MoYu、QiYi等）和Stackmat计时器。"
       },
       {
         "id": "data-safety",
@@ -4042,7 +4332,7 @@
       {
         "id": "smart-cube",
         "q": "如何连接智能魔方？",
-        "a": "ZKT Timer通过蓝牙支持GAN、Giiker和Particula智能魔方。在移动设备上，启用蓝牙并使用Capacitor BLE插件；在Web浏览器上，使用支持Web蓝牙的Chrome或Edge。从计时器菜单中打开智能魔方，按扫描，然后与您的设备配对。连接后，计时器会根据魔方状态自动开始和停止。"
+        "a": "ZKT Timer 通过蓝牙连接智能魔方。支持的品牌：{{brands}}。在浏览器中请使用 Chrome 或 Edge，因为 Safari 不支持 Web Bluetooth。iOS 和 Android 应用没有这个限制。在计时页面把计时方式选为“智能魔方”，点“连接”，再从列表里选择您的魔方。第一次连接时，请先把魔方还原好再同步。打乱完成后，您转动第一步时开始计时，魔方还原后自动停表。"
       },
       {
         "id": "stackmat",
@@ -4077,7 +4367,7 @@
       {
         "id": "scramble-algo",
         "q": "ZKT Timer使用哪个打乱公式？",
-        "a": "ZKT Timer使用与cstimer相同的打乱引擎，这是速拧领域的标准。这包括适用于2x2、3x3、4x4、金字塔、十二面体、Skewb、Square-1、Clock等的符合WCA标准的随机状态打乱器。所有打乱都符合WCA规定。"
+        "a": "打乱生成器移植自 csTimer。对于 2x2、3x3、Pyraminx、Skewb、Square-1、Clock 和 FTO，ZKT Timer 会随机选一个状态，再算出到达该状态的步骤（random state）。4x4、5x5、6x6、7x7 和 Megaminx 的打乱是一串随机步骤，其中 4x4 为 40 步。这些打乱都供练习使用。正式比赛使用 WCA 自己的程序生成的打乱。"
       },
       {
         "id": "battle",
@@ -5271,7 +5561,7 @@
   "welcome_inside": {
     "title": "应用里有什么",
     "lede": "这份清单上的功能如今都已在 ZKT Timer 中。标有 Pro 的项目需要 Pro 会员。",
-    "platforms": "支持网页、iOS 和 Android，提供土耳其语、英语、西班牙语、俄语和中文。",
+    "platforms": "ZKT Timer 可以在浏览器里用，也有 iOS 和 Android 应用，支持 {{languages}} 种语言。",
     "timer": {
       "title": "计时器",
       "inspection": "15 秒 WCA 观察时间，自动判定 +2 和 DNF",
@@ -6761,7 +7051,7 @@
         "steps": [
           "打开魔方电源，放在设备旁边。",
           "在计时页面的计时方式菜单里选择「智能魔方」。",
-          "点「扫描」，从列表里选择你的魔方。",
+          "点「连接」，从列表里选择你的魔方。",
           "第一次连接时，把魔方拧成还原状态再同步。"
         ],
         "notes": [

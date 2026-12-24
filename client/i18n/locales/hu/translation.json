@@ -769,7 +769,7 @@
     "landing_algorithms_title": "Algoritmusgyakorló",
     "landing_algorithms_desc": "Gyakorold az OLL-t, PLL-t, F2L-t és egyebeket. Kövesd az idődet és a fejlődésed minden esetnél.",
     "landing_algorithms_features": "Funkciók",
-    "landing_algorithms_feat1": "43 kategória 6 különféle kockához",
+    "landing_algorithms_feat1": "Algoritmusok 2x2-höz, 3x3-hoz, 4x4-hez, Pyraminxhoz, Square-1-hez és másokhoz",
     "landing_algorithms_feat2": "Legjobb idő, Ao5 és Ao12 minden esethez",
     "landing_algorithms_feat3": "Algoritmus hozzáadása készlethez egyetlen koppintással",
     "landing_algorithms_feat4": "Gyakorlás okoskockával",
@@ -979,6 +979,274 @@
       "preset_delete": "Sablon törlése",
       "guide_practice_button": "Gyakorlás",
       "pb_mastered": "Elsajátítva"
+    },
+    "cat_page": {
+      "heading": "{{name}} algoritmusok: mind a {{count}} eset",
+      "how_to": "Válaszd ki a gyakorolni kívánt eseteket, majd nyomd meg a Gyakorlás indítása gombot. A legjobb időt és az Ao5-öt algoritmusonként mentjük.",
+      "pattern_label": "{{name}}, {{group}}, felülnézet",
+      "related": "Kapcsolódó szettek",
+      "text": {
+        "oll": {
+          "intro": "Az OLL (az utolsó réteg orientációja) az egész felső lapot egyszínűvé teszi, miután az első két réteg kész. Lent mind az 57 eset megvan, képpel és algoritmussal.",
+          "sections": [
+            {
+              "title": "Hogyan vannak csoportosítva az esetek",
+              "body": [
+                "A csoportok aszerint oszlanak meg, hogy hány él néz már felfelé. Van, ahol mind a négy. Máshol, például az L, T, P és W formáknál, kettő. A pont eseteknél egy sem."
+              ]
+            },
+            {
+              "title": "Hol érdemes kezdeni",
+              "body": [
+                "Ha ismered a 2-Look OLL-t, ezek közül 9 vagy 10 esetet már tudsz. Kezdd azokkal, ahol az élek jól állnak, aztán jöhetnek a T és L formák. Sok algoritmus egymás tükrözése vagy inverze, ezért párban könnyebb megtanulni őket. A pont esetek általában a leglassabbak, a legtöbben a végére hagyják őket."
+              ]
+            },
+            {
+              "title": "Az algoritmusok olvasása",
+              "body": [
+                "A kisbetűk (r, l, f) két réteget forgatnak együtt. Az M és az S a középső réteget forgatja: az M az L és az R között van, az S az F és a B között."
+              ]
+            }
+          ]
+        },
+        "pll": {
+          "intro": "A PLL (az utolsó réteg permutációja) a CFOP utolsó lépése. A felső lap már egyszínű, és e 21 algoritmus egyike a helyükre viszi az elemeket.",
+          "sections": [
+            {
+              "title": "Az eset felismerése a fényszórókról",
+              "body": [
+                "A fényszóró (headlights) két azonos színű sarok a felső réteg egyik oldalán. Számold meg, hány oldalon látod:"
+              ],
+              "list": [
+                "Mind a négyen: csak az élek nincsenek a helyükön. Az eset H, Z, Ua vagy Ub.",
+                "Egy oldalon: A, F, G, J, R vagy T perm.",
+                "Egyiken sem: E, Na, Nb, V vagy Y."
+              ],
+              "after": [
+                "Ezután keress olyan oldalt, ahol mindhárom elem egyforma. Ilyen csak az Ua, Ub, F, Ja és Jb esetnél van."
+              ]
+            },
+            {
+              "title": "Hol érdemes kezdeni",
+              "body": [
+                "A PLL-ben kevesebb eset van, mint az OLL-ben, és szinte minden kirakásban előjön, ezért a legtöbben ezt tanulják meg először. Ha ismered a 2-Look PLL-t, a 21-ből hat már megvan: a négy éles eset, az Aa és az Y. A G perm-eket a legnehezebb megkülönböztetni, ezek általában a végére maradnak.",
+                "Az Aa, Ab, E és Ja x-szel vagy x'-vel kezdődik, ami az egész kockát elforgatja. Az M az L és R közötti középső réteget forgatja."
+              ]
+            }
+          ]
+        },
+        "f2l": {
+          "intro": "Az F2L (első két réteg) a CFOP-ban közvetlenül a cross után jön. Egy sarkot párba állítasz a hozzá tartozó éllel, és együtt teszed be őket a slotjukba. 41 eset van, mindegyik mind a négy slotra megmutatva, így összesen 164 algoritmus.",
+          "sections": [
+            {
+              "title": "Az eseted megkeresése",
+              "body": [
+                "Keresd meg a slothoz tartozó sarkot és élt, és nézd meg, hol vannak:"
+              ],
+              "list": [
+                "Mindkettő fent, három-négy lépésre a helyüktől: szabad párok, 1-4. eset.",
+                "Mindkettő fent, egymás mellett, de rosszul párosítva: összekapcsolt párok, 10 eset.",
+                "Mindkettő fent, külön: szétválasztott párok, 10 eset.",
+                "A sarok már a slotban, az él fent: 6 eset.",
+                "Az él már a slotban, a sarok fent: 6 eset.",
+                "Mindkettő a slotban, de rosszul: 5 eset."
+              ]
+            },
+            {
+              "title": "Először a rövid behelyezések",
+              "body": [
+                "Az 1-4. esetet érdemes megérteni, mielőtt bármit bemagolnál. A többi 148 algoritmusból 108 ugyanilyen behelyezéssel végződik: egy oldal elforgatása, a felső réteg elforgatása, majd az oldal vissza, mint az R U R' sorozatban."
+              ]
+            },
+            {
+              "title": "A hátsó slotok",
+              "body": [
+                "A hátsó slotoknak saját algoritmusaik vannak, így nem kell előbb megfordítanod a kockát. A 164 közül egyikben sincs kockaforgatás. A kisbetűk, például a d és az f, két réteget forgatnak együtt."
+              ]
+            }
+          ]
+        },
+        "2_look_oll": {
+          "intro": "A 2-Look OLL két lépésben teszi egyszínűvé a felső lapot: előbb a cross, aztán a sarkok. Ehhez 9 algoritmus elég, a teljes OLL-hez 57 kell.",
+          "sections": [
+            {
+              "title": "1. lépés: a cross",
+              "body": [
+                "Csak a felső éleket nézd."
+              ],
+              "list": [
+                "Vonal: tartsd balról jobbra, és csináld a Bar algoritmust.",
+                "L: tartsd hátul és balra, és csináld az L shape algoritmust.",
+                "Pont, vagyis egy él sem néz felfelé: Bar, aztán U2, aztán L shape."
+              ],
+              "after": [
+                "Ha a cross már megvan, mehetsz egyből a sarkokra."
+              ]
+            },
+            {
+              "title": "2. lépés: a sarkok",
+              "body": [
+                "Számold meg a már felfelé néző sarkokat. Ha nincs ilyen, H vagy Pi, ha egy van, Sune vagy Antisune, ha kettő, akkor T, U vagy L. A képről látod, melyik az."
+              ]
+            },
+            {
+              "title": "Tovább a teljes OLL felé",
+              "body": [
+                "Ez a kilenc eset a teljes szett része. A Bar és az L shape az OLL 45 és 44, a sarkos esetek az OLL 21-27, így 48 eset marad megtanulni."
+              ]
+            }
+          ]
+        },
+        "2_look_pll": {
+          "intro": "A 2-Look PLL két lépésben fejezi be a kockát: előbb a sarkok, aztán az élek. A kezdéshez 6 algoritmus kell, a teljes PLL ráér később.",
+          "sections": [
+            {
+              "title": "1. lépés: a sarkok",
+              "body": [
+                "Keress fényszórókat, vagyis két azonos színű sarkot egy oldalon."
+              ],
+              "list": [
+                "Egy oldalon van: tartsd hátul, és csináld a Matching Corners algoritmust. Ez a leggyakoribb, hat kirakásból nagyjából négyszer.",
+                "Egyik oldalon sincs: csináld a No Matching algoritmust, bármelyik irányból.",
+                "Mind a négy oldalon van: a sarkok készen vannak."
+              ]
+            },
+            {
+              "title": "2. lépés: az élek",
+              "body": [
+                "Ha az egyik oldal egyszínű, tartsd hátul, és nézd meg az elülső élt. Ha a jobb oldal színe van rajta, Ua. Ha a bal oldalé, Ub.",
+                "Ha egyik oldal sem egyszínű, akkor H vagy Z. A H-nál a fényszórók közötti él a szemközti oldal színét viseli, a Z-nél egy szomszédos oldalét."
+              ]
+            },
+            {
+              "title": "Ami már megvan a teljes PLL-ből",
+              "body": [
+                "A Matching Corners az Aa perm-et, a No Matching az Y perm-et oldja meg. A négy éles esettel ez 6 a 21-ből, tehát 15 marad."
+              ]
+            }
+          ]
+        },
+        "2x2_cll": {
+          "intro": "A CLL (az utolsó réteg sarkai) egyetlen algoritmussal befejezi a 2x2-t, ha az alsó réteg kész. A 40 eset 7 csoportra oszlik.",
+          "sections": [
+            {
+              "title": "A csoport megkeresése",
+              "body": [
+                "Számold meg azokat a sarkokat, amelyek felső színe már felfelé néz:"
+              ],
+              "list": [
+                "Egy sem: H (4 eset) vagy Pi (6).",
+                "Egy: Sune vagy Antisune (egyenként 6).",
+                "Kettő: T, U vagy L (egyenként 6)."
+              ],
+              "after": [
+                "Egy csoporton belül minden eset felső lapja ugyanúgy néz ki. Az oldalak színeiről látod, melyik az."
+              ]
+            },
+            {
+              "title": "Öt, amit talán már ismersz a 3x3-ról",
+              "body": [
+                "Néhány CLL algoritmus valójában 3x3-as OLL algoritmus, legfeljebb egy felső réteg forgatással az elején. A CLL Sune 6 az OLL 27, a CLL AS 1 az OLL 26, a CLL T 1 az OLL 33, a CLL U 1 az OLL 45, a CLL L 4 pedig az OLL 35."
+              ]
+            },
+            {
+              "title": "A CLL után",
+              "body": [
+                "Az EG-1 és az EG-2 akkor kell, ha csak egy lapot raktál ki, és az alsó sarkok még fel vannak cserélve. Az EG-1 két szomszédos sarok cseréjét oldja meg, az EG-2 két átlósét."
+              ]
+            }
+          ]
+        },
+        "2x2_pbl": {
+          "intro": "A PBL (mindkét réteg permutációja) az Ortega módszer utolsó lépése 2x2-n. A felső és az alsó lap már egyszínű, és egy algoritmus mindkét réteg sarkait a helyére teszi.",
+          "sections": [
+            {
+              "title": "Mit jelentenek a nevek",
+              "body": [
+                "Az első szó a felső réteg, a második az alsó. Az Adj azt jelenti, hogy két szomszédos sarok van felcserélve, a Diag azt, hogy két átlós. Ha csak egy szó van, az alsó réteg már kész.",
+                "Egy réteg olvasásához nézd körbe az oldalait, és keress sávot: két egyforma színt egymás mellett. Az Adj rétegen egy sáv van, a Diag rétegen egy sincs, a kész rétegen négy."
+              ],
+              "table": {
+                "head": [
+                  "Eset",
+                  "Hogyan tartsd",
+                  "Milyen gyakori"
+                ],
+                "rows": [
+                  [
+                    "Adj",
+                    "Sáv balra",
+                    "36-ból 8"
+                  ],
+                  [
+                    "Diag",
+                    "Bármelyik oldal",
+                    "36-ból 2"
+                  ],
+                  [
+                    "Adj Adj",
+                    "Mindkét sáv hátul",
+                    "36-ból 16"
+                  ],
+                  [
+                    "Adj Diag",
+                    "A felső sáv elöl",
+                    "36-ból 8, együtt a párjával: Diag Adj"
+                  ],
+                  [
+                    "Diag Adj",
+                    "Az alsó sáv balra",
+                    "36-ból 8, együtt a párjával: Adj Diag"
+                  ],
+                  [
+                    "Diag Diag",
+                    "Bármelyik oldal",
+                    "36-ból 1"
+                  ]
+                ]
+              },
+              "after": [
+                "Ha csak az alsó réteg rossz, fordítsd fejjel lefelé a kockát, és Adj vagy Diag lesz belőle."
+              ]
+            },
+            {
+              "title": "Először az Adj Adj",
+              "body": [
+                "A kirakások majdnem felében ez jön elő, és hét lépés. A Diag Diag a legritkább és a legrövidebb: R2 F2 R2."
+              ]
+            }
+          ]
+        },
+        "4x4_pll_parity": {
+          "intro": "A PLL paritás olyan állásban hagyja a 4x4 utolsó rétegét, ami 3x3-on soha nem fordul elő, mert a 4x4 minden éle két darabból áll. Nagyjából a kirakások felében jön elő. Mind a 22 algoritmus egyszerre oldja meg a paritást és a PLL-t.",
+          "sections": [
+            {
+              "title": "Ez paritás?",
+              "body": [
+                "Ha a felső lap egyszínű, és az eset nincs a 21 PLL között, akkor paritás. A fényszórók itt is szűkítik a kört, mint 3x3-on:"
+              ],
+              "list": [
+                "Mind a négy oldalon: OPP Parity (két szemközti él felcserélve), Adj Parity (két szomszédos él felcserélve), CwO, CcwO vagy W.",
+                "Egyik oldalon sem: Diag C, Q, Sa, Sb vagy X.",
+                "Egy oldalon: a többi 12."
+              ]
+            },
+            {
+              "title": "Kezdd az OPP Parityvel",
+              "body": [
+                "A hat lépése 2R2 U2 2R2 Uw2 2R2 Uw2, és a 22 algoritmusból 18 tartalmazza ezt vagy egy nagyon hasonló változatát. Több közülük egy ismerős PLL, kiegészítve ezekkel a lépésekkel: a Pj a T perm-mel kezdődik, a Pa a Jb perm-mel, az Sa és az Sb az Y perm-mel.",
+                "Amíg nem tudod a teljes szettet, csináld meg előbb az OPP Parity algoritmust. Ami marad, az egy szokásos PLL."
+              ]
+            },
+            {
+              "title": "Az algoritmusok olvasása",
+              "body": [
+                "A 2R az R melletti belső réteg, egyedül forgatva. Az Rw a két külső réteget, a 3Rw a három külsőt forgatja. A kis u ugyanaz, mint az Uw."
+              ]
+            }
+          ]
+        }
+      }
     },
     "cat_info": {
       "pll": {
@@ -2847,6 +3115,28 @@
     "music_stop": "Leállítás",
     "music_rate_limit": "Várj egy kicsit a következő keresés előtt",
     "scramble_the_cube": "Keverd össze a kockát",
+    "intro_sections": [
+      {
+        "title": "Versenyezz a barátaiddal ugyanazon a keverésen",
+        "body": [
+          "A szobában mindenki ugyanazt a keverést kapja. A saját kockádat rakod ki, bárhol is vagy, és ha végeztél, az időd mindenki képernyőjén megjelenik. Amikor mindenki kész, magától jön a következő keverés.",
+          "Hozz létre egy szobát, küldd el a linket a barátaidnak, és indítsd el, ha megérkeztek. Az új szobában 8 ember fér el, ezt 16-ra emelheted. Ha megtelik, mások kérhetik a belépést, és te döntesz. Ha nem állítasz be jelszót, bárki beléphet."
+        ]
+      },
+      {
+        "title": "Mivel versenyezhetsz",
+        "body": [
+          "A szobákban 2x2-től 7x7-ig minden kocka megvan, és a Clock, Megaminx, Pyraminx, Skewb, Square-1 és FTO is. Mérhetsz billentyűzettel, érintőképernyővel vagy StackMattel, vagy beírhatod az idődet. Az okoskockák, a GAN Timer és a QiYi Timer is működnek a szobákban, Pro-tagsággal."
+        ]
+      },
+      {
+        "title": "Verseny közben",
+        "body": [
+          "A táblázat minden kört mutat, mindenki átlagával és győzelmeinek számával. Koppints egy körre, ha újra látni szeretnéd a keverését. Ha a legutóbbi időd hibás, kijavíthatod, és a táblázat szerkesztettként jelöli. Minden szobában van chat, és kinevezhetsz egy moderátort, aki segít a szoba vezetésében. Aki csak nézni szeretné, átválthat nézőre, a kör nem vár rá.",
+          "A csatlakozáshoz fiók kell. A szoba bezárul, amikor az utolsó ember is kilép."
+        ]
+      }
+    ],
     "climate": {
       "chip_title": "Szobahőmérséklet",
       "level": {
@@ -3958,7 +4248,7 @@
     "trainer_title": "Rubik-kocka algoritmus gyakorló: OLL, PLL, F2L, ZBLL, PLL felismerés és Cross | ZKT Timer",
     "trainer_description": "Gyakorold az OLL, PLL, F2L, ZBLL és egyéb algoritmusokat, hozz létre saját szetteket és oszd meg őket. PLL felismerés, Cross és XCross gyakorlás, lépésről lépésre követés okoskockával. Külön időmérés minden algoritmushoz.",
     "trainer_algorithms_title": "Algoritmus gyakorló: OLL, PLL, F2L és még sok más | ZKT Timer",
-    "trainer_algorithms_description": "Gyakorold az OLL, PLL, F2L, ZBLL és további 43 kategória lépéseit, készíts saját szetteket és oszd meg őket.",
+    "trainer_algorithms_description": "Gyakorold az OLL, PLL, F2L, ZBLL és sok más kategória eseteit, készíts saját szetteket és oszd meg őket.",
     "trainer_category_title": "{{name}} gyakorló: {{count}} algoritmus | ZKT Timer",
     "trainer_category_heading": "{{longName}} ({{name}})",
     "trainer_category_description": "{{heading}}. {{lead}} Mind a(z) {{count}} eset képekkel és algoritmusokkal. Gyakorold őket időmérővel; minden algoritmus saját időket rögzít.",
@@ -4032,7 +4322,7 @@
       {
         "id": "what-is",
         "q": "Mi az a ZKT Timer?",
-        "a": "A ZKT Timer az egyik legfejlettebb online Rubik-kocka időmérő platform. Ezredmásodperces pontossággal méri a kirakásaidat, hivatalos WCA keveréseket ad, valamint részletes statisztikákat és teljesítményelemzést nyújt. Élő versenyszobákat, okoskocka-támogatást és algoritmusgyakorlót is tartalmaz."
+        "a": "A ZKT Timer Rubik-kocka időmérő webre, iOS-re és Androidra. Ezredmásodperces pontossággal méri a kirakásaidat, keveréseket készít a WCA kirakóihoz, valamint részletes statisztikákat és teljesítményelemzést nyújt. Élő versenyszobákat, okoskocka-támogatást és algoritmusgyakorlót is tartalmaz."
       },
       {
         "id": "how-works",
@@ -4042,7 +4332,7 @@
       {
         "id": "cube-types",
         "q": "Milyen kockatípusok támogatottak?",
-        "a": "A ZKT Timer támogatja az összes hivatalos WCA kategóriát: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded és még sok más. Minden kategóriához hivatalos WCA keverési algoritmusokat használunk."
+        "a": "A ZKT Timer támogatja az összes hivatalos WCA kategóriát: 2x2, 3x3, 4x4, 5x5, 6x6, 7x7; Pyraminx, Megaminx, Skewb, Square-1, Clock; 3x3 One-Handed, 3x3 Blindfolded és még sok más. Minden kirakónak saját keverésgenerátora van."
       },
       {
         "id": "offline",
@@ -4052,12 +4342,12 @@
       {
         "id": "wca-official",
         "q": "Ez egy hivatalos WCA időmérő?",
-        "a": "A ZKT Timer hivatalos WCA keverési algoritmusokat használ, és kifejezetten gyakorlásra készült. A hivatalos WCA versenyeken fizikai Stackmat Timer használata kötelező. A ZKT Timer ideális gyakorláshoz, edzéshez és a statisztikák követéséhez."
+        "a": "Nem. A ZKT Timer gyakorlóeszköz. A hivatalos WCA versenyeken fizikai Stackmat Timer használata kötelező. A ZKT Timer ideális gyakorláshoz, edzéshez és a statisztikák követéséhez."
       },
       {
         "id": "devices",
         "q": "Milyen eszközök támogatottak?",
-        "a": "A ZKT Timer minden modern böngészőben működik. Támogatja a Windows, macOS, Linux, Android és iOS rendszereket. PWA-ként telepíthető a telefonodra. Emellett kompatibilis az okoskockákkal (GAN, MoYu) és a Stackmat Timerrel is."
+        "a": "A ZKT Timer minden modern böngészőben működik. Támogatja a Windows, macOS, Linux, Android és iOS rendszereket. PWA-ként telepíthető a telefonodra. Emellett kompatibilis az okoskockákkal (GAN, MoYu, QiYi és mások) és a Stackmat Timerrel is."
       },
       {
         "id": "data-safety",
@@ -4077,7 +4367,7 @@
       {
         "id": "smart-cube",
         "q": "Hogyan csatlakoztathatok okoskockát?",
-        "a": "A ZKT Timer Bluetooth-on keresztül támogatja a GAN, Giiker és Particula okoskockákat. Mobilon kapcsold be a Bluetooth-t, és használd a Capacitor BLE plugint; webes böngészőknél használd a Web Bluetooth-t támogató Chrome vagy Edge böngészőt. Nyisd meg az Okoskocka menüt az időmérőből, nyomj a Keresésre, és párosítsd az eszközödet. Csatlakozás után az időmérő a kocka állapota alapján automatikusan elindul és leáll."
+        "a": "A ZKT Timer Bluetooth-on csatlakozik az okoskockákhoz. Támogatott márkák: {{brands}}. Böngészőben Chrome-ot vagy Edge-et használj, mert a Safari nem támogatja a Web Bluetooth-t. Az iOS- és Android-alkalmazásban nincs ilyen korlát. Az időmérő oldalán válaszd az Okoskocka típust, nyomd meg a Csatlakozás gombot, és válaszd ki a kockádat a listából. Első alkalommal a kocka legyen kirakva, és szinkronizáld. A keverés után az idő az első forgatásodra indul, és akkor áll meg, amikor a kocka kész."
       },
       {
         "id": "stackmat",
@@ -4112,7 +4402,7 @@
       {
         "id": "scramble-algo",
         "q": "Melyik keverési algoritmust használja a ZKT Timer?",
-        "a": "A ZKT Timer ugyanazt a keverőmotort használja, mint a csTimer, a speedcubing alapértelmezett etalonja. Ez magában foglalja a WCA-szabványos véletlenszerű állapotú keverőket a 2x2, 3x3, 4x4, Pyraminx, Megaminx, Skewb, Square-1, Clock és más kirakókhoz. Minden keverés megfelel a WCA szabályoknak."
+        "a": "A keverésgenerátorokat a csTimerből vettük át. A 2x2, 3x3, Pyraminx, Skewb, Square-1, Clock és FTO esetén a ZKT Timer véletlenszerű állást választ, és kiszámolja az oda vezető lépéseket (random state). A 4x4, 5x5, 6x6, 7x7 és Megaminx keverése véletlen lépések sorozata, a 4x4-é 40 lépés. Mindegyik gyakorlásra való. A hivatalos versenyeken a WCA saját programjával készült keveréseket használnak."
       },
       {
         "id": "battle",
@@ -5306,7 +5596,7 @@
   "welcome_inside": {
     "title": "Mit találsz az appban",
     "lede": "A listán szereplő összes funkció elérhető a ZKT Timerben. A Pro jelölésűekhez Pro tagság szükséges.",
-    "platforms": "Webről, iOS-ről és Androidról, török, angol, spanyol, orosz és kínai nyelven.",
+    "platforms": "A ZKT Timer böngészőben, valamint iOS- és Android-alkalmazásként fut, {{languages}} nyelven.",
     "timer": {
       "title": "Időmérő",
       "inspection": "15 másodperces WCA megtekintés automatikus +2-vel és DNF-fel",
@@ -6798,7 +7088,7 @@
         "steps": [
           "Kapcsold be a kockát, és tartsd az eszközöd közelében.",
           "Az időmérő oldalon válaszd az Okoskocka lehetőséget az időmérő típusai közül.",
-          "Koppints a Keresés gombra, és válaszd ki a kockádat a listából.",
+          "Koppints a Csatlakozás gombra, és válaszd ki a kockádat a listából.",
           "Az első csatlakozáskor állítsd a kockát kirakott állapotba, majd szinkronizáld."
         ],
         "notes": [

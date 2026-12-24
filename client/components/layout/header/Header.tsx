@@ -9,6 +9,7 @@ import { FALLBACK_LANGUAGE, LANGUAGE_INFO, SUPPORTED_LANGUAGES, matchSupportedLa
 import { isSingleLanguagePath, languageAlternates, localizedPath } from '../../../../shared/seo_language';
 import { TrainerCategorySeo, trainerCategoryCopy } from '../../../util/trainer/category_seo';
 import { useTrainerCategorySeo } from '../../../util/trainer/useTrainerCategorySeo';
+import { SUPPORTED_SMART_CUBE_BRANDS } from '../../timer/smart_cube/bluetooth/supported_cubes';
 // process.env variables are defined by esbuild, no need to import process
 
 interface Props {
@@ -56,6 +57,20 @@ export function renderLanguageAlternates(path: string) {
 		<link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={`${SITE_URL}${alt.path}`} />
 	));
 }
+
+/**
+ * One spelling per page. Express serves `/trainer/` and `/Competitions` like the real address, and
+ * each used to name itself canonical, so a mistyped link made a second copy of the page. Only the
+ * fixed first segment is lowercased when a name or code follows: competition ids, set codes and
+ * share codes are case sensitive, and a username keeps the spelling its owner registered.
+ */
+export function canonicalSpelling(path: string): string {
+	const trimmed = path.length > 1 ? path.replace(/\/+$/, '') || '/' : path;
+	const coded = CODED_PATH.exec(trimmed);
+	return coded ? coded[1].toLowerCase() + coded[2] : trimmed.toLowerCase();
+}
+
+const CODED_PATH = /^(\/(?:user|competitions|trainer\/sets|solve|duel|rooms)\/)(.+)$/i;
 
 export interface SiteNavItem {
 	name: string;
@@ -303,7 +318,7 @@ export const getStructuredData = (currentPath: string, finalTitle: string, final
 	// FAQPage schema — emitted on /help, the only page that actually renders these
 	// answers. It used to sit on the homepage, where the copy was never displayed;
 	// Google requires FAQ markup to match content visible to the reader.
-	const faqItems = t('seo.faq', { returnObjects: true });
+	const faqItems = t('seo.faq', { returnObjects: true, brands: SUPPORTED_SMART_CUBE_BRANDS.map((entry) => entry.brand).join(', ') });
 	const faqSchema = currentPath === '/help' && Array.isArray(faqItems) && faqItems.length > 0 ? {
 		'@context': 'https://schema.org',
 		'@type': 'FAQPage',
@@ -501,7 +516,7 @@ export default function Header(props: Props) {
 	// Online Battle launch (null until known): /ranks indexing, the /battle copy, canonical.
 	const launched = useBattleLaunch()?.launched ?? null;
 	const trainerCategory = useTrainerCategorySeo(currentPath);
-	const canonicalPath = battleCanonicalPath(currentPath, launched);
+	const canonicalPath = battleCanonicalPath(canonicalSpelling(currentPath), launched);
 	// Each translation is its own canonical page (?lang=tr), or Google folds it into the
 	// English one and the hreflang links below are ignored. Profiles and competitions are
 	// the same data in every language: one address, no hreflang.

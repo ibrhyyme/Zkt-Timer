@@ -318,7 +318,7 @@ export default function Help() {
 	const [query, setQuery] = useState('');
 	const trimmedQuery = query.trim();
 
-	const rawFaq = t('seo.faq', {returnObjects: true, defaultValue: []});
+	const rawFaq = t('seo.faq', {returnObjects: true, defaultValue: [], brands: CUBE_BRANDS.join(', ')});
 	const faq: FaqEntry[] = Array.isArray(rawFaq) ? (rawFaq as FaqEntry[]) : [];
 
 	// The Online Battle card joins once the flag is on; before that the page reads as it did.
@@ -407,7 +407,8 @@ export default function Help() {
 			<PageTitle pageName={t('help.title')} />
 			<div className={b('sheet')}>
 			<header className={b('band')}>
-				<h1 className={b('title')}>{t('help.title')}</h1>
+				{/* Desktop only. The page's h1 is PageTitle's, the one a phone shows and Google indexes. */}
+				<div className={b('title')}>{t('help.title')}</div>
 
 				<div className={b('search')}>
 					<MagnifyingGlass className={b('search-icon')} weight="bold" aria-hidden="true" />

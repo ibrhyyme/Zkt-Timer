@@ -8,11 +8,9 @@ import { getPrisma } from '../database';
 import { getSiteConfig } from '../models/site_config';
 import { isOnlineBattleLaunched, sitemapLaunchExclusions } from '../../client/components/battle/battle_landing_modes';
 import { FALLBACK_LANGUAGE, SUPPORTED_LANGUAGES } from '../../shared/i18n_language';
-import { languageAlternates, localizedPath } from '../../shared/seo_language';
+import { LANGUAGE_QUERY_PARAM, languageAlternates, localizedPath } from '../../shared/seo_language';
 import { getTrainerLibrary } from '../util/trainer_library';
-import { trainerCategorySlugs } from '../../client/util/trainer/category_seo';
-
-const TRAINER_CATEGORY_ROUTE = '/trainer/algorithms/:category';
+import { TRAINER_CATEGORY_ROUTE, trainerCategorySlugs } from '../../client/util/trainer/category_seo';
 
 const SITEMAP_REDIS_KEY = createRedisKey(RedisNamespace.SITEMAP);
 const SITEMAP_SCHEMAS_DIR = __dirname + '/sitemap_schemas';
@@ -79,7 +77,9 @@ export async function initSiteMapGeneration(options: { force?: boolean } = {}): 
 		totalProfiles: profileResult.totalProfiles,
 	});
 
-	const allSiteMapUrls = [defaultSiteMapUrl, ...profileResult.urls].filter(Boolean) as string[];
+	const movedSiteMapUrl = await uploadMovedSiteMapUrls();
+
+	const allSiteMapUrls = [defaultSiteMapUrl, movedSiteMapUrl, ...profileResult.urls].filter(Boolean) as string[];
 	await writeSiteMapIndices(allSiteMapUrls);
 
 	deleteLocalSiteMapSchemasFolder();
@@ -148,6 +148,28 @@ async function uploadDefaultSiteMapUrls() {
 	const fileName = `sitemap_site.xml`;
 	const dataToWrite = getSiteMapXmlFromSchemaUrlList(urls);
 	fs.writeFileSync(getSiteMapFilePath(fileName), dataToWrite);
+
+	return uploadSiteMapToS3(fileName);
+}
+
+/**
+ * The timer's old addresses (/timer and its translations), which 301 to "/" since 2026-12-20.
+ * Nothing links to them any more, so Google had no reason to come back, see the redirect and move
+ * the ranking they collected. Listing redirecting addresses is only right for as long as that
+ * takes: remove this file from the index by 2027-01-14.
+ */
+export function getMovedSiteMapUrls(): SiteMapUrl[] {
+	const baseUri = process.env.BASE_URI;
+	return SUPPORTED_LANGUAGES.map((lang) => ({
+		// By hand: localizedPath('/timer') already gives the new address.
+		location: `${baseUri}/timer${lang === FALLBACK_LANGUAGE ? '' : `?${LANGUAGE_QUERY_PARAM}=${lang}`}`,
+		lastmod: '2026-12-20',
+	}));
+}
+
+async function uploadMovedSiteMapUrls() {
+	const fileName = 'sitemap_moved.xml';
+	fs.writeFileSync(getSiteMapFilePath(fileName), getSiteMapXmlFromSchemaUrlList(getMovedSiteMapUrls()));
 
 	return uploadSiteMapToS3(fileName);
 }
@@ -221,7 +243,6 @@ function servedTrainerCategorySlugs(): string[] {
 export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlugs: string[] = servedTrainerCategorySlugs()) {
 	const baseUri = process.env.BASE_URI;
 	const urls: SiteMapUrl[] = [];
-	const today = new Date().toISOString().split('T')[0];
 
 	// Paths that should not be included in the sitemap
 	const excludedPaths = [
@@ -263,6 +284,8 @@ export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlug
 		'/camera-link',
 		'/native-migrate',
 		'/links',
+		// Gift code entry: robots.txt keeps it closed.
+		'/redeem',
 		// /battle/online always; /ranks and /battle/offline until Online Battle is public
 		...sitemapLaunchExclusions(onlineBattleLaunched),
 	];
@@ -299,7 +322,7 @@ export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlug
 
 			// One entry per language, each carrying the full hreflang set: Google wants every
 			// translation listed as its own <url> (shared/seo_language.ts).
-			const explicitPriority = getPriorityForPath(path);
+			const explicitPriority = getPriorityForPath(canonicalPath);
 			const alternates = languageAlternates(path).map((alt) => ({
 				hrefLang: alt.hrefLang,
 				location: `${baseUri}${alt.path}`,
@@ -308,8 +331,9 @@ export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlug
 				urls.push({
 					location: `${baseUri}${localizedPath(path, lang)}`,
 					priority: explicitPriority ?? fallbackPriority,
-					changeFrequency: getChangeFrequency(path),
-					lastmod: today,
+					// No lastmod: the day of the run said every page changed every day, and Google
+					// stops reading a lastmod it has caught being wrong.
+					changeFrequency: getChangeFrequency(canonicalPath),
 					alternates,
 				});
 			}

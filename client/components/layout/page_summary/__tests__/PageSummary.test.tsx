@@ -41,8 +41,39 @@ describe('PageSummary', () => {
 		mockSeededCategory = {slug: 'zbls', category: 'ZBLS', caseCount: 42};
 		const html = render('/trainer/algorithms/zbls', 'en');
 		mockSeededCategory = null;
-		expect(html).toContain('<h1 class="zt-page-summary__title">ZBLS Trainer: 42 algorithms | ZKT Timer</h1>');
+		expect(html).toContain('<h1 class="zt-page-summary__title">ZBLS algorithms: all 42 cases</h1>');
 		expect(html).toContain('Zborowski-Bruchem Last Slot (ZBLS).');
+	});
+
+	it('writes out the cases, the text and the related categories of a category with a text', () => {
+		mockSeededCategory = {
+			slug: 'pll',
+			category: 'PLL',
+			caseCount: 2,
+			page: {
+				groups: [
+					{subset: 'Adj corners', cases: [{name: 'T', algorithm: "R U R' U'"}]},
+					{subset: 'Edge perm', cases: [{name: 'H', algorithm: 'M2 U M2'}]},
+				],
+				related: ['2-Look PLL', 'OLL'],
+			},
+		};
+		const html = render('/trainer/algorithms/pll', 'tr');
+		mockSeededCategory = null;
+		const t = createI18nInstance('tr').t;
+		expect(html.match(/<h1/g)).toHaveLength(1);
+		expect(html).toContain('<li>T: R U R&#x27; U&#x27;</li>');
+		expect(html).toContain('<li>H: M2 U M2</li>');
+		expect(html).toContain(`<h2>${t('trainer.subset_names.adj_corners')}</h2>`);
+		expect(html).toContain(t('trainer.cat_page.how_to').replace(/'/g, '&#x27;'));
+		expect(html).toContain((t('trainer.cat_page.text.pll.sections', {returnObjects: true}) as any)[0].title);
+		expect(html).toContain('href="/trainer/algorithms/2-look-pll?lang=tr"');
+	});
+
+	it('prints the rooms introduction on the list only', () => {
+		const title = (createI18nInstance('en').t('rooms.intro_sections', {returnObjects: true}) as any)[0].title;
+		expect(render('/rooms', 'en')).toContain(title);
+		expect(render('/rooms/abc', 'en')).not.toContain(title);
 	});
 
 	it('renders nothing on noindex pages', () => {
