@@ -2225,7 +2225,7 @@
     "click_copy": "Kopyahin",
     "click_next": "Susunod",
     "color_neutral": "Color neutral",
-    "color_neutral_desc": "Simulan ang bawat scramble sa ibang face (cross training)",
+    "color_neutral_desc": "Simulan ang bawat scramble sa ibang face (cross training). Ang mga kulay na ito rin ang tinitingnan ng shortcut hint.",
     "cn_none": "Naka-off",
     "cn_dual": "Dual (puti/dilaw)",
     "cn_six": "Anim na face"
@@ -2323,7 +2323,7 @@
     "pb_confetti": "Personal best confetti",
     "pb_confetti_desc": "Magpakita ng confetti kapag na-beat mo ang iyong personal best",
     "shortcut_hint": "Shortcut hint",
-    "shortcut_hint_desc": "Sabihan ako pagkatapos ng solve kapag may napakaikling cross o XCross ang scramble",
+    "shortcut_hint_desc": "Sabihan ako pagkatapos ng solve kapag may napakaikling cross o XCross ang scramble. Nakadepende sa Color neutral setting sa Scramble kung aling kulay ang titingnan.",
     "shortcut_hint_voice": "Shortcut voice",
     "shortcut_hint_voice_desc": "Sinasalita rin ang shortcut hint",
     "sounds_enabled": "Lahat ng tunog",

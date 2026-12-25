@@ -2225,7 +2225,7 @@
     "click_copy": "Másolás",
     "click_next": "Következő",
     "color_neutral": "Színsemleges",
-    "color_neutral_desc": "Minden keverés más oldallal induljon (cross-gyakorlás)",
+    "color_neutral_desc": "Minden keverés más oldallal induljon (cross-gyakorlás). A rövidítési tipp is ezeket a színeket nézi.",
     "cn_none": "Ki",
     "cn_dual": "Dual (fehér/sárga)",
     "cn_six": "Mind a hat oldal"
@@ -2323,7 +2323,7 @@
     "pb_confetti": "PB konfetti",
     "pb_confetti_desc": "Konfetti megjelenítése új egyéni csúcsnál",
     "shortcut_hint": "Rövidítési tipp",
-    "shortcut_hint_desc": "Értesítés kirakás után, ha a keverésben nagyon rövid cross vagy XCross volt",
+    "shortcut_hint_desc": "Értesítés kirakás után, ha a keverésben nagyon rövid cross vagy XCross volt. Hogy mely színeket nézi, azt a Keverés beállításaiban a Színsemleges opció dönti el.",
     "shortcut_hint_voice": "Tipp felolvasása",
     "shortcut_hint_voice_desc": "A rövidítési tippet hanggal is kimondja",
     "sounds_enabled": "Összes hang",

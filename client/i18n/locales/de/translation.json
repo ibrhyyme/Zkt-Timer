@@ -2225,7 +2225,7 @@
     "click_copy": "Kopieren",
     "click_next": "Weiter",
     "color_neutral": "Farbneutral",
-    "color_neutral_desc": "Jeden Scramble von einer anderen Seite starten (Cross-Training)",
+    "color_neutral_desc": "Jeden Scramble von einer anderen Seite starten (Cross-Training). Der Shortcut-Hinweis prüft dieselben Farben.",
     "cn_none": "Aus",
     "cn_dual": "Dual (weiß/gelb)",
     "cn_six": "Alle sechs Seiten"
@@ -2323,7 +2323,7 @@
     "pb_confetti": "Konfetti bei PB",
     "pb_confetti_desc": "Konfetti anzeigen, wenn du deine Bestzeit schlägst",
     "shortcut_hint": "Shortcut-Hinweis",
-    "shortcut_hint_desc": "Nach dem Solve anzeigen, wenn der Scramble ein sehr kurzes Cross oder XCross bot",
+    "shortcut_hint_desc": "Nach dem Solve anzeigen, wenn der Scramble ein sehr kurzes Cross oder XCross bot. Welche Farben zählen, bestimmt die Einstellung Farbneutral unter Scramble.",
     "shortcut_hint_voice": "Shortcut-Sprachausgabe",
     "shortcut_hint_voice_desc": "Liest den Shortcut-Hinweis zusätzlich laut vor",
     "sounds_enabled": "Alle Töne",

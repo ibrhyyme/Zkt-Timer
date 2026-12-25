@@ -2200,7 +2200,7 @@
     "click_copy": "คัดลอก",
     "click_next": "ถัดไป",
     "color_neutral": "Color neutral",
-    "color_neutral_desc": "เริ่มสแครมเบิลจากคนละหน้า (ฝึกทำ cross)",
+    "color_neutral_desc": "เริ่มสแครมเบิลจากคนละหน้า (ฝึกทำ cross) คำใบ้ทางลัดจะตรวจสีเดียวกันนี้ด้วย",
     "cn_none": "ปิด",
     "cn_dual": "สองหน้า (ขาว/เหลือง)",
     "cn_six": "ทั้งหกหน้า"
@@ -2298,7 +2298,7 @@
     "pb_confetti": "พลุกระดาษฉลอง PB",
     "pb_confetti_desc": "แสดงพลุกระดาษเมื่อทำลายสถิติ PB",
     "shortcut_hint": "คำใบ้ทางลัด",
-    "shortcut_hint_desc": "แจ้งเตือนหลังแก้เสร็จ หากสแครมเบิลนั้นทำ cross หรือ XCross สั้นเป็นพิเศษได้",
+    "shortcut_hint_desc": "แจ้งเตือนหลังแก้เสร็จ หากสแครมเบิลนั้นทำ cross หรือ XCross สั้นเป็นพิเศษได้ สีที่ตรวจขึ้นอยู่กับการตั้งค่า Color neutral ในหมวดสแครมเบิล",
     "shortcut_hint_voice": "เสียงบอกคำใบ้ทางลัด",
     "shortcut_hint_voice_desc": "พูดคำใบ้ทางลัดด้วยเสียง",
     "sounds_enabled": "เสียงทั้งหมด",

@@ -2200,7 +2200,7 @@
     "click_copy": "Salin",
     "click_next": "Berikutnya",
     "color_neutral": "Color neutral",
-    "color_neutral_desc": "Mulai setiap scramble dari sisi berbeda (latihan cross)",
+    "color_neutral_desc": "Mulai setiap scramble dari sisi berbeda (latihan cross). Petunjuk cara cepat juga mengecek warna yang sama.",
     "cn_none": "Mati",
     "cn_dual": "Dual (putih/kuning)",
     "cn_six": "Enam sisi"
@@ -2298,7 +2298,7 @@
     "pb_confetti": "Konfeti PB",
     "pb_confetti_desc": "Tampilkan konfeti saat kamu memecahkan rekor pribadi",
     "shortcut_hint": "Petunjuk cara cepat",
-    "shortcut_hint_desc": "Beri tahu setelah solve jika scramble punya cross atau xcross yang sangat singkat",
+    "shortcut_hint_desc": "Beri tahu setelah solve jika scramble punya cross atau xcross yang sangat singkat. Warna yang dicek mengikuti pengaturan Color neutral di bagian Scramble.",
     "shortcut_hint_voice": "Suara petunjuk cara cepat",
     "shortcut_hint_voice_desc": "Petunjuk cara cepat juga diucapkan lewat suara",
     "sounds_enabled": "Semua suara",

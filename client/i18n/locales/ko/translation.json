@@ -2200,7 +2200,7 @@
     "click_copy": "복사",
     "click_next": "다음",
     "color_neutral": "컬러 뉴트럴",
-    "color_neutral_desc": "스크램블마다 시작 면 바꾸기 (크로스 연습)",
+    "color_neutral_desc": "스크램블마다 시작 면 바꾸기 (크로스 연습). 지름길 힌트도 같은 색을 확인해요.",
     "cn_none": "끄기",
     "cn_dual": "듀얼 (흰색/노란색)",
     "cn_six": "6개 면 전체"
@@ -2298,7 +2298,7 @@
     "pb_confetti": "PB 달성 꽃가루",
     "pb_confetti_desc": "개인 최고 기록(PB)을 달성했을 때 꽃가루 효과를 보여줘요",
     "shortcut_hint": "지름길 힌트",
-    "shortcut_hint_desc": "스크램블에 아주 짧은 크로스나 XCross 기회가 있었을 때 솔빙 후 알려줘요",
+    "shortcut_hint_desc": "스크램블에 아주 짧은 크로스나 XCross 기회가 있었을 때 솔빙 후 알려줘요. 어떤 색을 볼지는 스크램블 설정의 컬러 뉴트럴에서 정해요.",
     "shortcut_hint_voice": "지름길 음성 안내",
     "shortcut_hint_voice_desc": "지름길 힌트를 음성으로도 읽어줘요",
     "sounds_enabled": "모든 효과음",

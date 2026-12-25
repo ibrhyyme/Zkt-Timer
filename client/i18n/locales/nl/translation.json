@@ -2225,7 +2225,7 @@
     "click_copy": "Kopiëren",
     "click_next": "Volgende",
     "color_neutral": "Kleurenneutraal",
-    "color_neutral_desc": "Begin elke scramble vanaf een andere kant (cross-training)",
+    "color_neutral_desc": "Begin elke scramble vanaf een andere kant (cross-training). De shortcut-hint kijkt naar dezelfde kleuren.",
     "cn_none": "Uit",
     "cn_dual": "Dual (wit/geel)",
     "cn_six": "Zes kanten"
@@ -2323,7 +2323,7 @@
     "pb_confetti": "Confetti bij PB",
     "pb_confetti_desc": "Toon confetti wanneer je je PB verbetert",
     "shortcut_hint": "Shortcut-hint",
-    "shortcut_hint_desc": "Meld na de solve of de scramble een heel korte cross of xcross had",
+    "shortcut_hint_desc": "Meld na de solve of de scramble een heel korte cross of xcross had. Welke kleuren meetellen, bepaal je met Kleurenneutraal onder Scramble.",
     "shortcut_hint_voice": "Shortcut-stem",
     "shortcut_hint_voice_desc": "Laat de shortcut-hint ook uitgesproken horen",
     "sounds_enabled": "Alle geluiden",

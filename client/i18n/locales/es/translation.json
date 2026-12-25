@@ -2225,7 +2225,7 @@
     "click_copy": "Copiar",
     "click_next": "Siguiente",
     "color_neutral": "Color neutral",
-    "color_neutral_desc": "Empezar cada mezcla desde una cara diferente (entrenamiento de cruz)",
+    "color_neutral_desc": "Empezar cada mezcla desde una cara diferente (entrenamiento de cruz). El aviso de atajo revisa esos mismos colores.",
     "cn_none": "Desactivado",
     "cn_dual": "Doble (blanco/amarillo)",
     "cn_six": "Seis caras"
@@ -2323,7 +2323,7 @@
     "pb_confetti": "Confeti de récord personal",
     "pb_confetti_desc": "Mostrar confeti cuando superes tu récord personal",
     "shortcut_hint": "Aviso de atajo",
-    "shortcut_hint_desc": "Avisar después de la resolución si la mezcla tenía una cruz o XCross muy corta",
+    "shortcut_hint_desc": "Avisar después de la resolución si la mezcla tenía una cruz o XCross muy corta. Los colores que revisa dependen del ajuste Color neutral, en Mezcla.",
     "shortcut_hint_voice": "Voz del aviso de atajo",
     "shortcut_hint_voice_desc": "El aviso de atajo también dice la frase en voz alta",
     "sounds_enabled": "Todos los sonidos",

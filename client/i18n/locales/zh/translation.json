@@ -2200,7 +2200,7 @@
     "click_copy": "复制",
     "click_next": "下一个",
     "color_neutral": "颜色中立",
-    "color_neutral_desc": "每次打乱从不同面开始（十字训练）",
+    "color_neutral_desc": "每次打乱从不同面开始（十字训练）。捷径提示也按这些颜色检查。",
     "cn_none": "关闭",
     "cn_dual": "双色（白/黄）",
     "cn_six": "六面"
@@ -2298,7 +2298,7 @@
     "pb_confetti": "个人最好成绩礼花",
     "pb_confetti_desc": "打破个人最好成绩时显示礼花",
     "shortcut_hint": "捷径提示",
-    "shortcut_hint_desc": "复原后提示打乱中是否有很短的十字或 XCross",
+    "shortcut_hint_desc": "复原后提示打乱中是否有很短的十字或 XCross。检查哪些颜色由“打乱”设置中的“颜色中立”决定。",
     "shortcut_hint_voice": "捷径语音",
     "shortcut_hint_voice_desc": "捷径提示同时读出这句话",
     "sounds_enabled": "所有声音",

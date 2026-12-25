@@ -2200,7 +2200,7 @@
     "click_copy": "Salin",
     "click_next": "Seterusnya",
     "color_neutral": "Color neutral",
-    "color_neutral_desc": "Mulakan setiap scramble dari muka berbeza (latihan cross)",
+    "color_neutral_desc": "Mulakan setiap scramble dari muka berbeza (latihan cross). Petua shortcut juga menyemak warna yang sama.",
     "cn_none": "Mati",
     "cn_dual": "Dual (putih/kuning)",
     "cn_six": "Enam muka"
@@ -2298,7 +2298,7 @@
     "pb_confetti": "Konfeti rekod peribadi",
     "pb_confetti_desc": "Tunjukkan konfeti apabila anda memecahkan PB",
     "shortcut_hint": "Petua shortcut",
-    "shortcut_hint_desc": "Beritahu saya selepas solve jika scramble ada cross atau xcross yang sangat pendek",
+    "shortcut_hint_desc": "Beritahu saya selepas solve jika scramble ada cross atau xcross yang sangat pendek. Warna yang disemak bergantung pada tetapan Color neutral di bahagian Scramble.",
     "shortcut_hint_voice": "Suara shortcut",
     "shortcut_hint_voice_desc": "Petua shortcut turut menyebut ayatnya",
     "sounds_enabled": "Semua bunyi",

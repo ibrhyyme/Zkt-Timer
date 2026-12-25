@@ -2250,7 +2250,7 @@
     "click_copy": "Copia",
     "click_next": "Successivo",
     "color_neutral": "Color neutral",
-    "color_neutral_desc": "Inizia ogni scramble da una faccia diversa (allenamento per la croce)",
+    "color_neutral_desc": "Inizia ogni scramble da una faccia diversa (allenamento per la croce). Anche il suggerimento shortcut controlla questi colori.",
     "cn_none": "No",
     "cn_dual": "Dual (bianco/giallo)",
     "cn_six": "Sei facce"
@@ -2348,7 +2348,7 @@
     "pb_confetti": "Coriandoli per PB",
     "pb_confetti_desc": "Mostra i coriandoli quando batti il tuo record personale",
     "shortcut_hint": "Suggerimento shortcut",
-    "shortcut_hint_desc": "Avvisami dopo la risoluzione se lo scramble consentiva una croce o XCross molto breve",
+    "shortcut_hint_desc": "Avvisami dopo la risoluzione se lo scramble consentiva una croce o XCross molto breve. I colori controllati dipendono dall'impostazione Color neutral, in Scramble.",
     "shortcut_hint_voice": "Voce shortcut",
     "shortcut_hint_voice_desc": "Pronuncia ad alta voce il suggerimento di shortcut",
     "sounds_enabled": "Tutti i suoni",

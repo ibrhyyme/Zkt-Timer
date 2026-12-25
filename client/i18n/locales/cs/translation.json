@@ -2275,7 +2275,7 @@
     "click_copy": "Kopírovat",
     "click_next": "Další",
     "color_neutral": "Barevně neutrální",
-    "color_neutral_desc": "Začni každý scramble z jiné strany (trénink crosse)",
+    "color_neutral_desc": "Začni každý scramble z jiné strany (trénink crosse). Nápověda pro zkratku kontroluje stejné barvy.",
     "cn_none": "Vypnuto",
     "cn_dual": "Dual (bílá/žlutá)",
     "cn_six": "Šest stran"
@@ -2373,7 +2373,7 @@
     "pb_confetti": "Konfety při PB",
     "pb_confetti_desc": "Vystřelit konfety, když překonáš svůj osobní rekord",
     "shortcut_hint": "Nápověda pro zkratku",
-    "shortcut_hint_desc": "Upozornit po složení, když měl scramble velmi krátký cross nebo XCross",
+    "shortcut_hint_desc": "Upozornit po složení, když měl scramble velmi krátký cross nebo XCross. Které barvy se kontrolují, určuje nastavení Barevně neutrální v sekci Scramble.",
     "shortcut_hint_voice": "Hlasová nápověda pro zkratku",
     "shortcut_hint_voice_desc": "Nápověda pro zkratku se i hlasově přečte",
     "sounds_enabled": "Všechny zvuky",

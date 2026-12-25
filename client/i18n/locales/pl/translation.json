@@ -2275,7 +2275,7 @@
     "click_copy": "Kopiuj",
     "click_next": "Następny",
     "color_neutral": "Color neutral",
-    "color_neutral_desc": "Zaczynaj każdy scramble od innej ścianki (trening crossa)",
+    "color_neutral_desc": "Zaczynaj każdy scramble od innej ścianki (trening crossa). Podpowiedź o ułatwieniu sprawdza te same kolory.",
     "cn_none": "Wył.",
     "cn_dual": "Dual (biały/żółty)",
     "cn_six": "Sześć ścianek"
@@ -2373,7 +2373,7 @@
     "pb_confetti": "Konfetti po PB",
     "pb_confetti_desc": "Pokazuj konfetti, gdy pobijesz swój rekord życiowy",
     "shortcut_hint": "Podpowiedź o ułatwieniu",
-    "shortcut_hint_desc": "Informuj po ułożeniu, gdy scramble miał bardzo krótki cross lub xcross",
+    "shortcut_hint_desc": "Informuj po ułożeniu, gdy scramble miał bardzo krótki cross lub xcross. Sprawdzane kolory zależą od ustawienia Color neutral w sekcji Scramble.",
     "shortcut_hint_voice": "Głos podpowiedzi",
     "shortcut_hint_voice_desc": "Odczytuj podpowiedź o ułatwieniu na głos",
     "sounds_enabled": "Wszystkie dźwięki",

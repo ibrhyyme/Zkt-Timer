@@ -2211,7 +2211,7 @@
     "click_copy": "Kopyala",
     "click_next": "Sonraki",
     "color_neutral": "Renk nötr",
-    "color_neutral_desc": "Her karıştırmayı farklı bir yüzden başlat (cross antrenmanı)",
+    "color_neutral_desc": "Her karıştırmayı farklı bir yüzden başlat (cross antrenmanı). Kısa yol bildirimi de bu renklere bakar.",
     "cn_none": "Kapalı",
     "cn_dual": "İki renk (beyaz/sarı)",
     "cn_six": "Altı renk"
@@ -2309,7 +2309,7 @@
     "pb_confetti": "Kişisel rekor konfetisi",
     "pb_confetti_desc": "Kişisel rekor kırdığında konfeti göster",
     "shortcut_hint": "Kısa yol bildirimi",
-    "shortcut_hint_desc": "Karıştırmada çok kısa bir cross ya da XCross varsa çözümden sonra haber ver",
+    "shortcut_hint_desc": "Karıştırmada çok kısa bir cross ya da XCross varsa çözümden sonra haber ver. Hangi renklere bakacağını Karıştırma ayarlarındaki Renk nötr belirler.",
     "shortcut_hint_voice": "Kısa yol sesi",
     "shortcut_hint_voice_desc": "Kısa yol bildirimindeki lafı sesli de söyler",
     "sounds_enabled": "Tüm sesler",

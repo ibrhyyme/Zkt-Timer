@@ -2200,7 +2200,7 @@
     "click_copy": "Sao chép",
     "click_next": "Tiếp theo",
     "color_neutral": "Color neutral",
-    "color_neutral_desc": "Bắt đầu mỗi scramble từ một mặt khác nhau (luyện tập cross)",
+    "color_neutral_desc": "Bắt đầu mỗi scramble từ một mặt khác nhau (luyện tập cross). Gợi ý mẹo giải ngắn cũng xét các màu này.",
     "cn_none": "Tắt",
     "cn_dual": "Dual (trắng/vàng)",
     "cn_six": "Sáu mặt"
@@ -2298,7 +2298,7 @@
     "pb_confetti": "Pháo giấy chúc mừng PB",
     "pb_confetti_desc": "Bắn pháo giấy khi bạn phá kỷ lục cá nhân (PB)",
     "shortcut_hint": "Gợi ý mẹo giải ngắn",
-    "shortcut_hint_desc": "Thông báo sau lượt giải khi scramble có cross hoặc XCross rất ngắn",
+    "shortcut_hint_desc": "Thông báo sau lượt giải khi scramble có cross hoặc XCross rất ngắn. Các màu được kiểm tra tùy theo cài đặt Color neutral trong mục Scramble.",
     "shortcut_hint_voice": "Giọng đọc gợi ý mẹo giải",
     "shortcut_hint_voice_desc": "Phát giọng đọc cho gợi ý mẹo giải ngắn",
     "sounds_enabled": "Tất cả âm thanh",

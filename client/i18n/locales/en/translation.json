@@ -2225,7 +2225,7 @@
     "click_copy": "Copy",
     "click_next": "Next",
     "color_neutral": "Color neutral",
-    "color_neutral_desc": "Start each scramble from a different face (cross training)",
+    "color_neutral_desc": "Start each scramble from a different face (cross training). The shortcut hint checks the same colors.",
     "cn_none": "Off",
     "cn_dual": "Dual (white/yellow)",
     "cn_six": "Six faces"
@@ -2323,7 +2323,7 @@
     "pb_confetti": "Personal best confetti",
     "pb_confetti_desc": "Show confetti when you beat your personal best",
     "shortcut_hint": "Shortcut hint",
-    "shortcut_hint_desc": "Tell me after the solve when the scramble had a very short cross or XCross",
+    "shortcut_hint_desc": "Tell me after the solve when the scramble had a very short cross or XCross. The Color neutral setting under Scramble decides which colors it checks.",
     "shortcut_hint_voice": "Shortcut voice",
     "shortcut_hint_voice_desc": "The shortcut hint also speaks its line",
     "sounds_enabled": "All sounds",

@@ -2250,7 +2250,7 @@
     "click_copy": "Copiază",
     "click_next": "Următorul",
     "color_neutral": "Color neutral",
-    "color_neutral_desc": "Începe fiecare scramble de pe o altă față (antrenament pentru cruce)",
+    "color_neutral_desc": "Începe fiecare scramble de pe o altă față (antrenament pentru cruce). Indiciul de scurtătură verifică aceleași culori.",
     "cn_none": "Dezactivat",
     "cn_dual": "Dual (alb/galben)",
     "cn_six": "Șase fețe"
@@ -2348,7 +2348,7 @@
     "pb_confetti": "Confeti la record personal",
     "pb_confetti_desc": "Arată confeti când îți depășești recordul personal",
     "shortcut_hint": "Indiciu scurtătură",
-    "shortcut_hint_desc": "Anunță-mă după rezolvare dacă scramble-ul a avut o cruce sau un XCross foarte scurt",
+    "shortcut_hint_desc": "Anunță-mă după rezolvare dacă scramble-ul a avut o cruce sau un XCross foarte scurt. Culorile verificate depind de setarea Color neutral din secțiunea Scramble.",
     "shortcut_hint_voice": "Voce scurtătură",
     "shortcut_hint_voice_desc": "Indiciul de scurtătură este și rostit vocal",
     "sounds_enabled": "Toate sunetele",

@@ -2250,7 +2250,7 @@
     "click_copy": "Copiar",
     "click_next": "Próximo",
     "color_neutral": "Color neutral",
-    "color_neutral_desc": "Começar cada embaralhamento de uma face diferente (treino de cross)",
+    "color_neutral_desc": "Começar cada embaralhamento de uma face diferente (treino de cross). A dica de atalho verifica essas mesmas cores.",
     "cn_none": "Desativado",
     "cn_dual": "Dual (branca/amarela)",
     "cn_six": "Seis faces"
@@ -2348,7 +2348,7 @@
     "pb_confetti": "Confetes de PB",
     "pb_confetti_desc": "Soltar confetes quando você bater seu PB",
     "shortcut_hint": "Dica de atalho",
-    "shortcut_hint_desc": "Avisa após a resolução se o embaralhamento tinha uma cross ou xcross muito curta",
+    "shortcut_hint_desc": "Avisa após a resolução se o embaralhamento tinha uma cross ou xcross muito curta. As cores verificadas dependem da opção Color neutral, em Embaralhamento.",
     "shortcut_hint_voice": "Voz da dica de atalho",
     "shortcut_hint_voice_desc": "Fala a dica de atalho em voz alta",
     "sounds_enabled": "Todos os sons",

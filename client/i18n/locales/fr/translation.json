@@ -2250,7 +2250,7 @@
     "click_copy": "Copier",
     "click_next": "Suivant",
     "color_neutral": "Couleur neutre",
-    "color_neutral_desc": "Commence chaque mélange sur une face différente (entraînement à la croix)",
+    "color_neutral_desc": "Commence chaque mélange sur une face différente (entraînement à la croix). L'indicateur de raccourci vérifie les mêmes couleurs.",
     "cn_none": "Désactivé",
     "cn_dual": "Double (blanc/jaune)",
     "cn_six": "Six faces"
@@ -2348,7 +2348,7 @@
     "pb_confetti": "Confettis pour PB",
     "pb_confetti_desc": "Affiche des confettis quand tu bats ton record personnel",
     "shortcut_hint": "Indicateur de raccourci",
-    "shortcut_hint_desc": "Signale après la résolution si le mélange avait une croix ou XCross très courte",
+    "shortcut_hint_desc": "Signale après la résolution si le mélange avait une croix ou XCross très courte. Les couleurs vérifiées dépendent du réglage Couleur neutre, dans Mélange.",
     "shortcut_hint_voice": "Voix de l'indicateur",
     "shortcut_hint_voice_desc": "L'indicateur de raccourci annonce aussi l'info à voix haute",
     "sounds_enabled": "Tous les sons",

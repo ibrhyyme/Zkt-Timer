@@ -2200,7 +2200,7 @@
     "click_copy": "コピー",
     "click_next": "次へ",
     "color_neutral": "カラーニュートラル",
-    "color_neutral_desc": "各スクランブルを異なる面から開始（クロストレーニング）",
+    "color_neutral_desc": "各スクランブルを異なる面から開始（クロストレーニング）。ショートカットのヒントも同じ色を対象にします。",
     "cn_none": "オフ",
     "cn_dual": "デュアル（白/黄）",
     "cn_six": "6面"
@@ -2298,7 +2298,7 @@
     "pb_confetti": "PB更新時の紙吹雪",
     "pb_confetti_desc": "自己ベストを更新したときに紙吹雪を表示",
     "shortcut_hint": "ショートカットのヒント",
-    "shortcut_hint_desc": "スクランブルに短いクロスやxcrossがあった場合、ソルブ後に通知",
+    "shortcut_hint_desc": "スクランブルに短いクロスやxcrossがあった場合、ソルブ後に通知。対象の色は「スクランブル」設定の「カラーニュートラル」で決まります。",
     "shortcut_hint_voice": "ショートカット音声",
     "shortcut_hint_voice_desc": "ショートカットのヒントを音声でも読み上げます",
     "sounds_enabled": "すべてのサウンド",
