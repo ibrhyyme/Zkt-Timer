@@ -9,6 +9,7 @@ import {logger} from './logger';
 /**
  * Asks a member who switched their Pro renewal off why they left: one DM from the admin
  * who sends the automatic messages, in the member's language, once per person for life.
+ * Members from Turkey are not asked: many of them know the sender in person.
  * Returns whether a message went out. Never throws.
  */
 export async function askWhyTheyLeft(userId: string): Promise<boolean> {
@@ -27,6 +28,7 @@ export async function askWhyTheyLeft(userId: string): Promise<boolean> {
 					pro_expires_at: true,
 					is_premium: true,
 					cancel_asked_at: true,
+					join_country: true,
 					settings: {select: {locale: true}},
 				},
 			}),
@@ -34,6 +36,8 @@ export async function askWhyTheyLeft(userId: string): Promise<boolean> {
 		if (!member || member.cancel_asked_at) return false;
 		// Someone who moved to lifetime cancels the old subscription, they are not leaving.
 		if (member.is_premium || (member.is_pro && !member.pro_expires_at)) return false;
+		// The country is missing or wrong for some signups (VPN), so the app language counts too.
+		if (member.join_country === 'TR' || member.settings?.locale === 'tr') return false;
 		if (await isBlockedBetween(senderId, userId)) return false;
 
 		const claim = await getPrisma().userAccount.updateMany({

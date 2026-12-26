@@ -2,6 +2,7 @@ import {getPrisma} from '../../database';
 import {getSiteConfig} from '../../models/site_config';
 import {insertMessage, isBlockedBetween, openAdminConversation} from '../../models/messaging';
 import {deliverMessage} from '../dm_delivery';
+import {createI18nInstance} from '../../i18n_server';
 import {askEveryoneWhoLeft, askWhyTheyLeft} from '../cancel_question';
 
 jest.mock('../../database');
@@ -45,7 +46,8 @@ const leaving = (over: any = {}) => ({
 	pro_expires_at: new Date('2027-01-10'),
 	is_premium: false,
 	cancel_asked_at: null,
-	settings: {locale: 'tr'},
+	join_country: 'DE',
+	settings: {locale: 'de'},
 	...over,
 });
 
@@ -62,7 +64,9 @@ describe('askWhyTheyLeft', () => {
 		table({u1: leaving()});
 		expect(await askWhyTheyLeft('u1')).toBe(true);
 		expect(openAdminConversation).toHaveBeenCalledWith('admin1', 'u1');
-		expect(insert.mock.calls[0][0].body).toContain('Selam, ben İbrahim');
+		expect(insert.mock.calls[0][0].body).toBe(
+			createI18nInstance('de').t('cancel_question.body')
+		);
 		expect(unlock).toHaveBeenCalledWith({
 			where: {conversation_id: 'conv1', user_id: 'u1', reply_locked: true},
 			data: {reply_locked: false},
@@ -86,6 +90,8 @@ describe('askWhyTheyLeft', () => {
 	it.each([
 		['moved to lifetime', {pro_expires_at: null}],
 		['is Premium', {is_pro: false, is_premium: true}],
+		['signed up in Turkey', {join_country: 'TR', settings: {locale: 'en'}}],
+		['uses the app in Turkish', {join_country: 'NONE', settings: {locale: 'tr'}}],
 	])('does not ask a member who %s', async (_, over) => {
 		table({u1: leaving(over)});
 		expect(await askWhyTheyLeft('u1')).toBe(false);
