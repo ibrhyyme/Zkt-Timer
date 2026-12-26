@@ -25,6 +25,8 @@ function table(rows: Record<string, any>) {
 	members = {admin1: {username: 'ibrhyyme', admin: true}, ...rows};
 	(getPrisma as jest.Mock).mockReturnValue({
 		userAccount: {
+			// No admin has ever switched the welcome message on: the oldest admin sends.
+			findFirst: jest.fn(async () => ({id: 'admin1'})),
 			findUnique: jest.fn(async ({where}) => (members[where.id] ? {...members[where.id]} : null)),
 			findMany: jest.fn(async () => Object.keys(rows).map((id) => ({id}))),
 			updateMany: jest.fn(async ({where, data}) => {
@@ -49,7 +51,7 @@ const leaving = (over: any = {}) => ({
 
 beforeEach(() => {
 	jest.clearAllMocks();
-	(getSiteConfig as jest.Mock).mockResolvedValue({messaging_enabled: true, welcome_sender_id: 'admin1'});
+	(getSiteConfig as jest.Mock).mockResolvedValue({messaging_enabled: true, welcome_sender_id: null});
 	(isBlockedBetween as jest.Mock).mockResolvedValue(false);
 	(openAdminConversation as jest.Mock).mockResolvedValue('conv1');
 	insert.mockImplementation(async (p) => ({id: 'm1', ...p}));
@@ -90,11 +92,9 @@ describe('askWhyTheyLeft', () => {
 		expect(members.u1.cancel_asked_at).toBeNull();
 	});
 
-	it('stays silent when messaging is off, no sender is set or either side blocked the other', async () => {
+	it('stays silent when messaging is off or either side blocked the other', async () => {
 		table({u1: leaving()});
-		(getSiteConfig as jest.Mock).mockResolvedValueOnce({messaging_enabled: false, welcome_sender_id: 'admin1'});
-		await askWhyTheyLeft('u1');
-		(getSiteConfig as jest.Mock).mockResolvedValueOnce({messaging_enabled: true, welcome_sender_id: null});
+		(getSiteConfig as jest.Mock).mockResolvedValueOnce({messaging_enabled: false, welcome_sender_id: null});
 		await askWhyTheyLeft('u1');
 		(isBlockedBetween as jest.Mock).mockResolvedValueOnce(true);
 		await askWhyTheyLeft('u1');

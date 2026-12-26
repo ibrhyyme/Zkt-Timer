@@ -16,10 +16,12 @@ import {
 	ensureKPuzzleReady,
 	getKPuzzle,
 	faceletsToPattern,
+	patternToGANFacelets,
 	fixOrientation,
 	isIdenticalIgnoringCenters,
 } from '../../../../util/trainer/pattern_utils';
 import {caseDrawing, type CaseDrawing} from '../../../../util/trainer/case_drawing';
+import {CORE_HOLDING, heldTurn, holdingFor, reholdFacelets, type Holding} from '../../../../util/trainer/holding';
 import {addTime, incrementFailCount, resetFailCount, checkAutoLearn} from '../../hooks/useAlgorithmData';
 import {useWakeLock} from '../../../../util/hooks/useWakeLock';
 import {algToId} from '../../../../util/trainer/algorithm_engine';
@@ -108,6 +110,10 @@ export default function TrainerSmartCube() {
 	// in new basis calculation to correct drift while preserving orientation
 	const netRotationQuatRef = useRef<THREE.Quaternion>(new THREE.Quaternion());
 	const pendingNetRotRef = useRef<THREE.Quaternion | null>(null);
+
+	// How the cube is held (top and front colour). Its turns, state reports and gyro come in the
+	// cube's own frame and are turned into this one; everything tracked below is in it.
+	const holdingRef = useRef<Holding>(CORE_HOLDING);
 
 	// KPattern matching: tracked cube state, expected states, matched index, pending moves.
 	const trackerRef = useRef<SmartAlgTracker<KPattern> | null>(null);
@@ -290,7 +296,7 @@ export default function TrainerSmartCube() {
 
 	// -- Core move processing (KPattern matching, see SmartAlgTracker) --
 	const processMove = useCallback((smartTurn: SmartTurn) => {
-		const move = smartTurn.turn;
+		const move = heldTurn(smartTurn.turn, holdingRef.current);
 		if (scramblingRef.current) {
 			processScrambleMove(move);
 			return;
@@ -369,7 +375,8 @@ export default function TrainerSmartCube() {
 					// If pendingNetRot exists: basis = netRot × conj(quat)
 					// Thus display = HOME × netRot × conj(quat) × quat = HOME × netRot
 					// (previous algorithm's net rotation is preserved, drift is corrected)
-					const baseConj = quat.clone().conjugate();
+					// The reading is in the cube's own frame, hence the holding on both sides.
+					const baseConj = holdingRef.current.quat.clone().multiply(quat.clone().conjugate());
 					const pending = pendingNetRotRef.current;
 					if (pending) {
 						gyroBasisRef.current = pending.clone().multiply(baseConj);
@@ -378,7 +385,7 @@ export default function TrainerSmartCube() {
 						gyroBasisRef.current = baseConj;
 					}
 				}
-				gyroRef.current.copy(quat.premultiply(gyroBasisRef.current));
+				gyroRef.current.copy(quat.premultiply(gyroBasisRef.current)).multiply(holdingRef.current.quat.clone().conjugate());
 				cubeQuaternion.current.copy(gyroRef.current).premultiply(HOME_ORIENTATION.current);
 				// The renderer eases towards it, a quarter of the way per frame (as before).
 				cubeRef.current?.setOrientation(cubeQuaternion.current);
@@ -411,7 +418,7 @@ export default function TrainerSmartCube() {
 		// - During solving: if the physical cube reached the algorithm's end state, handleSolveComplete
 		//   is triggered (safety net). Never "solved": see SmartAlgTracker.reportState.
 		const unsubFacelets = manager.subscribeFacelets((faceletStr: string) => {
-			const pattern = faceletsToPattern(faceletStr);
+			const pattern = faceletsToPattern(reholdFacelets(faceletStr, CORE_HOLDING, holdingRef.current));
 
 			if (scramblingRef.current) {
 				if (pattern) processScrambleFacelets(pattern);
@@ -541,6 +548,28 @@ export default function TrainerSmartCube() {
 			pendingNetRotRef.current = netRotationQuatRef.current.clone();
 			gyroBasisRef.current = null;
 
+			// LL cases are drawn with the front that goes with the top colour, the cube is held so too.
+			// If whiteOnBottom preset is active, top/front face is overridden
+			const effective = getEffectiveOrientation({
+				topFace: options.topFace,
+				frontFace: options.frontFace,
+				whiteOnBottom: options.whiteOnBottom,
+			});
+			const effectiveFront = isLLCategory(currentAlgorithm.category)
+				? getDefaultFrontFace(effective.topFace)
+				: effective.frontFace;
+			const holding = holdingFor(effective.topFace, effectiveFront);
+			if (holding.rotation !== holdingRef.current.rotation) {
+				// The cube did not change, only the way it is held: the tracked states are read anew.
+				for (const tracker of [trackerRef.current, scrambleTrackerRef.current]) {
+					const known = tracker?.getCurrent();
+					const reheld = known && faceletsToPattern(reholdFacelets(patternToGANFacelets(known), holdingRef.current, holding));
+					if (reheld) tracker.setCurrent(reheld);
+				}
+				holdingRef.current = holding;
+				pendingNetRotRef.current = null; // it was for the old holding
+			}
+
 			// Expected states from the current cube state (reflects the physical cube via FACELETS
 			// when BLE is connected; solved if nothing is known yet), progress cleared.
 			trackerRef.current?.load(algMoves, kpuzzle.defaultPattern());
@@ -564,14 +593,6 @@ export default function TrainerSmartCube() {
 			// The case on the 3D cube: the algorithm as drilled (with its AUF) undone after the
 			// orientation rotation, and the category's stickering (case_drawing.ts, as the
 			// trainer's other cube views).
-			const isLL = isLLCategory(currentAlgorithm.category);
-			// If whiteOnBottom preset is active, top/front face is overridden
-			const effective = getEffectiveOrientation({
-				topFace: options.topFace,
-				frontFace: options.frontFace,
-				whiteOnBottom: options.whiteOnBottom,
-			});
-			const effectiveFront = isLL ? getDefaultFrontFace(effective.topFace) : effective.frontFace;
 			const drawing = await caseDrawing({
 				category: currentAlgorithm.category,
 				algorithm: algMoves.join(' '),

@@ -24,6 +24,9 @@ import {deleteLegacyDatabase, readLegacyDatabase, StorageRefusedError} from './l
  *   stat cache collections on every launch) gets a full save when it holds fewer ids than the
  *   store: an incremental save would leave the old collection's higher chunks in place, and the
  *   next launch would load them back.
+ * - A connection the system closed (iOS does it to an app that slept in the background) is
+ *   replaced and the save repeated. The stock adapter keeps the dead connection, so no save
+ *   worked again until the app was restarted.
  */
 
 const STORE = 'LokiIncrementalData';
@@ -115,6 +118,24 @@ export default class ZktLokiAdapter extends IncrementalIndexedDBAdapter {
 					// tab): let it, and open again on the next operation.
 					db.close();
 					if ((this as any).idb === db) (this as any).idb = null;
+				};
+				db.onclose = () => {
+					if ((this as any).idb === db) (this as any).idb = null;
+				};
+				// When the connection is lost, the stock save aborts a transaction that is already
+				// over. That throws out of its event handler; report the failure to it instead.
+				const transaction = db.transaction.bind(db);
+				db.transaction = (...args: Parameters<IDBDatabase['transaction']>) => {
+					const tx = transaction(...args);
+					const abort = tx.abort.bind(tx);
+					tx.abort = () => {
+						try {
+							abort();
+						} catch {
+							tx.onabort?.(new Event('abort'));
+						}
+					};
+					return tx;
 				};
 				(this as any).idb = db;
 				settle(null);
@@ -208,14 +229,34 @@ export default class ZktLokiAdapter extends IncrementalIndexedDBAdapter {
 					if (this.fullSaveNeeded || shrunk) {
 						(this as any)._prevLokiVersionId = FORCE_FULL_SAVE;
 					}
-					super.saveDatabase(dbname, () => copy, (error: any) => {
-						if (!error) {
-							this.fullSaveNeeded = false;
-							// Names that left the database keep their entry: their chunks stay in the store.
-							Object.assign(this.storedMaxIds, maxIds);
+					let copyUsed = false; // writing empties the copy, so it can be written only once
+					const write = (canRetry: boolean) => {
+						let answered = false; // the stock save reports a failure up to three times
+						const written = (error?: any) => {
+							if (answered) return;
+							answered = true;
+							if (!error) {
+								this.fullSaveNeeded = false;
+								// Names that left the database keep their entry: their chunks stay in the store.
+								Object.assign(this.storedMaxIds, maxIds);
+								finish();
+								return;
+							}
+							this.closeDatabase(); // it may be dead; the next operation opens a new one
+							if (canRetry && !copyUsed) this._initializeIDB(dbname, finish, () => write(false));
+							else finish(error);
+						};
+						try {
+							super.saveDatabase(dbname, () => {
+								copyUsed = true;
+								return copy;
+							}, written);
+						} catch (e) {
+							(this as any).operationInProgress = false;
+							written(e);
 						}
-						finish(error);
-					});
+					};
+					write(true);
 				} catch (e) {
 					(this as any).operationInProgress = false;
 					finish(asRefusal(e));

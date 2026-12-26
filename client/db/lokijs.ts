@@ -9,10 +9,6 @@ export interface LokiFetchOptions {
 	offset?: number;
 }
 
-export interface ExtendedLokiConfigOptions extends Partial<LokiConfigOptions> {
-	disableAdapter?: boolean;
-}
-
 // Signed-in data and anonymous data live in separate IndexedDB files. They must:
 // `shouldFetchDataFromDb` returns false for every Basic user without comparing any
 // hash, so a shared database would hand one visitor's anonymous solves to the next
@@ -21,7 +17,7 @@ export const MAIN_DB_NAME = 'zkttimer.db';
 export const ANON_DB_NAME = 'zkttimer-anon.db';
 
 let db: Loki;
-export function initLokiDb(op?: ExtendedLokiConfigOptions, dbName: string = MAIN_DB_NAME) {
+export function initLokiDb(op?: Partial<LokiConfigOptions>, dbName: string = MAIN_DB_NAME) {
 	// Eski instance'in autosave timer'ini durdur ve IndexedDB baglantisini kapat
 	if (db) {
 		db.autosaveDisable();
@@ -31,13 +27,10 @@ export function initLokiDb(op?: ExtendedLokiConfigOptions, dbName: string = MAIN
 	}
 
 	let options = undefined;
-	let adapter = null;
 	let legacyLoaded = false;
-	if (op?.disableAdapter) {
-		adapter = null;
-	} else if (typeof indexedDB !== 'undefined') {
-		adapter = new ZktLokiAdapter({onLegacyLoaded: () => (legacyLoaded = true)});
-	}
+	// Also where the browser has no IndexedDB (iOS Lockdown Mode): Loki throws on a null adapter,
+	// ours answers every call with a refusal and the session runs from memory.
+	const adapter = new ZktLokiAdapter({onLegacyLoaded: () => (legacyLoaded = true)});
 
 	if (typeof localStorage !== 'undefined') {
 		options = {
@@ -46,7 +39,7 @@ export function initLokiDb(op?: ExtendedLokiConfigOptions, dbName: string = MAIN
 			...op,
 		};
 
-		// Remove undefined values only (null must be preserved for adapter: null)
+		// Remove undefined values only
 		options = _.omitBy(options, _.isUndefined);
 	}
 

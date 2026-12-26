@@ -42,7 +42,8 @@ export async function postSupportAutoReply(ticketId: string, author: {id: string
 	}
 }
 
-async function pickSender(): Promise<string | null> {
+/** The admin automatic messages go out from: the welcome sender, else the oldest admin. */
+export async function pickSender(): Promise<string | null> {
 	const prisma = getPrisma();
 	const config = await getSiteConfig();
 	if (config.welcome_sender_id) {

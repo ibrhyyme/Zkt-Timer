@@ -77,13 +77,15 @@ i18nReady.then(mount);
 
 // The HTML can be someone else's: offline, the service worker answers any address with the
 // cached /timer, and a browser that lost the language cookie (Safari drops it after 7 days)
-// gets the page in another language than the one it has saved. Hydrating those throws #418 and
-// React draws the page again anyway, so draw it fresh from the start.
+// gets the page in another language than the one it has saved. Or it is from before a deploy (a
+// restored tab, the CDN's copy) while the bundle, whose file name never changes, is the new one.
+// Hydrating those throws #418 and React draws the page again anyway, so draw it fresh from the start.
 function htmlFitsThisPage(container: HTMLElement): boolean {
 	return (
 		container.hasChildNodes() &&
 		container.dataset.lang === i18n.resolvedLanguage &&
-		container.dataset.path === encodeURIComponent(window.location.pathname)
+		container.dataset.path === encodeURIComponent(window.location.pathname) &&
+		container.dataset.release === process.env.RELEASE_NAME
 	);
 }
 

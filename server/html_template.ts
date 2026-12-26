@@ -33,8 +33,9 @@ export default (payload: HtmlPagePayload) => {
 		? `<script>(${startBootCube.toString()})(document.querySelector('.zt-boot-cube'))</script>`
 		: '';
 
-	// data-lang and data-path say what this HTML was rendered for; the client hydrates it only
-	// when both fit (components/App.tsx). Encoded, so a path cannot break out of the attribute.
+	// data-lang, data-path and data-release say what this HTML was rendered for; the client hydrates
+	// it only when all fit (components/App.tsx). Encoded, so a path cannot break out of the
+	// attribute. The release default is esbuild.js's, so a dev page fits its bundle.
 	//
 	// translate="no" + the google meta: browser translation is off on the whole site. It replaces the
 	// text nodes React holds, which crashes the page or leaves old times on it; we ship 23 languages.
@@ -82,7 +83,7 @@ export default (payload: HtmlPagePayload) => {
 			</head>
 
 			<body>
-				<div id="app" data-lang="${lang}" data-path="${encodeURIComponent(path)}">${html}</div>
+				<div id="app" data-lang="${lang}" data-path="${encodeURIComponent(path)}" data-release="${process.env.RELEASE_NAME || '1.0'}">${html}</div>
 				${bootCube}
 			</body>
 			<script type="text/javascript">

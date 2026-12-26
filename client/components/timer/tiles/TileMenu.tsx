@@ -105,9 +105,10 @@ export default function TileMenu({ options, align = 'left', title, className, ch
 		// Anything that MOVES the trigger invalidates the position the list was placed at,
 		// and a menu floating next to nothing is worse than no menu. Scrolling the list
 		// itself is not that: it fires a scroll event like any other, and closing on it
-		// meant a list too long to fit could never be scrolled to its last entry.
-		function onReflow(event?: Event) {
-			if (event && listRef.current?.contains(event.target as Node)) return;
+		// meant a list too long to fit could never be scrolled to its last entry. A resize comes
+		// from the window, which is not a node and must not be handed to contains().
+		function onReflow(event: Event) {
+			if (event.target instanceof Node && listRef.current?.contains(event.target)) return;
 			setOpen(false);
 		}
 

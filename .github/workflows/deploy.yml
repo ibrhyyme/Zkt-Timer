@@ -195,6 +195,7 @@ jobs:
           # 5. Build et ve başlat. The running image is tagged :previous first so a
           # new server that never comes up can be swapped back without a rebuild.
           docker tag zkt-timer-app-server:latest zkt-timer-app-server:previous 2>/dev/null || true
+          PREVIOUS_RELEASE=$(docker exec zkt-timer-app-server-1 printenv RELEASE_NAME 2>/dev/null || true)
           docker compose build app-server
           docker compose up -d --no-deps app-server
 
@@ -225,6 +226,8 @@ jobs:
             docker logs --tail 80 zkt-timer-app-server-1 2>&1 || true
             if docker image inspect zkt-timer-app-server:previous >/dev/null 2>&1; then
               docker tag zkt-timer-app-server:previous zkt-timer-app-server:latest
+              # Its own release: the client only hydrates pages that carry its bundle's.
+              export RELEASE_NAME="$PREVIOUS_RELEASE"
               docker compose up -d --no-deps app-server
               if healthy; then echo "ONCEKI SURUME GERI DONULDU, site calisiyor."; else echo "GERI DONUS DA AYAGA KALKMADI, elle bak."; fi
             fi

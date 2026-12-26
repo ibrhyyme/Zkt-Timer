@@ -6,6 +6,7 @@
 import Loki from 'lokijs';
 import {IDBFactory, IDBKeyRange} from 'fake-indexeddb';
 import ZktLokiAdapter from '../incremental_adapter';
+import {getLokiDb, initLokiDb} from '../lokijs';
 import SafeLokiAdapter, {readLegacyDatabase, StorageRefusedError} from '../loki_adapter';
 
 const DB = 'zkttimer.db';
@@ -255,5 +256,94 @@ describe('a store that cannot be used', () => {
 		expect(await load(db)).toBeInstanceOf(StorageRefusedError);
 		expect(legacy).not.toHaveBeenCalled();
 		legacy.mockRestore();
+	});
+
+	it('no IndexedDB at all (iOS Lockdown Mode): the database is still made and answers with a refusal', async () => {
+		delete (global as any).indexedDB;
+		(global as any).localStorage = {};
+		try {
+			initLokiDb({autoload: false});
+			const db = getLokiDb();
+			expect(await load(db)).toBeInstanceOf(StorageRefusedError);
+			db.addCollection('solves').insert({id: 'a'});
+			expect(await save(db)).toBeInstanceOf(StorageRefusedError);
+		} finally {
+			delete (global as any).localStorage;
+		}
+	});
+});
+
+/**
+ * iOS cuts the connection of an app that slept in the background for hours. The stock adapter kept
+ * the dead connection, so every later save of that session failed (crash group "Failed to execute
+ * 'abort' on 'IDBTransaction'", 2026-12-26).
+ */
+describe('a connection the system closed', () => {
+	async function reread() {
+		const {db} = await launch();
+		return ids(db);
+	}
+
+	it('saves through a new connection when the old one is closed', async () => {
+		const {db, adapter} = await launch();
+		db.addCollection('solves', {unique: ['id']}).insert(solves(150));
+		expect(await save(db)).toBeFalsy();
+
+		(adapter as any).idb.close();
+		db.getCollection('solves').insert(solves(1, 9000));
+		expect(await save(db)).toBeFalsy();
+		expect(await reread()).toContain('s9000');
+	});
+
+	it('saves through a new connection when a read inside the save fails', async () => {
+		const {db, adapter} = await launch();
+		db.addCollection('solves', {unique: ['id']}).insert(solves(150));
+		expect(await save(db)).toBeFalsy();
+
+		// WebKit: the transaction is already finished when its request reports the loss.
+		(adapter as any).idb.transaction = () => {
+			const tx: any = {
+				abort() {
+					throw new Error("Failed to execute 'abort' on 'IDBTransaction': The transaction is inactive or finished.");
+				},
+				objectStore: () => ({
+					get: () => {
+						const request: any = {};
+						setTimeout(() => {
+							const event = {target: request};
+							try {
+								request.onerror(event);
+							} catch {} // the uncaught error of the report
+							tx.onerror(event);
+							tx.onabort(event);
+						}, 0);
+						return request;
+					},
+				}),
+			};
+			return tx;
+		};
+		db.getCollection('solves').insert(solves(1, 9000));
+		expect(await save(db)).toBeFalsy();
+		expect(await reread()).toEqual([...solves(150), ...solves(1, 9000)].map((s) => s.id).sort());
+	});
+
+	it('forgets the connection when the browser reports it closed', async () => {
+		const {adapter} = await launch();
+		(adapter as any).idb.onclose();
+		expect((adapter as any).idb).toBeNull();
+	});
+
+	it('a finished transaction can be aborted again without throwing', async () => {
+		const {adapter} = await launch();
+		const tx = (adapter as any).idb.transaction(['LokiIncrementalData'], 'readwrite');
+		const reported = jest.fn();
+		await new Promise<void>((resolve) => {
+			tx.oncomplete = () => resolve();
+			tx.objectStore('LokiIncrementalData').get('loki');
+		});
+		tx.onabort = reported;
+		expect(() => tx.abort()).not.toThrow();
+		expect(reported).toHaveBeenCalledTimes(1);
 	});
 });

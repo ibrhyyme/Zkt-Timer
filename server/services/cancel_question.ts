@@ -2,22 +2,24 @@ import {getPrisma} from '../database';
 import {getSiteConfig} from '../models/site_config';
 import {insertMessage, isBlockedBetween, openAdminConversation} from '../models/messaging';
 import {deliverMessage} from './dm_delivery';
+import {pickSender} from './support_auto_reply';
 import {createI18nInstance} from '../i18n_server';
 import {logger} from './logger';
 
 /**
  * Asks a member who switched their Pro renewal off why they left: one DM from the admin
- * who sends the welcome message, in the member's language, once per person for life.
+ * who sends the automatic messages, in the member's language, once per person for life.
  * Returns whether a message went out. Never throws.
  */
 export async function askWhyTheyLeft(userId: string): Promise<boolean> {
 	let claimed = false;
 	try {
-		const {messaging_enabled, welcome_sender_id: senderId} = await getSiteConfig();
+		const {messaging_enabled} = await getSiteConfig();
+		const senderId = await pickSender();
 		if (!messaging_enabled || !senderId || senderId === userId) return false;
 
 		const [sender, member] = await Promise.all([
-			getPrisma().userAccount.findUnique({where: {id: senderId}, select: {username: true, admin: true}}),
+			getPrisma().userAccount.findUnique({where: {id: senderId}, select: {username: true}}),
 			getPrisma().userAccount.findUnique({
 				where: {id: userId},
 				select: {
@@ -29,7 +31,7 @@ export async function askWhyTheyLeft(userId: string): Promise<boolean> {
 				},
 			}),
 		]);
-		if (!sender?.admin || !member || member.cancel_asked_at) return false;
+		if (!member || member.cancel_asked_at) return false;
 		// Someone who moved to lifetime cancels the old subscription, they are not leaving.
 		if (member.is_premium || (member.is_pro && !member.pro_expires_at)) return false;
 		if (await isBlockedBetween(senderId, userId)) return false;
