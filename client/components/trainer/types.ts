@@ -46,10 +46,12 @@ export interface SmartTurn {
 	completedAt: number;
 	cubeTimestamp: number | null;
 	localTimestamp: number | null;
+	/** Already part of the state the cube last reported (smart_scramble.ts). */
+	stale?: boolean;
 }
 
-/** `scrambling`: the cube is being taken to the case; `ready`: it shows the case, waiting for the first move. */
-export type SmartPhase = 'idle' | 'scrambling' | 'ready' | 'solving' | 'completed';
+/** `ready`: the case is on the screen, waiting for the first move. */
+export type SmartPhase = 'idle' | 'ready' | 'solving' | 'completed';
 
 export type CubeFace = 'U' | 'D' | 'F' | 'B' | 'R' | 'L';
 

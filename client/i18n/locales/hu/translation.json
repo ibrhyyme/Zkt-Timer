@@ -720,7 +720,6 @@
     "ble_make_first_move": "Tedd meg az első lépést",
     "scramble_label": "Keverés",
     "notation_label": "Eredeti jelölés:",
-    "ble_scramble_first": "Először keverd össze a kockát",
     "export": "Algoritmusok exportálása",
     "export_pdf": "Exportálás PDF-ként",
     "pdf_alts_one": "Fő algoritmus + 1 alternatíva",

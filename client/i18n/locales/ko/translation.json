@@ -700,7 +700,6 @@
     "ble_make_first_move": "첫 회전을 시작해보세요",
     "scramble_label": "스크램블",
     "notation_label": "원래 기호:",
-    "ble_scramble_first": "먼저 큐브를 스크램블해주세요",
     "export": "공식 내보내기",
     "export_pdf": "PDF로 내보내기",
     "pdf_alts_one": "기본 공식 + 다른 공식 1개",

@@ -700,7 +700,6 @@
     "ble_make_first_move": "เริ่มหมุนก้าวแรกได้เลย",
     "scramble_label": "สแครมเบิล",
     "notation_label": "สัญลักษณ์ดั้งเดิม:",
-    "ble_scramble_first": "สแครมเบิลลูกรูบิคก่อน",
     "export": "ส่งออกสูตร",
     "export_pdf": "ส่งออกเป็น PDF",
     "pdf_alts_one": "สูตรหลัก + สูตรทางเลือก 1 สูตร",

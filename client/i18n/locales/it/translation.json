@@ -740,7 +740,6 @@
     "ble_make_first_move": "Fai la prima mossa",
     "scramble_label": "Scramble",
     "notation_label": "Notazione originale:",
-    "ble_scramble_first": "Prima fai lo scramble del cubo",
     "export": "Esporta algoritmi",
     "export_pdf": "Esporta in PDF",
     "pdf_alts_one": "Algoritmo principale + 1 alternativa",

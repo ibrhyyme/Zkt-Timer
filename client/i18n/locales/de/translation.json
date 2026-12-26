@@ -720,7 +720,6 @@
     "ble_make_first_move": "Mach deinen ersten Zug",
     "scramble_label": "Scramble",
     "notation_label": "Ursprüngliche Notation:",
-    "ble_scramble_first": "Scramble zuerst den Cube",
     "export": "Algorithmen exportieren",
     "export_pdf": "Als PDF exportieren",
     "pdf_alts_one": "Hauptalgorithmus + 1 Alternative",

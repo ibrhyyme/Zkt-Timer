@@ -700,7 +700,6 @@
     "ble_make_first_move": "进行你的第一步",
     "scramble_label": "打乱",
     "notation_label": "原始写法：",
-    "ble_scramble_first": "先打乱魔方",
     "export": "导出公式",
     "export_pdf": "导出为 PDF",
     "pdf_alts_one": "主公式 + 1 个替代公式",

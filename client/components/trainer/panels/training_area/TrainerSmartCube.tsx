@@ -39,24 +39,8 @@ import {CubeRenderer} from '../../../timer/smart_cube/cube_view/render/cube_rend
 import {useCubePalette} from '../../../../util/cube_colors/useCubePalette';
 import {getSmartCubeManager} from '../../../../util/smart_cube/connection_manager';
 import {SmartAlgTracker, CubeStateOps} from '../../../../util/trainer/smart_alg_tracker';
-import {caseTarget, scrambleBetween} from '../../../../util/trainer/case_scramble';
-import {useTranslation} from 'react-i18next';
 
 const b = block('trainer');
-
-/**
- * Wrong turns off the scramble that still get an undo hint. One more and the cube gets a new
- * scramble from where it is: past this the hint is longer than the way to the case.
- */
-const MAX_SCRAMBLE_DETOUR = 2;
-
-/** The scramble being turned: its moves, how many are done, the turns off it. */
-interface ScrambleView {
-	moves: string[];
-	done: number;
-	bad: string[];
-	partial: boolean;
-}
 
 // The move matching rules live in util/trainer/smart_alg_tracker.ts (tested in node). Here they
 // run on cubing.js KPatterns: centers are ignored and orientation fixed, which is what makes
@@ -68,7 +52,6 @@ const KPATTERN_OPS: CubeStateOps<KPattern> = {
 };
 
 export default function TrainerSmartCube() {
-	const {t} = useTranslation();
 	const {state, dispatch} = useTrainerContext();
 	const {currentAlgorithm, options} = state;
 
@@ -129,20 +112,12 @@ export default function TrainerSmartCube() {
 	// patternStates mid-sequence and desync the match permanently.
 	const awaitingBaselineRef = useRef<boolean>(true);
 
-	// Scramble phase. Each case starts with a scramble: a solver's face turns from wherever the
-	// cube is to the case (case_scramble.ts), followed by a second tracker. The attempt waits for
-	// its first move only once the cube shows the case. Before, the algorithm was followed from
-	// whatever state the cube was in, so it was drilled on a solved cube and the case was never
-	// set up or recognised.
-	const scrambleTrackerRef = useRef<SmartAlgTracker<KPattern> | null>(null);
-	if (scrambleTrackerRef.current === null) scrambleTrackerRef.current = new SmartAlgTracker<KPattern>(KPATTERN_OPS);
-	/** The case, orientation fixed: the state the scramble must reach. */
-	const caseTargetRef = useRef<KPattern | null>(null);
-	/** Synchronous twin of phase 'scrambling': a move can arrive before the phase re-renders. */
-	const scramblingRef = useRef(false);
-	/** A turn was made since the scramble was planned (the plan's start is then history). */
-	const scrambleMovedRef = useRef(false);
-	const [scrambleView, setScrambleView] = useState<ScrambleView | null>(null);
+	// The tracked state is the cube's own report, no turn was applied to it since.
+	const reportedBaselineRef = useRef<boolean>(false);
+
+	// Turns made after an algorithm was completed and before the next one was loaded, and the
+	// state they started from (see SmartAlgTracker.takeEarlyTurns).
+	const earlyTurnsRef = useRef<{from: KPattern; turns: SmartTurn[]} | null>(null);
 
 	// Timer refs
 	const solutionMovesRef = useRef<SmartTurn[]>([]);
@@ -205,115 +180,28 @@ export default function TrainerSmartCube() {
 		}, 150);
 	}, [dispatch]);
 
-	// -- Scramble phase --
-	// The cube shows the case: the algorithm's expectations are anchored there and the attempt
-	// waits for its first move.
-	const enterReady = useCallback(() => {
-		const tracker = trackerRef.current;
-		const physical = scrambleTrackerRef.current?.getCurrent();
-		scramblingRef.current = false;
-		setScrambleView(null);
-		if (physical) tracker?.setCurrent(physical);
-		tracker?.rebuild();
-		tracker?.resetProgress();
-		// The cube's state report may still anchor the attempt until its first move (see the
-		// FACELETS callback).
-		awaitingBaselineRef.current = true;
-		dispatch({type: 'SMART_SET_PHASE', payload: 'ready'});
-	}, [dispatch]);
-
-	// Plans a scramble from where the cube is now to the case.
-	const beginScramble = useCallback(() => {
-		const scrambleTracker = scrambleTrackerRef.current;
-		const target = caseTargetRef.current;
-		const from = trackerRef.current?.getCurrent() ?? getKPuzzle()?.defaultPattern() ?? null;
-		if (!scrambleTracker || !target || !from) {
-			enterReady();
-			return;
-		}
-		let scramble: string | null;
-		try {
-			scramble = scrambleBetween(from, target);
-		} catch {
-			scramble = null;
-		}
-		scrambleTracker.setCurrent(from);
-		// '' : the cube already shows the case. null: the solver refused the state, so the
-		// algorithm is drilled from where the cube is, as it was before the scramble phase.
-		if (!scramble) {
-			enterReady();
-			return;
-		}
-		const moves = scramble.split(' ');
-		scrambleTracker.load(moves, from);
-		scramblingRef.current = true;
-		scrambleMovedRef.current = false;
-		setScrambleView({moves, done: 0, bad: [], partial: false});
-		dispatch({type: 'SMART_SET_PHASE', payload: 'scrambling'});
-	}, [dispatch, enterReady]);
-
-	const processScrambleMove = useCallback((move: string) => {
-		const scrambleTracker = scrambleTrackerRef.current;
-		if (!scrambleTracker) return;
-		scrambleMovedRef.current = true;
-		const result = scrambleTracker.push(move);
-		// The algorithm's tracker follows the cube too, so it is in place when the case is reached.
-		const physical = scrambleTracker.getCurrent();
-		if (physical) trackerRef.current?.setCurrent(physical);
-		if (!result) return;
-		if (result.completed) {
-			enterReady();
-			return;
-		}
-		if (result.verdict === 'wrong' && result.bad.length > MAX_SCRAMBLE_DETOUR) {
-			beginScramble();
-			return;
-		}
-		setScrambleView((view) => view && {...view, done: result.matchedCount, bad: result.bad, partial: result.partial});
-	}, [enterReady, beginScramble]);
-
-	// The cube's own state report while scrambling.
-	const processScrambleFacelets = useCallback((pattern: KPattern) => {
-		const scrambleTracker = scrambleTrackerRef.current;
-		const target = caseTargetRef.current;
-		if (!scrambleTracker) return;
-		const fixed = fixOrientation(pattern);
-		// The cube says it shows the case: a lost move packet cannot keep the attempt waiting.
-		if (target && isIdenticalIgnoringCenters(fixed, target)) {
-			scrambleTracker.setCurrent(pattern);
-			enterReady();
-			return;
-		}
-		// Before the first turn the report is where the scramble starts. A cube that is not
-		// where the plan assumed (connected unsolved, turned while the case loaded) gets a new
-		// plan. Once turning, the move stream leads and the report is not used.
-		if (scrambleMovedRef.current) return;
-		const planned = scrambleTracker.getCurrent();
-		if (planned && isIdenticalIgnoringCenters(fixOrientation(planned), fixed)) return;
-		trackerRef.current?.setCurrent(pattern);
-		beginScramble();
-	}, [enterReady, beginScramble]);
-
 	// -- Core move processing (KPattern matching, see SmartAlgTracker) --
 	const processMove = useCallback((smartTurn: SmartTurn) => {
 		const move = heldTurn(smartTurn.turn, holdingRef.current);
-		if (scramblingRef.current) {
-			processScrambleMove(move);
-			return;
-		}
 		const tracker = trackerRef.current;
 		if (!tracker || !tracker.isReady()) return;
 		// User is physically turning → the tracked state is move-driven from here on.
 		// FACELETS must not overwrite it mid-sequence (see alertCubeState).
 		awaitingBaselineRef.current = false;
+		reportedBaselineRef.current = false;
 
 		// Update 3D visualization
 		cubeRef.current?.addMove(move);
 
-		// Null after the algorithm was completed: the move is applied so the next algorithm
-		// starts from the right state, but not judged against the old one.
+		// Null after the algorithm was completed: the move is applied, but not judged against the
+		// old algorithm. It is kept for the next one.
+		const from = tracker.getCurrent() as KPattern;
 		const result = tracker.push(move, isMoveMaskedRef.current);
-		if (!result) return;
+		if (!result) {
+			if (!earlyTurnsRef.current) earlyTurnsRef.current = {from, turns: []};
+			earlyTurnsRef.current.turns.push(smartTurn);
+			return;
+		}
 
 		// The attempt starts on the first physical move, right or wrong. A wrong first move
 		// used to be taken for a setup move and ignored, which left the expectations anchored
@@ -344,7 +232,7 @@ export default function TrainerSmartCube() {
 		if (result.completed) {
 			handleSolveComplete();
 		}
-	}, [dispatch, startTimer, handleSolveComplete, processScrambleMove]);
+	}, [dispatch, startTimer, handleSolveComplete]);
 
 	// -- patternStates rebuilder (also called on FACELETS update) --
 	// Re-anchors the tracker's expected states on its current cube state.
@@ -406,24 +294,23 @@ export default function TrainerSmartCube() {
 
 		// Move stream, processed directly with no Redux round trip.
 		const unsubMoves = manager.subscribeMoves(({moves}) => {
+			const counted = (moves as SmartTurn[]).filter((move) => move.stale);
+			if (reportedBaselineRef.current && counted.length > 0) {
+				trackerRef.current?.takeBack(counted.map((move) => heldTurn(move.turn, holdingRef.current)));
+			}
 			moves.forEach((move) => processMove(move as SmartTurn));
 		});
 
 		// FACELETS callback: engine state synchronization
 		// - During solving: does NOT overwrite (breaks per-move kpattern matching)
 		// - Outside solving (ready/idle/completed): overwrites — reflects physical cube state
-		// - When phase='ready': also rebuilds patternStates — to keep initialState current while
+		// - Before the first move: also rebuilds patternStates — to keep initialState current while
 		//   user is setting up. This way, mask mode + own method solving in mid-solve categories
 		//   like F2L is also caught.
 		// - During solving: if the physical cube reached the algorithm's end state, handleSolveComplete
 		//   is triggered (safety net). Never "solved": see SmartAlgTracker.reportState.
 		const unsubFacelets = manager.subscribeFacelets((faceletStr: string) => {
 			const pattern = faceletsToPattern(reholdFacelets(faceletStr, CORE_HOLDING, holdingRef.current));
-
-			if (scramblingRef.current) {
-				if (pattern) processScrambleFacelets(pattern);
-				return;
-			}
 
 			if (smartPhaseRef.current === 'solving') {
 				// No overwrite during solving — only the end state safety net
@@ -445,10 +332,12 @@ export default function TrainerSmartCube() {
 
 			// Idle / setup positioning: reflect physical cube state.
 			trackerRef.current?.setCurrent(pattern);
+			reportedBaselineRef.current = true;
 
-			// While awaiting the first move in 'ready', rebuild patternStates so the initialState
-			// tracks the physical cube (supports manually setting the cube up before starting).
-			if (smartPhaseRef.current === 'ready' && trackerRef.current?.hasAlgorithm()) {
+			// Rebuild patternStates so the initialState tracks the physical cube (supports manually
+			// setting the cube up before starting). Not asked of the phase: a report can land
+			// between the load of a case and the render that says 'ready'.
+			if (trackerRef.current?.hasAlgorithm()) {
 				rebuildPatternStates();
 			}
 		});
@@ -465,7 +354,7 @@ export default function TrainerSmartCube() {
 			unsubGyroRef.current?.();
 			unsubGyroRef.current = null;
 		};
-	}, [processMove, processScrambleFacelets, subscribeToGyro, rebuildPatternStates]);
+	}, [processMove, subscribeToGyro, rebuildPatternStates]);
 
 	// -- 3D cube --
 	// Built once, on the client. It draws only when something changes (a turn, the gyro, the
@@ -523,7 +412,8 @@ export default function TrainerSmartCube() {
 
 	// -- Build patternStates when algorithm changes --
 	useEffect(() => {
-		if (!currentAlgorithm) return;
+		if (!currentAlgorithm) return undefined;
+		let stale = false;
 
 		const setupPatterns = async () => {
 			await ensureCubingReady();
@@ -541,13 +431,6 @@ export default function TrainerSmartCube() {
 				options.randomizeAUF
 			);
 
-			// Net rotation-aware gyro reset:
-			// Save previous algorithm's net rotation, then null basis.
-			// On first gyro event in callback, calculate new basis = netRot × conj(hardwareQuat).
-			// This corrects drift while preserving algorithm's net rotation.
-			pendingNetRotRef.current = netRotationQuatRef.current.clone();
-			gyroBasisRef.current = null;
-
 			// LL cases are drawn with the front that goes with the top colour, the cube is held so too.
 			// If whiteOnBottom preset is active, top/front face is overridden
 			const effective = getEffectiveOrientation({
@@ -558,14 +441,38 @@ export default function TrainerSmartCube() {
 			const effectiveFront = isLLCategory(currentAlgorithm.category)
 				? getDefaultFrontFace(effective.topFace)
 				: effective.frontFace;
+
+			// The case on the 3D cube: the algorithm as drilled (with its AUF) undone after the
+			// orientation rotation, and the category's stickering (case_drawing.ts, as the
+			// trainer's other cube views).
+			const drawing = await caseDrawing({
+				category: currentAlgorithm.category,
+				algorithm: algMoves.join(' '),
+				topFace: effective.topFace,
+				frontFace: effectiveFront,
+			});
+
+			// Another case was picked meanwhile: its setup must not be overwritten by this one.
+			if (stale) return;
+			// No await from here on: a turn made meanwhile must not fall between the old case and this one.
+
+			// Net rotation-aware gyro reset:
+			// Save previous algorithm's net rotation, then null basis.
+			// On first gyro event in callback, calculate new basis = netRot × conj(hardwareQuat).
+			// This corrects drift while preserving algorithm's net rotation.
+			pendingNetRotRef.current = netRotationQuatRef.current.clone();
+			gyroBasisRef.current = null;
+
+			const early = earlyTurnsRef.current;
+			earlyTurnsRef.current = null;
+			if (early) trackerRef.current?.setCurrent(early.from);
+
 			const holding = holdingFor(effective.topFace, effectiveFront);
 			if (holding.rotation !== holdingRef.current.rotation) {
-				// The cube did not change, only the way it is held: the tracked states are read anew.
-				for (const tracker of [trackerRef.current, scrambleTrackerRef.current]) {
-					const known = tracker?.getCurrent();
-					const reheld = known && faceletsToPattern(reholdFacelets(patternToGANFacelets(known), holdingRef.current, holding));
-					if (reheld) tracker.setCurrent(reheld);
-				}
+				// The cube did not change, only the way it is held: the tracked state is read anew.
+				const known = trackerRef.current?.getCurrent();
+				const reheld = known && faceletsToPattern(reholdFacelets(patternToGANFacelets(known), holdingRef.current, holding));
+				if (reheld) trackerRef.current?.setCurrent(reheld);
 				holdingRef.current = holding;
 				pendingNetRotRef.current = null; // it was for the old holding
 			}
@@ -590,15 +497,6 @@ export default function TrainerSmartCube() {
 			dispatch({type: 'SET_USER_ALG', payload: algMoves});
 			dispatch({type: 'SET_ORIGINAL_USER_ALG', payload: algMoves});
 
-			// The case on the 3D cube: the algorithm as drilled (with its AUF) undone after the
-			// orientation rotation, and the category's stickering (case_drawing.ts, as the
-			// trainer's other cube views).
-			const drawing = await caseDrawing({
-				category: currentAlgorithm.category,
-				algorithm: algMoves.join(' '),
-				topFace: effective.topFace,
-				frontFace: effectiveFront,
-			});
 			// An algorithm the engine cannot read: the cube just turned to the orientation.
 			setupTurnsRef.current = drawing
 				? drawing.turns
@@ -607,13 +505,20 @@ export default function TrainerSmartCube() {
 			cubeRef.current?.setMoves(setupTurnsRef.current);
 			cubeRef.current?.setCapLooks(setupLooksRef.current);
 
-			// The 3D cube shows the case to reach; the scramble takes the real one there.
-			caseTargetRef.current = await caseTarget(algMoves.join(' '));
-			beginScramble();
+			// No scramble: the case is on the screen and the turns are followed from whatever state
+			// the cube in the hand is in, so the next case starts at once.
+			dispatch({type: 'SMART_SET_PHASE', payload: 'ready'});
+
+			if (early && trackerRef.current?.takeEarlyTurns(early.turns.map((turn) => heldTurn(turn.turn, holding)))) {
+				early.turns.forEach(processMove);
+			}
 		};
 
 		setupPatterns();
-	}, [currentAlgorithm, options.randomizeAUF, options.topFace, options.frontFace, options.whiteOnBottom, dispatch, beginScramble]);
+		return () => {
+			stale = true;
+		};
+	}, [currentAlgorithm, options.randomizeAUF, options.topFace, options.frontFace, options.whiteOnBottom, dispatch, processMove]);
 
 	// -- Partial/wide match detection (CubeDex approach) --
 	// GAN cubes only report 6 face moves (URFDLB). Wide (r,l,f,b,u,d),
@@ -627,21 +532,11 @@ export default function TrainerSmartCube() {
 	// wide, slice or rotation move) while the same move flashed red and was counted.
 	const isHalfMatch = state.badAlg.length > 0 && pendingPartial;
 
-	// -- Correction moves display (the scramble's own while scrambling) --
-	const offMoves = scrambleView
-		? (scrambleView.partial ? [] : scrambleView.bad)
-		: (isHalfMatch ? [] : state.badAlg);
+	// -- Correction moves display --
+	const offMoves = isHalfMatch ? [] : state.badAlg;
 	const correctionText = offMoves.length > 0
 		? simplifyAlg(offMoves.map(m => getInverseMove(m)).reverse().join(' '))
 		: '';
-
-	const scrambleMatchStatus = scrambleView
-		? sequenceMatchStatus(
-			scrambleView.moves.length,
-			scrambleView.done,
-			scrambleView.bad.length > 0 ? (scrambleView.partial ? 'half' : 'wrong') : undefined
-		)
-		: [];
 
 	// -- Algorithm move list --
 	// Drawn by the same component as the timer's smart scramble, so a move being
@@ -670,20 +565,21 @@ export default function TrainerSmartCube() {
 			const CubeJS = (await import('cubejs')).default;
 			cube._trackerCube = new CubeJS();
 		}
+		trackerRef.current?.rebuild();
 		trackerRef.current?.resetProgress();
 		setPendingPartial(false);
 		solutionMovesRef.current = [];
 		solveHasMistakeRef.current = false;
+		earlyTurnsRef.current = null;
 		// Reset → allow FACELETS baseline sync until the first physical move.
 		awaitingBaselineRef.current = true;
+		reportedBaselineRef.current = false;
 		dispatch({type: 'SET_MATCHED_MOVE_COUNT', payload: 0});
 		dispatch({type: 'SET_BAD_ALG', payload: []});
 		dispatch({type: 'SET_TIMER_STATE', payload: 'IDLE'});
 		dispatch({type: 'SET_TIMER_VALUE', payload: 0});
-		// A new scramble from the solved cube. The cube's next state report corrects that
-		// start if it was not solved, and skips the scramble if it already shows the case.
-		beginScramble();
-	}, [dispatch, beginScramble]);
+		dispatch({type: 'SMART_SET_PHASE', payload: 'ready'});
+	}, [dispatch]);
 
 	const handleResetGyro = useCallback(() => {
 		gyroBasisRef.current = null;
@@ -751,15 +647,8 @@ export default function TrainerSmartCube() {
 				)}
 			</div>
 
-			{/* Scramble first, then the solution moves */}
-			{scrambleView ? (
-				<>
-					<div className={b('smart-scramble-label')}>{t('trainer.scramble_label')}</div>
-					<div className={b('smart-moves')}>
-						<ScrambleMoveList moves={scrambleView.moves} matchStatus={scrambleMatchStatus} useBlueMatch={useBlueMatch} />
-					</div>
-				</>
-			) : state.userAlg.length > 0 && !state.isMoveMasked && (
+			{/* Solution moves */}
+			{state.userAlg.length > 0 && !state.isMoveMasked && (
 				<div className={b('smart-moves')}>
 					<ScrambleMoveList moves={state.userAlg} matchStatus={algMatchStatus} useBlueMatch={useBlueMatch} />
 				</div>

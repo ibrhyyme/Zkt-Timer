@@ -760,7 +760,6 @@
     "ble_make_first_move": "Wykonaj pierwszy ruch",
     "scramble_label": "Scramble",
     "notation_label": "Oryginalna notacja:",
-    "ble_scramble_first": "Najpierw pomieszaj kostkę",
     "export": "Eksportuj algorytmy",
     "export_pdf": "Eksportuj do PDF",
     "pdf_alts_one": "Główny algorytm + 1 alternatywa",

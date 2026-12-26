@@ -720,7 +720,6 @@
     "ble_make_first_move": "Gawin ang una mong move",
     "scramble_label": "Scramble",
     "notation_label": "Orihinal na notation:",
-    "ble_scramble_first": "I-scramble muna ang cube",
     "export": "I-export ang algorithms",
     "export_pdf": "I-export bilang PDF",
     "pdf_alts_one": "Pangunahing algorithm + 1 choice",

@@ -700,7 +700,6 @@
     "ble_make_first_move": "1手目を回してください",
     "scramble_label": "スクランブル",
     "notation_label": "元の表記:",
-    "ble_scramble_first": "まずキューブをスクランブルしてください",
     "export": "手順をエクスポート",
     "export_pdf": "PDFとしてエクスポート",
     "pdf_alts_one": "メイン手順 + 別手順1つ",

@@ -131,6 +131,37 @@ export class SmartAlgTracker<S> {
 		this.startFixed = this.ops.normalize(initial);
 	}
 
+	/**
+	 * Turns made between the end of the last algorithm and the load of this one, given with the
+	 * cube still in the state before them. True: they are this algorithm's first moves (one case
+	 * drilled again and again), push them. False: they were not meant for it (the user had not seen
+	 * it yet), and the attempt starts from where they left the cube.
+	 */
+	takeEarlyTurns(moves: string[]): boolean {
+		if (this.current === null) return false;
+		const probe = new SmartAlgTracker<S>(this.ops);
+		probe.load(this.algMoves, this.current);
+		const starts = moves.every((move) => {
+			const verdict = probe.push(move)?.verdict;
+			return verdict === 'match' || verdict === 'partial';
+		});
+		if (!starts) {
+			this.current = moves.reduce((state, move) => this.ops.apply(state, move), this.current);
+			this.rebuild();
+		}
+		return starts;
+	}
+
+	/**
+	 * The current state came from the cube's own report and these turns, already in it, arrive
+	 * only now: back to the state before them, so that pushing them does not count them twice.
+	 */
+	takeBack(moves: string[]): void {
+		if (this.current === null) return;
+		this.current = moves.reduceRight((state, move) => this.ops.apply(state, getInverseMove(move)), this.current);
+		this.rebuild();
+	}
+
 	/** Back to "waiting for the first move" without moving the expectations. */
 	resetProgress(): void {
 		this.idx = -1;
