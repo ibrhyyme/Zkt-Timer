@@ -28,6 +28,8 @@ import {socketClient} from '../../../util/socket/socketio';
 import GrowthReportModal from './GrowthReportModal';
 import ActivityReportModal from './ActivityReportModal';
 import DauSparkline, {DailyCount} from './DauSparkline';
+import StoreRevenue from './StoreRevenue';
+import {memberTotals, RevenueBucket, StoreMemberCount} from './store_revenue_view';
 import IconButton from '../../common/icon_button/IconButton';
 import Button from '../../common/button/Button';
 import {openDirectMessage} from '../../../util/chat-bubbles';
@@ -89,6 +91,8 @@ interface DashboardStats {
 	solves_total: number;
 	pro_users_count: number;
 	pro_paid_count: number;
+	store_revenue: RevenueBucket[];
+	store_members: StoreMemberCount[];
 	pro_expiring_count: number;
 	pro_billing_issue_count: number;
 	pending_reports_count: number;
@@ -139,6 +143,22 @@ const STATS_QUERY = gql`
 			solves_total
 			pro_users_count
 			pro_paid_count
+			store_revenue {
+				month
+				plan
+				payments
+				refunds
+				gross_usd
+				net_usd
+				gross_try
+				net_try
+			}
+			store_members {
+				plan
+				paying
+				trial
+				cancelled
+			}
 			pro_expiring_count
 			pro_billing_issue_count
 			pending_reports_count
@@ -552,6 +572,15 @@ export default function AdminDashboard() {
 		sub: t('admin_dashboard.visitors_split', {members: fmt.format(members), anon: fmt.format(anon)}),
 		compare: membersPrev === null || anonPrev === null ? undefined : vs(members + anon, membersPrev + anonPrev),
 	});
+	const members = memberTotals(stats.store_members);
+	const storeSplit = [
+		...members.plans.map((p) => ({label: t(`admin_pro_users.source_${p.plan}`), n: p.paying})),
+		{label: t('admin_dashboard.revenue_trial'), n: members.trial},
+		{label: t('admin_pro_users.status_cancelled'), n: members.cancelled},
+	]
+		.filter((part) => part.n > 0)
+		.map((part) => `${part.label} ${fmt.format(part.n)}`)
+		.join(' · ');
 	const anonSince = stats.anon_since ? new Date(stats.anon_since) : null;
 	// The note stays until counting has run for a whole year, when the year card is complete.
 	const anonPartial = !anonSince || Date.now() - anonSince.getTime() < 366 * 24 * 60 * 60 * 1000;
@@ -704,6 +733,7 @@ export default function AdminDashboard() {
 							icon={<Storefront size={16} weight="bold" />}
 							label={t('admin_dashboard.pro_store')}
 							value={stats.pro_paid_count}
+							sub={storeSplit}
 							to="/admin/pro-users"
 						/>
 						<StatCard
@@ -720,6 +750,7 @@ export default function AdminDashboard() {
 							to="/admin/pro-users"
 						/>
 					</div>
+					<StoreRevenue buckets={stats.store_revenue} />
 				</section>
 
 				{/* The number to put in a release announcement; the build SHA beside it

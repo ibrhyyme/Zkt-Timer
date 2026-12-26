@@ -92,7 +92,7 @@ export function startLossSummary(filter: FilterSolvesOptions, lastN?: number | n
 		while (next < history.length) {
 			const solve = history[next++];
 			const counted = inRange.has(solve.id);
-			tally.add({ rows: solveStepRows<LossStepRow>(solve), inRange: counted, moves: counted ? solveMoves(solve) : null });
+			tally.add({ rows: solveStepRows<LossStepRow>(solve), inRange: counted, moves: counted ? solveMoves(solve) : null, endedAt: Number(solve.ended_at) });
 			if (performance.now() > until) return null;
 		}
 		return tally.summary();

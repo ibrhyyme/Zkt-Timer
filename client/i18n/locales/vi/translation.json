@@ -3677,6 +3677,13 @@
     "pro_store": "Thanh toán qua cửa hàng",
     "pro_expiring": "Hết hạn trong 7 ngày",
     "pro_billing_issue": "Sự cố thanh toán",
+    "revenue_net": "Bạn nhận được",
+    "revenue_gross": "Khách đã trả",
+    "revenue_payments": "Thanh toán",
+    "revenue_refunds": "{{n}} hoàn tiền",
+    "revenue_plan": "Gói",
+    "revenue_trial": "Dùng thử",
+    "revenue_note": "Thuế và phần của cửa hàng là ước tính của RevenueCat. Cửa hàng thường chuyển tiền vào tháng sau.",
     "tbl_user": "Người dùng",
     "tbl_active_time": "Thời gian hoạt động",
     "duration_min": "phút",
@@ -6666,6 +6673,9 @@
         "text": "Xong rồi, bạn được dùng Pro 3 tháng, đến ngày {{date}}. Mình sẽ rất vui nếu bạn để lại một đánh giá và chấm sao cho ứng dụng. Cảm ơn bạn đã đồng hành!"
       }
     }
+  },
+  "cancel_question": {
+    "body": "Chào bạn, mình là İbrahim, lập trình viên của ZKT Timer. Mình thấy bạn đã hủy gói Pro, không sao cả. Bọn mình đang cố gắng làm app tốt hơn, nên biết được lý do bạn hủy sẽ giúp bọn mình rất nhiều. Nếu muốn chia sẻ, bạn cứ nhắn cho mình ở đây."
   },
   "welcome_message": {
     "body": "Chào {{name}}, bạn khỏe không? Mình là {{sender}}, lập trình viên của timer này. Hy vọng bạn sẽ thích app, còn nhiều điều thú vị đang chờ bạn khám phá đấy. Nếu gặp lỗi hoặc có ý tưởng mới, bạn có thể nhắn cho mình từ Cài đặt tài khoản > Hỗ trợ. Nhân tiện, bạn biết đến ZKT Timer từ đâu thế?",

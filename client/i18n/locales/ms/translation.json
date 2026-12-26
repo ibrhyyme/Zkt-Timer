@@ -3677,6 +3677,13 @@
     "pro_store": "Dibayar dalam kedai",
     "pro_expiring": "Tamat dalam masa 7 hari",
     "pro_billing_issue": "Masalah pembayaran",
+    "revenue_net": "Baki untuk anda",
+    "revenue_gross": "Dibayar pelanggan",
+    "revenue_payments": "Bayaran",
+    "revenue_refunds": "{{n}} dipulangkan",
+    "revenue_plan": "Pelan",
+    "revenue_trial": "Percubaan",
+    "revenue_note": "Cukai dan bahagian kedai ialah anggaran RevenueCat. Kedai biasanya membayar pada bulan berikutnya.",
     "tbl_user": "Pengguna",
     "tbl_active_time": "Masa Aktif",
     "duration_min": "min",
@@ -6666,6 +6673,9 @@
         "text": "Selesai, anda dapat Pro selama 3 bulan, hingga {{date}}. Saya amat berbesar hati jika anda tinggalkan ulasan dan rating bintang untuk aplikasi ini. Terima kasih kerana menyokong!"
       }
     }
+  },
+  "cancel_question": {
+    "body": "Hai, saya İbrahim, pembangun ZKT Timer. Saya nampak anda sudah membatalkan langganan Pro, tidak mengapa. Kami sedang berusaha menjadikan aplikasi ini lebih baik, jadi kami akan sangat terbantu kalau tahu sebab anda membatalkannya. Kalau sudi berkongsi, anda boleh tulis kepada saya di sini."
   },
   "welcome_message": {
     "body": "Hai {{name}}, apa khabar? Saya {{sender}}, pembangun timer ini. Saya harap anda sukakan aplikasi ini, banyak fungsi menanti anda. Jika ada sebarang masalah atau idea, hubungi saya di Tetapan Akaun > Bantuan. Btw, dari mana anda tahu tentang ZKT Timer?",

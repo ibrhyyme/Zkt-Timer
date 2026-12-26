@@ -312,6 +312,8 @@ export type AdminDashboardStats = {
   solves_total?: Maybe<Scalars['Int']['output']>;
   solves_week?: Maybe<Scalars['Int']['output']>;
   solves_week_prev?: Maybe<Scalars['Int']['output']>;
+  store_members?: Maybe<Array<Maybe<AdminStoreMemberCount>>>;
+  store_revenue?: Maybe<Array<Maybe<AdminRevenueBucket>>>;
   total_users?: Maybe<Scalars['Int']['output']>;
   wau?: Maybe<Scalars['Int']['output']>;
   wau_prev?: Maybe<Scalars['Int']['output']>;
@@ -377,6 +379,18 @@ export type AdminRetentionRow = {
   week?: Maybe<Scalars['String']['output']>;
 };
 
+export type AdminRevenueBucket = {
+  __typename?: 'AdminRevenueBucket';
+  gross_try?: Maybe<Scalars['Float']['output']>;
+  gross_usd?: Maybe<Scalars['Float']['output']>;
+  month?: Maybe<Scalars['String']['output']>;
+  net_try?: Maybe<Scalars['Float']['output']>;
+  net_usd?: Maybe<Scalars['Float']['output']>;
+  payments?: Maybe<Scalars['Int']['output']>;
+  plan?: Maybe<Scalars['String']['output']>;
+  refunds?: Maybe<Scalars['Int']['output']>;
+};
+
 export type AdminSendPushResult = {
   __typename?: 'AdminSendPushResult';
   success?: Maybe<Scalars['Boolean']['output']>;
@@ -386,6 +400,14 @@ export type AdminSocialIdentity = {
   __typename?: 'AdminSocialIdentity';
   created_at?: Maybe<Scalars['DateTime']['output']>;
   provider?: Maybe<Scalars['String']['output']>;
+};
+
+export type AdminStoreMemberCount = {
+  __typename?: 'AdminStoreMemberCount';
+  cancelled?: Maybe<Scalars['Int']['output']>;
+  paying?: Maybe<Scalars['Int']['output']>;
+  plan?: Maybe<Scalars['String']['output']>;
+  trial?: Maybe<Scalars['Int']['output']>;
 };
 
 export type AdminTopSolverRow = {
@@ -1684,6 +1706,7 @@ export type Mutation = {
   addSupportTicketMessage?: Maybe<SupportTicketMessage>;
   addWarmupSolves?: Maybe<Scalars['Boolean']['output']>;
   addWcaProGiftCodes?: Maybe<Scalars['Boolean']['output']>;
+  adminAskMembersWhoLeft?: Maybe<Scalars['Int']['output']>;
   adminDeleteClientCrashGroup?: Maybe<Scalars['Boolean']['output']>;
   adminDeleteTrainerAlternative?: Maybe<TrainerAlternative>;
   adminDeleteUserAccount?: Maybe<UserAccount>;

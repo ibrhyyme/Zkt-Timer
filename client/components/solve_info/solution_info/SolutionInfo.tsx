@@ -15,7 +15,7 @@ import CopyText from '../../common/copy_text/CopyText';
 import { getSolveStepsWithoutParents } from '../util/solution';
 import { getCrossRotation, getCrossSide, transformMoves } from '../util/cross_rotation';
 import { getStepDisplayName } from '../util/consts';
-import { insertUndone, stepMovesWithUndone, undoneRuns, withoutUndone } from '../util/undone_moves';
+import { insertUndone, keptSteps, stepMovesWithUndone, undoneRuns, withoutUndone } from '../util/undone_moves';
 import { useShortestCross } from '../util/useShortestCross';
 import { solveMoves } from '../../../db/solves/stats/time_loss';
 import block from '../../../styles/bem';
@@ -143,8 +143,7 @@ export default function SolutionInfo(props: Props) {
 		const names = stepNamesKey.split('|');
 		// Read without the moves taken back, which change nothing, and put them in after.
 		const kept = withoutUndone(turns, runs);
-		const keptBefore = (raw: number) => kept.index.filter((i) => i < raw).length;
-		const keptRanges = ranges.map(([start, end]): [number, number] => [keptBefore(start), keptBefore(end)]);
+		const keptRanges = runs.length ? keptSteps(kept, stepEnds) : ranges;
 		const { holding, tokens } = reconstructFromState(
 			kept.turns,
 			keptRanges.map((range, i) => ({

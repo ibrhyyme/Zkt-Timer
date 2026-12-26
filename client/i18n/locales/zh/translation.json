@@ -3680,6 +3680,13 @@
     "pro_store": "商店付费",
     "pro_expiring": "7 天内到期",
     "pro_billing_issue": "付款问题",
+    "revenue_net": "你的收入",
+    "revenue_gross": "用户支付",
+    "revenue_payments": "付款",
+    "revenue_refunds": "{{n}} 笔退款",
+    "revenue_plan": "方案",
+    "revenue_trial": "试用",
+    "revenue_note": "税费和商店抽成为 RevenueCat 的估算。商店通常在次月打款。",
     "tbl_user": "用户",
     "tbl_active_time": "活跃时长",
     "duration_min": "分钟",
@@ -6667,6 +6674,9 @@
         "text": "好了，你已获得 3 个月的 Pro，有效期至 {{date}}。如果你能给这个应用写条评论、打个星，我会非常开心。感谢你使用这个应用！"
       }
     }
+  },
+  "cancel_question": {
+    "body": "你好，我是 İbrahim，ZKT Timer 的开发者。我看到你取消了 Pro 订阅，没关系。我们一直在努力把应用做得更好，所以如果能知道你取消的原因，会对我们很有帮助。愿意的话，可以直接在这里告诉我。"
   },
   "welcome_message": {
     "body": "你好，{{name}}！最近怎么样？我是 {{sender}}，这个计时器的开发者。希望你喜欢我的应用，里面有很多功能等着你。如果遇到问题或有建议，可以通过 账户设置 > 支持 联系我。顺便问一下，你是从哪里知道 ZKT Timer 的？",

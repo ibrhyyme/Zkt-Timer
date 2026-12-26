@@ -3677,6 +3677,13 @@
     "pro_store": "스토어 결제",
     "pro_expiring": "7일 내 만료 예정",
     "pro_billing_issue": "결제 문제",
+    "revenue_net": "내 수입",
+    "revenue_gross": "고객 결제액",
+    "revenue_payments": "결제",
+    "revenue_refunds": "환불 {{n}}건",
+    "revenue_plan": "요금제",
+    "revenue_trial": "체험",
+    "revenue_note": "세금과 스토어 수수료는 RevenueCat의 추정치예요. 스토어는 보통 다음 달에 입금해요.",
     "tbl_user": "사용자",
     "tbl_active_time": "활동 시간",
     "duration_min": "분",
@@ -6666,6 +6673,9 @@
         "text": "완료되었어요. {{date}}까지 3개월간 Pro를 이용하실 수 있어요. 앱에 별점과 리뷰도 남겨주시면 정말 기쁠 것 같아요. 이용해 주셔서 감사해요!"
       }
     }
+  },
+  "cancel_question": {
+    "body": "안녕하세요, ZKT Timer 개발자 İbrahim이에요. Pro 구독을 취소하신 걸 봤어요, 괜찮아요. 저희는 앱을 더 좋게 만들려고 노력하고 있어서, 취소하신 이유를 알 수 있다면 큰 도움이 될 것 같아요. 괜찮으시면 여기에 편하게 적어 주세요."
   },
   "welcome_message": {
     "body": "안녕하세요 {{name}} 님, 반가워요! 타이머 개발자 {{sender}}예요. 앱이 마음에 드셨으면 좋겠어요, 준비된 기능이 정말 많거든요. 문제나 좋은 아이디어가 있다면 계정 설정 > 지원에서 언제든 연락해 주세요. 그런데 혹시 ZKT Timer는 어디서 알게 되셨나요?",

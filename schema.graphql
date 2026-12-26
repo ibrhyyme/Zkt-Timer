@@ -965,6 +965,24 @@ type AdminDailyCount {
   count: Int
 }
 
+type AdminRevenueBucket {
+  month: String
+  plan: String
+  payments: Int
+  refunds: Int
+  gross_usd: Float
+  net_usd: Float
+  gross_try: Float
+  net_try: Float
+}
+
+type AdminStoreMemberCount {
+  plan: String
+  paying: Int
+  trial: Int
+  cancelled: Int
+}
+
 type AdminDashboardStats {
   total_users: Int
   dau: Int
@@ -995,6 +1013,8 @@ type AdminDashboardStats {
   solves_total: Int
   pro_users_count: Int
   pro_paid_count: Int
+  store_revenue: [AdminRevenueBucket]
+  store_members: [AdminStoreMemberCount]
   pro_expiring_count: Int
   pro_billing_issue_count: Int
   pending_reports_count: Int
@@ -3737,6 +3757,7 @@ type Mutation {
   setPremiumStatus(minutes: Float, isPremium: Boolean, userId: String): UserAccount
   adminDeleteUserAccount(userId: String): UserAccount
   adminSendPushToUser(body: String, title: String, userId: String): AdminSendPushResult
+  adminAskMembersWhoLeft: Int
   backfillWcaIds: BackfillResult
   backfillZktIds: ZktBackfillResult
   reindexSmartCubeMethodSteps: MethodStepsBackfillResult

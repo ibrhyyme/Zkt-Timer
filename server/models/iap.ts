@@ -8,6 +8,7 @@ import {UserAccount, InternalUserAccount} from '../schemas/UserAccount.schema';
 import {createI18nInstance} from '../i18n_server';
 import {notifyAdminsOfProPurchase} from '../services/admin_notification';
 import {baseProductId, planFromProductId, ProductPlan} from '../util/pro_membership';
+import {StorePaymentRecord} from '../util/store_revenue';
 import {
 	isCurrentPurchase,
 	proLeftAfterExpiration,
@@ -41,6 +42,16 @@ export async function isEventProcessed(eventId: string): Promise<boolean> {
 export async function markEventProcessed(eventId: string): Promise<void> {
 	const key = createRedisKey(RedisNamespace.IAP_EVENTS, eventId);
 	await setKeyInRedis(key, '1', IDEMPOTENCY_TTL_SECONDS);
+}
+
+/** Keeps what the store charged or gave back. The unique event id makes a retry harmless. */
+export async function recordStorePayment(eventId: string, userId: string, payment: StorePaymentRecord): Promise<void> {
+	const prisma = getPrisma();
+	const user = await prisma.userAccount.findUnique({where: {id: userId}, select: {id: true}});
+	await prisma.storePayment.createMany({
+		data: [{...payment, event_id: eventId, user_id: user?.id ?? null}],
+		skipDuplicates: true,
+	});
 }
 
 export type IapPlatform = 'ios' | 'android';

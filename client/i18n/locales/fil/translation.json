@@ -3712,6 +3712,13 @@
     "pro_store": "Binayaran sa store",
     "pro_expiring": "Mag-e-expire sa loob ng 7 araw",
     "pro_billing_issue": "Problema sa bayad",
+    "revenue_net": "Matitira sa iyo",
+    "revenue_gross": "Binayad ng customers",
+    "revenue_payments": "Mga bayad",
+    "revenue_refunds": "{{n}} na-refund",
+    "revenue_plan": "Plan",
+    "revenue_trial": "Trial",
+    "revenue_note": "Tantiya ng RevenueCat ang tax at parte ng store. Karaniwang nagbabayad ang mga store sa susunod na buwan.",
     "tbl_user": "User",
     "tbl_active_time": "Active Time",
     "duration_min": "min",
@@ -6704,6 +6711,9 @@
         "text": "Ayos na, may Pro ka na sa loob ng 3 buwan, hanggang {{date}}. Matutuwa talaga ako kung makakapag-iwan ka ng review at star rating sa app. Salamat sa paggamit ng app!"
       }
     }
+  },
+  "cancel_question": {
+    "body": "Hi, ako si İbrahim, ang developer ng ZKT Timer. Nakita kong kinansela mo ang Pro subscription mo, okay lang iyon. Sinisikap naming pagandahin pa ang app, kaya malaking tulong sa amin kung malalaman namin kung bakit mo kinansela. Kung gusto mong i-share, pwede mo akong sulatan dito."
   },
   "welcome_message": {
     "body": "Hi {{name}}, kumusta? Ako si {{sender}}, ang developer ng timer. Sana nagugustuhan mo ang app ko, marami pang naghihintay para sa iyo dito. Kung may problema ka o may naiisip na idea, pwede mo akong kontakin mula sa Account Settings > Support. Nga pala, saan mo nalaman ang tungkol sa ZKT Timer?",

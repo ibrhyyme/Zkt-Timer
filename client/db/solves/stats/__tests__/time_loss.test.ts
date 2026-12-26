@@ -35,6 +35,14 @@ beforeEach(() => {
 	clock = 0;
 });
 
+/** Solves that ended at the same moment (an import) come after none of each other. */
+it('counts no solve towards the normal of one that ended with it, on the card or in the stats', () => {
+	times(9);
+	const together = [1700, 3200, 3200].map((f2l_3) => add({ step_summary: summary(f2l_3), ended_at: 50000 }));
+	for (const solve of together) expect(getSolveLosses(solve, true)).toEqual([]);
+	expect(startLossSummary({ cube_type: 'wca', scramble_subset: '333' })().steps).toEqual([]);
+});
+
 describe('one solve', () => {
 	it('is measured against the solves before it, across sessions', () => {
 		times(12, { session_id: 'b' });

@@ -3695,6 +3695,13 @@
     "pro_store": "Mağazadan ücretli",
     "pro_expiring": "7 gün içinde bitiyor",
     "pro_billing_issue": "Ödeme sorunu",
+    "revenue_net": "Sana kalan",
+    "revenue_gross": "Müşterinin ödediği",
+    "revenue_payments": "Ödeme",
+    "revenue_refunds": "{{n}} iade",
+    "revenue_plan": "Plan",
+    "revenue_trial": "Deneme",
+    "revenue_note": "Vergi ve mağaza payı RevenueCat'in tahminidir. Mağazalar parayı genelde ertesi ay yatırır.",
     "tbl_user": "Kullanıcı",
     "tbl_active_time": "Aktif Süre",
     "duration_min": "dk",
@@ -6682,6 +6689,9 @@
         "text": "Tamamdır, {{date}} tarihine kadar 3 aylık Pro'n tanımlandı. Bu uygulamaya yorum yapıp yıldız atarsan çok sevinirim. Uygulamayı kullandığın için teşekkürler!"
       }
     }
+  },
+  "cancel_question": {
+    "body": "Selam, ben İbrahim, ZKT Timer'ın geliştiricisiyim. Pro aboneliğini iptal ettiğini gördüm, sorun değil. Uygulamayı daha iyi bir hale getirmek için uğraşıyoruz, bu yüzden neden iptal ettiğini öğrenebilirsek çok işimize yarar. Paylaşmak istersen buradan yazabilirsin."
   },
   "welcome_message": {
     "body": "Merhaba {{name}}, nasılsın? Ben {{sender}}, timer'ın geliştiricisiyim. Umarım uygulamamı beğenirsin, birçok özellik seni bekliyor. Bir sorun ya da önerin olursa Hesap Ayarları > Destek kısmından bana ulaşabilirsin. Bu arada ZKT Timer'ı nereden duydun?",

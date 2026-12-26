@@ -1,4 +1,5 @@
 import {getPrisma} from '../../database';
+import {askWhyTheyLeft} from '../../services/cancel_question';
 import {revenueCatWebhookHandler} from '../revenuecat_webhook';
 
 jest.mock('../../database');
@@ -16,10 +17,12 @@ jest.mock('../../services/admin_notification', () => ({
 	notifyAdminsOfProPurchase: jest.fn(),
 	notifyAdminsOfProCancellation: jest.fn(),
 }));
+jest.mock('../../services/cancel_question', () => ({askWhyTheyLeft: jest.fn()}));
 jest.mock('../../resources/notification_types/membership_granted', () => jest.fn());
 jest.mock('../../i18n_server', () => ({createI18nInstance: jest.fn()}));
 
 let account: any;
+const createPayments = jest.fn();
 jest.mock('../../models/user_account', () => ({getUserByIdWithSettings: jest.fn(async () => account)}));
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -56,6 +59,7 @@ function member(over: any = {}, records: Records = {}) {
 			findUnique: jest.fn(async () => ({...account})),
 			update: jest.fn(async ({data}: any) => Object.assign(account, data)),
 		},
+		storePayment: {createMany: createPayments},
 		adminAuditLog: {findMany: jest.fn().mockResolvedValue(records.admin ?? [])},
 		promoCodeRedemption: {findMany: jest.fn().mockResolvedValue(records.promo ?? [])},
 		competitionProGift: {findMany: jest.fn().mockResolvedValue(records.competition ?? [])},
@@ -299,5 +303,76 @@ describe('expiration and reversed refunds', () => {
 		fetchMock.mockResolvedValue({ok: false, status: 503});
 		member({is_pro: false});
 		expect(await send({type: 'REFUND_REVERSED', product_id: LIFETIME})).toBe(500);
+	});
+});
+
+describe('store payments', () => {
+	const renewal = {
+		type: 'RENEWAL',
+		environment: 'PRODUCTION',
+		product_id: MONTHLY,
+		original_transaction_id: 't1',
+		price: 1.94,
+		price_in_purchased_currency: 99.99,
+		currency: 'TRY',
+		tax_percentage: 0.2,
+		commission_percentage: 0.1,
+		purchased_at_ms: NOW.getTime(),
+		expiration_at_ms: daysFromNow(31).getTime(),
+	};
+
+	beforeEach(() => createPayments.mockReset());
+
+	it('keeps what a renewal brought in, once per event', async () => {
+		member({iap_product_id: MONTHLY, iap_original_tx_id: 't1', pro_expires_at: NOW});
+		await send({...renewal, id: 'evt'});
+		expect(createPayments).toHaveBeenCalledWith({
+			data: [expect.objectContaining({event_id: 'evt', user_id: 'u1', kind: 'payment', plan: 'monthly', gross_local: 99.99})],
+			skipDuplicates: true,
+		});
+	});
+
+	it('still gives Pro when the payment cannot be written', async () => {
+		createPayments.mockRejectedValue(new Error('db'));
+		member({is_pro: false});
+		expect(await send(renewal)).toBe(200);
+		expect(account).toMatchObject({is_pro: true, iap_product_id: MONTHLY});
+	});
+
+	it('writes nothing for a member who only switches the renewal off', async () => {
+		member({iap_product_id: MONTHLY, iap_original_tx_id: 't1'});
+		await send({...renewal, type: 'CANCELLATION', cancel_reason: 'UNSUBSCRIBE', price: 0});
+		expect(createPayments).not.toHaveBeenCalled();
+	});
+});
+
+describe('asking why they left', () => {
+	const cancel = {
+		type: 'CANCELLATION',
+		cancel_reason: 'UNSUBSCRIBE',
+		environment: 'PRODUCTION',
+		price: 0,
+		product_id: MONTHLY,
+		original_transaction_id: 't1',
+	};
+
+	beforeEach(() => {
+		(askWhyTheyLeft as jest.Mock).mockClear();
+		member({iap_product_id: MONTHLY, iap_original_tx_id: 't1', pro_expires_at: daysFromNow(10)});
+	});
+
+	it('asks a member who switched the renewal off', async () => {
+		expect(await send(cancel)).toBe(200);
+		expect(askWhyTheyLeft).toHaveBeenCalledWith('u1');
+	});
+
+	it.each([
+		['a declined card', {cancel_reason: 'BILLING_ERROR'}],
+		['a refund', {cancel_reason: 'CUSTOMER_SUPPORT', price: -2}],
+		['a refund sent as an unsubscribe', {price: -2}],
+		['a sandbox purchase', {environment: 'SANDBOX'}],
+	])('does not ask after %s', async (_, over) => {
+		await send({...cancel, ...over});
+		expect(askWhyTheyLeft).not.toHaveBeenCalled();
 	});
 });

@@ -548,6 +548,7 @@ export interface RangeSolve {
 	/** In the range asked about; the rest only make up the history. */
 	inRange: boolean;
 	moves: SolveMoves | null;
+	endedAt: number;
 }
 
 /** Every method's steps in solving order. Two-look CFOP's hold plain CFOP's. */
@@ -559,14 +560,22 @@ const STEP_ORDER: string[] = ['cfop2', 'roux', 'zz'].flatMap((id) => getMethod(i
  */
 export class LossTally {
 	private history = new StepHistory();
+	/** Solves that ended with the latest one: not before it, so not in its history yet. */
+	private latest: MeasuredStep[][] = [];
+	private latestAt?: number;
 	private measured = 0;
 	private undone = { solves: 0, lossMs: 0, checked: 0 };
 	private byStep = new Map<string, { step: string; solves: number; lossMs: number; causes: Record<LossCause, number> }>();
 
-	add({ rows, inRange, moves }: RangeSolve) {
+	add({ rows, inRange, moves, endedAt }: RangeSolve) {
+		if (endedAt !== this.latestAt) {
+			for (const earlier of this.latest) this.history.add(earlier);
+			this.latest = [];
+			this.latestAt = endedAt;
+		}
 		const steps = measuredSteps(rows);
 		if (inRange && steps.length) this.count(steps, moves);
-		this.history.add(steps);
+		this.latest.push(steps);
 	}
 
 	private count(steps: MeasuredStep[], moves: SolveMoves | null) {

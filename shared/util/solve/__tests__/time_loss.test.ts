@@ -361,11 +361,11 @@ describe('step ends from the step times', () => {
 });
 
 describe('a range of solves', () => {
-	const range = (count: number, inRange: boolean, make: (i: number) => LossStepRow[] = () => rows()): RangeSolve[] =>
+	const range = (count: number, inRange: boolean, make: (i: number) => LossStepRow[] = () => rows()): Omit<RangeSolve, 'endedAt'>[] =>
 		Array.from({ length: count }, (_, i) => ({ rows: make(i), inRange, moves: null }));
-	const summarize = (solves: RangeSolve[]) => {
+	const summarize = (solves: Omit<RangeSolve, 'endedAt'>[]) => {
 		const tally = new LossTally();
-		solves.forEach((solve) => tally.add(solve));
+		solves.forEach((solve, endedAt) => tally.add({ ...solve, endedAt }));
 		return tally.summary();
 	};
 

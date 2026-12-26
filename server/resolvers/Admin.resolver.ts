@@ -44,6 +44,7 @@ import { archiveCompetition } from '../services/CompetitionArchiveService';
 import { BulkArchiveResult, ReindexESResult } from '../schemas/ArchiveAdmin.schema';
 import { ARCHIVED_COMP_INDEX, bootstrapArchivedCompIndex, getSearchClient } from '../services/search';
 import { buildAdminDashboardStats } from '../services/admin_dashboard_stats';
+import { askEveryoneWhoLeft } from '../services/cancel_question';
 
 @Resolver()
 export class AdminResolver {
@@ -391,6 +392,13 @@ export class AdminResolver {
 	@Query(() => AdminDashboardStats)
 	async adminDashboardStats(): Promise<AdminDashboardStats> {
 		return buildAdminDashboardStats();
+	}
+
+	/** Run once by hand after the release; new cancellations are asked by the webhook. */
+	@Authorized([Role.ADMIN])
+	@Mutation(() => Int)
+	async adminAskMembersWhoLeft(): Promise<number> {
+		return askEveryoneWhoLeft();
 	}
 
 	@Authorized([Role.ADMIN])

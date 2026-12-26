@@ -5,7 +5,7 @@ import { ParsedTurn } from '../../../../../shared/smart_cube/parse_turns';
 import { framesAlongTokens, ReconstructionToken } from '../../../../../shared/smart_cube/rotation_reconstruction';
 import { prepareAlgs } from '../../../../../shared/smart_cube/ll_alg_match';
 import { reconstructFromState } from '../../../../../shared/smart_cube/state_reconstruction';
-import { insertUndone, stepMovesWithUndone, UndoneRun, withoutUndone } from '../undone_moves';
+import { insertUndone, keptSteps, stepMovesWithUndone, UndoneRun, withoutUndone } from '../undone_moves';
 
 /** A turn every 200 ms; one written "+R" comes 20 ms after the one before it, as a slice's second face does. */
 function turnsOf(text: string): ParsedTurn[] {
@@ -59,8 +59,7 @@ describe('a reading with rotations', () => {
 	function read(text: string, stepEnds: number[], holding = '', algs: string[] = []) {
 		const { turns, runs } = parse(text);
 		const kept = withoutUndone(turns, runs);
-		const before = (raw: number) => kept.index.filter((i) => i < raw).length;
-		const ranges = stepEnds.map((end, i): [number, number] => [before(i ? stepEnds[i - 1] : 0), before(end)]);
+		const ranges = keptSteps(kept, stepEnds);
 		const { holding: held, tokens } = reconstructFromState(kept.turns, ranges.map((range) => ({ range, algs: prepareAlgs(algs) })), holding);
 		const byStep = insertUndone(
 			ranges.map(([start, end]) => tokens.filter((k) => k.rawStart >= start && k.rawStart < end)),
@@ -133,6 +132,19 @@ describe('a reading with rotations', () => {
 			return move[1] === "'" ? quarter.map((k) => (k[1] ? k[0] : k + "'")) : quarter;
 		});
 	}
+
+	it.each([
+		['F R', "(U B U' U B' U') U U'"],
+		['F R', "U U' (U B U' U B' U')"],
+		["F (U B U' U B' U') R", "U' U"],
+	])('%s | %s: turns that cancel out before a known algorithm do not hide it', (before, atStart) => {
+		const alg = "R U R' U' M' U R U' R' M";
+		const text = [before, atStart, ...reported(alg)].join(' ');
+		const { turns, runs, held, byStep } = read(text, [before.split(' ').length, text.split(' ').length], '', [alg]);
+		const isUndone = (raw: number) => runs.some((run) => raw >= run.from && raw <= run.to);
+		expect(byStep[1].filter((k) => !k.raws.some(isUndone)).map((k) => k.move).join(' ')).toBe(alg);
+		expectTrue(turns, held, byStep.flat());
+	});
 
 	it.each(["M2 U M U2 M' U M2", "r U R' U' r' F R F'", "r2 U R2 U' r2 U R2 U'"])('%s: broken off at any of its turns it still turns what was turned', (alg) => {
 		const words = reported(alg);

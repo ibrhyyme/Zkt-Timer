@@ -72,6 +72,9 @@ model UserAccount {
   /// When an admin sent the Pro gift offer from the regular solvers list
   /// (Messaging.resolver adminSendProGiftOffer). Once per person; doubles as the claim.
   pro_gift_offered_at        DateTime?
+  /// When the member was asked why they stopped their Pro subscription
+  /// (services/cancel_question.ts). Once per person; doubles as the claim.
+  cancel_asked_at            DateTime?
   action_log                 ActionLog[]
   admin_actions_done            AdminAuditLog[]         @relation("admin_audit_actor")
   admin_actions_received        AdminAuditLog[]         @relation("admin_audit_target")
@@ -172,6 +175,7 @@ model UserAccount {
   activity_heartbeats           UserActivityHeartbeat[] @relation("activity_heartbeat_user")
   daily_activity                UserDailyActivity[]     @relation("daily_activity_user")
   daily_visits                  DailyVisitor[]          @relation("daily_visitor_user")
+  store_payments                StorePayment[]
   client_crashes                ClientCrashUser[]
 
   // Direct messaging
@@ -1991,6 +1995,32 @@ model PromoCodeRedemption {
   @@unique([promo_code_id, user_id])
   @@index([user_id])
   @@map("promo_code_redemption")
+}
+
+// Every payment, refund and trial start the stores report through RevenueCat, for the
+// dashboard's revenue section. The row outlives a deleted account without naming it.
+// Read by server/util/store_revenue.ts.
+model StorePayment {
+  id          String       @id @default(uuid())
+  // RevenueCat's event id, so a retried webhook is counted once.
+  event_id    String       @unique
+  user_id     String?
+  kind        String // payment | refund | trial
+  platform    String // ios | android
+  plan        String // monthly | yearly | lifetime | unknown
+  currency    String
+  // gross: what the customer paid. net: after the store's share and tax (RevenueCat's
+  // estimate). Both negative on a refund, 0 on a trial.
+  gross_usd   Float
+  net_usd     Float
+  gross_local Float
+  net_local   Float
+  paid_at     DateTime
+  created_at  DateTime     @default(now())
+  user        UserAccount? @relation(fields: [user_id], references: [id], onDelete: SetNull)
+
+  @@index([user_id])
+  @@map("store_payment")
 }
 
 // Competition Pro gift (admin > Promo > Competition): Pro for competing at a ZKT

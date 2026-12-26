@@ -150,6 +150,37 @@
 		}
 	}
 
+	&__store-revenue {
+		@include zt-card;
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-4;
+		margin-top: $zt-space-3;
+		padding: $zt-space-4;
+
+		.#{$namespace}-admin-dashboard__modal-tiles {
+			grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+		}
+
+		// Long column names wrap, so the four columns fit a phone.
+		.#{$namespace}-admin-dashboard__report-table thead th {
+			white-space: normal;
+			vertical-align: bottom;
+		}
+
+		.#{$namespace}-admin-dashboard__report-table tr > :first-child {
+			padding-left: 0;
+		}
+
+		.#{$namespace}-admin-dashboard__report-table tr > :last-child {
+			padding-right: 0;
+		}
+
+		.#{$namespace}-admin-dashboard__activity-note {
+			margin: 0;
+		}
+	}
+
 	&__activity-note {
 		margin: $zt-space-2 0 0;
 		font-size: 0.8rem;

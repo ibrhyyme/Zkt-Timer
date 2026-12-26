@@ -2,6 +2,7 @@ import {getPrisma} from '../database';
 import {AdminDashboardStats} from '../schemas/SiteConfig.schema';
 import {getOnlineCounts} from './socket_util';
 import {dateToMinuteBucket} from '../util/calendar_window';
+import {countStoreMembers, summarizeRevenue} from '../util/store_revenue';
 import {dashboardWindows, fillDailySeries, recentIstanbulDays, TimeWindow} from '../util/dashboard_windows';
 
 const SERIES_DAYS = 30;
@@ -35,7 +36,8 @@ export async function buildAdminDashboardStats(now: Date = new Date()): Promise<
 		solves_week_prev,
 		solves_total,
 		pro_users_count,
-		pro_paid_count,
+		storeMembers,
+		storePayments,
 		pro_expiring_count,
 		pro_billing_issue_count,
 		pending_reports_count,
@@ -84,7 +86,11 @@ export async function buildAdminDashboardStats(now: Date = new Date()): Promise<
 		// The rules below follow classifyMembership (server/util/pro_membership.ts): Premium
 		// decides the tier, and a store product only counts under Pro, since granting
 		// Premium clears is_pro but leaves the old product id behind.
-		prisma.userAccount.count({where: {is_pro: true, is_premium: false, iap_product_id: {not: null}}}),
+		prisma.userAccount.findMany({
+			where: {is_pro: true, is_premium: false, iap_product_id: {not: null}},
+			select: {id: true, iap_product_id: true, iap_cancellation_at: true},
+		}),
+		prisma.storePayment.findMany(),
 		prisma.userAccount.count({
 			where: {
 				OR: [
@@ -181,7 +187,9 @@ export async function buildAdminDashboardStats(now: Date = new Date()): Promise<
 		solves_week_prev,
 		solves_total,
 		pro_users_count,
-		pro_paid_count,
+		pro_paid_count: storeMembers.length,
+		store_revenue: summarizeRevenue(storePayments),
+		store_members: countStoreMembers(storeMembers, storePayments),
 		pro_expiring_count,
 		pro_billing_issue_count,
 		pending_reports_count,

@@ -1,4 +1,4 @@
-import {Field, ObjectType, InputType, Int} from 'type-graphql';
+import {Field, Float, ObjectType, InputType, Int} from 'type-graphql';
 
 @ObjectType()
 export class FeatureOverrideUser {
@@ -266,6 +266,54 @@ export class AdminDailyCount {
 	count: number;
 }
 
+/** What the stores took in for one plan in one month. Refunds are already subtracted. */
+@ObjectType()
+export class AdminRevenueBucket {
+	/** YYYY-MM on the Istanbul calendar. */
+	@Field()
+	month: string;
+
+	/** monthly | yearly | lifetime | unknown */
+	@Field()
+	plan: string;
+
+	@Field(() => Int)
+	payments: number;
+
+	@Field(() => Int)
+	refunds: number;
+
+	@Field(() => Float)
+	gross_usd: number;
+
+	/** After the store's share and tax, RevenueCat's estimate. */
+	@Field(() => Float)
+	net_usd: number;
+
+	/** null until a payment in lira has shown the rate. */
+	@Field(() => Float, {nullable: true})
+	gross_try: number | null;
+
+	@Field(() => Float, {nullable: true})
+	net_try: number | null;
+}
+
+@ObjectType()
+export class AdminStoreMemberCount {
+	@Field()
+	plan: string;
+
+	@Field(() => Int)
+	paying: number;
+
+	@Field(() => Int)
+	trial: number;
+
+	/** Switched the renewal off: Pro ends with the running period. */
+	@Field(() => Int)
+	cancelled: number;
+}
+
 @ObjectType()
 export class AdminDashboardStats {
 	@Field(() => Int)
@@ -373,6 +421,14 @@ export class AdminDashboardStats {
 	/** Pro bought in a store (iap_product_id set), as opposed to an admin or promo grant. */
 	@Field(() => Int)
 	pro_paid_count: number;
+
+	/** Store payments since the first recorded one, by month and plan. */
+	@Field(() => [AdminRevenueBucket])
+	store_revenue: AdminRevenueBucket[];
+
+	/** The members behind pro_paid_count, by plan. */
+	@Field(() => [AdminStoreMemberCount])
+	store_members: AdminStoreMemberCount[];
 
 	/** Pro or Premium whose end date falls within the next 7 days (the Pro list's "ends soon"). */
 	@Field(() => Int)

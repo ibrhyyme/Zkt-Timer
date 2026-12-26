@@ -3712,6 +3712,13 @@
     "pro_store": "Áruházban fizetve",
     "pro_expiring": "7 napon belül lejár",
     "pro_billing_issue": "Fizetési hiba",
+    "revenue_net": "Neked marad",
+    "revenue_gross": "Vásárlók fizették",
+    "revenue_payments": "Fizetések",
+    "revenue_refunds": "{{n}} visszatérítve",
+    "revenue_plan": "Csomag",
+    "revenue_trial": "Próbaidőszak",
+    "revenue_note": "Az adó és az áruház része a RevenueCat becslése. Az áruházak általában a következő hónapban fizetnek.",
     "tbl_user": "Felhasználó",
     "tbl_active_time": "Aktív idő",
     "duration_min": "perc",
@@ -6704,6 +6711,9 @@
         "text": "Kész is, 3 hónapig tiéd a Pro, egészen eddig: {{date}}. Nagyon örülnék, ha hagynál egy értékelést és csillagokat az appnak. Köszönöm, hogy használod!"
       }
     }
+  },
+  "cancel_question": {
+    "body": "Szia, İbrahim vagyok, a ZKT Timer fejlesztője. Láttam, hogy lemondtad a Pro előfizetésedet, semmi gond. Azon dolgozunk, hogy jobb legyen az app, ezért sokat segítene, ha tudnánk, miért mondtad le. Ha szívesen megosztod, itt írhatsz nekem."
   },
   "welcome_message": {
     "body": "Szia {{name}}, hogy vagy? Én vagyok {{sender}}, az időmérő fejlesztője. Remélem, tetszik az app, rengeteg minden vár még rád benne. Ha hibát találsz vagy ötleted van, elérsz itt: Fiókbeállítások > Támogatás. Egyébként hol hallottál a ZKT Timer-ről?",

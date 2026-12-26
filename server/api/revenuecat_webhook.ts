@@ -12,24 +12,20 @@ import {
 	markEventProcessed,
 	syncEntitlementFromRevenueCat,
 	planFromProductId,
+	recordStorePayment,
 	IapPlatform,
 } from '../models/iap';
 import {notifyAdminsOfProCancellation} from '../services/admin_notification';
+import {askWhyTheyLeft} from '../services/cancel_question';
+import {MoneyEvent, paymentFromEvent} from '../util/store_revenue';
 
-interface RCEvent {
+interface RCEvent extends MoneyEvent {
 	id: string;
-	type: string;
 	app_user_id: string;
 	original_app_user_id?: string;
-	product_id?: string;
-	period_type?: string;
-	purchased_at_ms?: number;
 	expiration_at_ms?: number | null;
 	original_transaction_id?: string;
-	store?: string; // APP_STORE | PLAY_STORE | ...
-	environment?: string;
 	entitlement_ids?: string[];
-	price?: number | null; // negative on a refund
 	cancel_reason?: string;
 	expiration_reason?: string;
 }
@@ -108,6 +104,14 @@ export async function revenueCatWebhookHandler(req: Request, res: Response): Pro
 	const eventAt = toDate(event.purchased_at_ms) || new Date();
 	const purchase = {productId, originalTxId, purchasedAt: eventAt};
 
+	// Bookkeeping for the admin dashboard: a failure here must not hold back paid Pro.
+	try {
+		const payment = paymentFromEvent(event);
+		if (payment) await recordStorePayment(event.id, userId, payment);
+	} catch (err) {
+		logger.error('[RC-Webhook] Store payment could not be recorded', {err, eventId: event.id, type: event.type});
+	}
+
 	try {
 		switch (event.type) {
 			case 'INITIAL_PURCHASE':
@@ -163,6 +167,10 @@ export async function revenueCatWebhookHandler(req: Request, res: Response): Pro
 					await notifyAdminsOfProCancellation(userId, planFromProductId(productId).tier, platform ?? undefined);
 				} catch (notifyErr) {
 					logger.error('[RC-Webhook] Admin cancellation notification could not be sent', {notifyErr, userId});
+				}
+				// Only the member's own choice: a declined card is a CANCELLATION too.
+				if (event.cancel_reason === 'UNSUBSCRIBE' && !isRefund(event) && event.environment === 'PRODUCTION') {
+					void askWhyTheyLeft(userId);
 				}
 				break;
 			}

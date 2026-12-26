@@ -68,6 +68,24 @@ export function withoutUndone(turns: ParsedTurn[], runs: UndoneRun[]): { turns: 
 	return { turns: index.map((i) => turns[i]), index };
 }
 
+/**
+ * Each step's [start, end) in the kept turns. Turns at the start of a step that cancel out go to
+ * the step before, as in splitTurnsBySteps: in front of a known algorithm they would hide it.
+ */
+export function keptSteps(kept: { turns: ParsedTurn[]; index: number[] }, stepEnds: number[]): [number, number][] {
+	const tidy = (from: number, to: number) => getPrettyMoves(kept.turns.slice(from, to).map((k) => ({ turn: k.turn, timestamp: 0 })), false);
+	const ends = stepEnds.map((end) => kept.index.filter((i) => i < end).length);
+	let start = 0;
+	return ends.map((own) => {
+		let end = Math.max(own, start);
+		const text = tidy(start, end);
+		for (let to = ends.find((e) => e > end) ?? end; to > end; to--) if (tidy(start, to) === text) end = to;
+		const range: [number, number] = [start, end];
+		start = end;
+		return range;
+	});
+}
+
 /** A token of the whole solve, holding turns `raws` of it. */
 function tokenOf(move: string, raws: number[], turns: ParsedTurn[], kind: ReconstructionToken['kind'] = 'turn'): ReconstructionToken {
 	return { move, kind, raws, rawStart: raws[0], rawEnd: raws[raws.length - 1] + 1, t: turns[raws[0]].completedAt };

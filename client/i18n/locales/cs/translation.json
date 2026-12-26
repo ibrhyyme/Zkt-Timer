@@ -3782,6 +3782,13 @@
     "pro_store": "Placeno přes obchod",
     "pro_expiring": "Vyprší do 7 dnů",
     "pro_billing_issue": "Problém s platbou",
+    "revenue_net": "Zbyde ti",
+    "revenue_gross": "Zaplatili zákazníci",
+    "revenue_payments": "Platby",
+    "revenue_refunds": "Vráceno: {{n}}",
+    "revenue_plan": "Tarif",
+    "revenue_trial": "Zkušební verze",
+    "revenue_note": "Daň a podíl obchodu jsou odhad RevenueCat. Obchody obvykle vyplácejí peníze následující měsíc.",
     "tbl_user": "Uživatel",
     "tbl_active_time": "Doba aktivity",
     "duration_min": "min",
@@ -6780,6 +6787,9 @@
         "text": "Hotovo, máš Pro na 3 měsíce, do {{date}}. Budu moc rád, když aplikaci ohodnotíš hvězdičkami a napíšeš recenzi. Díky, že appku používáš!"
       }
     }
+  },
+  "cancel_question": {
+    "body": "Ahoj, jsem İbrahim, vývojář ZKT Timer. Vidím, že tvoje předplatné Pro bylo zrušeno, nic se neděje. Snažíme se aplikaci zlepšovat, takže by nám hodně pomohlo vědět, proč ho už nechceš. Pokud se chceš podělit, můžeš mi napsat přímo sem."
   },
   "welcome_message": {
     "body": "Ahoj {{name}}, jak se máš? Jsem {{sender}}, vývojář tohoto časovače. Doufám, že se ti má aplikace líbí, čeká v ní na tebe spousta věcí. Pokud narazíš na problém nebo máš nápad, můžeš mi napsat přes Nastavení účtu > Podpora. Mimochodem, kde ses o ZKT Timer dozvěděl?",

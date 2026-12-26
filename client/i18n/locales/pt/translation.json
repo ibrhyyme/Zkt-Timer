@@ -3747,6 +3747,13 @@
     "pro_store": "Pago na loja",
     "pro_expiring": "Vence em até 7 dias",
     "pro_billing_issue": "Problema no pagamento",
+    "revenue_net": "Fica com você",
+    "revenue_gross": "Pago pelos clientes",
+    "revenue_payments": "Pagamentos",
+    "revenue_refunds": "{{n}} reembolsados",
+    "revenue_plan": "Plano",
+    "revenue_trial": "Teste",
+    "revenue_note": "Os impostos e a parte da loja são uma estimativa do RevenueCat. As lojas costumam pagar no mês seguinte.",
     "tbl_user": "Usuário",
     "tbl_active_time": "Tempo ativo",
     "duration_min": "min",
@@ -6742,6 +6749,9 @@
         "text": "Pronto, você tem Pro por 3 meses, até {{date}}. Ficaria muito feliz se deixasse uma avaliação e estrelas na loja. Obrigado por usar o app!"
       }
     }
+  },
+  "cancel_question": {
+    "body": "Oi, eu sou o İbrahim, desenvolvedor do ZKT Timer. Vi que você cancelou sua assinatura Pro, tudo bem. Estamos trabalhando para deixar o app melhor, então ajudaria muito saber por que você cancelou. Se quiser contar, pode me escrever por aqui."
   },
   "welcome_message": {
     "body": "Olá, {{name}}, tudo bem? Eu sou o {{sender}}, desenvolvedor do timer. Espero que esteja gostando do app, tem muita coisa esperando por você. Se encontrar algum problema ou tiver uma ideia, pode falar comigo em Configurações da conta > Suporte. A propósito, como você conheceu o ZKT Timer?",

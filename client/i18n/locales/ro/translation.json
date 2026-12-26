@@ -3747,6 +3747,13 @@
     "pro_store": "Plătit în magazin",
     "pro_expiring": "Expiră în 7 zile",
     "pro_billing_issue": "Problemă de plată",
+    "revenue_net": "Îți rămân",
+    "revenue_gross": "Plătit de clienți",
+    "revenue_payments": "Plăți",
+    "revenue_refunds": "{{n}} rambursate",
+    "revenue_plan": "Plan",
+    "revenue_trial": "Probă",
+    "revenue_note": "Taxele și partea magazinului sunt o estimare RevenueCat. Magazinele plătesc de obicei în luna următoare.",
     "tbl_user": "Utilizator",
     "tbl_active_time": "Timp activ",
     "duration_min": "min",
@@ -6742,6 +6749,9 @@
         "text": "Gata, ai Pro timp de 3 luni, până la {{date}}. M-aș bucura tare mult dacă ai lăsa o recenzie și o notă aplicației. Îți mulțumesc că o folosești!"
       }
     }
+  },
+  "cancel_question": {
+    "body": "Salut, sunt İbrahim, dezvoltatorul ZKT Timer. Am văzut că ți-ai anulat abonamentul Pro, nicio problemă. Lucrăm ca să facem aplicația mai bună, așa că ne-ar ajuta mult să știm de ce l-ai anulat. Dacă vrei să-mi spui, îmi poți scrie aici."
   },
   "welcome_message": {
     "body": "Salut {{name}}, ce faci? Sunt {{sender}}, dezvoltatorul timerului. Sper să-ți placă aplicația mea, te așteaptă multe lucruri faine în ea. Dacă ai vreo problemă sau o idee, îmi poți scrie oricând din Setări cont > Asistență. Apropo, de unde ai auzit de ZKT Timer?",

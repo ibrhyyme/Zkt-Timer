@@ -3712,6 +3712,13 @@
     "pro_store": "Betaald in store",
     "pro_expiring": "Verloopt binnen 7 dagen",
     "pro_billing_issue": "Betalingsprobleem",
+    "revenue_net": "Jij houdt over",
+    "revenue_gross": "Betaald door klanten",
+    "revenue_payments": "Betalingen",
+    "revenue_refunds": "{{n}} terugbetaald",
+    "revenue_plan": "Abonnement",
+    "revenue_trial": "Proefperiode",
+    "revenue_note": "Belasting en het aandeel van de store zijn een schatting van RevenueCat. De stores betalen meestal de maand erna uit.",
     "tbl_user": "Gebruiker",
     "tbl_active_time": "Actieve tijd",
     "duration_min": "min",
@@ -6704,6 +6711,9 @@
         "text": "Geregeld, je hebt 3 maanden Pro tot {{date}}. Ik zou het heel tof vinden als je een review en sterrenbeoordeling achterlaat voor de app. Bedankt voor het gebruiken van de app!"
       }
     }
+  },
+  "cancel_question": {
+    "body": "Hoi, ik ben İbrahim, de maker van ZKT Timer. Ik zag dat je je Pro-abonnement hebt opgezegd, dat is prima. We werken eraan om de app beter te maken, dus het zou ons erg helpen om te weten waarom je hebt opgezegd. Als je het wilt delen, kun je me hier schrijven."
   },
   "welcome_message": {
     "body": "Hoi {{name}}, hoe gaat het? Ik ben {{sender}}, de maker van de timer. Ik hoop dat je de app fijn vindt, er staat van alles voor je klaar. Loop je ergens tegenaan of heb je een idee, dan kun je me bereiken via Accountinstellingen > Support. Hoe heb je trouwens gehoord over ZKT Timer?",

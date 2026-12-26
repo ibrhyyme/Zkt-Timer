@@ -3677,6 +3677,13 @@
     "pro_store": "Dibayar di toko",
     "pro_expiring": "Berakhir dalam 7 hari",
     "pro_billing_issue": "Kendala pembayaran",
+    "revenue_net": "Sisa untukmu",
+    "revenue_gross": "Dibayar pelanggan",
+    "revenue_payments": "Pembayaran",
+    "revenue_refunds": "{{n}} dikembalikan",
+    "revenue_plan": "Paket",
+    "revenue_trial": "Uji coba",
+    "revenue_note": "Pajak dan bagian toko adalah perkiraan RevenueCat. Toko biasanya mengirim uangnya bulan berikutnya.",
     "tbl_user": "Pengguna",
     "tbl_active_time": "Waktu Aktif",
     "duration_min": "mnt",
@@ -6666,6 +6673,9 @@
         "text": "Beres, kamu mendapatkan Pro selama 3 bulan, sampai {{date}}. Saya akan senang sekali jika kamu bersedia memberikan ulasan dan rating bintang untuk aplikasi ini. Terima kasih sudah menggunakan ZKT Timer!"
       }
     }
+  },
+  "cancel_question": {
+    "body": "Hai, saya İbrahim, pembuat ZKT Timer. Saya lihat kamu membatalkan langganan Pro, tidak apa-apa. Kami sedang berusaha membuat aplikasinya lebih baik, jadi kami akan sangat terbantu kalau tahu kenapa kamu membatalkannya. Kalau mau berbagi, kamu bisa menulis ke saya di sini."
   },
   "welcome_message": {
     "body": "Hai {{name}}, apa kabar? Saya {{sender}}, pembuat timer ini. Semoga kamu suka aplikasinya, ada banyak hal menarik di sini untukmu. Jika ada kendala atau ide, kamu bisa menghubungi saya lewat Pengaturan Akun > Bantuan. Ngomong-ngomong, tahu ZKT Timer dari mana ya?",

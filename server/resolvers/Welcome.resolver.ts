@@ -72,7 +72,8 @@ export class WelcomeResolver {
 		});
 
 		// The admin thanks them and the thread closes on their side: nothing more is
-		// asked of them, and the admin can still write (which opens it again).
+		// asked of them, and the admin can still write (which opens it again). Not when the
+		// same thread is still asking why they cancelled Pro (services/cancel_question.ts).
 		const sender = await getPrisma().userAccount.findUnique({
 			where: {id: welcome.sender_id},
 			select: {username: true},
@@ -84,7 +85,7 @@ export class WelcomeResolver {
 			kind: WELCOME_THANKS_KIND,
 		});
 		await getPrisma().conversationParticipant.updateMany({
-			where: {conversation_id: welcome.conversation_id, user_id: userId},
+			where: {conversation_id: welcome.conversation_id, user_id: userId, user: {cancel_asked_at: null}},
 			data: {reply_locked: true},
 		});
 		void deliverMessage({
