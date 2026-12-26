@@ -315,10 +315,24 @@
       "sessions": "진행 세션",
       "sessions_sub": "세션당 평균 {{avg}}회 솔빙"
     },
+    "losses": {
+      "title": "어디서 시간을 잃나요",
+      "average": "솔빙 한 번에 평균 {{time}}초를 잃었어요.",
+      "compared": "솔빙마다 그 전까지의 평소 기록과 비교했어요",
+      "total": "총 손실",
+      "cause_waited": "대부분 시작 전 멈춤",
+      "cause_paused": "대부분 단계 중간 멈춤",
+      "cause_undone": "대부분 되돌린 회전",
+      "undone": "되돌린 회전",
+      "undone_checked": "회전 기록이 이 기기에 있는 솔빙 {{value}}개를 확인했어요",
+      "undone_note": "위 단계의 손실과 일부 겹쳐서 평균에는 넣지 않았어요.",
+      "none": "이 범위에는 뚜렷한 손실이 없어요.",
+      "too_few": "아직 비교할 만큼 솔빙이 없어요. 단계별 평소 기록을 알려면 최소 10번의 솔빙이 필요해요.",
+      "locked": "어느 단계에서 얼마나, 왜 시간을 잃는지 확인해 보세요"
+    },
     "splits": {
       "empty": "스마트 큐브 솔빙 기록이 없어요.",
       "eyebrow": "스마트 큐브 솔빙 {{value}}회 평균",
-      "bottleneck": "{{phase}} 단계에서 시간을 가장 많이 쓰고 있어요",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2775,6 +2789,19 @@
     "time_label": "기록",
     "deleted_from_other_device": "다른 기기에서 삭제된 솔빙이에요",
     "moves_need_connection": "오래된 솔빙의 회전 기록은 이 기기가 아니라 서버에 있어요. 온라인일 때 이 솔빙을 다시 열어 주세요.",
+    "loss": {
+      "title": "잃은 시간",
+      "amount": "{{time}}초",
+      "biggest": "{{step}}: {{time}}초 손실",
+      "waited": "시작하기 전에 {{time}}초 멈췄어요. 평소에는 {{usual}}초예요.",
+      "paused": "단계 중에 모두 합쳐 {{time}}초 멈췄어요.",
+      "undone": "돌렸다가 되돌린 회전이 {{moves}}번, {{time}}초예요.",
+      "undone_other": "돌렸다가 되돌린 회전이 {{moves}}번, {{time}}초예요.",
+      "slow": "{{time}}초 걸렸어요. 평소에는 {{usual}}초예요.",
+      "took": "{{time}}초 걸렸어요.",
+      "general": "{{cause}} {{step}} 전체로는 평소 {{time}}초예요."
+    },
+    "cross_shortest": "{{made}}회전, 최단 {{best}}회전",
     "copy": "복사",
     "share": "공유",
     "average_copied": "평균 복사됨",

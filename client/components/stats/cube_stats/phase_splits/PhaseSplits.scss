@@ -23,24 +23,16 @@
 		font-weight: 500;
 	}
 
-	&__insight {
-		font-family: inherit;
-		font-size: 0.95rem;
-		font-weight: 600;
-		color: #d63b51;
-	}
-
 	&__list {
-		display: flex;
-		flex-direction: column;
-		gap: 0.6rem;
+		display: grid;
+		grid-template-columns: 4.667rem 1fr minmax(5rem, auto);
+		gap: 0.6rem 0.8rem;
+		align-items: center;
 	}
 
+	// One grid for all rows: the widest time sets the column and the bars stay one length.
 	&__row {
-		display: grid;
-		grid-template-columns: 4.667rem 1fr 5rem;
-		gap: 0.8rem;
-		align-items: center;
+		display: contents;
 	}
 
 	&__label {
@@ -96,19 +88,12 @@
 		}
 	}
 
-	&__row--bottleneck &__label {
-		color: rgb(var(--text-color));
-	}
-
-	&__row--bottleneck &__fill {
-		box-shadow: 0 0 12px rgba(var(--secondary-color), 0.45);
-	}
-
 	&__value {
 		font-family: 'Roboto Mono', ui-monospace, monospace;
 		font-size: 1.05rem;
 		font-weight: 600;
 		text-align: right;
+		white-space: nowrap;
 		color: rgb(var(--text-color));
 		font-variant-numeric: tabular-nums;
 
@@ -139,13 +124,9 @@
 			letter-spacing: 0.05em;
 		}
 
-		&__insight {
-			font-size: 0.8rem;
-		}
-
-		&__row {
-			grid-template-columns: 3rem 1fr 4rem;
-			gap: 0.5rem;
+		&__list {
+			grid-template-columns: 3rem 1fr minmax(4rem, auto);
+			column-gap: 0.5rem;
 		}
 
 		&__label {

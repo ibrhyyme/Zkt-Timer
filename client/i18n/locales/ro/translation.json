@@ -323,10 +323,24 @@
       "sessions": "Sesiuni active",
       "sessions_sub": "Medie de {{avg}} rezolvări/sesiune"
     },
+    "losses": {
+      "title": "Unde pierzi timp",
+      "average": "Ai pierdut în medie {{time}} s pe rezolvare.",
+      "compared": "fiecare comparată cu timpul tău obișnuit de până atunci",
+      "total": "Total pierdut",
+      "cause_waited": "mai ales așteptare înainte de început",
+      "cause_paused": "mai ales blocaje în mijlocul pasului",
+      "cause_undone": "mai ales mișcări anulate",
+      "undone": "Mișcări anulate",
+      "undone_checked": "rezolvări verificate, cu mișcările pe acest dispozitiv: {{value}}",
+      "undone_note": "Se suprapune parțial cu pașii de mai sus, deci nu intră în medie.",
+      "none": "Nicio pierdere clară în acest interval.",
+      "too_few": "Încă nu sunt destule rezolvări de comparat. E nevoie de cel puțin 10 ca să știi timpul tău obișnuit la un pas.",
+      "locked": "Vezi la ce pas pierzi timp, cât și de ce"
+    },
     "splits": {
       "empty": "Nu s-au găsit rezolvări cu smart cube.",
       "eyebrow": "Medie din {{value}} rezolvări cu smart cube",
-      "bottleneck": "Pierzi cel mai mult timp la {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2825,6 +2839,19 @@
     "time_label": "Timp",
     "deleted_from_other_device": "Această rezolvare a fost ștearsă de pe alt dispozitiv",
     "moves_need_connection": "Mișcările rezolvărilor mai vechi sunt păstrate pe server, nu pe acest dispozitiv. Deschide din nou această rezolvare când ești online.",
+    "loss": {
+      "title": "Timp pierdut",
+      "amount": "{{time}} s",
+      "biggest": "{{step}}: ai pierdut {{time}} s",
+      "waited": "Ai așteptat {{time}} s înainte să începi, de obicei {{usual}}.",
+      "paused": "Te-ai blocat {{time}} s în total în timpul pasului.",
+      "undone": "Ai făcut {{moves}} mișcări și le-ai anulat, {{time}} s.",
+      "undone_other": "{{moves}} mișcări făcute și anulate, {{time}} s.",
+      "slow": "A durat {{time}} s, de obicei {{usual}}.",
+      "took": "A durat {{time}} s.",
+      "general": "{{cause}} La {{step}} îți ia de obicei {{time}} s."
+    },
+    "cross_shortest": "{{made}} mișcări, minimum posibil {{best}}",
     "copy": "Copiază",
     "share": "Distribuie",
     "average_copied": "Medie copiată",

@@ -319,10 +319,24 @@
       "sessions": "Actieve sessies",
       "sessions_sub": "Gem. {{avg}} solves/sessie"
     },
+    "losses": {
+      "title": "Waar je tijd verliest",
+      "average": "Je verloor gemiddeld {{time}} s per solve.",
+      "compared": "elk vergeleken met je normale tijd tot dan toe",
+      "total": "Totaal verloren",
+      "cause_waited": "vooral wachten voor het begin",
+      "cause_paused": "vooral vastlopen midden in de stap",
+      "cause_undone": "vooral draaiingen die je terugdraaide",
+      "undone": "Draaiingen die je terugdraaide",
+      "undone_checked": "{{value}} solves bekeken waarvan de draaiingen op dit apparaat staan",
+      "undone_note": "Overlapt deels met de stappen hierboven en telt daarom niet mee in het gemiddelde.",
+      "none": "Geen duidelijk verlies in dit bereik.",
+      "too_few": "Nog te weinig solves om te vergelijken. Voor je normale tijd op een stap zijn minstens 10 solves nodig.",
+      "locked": "Zie bij welke stap je tijd verliest, hoeveel en waarom"
+    },
     "splits": {
       "empty": "Geen smart cube-solves gevonden.",
       "eyebrow": "Gemiddelde van {{value}} smart cube-solves",
-      "bottleneck": "Je verliest de meeste tijd in {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2800,6 +2814,19 @@
     "time_label": "Tijd",
     "deleted_from_other_device": "Deze solve is verwijderd vanaf een ander apparaat",
     "moves_need_connection": "De draaiingen van oudere solves staan op de server, niet op dit apparaat. Open deze solve opnieuw als je online bent.",
+    "loss": {
+      "title": "Verloren tijd",
+      "amount": "{{time}} s",
+      "biggest": "{{step}}: {{time}} s verloren",
+      "waited": "Je wachtte {{time}} s voor je begon, normaal {{usual}}.",
+      "paused": "Je bleef in totaal {{time}} s hangen tijdens de stap.",
+      "undone": "Je maakte {{moves}} draaiingen en draaide ze weer terug, {{time}} s.",
+      "undone_other": "{{moves}} draaiingen gemaakt en weer teruggedraaid, {{time}} s.",
+      "slow": "Duurde {{time}} s, normaal {{usual}}.",
+      "took": "Duurde {{time}} s.",
+      "general": "{{cause}} Een {{step}} kost je normaal {{time}} s."
+    },
+    "cross_shortest": "{{made}} draaiingen, kortst mogelijk {{best}}",
     "copy": "Kopiëren",
     "share": "Delen",
     "average_copied": "Gemiddelde gekopieerd",

@@ -156,6 +156,19 @@ $track-h-phone: 260px;
 		line-height: 1.25;
 		text-align: center;
 		color: $zt-text-muted;
+
+		&--lost {
+			color: rgb(var(--text-color));
+		}
+	}
+
+	// A step the card names as lost time, by how much.
+	&__lost {
+		display: block;
+		margin-top: 2px;
+		font-family: $zt-font-mono;
+		font-weight: 700;
+		white-space: nowrap;
 	}
 
 	// Desktop only: a phone reads the same figures on the Statistics tab.

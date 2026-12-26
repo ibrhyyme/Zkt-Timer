@@ -1,0 +1,110 @@
+@import '../../../../styles/config';
+
+.#{$namespace}-time-losses {
+	display: flex;
+	flex-direction: column;
+	gap: $zt-space-4;
+	width: 100%;
+
+	// About the height it settles at, so the sections below move little.
+	&--pending {
+		min-height: 16rem;
+	}
+
+	// The last range's numbers, while a long history is still being read for the new one.
+	&--stale {
+		opacity: 0.5;
+		transition: opacity 0s 0.2s;
+	}
+
+	&__lead {
+		font-size: 1rem;
+		font-weight: 600;
+		color: rgb(var(--text-color));
+	}
+
+	&__note {
+		margin-top: $zt-space-1;
+		font-size: 0.875rem;
+		color: $zt-text-muted;
+	}
+
+	&__head {
+		@include zt-eyebrow;
+		display: flex;
+		justify-content: space-between;
+		gap: $zt-space-4;
+		padding-bottom: $zt-space-2;
+		border-bottom: 1px solid $zt-card-border;
+	}
+
+	&__row {
+		display: grid;
+		grid-template-columns: minmax(12rem, auto) minmax(0, 1fr) auto;
+		column-gap: $zt-space-4;
+		align-items: baseline;
+		padding: $zt-space-2 0;
+		border-bottom: 1px solid $zt-card-border;
+
+		&:last-child {
+			border-bottom: 0;
+			padding-bottom: 0;
+		}
+	}
+
+	// Not one of the steps: a line above it, none between it and its note.
+	&__group--apart {
+		border-top: 1px solid $zt-card-border;
+		padding-top: $zt-space-2;
+	}
+
+	&__group--apart &__row {
+		border-bottom: 0;
+		padding-bottom: 0;
+	}
+
+	&__name {
+		font-weight: 600;
+		color: rgb(var(--text-color));
+	}
+
+	&__detail {
+		grid-row: 1;
+		grid-column: 2;
+		font-size: 0.875rem;
+		color: $zt-text-muted;
+	}
+
+	&__amount {
+		grid-row: 1;
+		grid-column: 3;
+		font-family: $zt-font-mono;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		color: rgb(var(--text-color));
+	}
+
+	&__empty {
+		padding: 2rem 1rem;
+		text-align: center;
+		font-size: 0.9rem;
+		color: rgb(var(--text-color));
+	}
+
+	// The detail under the name on a phone, the amount beside it.
+	@include bp-down($bp-sm) {
+		&__row {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+
+		&__detail {
+			grid-row: 2;
+			grid-column: 1 / -1;
+		}
+
+		&__amount {
+			grid-column: 2;
+		}
+	}
+}

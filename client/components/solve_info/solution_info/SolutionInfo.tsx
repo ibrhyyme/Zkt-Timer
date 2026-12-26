@@ -15,11 +15,14 @@ import CopyText from '../../common/copy_text/CopyText';
 import { getSolveStepsWithoutParents } from '../util/solution';
 import { getCrossRotation, getCrossSide, transformMoves } from '../util/cross_rotation';
 import { getStepDisplayName } from '../util/consts';
+import { insertUndone, stepMovesWithUndone, undoneRuns, withoutUndone } from '../util/undone_moves';
+import { useShortestCross } from '../util/useShortestCross';
+import { solveMoves } from '../../../db/solves/stats/time_loss';
 import block from '../../../styles/bem';
 import { Solve } from '../../../../server/schemas/Solve.schema';
 import ReplayPlayer, { GyroReplay } from './replay/ReplayPlayer';
 import { useFlattenedMoves } from './replay/useFlattenedMoves';
-import { buildSmartSolveCopyText, buildSmartSolveDetailedCopyText } from './solution_copy_text';
+import { buildSmartSolveCopyText, buildSmartSolveDetailedCopyText, GyroCopyMoves } from './solution_copy_text';
 import { parseSmartTurns } from '../../../../shared/smart_cube/parse_turns';
 import {
 	ReconstructionToken,
@@ -105,10 +108,15 @@ export default function SolutionInfo(props: Props) {
 	// re-renders this on every move it plays.
 	const stepTurnsKey = steps.map((s) => s.turns || '').join('|');
 	const stepNamesKey = steps.map((s) => s.step_name).join('|');
+	// Moves made and taken back (the card's mistakes, whether or not they cost time).
+	const moves = solveMoves(solve);
+	const { runs, stepEnds } = useMemo(() => ({ runs: undoneRuns(moves), stepEnds: moves?.stepEnds || [] }), [moves]);
 	const ranges = useMemo(() => {
 		if (!solve.smart_turns) return null;
+		// The step moves do not say where moves that cancel out belong; the steps' times do.
+		if (runs.length) return stepEnds.map((end, i): [number, number] => [i ? stepEnds[i - 1] : 0, end]);
 		return splitTurnsBySteps(parseSmartTurns(solve.smart_turns).map((tu) => tu.turn), stepTurnsKey.split('|'));
-	}, [solve.smart_turns, stepTurnsKey]);
+	}, [solve.smart_turns, stepTurnsKey, runs, stepEnds]);
 
 	// The two side colours of the slot each F2L step filled, played out on a cube from the
 	// recorded turns; any smart solve has them, gyro or not.
@@ -133,16 +141,21 @@ export default function SolutionInfo(props: Props) {
 		const turns = parseSmartTurns(solve.smart_turns);
 		if (!turns.length) return null;
 		const names = stepNamesKey.split('|');
+		// Read without the moves taken back, which change nothing, and put them in after.
+		const kept = withoutUndone(turns, runs);
+		const keptBefore = (raw: number) => kept.index.filter((i) => i < raw).length;
+		const keptRanges = ranges.map(([start, end]): [number, number] => [keptBefore(start), keptBefore(end)]);
 		const { holding, tokens } = reconstructFromState(
-			turns,
-			ranges.map((range, i) => ({
+			kept.turns,
+			keptRanges.map((range, i) => ({
 				range,
 				slot: slotFaces?.[i] ? ([slotFaces[i]!.left, slotFaces[i]!.right] as const) : null,
 				algs: names[i] === 'oll' ? lastLayerAlgs?.oll : names[i] === 'pll' ? lastLayerAlgs?.pll : null,
 			})),
 			rotation
 		);
-		const byStep = ranges.map(([start, end]) => tokens.filter((k) => k.rawStart >= start && k.rawStart < end));
+		const readByStep = keptRanges.map(([start, end]) => tokens.filter((k) => k.rawStart >= start && k.rawStart < end));
+		const byStep = runs.length ? insertUndone(readByStep, holding, turns, kept.index, stepEnds, runs) : readByStep;
 		const offsets: number[] = [];
 		let at = 0;
 		for (const stepTokens of byStep) {
@@ -166,7 +179,7 @@ export default function SolutionInfo(props: Props) {
 			frames: framesAlongTokens(byStep.flat(), holding),
 			t0,
 		};
-	}, [isGyroSolve, solve.smart_turns, ranges, slotFaces, stepNamesKey, rotation, lastLayerAlgs]);
+	}, [isGyroSolve, solve.smart_turns, ranges, runs, stepEnds, slotFaces, stepNamesKey, rotation, lastLayerAlgs]);
 	const gyroReplay = useMemo(
 		(): GyroReplay | null =>
 			reading && {
@@ -180,24 +193,35 @@ export default function SolutionInfo(props: Props) {
 	);
 	const readingByStep: ReconstructionToken[][] | null = reading?.byStep || null;
 	const holdingShown = reading ? reading.holding : rotation;
+	const isUndone = (raw: number) => runs.some((run) => raw >= run.from && raw <= run.to);
+
+	// The plain rows with the moves taken back in their places; null leaves the step's own text.
+	const plainMoves = useMemo(() => {
+		if (reading || !ranges || !runs.length) return null;
+		const turns = parseSmartTurns(solve.smart_turns);
+		return ranges.map((range) => stepMovesWithUndone(turns, range, runs));
+	}, [reading, ranges, runs, solve.smart_turns]);
+	const shownSteps = plainMoves
+		? steps.map((step, i) => ({ ...step, turns: plainMoves[i].map((k) => k.move).join(' ') }))
+		: steps;
+	const shortestCross = useShortestCross(solve);
 
 	// Replay state — SolutionInfo tutuyor, ReplayPlayer'a controlled prop olarak geciyor.
 	// Boylece tablo da aktif hamleyi highlight edebilir + step row'a tiklanca seek edebilir.
 	// currentMoveIdx FLAT QUARTER index'i (U3 → 3 ayri quarter). Token highlight icin
 	// tokenStartIndices/tokenQuarterCounts kullaniyoruz.
 	const [currentMoveIdx, setCurrentMoveIdx] = useState(0);
-	const { stepStartIndices, tokenStartIndices, tokenQuarterCounts } = useFlattenedMoves(steps);
+	const { stepStartIndices, tokenStartIndices, tokenQuarterCounts } = useFlattenedMoves(shownSteps);
 
 	// Both clipboard texts come from the steps and rotation the table below renders, so what
 	// is copied is what is on screen (see solution_copy_text.ts).
 	const copyText = buildSmartSolveCopyText(t, solve);
-	const detailedCopyText = buildSmartSolveDetailedCopyText(
-		t,
-		solve,
-		steps,
-		rotation,
-		reading ? { holding: reading.holding, byStep: reading.byStep.map((tokens) => tokens.map((k) => k.move)) } : undefined
-	);
+	let copyMoves: GyroCopyMoves | undefined;
+	if (reading) copyMoves = { holding: reading.holding, byStep: reading.byStep.map((tokens) => tokens.map((k) => k.move)) };
+	else if (plainMoves) {
+		copyMoves = { holding: rotation, byStep: plainMoves.map((moves) => moves.map((k) => transformMoves(k.move, rotation))) };
+	}
+	const detailedCopyText = buildSmartSolveDetailedCopyText(t, solve, steps, rotation, copyMoves);
 
 	return (
 		<div className={b()}>
@@ -223,7 +247,7 @@ export default function SolutionInfo(props: Props) {
 						</tr>
 					</thead>
 					<tbody>
-						{steps.map((step, sIdx) => {
+						{shownSteps.map((step, sIdx) => {
 							const isCross = step.step_name === 'cross';
 							const stepStartGlobal = reading ? reading.offsets[sIdx] : (stepStartIndices[sIdx] ?? 0);
 							// Step toplam quarter sayisi = sIdx step'inin tum tokenlarinin quarter toplam'i
@@ -257,7 +281,11 @@ export default function SolutionInfo(props: Props) {
 											return (
 												<span
 													key={`${sIdx}-g${kIdx}`}
-													className={b('move', { rotation: token.kind === 'rotation', current: isCurrent })}
+													className={b('move', {
+														rotation: token.kind === 'rotation',
+														undone: token.raws.some(isUndone),
+														current: isCurrent,
+													})}
 													onClick={(e) => {
 														e.stopPropagation();
 														setCurrentMoveIdx(position + 1);
@@ -282,7 +310,7 @@ export default function SolutionInfo(props: Props) {
 											return (
 												<span
 													key={`${sIdx}-${mIdx}`}
-													className={b('move', { current: isCurrent })}
+													className={b('move', { undone: !!plainMoves?.[sIdx][mIdx]?.undone, current: isCurrent })}
 													onClick={(e) => {
 														e.stopPropagation();
 														setCurrentMoveIdx(tokenStart + tokenQuarters);
@@ -292,6 +320,14 @@ export default function SolutionInfo(props: Props) {
 												</span>
 											);
 										})}
+										{/* The line keeps its place until the solver answers. */}
+										{isCross && shortestCross && (
+											<div className={b('shortest')}>
+												{shortestCross.best === null
+													? '\u00A0'
+													: t('solve_info.cross_shortest', { made: shortestCross.made, best: shortestCross.best })}
+											</div>
+										)}
 									</td>
 								</tr>
 							);
@@ -309,7 +345,7 @@ export default function SolutionInfo(props: Props) {
 			<div className={b('column', { replay: true })}>
 				<ReplayPlayer
 					solve={solve}
-					steps={steps}
+					steps={shownSteps}
 					rotation={holdingShown}
 					gyroReplay={gyroReplay}
 					currentMoveIdx={currentMoveIdx}

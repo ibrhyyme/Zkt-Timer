@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import TabBar, { TabBarTab } from '../../common/tab_bar/TabBar';
 import SolutionInfo from '../solution_info/SolutionInfo';
@@ -16,13 +16,16 @@ import SolveScramble from '../solve_card/SolveScramble';
 import Empty from '../../common/empty/Empty';
 import Loading from '../../common/loading/Loading';
 import { solveTurns } from '../../../lib/pb_share/solve_data';
+import { getSolveLosses } from '../../../db/solves/stats/time_loss';
+import SolveLosses from '../solve_losses/SolveLosses';
+import { SHOWN_LOSSES } from '../util/loss_text';
 import './SmartSolveLayout.scss';
 
 const b = block('solve-info');
 const bs = block('solve-info-smart');
 
 export default function SmartSolveLayout(props: SolveLayoutProps) {
-	const { solve, user, mobileMode, handleDone, initialTab, detailState } = props;
+	const { solve, dbSolve, dnf, disabled, user, mobileMode, handleDone, initialTab, detailState } = props;
 
 	const { t } = useTranslation();
 	const me = useMe();
@@ -52,9 +55,17 @@ export default function SmartSolveLayout(props: SolveLayoutProps) {
 		{ label: t('solve_info.tps'), value: tpsValue === null ? '-' : tpsValue.toFixed(2) }
 	);
 
+	// One list for the box, the chart and the table. Worked out with the first drawing, so the
+	// tabs under the box never move. Only the owner's card is held against a history.
+	const own = !!dbSolve && !disabled;
+	const losses = useMemo(
+		() => (showProOverlay ? [] : getSolveLosses({ ...solve, dnf }, own).slice(0, SHOWN_LOSSES)),
+		[solve, dnf, own, showProOverlay]
+	);
+
 	const pageMap: Record<SmartSolveTab, React.ReactNode> = {
-		overview: <SmartOverviewTab solve={solve} />,
-		stats: <StepsTable solve={solve} />,
+		overview: <SmartOverviewTab solve={solve} losses={losses} />,
+		stats: <StepsTable solve={solve} losses={losses} />,
 		// An older solve's moves are not kept on the device (step_rows.ts); its steps and
 		// times still show on the other tabs.
 		solution:
@@ -87,6 +98,8 @@ export default function SmartSolveLayout(props: SolveLayoutProps) {
 					</div>
 				))}
 			</div>
+
+			<SolveLosses losses={losses} own={own} />
 
 			<SolveScramble scramble={solve.scramble} />
 

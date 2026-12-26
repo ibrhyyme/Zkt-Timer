@@ -315,10 +315,24 @@
       "sessions": "Sesi aktif",
       "sessions_sub": "Rata-rata {{avg}} solve/sesi"
     },
+    "losses": {
+      "title": "Di mana waktumu terbuang",
+      "average": "Rata-rata waktumu terbuang {{time}} dtk per solve.",
+      "compared": "masing-masing dibandingkan dengan waktu normalmu sebelumnya",
+      "total": "Total terbuang",
+      "cause_waited": "kebanyakan menunggu sebelum mulai",
+      "cause_paused": "kebanyakan tersendat di tengah langkah",
+      "cause_undone": "kebanyakan gerakan yang dibatalkan",
+      "undone": "Gerakan yang dibatalkan",
+      "undone_checked": "{{value}} solve dengan gerakan di perangkat ini diperiksa",
+      "undone_note": "Sebagian sudah terhitung di langkah-langkah di atas, jadi tidak masuk rata-rata.",
+      "none": "Tidak ada waktu terbuang yang jelas di rentang ini.",
+      "too_few": "Belum cukup solve untuk dibandingkan. Butuh minimal 10 solve untuk mengetahui waktu normalmu di satu langkah.",
+      "locked": "Lihat di langkah mana waktumu terbuang, seberapa banyak, dan kenapa"
+    },
     "splits": {
       "empty": "Tidak ada solve smart cube.",
       "eyebrow": "Rata-rata dari {{value}} solve smart cube",
-      "bottleneck": "Waktumu paling banyak terbuang di {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2775,6 +2789,19 @@
     "time_label": "Waktu",
     "deleted_from_other_device": "Solve ini telah dihapus dari perangkat lain",
     "moves_need_connection": "Gerakan solve lama disimpan di server, bukan di perangkat ini. Buka lagi solve ini saat kamu online.",
+    "loss": {
+      "title": "Waktu terbuang",
+      "amount": "{{time}} dtk",
+      "biggest": "{{step}}: {{time}} dtk terbuang",
+      "waited": "Kamu menunggu {{time}} dtk sebelum mulai, biasanya {{usual}}.",
+      "paused": "Kamu tersendat total {{time}} dtk selama langkah ini.",
+      "undone": "Kamu membuat {{moves}} gerakan lalu membatalkannya, {{time}} dtk.",
+      "undone_other": "{{moves}} gerakan dibuat lalu dibatalkan, {{time}} dtk.",
+      "slow": "Butuh {{time}} dtk, biasanya {{usual}}.",
+      "took": "Butuh {{time}} dtk.",
+      "general": "{{cause}} {{step}} kamu biasanya {{time}} dtk."
+    },
+    "cross_shortest": "{{made}} gerakan, terpendek {{best}}",
     "copy": "Salin",
     "share": "Bagikan",
     "average_copied": "Rata-rata disalin",

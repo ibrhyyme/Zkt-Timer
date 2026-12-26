@@ -327,10 +327,24 @@
       "sessions": "Aktivní sessions",
       "sessions_sub": "Průměrně {{avg}} složení/session"
     },
+    "losses": {
+      "title": "Kde ztrácíš čas",
+      "average": "Průměrná ztráta na složení: {{time}} s.",
+      "compared": "každé porovnané s tvým běžným časem před ním",
+      "total": "Celkem ztraceno",
+      "cause_waited": "hlavně čekání před začátkem",
+      "cause_paused": "hlavně záseky uprostřed kroku",
+      "cause_undone": "hlavně vrácené tahy",
+      "undone": "Vrácené tahy",
+      "undone_checked": "zkontrolovaná složení s tahy v tomto zařízení: {{value}}",
+      "undone_note": "Částečně se překrývá s kroky výše, proto se do průměru nepočítá.",
+      "none": "V tomto rozsahu není žádná jasná ztráta.",
+      "too_few": "Zatím je málo složení na porovnání. Pro tvůj běžný čas kroku je potřeba aspoň 10 složení.",
+      "locked": "Podívej se, ve kterém kroku ztrácíš čas, kolik a proč"
+    },
     "splits": {
       "empty": "Nenalezena žádná složení se smart kostkou.",
       "eyebrow": "Průměr z {{value}} složení se smart kostkou",
-      "bottleneck": "Nejvíc času ztrácíš v fázi {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2850,6 +2864,19 @@
     "time_label": "Čas",
     "deleted_from_other_device": "Toto složení bylo smazáno z jiného zařízení",
     "moves_need_connection": "Tahy starších složení jsou uložené na serveru, ne v tomto zařízení. Otevři toto složení znovu, až budeš online.",
+    "loss": {
+      "title": "Ztracený čas",
+      "amount": "{{time}} s",
+      "biggest": "{{step}}: ztráta {{time}} s",
+      "waited": "Čekání před začátkem: {{time}} s, obvykle {{usual}}.",
+      "paused": "Záseky během kroku: celkem {{time}} s.",
+      "undone": "Tahy provedené a vrácené zpět: {{moves}} ({{time}} s).",
+      "undone_other": "Tahy provedené a vrácené zpět: {{moves}} ({{time}} s).",
+      "slow": "Trvalo {{time}} s, obvykle {{usual}}.",
+      "took": "Trvalo {{time}} s.",
+      "general": "{{cause}} Tvůj běžný čas na {{step}} je {{time}} s."
+    },
+    "cross_shortest": "Tahy: {{made}}, nejkratší řešení: {{best}}",
     "copy": "Kopírovat",
     "share": "Sdílet",
     "average_copied": "Průměr zkopírován",

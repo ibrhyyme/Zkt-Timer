@@ -50,8 +50,6 @@ export default function PhaseSplits() {
 
 	const max = Math.max(...result.phases.map((p) => p.avg), 0.001);
 	const total = result.phases.reduce((s, p) => s + p.avg, 0);
-	const bottleneckKey = result.bottleneck;
-	const bottleneckLabel = bottleneckKey ? t(`stats.splits.phase.${bottleneckKey}`) : '';
 
 	return (
 		<div className={b()}>
@@ -59,21 +57,15 @@ export default function PhaseSplits() {
 				<span className={b('eyebrow')}>
 					{t('stats.splits.eyebrow', {value: result.totalSampleCount})}
 				</span>
-				{bottleneckKey && (
-					<span className={b('insight')}>
-						{t('stats.splits.bottleneck', {phase: bottleneckLabel})}
-					</span>
-				)}
 			</div>
 			<div className={b('list')}>
 				{result.phases.map((phase) => {
 					const key = phase.key;
 					const widthPct = (phase.avg / max) * 100;
 					const totalPct = total > 0 ? (phase.avg / total) * 100 : 0;
-					const isBottleneck = bottleneckKey === key;
 
 					return (
-						<div key={key} className={b('row', {[key]: true, bottleneck: isBottleneck})}>
+						<div key={key} className={b('row', {[key]: true})}>
 							<span className={b('label')}>{t(`stats.splits.phase.${key}`)}</span>
 							<div className={b('track')}>
 								<div className={b('fill')} style={{width: `${widthPct}%`}} />

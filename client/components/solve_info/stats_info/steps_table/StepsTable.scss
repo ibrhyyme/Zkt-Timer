@@ -73,6 +73,15 @@
 		color: $zt-text-muted;
 	}
 
+	// A step the card names as lost time, by how much.
+	&__lost {
+		display: block;
+		font-family: 'Roboto Mono', ui-monospace, monospace;
+		font-size: 0.85em;
+		font-weight: 600;
+		color: $zt-text-muted;
+	}
+
 	// The green columns keep their unit in the same colour.
 	&__cumulative &__unit,
 	&__total-row &__unit {

@@ -319,10 +319,24 @@
       "sessions": "Active sessions",
       "sessions_sub": "Avg {{avg}} solves/session"
     },
+    "losses": {
+      "title": "Where you lose time",
+      "average": "You lost {{time}} s per solve on average.",
+      "compared": "each compared with your normal up to then",
+      "total": "Total lost",
+      "cause_waited": "mostly waiting before the start",
+      "cause_paused": "mostly getting stuck mid-step",
+      "cause_undone": "mostly moves taken back",
+      "undone": "Moves taken back",
+      "undone_checked": "checked {{value}} solves whose moves are on this device",
+      "undone_note": "Partly overlaps with the steps above, so it is not in the average.",
+      "none": "No clear loss in this range.",
+      "too_few": "Not enough solves to compare yet. A step needs at least 10 solves before its normal can be worked out.",
+      "locked": "See which step costs you time, how much and why"
+    },
     "splits": {
       "empty": "No smart cube solves found.",
       "eyebrow": "Average of {{value}} smart cube solves",
-      "bottleneck": "You lose the most time in {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2800,6 +2814,19 @@
     "time_label": "Time",
     "deleted_from_other_device": "This solve was deleted from another device",
     "moves_need_connection": "Moves of older solves are kept on the server, not on this device. Open this solve again when you're online.",
+    "loss": {
+      "title": "Time lost",
+      "amount": "{{time}} s",
+      "biggest": "{{step}}: you lost {{time}} s",
+      "waited": "You waited {{time}} s before starting, your usual is {{usual}}.",
+      "paused": "You got stuck for {{time}} s in total during the step.",
+      "undone": "You made {{moves}} moves and took them back, {{time}} s.",
+      "undone_other": "{{moves}} moves made and taken back, {{time}} s.",
+      "slow": "Took {{time}} s, your usual is {{usual}}.",
+      "took": "Took {{time}} s.",
+      "general": "{{cause}} Your {{step}}s usually take {{time}} s."
+    },
+    "cross_shortest": "{{made}} moves, shortest possible {{best}}",
     "copy": "Copy",
     "share": "Share",
     "average_copied": "Average copied",

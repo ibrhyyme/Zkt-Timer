@@ -25,10 +25,26 @@
 				min-width: 0;
 				width: 100%;
 
+				// Only the words wrap: a number keeps to one line, a step name breaks between words.
+				th,
+				td:first-child {
+					white-space: normal;
+				}
+
+				th {
+					word-break: break-word;
+				}
+
+				// Room for the whole numbers.
 				th,
 				td {
-					white-space: normal;
-					word-break: break-word;
+					&:not(:first-child) {
+						padding-left: 2px;
+					}
+
+					&:not(:last-child) {
+						padding-right: 2px;
+					}
 				}
 			}
 		}

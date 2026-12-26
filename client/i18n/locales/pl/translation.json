@@ -327,10 +327,24 @@
       "sessions": "Aktywne sesje",
       "sessions_sub": "Śr. {{avg}} ułożeń/sesję"
     },
+    "losses": {
+      "title": "Gdzie tracisz czas",
+      "average": "Średnia strata na ułożenie: {{time}} s.",
+      "compared": "każde porównane z twoim normalnym czasem sprzed niego",
+      "total": "Łącznie stracone",
+      "cause_waited": "głównie czekanie przed startem",
+      "cause_paused": "głównie zacięcia w środku etapu",
+      "cause_undone": "głównie cofnięte ruchy",
+      "undone": "Cofnięte ruchy",
+      "undone_checked": "sprawdzone ułożenia z ruchami na tym urządzeniu: {{value}}",
+      "undone_note": "Częściowo pokrywa się z etapami powyżej, więc nie wchodzi do średniej.",
+      "none": "Brak wyraźnych strat w tym zakresie.",
+      "too_few": "Za mało ułożeń do porównania. Żeby poznać twój normalny czas etapu, potrzeba co najmniej 10 ułożeń.",
+      "locked": "Zobacz, na którym etapie tracisz czas, ile i dlaczego"
+    },
     "splits": {
       "empty": "Nie znaleziono ułożeń na smart cube.",
       "eyebrow": "Średnia z {{value}} ułożeń na smart cube",
-      "bottleneck": "Najwięcej czasu tracisz na: {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2850,6 +2864,19 @@
     "time_label": "Czas",
     "deleted_from_other_device": "To ułożenie zostało usunięte z innego urządzenia",
     "moves_need_connection": "Ruchy starszych ułożeń są przechowywane na serwerze, nie na tym urządzeniu. Otwórz to ułożenie ponownie, gdy będziesz online.",
+    "loss": {
+      "title": "Stracony czas",
+      "amount": "{{time}} s",
+      "biggest": "{{step}}: strata {{time}} s",
+      "waited": "Czekanie przed startem: {{time}} s, zwykle {{usual}}.",
+      "paused": "Zacięcia w trakcie etapu: łącznie {{time}} s.",
+      "undone": "Ruchy wykonane i cofnięte: {{moves}} ({{time}} s).",
+      "undone_other": "Ruchy wykonane i cofnięte: {{moves}} ({{time}} s).",
+      "slow": "Trwało {{time}} s, zwykle {{usual}}.",
+      "took": "Trwało {{time}} s.",
+      "general": "{{cause}} Twój {{step}} trwa zwykle {{time}} s."
+    },
+    "cross_shortest": "Ruchy: {{made}}, najkrótsze rozwiązanie: {{best}}",
     "copy": "Kopiuj",
     "share": "Udostępnij",
     "average_copied": "Skopiowano średnią",

@@ -12,11 +12,13 @@ import PhaseSplits from './phase_splits/PhaseSplits';
 import SessionStepsTable from '../../sessions/smart_cube_steps_table/SessionStepsTable';
 import SmartCubeStatsGrid from './smart_cube_grid/SmartCubeStatsGrid';
 import CaseSection from './cases/CaseSection';
+import TimeLosses from './time_losses/TimeLosses';
 import SubStats from '../common/sub_stats/SubStats';
 import StatsViewToggle, {StatsView} from './view_toggle/StatsViewToggle';
 import {StatsContext} from '../Stats';
 import {useSolveDb} from '../../../util/hooks/useSolveDb';
 import {fetchSolveCount} from '../../../db/solves/query';
+import {bucketHasMethodSteps} from '../../../../shared/util/solve/solve_steps';
 
 const b = block('cube-stats');
 
@@ -36,6 +38,7 @@ export default function CubeStats() {
 		[filterOptions, solveUpdate]
 	);
 	const hasSmartCubeData = smartCubeCount > 0;
+	const hasSteps = bucketHasMethodSteps(filterOptions.cube_type as string, filterOptions.scramble_subset as string);
 
 	// Smart cube solve yoksa view'i her zaman 'all' tut (toggle gosterilmiyor zaten)
 	const activeView: View = hasSmartCubeData ? view : 'all';
@@ -86,6 +89,13 @@ export default function CubeStats() {
 							<SmartCubeStatsGrid filterOptions={filterOptions} lastN={smartLastN} />
 						</StatModule>
 					</StatSection>
+					{hasSteps && (
+						<StatSection title={t('stats.losses.title')}>
+							<StatModule>
+								<TimeLosses />
+							</StatModule>
+						</StatSection>
+					)}
 					<StatSection title={t('stats_page.cases')} className={b('cases')}>
 						<StatModule>
 							<CaseSection />

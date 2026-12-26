@@ -4,6 +4,8 @@ import block from '../../../../styles/bem';
 import { Solve } from '../../../../../server/schemas/Solve.schema';
 import { getTimeString } from '../../../../util/time';
 import { getStepTimeBars, getTimeAxis } from '../../util/solution';
+import { lossAmount, lossMark } from '../../util/loss_text';
+import { SolveLoss } from '../../../../../shared/util/solve/time_loss';
 import './SmartOverviewTab.scss';
 
 const b = block('solve-info-smart-overview');
@@ -21,10 +23,12 @@ const AXIS_GAP = 4;
 
 interface Props {
 	solve: Solve;
+	/** The steps the card names as lost time: the same ones are marked here. */
+	losses: SolveLoss[];
 }
 
 export default function SmartOverviewTab(props: Props) {
-	const { solve } = props;
+	const { solve, losses } = props;
 	const { t } = useTranslation();
 
 	const bars = getStepTimeBars(solve);
@@ -58,6 +62,7 @@ export default function SmartOverviewTab(props: Props) {
 						const tps = bar.tps ? bar.tps.toFixed(2) : '-';
 						const recognition = getTimeString(bar.recognition, 2);
 						const execution = getTimeString(bar.execution, 2);
+						const loss = losses.find((l) => l.step === bar.key);
 
 						return (
 							<div
@@ -65,7 +70,7 @@ export default function SmartOverviewTab(props: Props) {
 								className={b('column')}
 								role="img"
 								tabIndex={0}
-								aria-label={`${bar.name}: ${t('solve_info.recognition')} ${recognition}, ${t('solve_info.execution')} ${execution}, ${t('solve_info.turns')} ${bar.turns}, ${t('solve_info.tps')} ${tps}`}
+								aria-label={`${bar.name}: ${t('solve_info.recognition')} ${recognition}, ${t('solve_info.execution')} ${execution}, ${t('solve_info.turns')} ${bar.turns}, ${t('solve_info.tps')} ${tps}${loss ? `, ${lossAmount(loss, t)}` : ''}`}
 							>
 								<div className={b('track')}>
 									<div className={b('stack')}>
@@ -116,7 +121,10 @@ export default function SmartOverviewTab(props: Props) {
 										</div>
 									</div>
 								</div>
-								<div className={b('label')}>{bar.axisName}</div>
+								<div className={b('label', { lost: !!loss })}>
+									{bar.axisName}
+									{loss && <span className={b('lost')}>{lossMark(loss)}</span>}
+								</div>
 							</div>
 						);
 					})}

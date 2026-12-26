@@ -12,6 +12,8 @@ const ladderBlock = block('live-analysis');
  * its type, so it can only be placed once.
  */
 export const LIVE_ANALYSIS_SLOT_ID = 'zt-live-analysis-slot';
+/** Where the ladder puts its one line about the solve, at the bottom of the card. */
+export const LIVE_ANALYSIS_NOTE_ID = 'zt-live-analysis-note';
 
 /** Type size the measured scale multiplies, and the range it may land in. */
 const BASE_FONT_PX = 20;
@@ -36,6 +38,8 @@ const SIDE_GAP_PX = 10;
 const STACKED_CLASS = 'zt-live-analysis-slot--split-stacked';
 /** Split hidden, for the width half of the measurement only. */
 const MEASURE_CLASS = 'zt-live-analysis-slot--measuring';
+/** The ladder is taller than the card. */
+const SCROLLS_CLASS = 'zt-live-analysis-slot--scrolls';
 
 /**
  * The body of the live phase analysis module.
@@ -55,6 +59,7 @@ export default function LiveAnalysisSlot() {
 	const { t } = useTranslation();
 	const rootRef = useRef<HTMLDivElement>(null);
 	const targetRef = useRef<HTMLDivElement>(null);
+	const noteRef = useRef<HTMLDivElement>(null);
 
 	const fit = useCallback(() => {
 		const root = rootRef.current;
@@ -138,8 +143,17 @@ export default function LiveAnalysisSlot() {
 		const scale = stacked ? stackedScale : inlineScale;
 		if (!scale) return;
 
+		const setSize = (px: number) => root.style.setProperty('--zt-live-scale', String(px / BASE_FONT_PX));
 		const size = Math.min(MAX_FONT_PX, Math.max(MIN_FONT_PX, Math.floor(BASE_FONT_PX * scale)));
-		root.style.setProperty('--zt-live-scale', String(size / BASE_FONT_PX));
+		setSize(size);
+
+		// The note is no part of the measurement: it takes the room the ladder leaves, which is
+		// nearly always enough. Only where it is not does the type give up a few pixels. A card
+		// that already scrolls keeps its size, and the note stays in view at the bottom.
+		const scrolls = target.scrollHeight > availableHeight;
+		root.classList.toggle(SCROLLS_CLASS, scrolls);
+		if (scrolls || !noteRef.current?.textContent) return;
+		for (let px = size - 1; px >= MIN_FONT_PX && root.scrollHeight > availableHeight; px--) setSize(px);
 	}, []);
 
 	useEffect(() => {
@@ -156,7 +170,7 @@ export default function LiveAnalysisSlot() {
 		resize.observe(root);
 
 		const mutation = new MutationObserver(fit);
-		mutation.observe(target, { childList: true, subtree: true, characterData: true });
+		mutation.observe(root, { childList: true, subtree: true, characterData: true });
 
 		return () => {
 			resize.disconnect();
@@ -168,6 +182,7 @@ export default function LiveAnalysisSlot() {
 		<div className={b()} ref={rootRef}>
 			<div id={LIVE_ANALYSIS_SLOT_ID} className={b('target')} ref={targetRef} />
 			<span className={b('hint')}>{t('timer_tiles.live_analysis_hint')}</span>
+			<div id={LIVE_ANALYSIS_NOTE_ID} className={b('note')} ref={noteRef} />
 		</div>
 	);
 }

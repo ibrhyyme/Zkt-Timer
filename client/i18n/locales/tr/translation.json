@@ -319,10 +319,24 @@
       "sessions": "Aktif seans",
       "sessions_sub": "Ortalama {{avg}} çözüm/seans"
     },
+    "losses": {
+      "title": "Nerede kaybediyorsun",
+      "average": "Çözüm başına ortalama {{time}} sn kaybettin.",
+      "compared": "her biri o günkü normalinle kıyaslandı",
+      "total": "Toplam kayıp",
+      "cause_waited": "çoğu başlamadan bekleme",
+      "cause_paused": "çoğu adımın ortasında takılma",
+      "cause_undone": "çoğu geri alınan hamle",
+      "undone": "Geri alınan hamleler",
+      "undone_checked": "hamlesi bu cihazda olan {{value}} çözüme bakıldı",
+      "undone_note": "Adım kayıplarıyla kısmen örtüşüyor, bu yüzden ortalamaya eklenmedi.",
+      "none": "Bu aralıkta belirgin bir kayıp yok.",
+      "too_few": "Henüz kıyaslayacak kadar çözüm yok. Bir adımın normali en az 10 çözümle çıkar.",
+      "locked": "Hangi adımda, ne kadar ve neden kaybettiğini gör"
+    },
     "splits": {
       "empty": "Smart küp ile çözüm bulunamadı.",
       "eyebrow": "{{value}} smart küp çözümünün ortalaması",
-      "bottleneck": "En çok {{phase}}'de zaman kaybediyorsun",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2786,6 +2800,19 @@
     "time_label": "Süre",
     "deleted_from_other_device": "Bu çözüm başka bir cihazdan silinmiş",
     "moves_need_connection": "Eski çözümlerin hamleleri cihazında değil, sunucuda durur. İnternete bağlıyken bu çözümü yeniden aç.",
+    "loss": {
+      "title": "Zaman kaybı",
+      "amount": "{{time}} sn",
+      "biggest": "{{step}}: {{time}} sn kaybettin",
+      "waited": "Başlamadan {{time}} sn bekledin, normalin {{usual}}.",
+      "paused": "Adım içinde toplam {{time}} sn takıldın.",
+      "undone": "{{moves}} hamle yapıp geri aldın, {{time}} sn.",
+      "undone_other": "{{moves}} hamle yapılıp geri alındı, {{time}} sn.",
+      "slow": "{{time}} sn sürdü, normalin {{usual}}.",
+      "took": "{{time}} sn sürdü.",
+      "general": "{{cause}} Genel {{step}} süren {{time}} sn."
+    },
+    "cross_shortest": "{{made}} hamle, en kısası {{best}}",
     "copy": "Kopyala",
     "share": "Paylaş",
     "average_copied": "Average kopyalandı",

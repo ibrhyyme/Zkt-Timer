@@ -1,4 +1,5 @@
 import React, { useContext } from 'react';
+import ReactDOM from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { TimerContext } from '../Timer';
 import { useLiveAnalysis } from '../../../util/hooks/useLiveAnalysis';
@@ -12,10 +13,18 @@ import { effectiveAnalysisMode, liveResultFromStepRows, resolveAnalysisMethod } 
 import { useSolveDb } from '../../../util/hooks/useSolveDb';
 import { getSolveDb } from '../../../db/solves/init';
 import { stepRowsForStoredSolve } from '../../../../shared/util/solve/solve_steps';
+import { useMe } from '../../../util/hooks/useMe';
+import { canSeeSmartAnalysis } from '../../../lib/pro';
+import { lossStepName, lossTime } from '../../solve_info/util/loss_text';
+import { isLostPhase, phaseIdToStepKeys, useSolveLosses } from './LiveAnalysisLosses';
+import { LIVE_ANALYSIS_NOTE_ID } from './LiveAnalysisSlot';
 
 const b = block('live-analysis');
 
-const F2L_PAIRS = ['f2l_1', 'f2l_2', 'f2l_3', 'f2l_4'];
+const TEXT_COLOR = 'rgb(var(--text-color))';
+const TIME_COLOR = '#60a5fa';
+/** A step the solve lost time in. */
+const LOST_TIME_COLOR = 'rgb(var(--warning-color))';
 
 // Roux and ZZ rows carry the engine's step id as their label; the per-phase breakdown
 // needs a name a reader recognises.
@@ -29,41 +38,6 @@ const STEP_SHORT_NAMES: Record<string, string> = {
     block_2: 'Block 2',
     ll: 'LL',
 };
-
-// Row id -> the engine steps it covers. A combined row (F2L in the four-step ladder, CF and
-// OP in the two-step one) covers several: it used to borrow a single step's flags, so one
-// skipped fourth pair marked the whole F2L row as a skip and dropped its time from the sum.
-function phaseIdToStepKeys(id: string): string[] {
-    switch (id) {
-        case 'Cross': return ['cross'];
-        case 'F2L': return F2L_PAIRS;
-        case 'F2L_1': return ['f2l_1'];
-        case 'F2L_2': return ['f2l_2'];
-        case 'F2L_3': return ['f2l_3'];
-        case 'F2L_4': return ['f2l_4'];
-        case 'OLL':
-        case 'OLL_CO':
-            return ['oll'];
-        case 'OLL_EO': return ['eo'];
-        case 'PLL':
-        case 'PLL_EP':
-            return ['pll'];
-        case 'PLL_CP': return ['cp'];
-        case 'CF': return ['cross', ...F2L_PAIRS];
-        case 'OP': return ['oll', 'pll'];
-        // Roux and ZZ step ids are used verbatim as row ids.
-        case 'fb':
-        case 'sb':
-        case 'cmll':
-        case 'lse':
-        case 'eoline':
-        case 'block_1':
-        case 'block_2':
-        case 'll':
-            return [id];
-        default: return [];
-    }
-}
 
 export default function LiveAnalysisOverlay({
     startState,
@@ -163,6 +137,10 @@ export default function LiveAnalysisOverlay({
         // Keyed by the moves, not the object: the save swaps the source for the stored row
         // without changing what it holds.
     }, [finishedSource?.smart_turns, finishedSource?.scramble, storedRows, analysisMode]);
+
+    // Where it lost time, behind the same lock as the solve card's analysis.
+    const canSeeLosses = canSeeSmartAnalysis(useMe());
+    const losses = useSolveLosses(storedSolve || null, canSeeLosses && analysisMode !== 'none' && is3x3);
 
     // ── DEBUG: Activated with window.__SMART_DEBUG__ = true ──
     // Dumps every analysis change during solve + correctedAnalysis when solve finishes
@@ -483,6 +461,7 @@ export default function LiveAnalysisOverlay({
                     // leaving it out stopped the running total short of the solve.
                     cumulative += p.time || 0;
                     const showCumulative = idx > 0 && !p.skipped;
+                    const timeColor = isLostPhase(p.id, losses) ? LOST_TIME_COLOR : TIME_COLOR;
 
                     const timeStr = getTimeString(p.time || 0, 2);
                     const [sec, dec] = timeStr.split('.');
@@ -533,7 +512,7 @@ export default function LiveAnalysisOverlay({
                     const movesTag = !mobile && !p.skipped && p.moves > 0 ? (
                         <span
                             className={b('moves')}
-                            style={{ fontSize: '0.45em', fontWeight: 600, color: '#fff', marginLeft: '0.4em' }}
+                            style={{ fontSize: '0.45em', fontWeight: 600, color: TEXT_COLOR, marginLeft: '0.4em' }}
                         >
                             {p.moves} {tr('smart_cube.turns_label')}
                         </span>
@@ -548,11 +527,11 @@ export default function LiveAnalysisOverlay({
                         return (
                             <React.Fragment key={p.id}>
                                 <div className={b('row', { active: p.active, done: p.done, skipped: p.skipped })} style={rowStyle}>
-                                    <span className={b('symbol')} style={{ color: '#fff' }}>{p.label}</span>
+                                    <span className={b('symbol')} style={{ color: TEXT_COLOR }}>{p.label}</span>
                                     {p.skipped ? (
                                         skipBadge
                                     ) : (
-                                        <span className={b('time-val')} style={{ color: '#60a5fa' }}>
+                                        <span className={b('time-val')} style={{ color: timeColor }}>
                                             <span>
                                                 {sec}
                                                 <span style={{ fontSize: '0.6em', opacity: 0.8 }}>.{dec}</span>
@@ -564,8 +543,8 @@ export default function LiveAnalysisOverlay({
                                 <div className={b('row', { done: p.done })} style={rowStyle}>
                                     {showCumulative && (
                                         <>
-                                            <span className={b('symbol')} style={{ color: '#fff' }}>=</span>
-                                            <span className={b('time-val')} style={{ color: '#60a5fa' }}>
+                                            <span className={b('symbol')} style={{ color: TEXT_COLOR }}>=</span>
+                                            <span className={b('time-val')} style={{ color: TIME_COLOR }}>
                                                 <span>
                                                     {cSec}
                                                     <span style={{ fontSize: '0.6em', opacity: 0.8 }}>.{cDec}</span>
@@ -586,13 +565,13 @@ export default function LiveAnalysisOverlay({
                                 <div className={b('split-inline')} style={splitRowStyle}>{splitStr}</div>
                             )}
                             <div style={{ display: 'flex', alignItems: 'baseline' }}>
-                                <span className={b('symbol')} style={{ color: '#fff' }}>
+                                <span className={b('symbol')} style={{ color: TEXT_COLOR }}>
                                     {p.label}
                                 </span>
                                 {p.skipped ? (
                                     skipBadge
                                 ) : (
-                                    <span className={b('time-val')} style={{ color: '#60a5fa' }}>
+                                    <span className={b('time-val')} style={{ color: timeColor }}>
                                         <span>
                                             {sec}
                                             <span style={{ fontSize: '0.6em', opacity: 0.8 }}>.{dec}</span>
@@ -606,8 +585,8 @@ export default function LiveAnalysisOverlay({
                                     display: 'flex',
                                     alignItems: 'baseline',
                                 }}>
-                                    <span className={b('symbol')} style={{ color: '#fff' }}>=</span>
-                                    <span className={b('time-val')} style={{ color: '#60a5fa' }}>
+                                    <span className={b('symbol')} style={{ color: TEXT_COLOR }}>=</span>
+                                    <span className={b('time-val')} style={{ color: TIME_COLOR }}>
                                         <span>
                                             {cSec}
                                             <span style={{ fontSize: '0.6em', opacity: 0.8 }}>.{cDec}</span>
@@ -622,11 +601,18 @@ export default function LiveAnalysisOverlay({
         </div>
     );
 
-    if (!breakdownRows.length) return ladder;
+    const noteSlot = compact && losses.length ? document.getElementById(LIVE_ANALYSIS_NOTE_ID) : null;
+    const note = noteSlot && ReactDOM.createPortal(
+        tr('solve_info.loss.biggest', { step: lossStepName(losses[0]), time: lossTime(losses[0]) }),
+        noteSlot
+    );
+
+    if (!breakdownRows.length) return <>{ladder}{note}</>;
 
     return (
         <>
             {ladder}
+            {note}
             <div className={b('breakdown')}>
                 {breakdownRows.map(p => (
                     <div key={p.id} className={b('breakdown-row')}>

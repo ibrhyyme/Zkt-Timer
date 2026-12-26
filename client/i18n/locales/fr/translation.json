@@ -323,10 +323,24 @@
       "sessions": "Sessions actives",
       "sessions_sub": "Moy. {{avg}} résolutions/session"
     },
+    "losses": {
+      "title": "Où tu perds du temps",
+      "average": "Tu as perdu {{time}} s en moyenne par résolution.",
+      "compared": "chacune comparée à ton temps habituel d'avant",
+      "total": "Total perdu",
+      "cause_waited": "surtout de l'attente avant de commencer",
+      "cause_paused": "surtout des blocages en pleine étape",
+      "cause_undone": "surtout des mouvements annulés",
+      "undone": "Mouvements annulés",
+      "undone_checked": "{{value}} résolutions vérifiées, avec leurs mouvements sur cet appareil",
+      "undone_note": "Recoupe en partie les étapes ci-dessus, donc pas compté dans la moyenne.",
+      "none": "Pas de perte nette sur cette période.",
+      "too_few": "Pas encore assez de résolutions pour comparer. Il en faut au moins 10 pour connaître ton temps habituel sur une étape.",
+      "locked": "Vois à quelle étape tu perds du temps, combien et pourquoi"
+    },
     "splits": {
       "empty": "Aucune résolution au smart cube trouvée.",
       "eyebrow": "Moyenne sur {{value}} résolutions au smart cube",
-      "bottleneck": "Tu perds le plus de temps sur {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2825,6 +2839,19 @@
     "time_label": "Temps",
     "deleted_from_other_device": "Cette résolution a été supprimée depuis un autre appareil",
     "moves_need_connection": "Les mouvements des anciennes résolutions sont gardés sur le serveur, pas sur cet appareil. Rouvre cette résolution quand tu es connecté.",
+    "loss": {
+      "title": "Temps perdu",
+      "amount": "{{time}} s",
+      "biggest": "{{step}} : {{time}} s perdues",
+      "waited": "Tu as attendu {{time}} s avant de commencer, d'habitude c'est {{usual}}.",
+      "paused": "Tu as bloqué {{time}} s au total pendant l'étape.",
+      "undone": "Tu as fait {{moves}} mouvements puis tu les as annulés, {{time}} s.",
+      "undone_other": "{{moves}} mouvements faits puis annulés, {{time}} s.",
+      "slow": "Ça t'a pris {{time}} s, d'habitude c'est {{usual}}.",
+      "took": "Ça t'a pris {{time}} s.",
+      "general": "{{cause}} D'habitude, {{step}} te prend {{time}} s."
+    },
+    "cross_shortest": "{{made}} mouvements, minimum possible {{best}}",
     "copy": "Copier",
     "share": "Partager",
     "average_copied": "Moyenne copiée",

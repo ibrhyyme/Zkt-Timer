@@ -123,6 +123,8 @@ export const SOLVE_FRAGMENT = gql`
 			recognition_time
 			oll_case_key
 			pll_case_key
+			case_key
+			case_set
 			skipped
 			parent_name
 			method_name

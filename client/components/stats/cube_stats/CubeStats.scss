@@ -37,19 +37,6 @@
 
 	&__view--smart {
 		grid-template-columns: 1fr;
-		grid-template-areas:
-			'summary'
-			'cases'
-			'splits'
-			'steps-table';
-	}
-
-	&__summary {
-		grid-area: summary;
-	}
-
-	&__cases {
-		grid-area: cases;
 	}
 
 	&__featured {
@@ -70,14 +57,6 @@
 
 	&__hourly {
 		grid-area: hourly;
-	}
-
-	&__splits {
-		grid-area: splits;
-	}
-
-	&__steps-table {
-		grid-area: steps-table;
 	}
 
 	@media (max-width: 1300px) {

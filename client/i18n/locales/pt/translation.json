@@ -323,10 +323,24 @@
       "sessions": "Sessões ativas",
       "sessions_sub": "Média de {{avg}} resoluções/sessão"
     },
+    "losses": {
+      "title": "Onde você perde tempo",
+      "average": "Você perdeu em média {{time}} s por resolução.",
+      "compared": "cada uma comparada com o seu normal até então",
+      "total": "Total perdido",
+      "cause_waited": "principalmente espera antes de começar",
+      "cause_paused": "principalmente travadas no meio da etapa",
+      "cause_undone": "principalmente movimentos desfeitos",
+      "undone": "Movimentos desfeitos",
+      "undone_checked": "{{value}} resoluções verificadas com movimentos neste aparelho",
+      "undone_note": "Coincide em parte com as etapas acima, por isso não entra na média.",
+      "none": "Nenhuma perda clara neste período.",
+      "too_few": "Ainda não há resoluções suficientes para comparar. São necessárias pelo menos 10 para saber o seu normal em uma etapa.",
+      "locked": "Veja em qual etapa você perde tempo, quanto e por quê"
+    },
     "splits": {
       "empty": "Nenhuma resolução com cubo inteligente encontrada.",
       "eyebrow": "Média de {{value}} resoluções no cubo inteligente",
-      "bottleneck": "Você perde mais tempo no {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2825,6 +2839,19 @@
     "time_label": "Tempo",
     "deleted_from_other_device": "Esta resolução foi excluída de outro dispositivo",
     "moves_need_connection": "Os movimentos das resoluções mais antigas ficam no servidor, não neste dispositivo. Abra esta resolução de novo quando estiver online.",
+    "loss": {
+      "title": "Tempo perdido",
+      "amount": "{{time}} s",
+      "biggest": "{{step}}: você perdeu {{time}} s",
+      "waited": "Você esperou {{time}} s antes de começar, o normal é {{usual}}.",
+      "paused": "Você travou por {{time}} s no total durante a etapa.",
+      "undone": "Você fez {{moves}} movimentos e os desfez, {{time}} s.",
+      "undone_other": "{{moves}} movimentos feitos e desfeitos, {{time}} s.",
+      "slow": "Levou {{time}} s, o normal é {{usual}}.",
+      "took": "Levou {{time}} s.",
+      "general": "{{cause}} Seu {{step}} costuma levar {{time}} s."
+    },
+    "cross_shortest": "{{made}} movimentos, mínimo possível {{best}}",
     "copy": "Copiar",
     "share": "Compartilhar",
     "average_copied": "Média copiada",

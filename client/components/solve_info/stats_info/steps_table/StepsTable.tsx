@@ -2,6 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { getRecognitionExecution, getSolveStepsWithoutParents } from '../../util/solution';
 import { STEP_NAME_MAP } from '../../util/consts';
+import { lossMark } from '../../util/loss_text';
+import { SolveLoss } from '../../../../../shared/util/solve/time_loss';
 import block from '../../../../styles/bem';
 import { Solve } from '../../../../../server/schemas/Solve.schema';
 import { getTimeString } from '../../../../util/time';
@@ -11,10 +13,12 @@ const b = block('solve-info-steps-table');
 
 interface Props {
 	solve: Solve;
+	/** The steps the card names as lost time: the same ones are marked here. */
+	losses: SolveLoss[];
 }
 
 export default function StepsTable(props: Props) {
-	const { solve } = props;
+	const { solve, losses } = props;
 	const { t } = useTranslation();
 
 	const steps = getSolveStepsWithoutParents(solve);
@@ -90,9 +94,13 @@ export default function StepsTable(props: Props) {
 							const stepTime = step.total_time || 0;
 							const rec = step.recognition_time || 0;
 							const exec = Math.max(0, stepTime - rec);
+							const loss = losses.find((l) => l.step === step.step_name);
 							return (
 								<tr key={step.step_name}>
-									<td>{STEP_NAME_MAP[step.step_name] || step.step_name}</td>
+									<td>
+										{STEP_NAME_MAP[step.step_name] || step.step_name}
+										{loss && <span className={b('lost')}>{lossMark(loss)}</span>}
+									</td>
 									<td>{timeCell(rec)}</td>
 									<td>{timeCell(exec)}</td>
 									<td>{timeCell(stepTime)}</td>

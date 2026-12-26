@@ -323,10 +323,24 @@
       "sessions": "Sessioni attive",
       "sessions_sub": "Media {{avg}} risoluzioni/sessione"
     },
+    "losses": {
+      "title": "Dove perdi tempo",
+      "average": "Hai perso in media {{time}} s a risoluzione.",
+      "compared": "ognuna confrontata con il tuo tempo abituale fino a quel momento",
+      "total": "Totale perso",
+      "cause_waited": "soprattutto attesa prima di iniziare",
+      "cause_paused": "soprattutto blocchi a metà passaggio",
+      "cause_undone": "soprattutto mosse annullate",
+      "undone": "Mosse annullate",
+      "undone_checked": "controllate {{value}} risoluzioni con le mosse su questo dispositivo",
+      "undone_note": "Si sovrappone in parte ai passaggi qui sopra, quindi non rientra nella media.",
+      "none": "Nessuna perdita evidente in questo intervallo.",
+      "too_few": "Non ci sono ancora abbastanza risoluzioni da confrontare. Ne servono almeno 10 per sapere il tuo tempo abituale in un passaggio.",
+      "locked": "Scopri in quale passaggio perdi tempo, quanto e perché"
+    },
     "splits": {
       "empty": "Nessuna risoluzione con smart cube trovata.",
       "eyebrow": "Media di {{value}} risoluzioni con smart cube",
-      "bottleneck": "Perdi più tempo in: {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2825,6 +2839,19 @@
     "time_label": "Tempo",
     "deleted_from_other_device": "Questa risoluzione è stata eliminata da un altro dispositivo",
     "moves_need_connection": "Le mosse delle risoluzioni più vecchie sono salvate sul server, non su questo dispositivo. Riapri questa risoluzione quando sei online.",
+    "loss": {
+      "title": "Tempo perso",
+      "amount": "{{time}} s",
+      "biggest": "{{step}}: {{time}} s persi",
+      "waited": "Hai aspettato {{time}} s prima di iniziare, di solito {{usual}}.",
+      "paused": "Blocchi durante il passaggio: {{time}} s in totale.",
+      "undone": "Hai fatto {{moves}} mosse e le hai annullate, {{time}} s.",
+      "undone_other": "{{moves}} mosse fatte e annullate, {{time}} s.",
+      "slow": "Ci hai messo {{time}} s, di solito {{usual}}.",
+      "took": "Ci hai messo {{time}} s.",
+      "general": "{{cause}} Per {{step}} di solito ci metti {{time}} s."
+    },
+    "cross_shortest": "{{made}} mosse, minimo possibile {{best}}",
     "copy": "Copia",
     "share": "Condividi",
     "average_copied": "Media copiata",

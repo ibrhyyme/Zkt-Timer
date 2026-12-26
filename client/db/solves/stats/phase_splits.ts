@@ -14,7 +14,6 @@ export interface PhaseAverage {
 
 export interface PhaseSplitsResult {
 	phases: PhaseAverage[];
-	bottleneck: PhaseKey | null;
 	/** Solves that were actually performed with this method. */
 	totalSampleCount: number;
 	/** Method whose ladder the phases belong to. */
@@ -79,14 +78,8 @@ export function getAveragePhaseSplits(
 		return {key, avg, sampleCount: arr.length};
 	});
 
-	const valid = phases.filter((p) => p.sampleCount > 0);
-	const bottleneck = valid.length
-		? valid.reduce((max, p) => (p.avg > max.avg ? p : max), valid[0]).key
-		: null;
-
 	return {
 		phases,
-		bottleneck,
 		totalSampleCount: matchedCount,
 		method,
 	};

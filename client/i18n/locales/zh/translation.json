@@ -315,10 +315,24 @@
       "sessions": "活跃会话",
       "sessions_sub": "平均 {{avg}} 还原/会话"
     },
+    "losses": {
+      "title": "时间丢在哪里",
+      "average": "你平均每次还原损失 {{time}} 秒。",
+      "compared": "每次都与你此前的平时水平比较",
+      "total": "总损失",
+      "cause_waited": "主要是开始前停顿",
+      "cause_paused": "主要是中途卡住",
+      "cause_undone": "主要是白转的步数",
+      "undone": "白转的步数",
+      "undone_checked": "检查了 {{value}} 次步骤保存在本设备上的还原",
+      "undone_note": "与上面各步骤的损失有部分重叠，因此没有计入平均值。",
+      "none": "这个范围内没有明显损失。",
+      "too_few": "还原次数还不够比较。每一步至少需要 10 次还原才能算出平时水平。",
+      "locked": "看看你在哪一步丢了时间、丢了多少、为什么"
+    },
     "splits": {
       "empty": "未找到智能魔方还原。",
       "eyebrow": "{{value}} 次智能魔方还原的平均",
-      "bottleneck": "你在 {{phase}} 上耗时最多",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2775,6 +2789,19 @@
     "time_label": "时间",
     "deleted_from_other_device": "此还原已从其他设备删除",
     "moves_need_connection": "较早还原的步骤保存在服务器上，不在此设备中。联网后请重新打开此还原。",
+    "loss": {
+      "title": "时间损失",
+      "amount": "{{time}} 秒",
+      "biggest": "{{step}}：损失 {{time}} 秒",
+      "waited": "开始前停了 {{time}} 秒，平时 {{usual}} 秒。",
+      "paused": "这一步中途一共停了 {{time}} 秒。",
+      "undone": "有 {{moves}} 步转了又转回来，用了 {{time}} 秒。",
+      "undone_other": "有 {{moves}} 步转了又转回来，用了 {{time}} 秒。",
+      "slow": "用了 {{time}} 秒，平时 {{usual}} 秒。",
+      "took": "用了 {{time}} 秒。",
+      "general": "{{cause}}你的 {{step}} 平时约 {{time}} 秒。"
+    },
+    "cross_shortest": "{{made}} 步，最短 {{best}} 步",
     "copy": "复制",
     "share": "分享",
     "average_copied": "平均成绩已复制",

@@ -319,10 +319,24 @@
       "sessions": "Sesiones activas",
       "sessions_sub": "Prom. {{avg}} resoluciones/sesión"
     },
+    "losses": {
+      "title": "Dónde pierdes tiempo",
+      "average": "Has perdido {{time}} s de media por resolución.",
+      "compared": "cada una comparada con tu tiempo normal hasta entonces",
+      "total": "Total perdido",
+      "cause_waited": "sobre todo esperando antes de empezar",
+      "cause_paused": "sobre todo atascos a mitad del paso",
+      "cause_undone": "sobre todo giros deshechos",
+      "undone": "Giros deshechos",
+      "undone_checked": "{{value}} resoluciones revisadas con giros en este dispositivo",
+      "undone_note": "Coincide en parte con los pasos de arriba, por eso no cuenta en la media.",
+      "none": "No hay pérdidas claras en este rango.",
+      "too_few": "Aún no hay suficientes resoluciones para comparar. Hacen falta al menos 10 para conocer tu tiempo normal en un paso.",
+      "locked": "Mira en qué paso pierdes tiempo, cuánto y por qué"
+    },
     "splits": {
       "empty": "No hay resoluciones de cubo inteligente.",
       "eyebrow": "Promedio de {{value}} resoluciones con cubo inteligente",
-      "bottleneck": "Pierdes más tiempo en {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2800,6 +2814,19 @@
     "time_label": "Tiempo",
     "deleted_from_other_device": "Esta solución fue eliminada desde otro dispositivo",
     "moves_need_connection": "Los giros de las soluciones antiguas se guardan en el servidor, no en este dispositivo. Vuelve a abrir esta solución cuando tengas conexión.",
+    "loss": {
+      "title": "Tiempo perdido",
+      "amount": "{{time}} s",
+      "biggest": "{{step}}: perdiste {{time}} s",
+      "waited": "Esperaste {{time}} s antes de empezar, lo normal en ti es {{usual}}.",
+      "paused": "Te atascaste {{time}} s en total durante el paso.",
+      "undone": "Hiciste {{moves}} giros y los deshiciste, {{time}} s.",
+      "undone_other": "{{moves}} giros hechos y deshechos, {{time}} s.",
+      "slow": "Tardaste {{time}} s, lo normal en ti es {{usual}}.",
+      "took": "Tardaste {{time}} s.",
+      "general": "{{cause}} En {{step}} sueles tardar {{time}} s."
+    },
+    "cross_shortest": "{{made}} giros, mínimo posible {{best}}",
     "copy": "Copiar",
     "share": "Compartir",
     "average_copied": "Promedio copiado",

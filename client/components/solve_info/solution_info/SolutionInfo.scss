@@ -174,11 +174,24 @@
 			font-weight: 600;
 		}
 
+		// Made and taken back.
+		&--undone {
+			color: $zt-text-muted;
+			text-decoration: line-through;
+		}
+
 		&--current {
 			background-color: rgb(var(--primary-color));
 			color: #fff;
 			font-weight: 700;
 		}
+	}
+
+	&__shortest {
+		margin-top: 2px;
+		padding: 0 4px;
+		font-family: inherit;
+		color: $zt-text-muted;
 	}
 
 	@include bp-down($bp-sm) {

@@ -315,10 +315,24 @@
       "sessions": "アクティブなセッション",
       "sessions_sub": "セッションあたり平均{{avg}}ソルブ"
     },
+    "losses": {
+      "title": "どこでタイムをロスしているか",
+      "average": "1回のソルブで平均{{time}}秒ロスしています。",
+      "compared": "それぞれ直前までの普段のタイムと比較",
+      "total": "合計ロス",
+      "cause_waited": "主に開始前の停止",
+      "cause_paused": "主に途中での停止",
+      "cause_undone": "主に回して戻した手",
+      "undone": "回して戻した手",
+      "undone_checked": "この端末に手順がある{{value}}回を確認",
+      "undone_note": "上のステップのロスと一部重なるため、平均には含めていません。",
+      "none": "この範囲にはっきりしたロスはありません。",
+      "too_few": "比較できるだけのソルブがまだありません。ステップごとの普段のタイムを出すには10回以上必要です。",
+      "locked": "どのステップで、どれだけ、なぜロスしたかがわかります"
+    },
     "splits": {
       "empty": "スマートキューブのソルブが見つかりません。",
       "eyebrow": "スマートキューブ {{value}} 回の平均",
-      "bottleneck": "{{phase}} で最もタイムをロスしています",
       "phase": {
         "cross": "クロス",
         "f2l_1": "F2L 1",
@@ -2775,6 +2789,19 @@
     "time_label": "タイム",
     "deleted_from_other_device": "このソルブは別の端末から削除されました",
     "moves_need_connection": "古いソルブの手順は、この端末ではなくサーバーに保存されています。オンラインのときにもう一度このソルブを開いてください。",
+    "loss": {
+      "title": "タイムロス",
+      "amount": "{{time}}秒",
+      "biggest": "{{step}}：{{time}}秒のロス",
+      "waited": "開始まで{{time}}秒止まっていました。普段は{{usual}}秒です。",
+      "paused": "ステップの途中で合計{{time}}秒止まりました。",
+      "undone": "回して戻した手が{{moves}}手、{{time}}秒です。",
+      "undone_other": "回して戻した手が{{moves}}手、{{time}}秒です。",
+      "slow": "{{time}}秒かかりました。普段は{{usual}}秒です。",
+      "took": "{{time}}秒かかりました。",
+      "general": "{{cause}}{{step}}全体では普段{{time}}秒です。"
+    },
+    "cross_shortest": "{{made}}手、最短{{best}}手",
     "copy": "コピー",
     "share": "共有",
     "average_copied": "平均をコピーしました",

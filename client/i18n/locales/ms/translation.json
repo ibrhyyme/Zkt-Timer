@@ -315,10 +315,24 @@
       "sessions": "Sesi aktif",
       "sessions_sub": "Purata {{avg}} solve/sesi"
     },
+    "losses": {
+      "title": "Di mana masa anda terbuang",
+      "average": "Secara purata, masa anda terbuang {{time}} s setiap solve.",
+      "compared": "setiap satu dibandingkan dengan masa biasa anda sebelumnya",
+      "total": "Jumlah terbuang",
+      "cause_waited": "kebanyakannya menunggu sebelum mula",
+      "cause_paused": "kebanyakannya tersangkut di tengah langkah",
+      "cause_undone": "kebanyakannya pusingan yang dibatalkan",
+      "undone": "Pusingan yang dibatalkan",
+      "undone_checked": "{{value}} solve dengan pusingan pada peranti ini disemak",
+      "undone_note": "Sebahagiannya sudah dikira dalam langkah di atas, jadi tidak dimasukkan dalam purata.",
+      "none": "Tiada masa terbuang yang jelas dalam julat ini.",
+      "too_few": "Belum cukup solve untuk dibandingkan. Sekurang-kurangnya 10 solve diperlukan untuk mengetahui masa biasa anda bagi satu langkah.",
+      "locked": "Lihat langkah mana yang membuang masa anda, berapa banyak dan sebabnya"
+    },
     "splits": {
       "empty": "Tiada solve smart cube dijumpai.",
       "eyebrow": "Purata daripada {{value}} solve smart cube",
-      "bottleneck": "Anda paling banyak bazir masa di fasa {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2775,6 +2789,19 @@
     "time_label": "Masa",
     "deleted_from_other_device": "Solve ini telah dipadam daripada peranti lain",
     "moves_need_connection": "Pusingan solve lama disimpan di pelayan, bukan pada peranti ini. Buka semula solve ini apabila anda dalam talian.",
+    "loss": {
+      "title": "Masa terbuang",
+      "amount": "{{time}} s",
+      "biggest": "{{step}}: {{time}} s terbuang",
+      "waited": "Anda menunggu {{time}} s sebelum mula, biasanya {{usual}}.",
+      "paused": "Tersangkut semasa langkah ini: {{time}} s kesemuanya.",
+      "undone": "Anda membuat {{moves}} pusingan lalu membatalkannya, {{time}} s.",
+      "undone_other": "{{moves}} pusingan dibuat lalu dibatalkan, {{time}} s.",
+      "slow": "Mengambil {{time}} s, biasanya {{usual}}.",
+      "took": "Mengambil {{time}} s.",
+      "general": "{{cause}} {{step}} anda biasanya mengambil {{time}} s."
+    },
+    "cross_shortest": "{{made}} pusingan, terpendek {{best}}",
     "copy": "Salin",
     "share": "Kongsi",
     "average_copied": "Purata disalin",

@@ -319,10 +319,24 @@
       "sessions": "Mga aktibong session",
       "sessions_sub": "Avg {{avg}} solves/session"
     },
+    "losses": {
+      "title": "Saan ka nawawalan ng oras",
+      "average": "Sa average, {{time}} s ang nawala sa iyo bawat solve.",
+      "compared": "bawat isa ay ikinumpara sa normal mo bago iyon",
+      "total": "Kabuuang nawala",
+      "cause_waited": "karamihan ay paghihintay bago magsimula",
+      "cause_paused": "karamihan ay pagkatigil sa gitna ng step",
+      "cause_undone": "karamihan ay mga turn na binawi",
+      "undone": "Mga turn na binawi",
+      "undone_checked": "{{value}} solves na may turns sa device na ito ang tiningnan",
+      "undone_note": "Kasama na ang ilan nito sa mga step sa itaas, kaya hindi isinama sa average.",
+      "none": "Walang malinaw na nawalang oras sa range na ito.",
+      "too_few": "Kulang pa ang solves para maikumpara. Kailangan ng hindi bababa sa 10 solves para malaman ang normal mo sa isang step.",
+      "locked": "Tingnan kung saang step ka nawawalan ng oras, gaano katagal at bakit"
+    },
     "splits": {
       "empty": "Walang nahanap na smart cube solves.",
       "eyebrow": "Average ng {{value}} smart cube solves",
-      "bottleneck": "Pinakamatagal ka sa {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2800,6 +2814,19 @@
     "time_label": "Oras",
     "deleted_from_other_device": "Na-delete ang solve na ito mula sa ibang device",
     "moves_need_connection": "Nasa server ang turns ng mga lumang solve, wala sa device na ito. Buksan ulit ang solve na ito kapag online ka na.",
+    "loss": {
+      "title": "Nawalang oras",
+      "amount": "{{time}} s",
+      "biggest": "{{step}}: {{time}} s ang nawala",
+      "waited": "Naghintay ka ng {{time}} s bago magsimula, {{usual}} ang normal mo.",
+      "paused": "Natigil ka nang {{time}} s sa kabuuan habang nasa step.",
+      "undone": "Gumawa ka ng {{moves}} turns at binawi mo, {{time}} s.",
+      "undone_other": "{{moves}} turns na ginawa at binawi, {{time}} s.",
+      "slow": "Umabot ng {{time}} s, {{usual}} ang normal mo.",
+      "took": "Umabot ng {{time}} s.",
+      "general": "{{cause}} {{time}} s ang karaniwang {{step}} mo."
+    },
+    "cross_shortest": "{{made}} turns, {{best}} ang pinakamaikli",
     "copy": "Kopyahin",
     "share": "I-share",
     "average_copied": "Na-copy ang average",

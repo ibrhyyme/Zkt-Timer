@@ -315,10 +315,24 @@
       "sessions": "Phiên đang hoạt động",
       "sessions_sub": "Trung bình {{avg}} lượt/phiên"
     },
+    "losses": {
+      "title": "Bạn mất thời gian ở đâu",
+      "average": "Trung bình mỗi lượt giải bạn mất {{time}} giây.",
+      "compared": "mỗi lượt được so với mức bình thường của bạn trước đó",
+      "total": "Tổng thời gian mất",
+      "cause_waited": "chủ yếu do dừng trước khi bắt đầu",
+      "cause_paused": "chủ yếu do khựng giữa bước",
+      "cause_undone": "chủ yếu do quay rồi quay ngược lại",
+      "undone": "Các bước quay rồi quay ngược lại",
+      "undone_checked": "đã kiểm tra {{value}} lượt giải có bước quay trên thiết bị này",
+      "undone_note": "Trùng một phần với các bước ở trên nên không tính vào trung bình.",
+      "none": "Không có phần nào mất thời gian rõ rệt trong khoảng này.",
+      "too_few": "Chưa đủ lượt giải để so sánh. Cần ít nhất 10 lượt giải để biết mức bình thường của bạn ở một bước.",
+      "locked": "Xem bạn mất thời gian ở bước nào, bao nhiêu và vì sao"
+    },
     "splits": {
       "empty": "Không tìm thấy lượt giải nào bằng Rubik thông minh.",
       "eyebrow": "Trung bình {{value}} lượt giải bằng Rubik thông minh",
-      "bottleneck": "Bạn mất nhiều thời gian nhất ở bước {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2775,6 +2789,19 @@
     "time_label": "Thời gian",
     "deleted_from_other_device": "Lượt giải này đã bị xóa từ thiết bị khác",
     "moves_need_connection": "Các bước quay của lượt giải cũ được lưu trên máy chủ, không có trên thiết bị này. Hãy mở lại lượt giải này khi bạn có mạng.",
+    "loss": {
+      "title": "Thời gian mất",
+      "amount": "{{time}} giây",
+      "biggest": "{{step}}: mất {{time}} giây",
+      "waited": "Bạn dừng {{time}} giây trước khi bắt đầu, bình thường là {{usual}}.",
+      "paused": "Bạn bị khựng tổng cộng {{time}} giây trong bước này.",
+      "undone": "Bạn quay {{moves}} bước rồi quay ngược lại, {{time}} giây.",
+      "undone_other": "{{moves}} bước quay rồi quay ngược lại, {{time}} giây.",
+      "slow": "Mất {{time}} giây, bình thường là {{usual}}.",
+      "took": "Mất {{time}} giây.",
+      "general": "{{cause}} {{step}} của bạn thường mất {{time}} giây."
+    },
+    "cross_shortest": "{{made}} bước quay, ngắn nhất là {{best}}",
     "copy": "Sao chép",
     "share": "Chia sẻ",
     "average_copied": "Đã sao chép trung bình",

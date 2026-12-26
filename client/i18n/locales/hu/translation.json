@@ -319,10 +319,24 @@
       "sessions": "Aktív munkamenetek",
       "sessions_sub": "Átlag {{avg}} kirakás/munkamenet"
     },
+    "losses": {
+      "title": "Hol veszítesz időt",
+      "average": "Kirakásonként átlagosan {{time}} mp-et vesztettél.",
+      "compared": "mindegyik az addigi szokásos idődhöz mérve",
+      "total": "Összes veszteség",
+      "cause_waited": "főleg várakozás a kezdés előtt",
+      "cause_paused": "főleg megakadás lépés közben",
+      "cause_undone": "főleg visszavont forgatások",
+      "undone": "Visszavont forgatások",
+      "undone_checked": "{{value}} kirakás átnézve, amelynek forgatásai ezen az eszközön vannak",
+      "undone_note": "Részben átfed a fenti lépésekkel, ezért nem számít bele az átlagba.",
+      "none": "Ebben a tartományban nincs egyértelmű veszteség.",
+      "too_few": "Még nincs elég kirakás az összehasonlításhoz. Egy lépés szokásos idejéhez legalább 10 kirakás kell.",
+      "locked": "Nézd meg, melyik lépésnél veszítesz időt, mennyit és miért"
+    },
     "splits": {
       "empty": "Nincs okoskocka kirakás.",
       "eyebrow": "{{value}} okoskocka kirakás átlaga",
-      "bottleneck": "A legtöbb időt itt veszíted: {{phase}}",
       "phase": {
         "cross": "Cross",
         "f2l_1": "F2L 1",
@@ -2800,6 +2814,19 @@
     "time_label": "Idő",
     "deleted_from_other_device": "Ezt a kirakást egy másik eszközről törölték",
     "moves_need_connection": "A régebbi kirakások forgatásai a szerveren vannak, nem ezen az eszközön. Nyisd meg újra ezt a kirakást, amikor online vagy.",
+    "loss": {
+      "title": "Elvesztett idő",
+      "amount": "{{time}} mp",
+      "biggest": "{{step}}: {{time}} mp veszteség",
+      "waited": "{{time}} mp-et vártál a kezdés előtt, általában {{usual}}.",
+      "paused": "Lépés közben összesen {{time}} mp-re megakadtál.",
+      "undone": "{{moves}} forgatást megcsináltál, majd visszavontál, {{time}} mp.",
+      "undone_other": "{{moves}} megcsinált, majd visszavont forgatás, {{time}} mp.",
+      "slow": "{{time}} mp-ig tartott, általában {{usual}}.",
+      "took": "{{time}} mp-ig tartott.",
+      "general": "{{cause}} A szokásos {{step}} időd {{time}} mp."
+    },
+    "cross_shortest": "{{made}} forgatás, a legrövidebb {{best}}",
     "copy": "Másolás",
     "share": "Megosztás",
     "average_copied": "Átlag másolva",
