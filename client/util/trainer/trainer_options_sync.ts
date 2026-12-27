@@ -30,6 +30,7 @@ export const DEFAULT_TRAINER_OPTIONS: TrainerOptions = {
 	showCaseName: true,
 	whiteOnBottom: false,
 	showAllBleDevices: false,
+	timeFromCase: false,
 	backView: 'none',
 	topFace: 'U',
 	frontFace: 'F',

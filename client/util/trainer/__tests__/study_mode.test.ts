@@ -1,8 +1,5 @@
-/**
- * Study mode rules (trainer-sets 2.3): Smart Cube is Pro; a link or a synced lastMode never
- * opens it for a Basic user, it quietly opens Standard.
- */
-import {isStudyMode, parseStudyModeParam, resolveStudyMode, smartModeAllowed} from '../study_mode';
+/** Study mode rules (trainer-sets 2.3): which mode a link, the last pick or nothing opens. */
+import {isStudyMode, parseStudyModeParam, resolveStudyMode} from '../study_mode';
 
 describe('study mode', () => {
 	it('knows only standard and smart', () => {
@@ -21,21 +18,10 @@ describe('study mode', () => {
 		expect(parseStudyModeParam(null)).toBeNull();
 	});
 
-	it('Smart is allowed when Pro gating is off or the user is Pro', () => {
-		expect(smartModeAllowed(false, false)).toBe(true);
-		expect(smartModeAllowed(true, true)).toBe(true);
-		expect(smartModeAllowed(true, false)).toBe(false);
-	});
-
 	it('URL first, then lastMode, then Standard', () => {
-		expect(resolveStudyMode('smart', 'standard', true)).toBe('smart');
-		expect(resolveStudyMode('standard', 'smart', true)).toBe('standard');
-		expect(resolveStudyMode(null, 'smart', true)).toBe('smart');
-		expect(resolveStudyMode(undefined, undefined, true)).toBe('standard');
-	});
-
-	it('a locked Smart (link or synced lastMode) opens Standard', () => {
-		expect(resolveStudyMode('smart', 'standard', false)).toBe('standard');
-		expect(resolveStudyMode(null, 'smart', false)).toBe('standard');
+		expect(resolveStudyMode('smart', 'standard')).toBe('smart');
+		expect(resolveStudyMode('standard', 'smart')).toBe('standard');
+		expect(resolveStudyMode(null, 'smart')).toBe('smart');
+		expect(resolveStudyMode(undefined, undefined)).toBe('standard');
 	});
 });

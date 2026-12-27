@@ -715,6 +715,8 @@
     "option_white_on_bottom_desc": "Blanc en bas, jaune en haut. Comme le tiennent la plupart des cubeurs.",
     "option_show_all_ble_devices": "Afficher tous les appareils Bluetooth",
     "option_show_all_ble_devices_desc": "Lister aussi les appareils Bluetooth au nom non reconnu",
+    "option_time_from_case": "Lancer le temps dès que le cas apparaît",
+    "option_time_from_case_desc": "Le temps de reconnaissance du cas compte aussi. Désactivé, le temps démarre à ton premier mouvement.",
     "settings": "Paramètres",
     "settings_section_practice": "Entraînement",
     "settings_section_visualization": "Visualisation",
@@ -738,6 +740,23 @@
     "show_moves": "Afficher les mouvements",
     "hide_moves": "Masquer les mouvements",
     "ble_make_first_move": "Fais ton premier mouvement",
+    "smart_top": {
+      "u": "Mets le blanc en haut",
+      "d": "Mets le jaune en haut",
+      "f": "Mets le vert en haut",
+      "b": "Mets le bleu en haut",
+      "r": "Mets le rouge en haut",
+      "l": "Mets l'orange en haut"
+    },
+    "smart_hold": {
+      "text": "Mets {{top}} en haut et {{front}} devant",
+      "u": "le blanc",
+      "d": "le jaune",
+      "f": "le vert",
+      "b": "le bleu",
+      "r": "le rouge",
+      "l": "l'orange"
+    },
     "scramble_label": "Mélange",
     "notation_label": "Notation originale :",
     "export": "Exporter les algorithmes",
@@ -761,6 +780,7 @@
     "smart_retry": "Réessayer",
     "smart_reset_gyro": "Réinitialiser le gyro",
     "smart_camera_angle": "Caméra",
+    "smart_fix": "Corrige : {{moves}}",
     "landing_subtitle": "Choisis quoi travailler",
     "landing_efficiency_title": "Cross et XCross",
     "landing_efficiency_desc": "Planifie d'abord la cross dans ta tête, puis compare-la avec la solution la plus courte.",
@@ -830,8 +850,6 @@
       "standard": "Standard",
       "smart": "Smart cube",
       "smart_short": "Smart",
-      "pro": "Pro",
-      "smart_locked": "Le mode Smart Cube est inclus avec Pro",
       "switch_to": "Passer en {{mode}}",
       "running_locked": "Le mode reste verrouillé pendant que le chrono tourne"
     },
@@ -4297,7 +4315,7 @@
     "zkt_competition_detail_title": "Détails de la Compétition ZKT : Résultats en direct | ZKT Timer",
     "zkt_competition_detail_description": "Détails des compétitions non officielles ZKT. Résultats en live, épreuves, inscriptions, saisie des feuilles de marque, stream et suivi des records.",
     "pro_title": "ZKT Timer Pro : Abonnement Premium",
-    "pro_description": "Passe à ZKT Timer Pro pour des statistiques avancées, des sessions illimitées, l'export PDF, tous les entraîneurs d'algorithmes et des fonctionnalités exclusives.",
+    "pro_description": "Passe à ZKT Timer Pro pour des statistiques avancées, des sessions illimitées, l'export PDF et des fonctionnalités exclusives.",
     "battle_title": "Mode Battle 1v1 - ZKT Timer",
     "battle_description": "Battle 1v1 avec ton ami sur le même écran ! Départs indépendants, gestion des pénalités, historique des tours. Le duel mobile de Rubik's Cube.",
     "login_title": "Connexion - ZKT Timer",
@@ -4459,7 +4477,7 @@
       {
         "id": "pro",
         "q": "Qu'apporte l'abonnement Pro ?",
-        "a": "ZKT Timer Pro débloque des statistiques avancées, un nombre illimité de sessions, l'export PDF de tes algorithmes et stats, l'accès complet à tous les entraîneurs d'algorithmes, des thèmes exclusifs et une assistance prioritaire. C'est un achat unique ou récurrent selon la formule choisie."
+        "a": "ZKT Timer Pro débloque des statistiques avancées, un nombre illimité de sessions, l'export PDF de tes algorithmes et stats, des thèmes exclusifs et une assistance prioritaire. C'est un achat unique ou récurrent selon la formule choisie."
       },
       {
         "id": "import",
@@ -4489,7 +4507,7 @@
       {
         "id": "pricing",
         "q": "Faut-il payer pour utiliser ZKT Timer ?",
-        "a": "Tu peux t'inscrire et profiter de l'expérience principale sans rien payer : chronomètre, mélanges WCA, statistiques, salons de course en ligne, classements et entraîneur d'algorithmes. L'abonnement Pro débloque des statistiques avancées, des sessions illimitées, l'export PDF, les modes d'entraînement pour smart cube, des thèmes exclusifs et un support prioritaire. Sans aucune publicité."
+        "a": "Tu peux t'inscrire et profiter de l'expérience principale sans rien payer : chronomètre, mélanges WCA, statistiques, salons de course en ligne, classements et entraîneur d'algorithmes. L'abonnement Pro débloque des statistiques avancées, des sessions illimitées, l'export PDF, des thèmes exclusifs et un support prioritaire. Sans aucune publicité."
       },
       {
         "id": "mobile-apps",
@@ -5086,7 +5104,7 @@
   "pro_page": {
     "hero_title": "Choisis ton forfait",
     "intro_title": "Ce qui est inclus dans Pro",
-    "intro_lede": "Pro comprend {{count}} fonctionnalités : analyse smart cube, entraînement aux algorithmes sur smart cube, Magnet Timer, Drop to stop, suivi de compétiteurs, alertes de records, thèmes personnalisés et fonds vidéo.",
+    "intro_lede": "Pro comprend {{count}} fonctionnalités : analyse smart cube, Magnet Timer, Drop to stop, suivi de compétiteurs, alertes de records, thèmes personnalisés et fonds vidéo.",
     "basic_included": "Tout ce qui est inclus dans Basic",
     "video_play": "Lire",
     "video_replay": "Revoir",
@@ -5169,10 +5187,6 @@
       "smart_cube_analysis": {
         "title": "Analyse pour smart cube",
         "desc": "Visualise le temps, le nombre de mouvements et les TPS pour la Cross, les F2L, l'OLL et la PLL de chaque résolution. Les stats montrent aussi quels cas d'OLL et PLL te ralentissent. Tu peux rejouer chaque résolution coup par coup."
-      },
-      "trainer_smart_cube": {
-        "title": "Entraîne tes algorithmes au smart cube",
-        "desc": "Connecte ton smart cube en Bluetooth et tourne l'algorithme sur le cube. Tu vois tout de suite si chaque coup est bon, et le chrono démarre et s'arrête tout seul."
       },
       "trainer_pdf": {
         "title": "Télécharger les algorithmes en PDF",
@@ -5678,7 +5692,7 @@
       "body": "Choisis un ensemble et travaille-le cas par cas. L'entraîneur enregistre le temps et le taux de réussite de chaque algorithme pour repérer tes points faibles. Crée et partage tes propres sets, et entraîne aussi ta reconnaissance PLL et ta planification de cross.",
       "fact_1": "PLL, OLL, F2L, COLL, ZBLL, ZBLS et bien d'autres",
       "fact_2": "Sets pour 2x2, 4x4, Pyraminx, Skewb et Square-1",
-      "fact_3": "Entraînement avec smart cube et fiches PDF avec Pro",
+      "fact_3": "Entraînement avec smart cube et, avec Pro, fiches PDF",
       "caption": "Le set de PLL dans l'entraîneur d'algorithmes"
     },
     "together": {
@@ -5818,10 +5832,6 @@
         "title": "Personnalisation des stats",
         "desc": "Ajoute les colonnes Pire, BPA, WPA et Objectif au tableau de stats."
       },
-      "trainer_smart_cube": {
-        "title": "Entraîne-toi avec ton smart cube",
-        "desc": "Réalise l'algorithme sur ton cube et vérifie à l'écran si chaque mouvement est bon."
-      },
       "trainer_pdf": {
         "title": "Télécharger les algorithmes en PDF",
         "desc": "Télécharge tous les algorithmes ou seulement ta sélection, avec leurs alternatives, en format PDF."
@@ -5872,9 +5882,6 @@
       "stats_blocks": "Pire : la moyenne la plus lente de la session",
       "stats_charts": "BPA, WPA et Objectif : ce que ta prochaine résolution peut donner",
       "stats_customize": "Colonnes Pro dans le tableau de statistiques",
-      "trainer_ble": "Le smart cube se connecte en Bluetooth",
-      "trainer_feedback": "Précision de chaque mouvement affichée à l'écran",
-      "trainer_speed": "Le chrono démarre et s'arrête tout seul",
       "pdf_professional": "Fiches d'algorithmes téléchargeables en PDF",
       "pdf_alternatives": "Algorithmes alternatifs inclus",
       "pdf_stats": "Télécharge tout ou seulement ta sélection",
@@ -7180,7 +7187,7 @@
         ],
         "notes": [
           "Le mode Reconnaissance PLL possède son propre historique, ses paramètres et son glossaire ; la page d'historique te permet de comparer tes séries précédentes.",
-          "Travailler des algorithmes avec un smart cube et télécharger des algorithmes avec leurs variantes en PDF nécessitent Pro."
+          "Télécharger des algorithmes avec leurs variantes en PDF nécessite Pro."
         ]
       },
       "smart-cube": {

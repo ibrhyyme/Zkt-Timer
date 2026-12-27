@@ -132,8 +132,8 @@ function newTracker(alg: string, start: any = new Cube()) {
 	return t;
 }
 
-function run(t: SmartAlgTracker<any>, moves: string[], masked = false): SmartMoveResult[] {
-	return moves.map((m) => t.push(m, masked) as SmartMoveResult);
+function run(t: SmartAlgTracker<any>, moves: string[]): SmartMoveResult[] {
+	return moves.map((m) => t.push(m) as SmartMoveResult);
 }
 
 // Algorithms that exercise rotations, wide moves, slices and doubles.
@@ -348,17 +348,6 @@ describe('undo and recovery (existing behavior)', () => {
 	});
 });
 
-describe('masked moves', () => {
-	it('start on the first move and only check the end state', () => {
-		const alg = "R U R' U'";
-		const t = newTracker(alg);
-		const results = run(t, ['U', "U'", 'R', 'U', "R'", "U'"], true);
-		expect(results[0]).toMatchObject({verdict: 'masked', started: true, completed: false, mistake: false});
-		expect(results.slice(0, -1).some((r) => r.completed)).toBe(false);
-		expect(results[5].completed).toBe(true);
-	});
-});
-
 describe('baseline and completion', () => {
 	it('expectations follow a cube that was not solved at the start', () => {
 		const start = applyAll(new Cube(), ['F', 'R', "U'", 'B2', 'L']);
@@ -428,43 +417,6 @@ describe('baseline and completion', () => {
 		const results = run(t, ['R', 'U', "R'", "U'"]);
 		expect(results[0].started).toBe(true);
 		expect(results[3].completed).toBe(true);
-	});
-});
-
-describe('turns made while the next algorithm loads', () => {
-	const ALG = "R U R' U'";
-	const NEXT = ['R', 'U', "R'", "U'"];
-
-	/** The same algorithm finished once, `early` turned, then the next one loaded. */
-	function reload(next: string, early: string[]) {
-		const t = newTracker(ALG);
-		run(t, NEXT);
-		const from = t.getCurrent();
-		expect(run(t, early).every((r) => r === null)).toBe(true);
-		t.setCurrent(from);
-		t.load(algMovesOf(next), new Cube());
-		return t;
-	}
-
-	it('are pushed when they start it: one case drilled again and again', () => {
-		const t = reload(ALG, ['R', 'U']);
-		expect(t.takeEarlyTurns(['R', 'U'])).toBe(true);
-		const results = run(t, NEXT);
-		expect(results.every((r) => r && !r.mistake)).toBe(true);
-		expect(results[3].completed).toBe(true);
-	});
-
-	it('count as its start with a double turn half done', () => {
-		expect(reload("U2 R U R'", ['U']).takeEarlyTurns(['U'])).toBe(true);
-	});
-
-	it('otherwise only move the cube: the attempt starts after them, without a mistake', () => {
-		const t = reload("F R U R' U' F'", ['U']);
-		expect(t.takeEarlyTurns(['U'])).toBe(false);
-		const results = run(t, ['F', 'R', 'U', "R'", "U'", "F'"]);
-		expect(results[0].started).toBe(true);
-		expect(results.every((r) => !r.mistake)).toBe(true);
-		expect(results[5].completed).toBe(true);
 	});
 });
 

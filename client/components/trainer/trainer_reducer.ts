@@ -20,11 +20,13 @@ import type {
 } from './types';
 import {algToId} from '../../util/trainer/algorithm_engine';
 import {canStudyWithSmartCube, checkedKey, filterForMode} from '../../util/trainer/set_queue';
+import {goesSmartByItself} from '../../util/trainer/study_mode';
 import {getBestTime, getFailCount} from './hooks/useAlgorithmData';
 
 export const SMART_DEFAULTS = {
 	smartConnected: false,
 	smartPuzzle: '333' as '333' | '222',
+	standardPicked: false,
 	smartConnecting: false,
 	smartScanning: false,
 	smartScanError: null as string | null,
@@ -57,6 +59,7 @@ export function createTrainerState(
 		currentAlgorithm: null,
 		activeSet: null,
 		pendingSetCode: nav.pendingSetCode ?? null,
+		smartAuto: false,
 		timerState: 'IDLE',
 		currentTimerValue: 0,
 		timerStartedAt: 0,
@@ -129,6 +132,12 @@ function indexOfCard(queue: CheckedAlgorithm[], card: CheckedAlgorithm | null): 
 }
 
 export function trainerReducer(state: TrainerSessionState, action: TrainerAction): TrainerSessionState {
+	const next = reduce(state, action);
+	const smartAuto = goesSmartByItself(next);
+	return smartAuto === next.smartAuto ? next : {...next, smartAuto};
+}
+
+function reduce(state: TrainerSessionState, action: TrainerAction): TrainerSessionState {
 	switch (action.type) {
 		case 'SET_CATEGORY':
 			return {
@@ -226,6 +235,7 @@ export function trainerReducer(state: TrainerSessionState, action: TrainerAction
 				view: action.payload === 'standard' || action.payload === 'smart' ? 'catalog' : 'selection',
 				activeSet: null,
 				pendingSetCode: null,
+				standardPicked: false,
 			};
 
 		case 'SET_STUDY_MODE': {
@@ -233,8 +243,13 @@ export function trainerReducer(state: TrainerSessionState, action: TrainerAction
 			// TrainerProvider (filterForMode), not here. Locked while the timer runs.
 			if (state.timerState === 'RUNNING') return state;
 			const mode = action.payload;
-			const remember = action.remember !== false && state.options.lastMode !== mode;
-			if (state.mode === mode && !remember) return state;
+			const byHand = action.remember !== false;
+			const remember = byHand && state.options.lastMode !== mode;
+			const standardPicked = byHand ? mode === 'standard' && state.smartConnected : state.standardPicked;
+			const smartAuto = !byHand && state.smartAuto;
+			const same =
+				state.mode === mode && standardPicked === state.standardPicked && smartAuto === state.smartAuto;
+			if (same && !remember) return state;
 			// A smart cube cannot run this category: back to the list in the same step, or the
 			// address (still this category's) and the view pull against each other.
 			const leavesCategory =
@@ -245,6 +260,8 @@ export function trainerReducer(state: TrainerSessionState, action: TrainerAction
 			return {
 				...state,
 				mode,
+				standardPicked,
+				smartAuto,
 				view: leavesCategory ? 'catalog' : state.view,
 				options: remember ? {...state.options, lastMode: mode} : state.options,
 			};
@@ -433,6 +450,9 @@ export function trainerReducer(state: TrainerSessionState, action: TrainerAction
 		case 'SMART_SET_PHASE':
 			return {...state, smartPhase: action.payload};
 
+		case 'SMART_CASE_SHOWN':
+			return {...state, smartPhase: 'ready', timerStartedAt: action.payload};
+
 		case 'SET_MATCHED_MOVE_COUNT':
 			return {...state, matchedMoveCount: action.payload};
 
@@ -446,6 +466,9 @@ export function trainerReducer(state: TrainerSessionState, action: TrainerAction
 			return {
 				...state,
 				...SMART_DEFAULTS,
+				// The attempt goes with the cube: the turns made meanwhile are not known, and the timer
+				// on the screen now cannot stop a time it did not start.
+				...(state.smartPhase === 'solving' && {timerState: 'IDLE' as const, currentTimerValue: 0}),
 			};
 
 		case 'SET_CAMERA_PAD':

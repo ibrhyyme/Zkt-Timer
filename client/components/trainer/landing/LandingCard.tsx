@@ -6,7 +6,6 @@
  */
 import React from 'react';
 import {Check, Cube} from 'phosphor-react';
-import {useTranslation} from 'react-i18next';
 import block from '../../../styles/bem';
 import type {CardView} from './card_view';
 
@@ -20,7 +19,6 @@ interface Props {
 }
 
 export default function LandingCard({card, collapsed = false, className, style}: Props) {
-	const {t} = useTranslation();
 	const cls = b('landing-card', {[card.accent]: true, collapsed, disabled: !!card.disabled}).toString();
 	const open = card.disabled ? undefined : card.onSelect;
 	return (
@@ -57,10 +55,7 @@ export default function LandingCard({card, collapsed = false, className, style}:
 									<span className={b('landing-card-check', {[item.accent || '']: !!item.accent})}>
 										{item.Icon ? <item.Icon size={16} weight="duotone" /> : <Check size={15} weight="bold" />}
 									</span>
-									<span className={b('landing-card-feature-text')}>
-										{item.text}
-										{item.pro ? <span className={b('landing-card-pro')}>{t('trainer.study_mode.pro')}</span> : null}
-									</span>
+									<span className={b('landing-card-feature-text')}>{item.text}</span>
 								</div>
 							))}
 						</div>

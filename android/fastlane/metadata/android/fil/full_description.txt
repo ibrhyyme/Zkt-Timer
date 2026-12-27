@@ -4,7 +4,7 @@ Smart cubes
 Kumokonekta sa Bluetooth ang mga smart cube ng GAN, MoYu, QiYi, Giiker at Particula. Umiikot din in 3D sa screen ang cube habang iniikot mo ito. Nagsisimula ang oras sa unang move mo at humihinto kapag solved na ang cube. Sa Pro, makikita mo ang Cross, F2L, OLL at PLL times, move count at TPS ng bawat solve, at puwede mo itong i-replay move by move. Ipinapakita rin ng stats mo kung aling OLL at PLL cases ang nagpapabagal sa iyo.
 
 Algorithm trainer
-Mahigit 40 sets, kasama ang OLL, PLL, F2L, ZBLL, COLL, CMLL at mga set para sa 2x2, 4x4, Pyraminx at Square-1. May pattern ang bawat case. Puwede kang gumawa ng sarili mong sets at mag-practice ng PLL recognition. Sa Pro, puwede kang mag-drill ng algorithms sa smart cube at makita kung tama ang bawat move, at i-download ang algorithms bilang PDF.
+Mahigit 40 sets, kasama ang OLL, PLL, F2L, ZBLL, COLL, CMLL at mga set para sa 2x2, 4x4, Pyraminx at Square-1. May pattern ang bawat case. Puwede kang gumawa ng sarili mong sets at mag-practice ng PLL recognition. Puwede ka ring mag-drill ng algorithms sa smart cube at makita kung tama ang bawat move. Sa Pro, puwede mong i-download ang algorithms bilang PDF.
 
 Online Battle at rooms
 Ipinapares ka ng Online Battle sa isang taong naghahanap din ng kalaban sa parehong oras. Pareho ninyong sinosolve ang parehong scramble sa smart cube, at ang unang manalo ng tatlong rounds ang panalo sa match. Galing sa sariling orasan ng cube ang times, kaya hindi nababago ng internet lag ang resulta. Sa ngayon, 3x3 lang ito, gamit ang GAN, QiYi at MoYu WeiLong V10 AI cubes.

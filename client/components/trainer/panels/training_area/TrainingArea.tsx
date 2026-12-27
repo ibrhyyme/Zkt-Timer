@@ -3,15 +3,16 @@ import {useDispatch} from 'react-redux';
 import block from '../../../../styles/bem';
 import {useTrainerContext} from '../../TrainerContext';
 import {useLLPatternsReady} from '../../../../util/trainer/ll_patterns';
-import {isLLCategory, getDefaultFrontFace, getPuzzleType, algToId, expandNotation, computeSetupInverse, getEffectiveOrientation, buildRandomAUFAlg, cleanAlgorithmForCubing, ensureCubingReady} from '../../../../util/trainer/algorithm_engine';
+import {isLLCategory, getDefaultFrontFace, getPuzzleType, algToId, expandNotation, computeSetupInverse, getEffectiveOrientation} from '../../../../util/trainer/algorithm_engine';
 import {generateLLPattern} from '../../../../util/trainer/pattern_utils';
 import {caseScramble} from '../../../../util/trainer/case_scramble';
+import {drillCase, drilledFor, type DrilledCase} from '../../../../util/trainer/drilled_case';
 import {getAlgNotation} from '../../../../util/trainer/trainer_library';
 import {fetchDefaultAlgs, getLastTimes, getEffectiveTime, deleteTrainerSolve} from '../../hooks/useAlgorithmData';
 import {useTrainerDb} from '../../../../util/hooks/useTrainerDb';
 import CubeViewer from './CubeViewer';
 import TrainerTimer from './TrainerTimer';
-import TrainerSmartCube from './TrainerSmartCube';
+import TrainerSmartCube, {type CaseView} from './TrainerSmartCube';
 import LearnedButton from './LearnedButton';
 import AlternativesPicker from '../stats_panel/AlternativesPicker';
 import TrainerTimeChart from '../stats_panel/TrainerTimeChart';
@@ -21,9 +22,9 @@ import {useMe} from '../../../../util/hooks/useMe';
 import {useGeneral} from '../../../../util/hooks/useGeneral';
 import {openAddToSet} from '../../sets/AddToSetSheet';
 import {toAddItems} from '../../sets/add_items';
-import {isPro, isProEnabled} from '../../../../lib/pro';
 import {useWakeLock} from '../../../../util/hooks/useWakeLock';
 import {distinctCategoryCount, smartSkipSummary} from '../../../../util/trainer/set_queue';
+import {followsSmartCube} from '../../../../util/trainer/study_mode';
 import './SetStudy.scss';
 
 const b = block('trainer');
@@ -49,17 +50,36 @@ export default function TrainingArea() {
 	const hasMultipleAlgorithms = state.checkedAlgorithms.length > 1;
 
 	const [setupAlg, setSetupAlg] = useState<string | null>(null);
-	// Random AUF acikken fiilen calisilan (AUF eklenmis) alg + LL pattern override.
-	// baseAlg/category ile eslesme kontrolu yapilarak kart degisiminde eski AUF sizmaz.
-	const [aufState, setAufState] = useState<{baseAlg: string; category: string; alg: string; pattern: string | null} | null>(null);
+	// The moves drilled for the case on the screen, random AUF included. Drawn here once, for every
+	// part that shows or follows them (picture, scramble, smart cube).
+	const [drawnCase, setDrawnCase] = useState<DrilledCase | null>(null);
+	const drilled = drilledFor(drawnCase, currentAlgorithm);
+	const withAUF = options.randomizeAUF ? drilled : null;
+	// 2D pattern of the drilled algorithm; the pattern files know it only without an AUF.
+	const [aufPattern, setAufPattern] = useState<{drilled: DrilledCase; pattern: string | null} | null>(null);
+	// What the smart cube's 3D view shows: the small picture beside it shows the same.
+	const [cubeView, setCubeView] = useState<CaseView | null>(null);
+	const [holdAsked, setHoldAsked] = useState(false);
 	const [showMobileAlts, setShowMobileAlts] = useState(false);
 
-	// Setup algoritmasi + random AUF. currentAlgorithm obje referansina bagli:
-	// her ADVANCE (tek kart spread dahil) yeni AUF atar (cubedex davranisi).
+	// A new draw for every case that comes up, the same one again included (each ADVANCE makes a new
+	// currentAlgorithm). Its own effect: the smart cube follows it at once, without waiting for the
+	// scramble or the pattern below.
+	useEffect(() => {
+		if (!currentAlgorithm || getPuzzleType(currentAlgorithm.category) !== '3x3x3') return undefined;
+		let cancelled = false;
+		drillCase(currentAlgorithm, options.randomizeAUF).then((drawn) => {
+			if (!cancelled) setDrawnCase(drawn);
+		});
+		return () => {
+			cancelled = true;
+		};
+	}, [currentAlgorithm, options.randomizeAUF]);
+
+	// Setup algoritmasi
 	useEffect(() => {
 		if (!currentAlgorithm) {
 			setSetupAlg(null);
-			setAufState(null);
 			return;
 		}
 
@@ -70,11 +90,8 @@ export default function TrainingArea() {
 
 		const run = async () => {
 			if (useAUF) {
-				await ensureCubingReady();
-				if (cancelled) return;
-				const cleaned = cleanAlgorithmForCubing(currentAlgorithm.algorithm);
-				const algMoves = buildRandomAUFAlg(cleaned.split(/\s+/), currentAlgorithm.category, true);
-				const effAlg = algMoves.join(' ');
+				if (!withAUF) return;
+				const effAlg = withAUF.moves.join(' ');
 				// A solver's scramble, not the algorithm backwards (case_scramble.ts).
 				const scramble = await caseScramble(effAlg);
 				const setup = scramble !== null ? scramble : await computeSetupInverse(effAlg);
@@ -85,16 +102,10 @@ export default function TrainingArea() {
 					? await generateLLPattern(effAlg)
 					: null;
 				if (cancelled) return;
-				setAufState({
-					baseAlg: currentAlgorithm.algorithm,
-					category: currentAlgorithm.category,
-					alg: effAlg,
-					pattern,
-				});
+				setAufPattern({drilled: withAUF, pattern});
 				return;
 			}
 
-			setAufState(null);
 			if (is3x3) {
 				const scramble = await caseScramble(currentAlgorithm.algorithm);
 				if (cancelled) return;
@@ -138,7 +149,7 @@ export default function TrainingArea() {
 
 		run();
 		return () => { cancelled = true; };
-	}, [currentAlgorithm, options.randomizeAUF]);
+	}, [currentAlgorithm, options.randomizeAUF, withAUF]);
 
 	// Algoritma degistiginde mobil alternatifleri kapat
 	useEffect(() => {
@@ -291,9 +302,7 @@ export default function TrainingArea() {
 			<span className={b('set-category-tag')}>{currentAlgorithm.category}</span>
 		) : null;
 
-	const is3x3 = getPuzzleType(currentAlgorithm.category) === '3x3x3';
-	// A 2x2 smart cube stays on the link but is not used: the drills match 3x3 patterns.
-	const useSmartCube = state.smartConnected && state.smartPuzzle === '333' && is3x3 && (!isProEnabled() || isPro(me));
+	const useSmartCube = followsSmartCube(state);
 
 	// Etkin top/front face — whiteOnBottom aktifse D/F preset'i uygulanir
 	const effectiveOrientation = getEffectiveOrientation({
@@ -306,17 +315,17 @@ export default function TrainingArea() {
 		? getDefaultFrontFace(cubeViewerTopFace)
 		: effectiveOrientation.frontFace;
 
-	// Random AUF acikken gosterilecek alg + LL pattern override.
-	// aufState yalniz mevcut karta aitse gecerli (kart degisiminde eski AUF gosterilmez).
+	// Random AUF acikken gosterilecek alg + LL pattern override: ikisi birlikte degisir. The same case
+	// again keeps the last draw on the screen until the new one is ready.
+	const shown = aufPattern?.drilled;
 	const aufActive =
 		options.randomizeAUF &&
-		aufState != null &&
-		aufState.baseAlg === currentAlgorithm.algorithm &&
-		aufState.category === currentAlgorithm.category;
-	const displayAlg = aufActive ? aufState!.alg : currentAlgorithm.algorithm;
+		shown?.card.algorithm === currentAlgorithm.algorithm &&
+		shown.card.category === currentAlgorithm.category;
+	const displayAlg = aufActive ? shown.moves.join(' ') : currentAlgorithm.algorithm;
 	// The source's own spelling (FTO: Wegner's notation), only for the library text as it is.
 	const writtenAlg = aufActive ? null : getAlgNotation(currentAlgorithm.category, currentAlgorithm.algorithm);
-	const llPatternOverride = aufActive ? aufState!.pattern : null;
+	const llPatternOverride = aufActive ? aufPattern.pattern : null;
 
 	return (
 		<div className={b('training-area')} onClick={handleAreaTouch}>
@@ -386,14 +395,27 @@ export default function TrainingArea() {
 			<div className={b('training-info-panel')}>
 				<div className={b('training-info-header')}>
 					<div className={b('smart-pattern-preview')}>
-						<CubeViewer
-							algorithm={displayAlg}
-							category={currentAlgorithm.category}
-							topFace={cubeViewerTopFace}
-							frontFace={cubeViewerFrontFace}
-							backView={options.backView}
-							llPatternOverride={llPatternOverride}
-						/>
+						{useSmartCube ? (
+							cubeView && (
+								<CubeViewer
+									algorithm={cubeView.algorithm}
+									category={cubeView.category}
+									topFace={cubeView.holding.topFace}
+									frontFace={cubeView.holding.frontFace}
+									backView={options.backView}
+									held
+								/>
+							)
+						) : (
+							<CubeViewer
+								algorithm={displayAlg}
+								category={currentAlgorithm.category}
+								topFace={cubeViewerTopFace}
+								frontFace={cubeViewerFrontFace}
+								backView={options.backView}
+								llPatternOverride={llPatternOverride}
+							/>
+						)}
 					</div>
 					{options.showCaseName && (
 						<div className={b('training-info-meta')}>
@@ -407,7 +429,7 @@ export default function TrainingArea() {
 			{/* Ana icerik: kup + hamleler + timer + grafik */}
 			<div className={b('training-main')}>
 				{useSmartCube ? (
-					<TrainerSmartCube />
+					<TrainerSmartCube drilled={drilled} onShow={setCubeView} onAsk={setHoldAsked} />
 				) : (
 					<>
 						{setupAlg && (
@@ -441,7 +463,7 @@ export default function TrainingArea() {
 				{/* Smart cube: timer + chart yan yana / Standard: timer ust, chart alt */}
 				{useSmartCube ? (
 					<div className={b('smart-timer-row')}>
-						<TrainerTimer />
+						<TrainerTimer holdAsked={holdAsked} />
 						{chartTimes.length >= 3 && (
 							<div className={b('training-chart', {compact: true})}>
 								<TrainerTimeChart times={chartTimes} />

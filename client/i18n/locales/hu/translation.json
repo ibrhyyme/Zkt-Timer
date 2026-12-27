@@ -695,6 +695,8 @@
     "option_white_on_bottom_desc": "Fehér lent, sárga fent. Ahogy a legtöbb cuber tartja.",
     "option_show_all_ble_devices": "Minden Bluetooth-eszköz mutatása",
     "option_show_all_ble_devices_desc": "Az ismeretlen nevű Bluetooth-eszközök megjelenítése is",
+    "option_time_from_case": "Az idő induljon, amikor megjelenik az eset",
+    "option_time_from_case_desc": "Az eset felismerésének ideje is beleszámít. Kikapcsolva az idő az első lépéseddel indul.",
     "settings": "Beállítások",
     "settings_section_practice": "Gyakorlás",
     "settings_section_visualization": "Megjelenítés",
@@ -718,6 +720,23 @@
     "show_moves": "Lépések mutatása",
     "hide_moves": "Lépések elrejtése",
     "ble_make_first_move": "Tedd meg az első lépést",
+    "smart_top": {
+      "u": "Fordítsd felülre a fehér oldalt",
+      "d": "Fordítsd felülre a sárga oldalt",
+      "f": "Fordítsd felülre a zöld oldalt",
+      "b": "Fordítsd felülre a kék oldalt",
+      "r": "Fordítsd felülre a piros oldalt",
+      "l": "Fordítsd felülre a narancs oldalt"
+    },
+    "smart_hold": {
+      "text": "Tartsd felül a {{top}}, elöl a {{front}} oldalt",
+      "u": "fehér",
+      "d": "sárga",
+      "f": "zöld",
+      "b": "kék",
+      "r": "piros",
+      "l": "narancs"
+    },
     "scramble_label": "Keverés",
     "notation_label": "Eredeti jelölés:",
     "export": "Algoritmusok exportálása",
@@ -740,6 +759,7 @@
     "smart_retry": "Újra",
     "smart_reset_gyro": "Girozkóp nullázása",
     "smart_camera_angle": "Kamera",
+    "smart_fix": "Javítás: {{moves}}",
     "landing_subtitle": "Válaszd ki, mit gyakorolsz",
     "landing_efficiency_title": "Cross és XCross",
     "landing_efficiency_desc": "Tervezd meg a cross-t fejben, majd hasonlítsd össze a legrövidebb megoldással.",
@@ -809,8 +829,6 @@
       "standard": "Normál",
       "smart": "Okoskocka",
       "smart_short": "Smart",
-      "pro": "Pro",
-      "smart_locked": "Az okoskocka mód a Pro verzió része",
       "switch_to": "Váltás erre: {{mode}}",
       "running_locked": "A mód rögzítve van, amíg az időmérő fut"
     },
@@ -4262,7 +4280,7 @@
     "zkt_competition_detail_title": "ZKT verseny részletei: élő eredmények | ZKT Timer",
     "zkt_competition_detail_description": "Nem hivatalos ZKT verseny részletei. Élő eredmények, versenyszámok, regisztráció, eredménylap-kitöltés, élő közvetítés és rekordkövetés.",
     "pro_title": "ZKT Timer Pro: prémium tagság",
-    "pro_description": "Válts ZKT Timer Pro-ra a részletes statisztikákért, korlátlan munkamenetekért, PDF exportért, az összes algoritmus gyakorlóért és prémium funkcióért.",
+    "pro_description": "Válts ZKT Timer Pro-ra a részletes statisztikákért, korlátlan munkamenetekért, PDF exportért és prémium funkcióért.",
     "battle_title": "1v1 Battle mód - ZKT Timer",
     "battle_description": "1v1 csata a barátoddal egyetlen képernyőn! Független indítás, büntetések kezelése, fordulóelőzmények. Rubik-kocka párbaj mobilon.",
     "login_title": "Bejelentkezés - ZKT Timer",
@@ -4423,7 +4441,7 @@
       {
         "id": "pro",
         "q": "Mit nyújt a Pro tagság?",
-        "a": "A ZKT Timer Pro haladó statisztikákat, korlátlan munkamenetet, algoritmusok és statisztikák PDF-exportálását, az összes algoritmus gyakorló elérését, prémium témákat és elsőbbségi ügyfélszolgálatot biztosít. Csomagtól függően egyszeri vagy megújuló vásárlásként érhető el."
+        "a": "A ZKT Timer Pro haladó statisztikákat, korlátlan munkamenetet, algoritmusok és statisztikák PDF-exportálását, prémium témákat és elsőbbségi ügyfélszolgálatot biztosít. Csomagtól függően egyszeri vagy megújuló vásárlásként érhető el."
       },
       {
         "id": "import",
@@ -4453,7 +4471,7 @@
       {
         "id": "pricing",
         "q": "Fizetnem kell a ZKT Timer használatáért?",
-        "a": "Regisztrálhatsz és fizetés nélkül használhatod az alapvető funkciókat: az időmérőt, a WCA keveréseket, a statisztikákat, az online versenyszobákat, a ranglistákat és az algoritmus gyakorlót. A Pro tagság haladó statisztikákat, korlátlan munkamenetet, PDF-exportálást, okoskockás gyakorló módokat, prémium témákat és elsőbbségi ügyfélszolgálatot nyit meg. Nincsenek reklámok."
+        "a": "Regisztrálhatsz és fizetés nélkül használhatod az alapvető funkciókat: az időmérőt, a WCA keveréseket, a statisztikákat, az online versenyszobákat, a ranglistákat és az algoritmus gyakorlót. A Pro tagság haladó statisztikákat, korlátlan munkamenetet, PDF-exportálást, prémium témákat és elsőbbségi ügyfélszolgálatot nyit meg. Nincsenek reklámok."
       },
       {
         "id": "mobile-apps",
@@ -5050,7 +5068,7 @@
   "pro_page": {
     "hero_title": "Válassz csomagot",
     "intro_title": "A Pro funkciói",
-    "intro_lede": "A Pro {{count}} funkciót tartalmaz: okoskocka-elemzés, algoritmusgyakorlás okoskockán, Magnet Timer, Drop to stop, versenyzők követése, rekordértesítések, egyéni témák és videós hátterek.",
+    "intro_lede": "A Pro {{count}} funkciót tartalmaz: okoskocka-elemzés, Magnet Timer, Drop to stop, versenyzők követése, rekordértesítések, egyéni témák és videós hátterek.",
     "basic_included": "Minden Basic funkciót tartalmaz",
     "video_play": "Lejátszás",
     "video_replay": "Újranézés",
@@ -5133,10 +5151,6 @@
       "smart_cube_analysis": {
         "title": "Okoskocka-elemzés",
         "desc": "Lásd külön-külön a Cross, F2L, OLL és PLL időket, a lépésszámot és a TPS-t minden kirakásnál. A statisztikák megmutatják, melyik OLL és PLL esetek lassítanak le. A kirakást lépésről lépésre újra is játszhatod."
-      },
-      "trainer_smart_cube": {
-        "title": "Gyakorolj algoritmusokat okoskockával",
-        "desc": "Csatlakoztasd az okoskockádat Bluetooth-on, és tekerd az algoritmust. Azonnal látod, ha egy lépés jó, a timer pedig automatikusan indul és áll meg."
       },
       "trainer_pdf": {
         "title": "Algoritmusok letöltése PDF-ként",
@@ -5642,7 +5656,7 @@
       "body": "Válassz egy készletet, és gyakorold esetenként. A gyakorló méri az algoritmusok idejét és sikerességi arányát, így rögtön látod a gyenge pontokat. Készíthetsz és megoszthatsz saját készleteket is, valamint gyakorolhatod a PLL-felismerést és a cross-tervezést.",
       "fact_1": "PLL, OLL, F2L, COLL, ZBLL, ZBLS és még sok más",
       "fact_2": "Készletek 2x2, 4x4, Pyraminx, Skewb és Square-1 kockákhoz",
-      "fact_3": "Okoskockás gyakorlás és PDF segédletek a Pro csomaggal",
+      "fact_3": "Okoskockás gyakorlás, a Pro csomaggal PDF segédletek is",
       "caption": "A PLL készlet az algoritmusgyakorlóban"
     },
     "together": {
@@ -5782,10 +5796,6 @@
         "title": "Testreszabható statisztikák",
         "desc": "Bővítsd a táblázatot a Legrosszabb, BPA, WPA és Cél oszlopokkal."
       },
-      "trainer_smart_cube": {
-        "title": "Gyakorlás okoskockával",
-        "desc": "Tekerj a kockán, és a képernyőn látod, helyes-e a mozdulat."
-      },
       "trainer_pdf": {
         "title": "Algoritmusok letöltése PDF-ben",
         "desc": "Töltsd le az összes algoritmust vagy csak a választottakat a variációkkal együtt PDF-ben."
@@ -5836,9 +5846,6 @@
       "stats_blocks": "Legrosszabb: a munkamenet leglassabb átlaga",
       "stats_charts": "BPA, WPA és Cél: mit hozhat a következő kirakásod",
       "stats_customize": "Pro oszlopok a statisztikai táblázatban",
-      "trainer_ble": "Az okoskocka Bluetooth-on keresztül csatlakozik",
-      "trainer_feedback": "A képernyőn látod minden lépés pontosságát",
-      "trainer_speed": "Az idő magától elindul és leáll",
       "pdf_professional": "Algoritmuslapok letöltése PDF-ben",
       "pdf_alternatives": "Alternatív algoritmusokkal együtt",
       "pdf_stats": "Töltsd le mindet vagy csak a kiválasztottakat",
@@ -7141,7 +7148,7 @@
         ],
         "notes": [
           "A PLL-felismerés mód saját előzményekkel, beállításokkal és szószedettel rendelkezik; az előzmények oldalon összevetheted a korábbi köröket.",
-          "Az algoritmusok okoskockás gyakorlásához, valamint az algoritmusok és alternatíváik PDF-ként történő letöltéséhez Pro szükséges."
+          "Az algoritmusok és alternatíváik PDF-ként történő letöltéséhez Pro szükséges."
         ]
       },
       "smart-cube": {

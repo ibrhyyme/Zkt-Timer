@@ -695,6 +695,8 @@
     "option_white_on_bottom_desc": "White on the bottom, yellow on top. The way most cubers hold it.",
     "option_show_all_ble_devices": "Show All Bluetooth Devices",
     "option_show_all_ble_devices_desc": "Also list Bluetooth devices with unrecognized names",
+    "option_time_from_case": "Start the time when the case appears",
+    "option_time_from_case_desc": "The time you take to recognize the case counts too. When off, the time starts with your first move.",
     "settings": "Settings",
     "settings_section_practice": "Practice",
     "settings_section_visualization": "Visualization",
@@ -718,6 +720,23 @@
     "show_moves": "Show moves",
     "hide_moves": "Hide moves",
     "ble_make_first_move": "Make your first move",
+    "smart_top": {
+      "u": "Hold white on top",
+      "d": "Hold yellow on top",
+      "f": "Hold green on top",
+      "b": "Hold blue on top",
+      "r": "Hold red on top",
+      "l": "Hold orange on top"
+    },
+    "smart_hold": {
+      "text": "Hold {{top}} on top, {{front}} in front",
+      "u": "white",
+      "d": "yellow",
+      "f": "green",
+      "b": "blue",
+      "r": "red",
+      "l": "orange"
+    },
     "scramble_label": "Scramble",
     "notation_label": "Original notation:",
     "export": "Export algorithms",
@@ -740,6 +759,7 @@
     "smart_retry": "Retry",
     "smart_reset_gyro": "Reset Gyro",
     "smart_camera_angle": "Camera",
+    "smart_fix": "Fix: {{moves}}",
     "landing_subtitle": "Choose what to practice",
     "landing_efficiency_title": "Cross and XCross",
     "landing_efficiency_desc": "Plan the cross in your head first, then compare it with the shortest solution.",
@@ -809,8 +829,6 @@
       "standard": "Standard",
       "smart": "Smart Cube",
       "smart_short": "Smart",
-      "pro": "Pro",
-      "smart_locked": "Smart Cube mode comes with Pro",
       "switch_to": "Switch to {{mode}}",
       "running_locked": "The mode stays while the timer runs"
     },
@@ -4262,7 +4280,7 @@
     "zkt_competition_detail_title": "ZKT Competition Details - Live Results | ZKT Timer",
     "zkt_competition_detail_description": "ZKT unofficial competition details. Live results, events, registration, scorecard entry, live stream and record tracking.",
     "pro_title": "ZKT Timer Pro - Premium Membership",
-    "pro_description": "Upgrade to ZKT Timer Pro for advanced statistics, unlimited sessions, PDF export, all algorithm trainers and premium features.",
+    "pro_description": "Upgrade to ZKT Timer Pro for advanced statistics, unlimited sessions, PDF export and premium features.",
     "battle_title": "1v1 Battle Mode - ZKT Timer",
     "battle_description": "1v1 battle with your friend on the same screen! Independent start, penalty tracking, round history. Mobile Rubik's cube duel.",
     "login_title": "Log In - ZKT Timer",
@@ -4423,7 +4441,7 @@
       {
         "id": "pro",
         "q": "What does Pro membership give me?",
-        "a": "ZKT Timer Pro unlocks advanced statistics, unlimited sessions, PDF export of your algorithms and stats, access to all algorithm trainers, premium themes, and priority support. It's a one-time or recurring purchase depending on the plan."
+        "a": "ZKT Timer Pro unlocks advanced statistics, unlimited sessions, PDF export of your algorithms and stats, premium themes, and priority support. It's a one-time or recurring purchase depending on the plan."
       },
       {
         "id": "import",
@@ -4453,7 +4471,7 @@
       {
         "id": "pricing",
         "q": "Do I need to pay to use ZKT Timer?",
-        "a": "You can sign up and use the core experience at no cost: the timer, WCA scrambles, statistics, online race rooms, leaderboards, and the algorithm trainer. Pro membership unlocks advanced statistics, unlimited sessions, PDF export, smart-cube trainer modes, premium themes, and priority support. There are no ads."
+        "a": "You can sign up and use the core experience at no cost: the timer, WCA scrambles, statistics, online race rooms, leaderboards, and the algorithm trainer. Pro membership unlocks advanced statistics, unlimited sessions, PDF export, premium themes, and priority support. There are no ads."
       },
       {
         "id": "mobile-apps",
@@ -5050,7 +5068,7 @@
   "pro_page": {
     "hero_title": "Pick your plan",
     "intro_title": "What's in Pro",
-    "intro_lede": "Pro has {{count}} features: smart cube analysis, algorithm practice on a smart cube, Magnet Timer, Drop to stop, competitor follow, record alerts, custom themes and video backgrounds.",
+    "intro_lede": "Pro has {{count}} features: smart cube analysis, Magnet Timer, Drop to stop, competitor follow, record alerts, custom themes and video backgrounds.",
     "basic_included": "Everything in Basic included",
     "video_play": "Play",
     "video_replay": "Watch again",
@@ -5133,10 +5151,6 @@
       "smart_cube_analysis": {
         "title": "Smart cube analysis",
         "desc": "See the Cross, F2L, OLL and PLL times, move count and TPS of every solve separately. Stats also show which OLL and PLL cases slow you down. You can replay a solve move by move."
-      },
-      "trainer_smart_cube": {
-        "title": "Practice algorithms with a smart cube",
-        "desc": "Connect your smart cube via Bluetooth and turn the algorithm on the cube. You see right away whether each move is correct, and the timer starts and stops by itself."
       },
       "trainer_pdf": {
         "title": "Download algorithms as PDF",
@@ -5642,7 +5656,7 @@
       "body": "Pick a set and practice it case by case. The trainer keeps the time and success rate of every algorithm, so the weak ones stand out. You can build and share your own sets, and practice PLL recognition and cross planning too.",
       "fact_1": "PLL, OLL, F2L, COLL, ZBLL, ZBLS and more",
       "fact_2": "Sets for 2x2, 4x4, Pyraminx, Skewb and Square-1",
-      "fact_3": "Smart cube drilling and PDF sheets with Pro",
+      "fact_3": "Drill on a smart cube, and get PDF sheets with Pro",
       "caption": "The PLL set in the algorithm trainer"
     },
     "together": {
@@ -5782,10 +5796,6 @@
         "title": "Stats customization",
         "desc": "Add the Worst, BPA, WPA and Target columns to the stats table."
       },
-      "trainer_smart_cube": {
-        "title": "Practice with your smart cube",
-        "desc": "Turn the algorithm on your cube and see on screen whether each move is right."
-      },
       "trainer_pdf": {
         "title": "Download algorithms as PDF",
         "desc": "Download all algorithms or only the ones you pick, with their alternatives, as a PDF."
@@ -5836,9 +5846,6 @@
       "stats_blocks": "Worst: the slowest average in the session",
       "stats_charts": "BPA, WPA and Target: what your next solve can do",
       "stats_customize": "Pro columns in the stats table",
-      "trainer_ble": "Smart cube connects over Bluetooth",
-      "trainer_feedback": "Each move's accuracy shows on screen",
-      "trainer_speed": "The time starts and stops by itself",
       "pdf_professional": "Algorithm sheets download as PDF",
       "pdf_alternatives": "Alternative algorithms included",
       "pdf_stats": "Download all or just your picks",
@@ -7141,7 +7148,7 @@
         ],
         "notes": [
           "The PLL recognition mode has its own history, settings and glossary; the history page lets you compare earlier rounds.",
-          "Drilling algorithms with a smart cube, and downloading algorithms with their alternatives as a PDF, both require Pro."
+          "Downloading algorithms with their alternatives as a PDF requires Pro."
         ]
       },
       "smart-cube": {

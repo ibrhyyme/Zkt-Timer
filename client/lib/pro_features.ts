@@ -7,7 +7,6 @@ import {
 	Crown,
 	FilePdf,
 	FrameCorners,
-	Lightning,
 	Magnet,
 	Medal,
 	MusicNote,
@@ -79,8 +78,6 @@ export const PRO_FEATURES: readonly ProFeature[] = [
 	// Gate: client SmartSolveLayout `showProOverlay` (plus PhaseAnalysis, PhaseSplits,
 	// SessionStepsTable, ReplayPlayer), server CaseStats.resolver.ts @Authorized([LOGGED_IN, PRO]).
 	feature('smart_cube_analysis', ChartBar, 'analysis'),
-	// Gate: client hub/StudyModeSwitch (Smart side opens this modal) and TrainingArea `useSmartCube`.
-	feature('trainer_smart_cube', Lightning, 'practice'),
 	// Gate: client AlgorithmSelector `handlePdfExport` -> openProOnlyModal('trainer_pdf').
 	feature('trainer_pdf', FilePdf, 'practice'),
 	// Gate: client ThemeOption `locked`, driven by `proOnly: true` on six themes in

@@ -4,7 +4,7 @@ Cubos inteligentes
 Los cubos inteligentes de GAN, MoYu, QiYi, Giiker y Particula se conectan por Bluetooth. El cubo gira en la pantalla en 3D igual que en tu mano. El tiempo empieza con tu primer movimiento y se detiene cuando el cubo queda resuelto. Con Pro ves los tiempos de Cross, F2L, OLL y PLL, el número de movimientos y el TPS de cada resolución, y puedes repetirla movimiento a movimiento. Tus estadísticas también muestran qué casos de OLL y PLL te frenan.
 
 Entrenador de algoritmos
-Más de 40 sets, entre ellos OLL, PLL, F2L, ZBLL, COLL, CMLL y sets para 2x2, 4x4, Pyraminx y Square-1. Cada caso muestra su patrón. Puedes crear tus propios sets y practicar el reconocimiento de PLL. Con Pro puedes practicar los algoritmos en un cubo inteligente y ver si cada movimiento es correcto, y descargar los algoritmos en PDF.
+Más de 40 sets, entre ellos OLL, PLL, F2L, ZBLL, COLL, CMLL y sets para 2x2, 4x4, Pyraminx y Square-1. Cada caso muestra su patrón. Puedes crear tus propios sets y practicar el reconocimiento de PLL. En un cubo inteligente practicas los algoritmos y ves si cada movimiento es correcto. Con Pro puedes descargar los algoritmos en PDF.
 
 Online Battle y salas
 Online Battle te empareja con alguien que busca rival en ese mismo momento. Los dos resolvéis la misma mezcla con un cubo inteligente y gana quien se lleve primero tres rondas. El tiempo sale del reloj del propio cubo, así que el retraso de internet no cambia el resultado. Por ahora es solo 3x3, con cubos GAN, QiYi y MoYu WeiLong V10 AI.

@@ -1126,6 +1126,9 @@ export class GanGen4ProtocolDriver {
 			cubeEvents.push({
 				type: 'GYRO',
 				timestamp: timestamp,
+				// The sensor feels gravity: Z is the real vertical, however the cube lay as it woke
+				// up. Measured on a GAN i4, turned with yellow and with blue on top.
+				upright: true,
 				quaternion: {
 					x: ((1 - (qx >> 15) * 2) * (qx & 0x7fff)) / 0x7fff,
 					y: ((1 - (qy >> 15) * 2) * (qy & 0x7fff)) / 0x7fff,

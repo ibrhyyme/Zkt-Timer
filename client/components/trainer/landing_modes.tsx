@@ -53,8 +53,6 @@ export type TrainerEntryId = 'algorithms' | 'recognition' | 'efficiency' | 'ollc
 export interface ModeFeatureGroup {
 	labelKey: string;
 	itemKeys: string[];
-	/** Items that get a "Pro" badge next to them (only shown when Pro gating is on in this build). */
-	proItemKeys?: string[];
 }
 
 export interface ModeConfig {
@@ -84,7 +82,6 @@ export const TRAINER_MODES: ModeConfig[] = [
 					'trainer.landing_algorithms_feat3',
 					'trainer.landing_algorithms_feat4',
 				],
-				proItemKeys: ['trainer.landing_algorithms_feat4'],
 			},
 		],
 	},

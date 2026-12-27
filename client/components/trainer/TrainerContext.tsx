@@ -11,8 +11,7 @@ import type {
 import {parseTrainerPath, parseTrainerSearch, trainerViewForPath} from '../../util/trainer/url/trainer_url';
 import {createTrainerState, trainerReducer} from './trainer_reducer';
 import {filterForMode, checkedKey} from '../../util/trainer/set_queue';
-import {parseStudyModeParam, resolveStudyMode, smartModeAllowed} from '../../util/trainer/study_mode';
-import {isPro, isProEnabled} from '../../lib/pro';
+import {parseStudyModeParam, resolveStudyMode} from '../../util/trainer/study_mode';
 import {useLearnedSync} from './hooks/useLearnedSync';
 import {getSmartCubeManager} from '../../util/smart_cube/connection_manager';
 import {toastError} from '../../util/toast';
@@ -121,10 +120,6 @@ const initialState: TrainerSessionState = createTrainerState(loadOptions(), {
 	view: savedMode ? 'catalog' : 'landing',
 });
 
-function smartAllowedForMe(): boolean {
-	return smartModeAllowed(isProEnabled(), isPro(getMe() || undefined));
-}
-
 /**
  * Derives initial mode/view from the URL so a deep-linked mount lands directly in the correct
  * view (CLIENT-only first-mount optimization: the trainer is gated behind app_loaded +
@@ -132,7 +127,7 @@ function smartAllowedForMe(): boolean {
  *
  * - Algorithm Trainer and set paths (`/trainer/algorithms...`, `/trainer/sets...`, `/trainer/community`, legacy
  *   `/trainer/standard|smart`): the study mode comes from `?mode=`, else the remembered
- *   `lastMode`, and Smart falls back to Standard when locked (2.3).
+ *   `lastMode` (2.3).
  * - A cold `/trainer/algorithms/train?set=<code>` opens on the set loading state (6.1).
  * - Other entries (recognition, efficiency, ollcp) start from their own root view.
  * - `/trainer/modes`: the Trainers page. Bare/unknown path: the hub. The last-used mode is
@@ -146,7 +141,7 @@ function resolveInitialNav(
 	const parsed = parseTrainerPath(pathname);
 	if (parsed.entry === 'algorithms' || parsed.entry === 'sets' || parsed.entry === 'community') {
 		const requested = parseStudyModeParam(search) ?? (parsed.legacyMode || null);
-		const mode = resolveStudyMode(requested, options.lastMode, smartAllowedForMe());
+		const mode = resolveStudyMode(requested, options.lastMode);
 		const view = trainerViewForPath(parsed);
 		const {set: code, cat} = parseTrainerSearch(search);
 		if (view === 'training') {

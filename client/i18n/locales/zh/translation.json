@@ -675,6 +675,8 @@
     "option_white_on_bottom_desc": "白色在底，黄色在顶。大多数魔方玩家都这样拿。",
     "option_show_all_ble_devices": "显示所有蓝牙设备",
     "option_show_all_ble_devices_desc": "同时列出名称无法识别的蓝牙设备",
+    "option_time_from_case": "情况出现时开始计时",
+    "option_time_from_case_desc": "识别情况所用的时间也会计入。关闭时，从你的第一步开始计时。",
     "settings": "设置",
     "settings_section_practice": "训练",
     "settings_section_visualization": "可视化",
@@ -698,6 +700,23 @@
     "show_moves": "显示步数",
     "hide_moves": "隐藏步数",
     "ble_make_first_move": "进行你的第一步",
+    "smart_top": {
+      "u": "请让白色面朝上",
+      "d": "请让黄色面朝上",
+      "f": "请让绿色面朝上",
+      "b": "请让蓝色面朝上",
+      "r": "请让红色面朝上",
+      "l": "请让橙色面朝上"
+    },
+    "smart_hold": {
+      "text": "请让{{top}}朝上，{{front}}朝前",
+      "u": "白色",
+      "d": "黄色",
+      "f": "绿色",
+      "b": "蓝色",
+      "r": "红色",
+      "l": "橙色"
+    },
     "scramble_label": "打乱",
     "notation_label": "原始写法：",
     "export": "导出公式",
@@ -719,6 +738,7 @@
     "smart_retry": "重试",
     "smart_reset_gyro": "重置陀螺仪",
     "smart_camera_angle": "摄像头",
+    "smart_fix": "纠正：{{moves}}",
     "landing_subtitle": "选择要练习的内容",
     "landing_efficiency_title": "Cross 和 XCross",
     "landing_efficiency_desc": "先在脑中规划十字，再与最短解法比较。",
@@ -788,8 +808,6 @@
       "standard": "标准",
       "smart": "智能魔方",
       "smart_short": "智能",
-      "pro": "Pro",
-      "smart_locked": "智能魔方模式需要 Pro",
       "switch_to": "切换到{{mode}}",
       "running_locked": "计时进行中无法切换模式"
     },
@@ -4228,7 +4246,7 @@
     "zkt_competition_detail_title": "ZKT比赛详情 - 实时成绩 | ZKT Timer",
     "zkt_competition_detail_description": "ZKT非官方比赛详情。实时成绩、项目、报名、记分卡录入、直播和记录追踪。",
     "pro_title": "ZKT Timer Pro - 高级会员",
-    "pro_description": "升级到ZKT Timer Pro，享受高级统计、无限阶段、PDF导出、所有公式训练器和高级功能。",
+    "pro_description": "升级到ZKT Timer Pro，享受高级统计、无限阶段、PDF导出和高级功能。",
     "battle_title": "1v1对战模式 - ZKT Timer",
     "battle_description": "在同一屏幕上与朋友进行1v1对战！独立开始、处罚追踪、回合历史。移动端魔方决斗。",
     "login_title": "登录 - ZKT Timer",
@@ -4388,7 +4406,7 @@
       {
         "id": "pro",
         "q": "Pro会员有什么好处？",
-        "a": "ZKT Timer Pro解锁高级统计、无限阶段、公式和统计的PDF导出、访问所有公式训练器、高级主题和优先支持。根据计划，这是一次性或定期购买。"
+        "a": "ZKT Timer Pro解锁高级统计、无限阶段、公式和统计的PDF导出、高级主题和优先支持。根据计划，这是一次性或定期购买。"
       },
       {
         "id": "import",
@@ -4418,7 +4436,7 @@
       {
         "id": "pricing",
         "q": "使用 ZKT Timer 需要付费吗？",
-        "a": "您可以注册并立即开始使用核心体验：计时器、WCA 打乱、统计、在线竞速房间、排行榜和公式训练器。Pro 会员可解锁高级统计、无限会话、PDF 导出、智能魔方训练模式、高级主题和优先支持。没有广告。"
+        "a": "您可以注册并立即开始使用核心体验：计时器、WCA 打乱、统计、在线竞速房间、排行榜和公式训练器。Pro 会员可解锁高级统计、无限会话、PDF 导出、高级主题和优先支持。没有广告。"
       },
       {
         "id": "mobile-apps",
@@ -5015,7 +5033,7 @@
   "pro_page": {
     "hero_title": "选择你的套餐",
     "intro_title": "Pro 包含什么",
-    "intro_lede": "Pro 有 {{count}} 项功能：智能魔方分析、用智能魔方练习公式、Magnet Timer、放下停止、关注选手、破纪录提醒、自定义主题和视频背景。",
+    "intro_lede": "Pro 有 {{count}} 项功能：智能魔方分析、Magnet Timer、放下停止、关注选手、破纪录提醒、自定义主题和视频背景。",
     "basic_included": "包含 Basic 的全部功能",
     "video_play": "播放",
     "video_replay": "再看一遍",
@@ -5098,10 +5116,6 @@
       "smart_cube_analysis": {
         "title": "智能魔方分析",
         "desc": "分别查看每次还原的 Cross、F2L、OLL、PLL 用时、步数和 TPS。统计还会显示你在哪些 OLL 和 PLL 情况上变慢。可以逐步回放还原。"
-      },
-      "trainer_smart_cube": {
-        "title": "用智能魔方练习公式",
-        "desc": "通过蓝牙连接智能魔方，在魔方上转动公式。每一步是否正确立刻就能看到，计时会自动开始和停止。"
       },
       "trainer_pdf": {
         "title": "下载公式 PDF",
@@ -5607,7 +5621,7 @@
       "body": "选择一个公式集，逐个情况练习。训练器记录每个公式的用时和成功率，薄弱的公式一目了然。你可以创建并分享自己的公式集，也可以练习 PLL 识别和十字规划。",
       "fact_1": "PLL、OLL、F2L、COLL、ZBLL、ZBLS 等",
       "fact_2": "2x2、4x4、Pyraminx、Skewb 和 Square-1 公式集",
-      "fact_3": "Pro 提供智能魔方练习和 PDF 公式表",
+      "fact_3": "支持智能魔方练习，开通 Pro 还有 PDF 公式表",
       "caption": "公式训练器中的 PLL 公式集"
     },
     "together": {
@@ -5747,10 +5761,6 @@
         "title": "统计数据自定义",
         "desc": "在统计表中加入最差、BPA、WPA 和目标列。"
       },
-      "trainer_smart_cube": {
-        "title": "使用智能魔方训练",
-        "desc": "在魔方上转动公式，屏幕会显示每一步是否正确。"
-      },
       "trainer_pdf": {
         "title": "下载公式 PDF",
         "desc": "下载全部公式或只下载选中的公式，包含替代公式。"
@@ -5801,9 +5811,6 @@
       "stats_blocks": "最差：本次会话中最慢的平均",
       "stats_charts": "BPA、WPA 和目标：下一次复原的影响",
       "stats_customize": "统计表中的 Pro 列",
-      "trainer_ble": "智能魔方通过蓝牙连接",
-      "trainer_feedback": "屏幕显示每一步是否正确",
-      "trainer_speed": "计时自动开始和停止",
       "pdf_professional": "公式表可下载为 PDF",
       "pdf_alternatives": "包含替代公式",
       "pdf_stats": "可下载全部或选中的公式",
@@ -7104,7 +7111,7 @@
         ],
         "notes": [
           "PLL 识别模式有自己的历史记录、设置和术语表，在历史页面可以对比之前几轮的表现。",
-          "用智能魔方练公式，以及把公式连同替代公式导出成 PDF，都需要 Pro。"
+          "把公式连同替代公式导出成 PDF 需要 Pro。"
         ]
       },
       "smart-cube": {

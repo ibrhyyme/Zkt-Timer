@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {CubeModel} from '../../../components/timer/smart_cube/cube_view/render/cube_model';
-import {algTurns, capLooksFromMask, caseTurns, invertTurns, type StickeringMaskData} from '../case_cube';
+import {algTurns, capLooksFromMask, caseTurns, hasOpenBackSlot, invertTurns, type StickeringMaskData} from '../case_cube';
 import {getOrientationRotation, getPuzzleType} from '../algorithm_engine';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -106,6 +106,28 @@ function looksOf(mask: StickeringMaskData, rotation: string) {
 	const looks = capLooksFromMask(mask, rotation);
 	return new CubeModel(3).cubies.flatMap((c) => c.caps.map((cap) => ({home: c.home, normal: cap.normal, look: looks(c.home, cap.normal)})));
 }
+
+describe('hasOpenBackSlot', () => {
+	it.each(['', 'x2 y', "y'", 'x', "z'"])('follows the slot the case is in, whatever its name says (%s)', (rotation) => {
+		const turns = rotation.split(' ').filter(Boolean);
+		const open = (alg: string) => hasOpenBackSlot([...turns, ...invertTurns(algTurns(alg) as string[])]);
+		for (const alg of ["R U R'", "L' U' L", "U R U' R' U' F' U F"]) expect(open(alg)).toBe(false);
+		for (const alg of ["R' U' R", "L U L'", "U' L U L' U B' U' B"]) expect(open(alg)).toBe(true);
+		// One pair in front and one behind, and a case with every pair done.
+		expect(open("R U R' U L U' L'")).toBe(true);
+		expect(open("R U R' U R U2 R'")).toBe(false);
+		expect(hasOpenBackSlot(turns)).toBe(false);
+	});
+
+	it('the F2L cases of the library: the ones named after a back slot', () => {
+		const names = (library.F2L as {algorithms: {name: string; algorithm: string}[]}[]).flatMap((subset) => subset.algorithms);
+		const wrong = names.filter(
+			({name, algorithm}) => hasOpenBackSlot(invertTurns(algTurns(algorithm) as string[])) !== / - Back /.test(name)
+		);
+		expect(names.length).toBeGreaterThan(100);
+		expect(wrong.map(({name}) => name)).toEqual([]);
+	});
+});
 
 describe('capLooksFromMask', () => {
 	it('greys the last layer of an F2L case', () => {

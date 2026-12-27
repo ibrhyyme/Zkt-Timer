@@ -3,6 +3,7 @@ import {useDispatch} from 'react-redux';
 import block from '../../../styles/bem';
 import {useTrainerContext} from '../TrainerContext';
 import {getPuzzleType} from '../../../util/trainer/algorithm_engine';
+import {shownStudyMode} from '../../../util/trainer/study_mode';
 import {useTranslation} from 'react-i18next';
 import {openModal, closeModal} from '../../../actions/general';
 import {isNative} from '../../../util/platform';
@@ -48,6 +49,7 @@ export default function TrainerToolbar() {
 	const {t} = useTranslation();
 	const reduxDispatch = useDispatch();
 	const {state, dispatch} = useTrainerContext();
+	const smartMode = shownStudyMode(state) === 'smart';
 	const history = useHistory();
 	const location = useLocation();
 	// My Sets list (re-renders when it changes), for the set crumbs.
@@ -192,7 +194,7 @@ export default function TrainerToolbar() {
 			<TrainerSettingsModal
 				initialOptions={state.options}
 				onOptionChange={onOptionChange}
-				smartMode={state.mode === 'smart'}
+				smartMode={smartMode}
 			/>,
 			{
 				title: t('trainer.settings'),
@@ -200,7 +202,7 @@ export default function TrainerToolbar() {
 				compact: true,
 			}
 		));
-	}, [reduxDispatch, t, state.options, state.mode, dispatch]);
+	}, [reduxDispatch, t, state.options, smartMode, dispatch]);
 
 	// TrainerToolbar is drawn for the Algorithm Trainer and the Algorithm Sets pages only (TrainerContent).
 	if (state.mode !== 'standard' && state.mode !== 'smart') return null;
@@ -292,7 +294,7 @@ export default function TrainerToolbar() {
 				</button>
 			)}
 
-			{state.view === 'training' && state.smartConnected && (
+			{state.view === 'training' && smartMode && state.smartConnected && (
 				<>
 					<button
 						className={bh('btn')}
@@ -319,7 +321,7 @@ export default function TrainerToolbar() {
 			)}
 
 			{/* The category list in Smart Cube mode holds 3x3 categories only: the cube can be connected there too. */}
-			{state.mode === 'smart' && (is3x3Category || view === 'catalog') && (
+			{smartMode && (is3x3Category || view === 'catalog') && (
 				<button
 					className={bh('ble', {
 						connected: state.smartConnected,

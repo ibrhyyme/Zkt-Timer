@@ -8,7 +8,7 @@
  */
 import {getOrientationRotation, getPuzzleType, getStickering} from './algorithm_engine';
 import {getRemappedMask} from './stickering_remap';
-import {algTurns, capLooksFromMask, caseTurns} from './case_cube';
+import {algTurns, capLooksFromMask, caseTurns, heldRotation} from './case_cube';
 import type {CubeFace} from '../../components/trainer/types';
 import type {PuzzleSize} from '../../components/timer/smart_cube/cube_view/render/cube_model';
 import type {CapLooks} from '../../components/timer/smart_cube/cube_view/render/cube_renderer';
@@ -18,6 +18,11 @@ export interface CaseToDraw {
 	algorithm: string;
 	topFace: CubeFace;
 	frontFace: CubeFace;
+	/**
+	 * For a cube in the hand (3x3): the case stands with the chosen top and front, also when the
+	 * algorithm leaves the cube turned. The case pictures do without it.
+	 */
+	held?: boolean;
 }
 
 export interface CaseDrawing {
@@ -42,13 +47,17 @@ export function engineDrawsCase(category: string, algorithm: string): boolean {
  * the places the orientation puts pieces in (capLooksFromMask). Null when the engine cannot
  * draw the case.
  */
-export async function caseDrawing({category, algorithm, topFace, frontFace}: CaseToDraw): Promise<CaseDrawing | null> {
+export async function caseDrawing({category, algorithm, topFace, frontFace, held}: CaseToDraw): Promise<CaseDrawing | null> {
 	const size = enginePuzzleSize(category);
 	if (!size) return null;
-	const rotation = getOrientationRotation(topFace, frontFace);
+	const chosen = getOrientationRotation(topFace, frontFace);
+	const read = algTurns(algorithm);
+	if (!read) return null;
+	const extra = held && size === 3 ? heldRotation(read) : null;
+	const rotation = [chosen, ...(extra?.turns ?? [])].filter(Boolean).join(' ');
 	const turns = caseTurns(algorithm, rotation);
 	if (!turns) return null;
 	const stickering = size === 3 ? getStickering(category) : 'full';
 	const mask = stickering !== 'full' ? await getRemappedMask(stickering, '') : null;
-	return {size, turns, looks: mask ? capLooksFromMask(mask, rotation) : null};
+	return {size, turns, looks: mask ? capLooksFromMask(mask, extra?.inMask ? rotation : chosen) : null};
 }

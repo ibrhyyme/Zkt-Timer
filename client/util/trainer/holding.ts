@@ -11,13 +11,16 @@
  */
 import * as THREE from 'three';
 import Cube from 'cubejs';
-import {getOrientationRotation} from './algorithm_engine';
+import {getAdjacentFaces, getDefaultFrontFace, getOrientationRotation, isLLCategory} from './algorithm_engine';
+import {algTurns, modelAfter} from './case_cube';
 import {frameToQuat} from '../cube_rotation_quat';
 import type {CubeFace} from '../../components/trainer/types';
 
 const FACES = 'URFDLB'.split('') as CubeFace[];
 
 export interface Holding {
+	topFace: CubeFace;
+	frontFace: CubeFace;
 	/** The rotation from white top, green front to this holding ('' for that one). */
 	rotation: string;
 	/** Core face -> the side it is on for the solver. */
@@ -37,7 +40,68 @@ export function holdingFor(topFace: CubeFace, frontFace: CubeFace): Holding {
 		coreAt[face] = centers[i * 9 + 4] as CubeFace;
 		side[coreAt[face]] = face;
 	});
-	return {rotation, side, quat: frameToQuat(coreAt)};
+	return {topFace, frontFace, rotation, side, quat: frameToQuat(coreAt)};
+}
+
+export const sameHolding = (a: Holding, b: Holding) => a.topFace === b.topFace && a.frontFace === b.frontFace;
+
+/**
+ * How the cube is held after these moves: cube rotations, wide and slice turns move its centres.
+ * (calculateNetRotationQuat chains rotations in the wrong order, see frameToQuat.)
+ */
+export function holdingAfter(holding: Holding, moves: string[]): Holding {
+	const turns = algTurns(moves.join(' ').replace(/[()]/g, ''));
+	if (!turns) return holding;
+	const centers = modelAfter([...holding.rotation.split(' ').filter(Boolean), ...turns]).getFacelets();
+	return holdingFor(centers[4] as CubeFace, centers[2 * 9 + 4] as CubeFace);
+}
+
+/**
+ * How the cube may be held as the first turn of these moves is made: as given, or with the cube
+ * rotations done that the algorithm begins with (x R2' ...), which no turn tells of.
+ */
+export function startHoldings(holding: Holding, moves: string[]): Holding[] {
+	const first = moves.findIndex((move) => !/^\(*[xyz]/.test(move));
+	return first > 0 ? [holding, holdingAfter(holding, moves.slice(0, first))] : [holding];
+}
+
+/**
+ * Can these moves be made with one front only? A turn of the front and one of the side (a slice has
+ * both): nobody writes those for another front. With one side alone they can: what the left hand
+ * does from here is what the right one does from behind (U' L U L' and U' R U R').
+ */
+export const tellsFront = (moves: string[]) => {
+	const alg = moves.join(' ');
+	return /[RLrlM]/.test(alg) && /[FBfbS]/.test(alg);
+};
+
+/** This top with each of its four fronts. */
+export const holdingsWithTop = (topFace: CubeFace) => getAdjacentFaces(topFace).map((front) => holdingFor(topFace, front));
+
+const OPPOSITE: Record<CubeFace, CubeFace> = {U: 'D', D: 'U', R: 'L', L: 'R', F: 'B', B: 'F'};
+
+/** The cube tipped over the shortest way until this face is on top, the front staying in front where it can. */
+export function tippedTo({topFace, frontFace}: Holding, top: CubeFace): Holding {
+	if (top === frontFace) return holdingFor(top, OPPOSITE[topFace]);
+	return holdingFor(top, top === OPPOSITE[frontFace] ? topFace : frontFace);
+}
+
+/**
+ * The ways the cube may be held for the next case, the first one is shown.
+ *
+ * `left`: how the last case may have left it in the hand, the likeliest first ([] when not known).
+ * The case goes on from there; whoever turns the cube back to the chosen holding first is followed
+ * too, and so is any other front with the chosen top. When nothing is known, the chosen holding comes
+ * first. On last layer cases the top colour is always the chosen one, with the front the cube was left
+ * with, else the one found before (`found`), else the one that goes with the top.
+ */
+export function holdingsForCase(category: string, chosen: Holding, left: Holding[], found: Holding | null): Holding[] {
+	const {topFace} = chosen;
+	const known = [...left, found].find((holding) => holding?.topFace === topFace);
+	const first = isLLCategory(category) ? [known ?? holdingFor(topFace, getDefaultFrontFace(topFace))] : [...left, chosen];
+	return [...first, ...holdingsWithTop(topFace)].filter(
+		(holding, i, all) => all.findIndex((other) => sameHolding(other, holding)) === i
+	);
 }
 
 /** A turn the cube reported, as the solver made it. */

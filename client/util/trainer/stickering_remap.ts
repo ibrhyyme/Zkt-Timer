@@ -9,6 +9,7 @@
  *
  * Also fixes some cubing.js stickering mask errors:
  * - F2L: Makes centers regular instead of dim (recognition needs colors)
+ * - OLLCP: cubing.js has no such mask (it dims the whole cube), built from its OLL one
  */
 
 // cubing.js StickeringMask types
@@ -37,9 +38,12 @@ function loadKPuzzle() {
 	return kpuzzlePromise;
 }
 
+/** Names cubing.js does not know, and the mask theirs is made from (STICKERING_FIXUPS). */
+const MASK_SOURCE: Record<string, string> = {OLLCP: 'OLL'};
+
 async function getStandardMask(name: string): Promise<StickeringMask> {
 	const { cube3x3x3 } = await loadPuzzlesModule();
-	return cube3x3x3.stickeringMask(name);
+	return cube3x3x3.stickeringMask(MASK_SOURCE[name] ?? name);
 }
 
 /**
@@ -96,12 +100,21 @@ function fixF2LCenters(mask: StickeringMask): StickeringMask {
 	return result;
 }
 
+/** OLLCP also recognises where the last layer's corners go: OLL's mask with those corners in full colour. */
+function colorOLLCorners(mask: StickeringMask): StickeringMask {
+	const corners = mask.orbits.CORNERS.pieces.map((piece) =>
+		piece?.facelets[0] === 'regular' ? overridePieceFacelets(piece, 'regular') : piece
+	);
+	return { orbits: { ...mask.orbits, CORNERS: { pieces: corners } } };
+}
+
 /**
  * Stickering-specific fixup functions.
  * Applied after normalizeMask, before remapMask.
  */
 const STICKERING_FIXUPS: Record<string, (mask: StickeringMask) => StickeringMask> = {
 	F2L: fixF2LCenters,
+	OLLCP: colorOLLCorners,
 };
 
 const FACELET_COUNT: Record<string, number> = { EDGES: 2, CORNERS: 3, CENTERS: 1 };

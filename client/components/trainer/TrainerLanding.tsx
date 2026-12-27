@@ -21,10 +21,9 @@ import './TrainerLanding.scss';
 import {useTrainerContext} from './TrainerContext';
 import {useMe} from '../../util/hooks/useMe';
 import {useGeneral} from '../../util/hooks/useGeneral';
-import {isProEnabled, isPro} from '../../lib/pro';
 import {HUB_CARDS, TRAINER_MODES, OLLCP_MODE} from './landing_modes';
 import type {TrainerEntryId} from './landing_modes';
-import {resolveStudyMode, smartModeAllowed} from '../../util/trainer/study_mode';
+import {resolveStudyMode} from '../../util/trainer/study_mode';
 import {MY_SETS_PATH} from '../../util/trainer/url/trainer_url';
 import TrainerModeHeader from './common/TrainerModeHeader';
 import LandingCard from './landing/LandingCard';
@@ -39,16 +38,14 @@ export default function TrainerLanding() {
 	const {state, dispatch} = useTrainerContext();
 	const me = useMe();
 	const mobileMode = useGeneral('mobile_mode');
-	const proGating = isProEnabled();
-	const smartAllowed = smartModeAllowed(proGating, isPro(me || undefined));
 	const onModes = state.view === 'modes';
 
 	const openEntry = (entry: TrainerEntryId) => {
 		// Signed-out visitors are not bounced to /login here. The trainer opens and states
 		// what it needs (see TrainerContent), which tells them what they are missing.
 		if (entry === 'algorithms') {
-			// The study mode the user picked last time (synced), Standard when Smart is locked.
-			dispatch({type: 'SET_MODE', payload: resolveStudyMode(null, state.options.lastMode, smartAllowed)});
+			// The study mode the user picked last time (synced).
+			dispatch({type: 'SET_MODE', payload: resolveStudyMode(null, state.options.lastMode)});
 			return;
 		}
 		dispatch({type: 'SET_MODE', payload: entry});
@@ -67,9 +64,7 @@ export default function TrainerLanding() {
 				title: t(mode.titleKey),
 				desc: t(mode.descKey),
 				groupLabel: group ? t(group.labelKey) : null,
-				items: group
-					? group.itemKeys.map((key) => ({text: t(key), pro: proGating && !!group.proItemKeys?.includes(key)}))
-					: [],
+				items: group ? group.itemKeys.map((key) => ({text: t(key)})) : [],
 				onSelect: () => openEntry(mode.id),
 			};
 		});

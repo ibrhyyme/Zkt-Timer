@@ -12,8 +12,6 @@ export interface CardItem {
 	/** Own icon and colour (the Trainers card lists each trainer); a check mark otherwise. */
 	Icon?: Icon;
 	accent?: ModeAccent;
-	/** "Pro" badge after the text. */
-	pro?: boolean;
 }
 
 export interface CardView {

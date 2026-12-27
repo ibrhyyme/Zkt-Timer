@@ -12,7 +12,9 @@ import * as THREE from 'three';
 import {CubeModel} from '../../components/timer/smart_cube/cube_view/render/cube_model';
 import {parseMove} from '../../components/timer/smart_cube/cube_view/render/notation';
 import type {CapLook, CapLooks} from '../../components/timer/smart_cube/cube_view/render/cube_renderer';
-import {cleanAlgorithmForCubing} from './algorithm_engine';
+import {cleanAlgorithmForCubing, getOrientationRotation} from './algorithm_engine';
+import {LL_FACELET_INDICES} from './pattern_utils';
+import type {CubeFace} from '../../components/trainer/types';
 
 const TOKEN = /\(|\)\s*\d*'?|[^\s()]+/g;
 const GROUP_END = /^\)\s*(\d*)('?)$/;
@@ -74,11 +76,60 @@ export function caseTurns(algorithm: string, rotation: string): string[] | null 
 	return [...(rotation || '').split(' ').filter(Boolean), ...invertTurns(turns)];
 }
 
+/** A solved cube with these turns on it (algTurns: every notation the engine reads). */
+export function modelAfter(turns: string[]): CubeModel {
+	const model = new CubeModel(3);
+	turns.forEach((turn) => model.applyMove(turn));
+	return model;
+}
+
+/** Edges and corners that stand in one model as they do in the other. */
+function inPlace(a: CubeModel, b: CubeModel): number {
+	return a.cubies.filter(
+		({caps, pos, quat}, i) =>
+			caps.length > 1 && pos.equals(b.cubies[i].pos) && Math.abs(quat.dot(b.cubies[i].quat)) > 0.99
+	).length;
+}
+
+/**
+ * An algorithm that turns the cube (y, d, M...) and does not turn it back leaves the case standing
+ * another way than the cube is held when it starts. The rotation to make before it is undone, so
+ * that the case has the held top and front ([] for most algorithms).
+ *
+ * `inMask`: does the stickering mask, written for places, turn with it? It is read for the
+ * orientation in which most of the case is solved. A cube turned as a whole starts out in the
+ * chosen one; after a slice (L6E) only the centres are off, the solved blocks have turned. A tie
+ * would be a guess: held_case.test.ts checks that no library algorithm has one.
+ */
+export function heldRotation(algorithm: string[]): {turns: string[]; inMask: boolean; tie: boolean} {
+	// Turned as the algorithm turns it, undoing the algorithm brings the centres home.
+	const after = modelAfter(algorithm).getFacelets();
+	const turns = getOrientationRotation(after[4] as CubeFace, after[22] as CubeFace).split(' ').filter(Boolean);
+	if (turns.length === 0) return {turns, inMask: false, tie: false};
+	const start = modelAfter([...turns, ...invertTurns(algorithm)]);
+	const chosen = inPlace(start, new CubeModel(3));
+	const withIt = inPlace(start, modelAfter(turns));
+	return {turns, inMask: withIt > chosen, tie: withIt === chosen};
+}
+
 // ---------------------------------------------------------------------------------------
 // Stickering masks
 // ---------------------------------------------------------------------------------------
 
 type MaskValue = string | {mask: string} | null;
+
+/**
+ * The 2D last layer pattern (LLPatternView) of a case as the cube in the hand stands: the centres
+ * home, whatever cube rotation the algorithm leaves behind. The pattern files keep that rotation in.
+ */
+export function heldLLPattern(algorithm: string): string | null {
+	const turns = algTurns(algorithm);
+	if (!turns) return null;
+	const model = new CubeModel(3);
+	[...heldRotation(turns).turns, ...invertTurns(turns)].forEach((turn) => model.applyMove(turn));
+	const facelets = model.getFacelets();
+	return LL_FACELET_INDICES.map((i) => facelets[i]).join('');
+}
 
 /** A cubing.js stickering mask for the 3x3 (stickering_remap.ts), as plain data. */
 export interface StickeringMaskData {
@@ -150,4 +201,14 @@ export function capLooksFromMask(mask: StickeringMaskData, rotation: string): Ca
 		}
 	}
 	return (home, normal) => looks.get(capKey(home, normal)) ?? 'regular';
+}
+
+/** The stickers of the two back slots, corner and edge, as face and place. */
+const BACK_SLOTS = ['B5 L3 D6 B8 L6', 'B3 R5 D8 R8 B6'].map((slot) => slot.split(' '));
+
+/** Is there work to do in a back slot (F2L), which the cube on the screen has turned away? */
+export function hasOpenBackSlot(turns: string[]): boolean {
+	const facelets = modelAfter(turns).getFacelets();
+	const at = (face: string, place: number) => facelets['URFDLB'.indexOf(face) * 9 + place];
+	return BACK_SLOTS.some((slot) => slot.some(([face, place]) => at(face, Number(place)) !== at(face, 4)));
 }

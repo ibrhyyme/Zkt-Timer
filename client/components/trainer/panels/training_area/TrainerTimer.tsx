@@ -2,7 +2,8 @@ import React, {useEffect, useRef, useCallback} from 'react';
 import block from '../../../../styles/bem';
 import {useTrainerContext} from '../../TrainerContext';
 import {addTime, resetFailCount, checkAutoLearn} from '../../hooks/useAlgorithmData';
-import {algToId, getPuzzleType} from '../../../../util/trainer/algorithm_engine';
+import {algToId} from '../../../../util/trainer/algorithm_engine';
+import {followsSmartCube} from '../../../../util/trainer/study_mode';
 import {useTranslation} from 'react-i18next';
 import LiveTime from '../../../common/live_time/LiveTime';
 import {useGeneral} from '../../../../util/hooks/useGeneral';
@@ -22,7 +23,12 @@ function formatTime(ms: number): string {
 	return `${seconds}.${millis.toString().padStart(3, '0')}`;
 }
 
-export default function TrainerTimer() {
+interface TrainerTimerProps {
+	/** The smart cube has to be held another way first: the first move is not asked for yet. */
+	holdAsked?: boolean;
+}
+
+export default function TrainerTimer({holdAsked = false}: TrainerTimerProps) {
 	const {t} = useTranslation();
 	const {state, dispatch} = useTrainerContext();
 	const {timerState, currentTimerValue, timerStartedAt, currentAlgorithm} = state;
@@ -30,8 +36,12 @@ export default function TrainerTimer() {
 	// Space belongs to an open modal (add-to-set sheet, its name field), not to the timer.
 	const modalOpen = Array.isArray(modals) && modals.length > 0;
 
-	const is3x3 = getPuzzleType(currentAlgorithm?.category || '') === '3x3x3';
-	const isSmartMode = state.smartConnected && state.smartPuzzle === '333' && is3x3;
+	const isSmartMode = followsSmartCube(state);
+
+	// The time can count from the moment the case came up: the digits run while the first turn is
+	// awaited, but nothing is locked yet (the state stays IDLE).
+	const countingFromCase =
+		isSmartMode && state.options.timeFromCase && state.smartPhase === 'ready' && timerState === 'IDLE';
 
 	const startTimeRef = useRef<number>(0);
 
@@ -151,14 +161,14 @@ export default function TrainerTimer() {
 			<LiveTime
 				as="div"
 				className={b('timer-value')}
-				running={timerState === 'RUNNING'}
+				running={timerState === 'RUNNING' || countingFromCase}
 				read={() => formatTime(Date.now() - timerStartedAt)}
 				text={formatTime(currentTimerValue)}
 			/>
 			{timerState === 'IDLE' && currentAlgorithm && !isSmartMode && (
 				<div className={b('timer-hint')}>Space</div>
 			)}
-			{isSmartMode && state.smartPhase === 'ready' && (
+			{isSmartMode && state.smartPhase === 'ready' && !holdAsked && (
 				<div className={b('timer-hint')}>{t('trainer.ble_make_first_move')}</div>
 			)}
 		</div>

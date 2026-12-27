@@ -4,7 +4,7 @@ Smart cube
 Smart cube GAN, MoYu, QiYi, Giiker, dan Particula terhubung lewat Bluetooth. Kubus ikut berputar dalam 3D di layar saat kamu memutarnya. Waktu mulai di gerakan pertama dan berhenti saat kubus selesai. Dengan Pro, kamu bisa melihat waktu Cross, F2L, OLL, dan PLL, jumlah gerakan, dan TPS tiap solve, lalu memutarnya ulang gerakan demi gerakan. Statistikmu juga menunjukkan case OLL dan PLL mana yang membuatmu lambat.
 
 Latihan rumus
-Lebih dari 40 set, termasuk OLL, PLL, F2L, ZBLL, COLL, CMLL, dan set untuk 2x2, 4x4, Pyraminx, dan Square-1. Setiap case ditampilkan dengan polanya. Kamu bisa membuat set sendiri dan berlatih mengenali PLL. Dengan Pro, kamu bisa melatih rumus di smart cube sambil melihat apakah tiap gerakan benar, dan mengunduh rumus sebagai PDF.
+Lebih dari 40 set, termasuk OLL, PLL, F2L, ZBLL, COLL, CMLL, dan set untuk 2x2, 4x4, Pyraminx, dan Square-1. Setiap case ditampilkan dengan polanya. Kamu bisa membuat set sendiri dan berlatih mengenali PLL. Kamu bisa melatih rumus di smart cube sambil melihat apakah tiap gerakan benar. Dengan Pro, kamu bisa mengunduh rumus sebagai PDF.
 
 Online Battle dan ruang
 Online Battle mempertemukanmu dengan pemain yang sedang mencari lawan di saat yang sama. Kalian menyelesaikan scramble yang sama di smart cube, dan yang pertama menang tiga ronde memenangkan match. Waktu diambil dari jam di dalam kubus, jadi lag internet tidak mengubah hasil. Untuk sekarang hanya 3x3, dengan kubus GAN, QiYi, dan MoYu WeiLong V10 AI.

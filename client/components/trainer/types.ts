@@ -55,6 +55,12 @@ export type SmartPhase = 'idle' | 'ready' | 'solving' | 'completed';
 
 export type CubeFace = 'U' | 'D' | 'F' | 'B' | 'R' | 'L';
 
+/** How to hold the smart cube for the case on the screen. Without a front any one will do. */
+export interface HoldingAsk {
+	top: CubeFace;
+	front: CubeFace | null;
+}
+
 export type TrainerBackView = 'none' | 'side-by-side' | 'top-right';
 
 export interface TrainerOptions {
@@ -71,6 +77,8 @@ export interface TrainerOptions {
 	showCaseName: boolean;
 	whiteOnBottom: boolean;
 	showAllBleDevices: boolean;
+	/** Smart cube: the time counts from the moment the case comes up, not from the first turn. */
+	timeFromCase: boolean;
 	backView: TrainerBackView;
 	topFace: CubeFace;
 	frontFace: CubeFace;
@@ -132,11 +140,17 @@ export interface TrainerSessionState {
 	/** Code of a set being loaded for a cold /trainer/algorithms/train?set=<code> open. */
 	pendingSetCode: string | null;
 
+	/** Standard is picked, but this study runs in Smart Cube: a cube is connected (study_mode.ts). */
+	smartAuto: boolean;
+
 	// Training State
 	timerState: TimerState;
 	/** The stopped time in ms. While RUNNING it stays at 0: the digits read timerStartedAt. */
 	currentTimerValue: number;
-	/** Date.now() when the running solve started; meaningful only while timerState is RUNNING. */
+	/**
+	 * Date.now() when the running solve started (timerState RUNNING), or when the case came up
+	 * (smartPhase ready, see timeFromCase).
+	 */
 	timerStartedAt: number;
 	userAlg: string[];
 	originalUserAlg: string[];
@@ -149,6 +163,8 @@ export interface TrainerSessionState {
 	smartConnected: boolean;
 	/** Puzzle of the connected cube. The trainer drills with a 3x3 only; a 2x2 stays connected but unused. */
 	smartPuzzle: '333' | '222';
+	/** Standard was picked by hand with this cube connected: the switch stays there. */
+	standardPicked: boolean;
 	smartConnecting: boolean;
 	smartScanning: boolean;
 	smartScanError: string | null;
@@ -191,6 +207,8 @@ export type TrainerAction =
 	// Smart Cube Actions
 	| {type: 'SMART_CONNECTION'; payload: Partial<{scanning: boolean; connecting: boolean; connected: boolean; scanError: string | null; battery: number | null; puzzle: '333' | '222'}>}
 	| {type: 'SMART_SET_PHASE'; payload: SmartPhase}
+	/** The case is on the screen and waits for the first turn. payload: Date.now() */
+	| {type: 'SMART_CASE_SHOWN'; payload: number}
 	| {type: 'SET_MATCHED_MOVE_COUNT'; payload: number}
 	| {type: 'SET_TOTAL_EXPECTED_MOVES'; payload: number}
 	| {type: 'SET_BAD_ALG'; payload: string[]}

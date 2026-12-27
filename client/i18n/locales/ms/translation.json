@@ -675,6 +675,8 @@
     "option_white_on_bottom_desc": "Putih di bawah, kuning di atas. Cara pegangan kebanyakan cuber.",
     "option_show_all_ble_devices": "Tunjuk Semua Peranti Bluetooth",
     "option_show_all_ble_devices_desc": "Senaraikan juga peranti Bluetooth dengan nama yang tidak dikenali",
+    "option_time_from_case": "Mulakan masa apabila kes muncul",
+    "option_time_from_case_desc": "Masa untuk mengecam kes turut dikira. Jika dimatikan, masa bermula dengan gerakan pertama anda.",
     "settings": "Tetapan",
     "settings_section_practice": "Latihan",
     "settings_section_visualization": "Visualisasi",
@@ -698,6 +700,23 @@
     "show_moves": "Tunjuk gerakan",
     "hide_moves": "Sembunyi gerakan",
     "ble_make_first_move": "Buat gerakan pertama anda",
+    "smart_top": {
+      "u": "Halakan muka putih ke atas",
+      "d": "Halakan muka kuning ke atas",
+      "f": "Halakan muka hijau ke atas",
+      "b": "Halakan muka biru ke atas",
+      "r": "Halakan muka merah ke atas",
+      "l": "Halakan muka oren ke atas"
+    },
+    "smart_hold": {
+      "text": "Pegang {{top}} di atas, {{front}} di depan",
+      "u": "putih",
+      "d": "kuning",
+      "f": "hijau",
+      "b": "biru",
+      "r": "merah",
+      "l": "oren"
+    },
     "scramble_label": "Scramble",
     "notation_label": "Notasi asal:",
     "export": "Eksport formula",
@@ -719,6 +738,7 @@
     "smart_retry": "Cuba Semula",
     "smart_reset_gyro": "Reset Giro",
     "smart_camera_angle": "Kamera",
+    "smart_fix": "Betulkan: {{moves}}",
     "landing_subtitle": "Pilih apa yang ingin dilatih",
     "landing_efficiency_title": "Cross dan XCross",
     "landing_efficiency_desc": "Rancang cross dalam kepala dahulu, kemudian bandingkan dengan penyelesaian terpendek.",
@@ -788,8 +808,6 @@
       "standard": "Standard",
       "smart": "Smart Cube",
       "smart_short": "Smart",
-      "pro": "Pro",
-      "smart_locked": "Mod Smart Cube tersedia dengan Pro",
       "switch_to": "Tukar ke {{mode}}",
       "running_locked": "Mod tidak boleh diubah semasa timer berjalan"
     },
@@ -4227,7 +4245,7 @@
     "zkt_competition_detail_title": "Butiran Pertandingan ZKT - Keputusan Live | ZKT Timer",
     "zkt_competition_detail_description": "Butiran pertandingan tidak rasmi ZKT. Keputusan live, acara, pendaftaran, kemasukan scorecard, live stream dan penjejakan rekod.",
     "pro_title": "ZKT Timer Pro - Keahlian Premium",
-    "pro_description": "Naik taraf ke ZKT Timer Pro untuk statistik lanjutan, sesi tanpa had, eksport PDF, semua trainer formula dan ciri premium.",
+    "pro_description": "Naik taraf ke ZKT Timer Pro untuk statistik lanjutan, sesi tanpa had, eksport PDF dan ciri premium.",
     "battle_title": "Mod Battle 1v1 - ZKT Timer",
     "battle_description": "Pertarungan 1v1 dengan rakan anda pada skrin yang sama! Mula berasingan, rekod penalti, sejarah pusingan. Duel kiub Rubik di telefon bimbit.",
     "login_title": "Log Masuk - ZKT Timer",
@@ -4387,7 +4405,7 @@
       {
         "id": "pro",
         "q": "Apakah kelebihan langganan Pro?",
-        "a": "ZKT Timer Pro membuka statistik lanjutan, sesi tanpa had, eksport PDF bagi formula dan statistik anda, akses ke semua algorithm trainer, tema premium, serta sokongan keutamaan. Ia tersedia sebagai pembelian sekali atau langganan berkala bergantung pada pelan."
+        "a": "ZKT Timer Pro membuka statistik lanjutan, sesi tanpa had, eksport PDF bagi formula dan statistik anda, tema premium, serta sokongan keutamaan. Ia tersedia sebagai pembelian sekali atau langganan berkala bergantung pada pelan."
       },
       {
         "id": "import",
@@ -4417,7 +4435,7 @@
       {
         "id": "pricing",
         "q": "Adakah saya perlu membayar untuk menggunakan ZKT Timer?",
-        "a": "Anda boleh mendaftar dan menggunakan fungsi utama secara percuma: timer, scramble WCA, statistik, bilik perlumbaan online, papan pendahulu dan algorithm trainer. Langganan Pro membuka statistik lanjutan, sesi tanpa had, eksport PDF, mod trainer smart-cube, tema premium dan sokongan keutamaan. Tiada iklan sama sekali."
+        "a": "Anda boleh mendaftar dan menggunakan fungsi utama secara percuma: timer, scramble WCA, statistik, bilik perlumbaan online, papan pendahulu dan algorithm trainer. Langganan Pro membuka statistik lanjutan, sesi tanpa had, eksport PDF, tema premium dan sokongan keutamaan. Tiada iklan sama sekali."
       },
       {
         "id": "mobile-apps",
@@ -5014,7 +5032,7 @@
   "pro_page": {
     "hero_title": "Pilih pelan anda",
     "intro_title": "Kelebihan Pro",
-    "intro_lede": "Pro mempunyai {{count}} ciri: analisis smart cube, latihan formula pada smart cube, Magnet Timer, Drop to stop, ikuti peserta, makluman rekod, tema tersuai dan latar belakang video.",
+    "intro_lede": "Pro mempunyai {{count}} ciri: analisis smart cube, Magnet Timer, Drop to stop, ikuti peserta, makluman rekod, tema tersuai dan latar belakang video.",
     "basic_included": "Semua ciri Basic disertakan",
     "video_play": "Main",
     "video_replay": "Tonton semula",
@@ -5097,10 +5115,6 @@
       "smart_cube_analysis": {
         "title": "Analisis smart cube",
         "desc": "Lihat masa Cross, F2L, OLL dan PLL, jumlah pusingan serta TPS bagi setiap solve secara berasingan. Statistik juga menunjukkan kes OLL dan PLL mana yang melambatkan anda. Anda boleh main semula solve langkah demi langkah."
-      },
-      "trainer_smart_cube": {
-        "title": "Latih formula dengan smart cube",
-        "desc": "Sambungkan smart cube anda melalui Bluetooth dan buat formula pada kiub. Anda dapat lihat serta-merta sama ada setiap pusingan betul, dan timer akan mula dan henti secara automatik."
       },
       "trainer_pdf": {
         "title": "Muat turun formula sebagai PDF",
@@ -5606,7 +5620,7 @@
       "body": "Pilih set dan latih kes demi kes. Trainer menjejak masa dan kadar kejayaan setiap formula, jadi formula yang lemah mudah dikesan. Anda boleh cipta dan kongsi set sendiri, serta berlatih pengecaman PLL dan perancangan cross.",
       "fact_1": "PLL, OLL, F2L, COLL, ZBLL, ZBLS dan banyak lagi",
       "fact_2": "Set untuk 2x2, 4x4, Pyraminx, Skewb dan Square-1",
-      "fact_3": "Latihan smart cube dan lembaran PDF dengan Pro",
+      "fact_3": "Latihan dengan smart cube, dan dengan Pro ada lembaran PDF",
       "caption": "Set PLL dalam trainer formula"
     },
     "together": {
@@ -5746,10 +5760,6 @@
         "title": "Penyesuaian statistik",
         "desc": "Tambah lajur Worst, BPA, WPA dan Target ke dalam jadual statistik."
       },
-      "trainer_smart_cube": {
-        "title": "Berlatih dengan smart cube",
-        "desc": "Pusingkan formula pada kiub anda dan lihat ketepatan setiap gerakan di skrin."
-      },
       "trainer_pdf": {
         "title": "Muat turun formula sebagai PDF",
         "desc": "Muat turun semua formula atau pilihan anda sahaja, berserta formula alternatif, dalam bentuk PDF."
@@ -5800,9 +5810,6 @@
       "stats_blocks": "Worst: purata paling perlahan dalam sesi",
       "stats_charts": "BPA, WPA dan Target: potensi solve anda seterusnya",
       "stats_customize": "Lajur Pro dalam jadual statistik",
-      "trainer_ble": "Smart cube disambung melalui Bluetooth",
-      "trainer_feedback": "Ketepatan setiap gerakan dipaparkan di skrin",
-      "trainer_speed": "Masa bermula dan berhenti secara automatik",
       "pdf_professional": "Muat turun lembaran formula sebagai PDF",
       "pdf_alternatives": "Termasuk formula alternatif",
       "pdf_stats": "Muat turun semua atau pilihan anda sahaja",
@@ -7102,7 +7109,7 @@
         ],
         "notes": [
           "Mod pengecaman PLL mempunyai sejarah, tetapan, dan glosari tersendiri; halaman sejarah membolehkan anda bandingkan pusingan terdahulu.",
-          "Latihan formula guna smart cube dan muat turun formula bersama variasinya dalam format PDF memerlukan Pro."
+          "Muat turun formula bersama variasinya dalam format PDF memerlukan Pro."
         ]
       },
       "smart-cube": {

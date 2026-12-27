@@ -671,6 +671,23 @@
     "show_moves": "Hamleleri göster",
     "hide_moves": "Hamleleri gizle",
     "ble_make_first_move": "İlk hamleyi yap",
+    "smart_top": {
+      "u": "Beyaz yüzü üste getir",
+      "d": "Sarı yüzü üste getir",
+      "f": "Yeşil yüzü üste getir",
+      "b": "Mavi yüzü üste getir",
+      "r": "Kırmızı yüzü üste getir",
+      "l": "Turuncu yüzü üste getir"
+    },
+    "smart_hold": {
+      "text": "{{top}} üstte, {{front}} önde tut",
+      "u": "beyaz",
+      "d": "sarı",
+      "f": "yeşil",
+      "b": "mavi",
+      "r": "kırmızı",
+      "l": "turuncu"
+    },
     "scramble_label": "Karıştırma",
     "notation_label": "Orijinal yazım:",
     "option_random_order": "Rastgele sıralama",
@@ -690,6 +707,8 @@
     "option_white_on_bottom_desc": "Beyaz altta, sarı üstte. Çoğu küpçünün tuttuğu yön.",
     "option_show_all_ble_devices": "Tüm Bluetooth Cihazları",
     "option_show_all_ble_devices_desc": "Adı tanınmayan Bluetooth cihazlarını da listele",
+    "option_time_from_case": "Süreyi vaka gelince başlat",
+    "option_time_from_case_desc": "Vakayı tanıma süren de sayılır. Kapalıyken süre ilk hamlenle başlar.",
     "settings": "Ayarlar",
     "settings_section_practice": "Antrenman",
     "settings_section_visualization": "Görünüm",
@@ -726,6 +745,7 @@
     "smart_retry": "Yeniden Dene",
     "smart_reset_gyro": "Jiroskop Sıfırla",
     "smart_camera_angle": "Kamera",
+    "smart_fix": "Düzelt: {{moves}}",
     "landing_subtitle": "Ne çalışmak istediğini seç",
     "landing_efficiency_title": "Cross ve XCross",
     "landing_efficiency_desc": "Cross'u önce kafanda planla, sonra en kısa çözümle karşılaştır.",
@@ -795,8 +815,6 @@
       "standard": "Standart",
       "smart": "Smart Küp",
       "smart_short": "Smart",
-      "pro": "Pro",
-      "smart_locked": "Smart Küp modu Pro üyelikle açılır",
       "switch_to": "{{mode}} moduna geç",
       "running_locked": "Süre işlerken mod değişmez"
     },
@@ -4243,7 +4261,7 @@
     "zkt_competition_detail_title": "ZKT Yarışma Detayı - Canlı Sonuçlar | ZKT Timer",
     "zkt_competition_detail_description": "ZKT gayri resmi yarışma detayları. Canlı sonuçlar, etkinlikler, kayıt, skorkart girişi, canlı yayın ve rekor takibi.",
     "pro_title": "ZKT Timer Pro - Premium Üyelik",
-    "pro_description": "ZKT Timer Pro ile gelişmiş istatistikler, sınırsız oturum, PDF dışa aktarma, tüm algoritma eğitmenleri ve premium özelliklere erişim sağla.",
+    "pro_description": "ZKT Timer Pro ile gelişmiş istatistikler, sınırsız oturum, PDF dışa aktarma ve premium özelliklere erişim sağla.",
     "battle_title": "1v1 Battle Modu - ZKT Timer",
     "battle_description": "Arkadaşınla aynı ekranda 1v1 battle! Bağımsız başlangıç, ceza takibi, tur geçmişi. Mobil zeka küpü düellosu.",
     "login_title": "Giriş Yap - ZKT Timer",
@@ -4403,7 +4421,7 @@
       {
         "id": "pro",
         "q": "Pro üyelik ne kazandırır?",
-        "a": "ZKT Timer Pro; gelişmiş istatistikler, sınırsız oturum, algoritma ve istatistiklerinin PDF dışa aktarımı, tüm algoritma antrenörlerine erişim, premium temalar ve öncelikli destek sağlar. Plana göre tek seferlik veya tekrar eden bir satın alımdır."
+        "a": "ZKT Timer Pro; gelişmiş istatistikler, sınırsız oturum, algoritma ve istatistiklerinin PDF dışa aktarımı, premium temalar ve öncelikli destek sağlar. Plana göre tek seferlik veya tekrar eden bir satın alımdır."
       },
       {
         "id": "import",
@@ -4433,7 +4451,7 @@
       {
         "id": "pricing",
         "q": "ZKT Timer'ı kullanmak için ödeme yapmam gerekiyor mu?",
-        "a": "Kayıt olup temel deneyimi kullanmaya hemen başlayabilirsiniz: timer, WCA scramble'ları, istatistikler, online yarış odaları, liderlik tabloları ve algoritma antrenörü. Pro üyelik; gelişmiş istatistikler, sınırsız oturum, PDF dışa aktarma, smart küp antrenör modları, premium temalar ve öncelikli destek açar. Reklam yoktur."
+        "a": "Kayıt olup temel deneyimi kullanmaya hemen başlayabilirsiniz: timer, WCA scramble'ları, istatistikler, online yarış odaları, liderlik tabloları ve algoritma antrenörü. Pro üyelik; gelişmiş istatistikler, sınırsız oturum, PDF dışa aktarma, premium temalar ve öncelikli destek açar. Reklam yoktur."
       },
       {
         "id": "mobile-apps",
@@ -5030,7 +5048,7 @@
   "pro_page": {
     "hero_title": "Planını seç",
     "intro_title": "Pro üyelikte neler var",
-    "intro_lede": "Pro'da {{count}} özellik var: smart küp analizi, smart küple algoritma çalışma, Magnet Timer, Bırakınca durdur, yarışmacı takibi, rekor bildirimleri, özel temalar ve video arka plan.",
+    "intro_lede": "Pro'da {{count}} özellik var: smart küp analizi, Magnet Timer, Bırakınca durdur, yarışmacı takibi, rekor bildirimleri, özel temalar ve video arka plan.",
     "basic_included": "Basic'teki her şey dahil",
     "video_play": "Oynat",
     "video_replay": "Tekrar izle",
@@ -5113,10 +5131,6 @@
       "smart_cube_analysis": {
         "title": "Smart küp analizi",
         "desc": "Her çözümün Cross, F2L, OLL ve PLL sürelerini, hamle sayısını ve TPS değerini ayrı ayrı görürsün. İstatistikler hangi OLL ve PLL vakalarında yavaşladığını da gösterir. Çözümü hamle hamle yeniden izleyebilirsin."
-      },
-      "trainer_smart_cube": {
-        "title": "Smart küple algoritma çalış",
-        "desc": "Smart küpünü Bluetooth ile bağla ve algoritmayı küpte çevir. Her hamlenin doğru olup olmadığını ekranda hemen görürsün, süre kendiliğinden başlar ve durur."
       },
       "trainer_pdf": {
         "title": "Algoritmaları PDF olarak indir",
@@ -5620,7 +5634,7 @@
       "body": "Bir set seç ve vaka vaka çalış. Trainer her algoritmanın süresini ve başarı oranını tutar, zayıf olanlar öne çıkar. Kendi setlerini kurup paylaşabilir, PLL tanımayı ve Cross planlamayı da çalışabilirsin.",
       "fact_1": "PLL, OLL, F2L, COLL, ZBLL, ZBLS ve fazlası",
       "fact_2": "2x2, 4x4, Pyraminx, Skewb ve Square-1 setleri",
-      "fact_3": "Smart küple çalışma ve PDF çıktısı Pro ile",
+      "fact_3": "Smart küple çalış, Pro ile PDF çıktısı al",
       "caption": "Algoritma trainer'ında PLL seti"
     },
     "together": {
@@ -5760,10 +5774,6 @@
         "title": "İstatistik özelleştirme",
         "desc": "İstatistik tablosuna En kötü, BPA, WPA ve Hedef sütunlarını ekle."
       },
-      "trainer_smart_cube": {
-        "title": "Smart küple algoritma çalış",
-        "desc": "Algoritmayı küpünde çevirirsin, her hamlenin doğru olup olmadığını ekranda görürsün."
-      },
       "trainer_pdf": {
         "title": "Algoritmaları PDF olarak indir",
         "desc": "Bütün algoritmaları ya da sadece seçtiklerini alternatifleriyle birlikte PDF olarak indirebilirsin."
@@ -5814,9 +5824,6 @@
       "stats_blocks": "En kötü: seanstaki en yavaş ortalama",
       "stats_charts": "BPA, WPA ve Hedef: sıradaki çözümün etkisi",
       "stats_customize": "İstatistik tablosunda Pro sütunlar",
-      "trainer_ble": "Smart küp Bluetooth ile bağlanır",
-      "trainer_feedback": "Her hamlenin doğruluğu ekranda görünür",
-      "trainer_speed": "Süre kendiliğinden başlar ve durur",
       "pdf_professional": "Algoritma sayfaları PDF olarak iner",
       "pdf_alternatives": "Alternatif algoritmalar dahil",
       "pdf_stats": "Hepsini ya da seçtiklerini indirebilirsin",
@@ -7119,7 +7126,7 @@
         ],
         "notes": [
           "PLL tanıma modunun kendi geçmişi, ayarları ve terim sözlüğü var. Geçmiş sayfasından eski turlarını karşılaştırabilirsin.",
-          "Smart küple algoritma çalışmak ve algoritmaları alternatifleriyle birlikte PDF olarak indirmek Pro üyelik gerektirir."
+          "Algoritmaları alternatifleriyle birlikte PDF olarak indirmek Pro üyelik gerektirir."
         ]
       },
       "smart-cube": {

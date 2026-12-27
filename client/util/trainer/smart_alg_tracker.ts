@@ -32,7 +32,7 @@ export interface CubeStateOps<S> {
 	same(a: S, b: S): boolean;
 }
 
-export type SmartMoveVerdict = 'match' | 'partial' | 'wrong' | 'undo' | 'masked';
+export type SmartMoveVerdict = 'match' | 'partial' | 'wrong' | 'undo';
 
 export interface SmartMoveResult {
 	verdict: SmartMoveVerdict;
@@ -58,16 +58,15 @@ function stripParens(move: string): string {
 
 /**
  * Quarter turns the cube reports for one algorithm move: a face or wide quarter turn is one
- * report, a slice quarter turn two (its two outer faces), a rotation none. Doubles count twice.
+ * report, a slice quarter turn two (its two outer faces), a rotation none. R2 counts twice, R3 three times.
  */
 export function quarterTurnCost(move: string): number {
 	const m = stripParens(move).trim();
 	if (!m) return 0;
 	const base = m[0];
-	const double = m.includes('2');
+	const quarters = Number(/[23]/.exec(m)?.[0] ?? 1);
 	if ('xyz'.includes(base)) return 0;
-	if ('MES'.includes(base)) return double ? 4 : 2;
-	return double ? 2 : 1;
+	return 'MES'.includes(base) ? quarters * 2 : quarters;
 }
 
 const OPPOSITE: Record<string, string> = {U: 'D', D: 'U', R: 'L', L: 'R', F: 'B', B: 'F'};
@@ -132,27 +131,6 @@ export class SmartAlgTracker<S> {
 	}
 
 	/**
-	 * Turns made between the end of the last algorithm and the load of this one, given with the
-	 * cube still in the state before them. True: they are this algorithm's first moves (one case
-	 * drilled again and again), push them. False: they were not meant for it (the user had not seen
-	 * it yet), and the attempt starts from where they left the cube.
-	 */
-	takeEarlyTurns(moves: string[]): boolean {
-		if (this.current === null) return false;
-		const probe = new SmartAlgTracker<S>(this.ops);
-		probe.load(this.algMoves, this.current);
-		const starts = moves.every((move) => {
-			const verdict = probe.push(move)?.verdict;
-			return verdict === 'match' || verdict === 'partial';
-		});
-		if (!starts) {
-			this.current = moves.reduce((state, move) => this.ops.apply(state, move), this.current);
-			this.rebuild();
-		}
-		return starts;
-	}
-
-	/**
 	 * The current state came from the cube's own report and these turns, already in it, arrive
 	 * only now: back to the state before them, so that pushing them does not count them twice.
 	 */
@@ -177,7 +155,7 @@ export class SmartAlgTracker<S> {
 	 * not applied either, as before) or after the algorithm was completed (the move is applied,
 	 * so the next algorithm starts from the right state, but not judged against the old one).
 	 */
-	push(move: string, masked = false): SmartMoveResult | null {
+	push(move: string): SmartMoveResult | null {
 		if (!this.isReady()) return null;
 		this.current = this.ops.apply(this.current as S, move);
 		if (this.done) return null;
@@ -190,21 +168,6 @@ export class SmartAlgTracker<S> {
 		const started = !this.started;
 		this.started = true;
 		const last = this.patterns.length - 1;
-
-		// Moves hidden: no per-move judging, only "did the cube reach the end state".
-		if (masked) {
-			const completed = this.ops.same(this.ops.normalize(this.current as S), this.patterns[last]);
-			if (completed) this.done = true;
-			return {
-				verdict: 'masked',
-				started,
-				completed,
-				matchedCount: Math.max(0, this.idx + 1),
-				bad: [],
-				partial: false,
-				mistake: false,
-			};
-		}
 
 		const fixed = this.ops.normalize(this.current as S);
 		const matchIdx = this.findMatch(fixed);

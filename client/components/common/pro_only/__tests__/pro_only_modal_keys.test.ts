@@ -3,8 +3,7 @@ import path from 'path';
 
 // Every featureKey passed to openProOnlyModal needs a highlight list in ProOnlyModal and a
 // `pro.modal.<key>` title and description in every locale. When one was missing the modal
-// fell back to the generic sync-and-themes pitch without a sound: the Trainer passed
-// `trainer_smart_cube` while the copy sat under `trainer`, and `magnet_start` had copy but
+// fell back to the generic sync-and-themes pitch without a sound: `magnet_start` had copy but
 // no list. Read as text, like the design language test, so no component has to render.
 
 const CLIENT = path.resolve(__dirname, '../../../..');

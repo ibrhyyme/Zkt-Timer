@@ -47,8 +47,17 @@ export function pickQuality(): CubeQuality {
 /**
  * A second look at the cube from behind and below (the trainer's "back view"): beside the
  * front view, or small in its top-right corner over it, as cubing.js laid its two cameras out.
+ * 'beside' is for a canvas half as large again as the cube's place: the front keeps its size,
+ * a little to the left, and the back stands next to it.
  */
-export type BackView = 'none' | 'side-by-side' | 'top-right';
+export type BackView = 'none' | 'side-by-side' | 'top-right' | 'beside';
+
+/** Where the front and the back go: a square's left, bottom and side, as parts of the canvas. */
+const BACK_LAYOUTS: Record<Exclude<BackView, 'none'>, [front: number[], back: number[]]> = {
+	'side-by-side': [[0, 1 / 4, 1 / 2], [1 / 2, 1 / 4, 1 / 2]],
+	'top-right': [[0, 0, 1], [3 / 4, 3 / 4, 1 / 4]],
+	beside: [[0.04, 1 / 6, 2 / 3], [0.62, 0.44, 0.38]],
+};
 
 /**
  * From the front view to the back one. The home view is a tilt and a turn of the cube (the
@@ -494,23 +503,23 @@ export class Stage {
 		}
 
 		// Two passes into one canvas, one context: viewports and scissors, square so the cube
-		// keeps its shape. The front takes the left half or the whole canvas; the back the
-		// right half, or a quarter-size square in the top-right corner drawn over the front.
+		// keeps its shape. The back is drawn over the front.
 		const r = this.renderer;
 		const s = this.cssSize;
+		const [frontAt, backAt] = BACK_LAYOUTS[back].map((square) => square.map((part) => part * s));
 		const front = this.cubeRoot.quaternion.clone();
 		r.setViewport(0, 0, s, s);
 		r.clear();
 		r.autoClear = false;
 		r.setScissorTest(true);
-		this.pass(back === 'side-by-side' ? [0, s / 4, s / 2] : [0, 0, s]);
+		this.pass(frontAt);
 		// The table belongs to the front: from behind and below it would cover the cube. The
 		// lamps turn upside down: the face the back view looks up at (the bottom) faces away
 		// from them and drew a white bottom grey, too close to the trainer's masked grey.
 		this.cubeRoot.quaternion.premultiply(TO_BACK);
 		this.floor.visible = false;
 		this.lights.scale.y = -1;
-		this.pass(back === 'side-by-side' ? [s / 2, s / 4, s / 2] : [s * 0.75, s * 0.75, s / 4]);
+		this.pass(backAt);
 		this.lights.scale.y = 1;
 		this.floor.visible = true;
 		this.cubeRoot.quaternion.copy(front);

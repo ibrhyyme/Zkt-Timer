@@ -4,7 +4,7 @@ Smart kostky
 Smart kostky GAN, MoYu, QiYi, Giiker a Particula se připojují přes Bluetooth. Kostka se na obrazovce otáčí ve 3D spolu s tebou. Čas se spustí prvním tahem a zastaví se, když je kostka složená. S Pro vidíš u každého složení časy Cross, F2L, OLL a PLL, počet tahů a TPS a můžeš si ho přehrát tah po tahu. Statistiky ti také ukážou, u kterých případů OLL a PLL zpomaluješ.
 
 Trenažér algoritmů
-Přes 40 sad, mezi nimi OLL, PLL, F2L, ZBLL, COLL, CMLL a sady pro 2x2, 4x4, Pyraminx a Square-1. Každý případ má svůj vzor. Můžeš si vytvořit vlastní sady a trénovat rozpoznávání PLL. S Pro trénuješ algoritmy na smart kostce a vidíš, jestli je každý tah správně, a algoritmy si můžeš stáhnout jako PDF.
+Přes 40 sad, mezi nimi OLL, PLL, F2L, ZBLL, COLL, CMLL a sady pro 2x2, 4x4, Pyraminx a Square-1. Každý případ má svůj vzor. Můžeš si vytvořit vlastní sady a trénovat rozpoznávání PLL. Algoritmy trénuješ i na smart kostce a vidíš, jestli je každý tah správně. S Pro si je můžeš stáhnout jako PDF.
 
 Online Battle a místnosti
 Online Battle tě spojí s někým, kdo hledá soupeře ve stejnou chvíli. Oba skládáte stejný scramble na smart kostce a kdo první vyhraje tři kola, bere zápas. Časy jdou z hodin přímo v kostce, takže zpoždění internetu výsledek nezmění. Zatím jen 3x3, s kostkami GAN, QiYi a MoYu WeiLong V10 AI.

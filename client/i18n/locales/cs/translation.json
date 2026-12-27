@@ -735,6 +735,8 @@
     "option_white_on_bottom_desc": "Bílá dole, žlutá nahoře. Tak, jak kostku drží většina cuberů.",
     "option_show_all_ble_devices": "Zobrazit všechna Bluetooth zařízení",
     "option_show_all_ble_devices_desc": "Zobrazit i Bluetooth zařízení s nerozpoznaným názvem",
+    "option_time_from_case": "Spustit čas, jakmile se objeví případ",
+    "option_time_from_case_desc": "Počítá se i čas, za který případ poznáš. Když je vypnuto, čas začne tvým prvním tahem.",
     "settings": "Nastavení",
     "settings_section_practice": "Trénink",
     "settings_section_visualization": "Vizualizace",
@@ -758,6 +760,23 @@
     "show_moves": "Zobrazit tahy",
     "hide_moves": "Skrýt tahy",
     "ble_make_first_move": "Udělej první tah",
+    "smart_top": {
+      "u": "Otoč kostku bílou nahoru",
+      "d": "Otoč kostku žlutou nahoru",
+      "f": "Otoč kostku zelenou nahoru",
+      "b": "Otoč kostku modrou nahoru",
+      "r": "Otoč kostku červenou nahoru",
+      "l": "Otoč kostku oranžovou nahoru"
+    },
+    "smart_hold": {
+      "text": "Drž kostku {{top}} nahoru a {{front}} dopředu",
+      "u": "bílou",
+      "d": "žlutou",
+      "f": "zelenou",
+      "b": "modrou",
+      "r": "červenou",
+      "l": "oranžovou"
+    },
     "scramble_label": "Scramble",
     "notation_label": "Původní notace:",
     "export": "Exportovat algoritmy",
@@ -782,6 +801,7 @@
     "smart_retry": "Znovu",
     "smart_reset_gyro": "Resetovat gyro",
     "smart_camera_angle": "Kamera",
+    "smart_fix": "Oprav: {{moves}}",
     "landing_subtitle": "Vyber si, co chceš trénovat",
     "landing_efficiency_title": "Cross a XCross",
     "landing_efficiency_desc": "Nejdřív si cross naplánuj v hlavě, pak ho porovnej s nejkratším řešením.",
@@ -851,8 +871,6 @@
       "standard": "Standardní",
       "smart": "Smart kostka",
       "smart_short": "Smart",
-      "pro": "Pro",
-      "smart_locked": "Režim smart kostky je součástí verze Pro",
       "switch_to": "Přepnout na {{mode}}",
       "running_locked": "Režim nelze změnit, dokud běží časovač"
     },
@@ -4332,7 +4350,7 @@
     "zkt_competition_detail_title": "Detaily ZKT soutěže - Live výsledky | ZKT Timer",
     "zkt_competition_detail_description": "Detaily neoficiální ZKT soutěže. Živé výsledky, disciplíny, registrace, zadávání výsledků, live stream a sledování rekordů.",
     "pro_title": "ZKT Timer Pro - Prémiové členství",
-    "pro_description": "Přejdi na ZKT Timer Pro a získej pokročilé statistiky, neomezený počet sessions, export do PDF, všechny trenažéry algoritmů a prémiové funkce.",
+    "pro_description": "Přejdi na ZKT Timer Pro a získej pokročilé statistiky, neomezený počet sessions, export do PDF a prémiové funkce.",
     "battle_title": "Bojový režim 1v1 - ZKT Timer",
     "battle_description": "1v1 bitva s kamarádem na jedné obrazovce! Nezávislý start, sledování penalizací a historie kol. Duel v Rubikově kostce na mobilu.",
     "login_title": "Přihlášení - ZKT Timer",
@@ -4495,7 +4513,7 @@
       {
         "id": "pro",
         "q": "Co získám s členstvím Pro?",
-        "a": "ZKT Timer Pro odemyká pokročilé statistiky, neomezené sessions, export algoritmů a statistik do PDF, přístup ke všem trenažérům algoritmů, prémiové motivy a prioritní podporu. Jde o jednorázový nákup nebo předplatné podle zvoleného plánu."
+        "a": "ZKT Timer Pro odemyká pokročilé statistiky, neomezené sessions, export algoritmů a statistik do PDF, prémiové motivy a prioritní podporu. Jde o jednorázový nákup nebo předplatné podle zvoleného plánu."
       },
       {
         "id": "import",
@@ -4525,7 +4543,7 @@
       {
         "id": "pricing",
         "q": "Musím za používání ZKT Timer platit?",
-        "a": "Základní funkce můžeš po registraci využívat zdarma: časovač, WCA scrambly, statistiky, online závodní místnosti, žebříčky i trenažér algoritmů. Členství Pro odemyká pokročilé statistiky, neomezené sessions, export do PDF, tréninkové režimy se smart kostkou, prémiové motivy a prioritní podporu. V aplikaci nejsou žádné reklamy."
+        "a": "Základní funkce můžeš po registraci využívat zdarma: časovač, WCA scrambly, statistiky, online závodní místnosti, žebříčky i trenažér algoritmů. Členství Pro odemyká pokročilé statistiky, neomezené sessions, export do PDF, prémiové motivy a prioritní podporu. V aplikaci nejsou žádné reklamy."
       },
       {
         "id": "mobile-apps",
@@ -5122,7 +5140,7 @@
   "pro_page": {
     "hero_title": "Vyber si plán",
     "intro_title": "Co Pro nabízí",
-    "intro_lede": "Pro zahrnuje {{count}} funkcí: analýzu pro smart kostky, trénink algoritmů na smart kostce, Magnet Timer, Drop to stop, sledování soupeřů, upozornění na rekordy, vlastní motivy a video pozadí.",
+    "intro_lede": "Pro zahrnuje {{count}} funkcí: analýzu pro smart kostky, Magnet Timer, Drop to stop, sledování soupeřů, upozornění na rekordy, vlastní motivy a video pozadí.",
     "basic_included": "Vše z verze Basic v ceně",
     "video_play": "Přehrát",
     "video_replay": "Přehrát znovu",
@@ -5205,10 +5223,6 @@
       "smart_cube_analysis": {
         "title": "Analýza smart kostky",
         "desc": "Sleduj časy pro Cross, F2L, OLL a PLL, počet tahů a TPS u každého složení zvlášť. Statistiky ti také ukážou, které OLL a PLL případy tě zpomalují. Své složení si můžeš přehrát tah po tahu."
-      },
-      "trainer_smart_cube": {
-        "title": "Trénink algoritmů se smart kostkou",
-        "desc": "Připoj svou smart kostku přes Bluetooth a prováděj algoritmy přímo na kostce. Hned uvidíš, jestli je každý tah správně, a časovač se spouští i zastavuje sám."
       },
       "trainer_pdf": {
         "title": "Stahování algoritmů v PDF",
@@ -5714,7 +5728,7 @@
       "body": "Vyber si sadu a trénuj případ po případu. Trainer měří čas a úspěšnost každého algoritmu, takže hned vidíš své slabiny. Můžeš si tvořit i sdílet vlastní sady nebo trénovat rozpoznávání PLL a plánování crossu.",
       "fact_1": "PLL, OLL, F2L, COLL, ZBLL, ZBLS a další",
       "fact_2": "Sady pro 2x2, 4x4, Pyraminx, Skewb a Square-1",
-      "fact_3": "Dril se smart kostkou a přehledy v PDF s Pro",
+      "fact_3": "Dril se smart kostkou a s Pro i přehledy v PDF",
       "caption": "Sada PLL v trenažéru algoritmů"
     },
     "together": {
@@ -5854,10 +5868,6 @@
         "title": "Přizpůsobení statistik",
         "desc": "Přidej si do tabulky statistik sloupce Nejhorší, BPA, WPA a Cíl."
       },
-      "trainer_smart_cube": {
-        "title": "Trénink se smart kostkou",
-        "desc": "Proveď algoritmus na kostce a přímo na obrazovce uvidíš, zda je každý tah správně."
-      },
       "trainer_pdf": {
         "title": "Stažení algoritmů v PDF",
         "desc": "Stáhni si všechny algoritmy nebo jen vybrané i s jejich alternativami v PDF."
@@ -5908,9 +5918,6 @@
       "stats_blocks": "Nejhorší: nejpomalejší průměr v session",
       "stats_charts": "BPA, WPA a Cíl: jak může dopadnout tvé další složení",
       "stats_customize": "Sloupce Pro v tabulce statistik",
-      "trainer_ble": "Smart kostka se připojí přes Bluetooth",
-      "trainer_feedback": "Správnost každého tahu přímo na obrazovce",
-      "trainer_speed": "Čas se spustí a zastaví sám",
       "pdf_professional": "Přehledy algoritmů ke stažení v PDF",
       "pdf_alternatives": "Včetně alternativních algoritmů",
       "pdf_stats": "Stáhni si všechny, nebo jen vybrané",
@@ -7219,7 +7226,7 @@
         ],
         "notes": [
           "Režim rozpoznávání PLL má vlastní historii, nastavení a přehled případů; v historii můžeš snadno porovnávat předchozí kola.",
-          "Drilování algoritmů se smart kostkou a stahování algoritmů včetně alternativních řešení v PDF vyžadují Pro."
+          "Stahování algoritmů včetně alternativních řešení v PDF vyžaduje Pro."
         ]
       },
       "smart-cube": {

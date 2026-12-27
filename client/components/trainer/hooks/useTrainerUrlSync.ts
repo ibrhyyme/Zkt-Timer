@@ -48,12 +48,10 @@ import {
 	trainerViewForPath,
 } from '../../../util/trainer/url/trainer_url';
 import {categoryToSlug, slugToCategory} from '../../../util/trainer/url/category_slug';
-import {resolveStudyMode, smartModeAllowed} from '../../../util/trainer/study_mode';
+import {resolveStudyMode} from '../../../util/trainer/study_mode';
 import {canStudyWithSmartCube, startSetStudyPayload} from '../../../util/trainer/set_queue';
 import {loadSetForStudy} from '../../../lib/alg_sets/types';
 import {readSetSelection} from '../../../lib/alg_sets/selection';
-import {useMe} from '../../../util/hooks/useMe';
-import {isPro, isProEnabled} from '../../../lib/pro';
 import {useUrlLeads} from './useUrlLeads';
 import type {StudyMode, TrainerAction, TrainerSessionState} from '../types';
 
@@ -66,8 +64,6 @@ export function useTrainerUrlSync() {
 	const {categories} = useAlgorithmData();
 	const history = useHistory();
 	const location = useLocation();
-	const me = useMe();
-	const smartAllowed = smartModeAllowed(isProEnabled(), isPro(me || undefined));
 
 	const stateRef = useRef(state);
 	stateRef.current = state;
@@ -135,7 +131,7 @@ export function useTrainerUrlSync() {
 
 		// ── Study mode ──
 		const inAlgorithms = isStudyModeState(s.mode);
-		const mode = resolveStudyMode(query.mode, inAlgorithms ? (s.mode as StudyMode) : s.options.lastMode, smartAllowed);
+		const mode = resolveStudyMode(query.mode, inAlgorithms ? (s.mode as StudyMode) : s.options.lastMode);
 		// The view the reducer is in after this run's dispatches (stateRef is not updated in between).
 		let currentView = s.view;
 		if (!inAlgorithms) {
@@ -216,8 +212,7 @@ export function useTrainerUrlSync() {
 
 			loadSetForStudy(code).then(finish, () => finish(null));
 		}
-		// smartAllowed: a login or a Pro purchase while on the page re-evaluates the mode.
-	}, [location.pathname, location.search, categories.length, smartAllowed, dispatch, history]);
+	}, [location.pathname, location.search, categories.length, dispatch, history]);
 
 	// ── reducer → URL ────────────────────────────────────────────────
 	useEffect(() => {

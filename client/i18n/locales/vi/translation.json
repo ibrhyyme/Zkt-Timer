@@ -675,6 +675,8 @@
     "option_white_on_bottom_desc": "Mặt trắng ở đáy, mặt vàng ở trên. Cách cầm quen thuộc của đa số cuber.",
     "option_show_all_ble_devices": "Hiện tất cả thiết bị Bluetooth",
     "option_show_all_ble_devices_desc": "Hiển thị cả các thiết bị Bluetooth không nhận diện được tên",
+    "option_time_from_case": "Bắt đầu tính giờ khi trường hợp hiện ra",
+    "option_time_from_case_desc": "Thời gian bạn nhận diện trường hợp cũng được tính. Khi tắt, đồng hồ chạy từ bước xoay đầu tiên của bạn.",
     "settings": "Cài đặt",
     "settings_section_practice": "Luyện tập",
     "settings_section_visualization": "Hình ảnh trực quan",
@@ -698,6 +700,23 @@
     "show_moves": "Hiện bước giải",
     "hide_moves": "Ẩn bước giải",
     "ble_make_first_move": "Thực hiện bước xoay đầu tiên",
+    "smart_top": {
+      "u": "Để mặt trắng lên trên",
+      "d": "Để mặt vàng lên trên",
+      "f": "Để mặt xanh lá lên trên",
+      "b": "Để mặt xanh dương lên trên",
+      "r": "Để mặt đỏ lên trên",
+      "l": "Để mặt cam lên trên"
+    },
+    "smart_hold": {
+      "text": "Để mặt {{top}} ở trên, mặt {{front}} ở trước",
+      "u": "trắng",
+      "d": "vàng",
+      "f": "xanh lá",
+      "b": "xanh dương",
+      "r": "đỏ",
+      "l": "cam"
+    },
     "scramble_label": "Scramble",
     "notation_label": "Ký hiệu gốc:",
     "export": "Xuất công thức",
@@ -719,6 +738,7 @@
     "smart_retry": "Thử lại",
     "smart_reset_gyro": "Đặt lại con quay hồi chuyển",
     "smart_camera_angle": "Góc camera",
+    "smart_fix": "Sửa: {{moves}}",
     "landing_subtitle": "Chọn bài bạn muốn luyện tập",
     "landing_efficiency_title": "Cross và XCross",
     "landing_efficiency_desc": "Tự lên kế hoạch giải Cross trong đầu, rồi so sánh với cách giải ngắn nhất.",
@@ -788,8 +808,6 @@
       "standard": "Tiêu chuẩn",
       "smart": "Smart cube",
       "smart_short": "Smart",
-      "pro": "Pro",
-      "smart_locked": "Chế độ Smart cube dành riêng cho gói Pro",
       "switch_to": "Chuyển sang {{mode}}",
       "running_locked": "Không thể đổi chế độ khi timer đang chạy"
     },
@@ -4227,7 +4245,7 @@
     "zkt_competition_detail_title": "Chi tiết giải đấu ZKT - Kết quả trực tiếp | ZKT Timer",
     "zkt_competition_detail_description": "Thông tin chi tiết giải đấu không chính thức ZKT. Kết quả trực tiếp, các môn thi, đăng ký, nhập phiếu điểm, phát trực tiếp và theo dõi kỷ lục.",
     "pro_title": "ZKT Timer Pro - Gói thành viên Premium",
-    "pro_description": "Nâng cấp lên ZKT Timer Pro để nhận thống kê nâng cao, không giới hạn phiên, xuất file PDF, mở khóa toàn bộ trình luyện công thức và nhiều tính năng cao cấp.",
+    "pro_description": "Nâng cấp lên ZKT Timer Pro để nhận thống kê nâng cao, không giới hạn phiên, xuất file PDF và nhiều tính năng cao cấp.",
     "battle_title": "Chế độ đấu 1v1 - ZKT Timer",
     "battle_description": "Đấu 1v1 với bạn bè trên cùng một màn hình! Bắt đầu độc lập, tính phạt, lịch sử vòng đấu. Màn đối đầu Rubik trên di động.",
     "login_title": "Đăng nhập - ZKT Timer",
@@ -4387,7 +4405,7 @@
       {
         "id": "pro",
         "q": "Gói Pro có những quyền lợi gì?",
-        "a": "ZKT Timer Pro mở khóa các tính năng thống kê chuyên sâu, không giới hạn phiên giải, xuất PDF công thức và chỉ số, truy cập toàn bộ trình luyện tập công thức, các giao diện Premium và được hỗ trợ ưu tiên. Bạn có thể chọn mua một lần hoặc theo gói định kỳ."
+        "a": "ZKT Timer Pro mở khóa các tính năng thống kê chuyên sâu, không giới hạn phiên giải, xuất PDF công thức và chỉ số, các giao diện Premium và được hỗ trợ ưu tiên. Bạn có thể chọn mua một lần hoặc theo gói định kỳ."
       },
       {
         "id": "import",
@@ -4417,7 +4435,7 @@
       {
         "id": "pricing",
         "q": "Dùng ZKT Timer có mất phí không?",
-        "a": "Bạn có thể đăng ký và trải nghiệm trọn vẹn các tính năng cốt lõi hoàn toàn miễn phí: timer, scramble chuẩn WCA, thống kê, phòng đấu trực tuyến, bảng xếp hạng và trình luyện tập công thức. Gói Pro sẽ mở khóa thêm thống kê chuyên sâu, không giới hạn phiên giải, xuất PDF, chế độ luyện tập với smart cube, giao diện Premium và hỗ trợ ưu tiên. Ứng dụng hoàn toàn không có quảng cáo."
+        "a": "Bạn có thể đăng ký và trải nghiệm trọn vẹn các tính năng cốt lõi hoàn toàn miễn phí: timer, scramble chuẩn WCA, thống kê, phòng đấu trực tuyến, bảng xếp hạng và trình luyện tập công thức. Gói Pro sẽ mở khóa thêm thống kê chuyên sâu, không giới hạn phiên giải, xuất PDF, giao diện Premium và hỗ trợ ưu tiên. Ứng dụng hoàn toàn không có quảng cáo."
       },
       {
         "id": "mobile-apps",
@@ -5014,7 +5032,7 @@
   "pro_page": {
     "hero_title": "Chọn gói của bạn",
     "intro_title": "Gói Pro có gì",
-    "intro_lede": "Pro gồm {{count}} tính năng: phân tích Rubik thông minh, luyện công thức trên smart cube, Magnet Timer, Thả để dừng, theo dõi thí sinh, thông báo kỷ lục, chủ đề tùy chỉnh và hình nền video.",
+    "intro_lede": "Pro gồm {{count}} tính năng: phân tích Rubik thông minh, Magnet Timer, Thả để dừng, theo dõi thí sinh, thông báo kỷ lục, chủ đề tùy chỉnh và hình nền video.",
     "basic_included": "Bao gồm mọi tính năng của bản Cơ bản",
     "video_play": "Phát",
     "video_replay": "Xem lại",
@@ -5097,10 +5115,6 @@
       "smart_cube_analysis": {
         "title": "Phân tích Rubik thông minh",
         "desc": "Xem chi tiết thời gian Cross, F2L, OLL và PLL, số move và TPS của từng lượt giải. Thống kê còn chỉ ra trường hợp OLL và PLL nào làm bạn chậm lại. Bạn có thể xem lại từng lượt giải theo từng move."
-      },
-      "trainer_smart_cube": {
-        "title": "Luyện công thức với Rubik thông minh",
-        "desc": "Kết nối smart cube qua Bluetooth và xoay công thức ngay trên khối Rubik. Bạn sẽ biết ngay mỗi move đúng hay sai, timer sẽ tự động bấm và dừng."
       },
       "trainer_pdf": {
         "title": "Tải công thức dạng PDF",
@@ -5606,7 +5620,7 @@
       "body": "Chọn bộ công thức và luyện từng trường hợp cụ thể. Trình luyện tập sẽ ghi lại thời gian và tỷ lệ thành công của mỗi công thức, giúp bạn nhận biết ngay những điểm cần cải thiện. Bạn cũng có thể tự tạo, chia sẻ bộ công thức riêng, cũng như luyện nhận diện PLL và lập kế hoạch cross.",
       "fact_1": "PLL, OLL, F2L, COLL, ZBLL, ZBLS và nhiều bộ khác",
       "fact_2": "Bộ luyện tập cho 2x2, 4x4, Pyraminx, Skewb và Square-1",
-      "fact_3": "Luyện tập với Rubik thông minh và xuất bảng công thức PDF với Pro",
+      "fact_3": "Luyện tập với Rubik thông minh, và với Pro có thêm bảng công thức PDF",
       "caption": "Bộ công thức PLL trong trình luyện tập"
     },
     "together": {
@@ -5746,10 +5760,6 @@
         "title": "Tùy biến bảng thống kê",
         "desc": "Thêm các cột Worst, BPA, WPA và Target vào bảng thống kê."
       },
-      "trainer_smart_cube": {
-        "title": "Luyện tập với Rubik thông minh",
-        "desc": "Xoay công thức trên khối Rubik và xem trên màn hình bước nào đúng, bước nào sai."
-      },
       "trainer_pdf": {
         "title": "Tải công thức dạng PDF",
         "desc": "Tải toàn bộ công thức hoặc chỉ những công thức bạn chọn, kèm các công thức phụ, dưới dạng PDF."
@@ -5800,9 +5810,6 @@
       "stats_blocks": "Worst: mức trung bình chậm nhất trong phiên",
       "stats_charts": "BPA, WPA và Target: dự đoán kết quả lượt giải tiếp theo",
       "stats_customize": "Các cột Pro trong bảng thống kê",
-      "trainer_ble": "Kết nối Rubik thông minh qua Bluetooth",
-      "trainer_feedback": "Báo đúng sai từng bước xoay ngay trên màn hình",
-      "trainer_speed": "Tự động bấm giờ và dừng lại",
       "pdf_professional": "Tải bảng công thức dạng PDF chuyên nghiệp",
       "pdf_alternatives": "Có kèm công thức phụ",
       "pdf_stats": "Tải tất cả hoặc chỉ tải các mục đã chọn",
@@ -7102,7 +7109,7 @@
         ],
         "notes": [
           "Chế độ nhận diện PLL có lịch sử, cài đặt và bảng thuật ngữ riêng; trang lịch sử giúp bạn so sánh với các lượt luyện tập trước đó.",
-          "Luyện công thức với smart cube và tải công thức kèm các phương án thay thế dưới dạng PDF đều yêu cầu gói Pro."
+          "Tải công thức kèm các phương án thay thế dưới dạng PDF yêu cầu gói Pro."
         ]
       },
       "smart-cube": {

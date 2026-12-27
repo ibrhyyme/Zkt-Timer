@@ -207,15 +207,6 @@
 		font-weight: 500;
 		color: rgb(var(--text-color));
 	}
-	// "Pro" next to a feature (Smart Cube study). Filled purple (the Smart Cube accent) with the
-	// contrasting text colour, never purple on purple.
-	// Pro is gold everywhere (zt-pro-tag), never the card's own accent.
-	&__landing-card-pro {
-		@include zt-pro-tag;
-
-		margin-left: 6px;
-		vertical-align: 1px;
-	}
 	&__landing-card-check {
 		flex: 0 0 auto;
 		margin-top: 1px;

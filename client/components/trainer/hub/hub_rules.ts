@@ -1,9 +1,9 @@
 /**
  * hub_rules: pure rules of the trainer shell (trainer-sets 2.2, 2.3, 2.4): which views a
- * signed-out visitor may open, where the study mode switch sits, and what a tap on the switch
- * does. React free so the rules are testable in node.
+ * signed-out visitor may open and where the study mode switch sits. React free so the rules are
+ * testable in node.
  */
-import type {StudyMode, TrainerView} from '../types';
+import type {TrainerView} from '../types';
 
 /**
  * Views a signed-out visitor may open (2.4): the hub, the Trainers page, the algorithm catalog
@@ -49,23 +49,4 @@ export function studySwitchPlacement(view: TrainerView, mobile: boolean): StudyS
 		default:
 			return null;
 	}
-}
-
-/**
- * What a tap on one side of the switch does (2.3):
- * - `noop`: already in that mode, or the timer is running (the switch is locked then).
- * - `upsell`: Smart Cube is locked for this user; the Pro screen opens and the mode stays.
- * - `switch`: SET_STUDY_MODE.
- */
-export type StudySwitchOutcome = 'noop' | 'upsell' | 'switch';
-
-export function studySwitchOutcome(
-	current: StudyMode,
-	target: StudyMode,
-	smartAllowed: boolean,
-	timerRunning: boolean
-): StudySwitchOutcome {
-	if (timerRunning || current === target) return 'noop';
-	if (target === 'smart' && !smartAllowed) return 'upsell';
-	return 'switch';
 }

@@ -1396,6 +1396,7 @@
 		font-size: 0.85rem;
 		color: rgba(var(--text-color), 0.4);
 		margin-top: 0.5rem;
+		white-space: nowrap;
 	}
 
 	// ==================== Stats Panel ====================
@@ -1982,9 +1983,44 @@
 		position: relative;
 	}
 
+	// The drawing of a back slot case is larger than this and lies over what is around it.
 	&__smart-cube-viewer {
-		border-radius: $zt-radius-md;
-		overflow: hidden;
+		display: flow-root;
+
+		canvas {
+			pointer-events: none;
+		}
+	}
+
+	// How to hold the cube. Hidden, it keeps its place under the cube. It reaches into the cube's
+	// place, by less than any corner of the cube comes down.
+	&__smart-hold {
+		visibility: hidden;
+		max-width: 100%;
+		margin-top: -1rem;
+		padding: $zt-space-1 $zt-space-3;
+		border-radius: $zt-radius-sm;
+		background: rgb(var(--trainer-accent-amber));
+		color: $status-fill-text-dark;
+		font-size: 1.1rem;
+		font-weight: 700;
+		line-height: 1.3;
+		text-align: center;
+		text-wrap: balance;
+
+		@include bp-down($bp-md) {
+			padding: $zt-space-1 $zt-space-2;
+			font-size: 1rem;
+		}
+
+		// In some languages it begins with the name of a color.
+		&::first-letter {
+			text-transform: uppercase;
+		}
+
+		&--asked {
+			visibility: visible;
+		}
 	}
 
 	&__smart-camera-pad {

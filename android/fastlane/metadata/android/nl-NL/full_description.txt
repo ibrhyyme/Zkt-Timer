@@ -4,7 +4,7 @@ Smart cubes
 Smart cubes van GAN, MoYu, QiYi, Giiker en Particula maken verbinding via Bluetooth. De kubus draait in 3D op het scherm mee terwijl jij draait. De tijd start bij je eerste zet en stopt zodra de kubus is opgelost. Met Pro zie je per solve de tijden voor Cross, F2L, OLL en PLL, het aantal zetten en de TPS, en kun je de solve zet voor zet terugkijken. Je statistieken laten ook zien bij welke OLL- en PLL-cases je vertraagt.
 
 Algoritmetrainer
-Meer dan 40 sets, waaronder OLL, PLL, F2L, ZBLL, COLL, CMLL en sets voor 2x2, 4x4, Pyraminx en Square-1. Bij elke case zie je het patroon. Je kunt eigen sets maken en PLL-herkenning oefenen. Met Pro oefen je algoritmes op een smart cube en zie je of elke zet klopt, en kun je algoritmes als pdf downloaden.
+Meer dan 40 sets, waaronder OLL, PLL, F2L, ZBLL, COLL, CMLL en sets voor 2x2, 4x4, Pyraminx en Square-1. Bij elke case zie je het patroon. Je kunt eigen sets maken en PLL-herkenning oefenen. Op een smart cube oefen je algoritmes en zie je of elke zet klopt. Met Pro kun je algoritmes als pdf downloaden.
 
 Online Battle en rooms
 Online Battle koppelt je aan iemand die op hetzelfde moment zoekt. Jullie lossen allebei dezelfde scramble op met een smart cube, en wie als eerste drie rondes wint, wint de match. De tijden komen van de klok in de kubus zelf, dus vertraging op internet verandert niets aan de uitslag. Voorlopig alleen 3x3, met kubussen van GAN, QiYi en de MoYu WeiLong V10 AI.

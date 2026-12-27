@@ -95,10 +95,6 @@
 		text-overflow: ellipsis;
 	}
 
-	&__pro {
-		@include zt-pro-tag;
-	}
-
 	// Mobile training header: one chip that flips the mode.
 	&__chip {
 		display: inline-flex;

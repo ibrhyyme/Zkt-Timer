@@ -695,6 +695,8 @@
     "option_white_on_bottom_desc": "Weiß unten, Gelb oben. So halten ihn die meisten Cuber.",
     "option_show_all_ble_devices": "Alle Bluetooth-Geräte anzeigen",
     "option_show_all_ble_devices_desc": "Auch Bluetooth-Geräte mit unbekanntem Namen auflisten",
+    "option_time_from_case": "Zeit starten, wenn der Fall erscheint",
+    "option_time_from_case_desc": "Auch die Zeit zum Erkennen des Falls zählt mit. Ausgeschaltet startet die Zeit mit deinem ersten Zug.",
     "settings": "Einstellungen",
     "settings_section_practice": "Training",
     "settings_section_visualization": "Visualisierung",
@@ -718,6 +720,23 @@
     "show_moves": "Züge anzeigen",
     "hide_moves": "Züge ausblenden",
     "ble_make_first_move": "Mach deinen ersten Zug",
+    "smart_top": {
+      "u": "Halte Weiß nach oben",
+      "d": "Halte Gelb nach oben",
+      "f": "Halte Grün nach oben",
+      "b": "Halte Blau nach oben",
+      "r": "Halte Rot nach oben",
+      "l": "Halte Orange nach oben"
+    },
+    "smart_hold": {
+      "text": "Halte {{top}} oben und {{front}} vorne",
+      "u": "Weiß",
+      "d": "Gelb",
+      "f": "Grün",
+      "b": "Blau",
+      "r": "Rot",
+      "l": "Orange"
+    },
     "scramble_label": "Scramble",
     "notation_label": "Ursprüngliche Notation:",
     "export": "Algorithmen exportieren",
@@ -740,6 +759,7 @@
     "smart_retry": "Wiederholen",
     "smart_reset_gyro": "Kreisel zurücksetzen",
     "smart_camera_angle": "Kamera",
+    "smart_fix": "Korrigieren: {{moves}}",
     "landing_subtitle": "Wähle aus, was du üben möchtest",
     "landing_efficiency_title": "Cross und XCross",
     "landing_efficiency_desc": "Plane das Cross zuerst im Kopf und vergleiche es dann mit der kürzesten Lösung.",
@@ -809,8 +829,6 @@
       "standard": "Standard",
       "smart": "Smart Cube",
       "smart_short": "Smart",
-      "pro": "Pro",
-      "smart_locked": "Smart-Cube-Modus gibt es mit Pro",
       "switch_to": "Zu {{mode}} wechseln",
       "running_locked": "Der Modus bleibt während des Solves fixiert"
     },
@@ -4262,7 +4280,7 @@
     "zkt_competition_detail_title": "ZKT-Wettbewerbsdetails: Live-Ergebnisse | ZKT Timer",
     "zkt_competition_detail_description": "Details zu inoffiziellen ZKT-Wettbewerben: Live-Ergebnisse, Disziplinen, Anmeldung, Scorecard-Eingabe, Livestream und Rekorde.",
     "pro_title": "ZKT Timer Pro - Premium-Mitgliedschaft",
-    "pro_description": "Hol dir ZKT Timer Pro für erweiterte Statistiken, unbegrenzte Sessions, PDF-Export, alle Algorithmen-Trainer und Premium-Features.",
+    "pro_description": "Hol dir ZKT Timer Pro für erweiterte Statistiken, unbegrenzte Sessions, PDF-Export und Premium-Features.",
     "battle_title": "1v1-Battle-Modus - ZKT Timer",
     "battle_description": "1v1-Battle mit deinem Freund auf einem Bildschirm! Unabhängiger Start, Strafen-Tracking, Rundenverlauf. Das mobile Zauberwürfel-Duell.",
     "login_title": "Anmelden - ZKT Timer",
@@ -4423,7 +4441,7 @@
       {
         "id": "pro",
         "q": "Welche Vorteile bietet die Pro-Mitgliedschaft?",
-        "a": "ZKT Timer Pro schaltet erweiterte Statistiken, unbegrenzte Sessions, PDF-Exporte deiner Zeiten und Algorithmen, Zugriff auf alle Algorithmus-Trainer, Premium-Themes und bevorzugten Support frei. Je nach Modell als Einmalkauf oder im Abo erhältlich."
+        "a": "ZKT Timer Pro schaltet erweiterte Statistiken, unbegrenzte Sessions, PDF-Exporte deiner Zeiten und Algorithmen, Premium-Themes und bevorzugten Support frei. Je nach Modell als Einmalkauf oder im Abo erhältlich."
       },
       {
         "id": "import",
@@ -4453,7 +4471,7 @@
       {
         "id": "pricing",
         "q": "Ist ZKT Timer kostenpflichtig?",
-        "a": "Du kannst dich registrieren und alle Kernfunktionen kostenlos nutzen: den Timer, WCA-Scrambles, Statistiken, Online-Räume, Bestenlisten und den Algorithmus-Trainer. ZKT Timer Pro schaltet erweiterte Statistiken, unbegrenzte Sessions, PDF-Exporte, Trainer-Modi für Smart Cubes, Premium-Themes und Priority-Support frei. Es gibt keine Werbung."
+        "a": "Du kannst dich registrieren und alle Kernfunktionen kostenlos nutzen: den Timer, WCA-Scrambles, Statistiken, Online-Räume, Bestenlisten und den Algorithmus-Trainer. ZKT Timer Pro schaltet erweiterte Statistiken, unbegrenzte Sessions, PDF-Exporte, Premium-Themes und Priority-Support frei. Es gibt keine Werbung."
       },
       {
         "id": "mobile-apps",
@@ -5050,7 +5068,7 @@
   "pro_page": {
     "hero_title": "Wähle dein Abo",
     "intro_title": "Das steckt in Pro",
-    "intro_lede": "Pro bietet {{count}} Funktionen: Smart-Cube-Analyse, Algorithmen-Training am Smart Cube, Magnet-Timer, Drop to stop, Teilnehmer verfolgen, Rekord-Benachrichtigungen, eigene Designs und Video-Hintergründe.",
+    "intro_lede": "Pro bietet {{count}} Funktionen: Smart-Cube-Analyse, Magnet-Timer, Drop to stop, Teilnehmer verfolgen, Rekord-Benachrichtigungen, eigene Designs und Video-Hintergründe.",
     "basic_included": "Alles aus Basic inklusive",
     "video_play": "Abspielen",
     "video_replay": "Nochmal ansehen",
@@ -5133,10 +5151,6 @@
       "smart_cube_analysis": {
         "title": "Smart Cube-Analyse",
         "desc": "Sieh dir die Zeiten für Cross, F2L, OLL und PLL sowie Move-Anzahl und TPS für jeden Solve einzeln an. Statistiken zeigen auch, welche OLL- und PLL-Fälle dich ausbremsen. Du kannst jeden Solve Zug für Zug wiederholen."
-      },
-      "trainer_smart_cube": {
-        "title": "Algorithmen mit Smart Cube üben",
-        "desc": "Verbinde deinen Smart Cube über Bluetooth und führe den Algorithmus auf dem Cube aus. Du siehst sofort, ob jeder Zug stimmt, und der Timer startet und stoppt von selbst."
       },
       "trainer_pdf": {
         "title": "Algorithmen als PDF herunterladen",
@@ -5642,7 +5656,7 @@
       "body": "Wähle ein Set und übe es Fall für Fall. Der Trainer misst die Zeit und Erfolgsquote jedes Algorithmus, sodass Schwachstellen sofort auffallen. Erstelle und teile eigene Sets und trainiere auch PLL-Erkennung und Cross-Planung.",
       "fact_1": "PLL, OLL, F2L, COLL, ZBLL, ZBLS und mehr",
       "fact_2": "Sets für 2x2, 4x4, Pyraminx, Skewb und Square-1",
-      "fact_3": "Smart Cube-Drills und PDF-Übersichten mit Pro",
+      "fact_3": "Smart Cube-Drills und mit Pro auch PDF-Übersichten",
       "caption": "Das PLL-Set im Algorithmen-Trainer"
     },
     "together": {
@@ -5782,10 +5796,6 @@
         "title": "Statistiken anpassen",
         "desc": "Füge die Spalten Worst, BPA, WPA und Target zur Statistik-Tabelle hinzu."
       },
-      "trainer_smart_cube": {
-        "title": "Mit deinem Smart Cube trainieren",
-        "desc": "Führe den Algorithmus auf deinem Cube aus und sieh auf dem Bildschirm, ob jeder Zug stimmt."
-      },
       "trainer_pdf": {
         "title": "Algorithmen als PDF herunterladen",
         "desc": "Lade alle Algorithmen oder nur deine Auswahl samt Alternativen als PDF herunter."
@@ -5836,9 +5846,6 @@
       "stats_blocks": "Worst: der langsamste Average in der Session",
       "stats_charts": "BPA, WPA und Target: was dein nächster Solve bewirken kann",
       "stats_customize": "Pro-Spalten in der Statistik-Tabelle",
-      "trainer_ble": "Smart Cube verbindet sich über Bluetooth",
-      "trainer_feedback": "Genauigkeit jedes Zugs direkt auf dem Bildschirm",
-      "trainer_speed": "Die Zeit startet und stoppt ganz von allein",
       "pdf_professional": "Algorithmen-Übersichten als PDF herunterladen",
       "pdf_alternatives": "Alternative Algorithmen inklusive",
       "pdf_stats": "Alles herunterladen oder nur deine Favoriten",
@@ -7141,7 +7148,7 @@
         ],
         "notes": [
           "Der PLL-Erkennungsmodus hat einen eigenen Verlauf, Einstellungen und ein Glossar; im Verlauf kannst du frühere Runden vergleichen.",
-          "Algorithmen mit dem Smart Cube zu drillen und Algorithmen samt Alternativen als PDF herunterzuladen, erfordert Pro."
+          "Algorithmen samt Alternativen als PDF herunterzuladen, erfordert Pro."
         ]
       },
       "smart-cube": {

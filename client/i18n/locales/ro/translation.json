@@ -715,6 +715,8 @@
     "option_white_on_bottom_desc": "Alb pe fața de jos, galben sus. Cum îl țin majoritatea cuberilor.",
     "option_show_all_ble_devices": "Arată toate dispozitivele Bluetooth",
     "option_show_all_ble_devices_desc": "Listează și dispozitivele Bluetooth cu nume nerecunoscute",
+    "option_time_from_case": "Pornește timpul când apare cazul",
+    "option_time_from_case_desc": "Se numără și timpul în care recunoști cazul. Când e oprit, timpul pornește la prima ta mutare.",
     "settings": "Setări",
     "settings_section_practice": "Antrenament",
     "settings_section_visualization": "Vizualizare",
@@ -738,6 +740,23 @@
     "show_moves": "Arată mutările",
     "hide_moves": "Ascunde mutările",
     "ble_make_first_move": "Fă prima mutare",
+    "smart_top": {
+      "u": "Ține cubul cu albul în sus",
+      "d": "Ține cubul cu galbenul în sus",
+      "f": "Ține cubul cu verdele în sus",
+      "b": "Ține cubul cu albastrul în sus",
+      "r": "Ține cubul cu roșul în sus",
+      "l": "Ține cubul cu portocaliul în sus"
+    },
+    "smart_hold": {
+      "text": "Ține cubul cu {{top}} în sus și {{front}} în față",
+      "u": "albul",
+      "d": "galbenul",
+      "f": "verdele",
+      "b": "albastrul",
+      "r": "roșul",
+      "l": "portocaliul"
+    },
     "scramble_label": "Scramble",
     "notation_label": "Notație originală:",
     "export": "Exportă algoritmi",
@@ -761,6 +780,7 @@
     "smart_retry": "Reîncearcă",
     "smart_reset_gyro": "Resetează giroscopul",
     "smart_camera_angle": "Cameră",
+    "smart_fix": "Corectează: {{moves}}",
     "landing_subtitle": "Alege ce vrei să exersezi",
     "landing_efficiency_title": "Cross și XCross",
     "landing_efficiency_desc": "Planifică crucea în minte mai întâi, apoi compar-o cu cea mai scurtă soluție.",
@@ -830,8 +850,6 @@
       "standard": "Standard",
       "smart": "Smart cube",
       "smart_short": "Smart",
-      "pro": "Pro",
-      "smart_locked": "Modul Smart Cube este inclus în Pro",
       "switch_to": "Comută la {{mode}}",
       "running_locked": "Modul nu poate fi schimbat în timp ce cronometrul rulează"
     },
@@ -4297,7 +4315,7 @@
     "zkt_competition_detail_title": "Detalii competiție ZKT: Rezultate live | ZKT Timer",
     "zkt_competition_detail_description": "Detalii competiție neoficială ZKT. Rezultate live, probe, înregistrare, introducere foi de arbitraj, transmisiune live și urmărire recorduri.",
     "pro_title": "ZKT Timer Pro: Abonament Premium",
-    "pro_description": "Treci la ZKT Timer Pro pentru statistici avansate, sesiuni nelimitate, export PDF, toate tipurile de trainer pentru algoritmi și funcții premium.",
+    "pro_description": "Treci la ZKT Timer Pro pentru statistici avansate, sesiuni nelimitate, export PDF și funcții premium.",
     "battle_title": "Mod Battle 1v1 - ZKT Timer",
     "battle_description": "Bătălie 1v1 cu prietenul tău pe același ecran! Start independent, monitorizare penalizări, istoric runde. Duel mobil pentru cubul Rubik.",
     "login_title": "Autentificare - ZKT Timer",
@@ -4459,7 +4477,7 @@
       {
         "id": "pro",
         "q": "Ce beneficii oferă abonamentul Pro?",
-        "a": "ZKT Timer Pro deblochează statistici avansate, sesiuni nelimitate, export PDF al algoritmilor și statisticilor, acces la toți trainerii de algoritmi, teme premium și asistență prioritară. Este o achiziție unică sau recurentă, în funcție de plan."
+        "a": "ZKT Timer Pro deblochează statistici avansate, sesiuni nelimitate, export PDF al algoritmilor și statisticilor, teme premium și asistență prioritară. Este o achiziție unică sau recurentă, în funcție de plan."
       },
       {
         "id": "import",
@@ -4489,7 +4507,7 @@
       {
         "id": "pricing",
         "q": "Trebuie să plătesc pentru a folosi ZKT Timer?",
-        "a": "Te poți înregistra și poți folosi funcțiile de bază fără costuri: cronometrul, amestecările WCA, statisticile, camerele de curse online, clasamentele și trainerul de algoritmi. Abonamentul Pro deblochează statistici avansate, sesiuni nelimitate, export PDF, moduri de antrenament pentru smart cube, teme premium și asistență prioritară. Nu există reclame."
+        "a": "Te poți înregistra și poți folosi funcțiile de bază fără costuri: cronometrul, amestecările WCA, statisticile, camerele de curse online, clasamentele și trainerul de algoritmi. Abonamentul Pro deblochează statistici avansate, sesiuni nelimitate, export PDF, teme premium și asistență prioritară. Nu există reclame."
       },
       {
         "id": "mobile-apps",
@@ -5086,7 +5104,7 @@
   "pro_page": {
     "hero_title": "Alege planul tău",
     "intro_title": "Ce include Pro",
-    "intro_lede": "Pro include {{count}} funcții: analiză smart cube, exersare algoritmi pe smart cube, Magnet Timer, Drop to stop, urmărire concurenți, alerte de recorduri, teme personalizate și fundaluri video.",
+    "intro_lede": "Pro include {{count}} funcții: analiză smart cube, Magnet Timer, Drop to stop, urmărire concurenți, alerte de recorduri, teme personalizate și fundaluri video.",
     "basic_included": "Tot ce este inclus în Basic",
     "video_play": "Redă",
     "video_replay": "Vezi din nou",
@@ -5169,10 +5187,6 @@
       "smart_cube_analysis": {
         "title": "Analiză smart cube",
         "desc": "Vezi separat timpii pentru Cross, F2L, OLL și PLL, numărul de mișcări și TPS-ul fiecărei rezolvări. Statisticile îți arată și ce cazuri de OLL sau PLL te încetinesc. Poți revedea rezolvarea mișcare cu mișcare."
-      },
-      "trainer_smart_cube": {
-        "title": "Exersează algoritmi cu un smart cube",
-        "desc": "Conectează-ți smart cube-ul prin Bluetooth și execută algoritmul pe cub. Vezi pe loc dacă fiecare mișcare e corectă, iar timerul pornește și se oprește singur."
       },
       "trainer_pdf": {
         "title": "Descarcă algoritmii ca PDF",
@@ -5678,7 +5692,7 @@
       "body": "Alege un set și exersează caz cu caz. Trainerul reține timpul și rata de succes pentru fiecare algoritm, așa că vezi imediat unde ai probleme. Poți crea și distribui propriile seturi, dar și exersa recunoașterea PLL sau planificarea cross-ului.",
       "fact_1": "PLL, OLL, F2L, COLL, ZBLL, ZBLS și altele",
       "fact_2": "Seturi pentru 2x2, 4x4, Pyraminx, Skewb și Square-1",
-      "fact_3": "Antrenament pe smart cube și foi PDF cu Pro",
+      "fact_3": "Antrenament pe smart cube și, cu Pro, foi PDF",
       "caption": "Setul PLL în trainerul de algoritmi"
     },
     "together": {
@@ -5818,10 +5832,6 @@
         "title": "Personalizare statistici",
         "desc": "Adaugă coloanele Worst, BPA, WPA și Target în tabelul de statistici."
       },
-      "trainer_smart_cube": {
-        "title": "Exersează cu un smart cube",
-        "desc": "Fă algoritmul pe cub și vezi pe ecran dacă fiecare mișcare este corectă."
-      },
       "trainer_pdf": {
         "title": "Descarcă algoritmi ca PDF",
         "desc": "Descarcă toți algoritmii sau doar pe cei aleși de tine, cu variante alternative, în format PDF."
@@ -5872,9 +5882,6 @@
       "stats_blocks": "Worst: cea mai slabă medie din sesiune",
       "stats_charts": "BPA, WPA și Target: ce poate aduce următoarea rezolvare",
       "stats_customize": "Coloane Pro în tabelul de statistici",
-      "trainer_ble": "Smart cube-ul se conectează prin Bluetooth",
-      "trainer_feedback": "Acuratețea fiecărei mișcări apare pe ecran",
-      "trainer_speed": "Timpul pornește și se oprește automat",
       "pdf_professional": "Fișele cu algoritmi se descarcă în format PDF",
       "pdf_alternatives": "Algoritmi alternativi incluși",
       "pdf_stats": "Descarcă tot sau doar selecția ta",
@@ -7180,7 +7187,7 @@
         ],
         "notes": [
           "Modul de recunoaștere PLL are propriul istoric, setări și glosar; pagina de istoric îți permite să compari rundele anterioare.",
-          "Exersarea algoritmilor cu un smart cube și descărcarea lor în format PDF (cu variante alternative) necesită Pro."
+          "Descărcarea algoritmilor în format PDF (cu variante alternative) necesită Pro."
         ]
       },
       "smart-cube": {

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import block from '../../../../styles/bem';
 import { getStickering, getOrientationRotation, twistyAlg, twistyCamera, twistyStickering, twistyVisualization, getPuzzleType, isCubeShapePuzzle, isLLCategory as isLLCategoryFn, isIsometricCategory as isIsometricCategoryFn, getDefaultFrontFace, is2DPatternCategory, getPuzzlePatternType, isSQ1MirrorCategory } from '../../../../util/trainer/algorithm_engine';
 import { getLLPattern, isLLPatternsLoaded, useLLPattern } from '../../../../util/trainer/ll_patterns';
@@ -6,6 +6,7 @@ import { getIsometricPattern, isIsometricPatternsLoaded } from '../../../../util
 import { getPuzzlePattern, isPuzzlePatternsLoaded } from '../../../../util/trainer/puzzle_patterns';
 import { getRemappedMask } from '../../../../util/trainer/stickering_remap';
 import { engineDrawsCase } from '../../../../util/trainer/case_drawing';
+import { heldLLPattern } from '../../../../util/trainer/case_cube';
 import CaseCube from '../../common/CaseCube';
 import LLPatternView from '../LLPatternView';
 import CubeIsometricView from '../CubeIsometricView';
@@ -27,9 +28,11 @@ interface CubeViewerProps {
 	frontFace?: CubeFace;
 	/** Random AUF gibi durumlarda LL pattern JSON'da yoksa runtime uretilmis 21-char pattern (2D korunur) */
 	llPatternOverride?: string | null;
+	/** Stands as the smart cube's own view beside it, with the very front asked for (CaseCube, heldLLPattern) */
+	held?: boolean;
 }
 
-export default function CubeViewer({ algorithm, category, backView, topFace = 'U', frontFace = 'F', llPatternOverride = null }: CubeViewerProps) {
+export default function CubeViewer({ algorithm, category, backView, topFace = 'U', frontFace = 'F', llPatternOverride = null, held }: CubeViewerProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const playerRef = useRef<TwistyPlayer | null>(null);
 
@@ -39,7 +42,7 @@ export default function CubeViewer({ algorithm, category, backView, topFace = 'U
 	const stickering = category === 'custom' ? 'full' : getStickering(category);
 	const isLL = isLLCategoryFn(category);
 	const isIsometric = isIsometricCategoryFn(category);
-	const effectiveFrontFace = (isLL || isIsometric) ? getDefaultFrontFace(topFace) : frontFace;
+	const effectiveFrontFace = !held && (isLL || isIsometric) ? getDefaultFrontFace(topFace) : frontFace;
 
 	// Isometric pattern (WVLS, VHLS)
 	const isometricPatternsLoaded = isIsometricPatternsLoaded();
@@ -47,7 +50,8 @@ export default function CubeViewer({ algorithm, category, backView, topFace = 'U
 
 	// LL pattern (3x3) — override varsa (AUF'lu runtime pattern) onu kullan, yoksa JSON lookup
 	const llPatternsLoaded = isLLPatternsLoaded();
-	const fileLLPattern = isLL ? (llPatternOverride ?? getLLPattern(algorithm)) : null;
+	const heldPattern = useMemo(() => (held && isLL ? heldLLPattern(algorithm) : null), [held, isLL, algorithm]);
+	const fileLLPattern = isLL ? (heldPattern ?? llPatternOverride ?? getLLPattern(algorithm)) : null;
 	// A case the pattern file lacks (newer categories) gets its pattern generated on the device.
 	const generatedLL = useLLPattern(algorithm, isLL && !fileLLPattern);
 	const llPattern = fileLLPattern ?? generatedLL.pattern;
@@ -196,6 +200,7 @@ export default function CubeViewer({ algorithm, category, backView, topFace = 'U
 					topFace={topFace}
 					frontFace={effectiveFrontFace}
 					backView={bv}
+					held={held}
 				/>
 			</div>
 		);

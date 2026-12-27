@@ -238,6 +238,18 @@ export class CubeRenderer {
 		this.wake();
 	}
 
+	/**
+	 * The cube was drawn anew as seen from another side (setMoves): turns what is on the screen, and
+	 * where it is easing to, by as much, about the cube's own axes. No frame shows it turning.
+	 */
+	turnFrame(turn: THREE.Quaternion) {
+		this.stage.cubeRoot.quaternion.multiply(turn);
+		this.target.multiply(turn);
+		this.stage.shadowDirty = true;
+		this.dirty = true;
+		this.wake();
+	}
+
 	setFaceColors(hexes: string[]) {
 		this.setColorsFrom(hexes);
 		this.paint();
@@ -310,6 +322,8 @@ export class CubeRenderer {
 
 	resize(cssSize: number) {
 		this.stage.resize(cssSize);
+		// The canvas is empty now: the next frame is drawn, however soon it comes.
+		this.lastDraw = 0;
 		this.dirty = true;
 		this.wake();
 	}

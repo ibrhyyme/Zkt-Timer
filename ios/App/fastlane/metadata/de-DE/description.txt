@@ -4,7 +4,7 @@ Smart Cubes
 Smart Cubes von GAN, MoYu, QiYi, Giiker und Particula verbinden sich per Bluetooth. Der Würfel dreht sich auf dem Bildschirm in 3D mit, während du ihn drehst. Die Zeit startet mit deinem ersten Zug und stoppt, sobald der Würfel gelöst ist. Mit Pro siehst du für jeden Solve die Zeiten für Cross, F2L, OLL und PLL, die Zuganzahl und TPS und kannst ihn Zug für Zug abspielen. Deine Statistik zeigt außerdem, bei welchen OLL- und PLL-Fällen du langsamer wirst.
 
 Algorithmen-Trainer
-Mehr als 40 Sets, darunter OLL, PLL, F2L, ZBLL, COLL, CMLL sowie Sets für 2x2, 4x4, Pyraminx und Square-1. Zu jedem Fall siehst du das Muster. Du kannst eigene Sets anlegen und die PLL-Erkennung üben. Mit Pro übst du Algorithmen auf einem Smart Cube und siehst bei jedem Zug, ob er stimmt, und du kannst Algorithmen als PDF herunterladen.
+Mehr als 40 Sets, darunter OLL, PLL, F2L, ZBLL, COLL, CMLL sowie Sets für 2x2, 4x4, Pyraminx und Square-1. Zu jedem Fall siehst du das Muster. Du kannst eigene Sets anlegen und die PLL-Erkennung üben. Auf einem Smart Cube übst du Algorithmen und siehst bei jedem Zug, ob er stimmt. Mit Pro kannst du Algorithmen als PDF herunterladen.
 
 Online Battle und Räume
 Online Battle bringt dich mit jemandem zusammen, der im selben Moment sucht. Ihr löst beide denselben Scramble auf einem Smart Cube, und wer zuerst drei Runden gewinnt, holt das Match. Die Zeiten kommen von der Uhr im Würfel selbst, deshalb ändert eine langsame Verbindung nichts am Ergebnis. Vorerst nur 3x3, mit Würfeln von GAN, QiYi und dem MoYu WeiLong V10 AI.

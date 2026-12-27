@@ -21,10 +21,11 @@
 	flex-shrink: 0;
 
 	// Three columns from a large phone up: the center slot sits in the true middle, so a button
-	// appearing on the right (Smart Cube "Connect cube") never moves the study mode switch.
+	// appearing on the right (Smart Cube "Connect cube") does not move the study mode switch. Only
+	// when the buttons need more than their third does the switch give way; it is never covered.
 	@include bp-up($bp-sm) {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
 	}
 
 	&__left {
@@ -88,7 +89,7 @@
 		white-space: nowrap;
 
 		&--link {
-			flex-shrink: 0;
+			flex-shrink: 1000; // these give way before the current page does
 			padding: 0.3rem 0.45rem;
 			border: none;
 			border-radius: $zt-radius-md;
@@ -295,6 +296,13 @@
 		animation: trainer-header-spin 0.7s linear infinite;
 	}
 
+	// Connected, "Disconnect" is its icon where six buttons stand beside the switch.
+	@include bp-down($bp-lg) {
+		&__ble--connected &__ble-label {
+			display: none;
+		}
+	}
+
 	// Phone: back button and the current page only.
 	@include bp-down($bp-sm) {
 		min-height: 52px;
@@ -324,10 +332,45 @@
 		&__actions {
 			gap: 0.15rem;
 		}
-		// "Connect cube" keeps its label on a phone; only once connected (a busy training header)
-		// it shrinks to the icon.
-		&__ble--connected &__ble-label {
-			display: none;
+
+		// Studying with a smart cube: the mode chip and up to six buttons. The page name shows only
+		// if it fits (it wraps out of the row, the case name is right below), then the buttons narrow.
+		&:has(&__center):has(&__ble) {
+			gap: 0.25rem;
+
+			.#{$namespace}-trainer-header {
+				&__left {
+					flex: 1 1 38px;
+					flex-wrap: wrap;
+					height: 38px;
+					min-width: 38px;
+					overflow: hidden;
+				}
+				&__trail {
+					flex: 1 1 2rem;
+					height: 38px;
+				}
+				&__center {
+					flex-shrink: 0;
+				}
+				&__actions {
+					flex: 0 1 auto;
+					gap: 0;
+					min-width: 0;
+				}
+				&__btn {
+					flex: 0 1 36px;
+					min-width: 30px;
+				}
+				&__ble {
+					min-width: 0;
+					padding: 0 0.5rem;
+				}
+				&__ble-label {
+					overflow: hidden;
+					text-overflow: ellipsis;
+				}
+			}
 		}
 	}
 }

@@ -4,7 +4,7 @@ Smart cube
 Gli smart cube GAN, MoYu, QiYi, Giiker e Particula si collegano via Bluetooth. Il cubo gira in 3D sullo schermo mentre lo giri tu. Il tempo parte alla prima mossa e si ferma quando il cubo è risolto. Con Pro vedi i tempi di Cross, F2L, OLL e PLL, il numero di mosse e il TPS di ogni risoluzione, e puoi rivederla mossa per mossa. Le statistiche ti mostrano anche quali casi OLL e PLL ti rallentano.
 
 Trainer di algoritmi
-Più di 40 set, tra cui OLL, PLL, F2L, ZBLL, COLL, CMLL e set per 2x2, 4x4, Pyraminx e Square-1. Ogni caso mostra il suo pattern. Puoi creare i tuoi set ed esercitarti a riconoscere le PLL. Con Pro alleni gli algoritmi su uno smart cube vedendo se ogni mossa è giusta, e puoi scaricare gli algoritmi in PDF.
+Più di 40 set, tra cui OLL, PLL, F2L, ZBLL, COLL, CMLL e set per 2x2, 4x4, Pyraminx e Square-1. Ogni caso mostra il suo pattern. Puoi creare i tuoi set ed esercitarti a riconoscere le PLL. Su uno smart cube alleni gli algoritmi vedendo se ogni mossa è giusta. Con Pro puoi scaricare gli algoritmi in PDF.
 
 Online Battle e stanze
 Online Battle ti abbina a qualcuno che sta cercando nello stesso momento. Risolvete entrambi lo stesso scramble su uno smart cube, e chi vince per primo tre round si prende la sfida. I tempi arrivano dall'orologio del cubo stesso, quindi il ritardo della connessione non cambia il risultato. Per ora solo 3x3, con i cubi GAN, QiYi e MoYu WeiLong V10 AI.

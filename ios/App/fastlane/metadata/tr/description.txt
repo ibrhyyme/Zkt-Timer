@@ -4,7 +4,7 @@ Smart küp
 GAN, MoYu, QiYi, Giiker ve Particula smart küpler Bluetooth ile bağlanır. Küp ekranda 3B olarak senin çevirdiğin gibi döner. Süre ilk hamlede başlar, küp çözülünce kendiliğinden durur. Pro ile her çözümün Cross, F2L, OLL ve PLL sürelerini, hamle sayısını ve TPS değerini ayrı ayrı görebilir, çözümü hamle hamle yeniden izleyebilirsin. İstatistikler hangi OLL ve PLL vakalarında yavaşladığını da gösterir.
 
 Algoritma çalışma
-OLL, PLL, F2L, ZBLL, COLL ve CMLL ile 2x2, 4x4, Pyraminx ve Square-1 setleri dahil 40'tan fazla kategori var. Her vakanın deseni görselle gösterilir. Kendi setlerini oluşturabilir, PLL tanıma pratiği yapabilirsin. Pro ile algoritmayı smart küpte çevirip her hamlenin doğru olup olmadığını görebilir, algoritmaları PDF olarak indirebilirsin.
+OLL, PLL, F2L, ZBLL, COLL ve CMLL ile 2x2, 4x4, Pyraminx ve Square-1 setleri dahil 40'tan fazla kategori var. Her vakanın deseni görselle gösterilir. Kendi setlerini oluşturabilir, PLL tanıma pratiği yapabilirsin. Algoritmayı smart küpte çevirip her hamlenin doğru olup olmadığını görebilirsin. Pro ile algoritmaları PDF olarak indirebilirsin.
 
 Online Battle ve odalar
 Online Battle'da smart küpünle o sırada rakip arayan biriyle eşleşirsin. İkiniz aynı karıştırmayı çözersiniz, üç turu ilk kazanan maçı alır. Süre küpün kendi saatinden geldiği için internet gecikmesi sonucu değiştirmez. Şimdilik 3x3'te ve GAN, QiYi, MoYu WeiLong V10 AI küplerle oynanıyor.

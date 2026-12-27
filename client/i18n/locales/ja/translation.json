@@ -675,6 +675,8 @@
     "option_white_on_bottom_desc": "白面が下、黄面が上。多くのキューバーが使う向きです。",
     "option_show_all_ble_devices": "すべてのBluetoothデバイスを表示",
     "option_show_all_ble_devices_desc": "デバイス名が認識できないBluetooth機器も一覧に表示します",
+    "option_time_from_case": "ケースが表示されたら計測を開始",
+    "option_time_from_case_desc": "ケースの判断にかかる時間も計測に含まれます。オフの場合は、最初の1手で計測が始まります。",
     "settings": "設定",
     "settings_section_practice": "練習",
     "settings_section_visualization": "表示設定",
@@ -698,6 +700,23 @@
     "show_moves": "手順を表示",
     "hide_moves": "手順を非表示",
     "ble_make_first_move": "1手目を回してください",
+    "smart_top": {
+      "u": "白の面を上にしてください",
+      "d": "黄色の面を上にしてください",
+      "f": "緑の面を上にしてください",
+      "b": "青の面を上にしてください",
+      "r": "赤の面を上にしてください",
+      "l": "オレンジの面を上にしてください"
+    },
+    "smart_hold": {
+      "text": "{{top}}を上、{{front}}を手前にして持ってください",
+      "u": "白",
+      "d": "黄色",
+      "f": "緑",
+      "b": "青",
+      "r": "赤",
+      "l": "オレンジ"
+    },
     "scramble_label": "スクランブル",
     "notation_label": "元の表記:",
     "export": "手順をエクスポート",
@@ -719,6 +738,7 @@
     "smart_retry": "リトライ",
     "smart_reset_gyro": "ジャイロをリセット",
     "smart_camera_angle": "カメラ",
+    "smart_fix": "修正：{{moves}}",
     "landing_subtitle": "練習内容を選択",
     "landing_efficiency_title": "クロス＆XCross",
     "landing_efficiency_desc": "まず頭の中でクロスを読んでから、最短の解法と比較してみましょう。",
@@ -788,8 +808,6 @@
       "standard": "標準",
       "smart": "スマートキューブ",
       "smart_short": "スマート",
-      "pro": "Pro",
-      "smart_locked": "スマートキューブモードはProで利用できます",
       "switch_to": "{{mode}}に切り替える",
       "running_locked": "タイマーの動作中はモードを変更できません"
     },
@@ -4227,7 +4245,7 @@
     "zkt_competition_detail_title": "ZKT大会詳細 - リアルタイム速報 | ZKT Timer",
     "zkt_competition_detail_description": "ZKT非公式大会の詳細情報。リアルタイム速報、種目、エントリー、スコアシート入力、ライブ配信、記録トラッキング。",
     "pro_title": "ZKT Timer Pro - プレミアムメンバーシップ",
-    "pro_description": "ZKT Timer Pro にアップグレードして、高度な統計機能、セッション無制限、PDFエクスポート、すべての手順トレーナーなどのプレミアム機能を手に入れましょう。",
+    "pro_description": "ZKT Timer Pro にアップグレードして、高度な統計機能、セッション無制限、PDFエクスポートなどのプレミアム機能を手に入れましょう。",
     "battle_title": "1v1バトルモード - ZKT Timer",
     "battle_description": "1画面で友達と1v1対戦！個別スタート、ペナルティ判定、ラウンド履歴対応。スマホでルービックキューブ対決。",
     "login_title": "ログイン - ZKT Timer",
@@ -4387,7 +4405,7 @@
       {
         "id": "pro",
         "q": "Proメンバーシップの特典は何ですか？",
-        "a": "ZKT Timer Proでは、高度な統計機能、セッション数無制限、手順や統計のPDFエクスポート、すべての手順トレーナーへのアクセス、プレミアムテーマ、優先サポートが利用可能になります。プランに応じた買い切りまたは定期購入でご利用いただけます。"
+        "a": "ZKT Timer Proでは、高度な統計機能、セッション数無制限、手順や統計のPDFエクスポート、プレミアムテーマ、優先サポートが利用可能になります。プランに応じた買い切りまたは定期購入でご利用いただけます。"
       },
       {
         "id": "import",
@@ -4417,7 +4435,7 @@
       {
         "id": "pricing",
         "q": "ZKT Timerの利用に料金はかかりますか？",
-        "a": "タイマー機能、WCAスクランブル、統計、オンライン対戦ルーム、ランキング、手順トレーナーなどの基本機能はすべて無料でお使いいただけます。Proメンバーシップに加入すると、高度な統計機能、セッション数無制限、PDFエクスポート、スマートキューブ用トレーナーモード、プレミアムテーマ、優先サポートが解放されます。広告はありません。"
+        "a": "タイマー機能、WCAスクランブル、統計、オンライン対戦ルーム、ランキング、手順トレーナーなどの基本機能はすべて無料でお使いいただけます。Proメンバーシップに加入すると、高度な統計機能、セッション数無制限、PDFエクスポート、プレミアムテーマ、優先サポートが解放されます。広告はありません。"
       },
       {
         "id": "mobile-apps",
@@ -5014,7 +5032,7 @@
   "pro_page": {
     "hero_title": "プランを選択",
     "intro_title": "Proの機能",
-    "intro_lede": "Proには{{count}}つの機能が含まれます: スマートキューブの分析、スマートキューブでの手順練習、マグネットタイマー、ドロップ停止、競技者フォロー、記録アラート、カスタムテーマ、動画背景。",
+    "intro_lede": "Proには{{count}}つの機能が含まれます: スマートキューブの分析、マグネットタイマー、ドロップ停止、競技者フォロー、記録アラート、カスタムテーマ、動画背景。",
     "basic_included": "Basicの全機能が含まれます",
     "video_play": "再生",
     "video_replay": "もう一度見る",
@@ -5097,10 +5115,6 @@
       "smart_cube_analysis": {
         "title": "スマートキューブ分析",
         "desc": "Cross、F2L、OLL、PLLの各タイム、手数、TPSをソルブごとに個別確認。どのOLLやPLLでタイムロスしているかも一目でわかります。1手ごとのリプレイ再生にも対応。"
-      },
-      "trainer_smart_cube": {
-        "title": "スマートキューブで手順練習",
-        "desc": "スマートキューブをBluetooth接続してキューブを回すだけ。手の正誤を即座に判定し、タイマーも自動で開始・停止します。"
       },
       "trainer_pdf": {
         "title": "手順をPDFでダウンロード",
@@ -5606,7 +5620,7 @@
       "body": "手順セットを選んで、ケースごとに集中練習。トレーナーが各手順のタイムと成功率を記録するため、苦手なケースが一目でわかります。オリジナルの手順セット作成・共有や、PLL判断、クロスの読みの練習も可能です。",
       "fact_1": "PLL、OLL、F2L、COLL、ZBLL、ZBLSなどに対応",
       "fact_2": "2x2、4x4、Pyraminx、Skewb、Square-1用の手順セット",
-      "fact_3": "Proならスマートキューブでの反復練習やPDFシート出力に対応",
+      "fact_3": "スマートキューブでの反復練習に対応。ProならPDFシート出力も",
       "caption": "手順トレーナーのPLLセット画面"
     },
     "together": {
@@ -5746,10 +5760,6 @@
         "title": "統計のカスタマイズ",
         "desc": "統計テーブルにWorst、BPA、WPA、Target列を追加できます。"
       },
-      "trainer_smart_cube": {
-        "title": "スマートキューブで練習",
-        "desc": "手元のキューブで手順を回し、各回転が正しいかを画面でリアルタイム確認できます。"
-      },
       "trainer_pdf": {
         "title": "手順表をPDFで保存",
         "desc": "すべての手順や選んだ手順を、別解付きでPDFとしてダウンロードできます。"
@@ -5800,9 +5810,6 @@
       "stats_blocks": "Worst：セッション内の最も遅い平均",
       "stats_charts": "BPA・WPA・Target：次の試技で狙えるタイムを予測",
       "stats_customize": "統計テーブルにPro専用列を追加",
-      "trainer_ble": "スマートキューブとBluetooth接続",
-      "trainer_feedback": "1手ごとの正確さを画面に表示",
-      "trainer_speed": "タイマーが自動でスタート・ストップ",
       "pdf_professional": "手順表をPDFでダウンロード",
       "pdf_alternatives": "別解の手順も掲載",
       "pdf_stats": "全手順または選択した手順のみ保存可能",
@@ -7102,7 +7109,7 @@
         ],
         "notes": [
           "PLL判断モードには専用の履歴、設定、用語集があり、履歴ページから過去のラウンドと比較できます。",
-          "スマートキューブを使った手順練習や、代替手順を含む手順表のPDFダウンロードにはProが必要です。"
+          "代替手順を含む手順表のPDFダウンロードにはProが必要です。"
         ]
       },
       "smart-cube": {

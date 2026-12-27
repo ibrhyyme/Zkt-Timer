@@ -735,6 +735,8 @@
     "option_white_on_bottom_desc": "Biały na dole, żółty na górze. Tak jak układa większość kostkarzy.",
     "option_show_all_ble_devices": "Pokaż wszystkie urządzenia Bluetooth",
     "option_show_all_ble_devices_desc": "Wyświetlaj też urządzenia Bluetooth o nierozpoznanych nazwach",
+    "option_time_from_case": "Licz czas od pojawienia się przypadku",
+    "option_time_from_case_desc": "Wlicza się też czas rozpoznania przypadku. Gdy wyłączone, czas rusza z twoim pierwszym ruchem.",
     "settings": "Ustawienia",
     "settings_section_practice": "Trening",
     "settings_section_visualization": "Wizualizacja",
@@ -758,6 +760,23 @@
     "show_moves": "Pokaż ruchy",
     "hide_moves": "Ukryj ruchy",
     "ble_make_first_move": "Wykonaj pierwszy ruch",
+    "smart_top": {
+      "u": "Obróć kostkę białym do góry",
+      "d": "Obróć kostkę żółtym do góry",
+      "f": "Obróć kostkę zielonym do góry",
+      "b": "Obróć kostkę niebieskim do góry",
+      "r": "Obróć kostkę czerwonym do góry",
+      "l": "Obróć kostkę pomarańczowym do góry"
+    },
+    "smart_hold": {
+      "text": "Trzymaj {{top}} na górze, {{front}} z przodu",
+      "u": "biały",
+      "d": "żółty",
+      "f": "zielony",
+      "b": "niebieski",
+      "r": "czerwony",
+      "l": "pomarańczowy"
+    },
     "scramble_label": "Scramble",
     "notation_label": "Oryginalna notacja:",
     "export": "Eksportuj algorytmy",
@@ -782,6 +801,7 @@
     "smart_retry": "Powtórz",
     "smart_reset_gyro": "Zresetuj żyroskop",
     "smart_camera_angle": "Kamera",
+    "smart_fix": "Popraw: {{moves}}",
     "landing_subtitle": "Wybierz, co chcesz trenować",
     "landing_efficiency_title": "Cross i XCross",
     "landing_efficiency_desc": "Zaplanuj crossa w pamięci, a potem porównaj z najkrótszym rozwiązaniem.",
@@ -851,8 +871,6 @@
       "standard": "Standardowy",
       "smart": "Smart Cube",
       "smart_short": "Smart",
-      "pro": "Pro",
-      "smart_locked": "Tryb Smart Cube jest dostępny w wersji Pro",
       "switch_to": "Przełącz na {{mode}}",
       "running_locked": "Nie można zmienić trybu podczas działania timera"
     },
@@ -4332,7 +4350,7 @@
     "zkt_competition_detail_title": "Szczegóły zawodów ZKT: Wyniki na żywo | ZKT Timer",
     "zkt_competition_detail_description": "Szczegóły nieoficjalnych zawodów ZKT. Wyniki live, konkurencje, rejestracja, wprowadzanie wyników, transmisja na żywo i rekordy.",
     "pro_title": "ZKT Timer Pro: Członkostwo Premium",
-    "pro_description": "Wybierz ZKT Timer Pro, aby zyskać zaawansowane statystyki, nielimitowane sesje, eksport do PDF, dostęp do wszystkich trenerów algorytmów i funkcje premium.",
+    "pro_description": "Wybierz ZKT Timer Pro, aby zyskać zaawansowane statystyki, nielimitowane sesje, eksport do PDF i funkcje premium.",
     "battle_title": "Tryb pojedynku 1v1 - ZKT Timer",
     "battle_description": "Pojedynek 1v1 ze znajomym na jednym ekranie! Niezależny start, naliczanie kar, historia rund. Mobilny pojedynek w układaniu kostki Rubika.",
     "login_title": "Zaloguj się - ZKT Timer",
@@ -4495,7 +4513,7 @@
       {
         "id": "pro",
         "q": "Co daje członkostwo Pro?",
-        "a": "ZKT Timer Pro odblokowuje zaawansowane statystyki, nielimitowane sesje, eksport algorytmów i statystyk do PDF, dostęp do wszystkich trenerów algorytmów, motywy premium oraz priorytetowe wsparcie. To zakup jednorazowy lub subskrypcja, w zależności od wybranego planu."
+        "a": "ZKT Timer Pro odblokowuje zaawansowane statystyki, nielimitowane sesje, eksport algorytmów i statystyk do PDF, motywy premium oraz priorytetowe wsparcie. To zakup jednorazowy lub subskrypcja, w zależności od wybranego planu."
       },
       {
         "id": "import",
@@ -4525,7 +4543,7 @@
       {
         "id": "pricing",
         "q": "Czy muszę płacić za korzystanie z ZKT Timer?",
-        "a": "Możesz założyć konto i korzystać z podstawowych funkcji bez opłat: z timera, scramble'i WCA, statystyk, pokojów rywalizacji online, rankingów oraz trenera algorytmów. Członkostwo Pro odblokowuje zaawansowane statystyki, nielimitowane sesje, eksport do PDF, tryby trenera dla smart cube, motywy premium i priorytetowe wsparcie. Nie ma żadnych reklam."
+        "a": "Możesz założyć konto i korzystać z podstawowych funkcji bez opłat: z timera, scramble'i WCA, statystyk, pokojów rywalizacji online, rankingów oraz trenera algorytmów. Członkostwo Pro odblokowuje zaawansowane statystyki, nielimitowane sesje, eksport do PDF, motywy premium i priorytetowe wsparcie. Nie ma żadnych reklam."
       },
       {
         "id": "mobile-apps",
@@ -5122,7 +5140,7 @@
   "pro_page": {
     "hero_title": "Wybierz swój plan",
     "intro_title": "Co daje Pro",
-    "intro_lede": "Pro zawiera {{count}} funkcji: analiza na smart cube, trening algorytmów na smart cube, Magnet Timer, zatrzymywanie przez upuszczenie, śledzenie zawodników, powiadomienia o rekordach, własne motywy i wideo w tle.",
+    "intro_lede": "Pro zawiera {{count}} funkcji: analiza na smart cube, Magnet Timer, zatrzymywanie przez upuszczenie, śledzenie zawodników, powiadomienia o rekordach, własne motywy i wideo w tle.",
     "basic_included": "Zawiera wszystko z wersji Basic",
     "video_play": "Odtwórz",
     "video_replay": "Obejrzyj ponownie",
@@ -5205,10 +5223,6 @@
       "smart_cube_analysis": {
         "title": "Analiza smart cube",
         "desc": "Sprawdzaj czasy Crossa, F2L, OLL i PLL, liczbę ruchów oraz TPS każdego ułożenia z osobna. Statystyki pokazują też, które przypadki OLL i PLL spowalniają cię najbardziej. Możesz odtworzyć ułożenie ruch po ruchu."
-      },
-      "trainer_smart_cube": {
-        "title": "Ćwiczenie algorytmów ze smart cube",
-        "desc": "Połącz smart cube przez Bluetooth i wykonuj algorytmy na kostce. Od razu widzisz, czy każdy ruch jest poprawny, a timer sam startuje i się zatrzymuje."
       },
       "trainer_pdf": {
         "title": "Pobieranie algorytmów jako PDF",
@@ -5714,7 +5728,7 @@
       "body": "Wybierz zestaw i trenuj przypadek po przypadku. Trener mierzy czas i skuteczność każdego algorytmu, dzięki czemu od razu widać słabe punkty. Możesz tworzyć i udostępniać własne zestawy, a także trenować rozpoznawanie PLL i planowanie crossa.",
       "fact_1": "PLL, OLL, F2L, COLL, ZBLL, ZBLS i inne",
       "fact_2": "Zestawy dla 2x2, 4x4, Pyraminx, Skewb i Square-1",
-      "fact_3": "Trening ze smart cube i arkusze PDF w wersji Pro",
+      "fact_3": "Trening ze smart cube, a w wersji Pro także arkusze PDF",
       "caption": "Zestaw PLL w trenerze algorytmów"
     },
     "together": {
@@ -5854,10 +5868,6 @@
         "title": "Personalizacja statystyk",
         "desc": "Dodaj kolumny Worst, BPA, WPA i Target do tabeli statystyk."
       },
-      "trainer_smart_cube": {
-        "title": "Trenuj ze swoim smart cube",
-        "desc": "Wykonuj algorytm na kostce i sprawdzaj na ekranie poprawność każdego ruchu."
-      },
       "trainer_pdf": {
         "title": "Pobieraj algorytmy w PDF",
         "desc": "Pobieraj wszystkie algorytmy lub tylko wybrane, wraz z wariantami, w formacie PDF."
@@ -5908,9 +5918,6 @@
       "stats_blocks": "Worst: najwolniejsza średnia w sesji",
       "stats_charts": "BPA, WPA i Target: co może zmienić twoje kolejne ułożenie",
       "stats_customize": "Kolumny Pro w tabeli statystyk",
-      "trainer_ble": "Smart cube łączy się przez Bluetooth",
-      "trainer_feedback": "Dokładność każdego ruchu widoczna na ekranie",
-      "trainer_speed": "Czas startuje i zatrzymuje się automatycznie",
       "pdf_professional": "Arkusze algorytmów do pobrania w PDF",
       "pdf_alternatives": "Dostępne alternatywne algorytmy",
       "pdf_stats": "Pobieraj całość lub tylko wybrane pozycje",
@@ -7219,7 +7226,7 @@
         ],
         "notes": [
           "Tryb rozpoznawania PLL ma własną historię, ustawienia i glosariusz; strona historii pozwala porównywać wcześniejsze rundy.",
-          "Szlifowanie algorytmów ze smart cube oraz pobieranie algorytmów z alternatywami jako PDF wymagają wersji Pro."
+          "Pobieranie algorytmów z alternatywami jako PDF wymaga wersji Pro."
         ]
       },
       "smart-cube": {

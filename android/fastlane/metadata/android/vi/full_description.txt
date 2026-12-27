@@ -4,7 +4,7 @@ Smart cube
 Smart cube của GAN, MoYu, QiYi, Giiker và Particula kết nối qua Bluetooth. Khối xoay 3D trên màn hình theo đúng tay bạn. Thời gian bắt đầu ở bước xoay đầu tiên và dừng khi khối được giải xong. Với Pro, bạn xem được thời gian Cross, F2L, OLL và PLL, số bước xoay và TPS của từng lượt giải, và xem lại từng bước một. Thống kê còn cho thấy những case OLL và PLL nào làm bạn chậm lại.
 
 Luyện công thức
-Hơn 40 bộ, gồm OLL, PLL, F2L, ZBLL, COLL, CMLL và các bộ cho 2x2, 4x4, Pyraminx và Square-1. Mỗi case đều có hình mẫu. Bạn có thể tự tạo bộ riêng và luyện nhận diện PLL. Với Pro, bạn luyện công thức trên smart cube và biết ngay từng bước xoay đúng hay sai, và tải công thức về dưới dạng PDF.
+Hơn 40 bộ, gồm OLL, PLL, F2L, ZBLL, COLL, CMLL và các bộ cho 2x2, 4x4, Pyraminx và Square-1. Mỗi case đều có hình mẫu. Bạn có thể tự tạo bộ riêng và luyện nhận diện PLL. Luyện công thức trên smart cube, bạn biết ngay từng bước xoay đúng hay sai. Với Pro, bạn tải được công thức về dưới dạng PDF.
 
 Online Battle và phòng đấu
 Online Battle ghép bạn với một người đang tìm trận cùng lúc. Cả hai giải cùng một scramble trên smart cube, ai thắng ba vòng trước sẽ thắng trận. Thời gian lấy từ đồng hồ trong chính khối, nên mạng chậm không làm thay đổi kết quả. Hiện tại chỉ có 3x3, với các khối GAN, QiYi và MoYu WeiLong V10 AI.

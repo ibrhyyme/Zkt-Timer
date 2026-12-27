@@ -675,6 +675,8 @@
     "option_white_on_bottom_desc": "흰색 밑면, 노란색 윗면. 대부분의 큐버가 잡는 방식이에요.",
     "option_show_all_ble_devices": "모든 Bluetooth 기기 표시",
     "option_show_all_ble_devices_desc": "이름을 알 수 없는 Bluetooth 기기도 목록에 표시해요",
+    "option_time_from_case": "케이스가 나타나면 시간 측정 시작",
+    "option_time_from_case_desc": "케이스를 알아보는 시간도 포함돼요. 꺼 두면 첫 회전부터 시간을 재요.",
     "settings": "설정",
     "settings_section_practice": "연습",
     "settings_section_visualization": "시각화",
@@ -698,6 +700,23 @@
     "show_moves": "회전 기호 보기",
     "hide_moves": "회전 기호 숨기기",
     "ble_make_first_move": "첫 회전을 시작해보세요",
+    "smart_top": {
+      "u": "흰색 면이 위로 오게 잡으세요",
+      "d": "노란색 면이 위로 오게 잡으세요",
+      "f": "초록색 면이 위로 오게 잡으세요",
+      "b": "파란색 면이 위로 오게 잡으세요",
+      "r": "빨간색 면이 위로 오게 잡으세요",
+      "l": "주황색 면이 위로 오게 잡으세요"
+    },
+    "smart_hold": {
+      "text": "{{top}}이 위, {{front}}이 앞에 오게 잡으세요",
+      "u": "흰색",
+      "d": "노란색",
+      "f": "초록색",
+      "b": "파란색",
+      "r": "빨간색",
+      "l": "주황색"
+    },
     "scramble_label": "스크램블",
     "notation_label": "원래 기호:",
     "export": "공식 내보내기",
@@ -719,6 +738,7 @@
     "smart_retry": "다시 시도",
     "smart_reset_gyro": "자이로 초기화",
     "smart_camera_angle": "시점",
+    "smart_fix": "수정: {{moves}}",
     "landing_subtitle": "연습할 항목을 선택하세요",
     "landing_efficiency_title": "크로스 및 XCross",
     "landing_efficiency_desc": "머릿속으로 크로스를 먼저 계획하고 최적의 해법과 비교해보세요.",
@@ -788,8 +808,6 @@
       "standard": "일반",
       "smart": "스마트 큐브",
       "smart_short": "스마트",
-      "pro": "Pro",
-      "smart_locked": "스마트 큐브 모드는 Pro 전용이에요",
       "switch_to": "{{mode}} 모드로 변경",
       "running_locked": "타이머가 작동 중일 때는 모드를 바꿀 수 없어요"
     },
@@ -4227,7 +4245,7 @@
     "zkt_competition_detail_title": "ZKT 대회 상세 정보 및 실시간 결과 | ZKT Timer",
     "zkt_competition_detail_description": "ZKT 비공식 대회 상세 정보. 실시간 결과, 종목, 참가 신청, 기록지 입력, 라이브 스트림 및 기록 추적을 확인하세요.",
     "pro_title": "ZKT Timer Pro - 프리미엄 멤버십",
-    "pro_description": "ZKT Timer Pro로 업그레이드하고 고급 통계, 무제한 세션, PDF 내보내기, 모든 큐브 공식 트레이너 등 프리미엄 기능을 이용해 보세요.",
+    "pro_description": "ZKT Timer Pro로 업그레이드하고 고급 통계, 무제한 세션, PDF 내보내기 등 프리미엄 기능을 이용해 보세요.",
     "battle_title": "1v1 배틀 모드 - ZKT Timer",
     "battle_description": "한 화면에서 친구와 즐기는 1v1 배틀! 개별 시작, 페널티 기록, 라운드 기록 지원. 모바일 루빅스 큐브 대결.",
     "login_title": "로그인 - ZKT Timer",
@@ -4387,7 +4405,7 @@
       {
         "id": "pro",
         "q": "Pro 회원이 되면 어떤 혜택이 있나요?",
-        "a": "ZKT Timer Pro를 구독하면 상세 통계 분석, 세션 무제한 생성, 공식 및 통계 PDF 내보내기, 모든 공식 트레이너 이용권, 프리미엄 테마, 우선 고객 지원 혜택을 드려요. 플랜에 따라 일회성 구매나 정기 구독으로 이용할 수 있어요."
+        "a": "ZKT Timer Pro를 구독하면 상세 통계 분석, 세션 무제한 생성, 공식 및 통계 PDF 내보내기, 프리미엄 테마, 우선 고객 지원 혜택을 드려요. 플랜에 따라 일회성 구매나 정기 구독으로 이용할 수 있어요."
       },
       {
         "id": "import",
@@ -4417,7 +4435,7 @@
       {
         "id": "pricing",
         "q": "ZKT Timer를 쓰려면 결제해야 하나요?",
-        "a": "가입 후 타이머, WCA 스크램블, 통계, 온라인 배틀룸, 랭킹, 공식 트레이너 등 핵심 기능을 무료로 이용할 수 있어요. Pro 멤버십을 이용하면 상세 통계, 세션 무제한, PDF 내보내기, 스마트 큐브 트레이너 모드, 프리미엄 테마, 우선 지원 혜택이 열려요. 광고는 전혀 없어요."
+        "a": "가입 후 타이머, WCA 스크램블, 통계, 온라인 배틀룸, 랭킹, 공식 트레이너 등 핵심 기능을 무료로 이용할 수 있어요. Pro 멤버십을 이용하면 상세 통계, 세션 무제한, PDF 내보내기, 프리미엄 테마, 우선 지원 혜택이 열려요. 광고는 전혀 없어요."
       },
       {
         "id": "mobile-apps",
@@ -5014,7 +5032,7 @@
   "pro_page": {
     "hero_title": "요금제 선택",
     "intro_title": "Pro 혜택 안내",
-    "intro_lede": "Pro에는 스마트 큐브 분석, 스마트 큐브 공식 연습, 마그넷 타이머, 드롭 투 스톱, 선수 팔로우, 기록 알림, 커스텀 테마, 비디오 배경 등 {{count}}가지 기능이 포함되어 있어요.",
+    "intro_lede": "Pro에는 스마트 큐브 분석, 마그넷 타이머, 드롭 투 스톱, 선수 팔로우, 기록 알림, 커스텀 테마, 비디오 배경 등 {{count}}가지 기능이 포함되어 있어요.",
     "basic_included": "Basic의 모든 기능 포함",
     "video_play": "재생",
     "video_replay": "다시 보기",
@@ -5097,10 +5115,6 @@
       "smart_cube_analysis": {
         "title": "스마트 큐브 분석",
         "desc": "솔빙마다 Cross, F2L, OLL, PLL 단계별 시간과 회전 수, TPS를 따로 볼 수 있어요. 통계에서 어떤 OLL, PLL 상황에서 느려지는지도 알려줘요. 솔빙을 한 수씩 다시 재생해 볼 수도 있어요."
-      },
-      "trainer_smart_cube": {
-        "title": "스마트 큐브로 공식 연습",
-        "desc": "Bluetooth로 스마트 큐브를 연결하고 큐브에서 바로 공식을 돌려보세요. 회전이 맞았는지 즉시 확인되고, 타이머도 알아서 시작하고 멈춰요."
       },
       "trainer_pdf": {
         "title": "공식 PDF 다운로드",
@@ -5606,7 +5620,7 @@
       "body": "세트를 골라 상황별로 연습해 보세요. 트레이너가 각 공식의 소요 시간과 성공률을 기록해 부족한 부분을 한눈에 보여줘요. 나만의 세트를 만들어 공유할 수도 있고 PLL 인지나 Cross 계획 연습도 가능해요.",
       "fact_1": "PLL, OLL, F2L, COLL, ZBLL, ZBLS 등 지원",
       "fact_2": "2x2, 4x4, Pyraminx, Skewb, Square-1 공식 세트 제공",
-      "fact_3": "Pro에서 스마트 큐브 훈련 모드 및 PDF 시트 지원",
+      "fact_3": "스마트 큐브 훈련 모드 지원, Pro에서는 PDF 시트도 제공",
       "caption": "공식 트레이너의 PLL 세트 화면"
     },
     "together": {
@@ -5746,10 +5760,6 @@
         "title": "통계 항목 맞춤 설정",
         "desc": "통계 표에 Worst, BPA, WPA, Target 열을 추가해 보세요."
       },
-      "trainer_smart_cube": {
-        "title": "스마트 큐브 트레이닝",
-        "desc": "큐브로 공식을 직접 돌리며 각 회전이 맞았는지 화면에서 확인해 보세요."
-      },
       "trainer_pdf": {
         "title": "공식 모음집 PDF 다운로드",
         "desc": "전체 공식이나 선택한 공식과 대체 공식을 PDF로 다운로드해 보세요."
@@ -5800,9 +5810,6 @@
       "stats_blocks": "Worst: 세션 내 가장 느린 평균",
       "stats_charts": "BPA, WPA, Target: 다음 솔빙 목표 예측",
       "stats_customize": "통계 표 전용 Pro 컬럼",
-      "trainer_ble": "Bluetooth로 스마트 큐브 연결",
-      "trainer_feedback": "화면에서 회전 정확도 실시간 피드백",
-      "trainer_speed": "타이머 자동 시작 및 정지",
       "pdf_professional": "공식 모음집 PDF 파일 다운로드",
       "pdf_alternatives": "대체 공식 포함",
       "pdf_stats": "전체 또는 선택한 공식만 다운로드",
@@ -7102,7 +7109,7 @@
         ],
         "notes": [
           "PLL 인지 모드는 별도의 기록, 설정, 용어집을 제공해요. 기록 페이지에서 이전 라운드와 비교해 볼 수 있어요.",
-          "스마트 큐브를 이용한 공식 연습과 대체 공식이 포함된 PDF 다운로드는 모두 Pro가 필요해요."
+          "대체 공식이 포함된 PDF 다운로드는 Pro가 필요해요."
         ]
       },
       "smart-cube": {

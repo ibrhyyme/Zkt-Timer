@@ -129,6 +129,12 @@ export default function TrainerSettingsModal({initialOptions, onOptionChange, sm
 
 			{smartMode && (
 				<SettingsSection title={t('trainer.settings_section_smart_cube')}>
+					<SettingToggle
+						label={t('trainer.option_time_from_case')}
+						description={t('trainer.option_time_from_case_desc')}
+						checked={options.timeFromCase}
+						onChange={(v) => set('timeFromCase', v)}
+					/>
 					{wakeLockToggle}
 					<SettingToggle
 						label={t('trainer.option_show_all_ble_devices')}

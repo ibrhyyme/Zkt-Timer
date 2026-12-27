@@ -1,4 +1,4 @@
-import {accountRequiredKey, isPublicTrainerView, studySwitchOutcome, studySwitchPlacement} from '../hub/hub_rules';
+import {accountRequiredKey, isPublicTrainerView, studySwitchPlacement} from '../hub/hub_rules';
 import type {TrainerView} from '../types';
 
 const ALL_VIEWS: TrainerView[] = ['landing', 'modes', 'catalog', 'selection', 'training', 'sets', 'set', 'set-add', 'community'];
@@ -51,27 +51,5 @@ describe('study mode switch placement (2.2)', () => {
 			expect(studySwitchPlacement('landing', mobile)).toBeNull();
 			expect(studySwitchPlacement('modes', mobile)).toBeNull();
 		}
-	});
-});
-
-describe('study mode switch outcome (2.3)', () => {
-	it('switches freely when Smart is allowed', () => {
-		expect(studySwitchOutcome('standard', 'smart', true, false)).toBe('switch');
-		expect(studySwitchOutcome('smart', 'standard', true, false)).toBe('switch');
-	});
-
-	it('opens the Pro screen instead of switching for a Basic user', () => {
-		expect(studySwitchOutcome('standard', 'smart', false, false)).toBe('upsell');
-	});
-
-	it('always lets a user leave Smart, even when it is locked', () => {
-		expect(studySwitchOutcome('smart', 'standard', false, false)).toBe('switch');
-	});
-
-	it('does nothing for the current mode or while the timer runs', () => {
-		expect(studySwitchOutcome('smart', 'smart', true, false)).toBe('noop');
-		expect(studySwitchOutcome('standard', 'standard', false, false)).toBe('noop');
-		expect(studySwitchOutcome('standard', 'smart', true, true)).toBe('noop');
-		expect(studySwitchOutcome('standard', 'smart', false, true)).toBe('noop');
 	});
 });

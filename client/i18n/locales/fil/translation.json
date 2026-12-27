@@ -695,6 +695,8 @@
     "option_white_on_bottom_desc": "Puti sa ilalim, dilaw sa taas. Paano karaniwang hawakan ng karamihan.",
     "option_show_all_ble_devices": "Ipakita Lahat ng Bluetooth Devices",
     "option_show_all_ble_devices_desc": "Ilista rin ang mga Bluetooth device na hindi kilala ang pangalan",
+    "option_time_from_case": "Simulan ang oras paglabas ng case",
+    "option_time_from_case_desc": "Kasama sa bilang ang oras ng pagkilala mo sa case. Kapag naka-off, magsisimula ang oras sa una mong move.",
     "settings": "Settings",
     "settings_section_practice": "Practice",
     "settings_section_visualization": "Visualization",
@@ -718,6 +720,23 @@
     "show_moves": "Ipakita ang moves",
     "hide_moves": "Itago ang moves",
     "ble_make_first_move": "Gawin ang una mong move",
+    "smart_top": {
+      "u": "Ilagay sa itaas ang puti",
+      "d": "Ilagay sa itaas ang dilaw",
+      "f": "Ilagay sa itaas ang berde",
+      "b": "Ilagay sa itaas ang asul",
+      "r": "Ilagay sa itaas ang pula",
+      "l": "Ilagay sa itaas ang kahel"
+    },
+    "smart_hold": {
+      "text": "Ilagay ang {{top}} sa itaas at ang {{front}} sa harap",
+      "u": "puti",
+      "d": "dilaw",
+      "f": "berde",
+      "b": "asul",
+      "r": "pula",
+      "l": "kahel"
+    },
     "scramble_label": "Scramble",
     "notation_label": "Orihinal na notation:",
     "export": "I-export ang algorithms",
@@ -740,6 +759,7 @@
     "smart_retry": "Ulitin",
     "smart_reset_gyro": "I-reset ang Gyro",
     "smart_camera_angle": "Camera",
+    "smart_fix": "Ayusin: {{moves}}",
     "landing_subtitle": "Pumili ng i-pa-practice",
     "landing_efficiency_title": "Cross at XCross",
     "landing_efficiency_desc": "Iplano muna ang cross sa isip, tapos ikumpara sa pinakamaikling solution.",
@@ -809,8 +829,6 @@
       "standard": "Standard",
       "smart": "Smart Cube",
       "smart_short": "Smart",
-      "pro": "Pro",
-      "smart_locked": "Kasama sa Pro ang Smart Cube mode",
       "switch_to": "Lumipat sa {{mode}}",
       "running_locked": "Naka-lock ang mode habang tumatakbo ang timer"
     },
@@ -4262,7 +4280,7 @@
     "zkt_competition_detail_title": "Mga Detalye ng ZKT Competition - Live Results | ZKT Timer",
     "zkt_competition_detail_description": "Mga detalye ng unofficial na ZKT competition. Live results, mga event, rehistrasyon, paglagay ng scorecard, live stream at record tracking.",
     "pro_title": "ZKT Timer Pro - Premium Membership",
-    "pro_description": "Mag-upgrade sa ZKT Timer Pro para sa advanced statistics, walang limitasyong sessions, PDF export, lahat ng algorithm trainer at mga premium feature.",
+    "pro_description": "Mag-upgrade sa ZKT Timer Pro para sa advanced statistics, walang limitasyong sessions, PDF export at mga premium feature.",
     "battle_title": "1v1 Battle Mode - ZKT Timer",
     "battle_description": "1v1 battle kasama ang kaibigan mo sa iisang screen! May sariling start, penalty tracking, at round history. Mobile Rubik's cube duel.",
     "login_title": "Mag-log In - ZKT Timer",
@@ -4423,7 +4441,7 @@
       {
         "id": "pro",
         "q": "Anong kasama sa Pro membership?",
-        "a": "Binubuksan ng ZKT Timer Pro ang advanced statistics, unli sessions, PDF export ng algorithms at stats mo, access sa lahat ng algorithm trainers, premium themes, at priority support. Puwede itong one-time o recurring purchase depende sa plan."
+        "a": "Binubuksan ng ZKT Timer Pro ang advanced statistics, unli sessions, PDF export ng algorithms at stats mo, premium themes, at priority support. Puwede itong one-time o recurring purchase depende sa plan."
       },
       {
         "id": "import",
@@ -4453,7 +4471,7 @@
       {
         "id": "pricing",
         "q": "Kailangan ko bang magbayad para gamitin ang ZKT Timer?",
-        "a": "Puwede kang mag-sign up at gamitin ang core features nang walang bayad: ang timer, WCA scrambles, statistics, online race rooms, leaderboards, at algorithm trainer. Binubuksan naman ng Pro membership ang advanced statistics, unli sessions, PDF export, smart-cube trainer modes, premium themes, at priority support. Walang kahit anong ads."
+        "a": "Puwede kang mag-sign up at gamitin ang core features nang walang bayad: ang timer, WCA scrambles, statistics, online race rooms, leaderboards, at algorithm trainer. Binubuksan naman ng Pro membership ang advanced statistics, unli sessions, PDF export, premium themes, at priority support. Walang kahit anong ads."
       },
       {
         "id": "mobile-apps",
@@ -5050,7 +5068,7 @@
   "pro_page": {
     "hero_title": "Piliin ang iyong plano",
     "intro_title": "Mga kasama sa Pro",
-    "intro_lede": "May {{count}} feature ang Pro: smart cube analysis, algorithm practice sa smart cube, Magnet Timer, Drop to stop, pag-follow sa competitor, mga alert sa record, custom themes, at video backgrounds.",
+    "intro_lede": "May {{count}} feature ang Pro: smart cube analysis, Magnet Timer, Drop to stop, pag-follow sa competitor, mga alert sa record, custom themes, at video backgrounds.",
     "basic_included": "Kasama ang lahat sa Basic",
     "video_play": "I-play",
     "video_replay": "Panoorin ulit",
@@ -5133,10 +5151,6 @@
       "smart_cube_analysis": {
         "title": "Smart cube analysis",
         "desc": "Tingnan ang Cross, F2L, OLL, at PLL times, move count, at TPS sa bawat solve. Makikita rin kung aling OLL at PLL cases ang nagpapabagal sa iyo. Pwede mong i-replay ang solve nang move by move."
-      },
-      "trainer_smart_cube": {
-        "title": "Mag-practice ng algorithms gamit ang smart cube",
-        "desc": "I-connect ang iyong smart cube via Bluetooth at gawin ang algorithm sa cube. Makikita mo agad kung tama ang bawat tira, at kusa ring mag-start at mag-stop ang timer."
       },
       "trainer_pdf": {
         "title": "I-download ang algorithms bilang PDF",
@@ -5642,7 +5656,7 @@
       "body": "Pumili ng set at mag-practice case by case. Tina-track ng trainer ang oras at success rate ng bawat algorithm, kaya madaling makita ang mahihinang cases. Pwede kang gumawa at mag-share ng sariling sets, at mag-ensayo rin ng PLL recognition at cross planning.",
       "fact_1": "PLL, OLL, F2L, COLL, ZBLL, ZBLS, at iba pa",
       "fact_2": "Sets para sa 2x2, 4x4, Pyraminx, Skewb, at Square-1",
-      "fact_3": "Smart cube drilling at PDF sheets gamit ang Pro",
+      "fact_3": "Smart cube drilling, at may PDF sheets kapag naka-Pro",
       "caption": "Ang PLL set sa algorithm trainer"
     },
     "together": {
@@ -5782,10 +5796,6 @@
         "title": "Stats customization",
         "desc": "Idagdag ang Worst, BPA, WPA, at Target columns sa stats table."
       },
-      "trainer_smart_cube": {
-        "title": "Mag-practice gamit ang smart cube",
-        "desc": "Gawin ang algorithm sa cube mo at makikita sa screen kung tama ang bawat move."
-      },
       "trainer_pdf": {
         "title": "I-download ang algorithms bilang PDF",
         "desc": "I-download lahat ng algorithm o ang napili mo lang, kasama ang alternatives, bilang PDF."
@@ -5836,9 +5846,6 @@
       "stats_blocks": "Worst: ang pinakamabagal na average sa session",
       "stats_charts": "BPA, WPA, at Target: ano ang kayang abutin ng susunod mong solve",
       "stats_customize": "Pro columns sa stats table",
-      "trainer_ble": "Kumokonekta ang smart cube via Bluetooth",
-      "trainer_feedback": "Lumalabas sa screen ang accuracy ng bawat move",
-      "trainer_speed": "Kusang magsisimula at hihinto ang oras",
       "pdf_professional": "Nadi-download ang algorithm sheets bilang PDF",
       "pdf_alternatives": "Kasama ang alternatibong algorithms",
       "pdf_stats": "I-download lahat o ang napili mo lang",
@@ -7141,7 +7148,7 @@
         ],
         "notes": [
           "May sariling history, settings, at glossary ang PLL recognition mode; puwede mong ikumpara ang mga naunang round sa history page.",
-          "Kailangan ng Pro para mag-drill ng algorithms gamit ang smart cube at para mag-download ng algorithms pati alternatives bilang PDF."
+          "Kailangan ng Pro para mag-download ng algorithms pati alternatives bilang PDF."
         ]
       },
       "smart-cube": {
