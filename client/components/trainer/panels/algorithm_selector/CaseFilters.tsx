@@ -1,6 +1,6 @@
 /**
  * CaseFilters: what the case table shows. The mark (all, not learned, learning, learned, slow),
- * the groups, the F2L slot, and the colours the cases are drawn in. A phone puts the first in one
+ * the groups, and for one category its F2L slot and the colours the cases are drawn in. A phone puts the first in one
  * row that scrolls sideways and the groups in a menu, so the table starts on the first screen.
  */
 import React from 'react';
@@ -11,7 +11,7 @@ import {CaretDown, Check} from 'phosphor-react';
 import block from '../../../../styles/bem';
 import useExclusiveDropdown from '../../../../util/hooks/useExclusiveDropdown';
 import {getAdjacentFaces, getDefaultFrontFace, isCubeShapePuzzle, isTopFaceOnlyCategory} from '../../../../util/trainer/algorithm_engine';
-import {F2L_SLOTS, STATUS_FILTERS, namedSubsets, statusCounts} from '../../../../util/trainer/case_rows';
+import {F2L_SLOTS, STATUS_FILTERS, namedGroups, statusCounts} from '../../../../util/trainer/case_rows';
 import type {CaseFilter, CaseRow, F2LSlot, StatusFilter} from '../../../../util/trainer/case_rows';
 import {subsetLabel} from '../../../../util/trainer/subset_label';
 import FancyDropdown from '../../../timer/header_control/FancyDropdown';
@@ -40,7 +40,7 @@ interface ChoiceProps {
 	onChange: (value: string) => void;
 }
 
-function Choice({name, value, options, onChange}: ChoiceProps) {
+export function Choice({name, value, options, onChange}: ChoiceProps) {
 	const picked = options.find((option) => option.value === value);
 	return (
 		<FancyDropdown
@@ -62,15 +62,16 @@ function Choice({name, value, options, onChange}: ChoiceProps) {
 }
 
 interface GroupProps {
-	groups: {subset: string; count: number}[];
+	name: string;
+	groups: {group: string; count: number}[];
 	picked: string[];
-	onChange: (subsets: string[]) => void;
+	onChange: (groups: string[]) => void;
 }
 
-const toggled = (picked: string[], subset: string) =>
-	picked.includes(subset) ? picked.filter((other) => other !== subset) : [...picked, subset];
+const toggled = (picked: string[], group: string) =>
+	picked.includes(group) ? picked.filter((other) => other !== group) : [...picked, group];
 
-function GroupMenu({groups, picked, onChange}: GroupProps) {
+function GroupMenu({name, groups, picked, onChange}: GroupProps) {
 	const {t} = useTranslation();
 	const [open, setOpen] = useExclusiveDropdown();
 	const all = t('trainer.f2l_slot_all');
@@ -86,7 +87,7 @@ function GroupMenu({groups, picked, onChange}: GroupProps) {
 		<Popover.Root open={open} onOpenChange={setOpen}>
 			<Popover.Trigger asChild>
 				<button type="button" className={b('field')}>
-					<span className={b('field-name')}>{t('trainer.cases.group')}</span>
+					<span className={b('field-name')}>{name}</span>
 					<span className={b('field-value')}>
 						{picked.length > 1
 							? t('trainer.sets.selected_count', {count: picked.length})
@@ -99,10 +100,10 @@ function GroupMenu({groups, picked, onChange}: GroupProps) {
 			</Popover.Trigger>
 			<Popover.Portal>
 				<Popover.Content className={b('menu')} align="start" sideOffset={4} collisionPadding={12}>
-					<div className={b('menu-list')} role="menu" aria-label={t('trainer.cases.group')}>
+					<div className={b('menu-list')} role="menu" aria-label={name}>
 						{option('', all, !picked.length, null, [])}
-						{groups.map(({subset, count}) =>
-							option(subset, subsetLabel(t, subset), picked.includes(subset), count, toggled(picked, subset))
+						{groups.map(({group, count}) =>
+							option(group, subsetLabel(t, group), picked.includes(group), count, toggled(picked, group))
 						)}
 					</div>
 				</Popover.Content>
@@ -112,23 +113,29 @@ function GroupMenu({groups, picked, onChange}: GroupProps) {
 }
 
 interface Props {
-	/** Every case of the category. */
+	/** Every case of the category or the set. */
 	rows: CaseRow[];
+	/** What a group is: "Subset", or "Category" on a set. */
+	groupName: string;
+	/** With the F2L slot to pick from. */
+	slots?: boolean;
+	/** The category whose colours can be picked. */
+	coloursOf?: string;
 	filter: CaseFilter;
 	onFilter: (change: Partial<CaseFilter>) => void;
 	phone: boolean;
-	/** The PDF button; a phone has it in the header. */
-	pdf: ReactNode;
+	/** The page's buttons; a phone has them in the header. */
+	actions?: ReactNode;
 }
 
-export default function CaseFilters({rows, filter, onFilter, phone, pdf}: Props) {
+export default function CaseFilters({rows, groupName, slots = false, coloursOf, filter, onFilter, phone, actions}: Props) {
 	const {t} = useTranslation();
 	const {state, dispatch} = useTrainerContext();
-	const {selectedCategory, options} = state;
+	const {options} = state;
 	const counts = statusCounts(rows);
-	const groups = namedSubsets(rows);
+	const groups = namedGroups(rows);
 	const groupMenu = phone || groups.length > MAX_GROUP_CHIPS;
-	const cube = isCubeShapePuzzle(selectedCategory);
+	const cube = !!coloursOf && isCubeShapePuzzle(coloursOf);
 	const faceOptions = (faces: CubeFace[]) =>
 		faces.map((face) => {
 			const name = t(`trainer.face_${face.toLowerCase()}`);
@@ -167,12 +174,12 @@ export default function CaseFilters({rows, filter, onFilter, phone, pdf}: Props)
 
 			<div className={b('fields')}>
 				{groups.length && groupMenu ? (
-					<GroupMenu groups={groups} picked={filter.subsets} onChange={(subsets) => onFilter({subsets})} />
+					<GroupMenu name={groupName} groups={groups} picked={filter.groups} onChange={(picked) => onFilter({groups: picked})} />
 				) : null}
 				{cube ? (
 					<Choice name={t('trainer.top_layer')} value={options.topFace} options={faceOptions(FACES)} onChange={pickTop} />
 				) : null}
-				{rows.some((row) => row.slot) ? (
+				{slots && rows.some((row) => row.slot) ? (
 					<Choice
 						name={t('trainer.f2l_slot')}
 						value={filter.slot ?? ''}
@@ -183,7 +190,7 @@ export default function CaseFilters({rows, filter, onFilter, phone, pdf}: Props)
 						onChange={(slot) => onFilter({slot: (slot || null) as F2LSlot | null})}
 					/>
 				) : null}
-				{cube && !isTopFaceOnlyCategory(selectedCategory) ? (
+				{cube && !isTopFaceOnlyCategory(coloursOf) ? (
 					<Choice
 						name={t('trainer.front_layer')}
 						value={options.frontFace}
@@ -191,31 +198,31 @@ export default function CaseFilters({rows, filter, onFilter, phone, pdf}: Props)
 						onChange={(face) => dispatch({type: 'SET_OPTIONS', payload: {frontFace: face as CubeFace}})}
 					/>
 				) : null}
-				{phone ? null : pdf}
+				{phone ? null : actions}
 			</div>
 
 			{groups.length && !groupMenu ? (
-				<div className={b('groups')} role="group" aria-label={t('trainer.cases.group')}>
-					<span className={b('groups-label')}>{t('trainer.cases.group')}</span>
+				<div className={b('groups')} role="group" aria-label={groupName}>
+					<span className={b('groups-label')}>{groupName}</span>
 					<button
 						type="button"
-						aria-pressed={!filter.subsets.length}
-						className={b('chip', {on: !filter.subsets.length})}
-						onClick={() => onFilter({subsets: []})}
+						aria-pressed={!filter.groups.length}
+						className={b('chip', {on: !filter.groups.length})}
+						onClick={() => onFilter({groups: []})}
 					>
 						{t('trainer.f2l_slot_all')}
 					</button>
-					{groups.map(({subset, count}) => {
-						const on = filter.subsets.includes(subset);
+					{groups.map(({group, count}) => {
+						const on = filter.groups.includes(group);
 						return (
 							<button
-								key={subset}
+								key={group}
 								type="button"
 								aria-pressed={on}
 								className={b('chip', {on})}
-								onClick={() => onFilter({subsets: toggled(filter.subsets, subset)})}
+								onClick={() => onFilter({groups: toggled(filter.groups, group)})}
 							>
-								{subsetLabel(t, subset)}
+								{subsetLabel(t, group)}
 								<span className={b('count')}>{count}</span>
 							</button>
 						);

@@ -571,11 +571,10 @@
       "loading_list": "Sets laden",
       "load_error": "Kon niet laden. Controleer je verbinding en probeer opnieuw.",
       "retry": "Opnieuw proberen",
+      "whole_set": "Hele set",
+      "about": "Over deze set",
       "add_algorithms": "Algoritmes toevoegen",
       "study": "Oefenen",
-      "study_selected_one": "Geselecteerde oefenen ({{count}})",
-      "study_selected_other": "Geselecteerde oefenen ({{count}})",
-      "row_details": "Details",
       "save": "Toevoegen aan mijn sets",
       "unsave": "Verwijderen uit mijn sets",
       "share": "Delen",
@@ -585,7 +584,6 @@
       "create": "Maken",
       "save_changes": "Opslaan",
       "more_actions": "Meer acties",
-      "change_algorithm": "Algoritme wijzigen",
       "remove_from_set": "Verwijderen uit set",
       "reorder": "Volgorde wijzigen",
       "reorder_hint": "Wijzig de volgorde met de pijlen of door te slepen.",
@@ -612,7 +610,6 @@
       "sort_popular": "Populair",
       "puzzle_label": "Puzzel",
       "puzzle_all": "Alle puzzels",
-      "variant_title": "Kies algoritme",
       "variant_moves_one": "{{count}} zet",
       "variant_moves_other": "{{count}} zetten",
       "flag_learned": "Geleerd",
@@ -628,9 +625,6 @@
       "limit_items": "Een set kan maximaal 500 algoritmes bevatten.",
       "picker": {
         "search_placeholder": "Zoek cases of groepen",
-        "all_cases": "Alle cases",
-        "select_all": "Alles selecteren",
-        "all_in_set": "Alles in set",
         "case_count_one": "{{count}} case",
         "case_count_other": "{{count}} cases",
         "in_set_count_one": "{{count}} in set",
@@ -638,14 +632,11 @@
         "no_results": "Geen cases gevonden voor deze zoekopdracht.",
         "more_results_one": "Eerste {{count}} resultaat getoond. Verfijn je zoekopdracht voor meer.",
         "more_results_other": "Eerste {{count}} resultaten getoond. Verfijn je zoekopdracht voor meer.",
-        "add": "Toevoegen",
-        "clear": "Selectie wissen",
         "selected_title": "Jouw selectie",
         "remove": "Verwijderen uit selectie",
         "algorithm_chip": "Algoritme",
         "added_one": "{{count}} algoritme toegevoegd",
-        "added_other": "{{count}} algoritmes toegevoegd",
-        "back": "Terug"
+        "added_other": "{{count}} algoritmes toegevoegd"
       },
       "add_to": {
         "button": "Toevoegen aan set",
@@ -4684,7 +4675,9 @@
     "when": "Wanneer moet de video worden gemaakt?",
     "when_asked": "Alleen als ik erom vraag",
     "when_every": "Na elke solve",
-    "make": "Video maken"
+    "make": "Video maken",
+    "as_video": "Delen als video",
+    "no_moves": "De draaiingen van deze solve zijn niet bewaard, dus er kan geen video van worden gemaakt."
   },
   "smart_cube": {
     "puzzle_mismatch": "De verbonden smart cube is een {{cube}} en deze sessie is {{session}}. Wijzig het kubustype of verbind een {{session}} smart cube.",
@@ -5454,8 +5447,8 @@
   "privacy": {
     "title": "Privacybeleid en gegevensbescherming",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Ontwikkelaar: İbrahim Yıldız.",
-    "last_update": "Laatst bijgewerkt: 17 december 2026",
-    "last_update_solve_video": "Laatst bijgewerkt: 21 december 2026",
+    "last_update": "Laatst bijgewerkt: 28 december 2026",
+    "last_update_solve_video": "Laatst bijgewerkt: 28 december 2026",
     "intro_1": "Bij ZKT Timer (\"Platform\", \"wij\") hechten we veel waarde aan de beveiliging en privacy van de persoonsgegevens van onze gebruikers (\"Gebruiker\", \"jij\"). Dit document is opgesteld conform de Turkse Wet bescherming persoonsgegevens nr. 6698 (\"KVKK\") en aanverwante wetgeving om je te informeren over de verwerking, opslag en doorgifte van je persoonsgegevens.",
     "intro_2": "Deze verklaring dient ter informatie. Je persoonsgegevens worden verwerkt op basis van de onderstaande wettelijke gronden; waar je uitdrukkelijke toestemming vereist is, wordt deze afzonderlijk en expliciet gevraagd.",
     "section_1_title": "1. Verwerkingsverantwoordelijke",
@@ -5483,7 +5476,7 @@
     "section_3_item_6": "<strong>Apparaat- en appgegevens:</strong> pushmeldingentoken; crashrapporten die via Google Firebase Crashlytics anoniem worden verzameld (apparaatmodel, besturingssysteem, app-, updatebundel- en WebView-versie; niet gekoppeld aan je account); apparaat, besturingssysteem en app-versie wanneer je een supportverzoek opent; apparaatnaam en Bluetooth-ID van de smart cubes en timers die je koppelt; telefoonmodel, besturingssysteem en sensormetingen tijdens de kalibratie van de magneettimer; en tijdens veldonderzoek technische gegevens zoals telefoonmodel, ruwe magnetometermetingen, kubusmodel en het batterijniveau van de kubus.",
     "section_3_item_7": "<strong>Aankoopgegevens:</strong> status van het Pro-abonnement en transactie-ID's. Je betaalgegevens bereiken ons nooit; betalingen worden verwerkt door de app store waar je de aankoop doet.",
     "section_3_item_8": "<strong>Communicatie en community-content:</strong> berichten, kamerchats, meldingen, supportverzoeken en foto's of video's die je daaraan toevoegt.",
-    "section_3_item_9": "<strong>Apparaatmachtigingen:</strong> Bluetooth (voor het verbinden van smart cubes en timers; op Android 11 en lager vereist Bluetooth-scannen ook locatietoegang, maar je locatie wordt niet verzameld), microfoon (het Stackmat-timersignaal wordt alleen lokaal op je apparaat verwerkt en niet opgenomen; als je een video toevoegt aan een supportverzoek, wordt het geluid meegestuurd), camera (om een foto of video aan een supportverzoek toe te voegen) en agenda (om gekozen wedstrijden aan je agenda toe te voegen; je bestaande afspraken worden niet gelezen) worden gevraagd zodra je de betreffende functie gebruikt. Toestemming voor meldingen wordt na het inloggen gevraagd; je kunt dit weigeren of uitschakelen in de instellingen van je apparaat.",
+    "section_3_item_9": "<strong>Apparaatmachtigingen:</strong> Bluetooth (voor het verbinden van smart cubes en timers; op Android 11 en lager vereist Bluetooth-scannen ook locatietoegang, maar je locatie wordt niet verzameld), microfoon (het Stackmat-timersignaal wordt alleen lokaal op je apparaat verwerkt en niet opgenomen; als je een video toevoegt aan een supportverzoek, wordt het geluid meegestuurd), camera (om een foto of video aan een supportverzoek toe te voegen), fotobibliotheek (alleen op iOS: alleen toevoegen, om een solvevideo in je bibliotheek te bewaren; je bestaande foto's worden niet gelezen) en agenda (om gekozen wedstrijden aan je agenda toe te voegen; je bestaande afspraken worden niet gelezen) worden gevraagd zodra je de betreffende functie gebruikt. Solvevideo's worden op je apparaat gemaakt en niet naar onze servers gestuurd; ze verlaten je apparaat alleen als je ze deelt. Toestemming voor meldingen wordt na het inloggen gevraagd; je kunt dit weigeren of uitschakelen in de instellingen van je apparaat.",
     "section_3_item_9_solve_video": "<strong>Apparaatmachtigingen:</strong> Bluetooth (voor het verbinden van smart cubes en timers; op Android 11 en lager vereist Bluetooth-scannen ook locatietoegang, maar je locatie wordt niet verzameld), microfoon (het Stackmat-timersignaal wordt alleen lokaal op je apparaat verwerkt en niet opgenomen; solvevideo's worden met geluid opgenomen; als je een video toevoegt aan een supportverzoek, wordt het geluid meegestuurd), camera (om solvevideo's op te nemen en om een foto of video aan een supportverzoek toe te voegen), fotobibliotheek (alleen op iOS: alleen toevoegen, om een solvevideo in je bibliotheek te bewaren; je bestaande foto's worden niet gelezen) en agenda (om gekozen wedstrijden aan je agenda toe te voegen; je bestaande afspraken worden niet gelezen) worden gevraagd zodra je de betreffende functie gebruikt. Solvevideo's worden op je apparaat gemaakt en niet naar onze servers gestuurd; ze verlaten je apparaat alleen als je ze deelt. Toestemming voor meldingen wordt na het inloggen gevraagd; je kunt dit weigeren of uitschakelen in de instellingen van je apparaat.",
     "section_3_item_10": "<strong>Foutrapporten:</strong> Wanneer er een fout optreedt op de website of in de app, wordt een technisch rapport (de foutmelding en waar in de code het gebeurde, browser en besturingssysteem, de geopende pagina, de app-versie, de laatste stappen vóór de fout (geopende pagina's, welke knop of link is ingedrukt, mislukte verzoeken en verbroken verbindingen) en, als je bent ingelogd, je account) naar onze eigen server gestuurd. Dit wordt uitsluitend gebruikt om fouten op te sporen en te herstellen en om ze te koppelen aan je supportverzoeken, wordt niet gedeeld met derden en wordt verwijderd zodra de fout 90 dagen niet meer is voorgekomen. De stappen bevatten niet wat je typt en ook niet de inhoud van je berichten.",
     "section_4_title": "4. Methode en rechtsgrond voor gegevensverzameling",
@@ -5830,6 +5823,10 @@
         "title": "Fases in je solvevideo",
         "desc": "Met Pro toont je solvevideo Cross, F2L, OLL en PLL terwijl je oplost, met live TPS. Het laatste beeld voegt een fasebalk, het aantal draaien en de TPS toe."
       },
+      "solve_video": {
+        "title": "Video's van oudere solves",
+        "desc": "De draaiingen van deze solve zijn niet bewaard. Met Basic maak je video's van smart cube-solves die je doet terwijl de app open is. Met Pro worden de draaiingen bij elke solve bewaard en maak je de video wanneer je wilt."
+      },
       "room_climate": {
         "title": "Airco-afstandsbediening in kamers",
         "desc": "Win de ronde en de afstandsbediening is voor jou. Jij bepaalt het weer in de kamer."
@@ -5873,6 +5870,7 @@
       "reel_phases": "De huidige fase licht op tijdens het oplossen",
       "reel_tps": "Live TPS, aantal draaien in het laatste beeld",
       "reel_signature": "De video is ondertekend met ZKT TIMER PRO",
+      "video_any_solve": "Een video van elke bewaarde smart cube-solve",
       "climate_remote": "De Pro die de ronde wint, krijgt de afstandsbediening",
       "climate_effects": "Sneeuw, ijs, hitteflikkering en vlammen",
       "climate_readable": "Tijden en scrambles blijven altijd goed leesbaar"

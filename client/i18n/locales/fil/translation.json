@@ -571,11 +571,10 @@
       "loading_list": "Nilo-load ang mga set",
       "load_error": "Hindi ma-load. Suriin ang koneksyon at subukan muli.",
       "retry": "Subukan muli",
+      "whole_set": "Buong set",
+      "about": "Tungkol sa set na ito",
       "add_algorithms": "Magdagdag ng algorithms",
       "study": "Mag-practice",
-      "study_selected_one": "Sanayin ang napili ({{count}})",
-      "study_selected_other": "Sanayin ang mga napili ({{count}})",
-      "row_details": "Mga Detalye",
       "save": "Idagdag sa aking mga set",
       "unsave": "Alisin sa aking mga set",
       "share": "I-share",
@@ -585,7 +584,6 @@
       "create": "Gumawa",
       "save_changes": "I-save",
       "more_actions": "Iba pang aksyon",
-      "change_algorithm": "Palitan ang algorithm",
       "remove_from_set": "Alisin sa set",
       "reorder": "Ayusin muli",
       "reorder_hint": "Baguhin ang ayos gamit ang mga arrow o sa pag-drag.",
@@ -612,7 +610,6 @@
       "sort_popular": "Sikat",
       "puzzle_label": "Puzzle",
       "puzzle_all": "Lahat ng puzzle",
-      "variant_title": "Pumili ng algorithm",
       "variant_moves_one": "{{count}} move",
       "variant_moves_other": "{{count}} moves",
       "flag_learned": "Natutunan",
@@ -628,9 +625,6 @@
       "limit_items": "Maaaring maglaman ang isang set ng hanggang 500 algorithm.",
       "picker": {
         "search_placeholder": "Maghanap ng cases o groups",
-        "all_cases": "Lahat ng cases",
-        "select_all": "Piliin lahat",
-        "all_in_set": "Lahat sa set",
         "case_count_one": "{{count}} case",
         "case_count_other": "{{count}} na cases",
         "in_set_count_one": "{{count}} sa set",
@@ -638,14 +632,11 @@
         "no_results": "Walang cases na tumugma sa search.",
         "more_results_one": "Pinapakita ang unang {{count}} result. Liitan ang search para makakita pa.",
         "more_results_other": "Pinapakita ang unang {{count}} na results. Liitan ang search para makakita pa.",
-        "add": "Idagdag",
-        "clear": "I-clear ang napili",
         "selected_title": "Mga napili mo",
         "remove": "Alisin sa napili",
         "algorithm_chip": "Algorithm",
         "added_one": "{{count}} algorithm ang naidagdag",
-        "added_other": "{{count}} na algorithms ang naidagdag",
-        "back": "Bumalik"
+        "added_other": "{{count}} na algorithms ang naidagdag"
       },
       "add_to": {
         "button": "Idagdag sa set",
@@ -4684,7 +4675,9 @@
     "when": "Kailan gagawin ang video?",
     "when_asked": "Kapag gusto ko lang",
     "when_every": "Pagkatapos ng bawat solve",
-    "make": "Gumawa ng video"
+    "make": "Gumawa ng video",
+    "as_video": "I-share bilang video",
+    "no_moves": "Hindi na-save ang moves ng solve na ito, kaya hindi magagawan ng video."
   },
   "smart_cube": {
     "puzzle_mismatch": "Ang nakakonektang smart cube ay {{cube}} at ang session na ito ay {{session}}. Palitan ang cube type o magkonekta ng {{session}} smart cube.",
@@ -5454,8 +5447,8 @@
   "privacy": {
     "title": "Patakaran sa Privacy at Paunawa sa Proteksyon ng Data",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Developer: İbrahim Yıldız.",
-    "last_update": "Huling na-update: Disyembre 17, 2026",
-    "last_update_solve_video": "Huling na-update: Disyembre 21, 2026",
+    "last_update": "Huling na-update: Disyembre 28, 2026",
+    "last_update_solve_video": "Huling na-update: Disyembre 28, 2026",
     "intro_1": "Sa ZKT Timer (\"Platform\", \"Kami\"), pinapahalagahan namin ang seguridad at privacy ng personal na data ng aming mga user (\"User\", \"Ikaw\"). Inihanda ang paunawang ito alinsunod sa Turkish Personal Data Protection Law No. 6698 (\"KVKK\") at mga kaugnay na batas upang ipaalam sa iyo ang tungkol sa pagproseso, pag-imbak, at paglipat ng iyong personal na data.",
     "intro_2": "Ang paunawang ito ay para sa impormasyon lamang. Pinoproseso ang iyong personal na data batay sa mga legal na batayang nakasaad sa ibaba; kung kinakailangan ang iyong tahasang pahintulot, hiwalay at tahasan itong hihingin.",
     "section_1_title": "1. Data Controller",
@@ -5483,7 +5476,7 @@
     "section_3_item_6": "<strong>Device at App Data:</strong> Push notification token; mga crash report mula sa Google Firebase Crashlytics na hindi nakatali sa isang tao (modelo ng device, operating system, bersyon ng app, update bundle, at WebView; hindi naka-link sa account mo); device, operating system, at bersyon ng app kapag nagbukas ka ng support request; device name at Bluetooth identifier ng mga nakakonektang smart cube at timer; modelo ng phone, operating system, at sensor measurements habang nagka-calibrate ng Magnet Timer; at habang may field study, mga teknikal na record tulad ng modelo ng phone, raw magnetometer measurements, modelo ng cube, at battery level ng cube.",
     "section_3_item_7": "<strong>Purchase Data:</strong> Pro subscription status at mga transaction ID. Hindi kailanman nakakarating sa amin ang card details mo; pinoproseso ang mga bayad ng app store kung saan ka bumili.",
     "section_3_item_8": "<strong>Communication at Community Content:</strong> Mga mensahe, room chat, report, support request, at mga naka-attach na litrato at video.",
-    "section_3_item_9": "<strong>Mga Device Permission:</strong> Bluetooth (koneksyon sa smart cube at timer; sa Android 11 pababa, kailangan din ng Bluetooth scanning ang location permission, pero hindi kinokolekta ang lokasyon mo), mikropono (dine-decode lang ang StackMat timer signal sa device mo at hindi ito nire-record; kung mag-attach ka ng video sa support request, kasama ring ipapadala ang tunog nito), camera (para mag-attach ng litrato o video sa support request), at kalendaryo (para magdagdag ng mga napiling competition sa kalendaryo mo; hindi binabasa ang mga dati mong event) kapag ginamit ang kaukulang feature. Hihingin ang notification permission pagkatapos mong mag-sign in; puwede mo itong tanggihan o i-off sa settings ng iyong device.",
+    "section_3_item_9": "<strong>Mga Device Permission:</strong> Bluetooth (koneksyon sa smart cube at timer; sa Android 11 pababa, kailangan din ng Bluetooth scanning ang location permission, pero hindi kinokolekta ang lokasyon mo), mikropono (dine-decode lang ang StackMat timer signal sa device mo at hindi ito nire-record; kung mag-attach ka ng video sa support request, kasama ring ipapadala ang tunog nito), camera (para mag-attach ng litrato o video sa support request), photo library (sa iOS lang: pahintulot na magdagdag lang, para ma-save ang solve video sa gallery mo; hindi binabasa ang mga dati mong litrato), at kalendaryo (para magdagdag ng mga napiling competition sa kalendaryo mo; hindi binabasa ang mga dati mong event) kapag ginamit ang kaukulang feature. Ginagawa ang solve video sa device mo at hindi ito ipinapadala sa mga server namin; lalabas lang ito sa device mo kung ibabahagi mo. Hihingin ang notification permission pagkatapos mong mag-sign in; puwede mo itong tanggihan o i-off sa settings ng iyong device.",
     "section_3_item_9_solve_video": "<strong>Mga Device Permission:</strong> Bluetooth (koneksyon sa smart cube at timer; sa Android 11 pababa, kailangan din ng Bluetooth scanning ang location permission, pero hindi kinokolekta ang lokasyon mo), mikropono (dine-decode lang ang StackMat timer signal sa device mo at hindi ito nire-record; may tunog ang pag-record ng solve video; kung mag-attach ka ng video sa support request, kasama ring ipapadala ang tunog nito), camera (para mag-record ng solve video at mag-attach ng litrato o video sa support request), photo library (sa iOS lang: pahintulot na magdagdag lang, para ma-save ang solve video sa gallery mo; hindi binabasa ang mga dati mong litrato), at kalendaryo (para magdagdag ng mga napiling competition sa kalendaryo mo; hindi binabasa ang mga dati mong event) kapag ginamit ang kaukulang feature. Ginagawa ang solve video sa device mo at hindi ito ipinapadala sa mga server namin; lalabas lang ito sa device mo kung ibabahagi mo. Hihingin ang notification permission pagkatapos mong mag-sign in; puwede mo itong tanggihan o i-off sa settings ng iyong device.",
     "section_3_item_10": "<strong>Mga Error Report:</strong> Kapag may error sa website o sa app, ipinapadala sa sarili naming server ang isang technical report (ang error message at kung saan sa code ito nangyari, browser at operating system, ang bukas na page, app version, mga huling hakbang bago ang error (mga binuksang page, kung aling button o link ang pinindot, mga request na nag-fail at pagkawala ng connection) at, kung naka-sign in ka, ang iyong account). Ginagamit lang ito para maghanap at mag-ayos ng mga error at para itugma ang mga ito sa support requests mo, hindi ibinabahagi sa third parties, at binubura kapag hindi na nakita ang error sa loob ng 90 araw. Wala sa mga hakbang ang tina-type mo o ang laman ng mga message mo.",
     "section_4_title": "4. Paraan at Legal na Batayan ng Pagkolekta ng Personal Data",
@@ -5830,6 +5823,10 @@
         "title": "Mga phase sa solve video mo",
         "desc": "Sa Pro, ipinapakita ng solve video mo ang Cross, F2L, OLL at PLL habang nagso-solve ka, kasama ang live TPS. Sa huling frame may phase bar, bilang ng turns at TPS."
       },
+      "solve_video": {
+        "title": "Mga video ng mga lumang solve",
+        "desc": "Hindi na-save ang moves ng solve na ito. Sa Basic, magagawan mo ng video ang mga smart cube solve na ginawa mo habang bukas ang app. Sa Pro, nase-save ang moves sa bawat solve, kaya magagawan mo ito ng video kahit kailan."
+      },
       "room_climate": {
         "title": "AC remote sa rooms",
         "desc": "Manalo sa round at mapupunta sa 'yo ang remote. Ikaw ang masusunod sa panahon ng room."
@@ -5873,6 +5870,7 @@
       "reel_phases": "Umiilaw ang kasalukuyang phase habang nagso-solve ka",
       "reel_tps": "Live TPS, bilang ng turns sa huling frame",
       "reel_signature": "May pirma ang video na ZKT TIMER PRO",
+      "video_any_solve": "Video ng kahit anong naka-save na smart cube solve",
       "climate_remote": "Hawak ng Pro na nanalo sa round ang remote",
       "climate_effects": "Snow, ice, heat haze, at flames",
       "climate_readable": "Laging malinaw basahin ang mga oras at scramble"

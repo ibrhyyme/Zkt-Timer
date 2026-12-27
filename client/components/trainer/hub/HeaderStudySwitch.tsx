@@ -1,8 +1,6 @@
 /**
  * HeaderStudySwitch: the study mode switch as the Algorithm Trainer header draws it
- * (trainer-sets 2.2). Desktop: the full switch on the tabs and in training. Mobile: only a small
- * chip in training; on the Algorithms tab the full switch sits under the tabs instead (Trainer.tsx),
- * and the set page draws its own next to "Study".
+ * (trainer-sets 2.2). Elsewhere it sits on a row of its own (studySwitchPlacement).
  */
 import React from 'react';
 import {useTrainerContext} from '../TrainerContext';

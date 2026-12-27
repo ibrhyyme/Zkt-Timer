@@ -1,10 +1,9 @@
 /**
- * Pure model of the set picker (trainer-sets 5): the library as puzzle → category → subset →
- * case, the step address, the default variant of a case, the selection limit and the fallback
- * when the server refuses a variant. React free so it is testable in node.
+ * Pure model of the set picker (trainer-sets 5): the library as puzzle → category → case, the
+ * category's address, the default variant of a case, the selection limit and the fallback when the
+ * server refuses a variant. React free so it is testable in node.
  */
 import {algSetCaseKey, ALG_SET_LIMITS, CUBE_TYPE_ORDER, cubeTypeOfCategory, type TrainerCubeType} from '../../../../../shared/trainer/alg_sets';
-import {isHiddenSubset} from '../../../../util/trainer/subset_label';
 import type {AlgorithmSubset} from '../../types';
 
 // ── Library tree ────────────────────────────────────────────────────────
@@ -19,20 +18,9 @@ export interface PickerCase {
 	libraryAlg: string;
 }
 
-export interface PickerSubset {
-	subset: string;
-	cases: PickerCase[];
-}
-
 export interface PickerCategory {
 	category: string;
-	/** Name under its puzzle heading ("CLL" under 2x2). */
-	shortName: string;
-	cubeType: TrainerCubeType;
-	subsets: PickerSubset[];
 	cases: PickerCase[];
-	/** One group only ("Default", "EO Algs"): step 2 is skipped, the cases open directly. */
-	singleSubset: boolean;
 }
 
 export interface PickerPuzzle {
@@ -40,49 +28,23 @@ export interface PickerPuzzle {
 	categories: PickerCategory[];
 }
 
-const CATEGORY_PREFIXES = ['2x2 ', '4x4 ', '5x5 ', 'Megaminx ', 'Pyraminx ', 'SQ1 ', 'FTO '];
-
-/** Category name under its puzzle heading. Same rule as the Algorithms tab's category tabs. */
-export function categoryShortName(category: string): string {
-	for (const prefix of CATEGORY_PREFIXES) {
-		if (category.startsWith(prefix)) return category.slice(prefix.length);
-	}
-	return category;
-}
-
 /** Library grouped by puzzle in CUBE_TYPE_ORDER; categories and cases keep the library order. */
 export function buildPickerTree(library: Record<string, AlgorithmSubset[]> | null | undefined): PickerPuzzle[] {
 	if (!library) return [];
 	const byType = new Map<TrainerCubeType, PickerCategory[]>();
 	for (const category of Object.keys(library)) {
-		const raw = library[category];
-		if (!Array.isArray(raw)) continue;
-		const subsets: PickerSubset[] = [];
-		for (const sub of raw) {
-			const cases = (sub?.algorithms || [])
-				.filter((a) => a && a.name && a.algorithm)
-				.map((a) => ({
-					key: algSetCaseKey(category, a.name),
-					category,
-					subset: sub.subset,
-					name: a.name,
-					libraryAlg: a.algorithm,
-				}));
-			if (cases.length) subsets.push({subset: sub.subset, cases});
-		}
-		if (!subsets.length) continue;
+		const cases = library[category].flatMap(({subset, algorithms}) =>
+			algorithms.map(({name, algorithm}) => ({
+				key: algSetCaseKey(category, name),
+				category,
+				subset,
+				name,
+				libraryAlg: algorithm,
+			}))
+		);
+		if (!cases.length) continue;
 		const cubeType = cubeTypeOfCategory(category);
-		const entry: PickerCategory = {
-			category,
-			shortName: categoryShortName(category),
-			cubeType,
-			subsets,
-			cases: subsets.flatMap((s) => s.cases),
-			singleSubset: subsets.length === 1 || subsets.every((s) => isHiddenSubset(s.subset)),
-		};
-		const list = byType.get(cubeType) || [];
-		list.push(entry);
-		byType.set(cubeType, list);
+		byType.set(cubeType, [...(byType.get(cubeType) || []), {category, cases}]);
 	}
 	return CUBE_TYPE_ORDER.filter((ct) => byType.has(ct)).map((ct) => ({cubeType: ct, categories: byType.get(ct)!}));
 }
@@ -96,54 +58,15 @@ export function findPickerCategory(tree: PickerPuzzle[], category: string | null
 	return null;
 }
 
-// ── Step address (?group=<category>&sub=<subset>) ───────────────────────
+// ── Address (?group=<category>) ─────────────────────────────────────────
 
-/** `sub` value of the "All cases" box (a subset name never is this). */
-export const ALL_SUBSETS = '*';
-
-export interface PickerStep {
-	/** Category of step 2 / 3, null on step 1. */
-	group: string | null;
-	/** Subset of step 3, ALL_SUBSETS for "All cases", null on step 2. */
-	sub: string | null;
+/** The category the picker shows, null on its first step. */
+export function parsePickerGroup(search: string | null | undefined): string | null {
+	return new URLSearchParams(search || '').get('group');
 }
 
-export function parsePickerStep(search: string | null | undefined): PickerStep {
-	const params = new URLSearchParams(search || '');
-	const group = params.get('group') || null;
-	const sub = group ? params.get('sub') || null : null;
-	return {group, sub};
-}
-
-export function buildPickerSearch(step: PickerStep): string {
-	const params = new URLSearchParams();
-	if (step.group) {
-		params.set('group', step.group);
-		if (step.sub) params.set('sub', step.sub);
-	}
-	const qs = params.toString();
-	return qs ? `?${qs}` : '';
-}
-
-/**
- * The step a valid address shows: an unknown category falls back to step 1, an unknown subset to
- * step 2, and a one-group category goes straight to its cases.
- */
-export function resolvePickerStep(tree: PickerPuzzle[], step: PickerStep): {category: PickerCategory | null; sub: string | null} {
-	const category = findPickerCategory(tree, step.group);
-	if (!category) return {category: null, sub: null};
-	if (category.singleSubset) return {category, sub: ALL_SUBSETS};
-	if (!step.sub) return {category, sub: null};
-	if (step.sub === ALL_SUBSETS || category.subsets.some((s) => s.subset === step.sub)) return {category, sub: step.sub};
-	return {category, sub: null};
-}
-
-/** One step up: cases → subsets (or step 1 for a one-group category) → step 1. */
-export function parentPickerStep(tree: PickerPuzzle[], step: PickerStep): PickerStep {
-	const {category, sub} = resolvePickerStep(tree, step);
-	if (!category) return {group: null, sub: null};
-	if (sub && !category.singleSubset) return {group: category.category, sub: null};
-	return {group: null, sub: null};
+export function buildPickerSearch(category: string | null): string {
+	return category ? `?${new URLSearchParams({group: category})}` : '';
 }
 
 // ── Selection ───────────────────────────────────────────────────────────
@@ -155,8 +78,6 @@ export interface PickerSelectionItem {
 	subset: string;
 	/** The variant this set gets for the case, as written. */
 	algorithm: string;
-	/** Picked in the variant window (library or pool text) rather than the default. */
-	explicit: boolean;
 }
 
 /**
@@ -193,24 +114,6 @@ export function groupSelection(items: PickerSelectionItem[]): {category: string;
 		group.items.push(item);
 	}
 	return groups;
-}
-
-/** Cases of a list that can still be picked (not in the set yet). */
-export function pickableCases(cases: PickerCase[], inSet: ReadonlySet<string>): PickerCase[] {
-	return cases.filter((c) => !inSet.has(c.key));
-}
-
-/** "Select all" state of a group: every pickable case selected, some, or none. */
-export function groupSelectState(
-	cases: PickerCase[],
-	inSet: ReadonlySet<string>,
-	selected: ReadonlyMap<string, unknown>
-): 'all' | 'some' | 'none' | 'done' {
-	const pickable = pickableCases(cases, inSet);
-	if (pickable.length === 0) return 'done';
-	const count = pickable.filter((c) => selected.has(c.key)).length;
-	if (count === 0) return 'none';
-	return count === pickable.length ? 'all' : 'some';
 }
 
 // ── Server refusal fallback (5.5) ───────────────────────────────────────

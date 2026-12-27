@@ -157,9 +157,14 @@ export function errorI18nKey(err: any): string | null {
 export async function fetchMyAlgSets(): Promise<MyAlgSetsData> {
 	const res = await gqlQueryTyped(MyAlgSetsDocument, {}, {fetchPolicy: 'no-cache'});
 	const data = res?.data?.myAlgSets;
+	const algorithms = new Map((data?.algorithms || []).filter(Boolean).map((row) => [str(row?.set_id), strList(row?.algorithms)]));
+	const withAlgorithms = (set: AlgSetSummaryData): AlgSetSummaryData => ({...set, algorithms: algorithms.get(set.id) || []});
 	return {
-		own: (data?.own || []).filter(Boolean).map(toSummary),
-		saved: (data?.saved || []).filter(Boolean).map(toSaved),
+		own: (data?.own || []).filter(Boolean).map((raw) => withAlgorithms(toSummary(raw))),
+		saved: (data?.saved || [])
+			.filter(Boolean)
+			.map(toSaved)
+			.map((saved) => (saved.set ? {...saved, set: withAlgorithms(saved.set)} : saved)),
 	};
 }
 

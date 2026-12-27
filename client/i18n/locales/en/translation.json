@@ -571,11 +571,10 @@
       "loading_list": "Loading sets",
       "load_error": "Couldn't load. Check your connection and try again.",
       "retry": "Try again",
+      "whole_set": "Whole set",
+      "about": "About this set",
       "add_algorithms": "Add algorithms",
       "study": "Practice",
-      "study_selected_one": "Practice selected ({{count}})",
-      "study_selected_other": "Practice selected ({{count}})",
-      "row_details": "Details",
       "save": "Add to my sets",
       "unsave": "Remove from my sets",
       "share": "Share",
@@ -585,7 +584,6 @@
       "create": "Create",
       "save_changes": "Save",
       "more_actions": "More actions",
-      "change_algorithm": "Change algorithm",
       "remove_from_set": "Remove from set",
       "reorder": "Reorder",
       "reorder_hint": "Change the order with the arrows or by dragging.",
@@ -612,7 +610,6 @@
       "sort_popular": "Popular",
       "puzzle_label": "Puzzle",
       "puzzle_all": "All puzzles",
-      "variant_title": "Choose algorithm",
       "variant_moves_one": "{{count}} move",
       "variant_moves_other": "{{count}} moves",
       "flag_learned": "Learned",
@@ -628,9 +625,6 @@
       "limit_items": "A set can hold up to 500 algorithms.",
       "picker": {
         "search_placeholder": "Search cases or groups",
-        "all_cases": "All cases",
-        "select_all": "Select all",
-        "all_in_set": "All in set",
         "case_count_one": "{{count}} case",
         "case_count_other": "{{count}} cases",
         "in_set_count_one": "{{count}} in set",
@@ -638,14 +632,11 @@
         "no_results": "No cases match this search.",
         "more_results_one": "Showing the first {{count}} results. Narrow the search to see more.",
         "more_results_other": "Showing the first {{count}} results. Narrow the search to see more.",
-        "add": "Add",
-        "clear": "Clear selection",
         "selected_title": "Your picks",
         "remove": "Remove from picks",
         "algorithm_chip": "Algorithm",
         "added_one": "{{count}} algorithm added",
-        "added_other": "{{count}} algorithms added",
-        "back": "Back"
+        "added_other": "{{count}} algorithms added"
       },
       "add_to": {
         "button": "Add to set",
@@ -4684,7 +4675,9 @@
     "when": "When should the video be made?",
     "when_asked": "Only when I ask",
     "when_every": "After every solve",
-    "make": "Make video"
+    "make": "Make video",
+    "as_video": "Share as video",
+    "no_moves": "This solve's moves weren't saved, so its video can't be made."
   },
   "smart_cube": {
     "puzzle_mismatch": "The connected smart cube is a {{cube}} and this session is {{session}}. Change the cube type or connect a {{session}} smart cube.",
@@ -5454,8 +5447,8 @@
   "privacy": {
     "title": "Privacy Policy and Data Protection Notice",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Developer: İbrahim Yıldız.",
-    "last_update": "Last updated: December 17, 2026",
-    "last_update_solve_video": "Last updated: December 21, 2026",
+    "last_update": "Last updated: December 28, 2026",
+    "last_update_solve_video": "Last updated: December 28, 2026",
     "intro_1": "At ZKT Timer (\"Platform\", \"We\"), we place great importance on the security and privacy of our users' (\"User\", \"You\") personal data. This notice has been prepared in accordance with the Turkish Personal Data Protection Law No. 6698 (\"KVKK\") and related legislation to inform you about the processing, storage, and transfer of your personal data.",
     "intro_2": "This notice is for information. Your personal data is processed on the legal grounds set out below; where your explicit consent is required, it is asked for separately and explicitly.",
     "section_1_title": "1. Data Controller",
@@ -5483,7 +5476,7 @@
     "section_3_item_6": "<strong>Device and App Data:</strong> Push notification token; crash reports collected through Google Firebase Crashlytics without being tied to a person (device model, operating system, and app, update bundle and WebView versions; not linked to your account); device, operating system and app version when you open a support request; the device name and Bluetooth identifier of the smart cubes and timers you connect; phone model, operating system and sensor measurements during Magnet Timer calibration; and, while a field study is running, technical records such as phone model, raw magnetometer measurements, cube model and cube battery level.",
     "section_3_item_7": "<strong>Purchase Data:</strong> Pro subscription status and transaction IDs. Your card details never reach us; payments are processed by the app store you purchase through.",
     "section_3_item_8": "<strong>Communication and Community Content:</strong> Messages, room chats, reports, support requests and the photos and videos you attach to them.",
-    "section_3_item_9": "<strong>Device Permissions:</strong> Bluetooth (smart cube and timer connection; on Android 11 and below, Bluetooth scanning also requires the location permission, but your location is not collected), microphone (the StackMat timer signal is decoded on your device only and is not recorded; if you attach a video to a support request, its sound is sent too), camera (to attach a photo or video to a support request) and calendar (to add competitions you choose to your calendar; your existing events are not read) are requested when you use the feature concerned. The notification permission is requested after you sign in; you can decline it or turn it off in your device settings.",
+    "section_3_item_9": "<strong>Device Permissions:</strong> Bluetooth (smart cube and timer connection; on Android 11 and below, Bluetooth scanning also requires the location permission, but your location is not collected), microphone (the StackMat timer signal is decoded on your device only and is not recorded; if you attach a video to a support request, its sound is sent too), camera (to attach a photo or video to a support request), photo library (iOS only: add-only access to save a solve video to your library; your existing photos are not read) and calendar (to add competitions you choose to your calendar; your existing events are not read) are requested when you use the feature concerned. Solve videos are made on your device and are not sent to our servers; they leave your device only if you share them. The notification permission is requested after you sign in; you can decline it or turn it off in your device settings.",
     "section_3_item_9_solve_video": "<strong>Device Permissions:</strong> Bluetooth (smart cube and timer connection; on Android 11 and below, Bluetooth scanning also requires the location permission, but your location is not collected), microphone (the StackMat timer signal is decoded on your device only and is not recorded; solve videos are recorded with sound; if you attach a video to a support request, its sound is sent too), camera (to record solve videos and to attach a photo or video to a support request), photo library (iOS only: add-only access to save a solve video to your library; your existing photos are not read) and calendar (to add competitions you choose to your calendar; your existing events are not read) are requested when you use the feature concerned. Solve videos are made on your device and are not sent to our servers; they leave your device only if you share them. The notification permission is requested after you sign in; you can decline it or turn it off in your device settings.",
     "section_3_item_10": "<strong>Error Reports:</strong> When an error occurs on the website or in the app, a technical report (the error message and where in the code it happened, browser and operating system, the open page, the app version, the last steps before the error (pages opened, which button or link was pressed, requests that failed and lost connections) and, if you are signed in, your account) is sent to our own server. It is used only to find and fix errors and to match them with your support requests, is not shared with third parties, and is deleted once the error has not been seen for 90 days. The steps do not contain anything you type or the content of your messages.",
     "section_4_title": "4. Method and Legal Basis for Collecting Personal Data",
@@ -5830,6 +5823,10 @@
         "title": "Phases in your solve video",
         "desc": "With Pro, your solve video shows Cross, F2L, OLL and PLL as you go, with live TPS. The last frame adds a phase bar, the move count and TPS."
       },
+      "solve_video": {
+        "title": "Videos of past solves",
+        "desc": "This solve's moves weren't saved. On Basic you can make videos of the smart cube solves you do while the app is open. With Pro, moves are saved with every solve, so you can make its video any time."
+      },
       "room_climate": {
         "title": "AC remote in rooms",
         "desc": "Win the round and the remote is yours. You decide the room's weather."
@@ -5873,6 +5870,7 @@
       "reel_phases": "The current phase lights up as you solve",
       "reel_tps": "Live TPS, move count on the last frame",
       "reel_signature": "The video is signed ZKT TIMER PRO",
+      "video_any_solve": "A video of any saved smart cube solve",
       "climate_remote": "The Pro who wins the round takes the remote",
       "climate_effects": "Snow, ice, heat haze and flames",
       "climate_readable": "Times and scrambles always stay readable"

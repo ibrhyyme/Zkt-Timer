@@ -88,7 +88,6 @@
 		white-space: nowrap;
 
 		&--link {
-			flex-shrink: 1000; // these give way before the current page does
 			padding: 0.3rem 0.45rem;
 			border: none;
 			border-radius: $zt-radius-md;
@@ -105,9 +104,21 @@
 				outline: 2px solid rgb(var(--primary-color));
 				outline-offset: 1px;
 			}
+
+			// Below the menu and its section: a set's name, which can be long. It gives way first.
+			&:nth-of-type(n + 3) {
+				flex-shrink: 100000000;
+
+				@include bp-between($bp-sm, $bp-lg) {
+					min-width: 3.9rem;
+				}
+			}
 		}
 
+		// Then the current page. The factors lie this far apart so that the menu and its section
+		// do not lose a fraction of a pixel, which would already cut them with an ellipsis.
 		&--current {
+			flex-shrink: 10000;
 			padding: 0.3rem 0.45rem;
 			font-family: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 			font-size: 1.08rem;
@@ -120,6 +131,12 @@
 		min-width: 0;
 		overflow: hidden;
 		text-overflow: ellipsis;
+	}
+
+	@include bp-up($bp-sm) {
+		&__crumb--current &__crumb-text {
+			min-width: 3rem;
+		}
 	}
 
 	// Center slot, mode specific (study mode switch, efficiency type picker).

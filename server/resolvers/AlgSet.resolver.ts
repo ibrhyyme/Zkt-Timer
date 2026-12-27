@@ -23,6 +23,7 @@ import {
 	canViewAlgSet,
 	CODE_ATTEMPTS,
 	generateAlgSetCode,
+	getAlgSetAlgorithms,
 	getAlgSetItems,
 	getAlgSetRowByCode,
 	getAlgSetRowById,
@@ -278,19 +279,24 @@ export class AlgSetResolver {
 			}),
 		]);
 
+		const saved = saves.map((save) => {
+			const row = save.set as AlgSetSummaryRow | null;
+			// The saver is never the owner; staff saving a set still sees it as a regular user would.
+			const available = !!row && canViewAlgSet(row, {id: context.user.id}, now);
+			return {
+				set_id: save.set_id,
+				saved_at: save.created_at,
+				set: available ? toAlgSetSummary(row, {id: context.user.id}) : null,
+				unavailable: !available,
+			};
+		});
+
+		// Only sets the caller may open: the rows of an unavailable set stay out like its name does.
+		const readable = [...own.map((row) => row.id), ...saved.filter((s) => s.set).map((s) => s.set_id)];
 		return {
 			own: (own as AlgSetSummaryRow[]).map((row) => toAlgSetSummary(row, viewer)),
-			saved: saves.map((save) => {
-				const row = save.set as AlgSetSummaryRow | null;
-				// The saver is never the owner; staff saving a set still sees it as a regular user would.
-				const available = !!row && canViewAlgSet(row, {id: context.user.id}, now);
-				return {
-					set_id: save.set_id,
-					saved_at: save.created_at,
-					set: available ? toAlgSetSummary(row, {id: context.user.id}) : null,
-					unavailable: !available,
-				};
-			}),
+			saved,
+			algorithms: await getAlgSetAlgorithms(prisma, readable),
 		};
 	}
 

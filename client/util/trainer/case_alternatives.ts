@@ -2,8 +2,8 @@
  * The algorithm variants of one trainer case (trainer-sets 5.4, 10 T6).
  *
  * One merge rule for every place that lists a case's algorithms: the stats panel picker
- * (AlternativesPicker), the set page's "Change algorithm" sheet and the set picker's variant
- * window (both VariantSheet). Order: library main algorithm, library alternatives, the shared
+ * (AlternativesPicker), and the case panel of the category, set and set picker pages
+ * (CaseInspector). Order: library main algorithm, library alternatives, the shared
  * pool (TrainerAlternative), then this device's guest alternatives. Duplicates are dropped by
  * the trainer's own text (`trainerAlgText`), so a fix to the notation expansion (B-1) changes
  * every list together.

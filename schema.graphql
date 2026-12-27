@@ -337,9 +337,15 @@ type SavedAlgSet {
   unavailable: Boolean
 }
 
+type AlgSetAlgorithms {
+  set_id: String
+  algorithms: [String]
+}
+
 type MyAlgSets {
   own: [AlgSetSummary]
   saved: [SavedAlgSet]
+  algorithms: [AlgSetAlgorithms]
 }
 
 type CommunityAlgSetPage {

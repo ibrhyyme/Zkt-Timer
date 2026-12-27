@@ -1,5 +1,5 @@
 /**
- * The rows of a category page's case table: each case with its times and mark on this device,
+ * The rows of a case table (a category's page, a set's, the set picker's): each case with its times and mark on this device,
  * the filters with their counts, sorting by a column, and the list the table draws (group heads
  * and rows). React free; the statistics come from the same readers as the menu's summary.
  */
@@ -16,13 +16,15 @@ export interface CaseRow extends LibraryCase {
 	/** The name without its slot: "F2L 1". */
 	label: string;
 	slot: F2LSlot | null;
+	/** What the table groups by: the category's own groups, or the categories of a set. */
+	group: string;
 	best: number | null;
 	ao5: number | null;
 	solves: number;
 	/** Time of the last solve, null when never solved (or only before solves had a time). */
 	last: number | null;
 	status: LearnedStatus;
-	/** Its Ao5 is above the category's average, as in the menu's slowest cases. */
+	/** Its Ao5 is above the average of its category's cases here, as in the menu's slowest cases. */
 	slow: boolean;
 }
 
@@ -36,7 +38,7 @@ export interface CaseSort {
 }
 
 export type TableItem =
-	| {kind: 'group'; subset: string; rows: CaseRow[]; learned: number}
+	| {kind: 'group'; group: string; rows: CaseRow[]; learned: number}
 	| {kind: 'case'; row: CaseRow};
 
 const SLOT_NAME = /^(.+) - (Front|Back) (Right|Left)$/;
@@ -63,13 +65,14 @@ function readRecords(algId: string): TrainerSolveRecord[] {
 	}
 }
 
-/** `cases`: the cases of one category (libraryCases). */
-export function caseRows(cases: LibraryCase[]): CaseRow[] {
+/** `cases`: the cases of one category (libraryCases), or of a set, grouped by category. */
+export function caseRows(cases: LibraryCase[], groupBy: 'subset' | 'category' = 'subset'): CaseRow[] {
 	const rows = cases.map((info) => {
 		const records = readRecords(info.algId);
 		return {
 			...info,
 			...splitCaseName(info.name),
+			group: info[groupBy],
 			best: getBestTime(info.algId),
 			ao5: rollingAo5(records, records.length - 1),
 			solves: records.length,
@@ -78,7 +81,9 @@ export function caseRows(cases: LibraryCase[]): CaseRow[] {
 			slow: false,
 		};
 	});
-	for (const row of slowOnes(rows)) row.slow = true;
+	for (const category of new Set(rows.map((row) => row.category))) {
+		for (const row of slowOnes(rows.filter((other) => other.category === category))) row.slow = true;
+	}
 	return rows;
 }
 
@@ -106,14 +111,14 @@ export function statusCounts(rows: CaseRow[]): Record<StatusFilter, number> {
 export interface CaseFilter {
 	status: StatusFilter;
 	/** Groups to show. None picked shows all. */
-	subsets: string[];
+	groups: string[];
 	slot: F2LSlot | null;
 }
 
-export function filterRows(rows: CaseRow[], {status, subsets, slot}: CaseFilter): CaseRow[] {
-	const picked = new Set(subsets);
+export function filterRows(rows: CaseRow[], {status, groups, slot}: CaseFilter): CaseRow[] {
+	const picked = new Set(groups);
 	return rows.filter(
-		(row) => hasStatus(row, status) && (!picked.size || picked.has(row.subset)) && (!slot || row.slot === slot)
+		(row) => hasStatus(row, status) && (!picked.size || picked.has(row.group)) && (!slot || row.slot === slot)
 	);
 }
 
@@ -139,15 +144,15 @@ export function sortRows(rows: CaseRow[], sort: CaseSort | null): CaseRow[] {
 }
 
 /** The groups a filter or a heading can name, in the library's order. A lone group says nothing. */
-export function namedSubsets(rows: CaseRow[]): {subset: string; count: number}[] {
+export function namedGroups(rows: CaseRow[]): {group: string; count: number}[] {
 	const counts = new Map<string, number>();
-	for (const {subset} of rows) if (!isHiddenSubset(subset)) counts.set(subset, (counts.get(subset) ?? 0) + 1);
-	return counts.size > 1 ? [...counts].map(([subset, count]) => ({subset, count})) : [];
+	for (const {group} of rows) if (!isHiddenSubset(group)) counts.set(group, (counts.get(group) ?? 0) + 1);
+	return counts.size > 1 ? [...counts].map(([group, count]) => ({group, count})) : [];
 }
 
 /** Whether the table has group heads: ZBLS has 42 groups of one case each. */
 export function hasGroupHeads(rows: CaseRow[]): boolean {
-	const groups = namedSubsets(rows).length;
+	const groups = namedGroups(rows).length;
 	return groups > 0 && rows.length >= groups * 2;
 }
 
@@ -156,8 +161,8 @@ export function tableItems(rows: CaseRow[], grouped: boolean): TableItem[] {
 	const items: TableItem[] = [];
 	let group: Extract<TableItem, {kind: 'group'}> | null = null;
 	for (const row of rows) {
-		if (group?.subset !== row.subset) {
-			group = {kind: 'group', subset: row.subset, rows: [], learned: 0};
+		if (group?.group !== row.group) {
+			group = {kind: 'group', group: row.group, rows: [], learned: 0};
 			items.push(group);
 		}
 		group!.rows.push(row);

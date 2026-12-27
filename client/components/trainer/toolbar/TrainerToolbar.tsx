@@ -34,9 +34,13 @@ function listedSetName(list: MyAlgSetsData | null | undefined, code: string): st
 interface Props {
 	/** Buttons of the page itself, before the trainer's own. */
 	extra?: ReactNode;
+	/** Name of the set on the page; one the member neither owns nor saved is not kept on the device. */
+	openSetName?: string;
+	/** One step up inside the page (the set picker on a phone), instead of leaving it. */
+	onStepBack?: () => void;
 }
 
-export default function TrainerToolbar({extra}: Props) {
+export default function TrainerToolbar({extra, openSetName, onStepBack}: Props) {
 	const {t} = useTranslation();
 	const {state, dispatch} = useTrainerContext();
 	const smartMode = shownStudyMode(state) === 'smart';
@@ -69,7 +73,7 @@ export default function TrainerToolbar({extra}: Props) {
 	const mine = !!myListName || (!!setCode && !!peekCachedAlgSet(setCode));
 	const knownSetName =
 		(studySetCode ? state.activeSet?.name : null) || myListName || (setCode ? peekCachedAlgSet(setCode)?.name : null) || null;
-	const setName = knownSetName || t('trainer.hub.set_crumb');
+	const setName = knownSetName || openSetName || t('trainer.hub.set_crumb');
 
 	const toHub = () => dispatch({type: 'SET_VIEW', payload: 'landing'});
 	const toCatalog = () => dispatch({type: 'SET_VIEW', payload: 'catalog'});
@@ -123,8 +127,6 @@ export default function TrainerToolbar({extra}: Props) {
 			break;
 		case 'selection':
 			trail = categoryTrail(state.selectedCategory);
-			// A phone names the category in the page's title right above.
-			if (phone && trail.length > 1) trail.pop();
 			onBack = toHub;
 			break;
 		default:
@@ -132,6 +134,11 @@ export default function TrainerToolbar({extra}: Props) {
 			trail = [menuCrumb, {label: t('trainer.menu.learn')}];
 			onBack = toHub;
 	}
+
+	// A phone names the page in its title right above; there the bar says where back goes. The
+	// title of the picker's later steps is a category, of Community Sets the site's own word.
+	const titled = view === 'selection' || view === 'sets' || view === 'set' || (view === 'set-add' && !onStepBack);
+	if (phone && titled && trail.length > 1) trail.pop();
 
 	const actions = (
 		<>
@@ -147,7 +154,7 @@ export default function TrainerToolbar({extra}: Props) {
 	return (
 		<TrainerModeHeader
 			trail={trail}
-			onBack={onBack}
+			onBack={onStepBack ?? onBack}
 			center={<HeaderStudySwitch />}
 			actions={actions}
 		/>

@@ -42,6 +42,7 @@ import { useMe } from '../../../util/hooks/useMe';
 import { isPro } from '../../../lib/pro';
 import { smartTurnsForSave } from './smart_turns_payload';
 import { attachGyroRecorder, gyroFieldsForSave } from '../../../util/smart_cube/gyro_recorder';
+import { keepRecentMoves } from '../../../util/solve-reel/recent_moves';
 import { countHTM } from '../../../../shared/util/solve/move_counter';
 import AbortSolveOverlay from './abort_solve/AbortSolveOverlay';
 import BluetoothErrorMessage from '../common/BluetoothErrorMessage';
@@ -694,9 +695,9 @@ export default function SmartCube() {
 			// average offset, no extra work for parser.
 			const smartTurnsToSave = smartTurnsForSave(correctedMoves, userIsPro);
 			// Same time base as the turns: the first move is 0 (smart_turns_payload.ts).
-			const gyroToSave = userIsPro && correctedMoves.length
-				? gyroFieldsForSave(correctedMoves, correctedMoves[0].completedAt)
-				: { smart_rotations: null, smart_gyro: null };
+			const noGyro = { smart_rotations: null, smart_gyro: null };
+			const gyroFields = correctedMoves.length ? gyroFieldsForSave(correctedMoves, correctedMoves[0].completedAt) : noGyro;
+			const gyroToSave = userIsPro ? gyroFields : noGyro;
 
 			// cstimer-grade HTM move count: consecutive parallel plane same face repeated
 			// moves count as 1 (R R = R2 = 1, R U R = 2). Comes from the engine so the rooms
@@ -708,6 +709,8 @@ export default function SmartCube() {
 			// Chosen here so the stats below can point at the solve endTimer saves.
 			const solveId = uuid();
 			overturnSolveIdRef.current = solveId;
+			// In memory only, on either plan: the solve card's video is made from them.
+			keepRecentMoves(solveId, smartTurnsForSave(correctedMoves, true), gyroFields.smart_gyro);
 
 			const stepSource = {
 				id: solveId,

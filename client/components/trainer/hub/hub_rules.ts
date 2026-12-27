@@ -31,10 +31,9 @@ export function accountRequiredKey(view: TrainerView): string {
 
 /**
  * Where the study mode switch is drawn (2.2):
- * - `header`: in the header (training; on a desktop the category list and a category too).
- * - `row`: full width switch under the header (mobile category list and category page).
- * - null: not drawn here. The set lists have no mode, the set page draws its own next to
- *   "Study", the picker has none.
+ * - `header`: in the header (training; on a desktop the category list, a category and a set too).
+ * - `row`: full width switch under the header (the same three on a phone).
+ * - null: not drawn. The set lists and the picker have no mode.
  */
 export type StudySwitchPlacement = 'header' | 'row';
 
@@ -42,6 +41,7 @@ export function studySwitchPlacement(view: TrainerView, mobile: boolean): StudyS
 	switch (view) {
 		case 'catalog':
 		case 'selection':
+		case 'set':
 			return mobile ? 'row' : 'header';
 		case 'training':
 			return 'header';

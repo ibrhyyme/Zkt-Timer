@@ -6,6 +6,8 @@ import {frameToQuat} from '../cube_rotation_quat';
 import {detectCubeRotations, GyroSample} from '../../../shared/smart_cube/gyro_rotations';
 import {bestHolding, framesAlongTokens, reconstructWithRotations} from '../../../shared/smart_cube/rotation_reconstruction';
 import type {ParsedTurn} from '../../../shared/smart_cube/parse_turns';
+import type {SolutionReading} from '../../components/solve_info/util/solution_reading';
+import {TURN_LEAD_MS} from './moves_panel';
 
 /**
  * The solve video's cube: the app's own 3D cube with the ZKT logo, the one the timer shows,
@@ -29,12 +31,25 @@ export interface ReelCube {
 const DEG = Math.PI / 180;
 /** Longest wait for the logo texture before the video is drawn without it. */
 const LOGO_WAIT_MS = 3000;
-/**
- * A turn is reported once the layer is home, so its animation starts this much earlier and its
- * spring first reaches the slot at the report (the turn animator's unhurried peak, ~90 ms): the
- * drawn layer moves with the hand in the footage instead of following it (owner, 2026-12-22).
- */
-const TURN_LEAD_MS = 90;
+
+interface Holding {
+	/** How the solver held the cube with i tokens played. */
+	frames: THREE.Quaternion[];
+	tokenTimes: number[];
+}
+
+/** The rotations the gyro saw and the front that reads most naturally. */
+function holdingFromTurns(opts: {turns: ParsedTurn[]; gyro: GyroSample[]; crossRotation: string}): Holding {
+	const last = opts.turns.length ? opts.turns[opts.turns.length - 1].completedAt : 0;
+	const rotations = detectCubeRotations(opts.gyro.filter((s) => s.t <= last), opts.turns).filter((r) => r.completedAt >= 0);
+	const holding = bestHolding(opts.turns, rotations, opts.crossRotation);
+	const tokens = reconstructWithRotations(opts.turns, rotations, holding);
+	return {frames: framesAlongTokens(tokens, holding).map((f) => frameToQuat(f)), tokenTimes: tokens.map((k) => k.t)};
+}
+
+function holdingFromReading(reading: SolutionReading): Holding {
+	return {frames: reading.frames.map((f) => frameToQuat(f)), tokenTimes: reading.byStep.flat().map((k) => k.t)};
+}
 
 export async function createReelCube(opts: {
 	size: 2 | 3;
@@ -45,15 +60,12 @@ export async function createReelCube(opts: {
 	crossRotation: string;
 	/** Gyro readings, `t` in ms from the first turn. */
 	gyro: GyroSample[];
+	/** The solve's written reading, when its moves are shown: the cube is held as they are written. */
+	reading?: SolutionReading | null;
 }): Promise<ReelCube | null> {
 	// The home view, the same one the share card's cube pictures use.
 	const view = new THREE.Quaternion().setFromEuler(new THREE.Euler(HOME_TILT_DEG * DEG, -HOME_TURN_DEG * DEG, 0));
-	const last = opts.turns.length ? opts.turns[opts.turns.length - 1].completedAt : 0;
-	const rotations = detectCubeRotations(opts.gyro.filter((s) => s.t <= last), opts.turns).filter((r) => r.completedAt >= 0);
-	const holding = bestHolding(opts.turns, rotations, opts.crossRotation);
-	const tokens = reconstructWithRotations(opts.turns, rotations, holding);
-	const frames = framesAlongTokens(tokens, holding).map((f) => frameToQuat(f));
-	const tokenTimes = tokens.map((k) => k.t);
+	const {frames, tokenTimes} = opts.reading ? holdingFromReading(opts.reading) : holdingFromTurns(opts);
 	/** How the solver held the cube at `ms`: frames[i] once i tokens are played. */
 	const heldAt = (ms: number) => {
 		let i = 0;

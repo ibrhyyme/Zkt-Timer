@@ -571,11 +571,10 @@
       "loading_list": "Sets werden geladen",
       "load_error": "Konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
       "retry": "Erneut versuchen",
+      "whole_set": "Ganzes Set",
+      "about": "Über dieses Set",
       "add_algorithms": "Algorithmen hinzufügen",
       "study": "Üben",
-      "study_selected_one": "Auswahl üben ({{count}})",
-      "study_selected_other": "Auswahl üben ({{count}})",
-      "row_details": "Details",
       "save": "Zu meinen Sets hinzufügen",
       "unsave": "Aus meinen Sets entfernen",
       "share": "Teilen",
@@ -585,7 +584,6 @@
       "create": "Erstellen",
       "save_changes": "Speichern",
       "more_actions": "Weitere Aktionen",
-      "change_algorithm": "Algorithmus ändern",
       "remove_from_set": "Aus Set entfernen",
       "reorder": "Reihenfolge ändern",
       "reorder_hint": "Ändere die Reihenfolge mit den Pfeilen oder per Drag-and-Drop.",
@@ -612,7 +610,6 @@
       "sort_popular": "Beliebt",
       "puzzle_label": "Puzzle",
       "puzzle_all": "Alle Puzzles",
-      "variant_title": "Algorithmus wählen",
       "variant_moves_one": "{{count}} Move",
       "variant_moves_other": "{{count}} Moves",
       "flag_learned": "Gelernt",
@@ -628,9 +625,6 @@
       "limit_items": "Ein Set kann bis zu 500 Algorithmen enthalten.",
       "picker": {
         "search_placeholder": "Fälle oder Gruppen suchen",
-        "all_cases": "Alle Fälle",
-        "select_all": "Alle auswählen",
-        "all_in_set": "Alle im Set",
         "case_count_one": "{{count}} Fall",
         "case_count_other": "{{count}} Fälle",
         "in_set_count_one": "{{count}} im Set",
@@ -638,14 +632,11 @@
         "no_results": "Keine Fälle gefunden.",
         "more_results_one": "Die ersten {{count}} Ergebnisse werden angezeigt. Grenzt die Suche ein, um mehr zu sehen.",
         "more_results_other": "Die ersten {{count}} Ergebnisse werden angezeigt. Grenzt die Suche ein, um mehr zu sehen.",
-        "add": "Hinzufügen",
-        "clear": "Auswahl aufheben",
         "selected_title": "Deine Auswahl",
         "remove": "Aus Auswahl entfernen",
         "algorithm_chip": "Algorithmus",
         "added_one": "{{count}} Algorithmus hinzugefügt",
-        "added_other": "{{count}} Algorithmen hinzugefügt",
-        "back": "Zurück"
+        "added_other": "{{count}} Algorithmen hinzugefügt"
       },
       "add_to": {
         "button": "Zu Set hinzufügen",
@@ -4684,7 +4675,9 @@
     "when": "Wann soll das Video erstellt werden?",
     "when_asked": "Nur auf Wunsch",
     "when_every": "Nach jedem Solve",
-    "make": "Video erstellen"
+    "make": "Video erstellen",
+    "as_video": "Als Video teilen",
+    "no_moves": "Die Züge dieses Solves wurden nicht gespeichert, daher gibt es kein Video."
   },
   "smart_cube": {
     "puzzle_mismatch": "Der verbundene Smart Cube ist ein {{cube}}, diese Session aber für {{session}}. Wechsle das Puzzle oder verbinde einen {{session}}-Smart-Cube.",
@@ -5454,8 +5447,8 @@
   "privacy": {
     "title": "Datenschutzerklärung und Informationspflicht",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Entwickler: İbrahim Yıldız.",
-    "last_update": "Zuletzt aktualisiert: 17. Dezember 2026",
-    "last_update_solve_video": "Zuletzt aktualisiert: 21. Dezember 2026",
+    "last_update": "Zuletzt aktualisiert: 28. Dezember 2026",
+    "last_update_solve_video": "Zuletzt aktualisiert: 28. Dezember 2026",
     "intro_1": "Bei ZKT Timer (\"Plattform\", \"Wir\") legen wir großen Wert auf die Sicherheit und den Schutz der personenbezogenen Daten unserer Nutzer (\"Nutzer\", \"Du\"). Dieser Hinweis wurde gemäß dem türkischen Datenschutzgesetz Nr. 6698 (\"KVKK\") und den zugehörigen Rechtsvorschriften erstellt, um über die Verarbeitung, Speicherung und Übermittlung deiner personenbezogenen Daten zu informieren.",
     "intro_2": "Dieser Hinweis dient zur Information. Deine personenbezogenen Daten werden auf den unten genannten Rechtsgrundlagen verarbeitet; wo deine ausdrückliche Einwilligung erforderlich ist, wird diese gesondert und ausdrücklich eingeholt.",
     "section_1_title": "1. Verantwortlicher",
@@ -5483,7 +5476,7 @@
     "section_3_item_6": "<strong>Geräte- und App-Daten:</strong> Push-Benachrichtigungs-Token; Absturzberichte über Google Firebase Crashlytics ohne Personenbezug (Gerätemodell, Betriebssystem, App-, Update-Bundle- und WebView-Versionen; nicht mit deinem Account verknüpft); Gerät, Betriebssystem und App-Version, wenn du eine Support-Anfrage stellst; Gerätename und Bluetooth-Kennung verbundener Smart Cubes und Timer; Smartphone-Modell, Betriebssystem und Sensormessungen bei der Kalibrierung des Magnet-Timers; und während einer Feldstudie technische Protokolle wie Smartphone-Modell, Rohdaten des Magnetometers, Cube-Modell und Cube-Akkustand.",
     "section_3_item_7": "<strong>Kaufdaten:</strong> Pro-Abonnementstatus und Transaktions-IDs. Deine Kartendaten erreichen uns nie; Zahlungen werden über den jeweiligen App Store abgewickelt.",
     "section_3_item_8": "<strong>Kommunikations- und Community-Inhalte:</strong> Nachrichten, Raum-Chats, Meldungen, Support-Anfragen sowie die von dir angehängten Fotos und Videos.",
-    "section_3_item_9": "<strong>Geräteberechtigungen:</strong> Bluetooth (Verbindung zu Smart Cube und Timer; unter Android 11 und älter erfordert der Bluetooth-Scan zusätzlich die Standortberechtigung, dein Standort wird jedoch nicht erfasst), Mikrofon (das Signal des StackMat-Timers wird nur lokal auf deinem Gerät decodiert und nicht aufgezeichnet; wenn du ein Video an eine Support-Anfrage anhängst, wird auch der Ton übertragen), Kamera (zum Anhängen von Fotos oder Videos an eine Support-Anfrage) und Kalender (zum Eintragen ausgewählter Wettbewerbe in deinen Kalender; bestehende Termine werden nicht gelesen) werden bei Nutzung der jeweiligen Funktion angefordert. Die Benachrichtigungsberechtigung wird nach der Anmeldung angefragt; du kannst sie ablehnen oder in den Geräteeinstellungen deaktivieren.",
+    "section_3_item_9": "<strong>Geräteberechtigungen:</strong> Bluetooth (Verbindung zu Smart Cube und Timer; unter Android 11 und älter erfordert der Bluetooth-Scan zusätzlich die Standortberechtigung, dein Standort wird jedoch nicht erfasst), Mikrofon (das Signal des StackMat-Timers wird nur lokal auf deinem Gerät decodiert und nicht aufgezeichnet; wenn du ein Video an eine Support-Anfrage anhängst, wird auch der Ton übertragen), Kamera (zum Anhängen von Fotos oder Videos an eine Support-Anfrage), Fotomediathek (nur iOS: reines Hinzufügen, um ein Solve-Video in deiner Mediathek zu speichern; vorhandene Fotos werden nicht gelesen) und Kalender (zum Eintragen ausgewählter Wettbewerbe in deinen Kalender; bestehende Termine werden nicht gelesen) werden bei Nutzung der jeweiligen Funktion angefordert. Solve-Videos entstehen auf deinem Gerät und werden nicht an unsere Server gesendet; sie verlassen dein Gerät nur, wenn du sie teilst. Die Benachrichtigungsberechtigung wird nach der Anmeldung angefragt; du kannst sie ablehnen oder in den Geräteeinstellungen deaktivieren.",
     "section_3_item_9_solve_video": "<strong>Geräteberechtigungen:</strong> Bluetooth (Verbindung zu Smart Cube und Timer; unter Android 11 und älter erfordert der Bluetooth-Scan zusätzlich die Standortberechtigung, dein Standort wird jedoch nicht erfasst), Mikrofon (das Signal des StackMat-Timers wird nur lokal auf deinem Gerät decodiert und nicht aufgezeichnet; Solve-Videos werden mit Ton aufgenommen; wenn du ein Video an eine Support-Anfrage anhängst, wird auch der Ton übertragen), Kamera (zum Aufnehmen von Solve-Videos und zum Anhängen von Fotos oder Videos an eine Support-Anfrage), Fotomediathek (nur iOS: reines Hinzufügen, um ein Solve-Video in deiner Mediathek zu speichern; vorhandene Fotos werden nicht gelesen) und Kalender (zum Eintragen ausgewählter Wettbewerbe in deinen Kalender; bestehende Termine werden nicht gelesen) werden bei Nutzung der jeweiligen Funktion angefordert. Solve-Videos entstehen auf deinem Gerät und werden nicht an unsere Server gesendet; sie verlassen dein Gerät nur, wenn du sie teilst. Die Benachrichtigungsberechtigung wird nach der Anmeldung angefragt; du kannst sie ablehnen oder in den Geräteeinstellungen deaktivieren.",
     "section_3_item_10": "<strong>Fehlerberichte:</strong> Wenn auf der Website oder in der App ein Fehler auftritt, wird ein technischer Bericht (die Fehlermeldung und die Codestelle, Browser und Betriebssystem, die geöffnete Seite, die App-Version, die letzten Schritte vor dem Fehler (geöffnete Seiten, welcher Button oder Link gedrückt wurde, fehlgeschlagene Anfragen und Verbindungsabbrüche) und, falls du angemeldet bist, dein Account) an unseren eigenen Server gesendet. Er wird ausschließlich zur Fehlersuche und -behebung sowie zum Abgleich mit deinen Supportanfragen verwendet, nicht an Dritte weitergegeben und gelöscht, sobald der Fehler 90 Tage lang nicht mehr aufgetreten ist. Die Schritte enthalten weder deine Eingaben noch den Inhalt deiner Nachrichten.",
     "section_4_title": "4. Methode und Rechtsgrundlage der Datenerhebung",
@@ -5830,6 +5823,10 @@
         "title": "Phasen in deinem Solve-Video",
         "desc": "Mit Pro zeigt dein Solve-Video Cross, F2L, OLL und PLL im Verlauf, dazu Live-TPS. Das letzte Bild zeigt eine Phasenleiste, die Zugzahl und TPS."
       },
+      "solve_video": {
+        "title": "Videos älterer Solves",
+        "desc": "Die Züge dieses Solves wurden nicht gespeichert. Mit Basic machst du Videos von Smart-Cube-Solves, solange die App offen ist. Mit Pro werden die Züge bei jedem Solve gespeichert, und du machst das Video, wann du willst."
+      },
       "room_climate": {
         "title": "Klima-Fernbedienung in Räumen",
         "desc": "Gewinne die Runde und sichere dir die Fernbedienung. Du bestimmst das Wetter im Raum."
@@ -5873,6 +5870,7 @@
       "reel_phases": "Die aktuelle Phase leuchtet beim Lösen auf",
       "reel_tps": "Live-TPS, Zugzahl im letzten Bild",
       "reel_signature": "Das Video trägt die Signatur ZKT TIMER PRO",
+      "video_any_solve": "Video von jedem gespeicherten Smart-Cube-Solve",
       "climate_remote": "Der Pro-Gewinner der Runde erhält die Fernbedienung",
       "climate_effects": "Schnee, Eis, Hitzeflimmern und Flammen",
       "climate_readable": "Zeiten und Scrambles bleiben immer lesbar"

@@ -94,13 +94,20 @@ function makeDb() {
 			deleteMany: jest.fn(async () => ({count: 1})),
 		},
 		algSetItem: {
-			findMany: jest.fn(async ({where}: any) => items.filter((i) => i.set_id === where.set_id)),
+			findMany: jest.fn(async ({where}: any) =>
+				items.filter((i) => (where.set_id.in ? where.set_id.in.includes(i.set_id) : i.set_id === where.set_id))
+			),
 			createMany: jest.fn(async ({data}: any) => {
 				data.forEach((d: any, i: number) => items.push({id: `item-${items.length + i + 1}`, created_at: NOW, ...d}));
 				return {count: data.length};
 			}),
 		},
 		algSetSave: {
+			findMany: jest.fn(async ({where}: any) =>
+				saves
+					.filter((s) => s.user_id === where.user_id)
+					.map((s) => ({...s, set: summary(sets.find((x) => x.id === s.set_id))}))
+			),
 			findUnique: jest.fn(async ({where}: any) => {
 				const {user_id, set_id} = where.user_id_set_id;
 				return saves.find((s) => s.user_id === user_id && s.set_id === set_id) || null;
@@ -332,6 +339,47 @@ describe('algSet read rules', () => {
 		redisUp = false;
 		expect((await resolver.algSet(ctx(db, null), 'AbCdEfGhIj')).name).toBe('N');
 		expect((await resolver.algSet(ctx(db, OTHER), 'AbCdEfGhIj')).name).toBe('N');
+	});
+});
+
+describe('myAlgSets', () => {
+	const row = (id: string, user_id: string, visibility: string) => ({
+		id,
+		code: `code-${id}`,
+		user_id,
+		name: id,
+		description: null,
+		visibility,
+		item_count: 1,
+		save_count: 0,
+		categories: ',PLL,',
+		puzzles: ',333,',
+		published_at: null,
+		hidden_at: null,
+		hidden_reason: null,
+		created_at: NOW,
+		updated_at: NOW,
+	});
+
+	it('gives the algorithms of own and shared sets, never those of a set that is no longer shared', async () => {
+		const db = makeDb();
+		db.sets.push(row('mine', 'me', 'private'), row('empty', 'me', 'private'), row('shared', 'other', 'link'), row('gone', 'other', 'private'));
+		db.saves.push(
+			{id: 's1', user_id: 'me', set_id: 'shared', created_at: NOW},
+			{id: 's2', user_id: 'me', set_id: 'gone', created_at: NOW}
+		);
+		['mine', 'shared', 'gone'].forEach((set_id, i) => db.items.push({id: `i${i}`, set_id, position: 0, algorithm: `alg ${set_id}`}));
+		db.items.push({id: 'i9', set_id: 'mine', position: 1, algorithm: 'alg mine 2'});
+
+		const list = await resolver.myAlgSets(ctx(db, ME));
+		expect(list.algorithms).toEqual([
+			{set_id: 'mine', algorithms: ['alg mine', 'alg mine 2']},
+			{set_id: 'shared', algorithms: ['alg shared']},
+		]);
+		expect(list.saved.map((s: any) => [s.set_id, s.unavailable, s.set])).toEqual([
+			['shared', false, expect.objectContaining({id: 'shared'})],
+			['gone', true, null],
+		]);
 	});
 });
 

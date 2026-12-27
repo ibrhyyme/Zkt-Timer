@@ -589,13 +589,10 @@
       "loading_list": "Načítání sad",
       "load_error": "Nepodařilo se načíst. Zkontroluj připojení a zkus to znovu.",
       "retry": "Zkusit znovu",
+      "whole_set": "Celá sada",
+      "about": "O této sadě",
       "add_algorithms": "Přidat algoritmy",
       "study": "Trénovat",
-      "study_selected_one": "Trénovat vybraný ({{count}})",
-      "study_selected_few": "Trénovat vybrané ({{count}})",
-      "study_selected_many": "Trénovat vybraných ({{count}})",
-      "study_selected_other": "Trénovat vybraných ({{count}})",
-      "row_details": "Podrobnosti",
       "save": "Přidat do mých sad",
       "unsave": "Odebrat z mých sad",
       "share": "Sdílet",
@@ -605,7 +602,6 @@
       "create": "Vytvořit",
       "save_changes": "Uložit",
       "more_actions": "Další akce",
-      "change_algorithm": "Změnit algoritmus",
       "remove_from_set": "Odebrat ze sady",
       "reorder": "Změnit pořadí",
       "reorder_hint": "Pořadí změníš šipkami nebo přetažením.",
@@ -632,7 +628,6 @@
       "sort_popular": "Oblíbené",
       "puzzle_label": "Kostka",
       "puzzle_all": "Všechny kostky",
-      "variant_title": "Vyber algoritmus",
       "variant_moves_one": "{{count}} tah",
       "variant_moves_few": "{{count}} tahy",
       "variant_moves_many": "{{count}} tahů",
@@ -654,9 +649,6 @@
       "limit_items": "Sada může obsahovat maximálně 500 algoritmů.",
       "picker": {
         "search_placeholder": "Hledat případy nebo skupiny",
-        "all_cases": "Všechny případy",
-        "select_all": "Vybrat vše",
-        "all_in_set": "Vše v setu",
         "case_count_one": "{{count}} případ",
         "case_count_few": "{{count}} případy",
         "case_count_many": "{{count}} případů",
@@ -670,16 +662,13 @@
         "more_results_few": "Zobrazují se první {{count}} výsledky. Zpřesni hledání pro zobrazení dalších.",
         "more_results_many": "Zobrazuje se prvních {{count}} výsledků. Zpřesni hledání pro zobrazení dalších.",
         "more_results_other": "Zobrazuje se prvních {{count}} výsledků. Zpřesni hledání pro zobrazení dalších.",
-        "add": "Přidat",
-        "clear": "Zrušit výběr",
         "selected_title": "Tvůj výběr",
         "remove": "Odebrat z výběru",
         "algorithm_chip": "Algoritmus",
         "added_one": "Přidán {{count}} algoritmus",
         "added_few": "Přidány {{count}} algoritmy",
         "added_many": "Přidáno {{count}} algoritmů",
-        "added_other": "Přidáno {{count}} algoritmů",
-        "back": "Zpět"
+        "added_other": "Přidáno {{count}} algoritmů"
       },
       "add_to": {
         "button": "Přidat do setu",
@@ -4758,7 +4747,9 @@
     "when": "Kdy se má video vytvořit?",
     "when_asked": "Jen na vyžádání",
     "when_every": "Po každém složení",
-    "make": "Vytvořit video"
+    "make": "Vytvořit video",
+    "as_video": "Sdílet jako video",
+    "no_moves": "Tahy tohoto složení se neuložily, takže video nejde vytvořit."
   },
   "smart_cube": {
     "puzzle_mismatch": "Připojená smart kostka je {{cube}}, ale tato session je {{session}}. Změň typ kostky nebo připoj {{session}} smart kostku.",
@@ -5528,8 +5519,8 @@
   "privacy": {
     "title": "Zásady ochrany osobních údajů a poučení o ochraně dat",
     "app_identity": "Aplikace: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Vývojář: İbrahim Yıldız.",
-    "last_update": "Poslední aktualizace: 17. prosince 2026",
-    "last_update_solve_video": "Poslední aktualizace: 21. prosince 2026",
+    "last_update": "Poslední aktualizace: 28. prosince 2026",
+    "last_update_solve_video": "Poslední aktualizace: 28. prosince 2026",
     "intro_1": "V ZKT Timer („platforma“, „my“) klademe velký důraz na bezpečnost a soukromí osobních údajů našich uživatelů („uživatel“, „ty“). Toto poučení bylo vypracováno v souladu s tureckým zákonem o ochraně osobních údajů č. 6698 („KVKK“) a souvisejícími právními předpisy, aby tě informovalo o zpracování, uchovávání a předávání tvých osobních údajů.",
     "intro_2": "Toto poučení má informační charakter. Tvé osobní údaje jsou zpracovávány na níže uvedených právních základech; pokud je vyžadován tvůj výslovný souhlas, je vyžádán samostatně a výslovně.",
     "section_1_title": "1. Správce osobních údajů",
@@ -5557,7 +5548,7 @@
     "section_3_item_6": "<strong>Údaje o zařízení a aplikaci:</strong> Token pro push notifikace; hlášení o pádech shromažďovaná přes Google Firebase Crashlytics bez vazby na konkrétní osobu (model zařízení, operační systém a verze aplikace, aktualizačního balíčku a WebView; nespojeno s tvým účtem); model zařízení, operační systém a verze aplikace při odeslání požadavku na podporu; název zařízení a Bluetooth identifikátor připojených smart kostek a timerů; model telefonu, operační systém a měření senzorů během kalibrace Magnet Timeru; a po dobu probíhající terénní studie také technické záznamy, jako je model telefonu, surová data z magnetometru, model kostky a stav její baterie.",
     "section_3_item_7": "<strong>Údaje o nákupech:</strong> Stav Pro předplatného a ID transakcí. Údaje o tvé platební kartě k nám nikdy nedorazí; platby zpracovává příslušný obchod s aplikacemi, kde nákup proběhl.",
     "section_3_item_8": "<strong>Komunikace a komunitní obsah:</strong> Zprávy, chaty v místnostech, nahlášení, požadavky na podporu a přiložené fotky a videa.",
-    "section_3_item_9": "<strong>Oprávnění zařízení:</strong> Bluetooth (připojení smart kostky a timeru; na Androidu 11 a starším vyžaduje vyhledávání Bluetooth také přístup k poloze, poloha se však neshromažďuje), mikrofon (signál ze Stackmat timeru se dekóduje pouze v zařízení a nenahrává se; pokud k žádosti o podporu přiložíš video, odešle se i se zvukem), fotoaparát (pro přiložení fotky nebo videa k žádosti o podporu) a kalendář (pro přidání vybraných soutěží do kalendáře; tvé stávající události se nečtou) jsou vyžadovány v okamžiku použití dané funkce. Oprávnění k notifikacím se vyžádá po přihlášení; můžeš ho odmítnout nebo kdykoli vypnout v nastavení zařízení.",
+    "section_3_item_9": "<strong>Oprávnění zařízení:</strong> Bluetooth (připojení smart kostky a timeru; na Androidu 11 a starším vyžaduje vyhledávání Bluetooth také přístup k poloze, poloha se však neshromažďuje), mikrofon (signál ze Stackmat timeru se dekóduje pouze v zařízení a nenahrává se; pokud k žádosti o podporu přiložíš video, odešle se i se zvukem), fotoaparát (pro přiložení fotky nebo videa k žádosti o podporu), knihovna fotek (jen v iOS: oprávnění pouze přidávat, aby se video složení uložilo do galerie; tvé stávající fotky se nečtou) a kalendář (pro přidání vybraných soutěží do kalendáře; tvé stávající události se nečtou) jsou vyžadovány v okamžiku použití dané funkce. Video složení vzniká v tvém zařízení a neodesílá se na naše servery; zařízení opustí, jen když ho sám sdílíš. Oprávnění k notifikacím se vyžádá po přihlášení; můžeš ho odmítnout nebo kdykoli vypnout v nastavení zařízení.",
     "section_3_item_9_solve_video": "<strong>Oprávnění zařízení:</strong> Bluetooth (připojení smart kostky a timeru; na Androidu 11 a starším vyžaduje vyhledávání Bluetooth také přístup k poloze, poloha se však neshromažďuje), mikrofon (signál ze Stackmat timeru se dekóduje pouze v zařízení a nenahrává se; video složení se nahrává i se zvukem; pokud k žádosti o podporu přiložíš video, odešle se i se zvukem), fotoaparát (pro natočení videa složení a pro přiložení fotky nebo videa k žádosti o podporu), knihovna fotek (jen v iOS: oprávnění pouze přidávat, aby se video složení uložilo do galerie; tvé stávající fotky se nečtou) a kalendář (pro přidání vybraných soutěží do kalendáře; tvé stávající události se nečtou) jsou vyžadovány v okamžiku použití dané funkce. Video složení vzniká v tvém zařízení a neodesílá se na naše servery; zařízení opustí, jen když ho sám sdílíš. Oprávnění k notifikacím se vyžádá po přihlášení; můžeš ho odmítnout nebo kdykoli vypnout v nastavení zařízení.",
     "section_3_item_10": "<strong>Hlášení o chybách:</strong> Když na webu nebo v aplikaci dojde k chybě, na náš vlastní server se odešle technické hlášení (chybová zpráva a místo v kódu, kde k ní došlo, prohlížeč a operační systém, otevřená stránka, verze aplikace, poslední kroky před chybou (otevřené stránky, které tlačítko nebo odkaz bylo stisknuto, neúspěšné požadavky a výpadky připojení) a pokud jsi přihlášený, tak i tvůj účet). Slouží výhradně k nalezení a opravě chyb a k jejich spárování s tvými žádostmi o podporu, nesdílí se se třetími stranami a smaže se, jakmile se chyba neobjeví po dobu 90 dní. Kroky neobsahují nic, co napíšeš, ani obsah tvých zpráv.",
     "section_4_title": "4. Způsob a právní základ shromažďování osobních údajů",
@@ -5904,6 +5895,10 @@
         "title": "Fáze ve videu složení",
         "desc": "S Pro ukazuje video složení Cross, F2L, OLL a PLL průběžně, spolu s živým TPS. Poslední snímek přidá pruh fází, počet tahů a TPS."
       },
+      "solve_video": {
+        "title": "Videa starších složení",
+        "desc": "Tahy tohoto složení se neuložily. V Basic vytvoříš video ze složení na smart kostce, která uděláš, když je aplikace otevřená. V Pro se tahy ukládají s každým složením a video vytvoříš, kdykoli chceš."
+      },
       "room_climate": {
         "title": "Ovladač klimatu v místnostech",
         "desc": "Vyhraj kolo a ovladač je tvůj. Ty určuješ počasí v místnosti."
@@ -5947,6 +5942,7 @@
       "reel_phases": "Aktuální fáze se při skládání rozsvítí",
       "reel_tps": "Živé TPS, počet tahů v posledním snímku",
       "reel_signature": "Video nese podpis ZKT TIMER PRO",
+      "video_any_solve": "Video z každého uloženého složení na smart kostce",
       "climate_remote": "Uživatel Pro, který vyhraje kolo, získá ovladač",
       "climate_effects": "Sníh, led, tetelící se vzduch a plameny",
       "climate_readable": "Časy a scrambly zůstávají vždy čitelné"

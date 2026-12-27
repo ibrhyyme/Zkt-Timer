@@ -9,10 +9,7 @@
  * Who gets the button is the set page's rule: the owner always (a private set first offers to
  * open sharing), others only on a public set.
  */
-import React from 'react';
 import {useTranslation} from 'react-i18next';
-import {ShareNetwork} from 'phosphor-react';
-import Button from '../../common/button/Button';
 import {getApiBase} from '../../../util/api-base';
 import {isNative} from '../../../util/platform';
 import {shareContent} from '../../../util/native-plugins';
@@ -39,26 +36,4 @@ export function useShareAlgSet() {
 		if (await copyText(url)) toastSuccess(t('trainer.sets.link_copied'));
 		else toastError(url);
 	};
-}
-
-interface Props {
-	set: {code: string; name: string; item_count: number};
-	disabled?: boolean;
-	/** Replaces sharing (a private set: offer to open sharing first). */
-	onBlocked?: () => void;
-}
-
-export default function ShareButton({set, disabled, onBlocked}: Props) {
-	const {t} = useTranslation();
-	const share = useShareAlgSet();
-	return (
-		<Button
-			gray
-			icon={<ShareNetwork weight="bold" />}
-			iconFirst
-			text={t('trainer.sets.share')}
-			disabled={disabled}
-			onClick={() => (onBlocked ? onBlocked() : share(set))}
-		/>
-	);
 }

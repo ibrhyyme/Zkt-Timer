@@ -1,31 +1,29 @@
 /**
- * AlgSetPage: one set's page, /trainer/sets/:code (trainer-sets 7.4, 7.7, 7.8, 6.6, 9.3).
+ * AlgSetPage: one set's page, /trainer/sets/:code (trainer-sets 7.4, 7.7, 7.8, 6.6, 9.3). A
+ * category's page with the set's cases, grouped by category.
  *
  * Who sees which button:
- *   owner: Study, Add algorithms, Share (a private set first offers to open sharing), Edit,
- *          Reset link, Reorder, Delete; per row "Change algorithm" and "Remove from set".
- *   others: Study, Save / Remove from my sets, Report; Share only on a public set (a link set is
+ *   owner: Start, Add algorithms, Share (a private set first offers to open sharing), Edit,
+ *          Reset link, Reorder, Delete; in an open case another algorithm and "Remove from set".
+ *   others: Start, Save / Remove from my sets, Report; Share only on a public set (a link set is
  *          the owner's to pass on, 7.4).
- *   signed out: read only; Study and Save lead to the login page and back.
+ *   signed out: read only; Start and Save lead to the login page and back.
  *
  * Loading: the device copy paints at once, the server copy follows (9.3). Rows whose algorithm
  * changed since the device copy carry "Algorithm changed" once. Offline without a copy, or a set
  * that cannot be opened, says so; the server answers the same NOT_FOUND for gone, private and
  * hidden sets, so the page cannot tell them apart either.
  *
- * Statistics stay the device's (6.6): each row shows the learned flag and the best time of its
- * algorithm text, the same key the normal trainer uses (trainerAlgText).
+ * Statistics stay the device's (6.6): each row shows the mark and the times of its algorithm
+ * text, the same key the normal trainer uses (trainerAlgText).
  */
-import React, {useEffect, useMemo, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {useDispatch} from 'react-redux';
 import {Link, useHistory, useLocation} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {
-	ArrowDown,
 	ArrowsDownUp,
-	ArrowUp,
 	BookmarkSimple,
-	Check,
 	CircleNotch,
 	DotsThreeVertical,
 	EyeSlash,
@@ -33,31 +31,38 @@ import {
 	Info,
 	LinkSimple,
 	PencilSimple,
-	Play,
 	Plus,
-	Swap,
 	Trash,
 	WifiSlash,
-	X,
 } from 'phosphor-react';
+import type {Icon} from 'phosphor-react';
 import block from '../../../styles/bem';
 import Button from '../../common/button/Button';
+import ConfirmModal from '../../common/confirm_modal/ConfirmModal';
+import PageTitle from '../../common/page_title/PageTitle';
+import {anchorOf} from '../../common/action_menu/ActionMenu';
 import {openModal} from '../../../actions/general';
 import {useTrainerContext} from '../TrainerContext';
 import StudyModeSwitch from '../hub/StudyModeSwitch';
-import CasePattern from '../common/CasePattern';
-import {facesFor, usePatternFaces} from './picker/PickerCards';
+import {studySwitchPlacement} from '../hub/hub_rules';
+import CaseBrowser, {CaseProgress, useCaseList} from '../panels/algorithm_selector/CaseBrowser';
+import StudyBar from '../panels/algorithm_selector/StudyBar';
 import {useMe} from '../../../util/hooks/useMe';
 import {useSsr} from '../../../util/hooks/useSsr';
+import {useGeneral} from '../../../util/hooks/useGeneral';
+import {useIsMobile} from '../../../util/hooks/useIsMobile';
 import {useOnlineStatus} from '../../../util/hooks/useOnlineStatus';
 import {useTrainerDb} from '../../../util/hooks/useTrainerDb';
 import {hapticImpact} from '../../../util/native-plugins';
 import {toastError} from '../../../util/toast';
 import {getGqlErrorMessage} from '../../../util/gql-error';
 import {algToId} from '../../../util/trainer/algorithm_engine';
-import {startSetStudyPayload, trainerAlgText} from '../../../util/trainer/set_queue';
+import {caseRows, caseTitle} from '../../../util/trainer/case_rows';
+import type {CaseRow} from '../../../util/trainer/case_rows';
+import {cardOf} from '../../../util/trainer/study_summary';
+import {checkedKey, startSetStudyPayload, trainerAlgText} from '../../../util/trainer/set_queue';
 import {MY_SETS_PATH, COMMUNITY_PATH, buildSetPath, parseSetPath, setPathSegment} from '../../../util/trainer/url/trainer_url';
-import {getBestTime, getLearnedStatus} from '../hooks/useAlgorithmData';
+import {getBestTime} from '../hooks/useAlgorithmData';
 import {
 	removeAlgSetItems,
 	reorderAlgSetItems,
@@ -71,18 +76,17 @@ import {readSetSelection, writeSetSelection} from '../../../lib/alg_sets/selecti
 import {algSetCaseKey} from '../../../../shared/trainer/alg_sets';
 import {addSavedSet, removeSavedSet, upsertOwnSet} from '../../../lib/alg_sets/store';
 import {algSetSsrKey, type AlgSetSsrPreview} from './ssr';
-import {CategoryBadges, OwnerChip, VisibilityTag, type SheetAction} from './parts';
-import {anchorOf} from '../../common/action_menu/ActionMenu';
-import {groupItemsByCategory, loginRedirectPath, moveId, moveIdTo, progressCounts} from './set_ui';
+import {OwnerChip, SetFrame, VisibilityTag, type SheetAction} from './parts';
+import {groupItemsByCategory, loginRedirectPath} from './set_ui';
 import {useSetActions} from './set_actions';
-import {useShareAlgSet} from './ShareButton';
+import {useShareAlgSet} from './share';
+import SetOrder from './SetOrder';
 import ReportSheet from './ReportSheet';
-import VariantSheet from './VariantSheet';
-import RowDetailSheet from './RowDetailSheet';
 import type {AlgSetData, AlgSetItemData} from '../../../lib/alg_sets/types';
 import './AlgSets.scss';
 
 const b = block('alg-sets');
+const cases = block('trainer-cases');
 
 type Status = 'loading' | 'ready' | 'not_found' | 'offline' | 'error';
 
@@ -94,20 +98,33 @@ interface ViewState {
 	changed: Set<string>;
 }
 
-export function formatBestTime(ms: number | null): string {
-	if (!ms) return '';
-	const seconds = Math.floor(ms / 1000);
-	const millis = Math.floor(ms % 1000);
-	return `${seconds}.${millis.toString().padStart(3, '0')}`;
-}
-
-function statsKey(item: AlgSetItemData): string {
-	return algToId(trainerAlgText(item.algorithm));
-}
-
-/** A row's pick key: the case, not the algorithm (a changed algorithm keeps the pick). */
-function pickKey(item: AlgSetItemData): string {
+/** A row's key: the case, not the algorithm (a changed algorithm keeps the pick). */
+function itemKey(item: AlgSetItemData): string {
 	return algSetCaseKey(item.category, item.case_name);
+}
+
+/** The set's rows in the table's shape, category by category. */
+function setRows(items: AlgSetItemData[]): CaseRow[] {
+	const inOrder = groupItemsByCategory(items).flatMap((group) => group.items);
+	return caseRows(
+		inOrder.map((item) => {
+			const algorithm = trainerAlgText(item.algorithm);
+			return {category: item.category, subset: item.subset || '', name: item.case_name, algorithm, algId: algToId(algorithm)};
+		}),
+		'category'
+	);
+}
+
+/** A button of the page: in the filters' row on a computer, an icon in the header on a phone. */
+interface PageAction {
+	icon: Icon;
+	label: string;
+	filled?: boolean;
+	/** The icon alone on a computer too. */
+	bare?: boolean;
+	disabled?: boolean;
+	title?: string;
+	onClick: (e: React.MouseEvent<HTMLElement>) => void;
 }
 
 export default function AlgSetPage() {
@@ -118,8 +135,9 @@ export default function AlgSetPage() {
 	const {dispatch} = useTrainerContext();
 	const me = useMe();
 	const online = useOnlineStatus();
-	useTrainerDb(); // flags and best times are live
-	const faces = usePatternFaces();
+	const dbVersion = useTrainerDb();
+	const phone = useIsMobile();
+	const switchRow = studySwitchPlacement('set', useGeneral('mobile_mode')) === 'row';
 	const actions = useSetActions();
 	const share = useShareAlgSet();
 
@@ -132,8 +150,10 @@ export default function AlgSetPage() {
 	});
 	const [reported, setReported] = useState(false);
 	const [busy, setBusy] = useState<string | null>(null);
-	const [sorting, setSorting] = useState<string[] | null>(null);
-	const [dragId, setDragId] = useState<string | null>(null);
+	const [sorting, setSorting] = useState(false);
+	const [groups, setGroups] = useState<string[]>([]);
+	const scrollRef = useRef<HTMLDivElement>(null);
+	const textsRef = useRef<HTMLDivElement>(null);
 	/** The page itself moved to a new code (reset link, or the server knew the set under a new one). */
 	const ownCodeChange = useRef<string | null>(null);
 
@@ -148,7 +168,8 @@ export default function AlgSetPage() {
 		let alive = true;
 		const cached = peekCachedAlgSet(code);
 		setView({code, set: cached, status: cached ? 'ready' : 'loading', fromCache: !!cached, changed: new Set()});
-		setSorting(null);
+		setSorting(false);
+		setGroups([]);
 		setReported(false);
 
 		loadAlgSet(code).then(({loaded, notFound}) => {
@@ -206,11 +227,24 @@ export default function AlgSetPage() {
 	}, [location.state]);
 
 	const items = useMemo(() => (set ? set.items.slice().sort((a, b2) => a.position - b2.position) : []), [set]);
-	const groups = useMemo(() => groupItemsByCategory(items), [items]);
-	const progress = progressCounts(items.map(statsKey), getLearnedStatus);
+	const itemOf = useMemo(() => new Map(items.map((item) => [itemKey(item), item])), [items]);
+	const rows = useMemo(() => setRows(items), [items, dbVersion]);
+	const categories = useMemo(() => new Set(rows.map((row) => row.category)), [rows]);
+	// A picked category whose last case left the set goes with it.
+	const shownGroups = useMemo(() => groups.filter((group) => categories.has(group)), [groups, categories]);
+	const list = useCaseList(rows, shownGroups);
+	const freshKeys = useMemo(
+		() => new Set(items.filter((item) => justAdded.has(item.id)).map(itemKey)),
+		[items, justAdded]
+	);
+	const notes = useMemo(
+		() =>
+			new Map(items.filter((item) => view.changed.has(item.id)).map((item) => [itemKey(item), t('trainer.sets.alg_changed')])),
+		[items, view.changed, t]
+	);
 
 	// Picked rows for the next study, like the normal trainer's checks. Nothing picked = the
-	// whole set (Study works as before). Kept per tab (lib/alg_sets/selection.ts) so the way back
+	// whole set. Kept per tab (lib/alg_sets/selection.ts) so the way back
 	// from training and a reload of the study screen keep the same pick.
 	const setId = set?.id || null;
 	const [picked, setPicked] = useState<string[]>(() => readSetSelection(setId));
@@ -219,32 +253,24 @@ export default function AlgSetPage() {
 	}, [setId]);
 	// A row the owner removed drops out of the pick on its own.
 	const pickedKeys = useMemo(() => {
-		const present = new Set(items.map(pickKey));
-		return picked.filter((key) => present.has(key));
-	}, [picked, items]);
-	const pickedSet = useMemo(() => new Set(pickedKeys), [pickedKeys]);
-	const pickedCount = pickedKeys.length;
+		return new Set(picked.filter((key) => itemOf.has(key)));
+	}, [picked, itemOf]);
+	// The rows are drawn once: what they call reads the current pick from here.
+	const pickedRef = useRef(pickedKeys);
+	pickedRef.current = pickedKeys;
 
-	function updatePicked(next: string[]) {
-		setPicked(next);
-		writeSetSelection(setId, next);
-	}
-
-	function togglePick(item: AlgSetItemData) {
-		const key = pickKey(item);
-		updatePicked(pickedSet.has(key) ? pickedKeys.filter((k) => k !== key) : [...pickedKeys, key]);
-	}
-
-	function toggleGroupPick(groupItems: AlgSetItemData[]) {
-		const keys = groupItems.map(pickKey);
-		const allPicked = keys.every((key) => pickedSet.has(key));
-		if (allPicked) {
-			const drop = new Set(keys);
-			updatePicked(pickedKeys.filter((key) => !drop.has(key)));
-		} else {
-			updatePicked([...pickedKeys, ...keys.filter((key) => !pickedSet.has(key))]);
-		}
-	}
+	const pick = useCallback(
+		(changed: CaseRow[], on: boolean) => {
+			const next = new Set(pickedRef.current);
+			for (const row of changed) {
+				if (on) next.add(checkedKey(row));
+				else next.delete(checkedKey(row));
+			}
+			setPicked([...next]);
+			writeSetSelection(setId, [...next]);
+		},
+		[setId]
+	);
 
 	function applySet(next: AlgSetData) {
 		setView((prev) => ({...prev, set: next, status: 'ready', fromCache: false}));
@@ -258,7 +284,7 @@ export default function AlgSetPage() {
 
 	// ── Actions ─────────────────────────────────────────────────────────
 
-	function study() {
+	function start() {
 		if (!set) return;
 		if (!me) {
 			history.push(loginRedirectPath(here));
@@ -356,7 +382,7 @@ export default function AlgSetPage() {
 				icon: <ArrowsDownUp size={18} weight="bold" />,
 				disabled: !canWrite || items.length < 2,
 				note: !canWrite ? offlineNote : undefined,
-				onSelect: () => setSorting(items.map((item) => item.id)),
+				onSelect: () => setSorting(true),
 			},
 		];
 		if (set.visibility !== 'private') {
@@ -386,89 +412,59 @@ export default function AlgSetPage() {
 		actions.openMenu(set.name, list, anchorOf(e.currentTarget));
 	}
 
-	function rowMenu(item: AlgSetItemData, e: React.MouseEvent<HTMLElement>) {
-		if (!set) return;
-		const anchor = anchorOf(e.currentTarget);
-		actions.openMenu(item.case_name, [
-			{
-				id: 'details',
-				label: t('trainer.sets.row_details'),
-				icon: <Info size={18} weight="bold" />,
-				onSelect: () => openRow(item),
-			},
-			{
-				id: 'variant',
-				label: t('trainer.sets.change_algorithm'),
-				icon: <Swap size={18} weight="bold" />,
-				disabled: !canWrite,
-				note: offlineNote,
-				onSelect: () => changeAlgorithm(item),
-			},
-			{
-				id: 'remove',
-				label: t('trainer.sets.remove_from_set'),
-				icon: <X size={18} weight="bold" />,
-				danger: true,
-				disabled: !canWrite,
-				note: offlineNote,
-				onSelect: () => removeItem(item),
-			},
-		], anchor);
-	}
-
-	function changeAlgorithm(item: AlgSetItemData) {
-		if (!set) return;
-		const setId = set.id;
-		reduxDispatch(
-			openModal(
-				<VariantSheet
-					category={item.category}
-					caseName={item.case_name}
-					current={item.algorithm}
-					signedIn={!!me}
-					onPick={async (algorithm) => {
-						const updated = await updateAlgSetItem(item.id, algorithm);
-						setView((prev) => {
-							if (!prev.set || prev.set.id !== setId) return prev;
-							const next = {
-								...prev.set,
-								items: prev.set.items.map((row) =>
-									row.id === item.id ? {...row, algorithm: updated.algorithm || algorithm} : row
-								),
-							};
-							rememberAlgSet(next);
-							return {...prev, set: next};
-						});
-					}}
-				/>,
-				{title: `${item.case_name} · ${t('trainer.sets.variant_title')}`, width: 460}
-			)
-		);
-	}
-
-	async function removeItem(item: AlgSetItemData) {
-		if (!set) return;
-		setBusy(`row:${item.id}`);
+	/** Gives the case another algorithm in the set. False when the server did not take it. */
+	async function changeAlgorithm(item: AlgSetItemData, algorithm: string): Promise<boolean> {
+		if (!set) return false;
 		try {
-			applySet(await removeAlgSetItems(set.id, [item.id]));
+			const updated = await updateAlgSetItem(item.id, algorithm);
+			setView((prev) => {
+				if (!prev.set || prev.set.id !== set.id) return prev;
+				const next = {
+					...prev.set,
+					items: prev.set.items.map((row) =>
+						row.id === item.id ? {...row, algorithm: updated.algorithm || algorithm} : row
+					),
+				};
+				rememberAlgSet(next);
+				return {...prev, set: next};
+			});
+			return true;
 		} catch (err) {
 			fail(err);
-		} finally {
-			setBusy(null);
+			return false;
 		}
 	}
 
-	async function finishSorting() {
-		if (!set || !sorting) return;
-		const before = items.map((item) => item.id);
-		if (before.join() === sorting.join()) {
-			setSorting(null);
+	function removeItem(item: AlgSetItemData) {
+		if (!set) return;
+		const remove = async () => {
+			try {
+				applySet(await removeAlgSetItems(set.id, [item.id]));
+			} catch (err) {
+				throw new Error(getGqlErrorMessage(err, t, 'trainer.sets.load_error'));
+			}
+		};
+		const title = t('trainer.sets.remove_from_set');
+		reduxDispatch(
+			openModal(<ConfirmModal hideInput buttonText={title} triggerAction={remove} />, {
+				title,
+				description: `${item.category}, ${caseTitle(item.case_name, t)}`,
+				width: 420,
+				compact: true,
+			})
+		);
+	}
+
+	async function saveOrder(ids: string[]) {
+		if (!set) return;
+		if (ids.join() === items.map((item) => item.id).join()) {
+			setSorting(false);
 			return;
 		}
 		setBusy('reorder');
 		try {
-			applySet(await reorderAlgSetItems(set.id, sorting));
-			setSorting(null);
+			applySet(await reorderAlgSetItems(set.id, ids));
+			setSorting(false);
 		} catch (err) {
 			fail(err);
 		} finally {
@@ -476,359 +472,9 @@ export default function AlgSetPage() {
 		}
 	}
 
-	function openRow(item: AlgSetItemData) {
-		reduxDispatch(
-			openModal(<RowDetailSheet item={item} faces={faces} />, {title: item.case_name, width: 460})
-		);
-	}
-
-	// ── Render ──────────────────────────────────────────────────────────
-
-	if (!set) {
-		if (view.status === 'loading') {
-			return (
-				<div className={b('page', {set: true})}>
-					<div className={b('set-head')}>
-						{preview ? (
-							<>
-								<h1 className={b('set-name')}>{preview.name}</h1>
-								<p className={b('set-meta')}>
-									{preview.owner} · {t('trainer.sets.count', {count: preview.count})}
-								</p>
-							</>
-						) : null}
-						<p className={b('status')}>
-							<CircleNotch className="spin" size={18} aria-hidden="true" /> {t('trainer.sets.loading')}
-						</p>
-					</div>
-				</div>
-			);
-		}
-		const message =
-			view.status === 'not_found'
-				? t('alg_set_errors.not_found')
-				: view.status === 'offline'
-					? t('trainer.sets.offline_needed')
-					: t('trainer.sets.load_error');
-		return (
-			<div className={b('page', {set: true})}>
-				<div className={b('empty')}>
-					{view.status === 'offline' ? <WifiSlash size={28} aria-hidden="true" /> : null}
-					<p>{message}</p>
-					<Button gray text={t('trainer.sets.go_community')} to={COMMUNITY_PATH} />
-				</div>
-			</div>
-		);
-	}
-
-	const showShare = isOwner || set.visibility === 'public';
-	const sortingItems = sorting
-		? sorting.map((id) => items.find((item) => item.id === id)).filter((item): item is AlgSetItemData => !!item)
-		: null;
-
-	const renderRow = (item: AlgSetItemData, index: number) => {
-		const key = statsKey(item);
-		const learned = me ? getLearnedStatus(key) : 0;
-		const best = me ? getBestTime(key) : null;
-		const changed = view.changed.has(item.id);
-		const rowBusy = busy === `row:${item.id}`;
-		const isPicked = !sorting && pickedSet.has(pickKey(item));
-		return (
-			<li
-				key={item.id}
-				className={b('row', {
-					sorting: !!sorting,
-					dragging: dragId === item.id,
-					added: justAdded.has(item.id),
-					picked: isPicked,
-				})}
-				draggable={!!sorting}
-				onDragStart={sorting ? () => setDragId(item.id) : undefined}
-				onDragOver={sorting ? (e) => e.preventDefault() : undefined}
-				onDrop={
-					sorting
-						? (e) => {
-								e.preventDefault();
-								if (dragId) setSorting((ids) => (ids ? moveIdTo(ids, dragId, item.id) : ids));
-								setDragId(null);
-							}
-						: undefined
-				}
-				onDragEnd={sorting ? () => setDragId(null) : undefined}
-			>
-				{/* A tap picks the row for the next study, as a card does in the normal trainer. */}
-				<button
-					type="button"
-					className={b('row-main')}
-					onClick={() => !sorting && togglePick(item)}
-					disabled={!!sorting}
-					aria-pressed={sorting ? undefined : isPicked}
-				>
-					{!sorting ? (
-						<span className={b('row-check', {checked: isPicked})} aria-hidden="true">
-							{isPicked ? <Check size={14} weight="bold" /> : <Plus size={14} />}
-						</span>
-					) : null}
-					<span className={b('row-pattern')}>
-						<CasePattern category={item.category} algorithm={trainerAlgText(item.algorithm)} {...facesFor(item.category, faces)} fit />
-					</span>
-					<span className={b('row-body')}>
-						<span className={b('row-head')}>
-							<span className={b('row-name')}>{item.case_name}</span>
-							{sorting ? <span className={b('badge')}>{item.category}</span> : null}
-							{changed ? <span className={b('changed-tag')}>{t('trainer.sets.alg_changed')}</span> : null}
-						</span>
-						<code className={b('row-alg')}>{item.algorithm}</code>
-					</span>
-					{!sorting && me ? (
-						<span className={b('row-stats')}>
-							{best ? (
-								<span className={b('row-best')}>
-									<span className={b('row-best-label')}>{t('trainer.card_best')}</span>
-									{formatBestTime(best)}
-								</span>
-							) : null}
-							{learned > 0 ? (
-								<BookmarkSimple
-									className={b('row-flag', {learned: learned === 2, learning: learned === 1})}
-									size={18}
-									weight="fill"
-									aria-label={learned === 2 ? t('trainer.sets.flag_learned') : t('trainer.sets.flag_learning')}
-								/>
-							) : null}
-						</span>
-					) : null}
-				</button>
-				{sorting ? (
-					<span className={b('row-move')}>
-						<button
-							type="button"
-							className={b('icon-button')}
-							disabled={index === 0}
-							onClick={() => setSorting((ids) => (ids ? moveId(ids, item.id, -1) : ids))}
-							aria-label={t('trainer.sets.move_up')}
-						>
-							<ArrowUp size={18} weight="bold" />
-						</button>
-						<button
-							type="button"
-							className={b('icon-button')}
-							disabled={index === (sortingItems?.length || 0) - 1}
-							onClick={() => setSorting((ids) => (ids ? moveId(ids, item.id, 1) : ids))}
-							aria-label={t('trainer.sets.move_down')}
-						>
-							<ArrowDown size={18} weight="bold" />
-						</button>
-					</span>
-				) : isOwner ? (
-					<button
-						type="button"
-						className={b('icon-button')}
-						onClick={(e) => rowMenu(item, e)}
-						disabled={rowBusy}
-						aria-label={t('trainer.sets.more_actions')}
-						title={t('trainer.sets.more_actions')}
-					>
-						{rowBusy ? <CircleNotch className="spin" size={18} /> : <DotsThreeVertical size={20} weight="bold" />}
-					</button>
-				) : (
-					<button
-						type="button"
-						className={b('icon-button')}
-						onClick={() => openRow(item)}
-						aria-label={`${item.case_name}: ${t('trainer.sets.row_details')}`}
-						title={t('trainer.sets.row_details')}
-					>
-						<Info size={20} weight="bold" />
-					</button>
-				)}
-			</li>
-		);
-	};
-
-	return (
-		<div className={b('page', {set: true})}>
-			<div className={b('set-layout')}>
-				<aside className={b('set-head')}>
-					{set.hidden && isOwner ? (
-						<p className={b('banner', {warning: true})} role="status">
-							<EyeSlash size={16} weight="bold" aria-hidden="true" />
-							{t('trainer.sets.hidden_banner')}
-						</p>
-					) : null}
-					{view.fromCache && !online ? (
-						<p className={b('banner')} role="status">
-							<WifiSlash size={16} weight="bold" aria-hidden="true" />
-							{t('trainer.sets.offline_copy')}
-						</p>
-					) : null}
-
-					<div className={b('set-title-row')}>
-						<h1 className={b('set-name')}>{set.name}</h1>
-						<button
-							type="button"
-							className={b('icon-button')}
-							onClick={isOwner ? ownerMenu : (e) => actions.openMenu(set.name, otherMenu(), anchorOf(e.currentTarget))}
-							aria-label={t('trainer.sets.more_actions')}
-							title={t('trainer.sets.more_actions')}
-							hidden={!isOwner && !me}
-						>
-							<DotsThreeVertical size={22} weight="bold" />
-						</button>
-					</div>
-
-					<OwnerChip owner={set.owner} />
-					{set.description ? <p className={b('set-description')}>{set.description}</p> : null}
-
-					<p className={b('set-meta')}>
-						<span>{t('trainer.sets.count', {count: set.item_count || items.length})}</span>
-						{set.visibility !== 'private' ? (
-							<span>{t('trainer.sets.saves_count', {count: set.save_count})}</span>
-						) : null}
-						<VisibilityTag visibility={set.visibility} />
-					</p>
-					{me && items.length > 0 ? (
-						<p className={b('set-meta')}>{t('trainer.sets.progress', progress)}</p>
-					) : null}
-					<CategoryBadges categories={groups.map((g) => g.category)} max={8} />
-
-					<div className={b('set-actions')}>
-						<StudyModeSwitch block />
-						<Button
-							primary
-							large
-							fullWidth
-							icon={<Play weight="fill" />}
-							iconFirst
-							text={pickedCount > 0 ? t('trainer.sets.study_selected', {count: pickedCount}) : t('trainer.sets.study')}
-							disabled={items.length === 0 || !!sorting}
-							onClick={study}
-						/>
-						{pickedCount > 0 && !sorting ? (
-							<p className={b('pick-note')}>
-								<span>{t('trainer.sets.selected_count', {count: pickedCount})}</span>
-								<button type="button" className={b('text-button')} onClick={() => updatePicked([])}>
-									{t('trainer.deselect_all')}
-								</button>
-							</p>
-						) : null}
-						<div className={b('set-actions-row')}>
-							{isOwner ? (
-								<Button
-									gray
-									fullWidth
-									icon={<Plus weight="bold" />}
-									iconFirst
-									text={t('trainer.sets.add_algorithms')}
-									disabled={!canWrite || !!sorting}
-									title={!canWrite ? offlineNote : undefined}
-									onClick={() => history.push(buildSetPath(set, true))}
-								/>
-							) : (
-								<Button
-									gray
-									fullWidth
-									icon={<BookmarkSimple weight={set.is_saved ? 'fill' : 'bold'} />}
-									iconFirst
-									text={set.is_saved ? t('trainer.sets.unsave') : t('trainer.sets.save')}
-									loading={busy === 'save'}
-									disabled={busy === 'save' || (!!me && !canWrite)}
-									title={me && !canWrite ? offlineNote : undefined}
-									onClick={toggleSave}
-								/>
-							)}
-							{showShare ? (
-								<Button
-									gray
-									fullWidth
-									icon={<LinkSimple weight="bold" />}
-									iconFirst
-									text={t('trainer.sets.share')}
-									onClick={isOwner ? shareOwn : () => share(set)}
-								/>
-							) : null}
-						</div>
-					</div>
-				</aside>
-
-				<section className={b('set-rows')}>
-					{sorting ? (
-						<div className={b('sort-bar')}>
-							<span>{t('trainer.sets.reorder_hint')}</span>
-							<span className={b('sort-bar-actions')}>
-								<Button gray text={t('trainer.sets.cancel')} onClick={() => setSorting(null)} disabled={busy === 'reorder'} />
-								<Button
-									primary
-									text={t('trainer.sets.done')}
-									loading={busy === 'reorder'}
-									disabled={busy === 'reorder'}
-									onClick={finishSorting}
-								/>
-							</span>
-						</div>
-					) : null}
-
-					{items.length === 0 ? (
-						<div className={b('empty')}>
-							<p>{t('trainer.sets.empty_set')}</p>
-							{isOwner ? (
-								<Button
-									primary
-									icon={<Plus weight="bold" />}
-									iconFirst
-									text={t('trainer.sets.add_algorithms')}
-									disabled={!canWrite}
-									onClick={() => history.push(buildSetPath(set, true))}
-								/>
-							) : null}
-						</div>
-					) : sortingItems ? (
-						<ol className={b('rows')}>{sortingItems.map(renderRow)}</ol>
-					) : (
-						groups.map((group) => {
-							const groupAllPicked = group.items.every((item) => pickedSet.has(pickKey(item)));
-							return (
-								<div key={group.category} className={b('group')}>
-									<div className={b('group-head')}>
-										<h2 className={b('group-title')}>
-											{group.category}
-											<span className={b('group-count')}>{group.items.length}</span>
-										</h2>
-										<button type="button" className={b('group-pick')} onClick={() => toggleGroupPick(group.items)}>
-											{groupAllPicked ? t('trainer.deselect_all') : t('trainer.select_all')}
-										</button>
-									</div>
-									<ul className={b('rows')}>{group.items.map(renderRow)}</ul>
-								</div>
-							);
-						})
-					)}
-
-					{!me ? (
-						<p className={b('signin-note')}>
-							<Link to={loginRedirectPath(here)}>{t('trainer.sets.signin_hint')}</Link>
-						</p>
-					) : null}
-				</section>
-			</div>
-
-			{/* Phone and tablet: the Study button sits above the rows, out of sight while picking. */}
-			{pickedCount > 0 && !sorting ? (
-				<div className={b('pick-bar')}>
-					<span className={b('pick-bar-count')}>{t('trainer.sets.selected_count', {count: pickedCount})}</span>
-					<span className={b('pick-bar-actions')}>
-						<Button gray text={t('trainer.deselect_all')} onClick={() => updatePicked([])} />
-						<Button primary icon={<Play weight="fill" />} iconFirst text={t('trainer.sets.study')} onClick={study} />
-					</span>
-				</div>
-			) : null}
-
-			{actions.menuElement}
-		</div>
-	);
-
-	function otherMenu(): SheetAction[] {
-		return [
+	function otherMenu(e: React.MouseEvent<HTMLElement>) {
+		if (!set) return;
+		const list: SheetAction[] = [
 			{
 				id: 'report',
 				label: reported ? t('trainer.sets.reported') : t('trainer.sets.report'),
@@ -838,5 +484,219 @@ export default function AlgSetPage() {
 				onSelect: report,
 			},
 		];
+		actions.openMenu(set.name, list, anchorOf(e.currentTarget));
 	}
+
+	// ── Render ──────────────────────────────────────────────────────────
+
+	const title = <PageTitle pageName={shownName || preview?.name || t('trainer.hub.set_crumb')} heading={phone} />;
+
+	if (!set) {
+		return (
+			<>
+				{title}
+				<SetFrame>
+					{view.status === 'loading' ? (
+						<>
+							{preview ? (
+								<header className={cases('head')}>
+									<div className={cases('intro')}>
+										{phone ? null : <h1 className={cases('title')}>{preview.name}</h1>}
+										<div className={b('meta')}>
+											<span>{preview.owner}</span>
+											<span>{t('trainer.sets.count', {count: preview.count})}</span>
+										</div>
+									</div>
+								</header>
+							) : null}
+							<p className={b('status')}>
+								<CircleNotch className="spin" size={18} aria-hidden="true" /> {t('trainer.sets.loading')}
+							</p>
+						</>
+					) : (
+						<div className={b('empty')}>
+							{view.status === 'offline' ? <WifiSlash size={28} aria-hidden="true" /> : null}
+							<p>
+								{view.status === 'not_found'
+									? t('alg_set_errors.not_found')
+									: view.status === 'offline'
+										? offlineNote
+										: t('trainer.sets.load_error')}
+							</p>
+							<Button gray text={t('trainer.sets.go_community')} to={COMMUNITY_PATH} />
+						</div>
+					)}
+				</SetFrame>
+			</>
+		);
+	}
+
+	if (sorting) {
+		return (
+			<>
+				{title}
+				<SetOrder items={items} saving={busy === 'reorder'} onSave={saveOrder} onCancel={() => setSorting(false)} />
+			</>
+		);
+	}
+
+	const addAlgorithms = () => history.push(buildSetPath(set, true));
+	const buttons: PageAction[] = [];
+	if (phone && set.description) {
+		buttons.push({
+			icon: Info,
+			label: t('trainer.sets.about'),
+			onClick: () => textsRef.current?.scrollIntoView({behavior: 'smooth'}),
+		});
+	}
+	if (isOwner) {
+		buttons.push({
+			icon: Plus,
+			label: t('trainer.sets.add_algorithms'),
+			disabled: !canWrite,
+			title: canWrite ? undefined : offlineNote,
+			onClick: addAlgorithms,
+		});
+	} else {
+		buttons.push({
+			icon: BookmarkSimple,
+			label: set.is_saved ? t('trainer.sets.unsave') : t('trainer.sets.save'),
+			filled: set.is_saved,
+			disabled: busy === 'save' || (!!me && !canWrite),
+			title: me && !canWrite ? offlineNote : undefined,
+			onClick: toggleSave,
+		});
+	}
+	if (isOwner || set.visibility === 'public') {
+		buttons.push({icon: LinkSimple, label: t('trainer.sets.share'), onClick: isOwner ? shareOwn : () => share(set)});
+	}
+	if (me) {
+		buttons.push({
+			icon: DotsThreeVertical,
+			label: t('trainer.sets.more_actions'),
+			bare: true,
+			onClick: isOwner ? ownerMenu : otherMenu,
+		});
+	}
+	const pageActions = buttons.map(({icon: ActionIcon, label, filled, bare, ...button}) => (
+		<button
+			key={label}
+			type="button"
+			{...button}
+			className={phone ? cases('info') : cases('action', {icon: bare})}
+			aria-label={label}
+			title={button.title ?? (phone || bare ? label : undefined)}
+		>
+			<ActionIcon size={phone || bare ? 20 : 16} weight={filled ? 'fill' : phone ? 'regular' : 'bold'} aria-hidden="true" />
+			{phone || bare ? null : label}
+		</button>
+	));
+
+	const meta = (
+		<div className={b('meta', {page: true})}>
+			<OwnerChip owner={set.owner} />
+			<VisibilityTag visibility={set.visibility} />
+			{set.visibility !== 'private' ? <span>{t('trainer.sets.saves_count', {count: set.save_count})}</span> : null}
+		</div>
+	);
+
+	return (
+		<>
+			{title}
+			<SetFrame
+				extra={phone ? pageActions : null}
+				setName={set.name}
+				scrollRef={scrollRef}
+				footer={
+					rows.length ? (
+						<StudyBar
+							cards={rows.filter((row) => pickedKeys.has(checkedKey(row))).map(cardOf)}
+							whole={rows.length}
+							onClear={() => pick(rows, false)}
+							onStart={start}
+						/>
+					) : null
+				}
+			>
+				{set.hidden && isOwner ? (
+					<p className={b('banner', {warning: true})} role="status">
+						<EyeSlash size={16} weight="bold" aria-hidden="true" />
+						{t('trainer.sets.hidden_banner')}
+					</p>
+				) : null}
+				{view.fromCache && !online ? (
+					<p className={b('banner')} role="status">
+						<WifiSlash size={16} weight="bold" aria-hidden="true" />
+						{t('trainer.sets.offline_copy')}
+					</p>
+				) : null}
+
+				{switchRow ? <StudyModeSwitch block /> : null}
+				{phone ? meta : null}
+				<header className={cases('head')}>
+					{phone ? null : (
+						<div className={cases('intro')}>
+							<h1 className={cases('title')}>{set.name}</h1>
+							{set.description ? <p className={cases('intro-text')}>{set.description}</p> : null}
+							{meta}
+						</div>
+					)}
+					{rows.length ? <CaseProgress rows={rows} /> : null}
+				</header>
+
+				{rows.length ? (
+					<div className={cases('card')}>
+						<CaseBrowser
+							rows={rows}
+							list={list}
+							grouped={categories.size > 1}
+							groupName={t('trainer.category')}
+							groups={shownGroups}
+							onGroups={setGroups}
+							phone={phone}
+							actions={pageActions}
+							checkedKeys={pickedKeys}
+							freshKeys={freshKeys}
+							notes={notes}
+							onCheck={pick}
+							setCase={(row) => {
+								const item = itemOf.get(checkedKey(row))!;
+								return {
+									onPick: isOwner ? (algorithm) => changeAlgorithm(item, algorithm) : null,
+									onRemove: isOwner ? () => removeItem(item) : undefined,
+									offNote: canWrite ? undefined : offlineNote,
+								};
+							}}
+							scrollRef={scrollRef}
+						/>
+					</div>
+				) : (
+					<div className={b('empty')}>
+						<p>{t('trainer.sets.empty_set')}</p>
+						{phone ? null : <div className={b('empty-actions')}>{pageActions}</div>}
+						{phone && isOwner ? (
+							<Button
+								primary
+								icon={<Plus weight="bold" />}
+								iconFirst
+								text={t('trainer.sets.add_algorithms')}
+								disabled={!canWrite}
+								onClick={addAlgorithms}
+							/>
+						) : null}
+					</div>
+				)}
+
+				<div ref={textsRef} className={cases('texts')}>
+					{phone && set.description ? <p className={cases('text')}>{set.description}</p> : null}
+					{me ? null : (
+						<Link className={cases('link')} to={loginRedirectPath(here)}>
+							{t('trainer.sets.signin_hint')}
+						</Link>
+					)}
+				</div>
+			</SetFrame>
+			{actions.menuElement}
+		</>
+	);
 }

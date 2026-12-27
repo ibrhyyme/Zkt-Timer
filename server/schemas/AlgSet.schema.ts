@@ -140,6 +140,16 @@ export class SavedAlgSet {
 	unavailable: boolean;
 }
 
+/** Every algorithm of one set, by position: what the card's "learned" count is made from. */
+@ObjectType()
+export class AlgSetAlgorithms {
+	@Field()
+	set_id: string;
+
+	@Field(() => [String])
+	algorithms: string[];
+}
+
 @ObjectType()
 export class MyAlgSets {
 	@Field(() => [AlgSetSummary])
@@ -147,6 +157,10 @@ export class MyAlgSets {
 
 	@Field(() => [SavedAlgSet])
 	saved: SavedAlgSet[];
+
+	/** Own sets and the saved ones that are still shared, one entry per set with rows. */
+	@Field(() => [AlgSetAlgorithms])
+	algorithms: AlgSetAlgorithms[];
 }
 
 @ObjectType()

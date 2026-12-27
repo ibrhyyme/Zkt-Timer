@@ -1,0 +1,85 @@
+@import '../../../styles/config';
+
+// The solve card's video: a 9:16 frame that holds the progress and then the video, so nothing
+// moves when it is ready.
+.#{$namespace}-solve-video {
+	display: flex;
+	flex-direction: column;
+	gap: $zt-space-4;
+
+	&__frame {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		align-self: center;
+		height: min(56vh, 520px);
+		aspect-ratio: 9 / 16;
+		border: 1px solid $zt-divider;
+		overflow: hidden;
+	}
+
+	&__player {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	&__making {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: $zt-space-3;
+		width: 100%;
+		padding: $zt-space-4;
+		text-align: center;
+	}
+
+	&__label {
+		font-size: 0.9rem;
+		font-weight: 600;
+	}
+
+	&__bar {
+		width: 100%;
+		height: 8px;
+		border-radius: $zt-radius-full;
+		background: $zt-control-bg;
+		overflow: hidden;
+	}
+
+	&__fill {
+		height: 100%;
+		background: rgb(var(--primary-color));
+	}
+
+	&__percent {
+		font-family: $zt-font-mono;
+		font-size: 0.9rem;
+		font-weight: 600;
+	}
+
+	&__actions {
+		display: flex;
+		gap: $zt-space-2;
+	}
+
+	&__problem {
+		margin: 0;
+		padding: $zt-space-4 0;
+		line-height: 1.5;
+	}
+
+	&__upsell {
+		align-self: center;
+		min-height: $zt-control-h-sm;
+		padding: 0 $zt-space-2;
+		border: none;
+		border-radius: $zt-radius-sm;
+		background: none;
+		color: rgb(var(--primary-color));
+		font-size: 0.8rem;
+		font-weight: 600;
+		cursor: pointer;
+		@include zt-focus-ring;
+	}
+}

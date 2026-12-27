@@ -25,9 +25,10 @@ describe('signed-out access (2.4)', () => {
 });
 
 describe('study mode switch placement (2.2)', () => {
-	it('desktop: in the header on the category list, a category and in training', () => {
+	it('desktop: in the header on the category list, a category, a set and in training', () => {
 		expect(studySwitchPlacement('catalog', false)).toBe('header');
 		expect(studySwitchPlacement('selection', false)).toBe('header');
+		expect(studySwitchPlacement('set', false)).toBe('header');
 		expect(studySwitchPlacement('training', false)).toBe('header');
 	});
 
@@ -38,15 +39,15 @@ describe('study mode switch placement (2.2)', () => {
 		}
 	});
 
-	it('mobile: a row on the category list and a category, in the header in training', () => {
+	it('mobile: a row on the category list, a category and a set, in the header in training', () => {
 		expect(studySwitchPlacement('catalog', true)).toBe('row');
 		expect(studySwitchPlacement('selection', true)).toBe('row');
+		expect(studySwitchPlacement('set', true)).toBe('row');
 		expect(studySwitchPlacement('training', true)).toBe('header');
 	});
 
-	it('never on the set page (it draws its own), the picker, the hub or the Trainers page', () => {
+	it('never on the picker, the hub or the Trainers page', () => {
 		for (const mobile of [false, true]) {
-			expect(studySwitchPlacement('set', mobile)).toBeNull();
 			expect(studySwitchPlacement('set-add', mobile)).toBeNull();
 			expect(studySwitchPlacement('landing', mobile)).toBeNull();
 			expect(studySwitchPlacement('modes', mobile)).toBeNull();

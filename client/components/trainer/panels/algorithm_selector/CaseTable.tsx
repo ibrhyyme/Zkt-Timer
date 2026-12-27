@@ -1,6 +1,6 @@
 /**
- * CaseTable: the cases of a category page, a row each under their group's head. The box at the
- * start of a row selects the case for studying, a press elsewhere opens it. A phone shows the
+ * CaseTable: the cases of a category's page, of a set's or of the set picker, a row each under
+ * their group's head. The box at the start of a row selects the case, a press elsewhere opens it. A phone shows the
  * picture, the name, the Ao5 and the mark; the rest is a press away.
  *
  * Up to 200 rows are all in the page, for the browser's search and for search engines (hence the
@@ -33,20 +33,30 @@ const HEAD_HEIGHT = 34;
 const ROW_HEIGHT = 48;
 const PHONE_ROW_HEIGHT = 54;
 
-function CheckBox({checked, some = false, label, onChange}: {checked: boolean; some?: boolean; label: string; onChange: (on: boolean) => void}) {
+interface CheckBoxProps {
+	checked: boolean;
+	some?: boolean;
+	/** Ticked for good: the case is in the set already. */
+	locked?: boolean;
+	label: string;
+	onChange: (on: boolean) => void;
+}
+
+function CheckBox({checked, some = false, locked = false, label, onChange}: CheckBoxProps) {
 	return (
 		<label className={b('check')} onClick={(e) => e.stopPropagation()}>
 			<input
 				type="checkbox"
 				className={b('check-input')}
 				checked={checked}
+				disabled={locked}
 				aria-label={label}
 				ref={(input) => {
 					if (input) input.indeterminate = some;
 				}}
 				onChange={(e) => onChange(e.target.checked)}
 			/>
-			<span className={b('check-box', {on: checked || some})} aria-hidden="true">
+			<span className={b('check-box', {on: checked || some, locked})} aria-hidden="true">
 				{checked ? <Check size={12} weight="bold" /> : some ? <Minus size={12} weight="bold" /> : null}
 			</span>
 		</label>
@@ -57,6 +67,12 @@ interface RowProps {
 	row: CaseRow;
 	checked: boolean;
 	open: boolean;
+	/** Cannot be selected (CheckBoxProps.locked). */
+	locked: boolean;
+	/** Just added to the set: a short highlight. */
+	fresh: boolean;
+	/** A word about the case under its name. */
+	note?: string;
 	topFace: CubeFace;
 	frontFace: CubeFace;
 	/** Draws the row again when the pattern files are there. */
@@ -65,7 +81,7 @@ interface RowProps {
 	onCheck: (rows: CaseRow[], on: boolean) => void;
 }
 
-const CaseTableRow = memo(function CaseTableRow({row, checked, open, topFace, frontFace, onOpen, onCheck}: RowProps) {
+const CaseTableRow = memo(function CaseTableRow({row, checked, open, locked, fresh, note, topFace, frontFace, onOpen, onCheck}: RowProps) {
 	const {t, i18n} = useTranslation();
 	const slot = row.slot ? t(`trainer.f2l_slot_${row.slot}`) : '';
 	const name = caseTitle(row.name, t);
@@ -73,9 +89,9 @@ const CaseTableRow = memo(function CaseTableRow({row, checked, open, topFace, fr
 	const mark = t(MARK_LABELS[row.status]);
 
 	return (
-		<div role="row" className={b('row', {checked, open})} onClick={() => onOpen(row)}>
+		<div role="row" className={b('row', {checked, open, fresh})} onClick={() => onOpen(row)}>
 			<span role="cell" className={b('cell', {check: true})}>
-				<CheckBox checked={checked} label={name} onChange={(on) => onCheck([row], on)} />
+				<CheckBox checked={checked || locked} locked={locked} label={name} onChange={(on) => onCheck([row], on)} />
 			</span>
 			<span role="cell" className={b('cell', {pic: true})}>
 				<CasePattern
@@ -93,7 +109,7 @@ const CaseTableRow = memo(function CaseTableRow({row, checked, open, topFace, fr
 				</button>
 				<span className={b('detail')}>
 					{slot ? <span className={b('slot')}>{slot}</span> : null}
-					<span className={b('studied')}>{last || t('trainer.cases.never')}</span>
+					<span className={b(note ? 'note' : 'studied')}>{note || last || t('trainer.cases.never')}</span>
 				</span>
 			</span>
 			<span role="cell" className={b('cell', {alg: true})}>
@@ -130,13 +146,30 @@ interface Props extends Pick<RowProps, 'topFace' | 'frontFace' | 'patterns' | 'o
 	onSort: (sort: CaseSort | null) => void;
 	/** Keys of the selected cases (checkedKey). */
 	checkedKeys: Set<string>;
+	/** Keys of the cases that cannot be selected, of the ones just added, and words under names. */
+	lockedKeys?: Set<string>;
+	freshKeys?: Set<string>;
+	notes?: Map<string, string>;
 	openKey: string | null;
 	phone: boolean;
 	/** The page's scroll container. */
 	scrollRef: RefObject<HTMLDivElement>;
 }
 
-export default function CaseTable({rows, grouped, sort, onSort, checkedKeys, openKey, phone, scrollRef, ...row}: Props) {
+export default function CaseTable({
+	rows,
+	grouped,
+	sort,
+	onSort,
+	checkedKeys,
+	lockedKeys,
+	freshKeys,
+	notes,
+	openKey,
+	phone,
+	scrollRef,
+	...row
+}: Props) {
 	const {t} = useTranslation();
 	const bodyRef = useRef<HTMLDivElement>(null);
 	const items = useMemo(() => tableItems(rows, grouped), [rows, grouped]);
@@ -168,7 +201,9 @@ export default function CaseTable({rows, grouped, sort, onSort, checkedKeys, ope
 	const end = windowed ? Math.min(range[1], items.length) : items.length;
 
 	const countChecked = (list: CaseRow[]) => list.filter((item) => checkedKeys.has(checkedKey(item))).length;
-	const checkedCount = useMemo(() => countChecked(rows), [rows, checkedKeys]);
+	const free = (list: CaseRow[]) => (lockedKeys?.size ? list.filter((item) => !lockedKeys.has(checkedKey(item))) : list);
+	const selectable = useMemo(() => free(rows), [rows, lockedKeys]);
+	const checkedCount = useMemo(() => countChecked(selectable), [selectable, checkedKeys]);
 
 	const heading = (column: SortColumn, label: string) => {
 		const on = sort?.column === column;
@@ -185,7 +220,7 @@ export default function CaseTable({rows, grouped, sort, onSort, checkedKeys, ope
 			</span>
 		);
 	};
-	const allLabel = t('trainer.cases.select_all', {n: rows.length});
+	const allLabel = t('trainer.cases.select_all', {n: selectable.length});
 
 	return (
 		<div
@@ -197,10 +232,11 @@ export default function CaseTable({rows, grouped, sort, onSort, checkedKeys, ope
 			<div role="row" className={b('row', {head: true})}>
 				<span role="columnheader" className={b('cell', {check: true, head: true})}>
 					<CheckBox
-						checked={rows.length > 0 && checkedCount === rows.length}
-						some={checkedCount > 0 && checkedCount < rows.length}
+						checked={selectable.length > 0 && checkedCount === selectable.length}
+						some={checkedCount > 0 && checkedCount < selectable.length}
+						locked={!selectable.length}
 						label={allLabel}
-						onChange={(on) => row.onCheck(rows, on)}
+						onChange={(on) => row.onCheck(selectable, on)}
 					/>
 				</span>
 				<span className={b('cell', {all: true, head: true})}>{allLabel}</span>
@@ -217,18 +253,31 @@ export default function CaseTable({rows, grouped, sort, onSort, checkedKeys, ope
 				{items.slice(start, end).map((item) => {
 					if (item.kind === 'case') {
 						const key = checkedKey(item.row);
-						return <CaseTableRow key={key} row={item.row} checked={checkedKeys.has(key)} open={openKey === key} {...row} />;
+						return (
+							<CaseTableRow
+								key={key}
+								row={item.row}
+								checked={checkedKeys.has(key)}
+								open={openKey === key}
+								locked={!!lockedKeys?.has(key)}
+								fresh={!!freshKeys?.has(key)}
+								note={notes?.get(key)}
+								{...row}
+							/>
+						);
 					}
-					const name = subsetLabel(t, item.subset);
-					const picked = countChecked(item.rows);
+					const name = subsetLabel(t, item.group);
+					const cases = free(item.rows);
+					const picked = countChecked(cases);
 					return (
-						<div key={`group ${item.subset}`} role="row" className={b('row', {group: true})}>
+						<div key={`group ${item.group}`} role="row" className={b('row', {group: true})}>
 							<span role="cell" className={b('cell', {check: true})}>
 								<CheckBox
-									checked={picked === item.rows.length}
-									some={picked > 0 && picked < item.rows.length}
+									checked={picked === cases.length}
+									some={picked > 0 && picked < cases.length}
+									locked={!cases.length}
 									label={name}
-									onChange={(on) => row.onCheck(item.rows, on)}
+									onChange={(on) => row.onCheck(cases, on)}
 								/>
 							</span>
 							<h2 role="cell" className={b('group')}>{name}</h2>

@@ -25,6 +25,7 @@ import { getStore } from '../../store';
 import { isPro } from '../../../lib/pro';
 import { serializeSmartTurnsCompact } from '../../../../shared/smart_cube/parse_turns';
 import { gyroFieldsForSave } from '../../../util/smart_cube/gyro_recorder';
+import { keepRecentMoves } from '../../../util/solve-reel/recent_moves';
 import { countHTM } from '../../../../shared/util/solve/move_counter';
 import { isMultiPhaseActive, serializePhaseSplits } from '../../../../shared/util/solve/multiphase';
 import { applySmartCubeTimeOffset, timerPageAppliesSmartOffset } from './smart_time_offset';
@@ -289,13 +290,17 @@ function stopLockedSolve(context: ITimerContext, finalTimeMilli?: number, overri
 			// Pro user: moves serialized to compact format + server creates method_steps.
 			// Free user: smart_turns stays null, method_steps not created, doesn't store in DB.
 			const me = getStore()?.getState()?.account?.me;
+			// The lenient window can include a move stamped just before the start; offsets
+			// are taken from whichever is earlier so none of them is negative.
+			const baseMs = Math.min(startTime, solutionTurns[0]?.completedAt ?? startTime);
+			const turnsForSave = solutionTurns.map((t: any) => ({ turn: t.turn, completedAt: t.completedAt }));
+			const compactTurns = serializeSmartTurnsCompact(turnsForSave, baseMs);
+			const gyroFields = gyroFieldsForSave(turnsForSave, baseMs);
+			// In memory only, on either plan: the solve card's video is made from them.
+			if (smartSolveId) keepRecentMoves(smartSolveId, compactTurns, gyroFields.smart_gyro);
 			if (isPro(me)) {
-				// The lenient window can include a move stamped just before the start; offsets
-				// are taken from whichever is earlier so none of them is negative.
-				const baseMs = Math.min(startTime, solutionTurns[0]?.completedAt ?? startTime);
-				const turnsForSave = solutionTurns.map((t: any) => ({ turn: t.turn, completedAt: t.completedAt }));
-				overridesCombined.smart_turns = serializeSmartTurnsCompact(turnsForSave, baseMs);
-				Object.assign(overridesCombined, gyroFieldsForSave(turnsForSave, baseMs));
+				overridesCombined.smart_turns = compactTurns;
+				Object.assign(overridesCombined, gyroFields);
 			} else {
 				overridesCombined.smart_turns = null;
 				overridesCombined.smart_rotations = null;

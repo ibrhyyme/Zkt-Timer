@@ -580,12 +580,10 @@
       "loading_list": "Se încarcă seturile",
       "load_error": "Nu s-a putut încărca. Verifică conexiunea și încearcă din nou.",
       "retry": "Reîncearcă",
+      "whole_set": "Tot setul",
+      "about": "Despre acest set",
       "add_algorithms": "Adaugă algoritmi",
       "study": "Exersează",
-      "study_selected_one": "Exersează selecția ({{count}})",
-      "study_selected_few": "Exersează selecția ({{count}})",
-      "study_selected_other": "Exersează selecția ({{count}})",
-      "row_details": "Detalii",
       "save": "Adaugă la seturile mele",
       "unsave": "Elimină din seturile mele",
       "share": "Partajează",
@@ -595,7 +593,6 @@
       "create": "Creează",
       "save_changes": "Salvează",
       "more_actions": "Mai multe acțiuni",
-      "change_algorithm": "Schimbă algoritmul",
       "remove_from_set": "Elimină din set",
       "reorder": "Reordonează",
       "reorder_hint": "Schimbă ordinea folosind săgețile sau prin tragere.",
@@ -622,7 +619,6 @@
       "sort_popular": "Populare",
       "puzzle_label": "Puzzle",
       "puzzle_all": "Toate puzzle-urile",
-      "variant_title": "Alege algoritmul",
       "variant_moves_one": "{{count}} mișcare",
       "variant_moves_few": "{{count}} mișcări",
       "variant_moves_other": "{{count}} de mișcări",
@@ -641,9 +637,6 @@
       "limit_items": "Un set poate conține cel mult 500 de algoritmi.",
       "picker": {
         "search_placeholder": "Caută cazuri sau grupuri",
-        "all_cases": "Toate cazurile",
-        "select_all": "Selectează tot",
-        "all_in_set": "Toate din set",
         "case_count_one": "{{count}} caz",
         "case_count_few": "{{count}} cazuri",
         "case_count_other": "{{count}} de cazuri",
@@ -654,15 +647,12 @@
         "more_results_one": "Se afișează primul {{count}} rezultat. Rafinează căutarea pentru a vedea mai multe.",
         "more_results_few": "Se afișează primele {{count}} rezultate. Rafinează căutarea pentru a vedea mai multe.",
         "more_results_other": "Se afișează primele {{count}} de rezultate. Rafinează căutarea pentru a vedea mai multe.",
-        "add": "Adaugă",
-        "clear": "Șterge selecția",
         "selected_title": "Selecția ta",
         "remove": "Elimină din selecție",
         "algorithm_chip": "Algoritm",
         "added_one": "{{count}} algoritm adăugat",
         "added_few": "{{count}} algoritmi adăugați",
-        "added_other": "{{count}} de algoritmi adăugați",
-        "back": "Înapoi"
+        "added_other": "{{count}} de algoritmi adăugați"
       },
       "add_to": {
         "button": "Adaugă în set",
@@ -4721,7 +4711,9 @@
     "when": "Când să fie creat videoul?",
     "when_asked": "Doar când cer eu",
     "when_every": "După fiecare rezolvare",
-    "make": "Creează video"
+    "make": "Creează video",
+    "as_video": "Distribuie ca video",
+    "no_moves": "Mișcările acestei rezolvări nu au fost salvate, așa că nu se poate face un video."
   },
   "smart_cube": {
     "puzzle_mismatch": "Cubul conectat este un {{cube}}, iar sesiunea este {{session}}. Schimbă tipul de puzzle sau conectează un smart cube de tip {{session}}.",
@@ -5491,8 +5483,8 @@
   "privacy": {
     "title": "Politica de confidențialitate și protecția datelor",
     "app_identity": "Aplicație: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Dezvoltator: İbrahim Yıldız.",
-    "last_update": "Ultima actualizare: 17 decembrie 2026",
-    "last_update_solve_video": "Ultima actualizare: 21 decembrie 2026",
+    "last_update": "Ultima actualizare: 28 decembrie 2026",
+    "last_update_solve_video": "Ultima actualizare: 28 decembrie 2026",
     "intro_1": "La ZKT Timer („Platforma”, „Noi”), punem mare preț pe securitatea și confidențialitatea datelor personale ale utilizatorilor noștri („Utilizatorul”, „Tu”). Această notificare a fost întocmită conform Legii turce nr. 6698 privind protecția datelor cu caracter personal („KVKK”) și legislației conexe, pentru a te informa cu privire la prelucrarea, stocarea și transferul datelor tale personale.",
     "intro_2": "Această notificare are rol informativ. Datele tale personale sunt prelucrate pe temeiurile legale menționate mai jos; acolo unde este necesar acordul tău explicit, acesta este cerut separat și clar.",
     "section_1_title": "1. Operatorul de date",
@@ -5520,7 +5512,7 @@
     "section_3_item_6": "<strong>Date despre dispozitiv și aplicație:</strong> Token pentru notificări push; rapoarte de eroare colectate prin Google Firebase Crashlytics fără a fi asociate unei persoane (modelul dispozitivului, sistemul de operare și versiunile aplicației, ale pachetului de actualizare și ale WebView-ului; nu sunt asociate contului tău); dispozitivul, sistemul de operare și versiunea aplicației când trimiți o cerere de asistență; numele dispozitivului și identificatorul Bluetooth al cuburilor smart și al timerelor conectate; modelul telefonului, sistemul de operare și măsurătorile senzorilor în timpul calibrării Magnet Timer; și, în timpul unui studiu de teren, înregistrări tehnice precum modelul telefonului, datele brute de la magnetometru, modelul cubului și nivelul bateriei cubului.",
     "section_3_item_7": "<strong>Date despre achiziții:</strong> Starea abonamentului Pro și ID-urile tranzacțiilor. Datele cardului tău nu ajung niciodată la noi; plățile sunt procesate de magazinul de aplicații prin care faci achiziția.",
     "section_3_item_8": "<strong>Comunicare și conținut comunitar:</strong> Mesaje, discuții din camere, raportări, solicitări de asistență și fotografiile sau clipurile video atașate acestora.",
-    "section_3_item_9": "<strong>Permisiuni pe dispozitiv:</strong> Bluetooth (conectarea cuburilor smart și a timerelor; pe Android 11 și versiuni anterioare, scanarea Bluetooth necesită și permisiunea de localizare, însă locația ta nu este colectată), microfon (semnalul timerului Stackmat este decodat doar pe dispozitiv și nu este înregistrat; dacă atașezi un clip video la o cerere de asistență, este trimis și sunetul acestuia), cameră foto (pentru a atașa o poză sau un video la o cerere de asistență) și calendar (pentru a adăuga competițiile alese în calendarul tău; evenimentele tale existente nu sunt citite) sunt solicitate atunci când folosești funcția respectivă. Permisiunea pentru notificări este solicitată după ce te conectezi; o poți refuza sau dezactiva oricând din setările dispozitivului.",
+    "section_3_item_9": "<strong>Permisiuni pe dispozitiv:</strong> Bluetooth (conectarea cuburilor smart și a timerelor; pe Android 11 și versiuni anterioare, scanarea Bluetooth necesită și permisiunea de localizare, însă locația ta nu este colectată), microfon (semnalul timerului Stackmat este decodat doar pe dispozitiv și nu este înregistrat; dacă atașezi un clip video la o cerere de asistență, este trimis și sunetul acestuia), cameră foto (pentru a atașa o poză sau un video la o cerere de asistență), biblioteca foto (doar pe iOS: permisiune doar de adăugare, pentru a salva video-ul rezolvării în galeria ta; fotografiile tale existente nu sunt citite) și calendar (pentru a adăuga competițiile alese în calendarul tău; evenimentele tale existente nu sunt citite) sunt solicitate atunci când folosești funcția respectivă. Video-ul rezolvării este creat pe dispozitivul tău și nu este trimis pe serverele noastre; părăsește dispozitivul doar dacă îl distribui tu. Permisiunea pentru notificări este solicitată după ce te conectezi; o poți refuza sau dezactiva oricând din setările dispozitivului.",
     "section_3_item_9_solve_video": "<strong>Permisiuni pe dispozitiv:</strong> Bluetooth (conectarea cuburilor smart și a timerelor; pe Android 11 și versiuni anterioare, scanarea Bluetooth necesită și permisiunea de localizare, însă locația ta nu este colectată), microfon (semnalul timerului Stackmat este decodat doar pe dispozitiv și nu este înregistrat; video-ul rezolvării se înregistrează cu sunet; dacă atașezi un clip video la o cerere de asistență, este trimis și sunetul acestuia), cameră foto (pentru a filma video-ul rezolvării și pentru a atașa o poză sau un video la o cerere de asistență), biblioteca foto (doar pe iOS: permisiune doar de adăugare, pentru a salva video-ul rezolvării în galeria ta; fotografiile tale existente nu sunt citite) și calendar (pentru a adăuga competițiile alese în calendarul tău; evenimentele tale existente nu sunt citite) sunt solicitate atunci când folosești funcția respectivă. Video-ul rezolvării este creat pe dispozitivul tău și nu este trimis pe serverele noastre; părăsește dispozitivul doar dacă îl distribui tu. Permisiunea pentru notificări este solicitată după ce te conectezi; o poți refuza sau dezactiva oricând din setările dispozitivului.",
     "section_3_item_10": "<strong>Rapoarte de eroare:</strong> Când apare o eroare pe site sau în aplicație, un raport tehnic (mesajul de eroare și locul din cod unde a apărut, navigatorul și sistemul de operare, pagina deschisă, versiunea aplicației, ultimii pași dinaintea erorii (paginile deschise, ce buton sau link a fost apăsat, cererile eșuate și întreruperile de conexiune) și, dacă ești conectat, contul tău) este trimis către propriul nostru server. Este folosit doar pentru a găsi și remedia erorile și pentru a le corela cu solicitările tale de asistență, nu este partajat cu terți și este șters dacă eroarea nu a mai apărut timp de 90 de zile. Pașii nu conțin ce scrii și nici conținutul mesajelor tale.",
     "section_4_title": "4. Metoda și temeiul legal pentru colectarea datelor cu caracter personal",
@@ -5867,6 +5859,10 @@
         "title": "Etapele în video-ul rezolvării",
         "desc": "Cu Pro, video-ul rezolvării arată Cross, F2L, OLL și PLL pe parcurs, cu TPS live. Ultimul cadru adaugă o bară a etapelor, numărul de mișcări și TPS-ul."
       },
+      "solve_video": {
+        "title": "Video-uri cu rezolvări mai vechi",
+        "desc": "Mișcările acestei rezolvări nu au fost salvate. Cu Basic poți face video-uri din rezolvările cu smart cube făcute cât timp aplicația e deschisă. Cu Pro, mișcările se salvează la fiecare rezolvare și poți face video-ul oricând."
+      },
       "room_climate": {
         "title": "Telecomanda AC în camere",
         "desc": "Câștigă runda și telecomanda e a ta. Tu decizi vremea din cameră."
@@ -5910,6 +5906,7 @@
       "reel_phases": "Etapa curentă se aprinde cât rezolvi",
       "reel_tps": "TPS live, numărul de mișcări în ultimul cadru",
       "reel_signature": "Video-ul e semnat ZKT TIMER PRO",
+      "video_any_solve": "Video din orice rezolvare salvată cu smart cube",
       "climate_remote": "Utilizatorul Pro care câștigă runda ia telecomanda",
       "climate_effects": "Zăpadă, gheață, caniculă și flăcări",
       "climate_readable": "Timpii și amestecările rămân mereu ușor de citit"

@@ -36,6 +36,7 @@ const FEATURE_HIGHLIGHTS: Record<string, readonly string[]> = {
 	magnet_start: ['magnet_lift', 'magnet_drop', 'magnet_setup'],
 	watch_timer: ['watch_lift', 'watch_stop', 'watch_alone'],
 	solve_reel: ['reel_phases', 'reel_tps', 'reel_signature'],
+	solve_video: ['video_any_solve', 'reel_phases', 'reel_tps'],
 };
 
 // The Pro page's clips (public/pro/<name>.mp4) for the upsells that have one. The clip

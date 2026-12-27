@@ -3,19 +3,18 @@ import { useTranslation } from 'react-i18next';
 import { useQuery } from '@apollo/client';
 import { SolveReplayDataDocument } from '../../../@types/generated/graphql';
 import ReconstructionVote from './ReconstructionVote';
-import { f2lSlotFaces } from '../util/f2l_slots';
 import { STICKER_PALETTE } from '../../timer/smart_cube/cube_view/cube_palette';
 import { useMe } from '../../../util/hooks/useMe';
 import { canSeeSmartAnalysis } from '../../../lib/pro';
 import { decodeGyroSamples } from '../../../../shared/smart_cube/gyro_codec';
-import { reconstructFromState } from '../../../../shared/smart_cube/state_reconstruction';
 import { useLastLayerAlgs } from './useLastLayerAlgs';
 import './SolutionInfo.scss';
 import CopyText from '../../common/copy_text/CopyText';
 import { getSolveStepsWithoutParents } from '../util/solution';
-import { getCrossRotation, getCrossSide, transformMoves } from '../util/cross_rotation';
+import { transformMoves } from '../util/cross_rotation';
 import { getStepDisplayName } from '../util/consts';
-import { insertUndone, keptSteps, stepMovesWithUndone, undoneRuns, withoutUndone } from '../util/undone_moves';
+import { stepMovesWithUndone } from '../util/undone_moves';
+import { readSolution, solutionParts } from '../util/solution_reading';
 import { useShortestCross } from '../util/useShortestCross';
 import { solveMoves } from '../../../db/solves/stats/time_loss';
 import block from '../../../styles/bem';
@@ -24,11 +23,7 @@ import ReplayPlayer, { GyroReplay } from './replay/ReplayPlayer';
 import { useFlattenedMoves } from './replay/useFlattenedMoves';
 import { buildSmartSolveCopyText, buildSmartSolveDetailedCopyText, GyroCopyMoves } from './solution_copy_text';
 import { parseSmartTurns } from '../../../../shared/smart_cube/parse_turns';
-import {
-	ReconstructionToken,
-	framesAlongTokens,
-	splitTurnsBySteps,
-} from '../../../../shared/smart_cube/rotation_reconstruction';
+import { ReconstructionToken } from '../../../../shared/smart_cube/rotation_reconstruction';
 
 const b = block('solve-info-solution-info');
 
@@ -81,12 +76,6 @@ export default function SolutionInfo(props: Props) {
 			`solve=${solve.id} | steps=${steps.length}`, summary);
 	}, [solve.id, steps.length]);
 
-	const crossStep = steps.find((s) => s.step_name === 'cross');
-	const rotation = useMemo(
-		() => (crossStep ? getCrossRotation(solve.scramble, crossStep.turns) : ''),
-		[solve.scramble, crossStep?.turns]
-	);
-
 	// The raw gyro stream and the owner's verdict (in no sync read). solveReplayData answers the
 	// owner, and with the share code anyone viewing the shared link, so they see the cube move as
 	// it did; on the same Pro rule as this tab. Only the replay and the vote use it: the table
@@ -108,24 +97,9 @@ export default function SolutionInfo(props: Props) {
 	// re-renders this on every move it plays.
 	const stepTurnsKey = steps.map((s) => s.turns || '').join('|');
 	const stepNamesKey = steps.map((s) => s.step_name).join('|');
-	// Moves made and taken back (the card's mistakes, whether or not they cost time).
 	const moves = solveMoves(solve);
-	const { runs, stepEnds } = useMemo(() => ({ runs: undoneRuns(moves), stepEnds: moves?.stepEnds || [] }), [moves]);
-	const ranges = useMemo(() => {
-		if (!solve.smart_turns) return null;
-		// The step moves do not say where moves that cancel out belong; the steps' times do.
-		if (runs.length) return stepEnds.map((end, i): [number, number] => [i ? stepEnds[i - 1] : 0, end]);
-		return splitTurnsBySteps(parseSmartTurns(solve.smart_turns).map((tu) => tu.turn), stepTurnsKey.split('|'));
-	}, [solve.smart_turns, stepTurnsKey, runs, stepEnds]);
-
-	// The two side colours of the slot each F2L step filled, played out on a cube from the
-	// recorded turns; any smart solve has them, gyro or not.
-	const slotFaces = useMemo(() => {
-		if (!solve.smart_turns || !solve.scramble || !ranges) return null;
-		const turns = parseSmartTurns(solve.smart_turns).map((tu) => tu.turn);
-		const crossFace = crossStep ? getCrossSide(solve.scramble, crossStep.turns) : null;
-		return f2lSlotFaces(solve.scramble, turns, ranges, stepNamesKey.split('|'), crossFace);
-	}, [solve.smart_turns, solve.scramble, ranges, stepNamesKey, crossStep?.turns]);
+	const parts = useMemo(() => solutionParts(solve), [solve.smart_turns, solve.scramble, stepTurnsKey, stepNamesKey, moves]);
+	const { rotation, runs, ranges, slotFaces } = parts;
 
 	// A gyro solve's rows show the moves as the solver held the cube: the rotation each step
 	// was held with, slices put together, a known OLL / PLL written as that algorithm
@@ -136,49 +110,10 @@ export default function SolutionInfo(props: Props) {
 	const lastLayerAlgs = useLastLayerAlgs(isGyroSolve);
 	// The replay steps through these same tokens, so a replay position is a token: a rotation
 	// is a step of its own, an M2 plays as one, and the row highlight is exact.
-	const reading = useMemo(() => {
-		if (!isGyroSolve || !ranges) return null;
-		const turns = parseSmartTurns(solve.smart_turns);
-		if (!turns.length) return null;
-		const names = stepNamesKey.split('|');
-		// Read without the moves taken back, which change nothing, and put them in after.
-		const kept = withoutUndone(turns, runs);
-		const keptRanges = runs.length ? keptSteps(kept, stepEnds) : ranges;
-		const { holding, tokens } = reconstructFromState(
-			kept.turns,
-			keptRanges.map((range, i) => ({
-				range,
-				slot: slotFaces?.[i] ? ([slotFaces[i]!.left, slotFaces[i]!.right] as const) : null,
-				algs: names[i] === 'oll' ? lastLayerAlgs?.oll : names[i] === 'pll' ? lastLayerAlgs?.pll : null,
-			})),
-			rotation
-		);
-		const readByStep = keptRanges.map(([start, end]) => tokens.filter((k) => k.rawStart >= start && k.rawStart < end));
-		const byStep = runs.length ? insertUndone(readByStep, holding, turns, kept.index, stepEnds, runs) : readByStep;
-		const offsets: number[] = [];
-		let at = 0;
-		for (const stepTokens of byStep) {
-			offsets.push(at);
-			at += stepTokens.length;
-		}
-		const t0 = turns[0].completedAt;
-		return {
-			holding,
-			/** Position of each step's first token. */
-			offsets,
-			byStep,
-			moves: byStep.flatMap((stepTokens, stepIdx) =>
-				stepTokens.map((k) => ({
-					// The core turns behind the token, as the cube reported them; none for a rotation.
-					move: k.raws.map((r) => turns[r].turn).join(' '),
-					relativeMs: k.t - t0,
-					stepIdx,
-				}))
-			),
-			frames: framesAlongTokens(byStep.flat(), holding),
-			t0,
-		};
-	}, [isGyroSolve, solve.smart_turns, ranges, runs, stepEnds, slotFaces, stepNamesKey, rotation, lastLayerAlgs]);
+	const reading = useMemo(
+		() => (isGyroSolve ? readSolution(solve, parts, lastLayerAlgs) : null),
+		[isGyroSolve, solve.smart_turns, parts, lastLayerAlgs]
+	);
 	const gyroReplay = useMemo(
 		(): GyroReplay | null =>
 			reading && {

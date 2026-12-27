@@ -1,6 +1,5 @@
 import {
 	buildCommunitySearch,
-	categoryBadges,
 	groupItemsByCategory,
 	loginRedirectPath,
 	mergeById,
@@ -16,11 +15,6 @@ function row(id: string, category: string, position: number): AlgSetItemData {
 }
 
 describe('set screen helpers', () => {
-	it('shows at most three category badges and counts the rest', () => {
-		expect(categoryBadges(['OLL', 'PLL'])).toEqual({shown: ['OLL', 'PLL'], more: 0});
-		expect(categoryBadges(['OLL', 'PLL', 'F2L', 'COLL', 'ZBLL'])).toEqual({shown: ['OLL', 'PLL', 'F2L'], more: 2});
-	});
-
 	it('groups rows by category in order of first appearance, rows in set order', () => {
 		const groups = groupItemsByCategory([row('p1', 'PLL', 2), row('o1', 'OLL', 0), row('p2', 'PLL', 1), row('o2', 'OLL', 3)]);
 		expect(groups.map((g) => g.category)).toEqual(['OLL', 'PLL']);

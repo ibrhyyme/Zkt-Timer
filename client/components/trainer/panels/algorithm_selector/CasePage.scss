@@ -201,6 +201,10 @@
 	&__fields {
 		justify-content: flex-end;
 
+		&:empty {
+			display: none;
+		}
+
 		@include bp-down($bp-lg) {
 			justify-content: flex-start;
 		}
@@ -209,6 +213,7 @@
 	&__status,
 	&__chip,
 	&__pdf,
+	&__action,
 	&__field,
 	&__other,
 	&__mark-choice {
@@ -267,11 +272,17 @@
 		}
 	}
 
-	&__pdf {
+	&__pdf,
+	&__action {
 		&:disabled {
 			color: $zt-text-muted;
 			cursor: not-allowed;
 		}
+	}
+
+	&__action--icon {
+		width: 34px;
+		padding: 0;
 	}
 
 	&__field {
@@ -404,6 +415,10 @@
 	&__main {
 		display: flex;
 		border-top: 1px solid $zt-card-border;
+
+		&--bare {
+			border-top: 0;
+		}
 	}
 
 	&__list {
@@ -439,6 +454,11 @@
 
 		&--open {
 			box-shadow: inset 2px 0 0 rgb(var(--primary-color));
+		}
+
+		// Just added to the set.
+		&--fresh {
+			animation: case-row-fresh 3s ease-out;
 		}
 
 		&--group {
@@ -577,6 +597,13 @@
 			background: rgb(var(--primary-color));
 			color: rgb(var(--theme-primary-opposite));
 		}
+
+		// Ticked for good: in the set already.
+		&--locked {
+			border-color: transparent;
+			background: rgba(var(--text-color), 0.16);
+			color: rgb(var(--text-color));
+		}
 	}
 
 	&__cell--pic {
@@ -630,7 +657,8 @@
 		}
 	}
 
-	&__slot + &__studied::before {
+	&__slot + &__studied::before,
+	&__slot + &__note::before {
 		content: ', ';
 	}
 
@@ -870,8 +898,27 @@
 		}
 	}
 
+	// The move count ends the algorithm's line, and goes under one that leaves it no room.
+	&__alt-text {
+		display: flex;
+		flex: 1;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		column-gap: $zt-space-2;
+		min-width: 0;
+	}
+
+	&__alt-moves {
+		font-size: 0.8125rem;
+		line-height: 1.45;
+		white-space: nowrap;
+		color: $zt-text-muted;
+	}
+
 	&__alt-written {
 		display: block;
+		width: 100%;
 		font-size: 0.8125rem;
 		line-height: 1.45;
 		color: $zt-text-muted;
@@ -1125,6 +1172,11 @@
 		line-height: 1.4;
 	}
 
+	&__study-whole {
+		font-weight: 500;
+		color: $zt-text-muted;
+	}
+
 	&__study-start {
 		flex: 0 0 180px;
 		margin-left: auto;
@@ -1133,5 +1185,11 @@
 			flex: 1 1 auto;
 			max-width: 60%;
 		}
+	}
+}
+
+@keyframes case-row-fresh {
+	from {
+		background: rgba(var(--primary-color), 0.3);
 	}
 }

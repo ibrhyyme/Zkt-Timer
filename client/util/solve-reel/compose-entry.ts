@@ -20,6 +20,7 @@ import {
 	canEncodeAudio,
 } from 'mediabunny';
 import type {ComposeParams, SolveReelComposer} from './compose-types';
+import {addClicks} from './turn_sound';
 
 const FPS = 30;
 const KEY_FRAME_SEC = 2;
@@ -174,7 +175,7 @@ async function feedCopied(sound: EncodedAudioPacketSource, track: InputAudioTrac
 
 async function compose(p: ComposeParams): Promise<Blob> {
 	p.signal?.throwIfAborted();
-	const input = new Input({source: new BlobSource(p.blob), formats: [MP4, QTFF]});
+	const input = p.blob ? new Input({source: new BlobSource(p.blob), formats: [MP4, QTFF]}) : null;
 	const output = new Output({format: new Mp4OutputFormat({fastStart: 'in-memory'}), target: new BufferTarget()});
 	const stop = () => {
 		if (output.state !== 'canceled' && output.state !== 'finalized') void output.cancel();
@@ -182,10 +183,13 @@ async function compose(p: ComposeParams): Promise<Blob> {
 	p.signal?.addEventListener('abort', stop);
 	const open: Frames[] = [];
 	try {
-		const video = await input.getPrimaryVideoTrack();
-		if (!video) throw new Error('no video track');
-		// The file can end a little before the wall clock says: never read past its last frame.
-		const trimEnd = Math.min(p.trimEnd, await video.computeDuration());
+		let trimEnd = p.trimEnd;
+		if (input) {
+			const video = await input.getPrimaryVideoTrack();
+			if (!video) throw new Error('no video track');
+			// The file can end a little before the wall clock says: never read past its last frame.
+			trimEnd = Math.min(trimEnd, await video.computeDuration());
+		}
 		// The footage on a 30 fps grid; the end starts right after its last frame, on one clock
 		// for the picture and the sound.
 		const footageTimes: number[] = [];
@@ -217,7 +221,7 @@ async function compose(p: ComposeParams): Promise<Blob> {
 
 		// The closing sound needs the sound encoded again. Where the device has no AAC encoder (iOS
 		// before 26) the footage's sound is copied as it is and the video ends without it.
-		const audio = await input.getPrimaryAudioTrack();
+		const audio = input ? await input.getPrimaryAudioTrack() : null;
 		const rate = audio?.sampleRate || 48000;
 		const channels = Math.min(2, audio?.numberOfChannels || 1);
 		const mix = (await canEncodeAudio('aac', {numberOfChannels: channels, sampleRate: rate})) && (!audio || (await audio.canDecode()));
@@ -230,7 +234,10 @@ async function compose(p: ComposeParams): Promise<Blob> {
 		const sound = mixed
 			? (p.soundUrl ? loadSound(p.soundUrl, rate) : Promise.resolve(null))
 					.then((closing) => mixSound(audio, p.trimStart, footageSec, footageSec + p.endSec, closing, footageSec + p.soundSec, p.soundGain, rate, channels, p.signal))
-					.then((planes) => feedMixed(mixed, planes, rate, p.signal))
+					.then((planes) => {
+						if (p.clicks) addClicks(planes, p.clicks.map((t) => t - p.trimStart), rate);
+						return feedMixed(mixed, planes, rate, p.signal);
+					})
 			: copied
 				? feedCopied(copied, audio!, p.trimStart, p.trimStart + footageSec, p.signal)
 				: Promise.resolve();
@@ -238,27 +245,31 @@ async function compose(p: ComposeParams): Promise<Blob> {
 		sound.catch(() => {});
 
 		const drawPicture = async () => {
-			const footage = await framesAt(input, readTimes);
-			if (!footage) throw new Error('footage unreadable');
-			open.push(footage);
+			const footage = input ? await framesAt(input, readTimes) : null;
+			if (input && !footage) throw new Error('footage unreadable');
+			if (footage) open.push(footage);
 			let frame = 0;
 			let source: CanvasImageSource | null = null;
 			for (const t of footageTimes) {
 				await p.hold?.();
 				p.signal?.throwIfAborted();
-				source = (await footage.next()) ?? source;
-				if (source) p.drawFrame(g, source, t);
+				source = (await footage?.next()) ?? source;
+				if (source || !footage) p.drawFrame(g, source, t);
 				// Waits for the encoder to take it: no more than a frame or two is ever held.
 				await picture.add(frame / FPS, 1 / FPS);
-				p.onProgress?.(++frame / totalFrames);
+				frame++;
+				p.onProgress?.(frame / totalFrames);
 			}
 			// The end fades in over the footage's last frame: a copy, the sink reuses its canvases.
-			const last = document.createElement('canvas');
-			const size = source as HTMLCanvasElement | null;
-			last.width = size?.width || p.width;
-			last.height = size?.height || p.height;
-			if (source) last.getContext('2d')!.drawImage(source, 0, 0);
-			footage.close();
+			let last: HTMLCanvasElement | null = null;
+			if (footage) {
+				last = document.createElement('canvas');
+				const size = source as HTMLCanvasElement | null;
+				last.width = size?.width || p.width;
+				last.height = size?.height || p.height;
+				if (source) last.getContext('2d')!.drawImage(source, 0, 0);
+				footage.close();
+			}
 
 			const firstClip = Math.ceil(p.outroSec * FPS - 1e-6);
 			const clipTimes = Array.from({length: Math.max(0, endFrames - firstClip)}, (_, k) => (firstClip + k) / FPS - p.outroSec);
@@ -270,7 +281,8 @@ async function compose(p: ComposeParams): Promise<Blob> {
 				const outro = clip && i >= firstClip ? await clip.next() : null;
 				p.drawEnd(g, last, i / FPS, outro);
 				await picture.add(footageSec + i / FPS, 1 / FPS);
-				p.onProgress?.(++frame / totalFrames);
+				frame++;
+				p.onProgress?.(frame / totalFrames);
 			}
 			picture.close();
 		};
@@ -283,7 +295,7 @@ async function compose(p: ComposeParams): Promise<Blob> {
 		// A failure part way leaves the encoders open: cancelling closes them.
 		stop();
 		open.forEach((f) => f.close());
-		input.dispose();
+		input?.dispose();
 	}
 }
 

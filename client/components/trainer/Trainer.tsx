@@ -10,6 +10,7 @@ import TrainerToolbar from './toolbar/TrainerToolbar';
 import TrainerMenu from './menu/TrainerMenu';
 import CategoryList from './menu/CategoryList';
 import AccountRequired from '../common/account_required/AccountRequired';
+import {useTranslation} from 'react-i18next';
 import {useMe} from '../../util/hooks/useMe';
 import RecognitionRoot from './recognition/RecognitionRoot';
 import EfficiencyRoot from './efficiency/EfficiencyRoot';
@@ -23,7 +24,7 @@ import FeatureGuard from '../common/page_disabled/FeatureGuard';
 import {useGeneral} from '../../util/hooks/useGeneral';
 import StudyModeSwitch from './hub/StudyModeSwitch';
 import {accountRequiredKey, isPublicTrainerView, studySwitchPlacement} from './hub/hub_rules';
-import {MySets, CommunitySets, AlgSetPage, SetPicker, CommunityBanner} from './sets';
+import {MySets, CommunitySets, AlgSetPage, SetPicker} from './sets';
 import './common/TrainerAccents.scss';
 import './hub/TrainerHub.scss';
 
@@ -90,52 +91,12 @@ function TrainerContent() {
 		);
 	}
 
-	// Algorithm Sets: My Sets (with the Community Sets entry on top, visitors included) and
-	// Community Sets. Each scrolls in its own container (the page body is locked below).
-	if (state.view === 'sets') {
-		return (
-			<div className={bh('sheet')}>
-				<TrainerToolbar />
-				<div className={bh('scroll')}>
-					<CommunityBanner />
-					{locked ? accountRequired : <MySets />}
-				</div>
-			</div>
-		);
-	}
-
-	if (state.view === 'community') {
-		return (
-			<div className={bh('sheet')}>
-				<TrainerToolbar />
-				<div className={bh('scroll')}>
-					<CommunitySets />
-				</div>
-			</div>
-		);
-	}
-
-	// A set's page (open to visitors, read only) and its algorithm picker (owner only; the
-	// picker owns its layout and scrolling, it has a selection bar at the bottom).
-	if (state.view === 'set') {
-		return (
-			<div className={bh('sheet')}>
-				<TrainerToolbar />
-				<div className={bh('scroll')}>
-					<AlgSetPage />
-				</div>
-			</div>
-		);
-	}
-
-	if (state.view === 'set-add') {
-		return (
-			<div className={bh('sheet')}>
-				<TrainerToolbar />
-				{locked ? <div className={bh('scroll')}>{accountRequired}</div> : <div className={bh('pane')}><SetPicker /></div>}
-			</div>
-		);
-	}
+	// Algorithm Sets. Each page draws its own header and scrolls its own content (the page body is
+	// locked below).
+	if (state.view === 'sets') return <MySets />;
+	if (state.view === 'community') return <CommunitySets />;
+	if (state.view === 'set') return <AlgSetPage />;
+	if (state.view === 'set-add' && !locked) return <SetPicker />;
 
 	// One category's page. Keyed: categories link to each other, and each opens at its top.
 	if (state.view === 'selection') return <AlgorithmSelector key={state.selectedCategory} />;
@@ -166,11 +127,16 @@ function TrainerContent() {
  * While studying it names the set or the category, which the header has no room for there.
  */
 function TrainerTitle() {
+	const {t} = useTranslation();
 	const {state} = useTrainerContext();
+	const me = useMe();
 	if (state.view === 'training') {
 		const studied = state.activeSet?.name || state.currentAlgorithm?.category || state.selectedCategory;
 		return <PageTitle pageName={studied || 'Trainer'} />;
 	}
+	// A set's page and the set picker know their own names.
+	if (state.view === 'set' || (state.view === 'set-add' && me)) return null;
+	if (state.view === 'sets') return <PageTitle pageName={t('trainer.sets.my_sets')} />;
 	const category = state.view === 'selection' ? state.selectedCategory : '';
 	return <PageTitle pageName={category || 'Trainer'} heading={!category} />;
 }

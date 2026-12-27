@@ -85,6 +85,10 @@ query MyAlgSets {
 				...AlgSetSummaryFragment
 			}
 		}
+		algorithms {
+			set_id
+			algorithms
+		}
 	}
 }
 

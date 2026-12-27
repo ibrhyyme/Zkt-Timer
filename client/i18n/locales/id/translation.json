@@ -562,10 +562,10 @@
       "loading_list": "Memuat set",
       "load_error": "Gagal memuat. Cek koneksimu dan coba lagi.",
       "retry": "Coba lagi",
+      "whole_set": "Seluruh set",
+      "about": "Tentang set ini",
       "add_algorithms": "Tambah rumus",
       "study": "Latihan",
-      "study_selected_other": "Latihan yang dipilih ({{count}})",
-      "row_details": "Detail",
       "save": "Tambah ke set saya",
       "unsave": "Hapus dari set saya",
       "share": "Bagikan",
@@ -575,7 +575,6 @@
       "create": "Buat",
       "save_changes": "Simpan",
       "more_actions": "Aksi lainnya",
-      "change_algorithm": "Ubah rumus",
       "remove_from_set": "Hapus dari set",
       "reorder": "Atur urutan",
       "reorder_hint": "Ubah urutan dengan panah atau seret langsung.",
@@ -602,7 +601,6 @@
       "sort_popular": "Populer",
       "puzzle_label": "Puzzle",
       "puzzle_all": "Semua puzzle",
-      "variant_title": "Pilih rumus",
       "variant_moves_other": "{{count}} gerakan",
       "flag_learned": "Selesai",
       "flag_learning": "Belajar",
@@ -615,20 +613,14 @@
       "limit_items": "Satu set dapat memuat hingga 500 rumus.",
       "picker": {
         "search_placeholder": "Cari kasus atau grup",
-        "all_cases": "Semua kasus",
-        "select_all": "Pilih semua",
-        "all_in_set": "Semua dalam set",
         "case_count_other": "{{count}} kasus",
         "in_set_count_other": "{{count}} dalam set",
         "no_results": "Tidak ada kasus yang cocok.",
         "more_results_other": "Menampilkan {{count}} hasil pertama. Persempit pencarian untuk melihat lainnya.",
-        "add": "Tambah",
-        "clear": "Hapus pilihan",
         "selected_title": "Pilihan kamu",
         "remove": "Hapus dari pilihan",
         "algorithm_chip": "Rumus",
-        "added_other": "{{count}} rumus ditambahkan",
-        "back": "Kembali"
+        "added_other": "{{count}} rumus ditambahkan"
       },
       "add_to": {
         "button": "Tambah ke set",
@@ -4647,7 +4639,9 @@
     "when": "Kapan video dibuat?",
     "when_asked": "Hanya saat diminta",
     "when_every": "Setiap selesai solve",
-    "make": "Buat video"
+    "make": "Buat video",
+    "as_video": "Bagikan sebagai video",
+    "no_moves": "Gerakan solve ini tidak tersimpan, jadi videonya tidak bisa dibuat."
   },
   "smart_cube": {
     "puzzle_mismatch": "Smart cube yang terhubung adalah {{cube}} sedangkan sesi ini adalah {{session}}. Ganti tipe kubus atau hubungkan smart cube {{session}}.",
@@ -5417,8 +5411,8 @@
   "privacy": {
     "title": "Kebijakan Privasi dan Pemberitahuan Perlindungan Data",
     "app_identity": "Aplikasi: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Pengembang: İbrahim Yıldız.",
-    "last_update": "Terakhir diperbarui: 17 Desember 2026",
-    "last_update_solve_video": "Terakhir diperbarui: 21 Desember 2026",
+    "last_update": "Terakhir diperbarui: 28 Desember 2026",
+    "last_update_solve_video": "Terakhir diperbarui: 28 Desember 2026",
     "intro_1": "Di ZKT Timer (\"Platform\", \"Kami\"), kami sangat mementingkan keamanan dan privasi data pribadi pengguna kami (\"Pengguna\", \"Kamu\"). Pemberitahuan ini disusun sesuai dengan Undang-Undang Perlindungan Data Pribadi Turki No. 6698 (\"KVKK\") dan peraturan terkait untuk menginformasikan pemrosesan, penyimpanan, dan transfer data pribadimu.",
     "intro_2": "Pemberitahuan ini hanya bersifat informatif. Data pribadimu diproses berdasarkan dasar hukum di bawah ini; jika persetujuan eksplisitmu diperlukan, persetujuan akan diminta secara terpisah dan jelas.",
     "section_1_title": "1. Pengendali Data",
@@ -5446,7 +5440,7 @@
     "section_3_item_6": "<strong>Data Perangkat dan Aplikasi:</strong> Token notifikasi push; laporan crash yang dikumpulkan melalui Google Firebase Crashlytics tanpa dikaitkan dengan seseorang (model perangkat, sistem operasi, serta versi aplikasi, paket pembaruan, dan WebView; tidak ditautkan ke akunmu); perangkat, sistem operasi, dan versi aplikasi saat kamu membuat permintaan bantuan; nama perangkat dan pengidentifikasi Bluetooth dari smart cube dan timer yang kamu hubungkan; model ponsel, sistem operasi, dan pengukuran sensor selama kalibrasi Magnet Timer; serta, saat studi lapangan sedang berlangsung, catatan teknis seperti model ponsel, pengukuran magnetometer mentah, model rubik, dan level baterai rubik.",
     "section_3_item_7": "<strong>Data Pembelian:</strong> Status langganan Pro dan ID transaksi. Rincian kartumu tidak pernah sampai ke kami; pembayaran diproses oleh toko aplikasi tempat kamu membeli.",
     "section_3_item_8": "<strong>Komunikasi dan Konten Komunitas:</strong> Pesan, obrolan room, laporan, permintaan bantuan, serta foto dan video yang kamu lampirkan.",
-    "section_3_item_9": "<strong>Izin Perangkat:</strong> Bluetooth (koneksi smart cube dan timer; di Android 11 ke bawah, pemindaian Bluetooth juga memerlukan izin lokasi, tetapi lokasimu tidak dikumpulkan), mikrofon (sinyal timer StackMat hanya didekodekan di perangkatmu dan tidak direkam; jika kamu melampirkan video ke permintaan bantuan, suaranya juga dikirimkan), kamera (untuk melampirkan foto atau video ke permintaan bantuan), dan kalender (untuk menambahkan kompetisi pilihanmu ke kalender; agenda acaramu yang sudah ada tidak dibaca) diminta saat kamu menggunakan fitur terkait. Izin notifikasi diminta setelah kamu masuk; kamu dapat menolaknya atau mematikannya di pengaturan perangkat.",
+    "section_3_item_9": "<strong>Izin Perangkat:</strong> Bluetooth (koneksi smart cube dan timer; di Android 11 ke bawah, pemindaian Bluetooth juga memerlukan izin lokasi, tetapi lokasimu tidak dikumpulkan), mikrofon (sinyal timer StackMat hanya didekodekan di perangkatmu dan tidak direkam; jika kamu melampirkan video ke permintaan bantuan, suaranya juga dikirimkan), kamera (untuk melampirkan foto atau video ke permintaan bantuan), galeri foto (hanya di iOS: izin menambah saja, untuk menyimpan video solve ke galerimu; foto yang sudah ada tidak dibaca), dan kalender (untuk menambahkan kompetisi pilihanmu ke kalender; agenda acaramu yang sudah ada tidak dibaca) diminta saat kamu menggunakan fitur terkait. Video solve dibuat di perangkatmu dan tidak dikirim ke server kami; video hanya keluar dari perangkatmu jika kamu membagikannya. Izin notifikasi diminta setelah kamu masuk; kamu dapat menolaknya atau mematikannya di pengaturan perangkat.",
     "section_3_item_9_solve_video": "<strong>Izin Perangkat:</strong> Bluetooth (koneksi smart cube dan timer; di Android 11 ke bawah, pemindaian Bluetooth juga memerlukan izin lokasi, tetapi lokasimu tidak dikumpulkan), mikrofon (sinyal timer StackMat hanya didekodekan di perangkatmu dan tidak direkam; video solve direkam beserta suaranya; jika kamu melampirkan video ke permintaan bantuan, suaranya juga dikirimkan), kamera (untuk merekam video solve dan melampirkan foto atau video ke permintaan bantuan), galeri foto (hanya di iOS: izin menambah saja, untuk menyimpan video solve ke galerimu; foto yang sudah ada tidak dibaca), dan kalender (untuk menambahkan kompetisi pilihanmu ke kalender; agenda acaramu yang sudah ada tidak dibaca) diminta saat kamu menggunakan fitur terkait. Video solve dibuat di perangkatmu dan tidak dikirim ke server kami; video hanya keluar dari perangkatmu jika kamu membagikannya. Izin notifikasi diminta setelah kamu masuk; kamu dapat menolaknya atau mematikannya di pengaturan perangkat.",
     "section_3_item_10": "<strong>Laporan Error:</strong> Saat terjadi error di situs web atau aplikasi, laporan teknis (pesan error dan letak kemunculannya pada kode, browser serta sistem operasi, halaman yang dibuka, versi aplikasi, langkah terakhir sebelum error (halaman yang dibuka, tombol atau tautan yang ditekan, permintaan yang gagal, dan koneksi terputus), dan jika kamu sedang masuk, akun kamu) akan dikirim ke server kami sendiri. Data ini hanya digunakan untuk menemukan dan memperbaiki error serta mencocokkannya dengan permintaan bantuan kamu, tidak dibagikan kepada pihak ketiga, dan akan dihapus jika error tidak muncul lagi selama 90 hari. Langkah-langkah ini tidak memuat apa yang kamu ketik atau isi pesan kamu.",
     "section_4_title": "4. Metode dan Dasar Hukum Pengumpulan Data Pribadi",
@@ -5793,6 +5787,10 @@
         "title": "Tahapan di video solve kamu",
         "desc": "Dengan Pro, video solve kamu menampilkan Cross, F2L, OLL, dan PLL selama solve, lengkap dengan TPS langsung. Frame terakhir menambahkan bilah tahapan, jumlah putaran, dan TPS."
       },
+      "solve_video": {
+        "title": "Video solve yang lalu",
+        "desc": "Gerakan solve ini tidak tersimpan. Dengan Basic, kamu bisa membuat video dari solve smart cube yang kamu lakukan saat aplikasi terbuka. Dengan Pro, gerakan tersimpan di setiap solve dan videonya bisa kamu buat kapan saja."
+      },
       "room_climate": {
         "title": "Remote AC di room",
         "desc": "Menangkan babak dan kuasai remote-nya. Kamu bebas menentukan cuaca di dalam room."
@@ -5836,6 +5834,7 @@
       "reel_phases": "Tahap yang sedang berjalan menyala saat kamu solve",
       "reel_tps": "TPS langsung, jumlah putaran di frame terakhir",
       "reel_signature": "Videonya bertanda tangan ZKT TIMER PRO",
+      "video_any_solve": "Video dari setiap solve smart cube yang tersimpan",
       "climate_remote": "User Pro pemenang babak berhak pegang remote",
       "climate_effects": "Efek salju, es, hawa panas, hingga kobaran api",
       "climate_readable": "Waktu dan scramble tetap terlihat jelas"

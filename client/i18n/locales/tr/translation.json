@@ -566,10 +566,10 @@
       "loading_list": "Setler yükleniyor",
       "load_error": "Yüklenemedi. Bağlantını kontrol edip tekrar dene.",
       "retry": "Tekrar dene",
+      "whole_set": "Setin tamamı",
+      "about": "Bu set hakkında",
       "add_algorithms": "Algoritma ekle",
       "study": "Çalış",
-      "study_selected": "Seçilenleri çalış ({{count}})",
-      "row_details": "Ayrıntılar",
       "save": "Setlerime ekle",
       "unsave": "Setlerimden çıkar",
       "share": "Paylaş",
@@ -579,7 +579,6 @@
       "create": "Oluştur",
       "save_changes": "Kaydet",
       "more_actions": "Diğer işlemler",
-      "change_algorithm": "Algoritmayı değiştir",
       "remove_from_set": "Setten çıkar",
       "reorder": "Sırala",
       "reorder_hint": "Sırayı oklarla ya da sürükleyerek değiştir.",
@@ -606,7 +605,6 @@
       "sort_popular": "Popüler",
       "puzzle_label": "Bulmaca",
       "puzzle_all": "Tüm bulmacalar",
-      "variant_title": "Algoritma seç",
       "variant_moves": "{{count}} hamle",
       "flag_learned": "Öğrendim",
       "flag_learning": "Öğreniyorum",
@@ -619,20 +617,14 @@
       "limit_items": "Bir sette en fazla 500 algoritma olabilir.",
       "picker": {
         "search_placeholder": "Vaka ya da grup ara",
-        "all_cases": "Tüm vakalar",
-        "select_all": "Hepsini seç",
-        "all_in_set": "Hepsi sette",
         "case_count": "{{count}} vaka",
         "in_set_count": "{{count}} sette",
         "no_results": "Bu aramayla eşleşen vaka yok.",
         "more_results": "İlk {{count}} sonuç gösteriliyor. Daha fazlası için aramayı daralt.",
-        "add": "Ekle",
-        "clear": "Seçimi temizle",
         "selected_title": "Seçtiklerin",
         "remove": "Seçimden çıkar",
         "algorithm_chip": "Algoritma",
-        "added": "{{count}} algoritma eklendi",
-        "back": "Geri"
+        "added": "{{count}} algoritma eklendi"
       },
       "add_to": {
         "button": "Sete ekle",
@@ -4663,7 +4655,9 @@
     "when": "Video ne zaman hazırlansın?",
     "when_asked": "Yalnız isteyince",
     "when_every": "Her çözümde",
-    "make": "Video yap"
+    "make": "Video yap",
+    "as_video": "Video olarak paylaş",
+    "no_moves": "Bu çözümün hamleleri kaydedilmemiş, videosu yapılamıyor."
   },
   "smart_cube": {
     "puzzle_mismatch": "Bağlı smart küp {{cube}}, bu oturum {{session}}. Küp türünü değiştir ya da {{session}} smart küp bağla.",
@@ -5432,8 +5426,8 @@
   "privacy": {
     "title": "Gizlilik Politikası ve KVKK Aydınlatma Metni",
     "app_identity": "Uygulama: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Geliştirici: İbrahim Yıldız.",
-    "last_update": "Son güncelleme: 17 Aralık 2026",
-    "last_update_solve_video": "Son güncelleme: 21 Aralık 2026",
+    "last_update": "Son güncelleme: 28 Aralık 2026",
+    "last_update_solve_video": "Son güncelleme: 28 Aralık 2026",
     "intro_1": "ZKT Timer (\"Platform\", \"Biz\") olarak, kullanıcılarımızın (\"Kullanıcı\", \"Siz\") kişisel verilerinin güvenliğine ve gizliliğine büyük önem veriyoruz. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") ve ilgili mevzuat uyarınca kişisel verilerinizin işlenmesi, saklanması ve aktarılması hakkında sizleri aydınlatmak amacıyla hazırlanmıştır.",
     "intro_2": "Bu metin bilgilendirme amaçlıdır. Kişisel verileriniz aşağıda belirtilen hukuki sebeplere dayanılarak işlenir; açık rızanızın gerektiği durumlarda bu rıza ayrıca ve açıkça alınır.",
     "section_1_title": "1. Veri Sorumlusu",
@@ -5461,7 +5455,7 @@
     "section_3_item_6": "<strong>Cihaz ve Uygulama Verileri:</strong> Anlık bildirim belirteci; Google Firebase Crashlytics ile kişiye bağlanmadan toplanan çökme raporları (cihaz modeli, işletim sistemi, uygulama, güncelleme paketi ve WebView sürümü; hesabınızla ilişkilendirilmez); destek talebi açtığınızda cihaz, işletim sistemi ve uygulama sürümü; bağladığınız akıllı küp ve zamanlayıcıların cihaz adı ve Bluetooth kimliği; Magnet Timer ayarında telefon modeli, işletim sistemi ve sensör ölçümleri; saha ölçümü açıkken telefon modeli, ham manyetometre ölçümleri, küp modeli ve küp pil seviyesi gibi teknik kayıtlar.",
     "section_3_item_7": "<strong>Satın Alma Bilgileri:</strong> Pro abonelik durumu ve işlem kimlikleri. Kart bilgileriniz bize ulaşmaz; ödemeyi satın almayı yaptığınız uygulama mağazası işler.",
     "section_3_item_8": "<strong>İletişim ve Topluluk İçerikleri:</strong> Mesajlar, oda sohbetleri, şikâyetler, destek talepleri ve bunlara eklediğiniz fotoğraf ve videolar.",
-    "section_3_item_9": "<strong>Cihaz İzinleri:</strong> Bluetooth (akıllı küp ve zamanlayıcı bağlantısı; Android 11 ve altında Bluetooth taraması konum izni de ister, konumunuz toplanmaz), mikrofon (StackMat zamanlayıcı sinyali yalnızca cihazınızda çözülür ve kaydedilmez; destek talebine video eklerseniz videonun sesi de gönderilir), kamera (destek talebine fotoğraf veya video eklemek için) ve takvim (seçtiğiniz yarışmaları takviminize eklemek için; mevcut etkinlikleriniz okunmaz) izinleri ilgili özelliği kullandığınızda istenir. Bildirim izni giriş yaptıktan sonra istenir; reddedebilir veya cihaz ayarlarından kapatabilirsiniz.",
+    "section_3_item_9": "<strong>Cihaz İzinleri:</strong> Bluetooth (akıllı küp ve zamanlayıcı bağlantısı; Android 11 ve altında Bluetooth taraması konum izni de ister, konumunuz toplanmaz), mikrofon (StackMat zamanlayıcı sinyali yalnızca cihazınızda çözülür ve kaydedilmez; destek talebine video eklerseniz videonun sesi de gönderilir), kamera (destek talebine fotoğraf veya video eklemek için), fotoğraf arşivi (iOS'ta çözüm videosunu galerinize kaydetmek için yalnızca ekleme izni; mevcut fotoğraflarınız okunmaz) ve takvim (seçtiğiniz yarışmaları takviminize eklemek için; mevcut etkinlikleriniz okunmaz) izinleri ilgili özelliği kullandığınızda istenir. Çözüm videosu cihazınızda hazırlanır ve sunucularımıza gönderilmez; siz paylaşmadıkça cihazınızdan çıkmaz. Bildirim izni giriş yaptıktan sonra istenir; reddedebilir veya cihaz ayarlarından kapatabilirsiniz.",
     "section_3_item_9_solve_video": "<strong>Cihaz İzinleri:</strong> Bluetooth (akıllı küp ve zamanlayıcı bağlantısı; Android 11 ve altında Bluetooth taraması konum izni de ister, konumunuz toplanmaz), mikrofon (StackMat zamanlayıcı sinyali yalnızca cihazınızda çözülür ve kaydedilmez; çözüm videosu sesli kaydedilir; destek talebine video eklerseniz videonun sesi de gönderilir), kamera (çözüm videosu çekmek ve destek talebine fotoğraf veya video eklemek için), fotoğraf arşivi (iOS'ta çözüm videosunu galerinize kaydetmek için yalnızca ekleme izni; mevcut fotoğraflarınız okunmaz) ve takvim (seçtiğiniz yarışmaları takviminize eklemek için; mevcut etkinlikleriniz okunmaz) izinleri ilgili özelliği kullandığınızda istenir. Çözüm videosu cihazınızda hazırlanır ve sunucularımıza gönderilmez; siz paylaşmadıkça cihazınızdan çıkmaz. Bildirim izni giriş yaptıktan sonra istenir; reddedebilir veya cihaz ayarlarından kapatabilirsiniz.",
     "section_3_item_10": "<strong>Hata Kayıtları:</strong> Sitede ya da uygulamada bir hata oluştuğunda teknik bir kayıt (hata mesajı ve kodda nerede oluştuğu, tarayıcı ve işletim sistemi, açık olan sayfa, uygulama sürümü, hatadan önceki son adımlar (açılan sayfalar, hangi düğmeye ya da bağlantıya basıldığı, başarısız olan istekler ve bağlantı kopmaları) ve giriş yapmışsanız hesabınız) kendi sunucumuza gönderilir. Bu kayıt yalnız hataları bulup düzeltmek ve destek taleplerinizle eşleştirmek için kullanılır, üçüncü kişilerle paylaşılmaz ve hata 90 gün boyunca tekrar görülmezse silinir. Adımlarda yazdıklarınız ve mesajlarınızın içeriği yer almaz.",
     "section_4_title": "4. Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebebi",
@@ -5807,6 +5801,10 @@
         "title": "Çözüm videosunda evreler",
         "desc": "Pro ile çözüm videonda Cross, F2L, OLL ve PLL evreleri ve canlı TPS görünür. Son karede evre şeridi, hamle sayısı ve TPS yer alır."
       },
+      "solve_video": {
+        "title": "Eski çözümlerin videosu",
+        "desc": "Bu çözümün hamleleri kaydedilmedi. Basic'te video, uygulama açıkken yaptığın smart küp çözümlerinden yapılır. Pro'da hamleler çözümle birlikte saklanır, videosunu istediğin zaman yaparsın."
+      },
       "room_climate": {
         "title": "Odada klima kumandası",
         "desc": "Turu kazanırsan kumanda senin, odanın havasını sen belirlersin."
@@ -5850,6 +5848,7 @@
       "reel_phases": "Çözerken o anki evre vurgulanır",
       "reel_tps": "Canlı TPS, son karede hamle sayısı",
       "reel_signature": "Videonun imzası ZKT TIMER PRO olur",
+      "video_any_solve": "Kayıtlı her smart küp çözümünden video",
       "climate_remote": "Turu kazanan Pro kumandayı alır",
       "climate_effects": "Kar, buz, sıcak dalgası ve alev",
       "climate_readable": "Süreler ve karıştırma her zaman okunur"

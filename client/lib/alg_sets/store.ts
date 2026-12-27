@@ -13,7 +13,7 @@ import {useEffect, useState} from 'react';
 import {getMe} from '../../components/store';
 import {fetchMyAlgSets} from './api';
 import {clearAllAlgSetCaches, putCachedList, readAlgSetCache, removedSavedSets} from './cache';
-import type {AlgSetSummaryData, MyAlgSetsData, SavedAlgSetData} from './types';
+import type {AlgSetData, AlgSetSummaryData, MyAlgSetsData, SavedAlgSetData} from './types';
 
 export type MySetsStatus = 'idle' | 'loading' | 'ready' | 'error';
 
@@ -103,20 +103,22 @@ function update(mutator: (data: MyAlgSetsData) => MyAlgSetsData) {
 	emit({...state, data});
 }
 
-/** The list keeps summaries only: a full set passed in loses its rows here. */
-function summaryOnly(set: AlgSetSummaryData): AlgSetSummaryData {
-	const {items, is_owner, is_saved, ...summary} = set as AlgSetSummaryData & {
-		items?: unknown;
-		is_owner?: unknown;
-		is_saved?: unknown;
-	};
-	return summary;
+/**
+ * The list keeps summaries only: a full set passed in loses its rows here, except their algorithms.
+ * An answer without the rows (rename, visibility) leaves the ones the list already has.
+ */
+export function listSummary(set: AlgSetSummaryData & Partial<AlgSetData>, known?: AlgSetSummaryData): AlgSetSummaryData {
+	const {items, is_owner, is_saved, ...summary} = set;
+	const complete = !!items && items.length === set.item_count;
+	return {...summary, algorithms: complete ? items.map((item) => item.algorithm) : known?.algorithms};
 }
 
 /** A set the user created or edited: first in "My sets" (most recently updated first). */
 export function upsertOwnSet(set: AlgSetSummaryData) {
-	const summary = summaryOnly(set);
-	update((data) => ({...data, own: [summary, ...data.own.filter((s) => s.id !== summary.id)]}));
+	update((data) => ({
+		...data,
+		own: [listSummary(set, data.own.find((s) => s.id === set.id)), ...data.own.filter((s) => s.id !== set.id)],
+	}));
 }
 
 export function removeOwnSet(setId: string) {
@@ -125,7 +127,7 @@ export function removeOwnSet(setId: string) {
 
 /** A set the user just saved: first in "Saved". */
 export function addSavedSet(set: AlgSetSummaryData) {
-	const summary = summaryOnly(set);
+	const summary = listSummary(set);
 	update((data) => ({
 		...data,
 		saved: [

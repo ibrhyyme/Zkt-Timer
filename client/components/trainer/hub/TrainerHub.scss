@@ -129,13 +129,4 @@
 		-webkit-overflow-scrolling: touch;
 		padding-bottom: var(--safe-area-inset-bottom, 0px);
 	}
-
-	// A screen that owns its layout and scrolling (the algorithm picker with its bottom bar).
-	&__pane {
-		flex: 1;
-		min-height: 0;
-		display: flex;
-		flex-direction: column;
-		overflow: hidden;
-	}
 }

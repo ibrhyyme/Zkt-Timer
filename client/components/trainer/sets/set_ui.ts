@@ -5,12 +5,6 @@ import {ALG_SET_COMMUNITY_SORTS, isAlgSetCommunitySort, type AlgSetCommunitySort
 import type {BuiltinPuzzleKey} from '../../../../shared/cube_puzzle';
 import type {AlgSetItemData} from '../../../lib/alg_sets/types';
 
-/** Category badges on a card: at most `max`, the rest as "+N". */
-export function categoryBadges(categories: string[], max = 3): {shown: string[]; more: number} {
-	const list = categories.filter(Boolean);
-	return {shown: list.slice(0, max), more: Math.max(0, list.length - max)};
-}
-
 export interface CategoryGroup {
 	category: string;
 	items: AlgSetItemData[];
@@ -36,7 +30,7 @@ export function groupItemsByCategory(items: AlgSetItemData[]): CategoryGroup[] {
 	return groups;
 }
 
-/** "8 learned · 5 learning" counts from the device flags (6.6). Status: 0 none, 1 learning, 2 learned. */
+/** Learned and learning counts from the device flags (6.6). Status: 0 none, 1 learning, 2 learned. */
 export function progressCounts(algIds: string[], statusOf: (algId: string) => number): {learned: number; learning: number} {
 	let learned = 0;
 	let learning = 0;

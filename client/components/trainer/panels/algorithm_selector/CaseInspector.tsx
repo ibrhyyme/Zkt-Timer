@@ -12,7 +12,7 @@ import {gqlQueryTyped} from '../../../api';
 import {TrainerAlternativesDocument} from '../../../../@types/generated/graphql';
 import {useMe} from '../../../../util/hooks/useMe';
 import {useTrainerDb} from '../../../../util/hooks/useTrainerDb';
-import {algToId, isLLCategory} from '../../../../util/trainer/algorithm_engine';
+import {algToId, countMovesETM, ensureCubingReady, isLLCategory} from '../../../../util/trainer/algorithm_engine';
 import {findLibraryCase, mergeCaseAlternatives, sameVariant} from '../../../../util/trainer/case_alternatives';
 import {getAlgNotation} from '../../../../util/trainer/trainer_library';
 import {trainerAlgText} from '../../../../util/trainer/set_queue';
@@ -48,9 +48,39 @@ function openLogin() {
 	window.location.href = '/login?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
 }
 
-/** The algorithms known for the case: library, shared pool, and the ones added on this device. */
-function Alternatives({row, onPick}: {row: CaseRow; onPick: (algorithm: string) => void}) {
+/** "13 moves" of an algorithm, '' until the counter is loaded. */
+function useMoveCount(): (algorithm: string) => string {
 	const {t} = useTranslation();
+	const [ready, setReady] = useState(false);
+	useEffect(() => {
+		let alive = true;
+		ensureCubingReady().then(
+			() => alive && setReady(true),
+			() => {}
+		);
+		return () => {
+			alive = false;
+		};
+	}, []);
+	return (algorithm) => {
+		const count = ready ? countMovesETM(trainerAlgText(algorithm)) : 0;
+		// No break between the number and its word in the narrow panel.
+		return count ? t('trainer.sets.variant_moves', {count}).replace(' ', '\u00a0') : '';
+	};
+}
+
+interface AlternativesProps {
+	row: CaseRow;
+	/** For a set: the server takes library and pool texts only, not the ones added on this device. */
+	forSet: boolean;
+	disabled: boolean;
+	onPick: (algorithm: string) => void;
+}
+
+/** The algorithms known for the case: library, shared pool, and the ones added on this device. */
+function Alternatives({row, forSet, disabled, onPick}: AlternativesProps) {
+	const {t} = useTranslation();
+	const moves = useMoveCount();
 	const {category, subset, name, algorithm} = row;
 	const dbVersion = useTrainerDb();
 	const signedIn = !!useMe();
@@ -64,7 +94,7 @@ function Alternatives({row, onPick}: {row: CaseRow; onPick: (algorithm: string) 
 			(subsets) => alive && setEntry(findLibraryCase({[category]: subsets}, category, name)?.entry ?? null),
 			() => {}
 		);
-		if (signedIn && isLLCategory(category)) {
+		if (signedIn && (forSet || isLLCategory(category))) {
 			gqlQueryTyped(TrainerAlternativesDocument, {category, caseName: name}).then(
 				(res) => alive && setPool((res?.data?.trainerAlternatives || []).map((alt) => alt.original_input)),
 				() => {}
@@ -73,9 +103,12 @@ function Alternatives({row, onPick}: {row: CaseRow; onPick: (algorithm: string) 
 		return () => {
 			alive = false;
 		};
-	}, [category, name, signedIn]);
+	}, [category, name, signedIn, forSet]);
 
-	const own = useMemo(() => getCustomAlternatives(category, subset, name), [category, subset, name, dbVersion]);
+	const own = useMemo(
+		() => (forSet ? [] : getCustomAlternatives(category, subset, name)),
+		[forSet, category, subset, name, dbVersion]
+	);
 	if (!entry) return null;
 
 	const known = mergeCaseAlternatives({primary: entry.algorithm, library: entry.alternatives, pool});
@@ -92,9 +125,16 @@ function Alternatives({row, onPick}: {row: CaseRow; onPick: (algorithm: string) 
 				const removable = !known.some((other) => sameVariant(other, alg)) && own.some((other) => sameVariant(other, alg));
 				return (
 					<div key={alg} className={b('alt-row')}>
-						<button type="button" aria-pressed={used} className={b('alt', {used})} onClick={() => onPick(alg)}>
+						<button
+							type="button"
+							aria-pressed={used}
+							className={b('alt', {used})}
+							disabled={disabled}
+							onClick={() => onPick(alg)}
+						>
 							<span className={b('alt-text')}>
 								<code>{alg}</code>
+								<span className={b('alt-moves')}>{moves(alg)}</span>
 								{written ? <span className={b('alt-written')}>{written}</span> : null}
 							</span>
 							{used ? <Check size={14} weight="bold" aria-hidden="true" /> : null}
@@ -144,28 +184,57 @@ function LastSolves({algId}: {algId: string}) {
 	);
 }
 
+/** A case of an algorithm set: its algorithm belongs to the set, not to this device's library. */
+export interface SetCase {
+	/** Gives it another algorithm in the set; false when that failed. Null in someone else's set. */
+	onPick: ((algorithm: string) => Promise<boolean>) | null;
+	/** Takes it out of the set (asks first). */
+	onRemove?: () => void;
+	/** Why the set cannot be changed right now. */
+	offNote?: string;
+	/** Choosing an algorithm selects the case too (the set picker). */
+	selects?: boolean;
+}
+
 interface Props {
 	row: CaseRow;
 	topFace: CubeFace;
 	frontFace: CubeFace;
+	set?: SetCase;
 	/** The case has a new algorithm (already saved), as the trainer writes it. */
-	onAlgorithm: (algorithm: string) => void;
+	onAlgorithm?: (algorithm: string) => void;
 }
 
-export default function CaseInspector({row, topFace, frontFace, onAlgorithm}: Props) {
+export default function CaseInspector({row, topFace, frontFace, set, onAlgorithm}: Props) {
 	const {t, i18n} = useTranslation();
 	const [choosing, setChoosing] = useState(false);
+	const [saving, setSaving] = useState(false);
+	const moves = useMoveCount();
 	const {category, subset, name, algorithm, algId, status} = row;
 	const written = getAlgNotation(category, algorithm);
 
-	const pick = (alg: string) => {
+	const pick = async (alg: string) => {
+		if (!sameVariant(alg, algorithm)) {
+			if (set?.onPick) {
+				setSaving(true);
+				const saved = await set.onPick(alg);
+				setSaving(false);
+				if (!saved) return;
+			} else {
+				saveAlgorithm(category, subset, name, alg);
+			}
+			onAlgorithm?.(trainerAlgText(alg));
+		}
 		setChoosing(false);
-		if (sameVariant(alg, algorithm)) return;
-		saveAlgorithm(category, subset, name, alg);
-		onAlgorithm(trainerAlgText(alg));
 	};
 
-	const about = [row.slot && t(`trainer.f2l_slot_${row.slot}`), subsetLabel(t, subset), formatLastUsed(row.last, i18n.language)];
+	const about = [
+		set && category,
+		row.slot && t(`trainer.f2l_slot_${row.slot}`),
+		subsetLabel(t, subset),
+		moves(algorithm),
+		formatLastUsed(row.last, i18n.language),
+	];
 	const stats: [string, string | number][] = [
 		[t('trainer.card_best'), formatCaseTime(row.best)],
 		[t('trainer.card_ao5'), formatCaseTime(row.ao5)],
@@ -189,11 +258,20 @@ export default function CaseInspector({row, topFace, frontFace, onAlgorithm}: Pr
 					<code>{algorithm}</code>
 					{written ? <span className={b('alt-written')}>{written}</span> : null}
 				</p>
-				<button type="button" className={b('other')} aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>
-					{t('trainer.cases.other_alg')}
-					{choosing ? <CaretUp size={12} weight="bold" /> : <CaretDown size={12} weight="bold" />}
-				</button>
-				{choosing ? <Alternatives row={row} onPick={pick} /> : null}
+				{!set || set.onPick ? (
+					<button
+						type="button"
+						className={b('other')}
+						aria-expanded={choosing}
+						disabled={!!set?.offNote}
+						title={set?.offNote}
+						onClick={() => setChoosing(!choosing)}
+					>
+						{t('trainer.cases.other_alg')}
+						{choosing ? <CaretUp size={12} weight="bold" /> : <CaretDown size={12} weight="bold" />}
+					</button>
+				) : null}
+				{choosing ? <Alternatives row={row} forSet={!!set} disabled={saving} onPick={pick} /> : null}
 			</div>
 			<dl className={b('part', {stats: true})}>
 				{stats.map(([label, value]) => (
@@ -225,13 +303,14 @@ export default function CaseInspector({row, topFace, frontFace, onAlgorithm}: Pr
 
 interface SheetProps extends Props {
 	checked: boolean;
-	onCheck: (on: boolean) => void;
+	/** Null for a case that cannot be selected. */
+	onCheck: ((on: boolean) => void) | null;
 	/** Injected by Modal. */
 	onClose?: () => void;
 }
 
 /** The case in a sheet. It opens outside the trainer's context, so it keeps its own copy of the case. */
-export function CaseSheet({row: opened, checked: initially, onCheck, onAlgorithm, ...view}: SheetProps) {
+export function CaseSheet({row: opened, checked: initially, onCheck, onAlgorithm, onClose, ...view}: SheetProps) {
 	const {t} = useTranslation();
 	const reduxDispatch = useDispatch();
 	const signedIn = !!useMe();
@@ -239,6 +318,8 @@ export function CaseSheet({row: opened, checked: initially, onCheck, onAlgorithm
 	const [algorithm, setAlgorithm] = useState(opened.algorithm);
 	const [checked, setChecked] = useState(initially);
 	const [row] = caseRows([{...opened, algorithm, algId: algToId(algorithm)}]);
+	const {set} = view;
+	const remove = set?.onRemove;
 
 	return (
 		<div className={b('sheet')}>
@@ -247,31 +328,50 @@ export function CaseSheet({row: opened, checked: initially, onCheck, onAlgorithm
 				row={row}
 				onAlgorithm={(next) => {
 					setAlgorithm(next);
-					onAlgorithm(next);
+					if (set?.selects) setChecked(true);
+					onAlgorithm?.(next);
 				}}
 			/>
-			<div className={b('sheet-actions')}>
-				{signedIn ? (
-					<Button
-						fullWidth
-						iconFirst
-						icon={<Plus weight="bold" />}
-						text={t('trainer.sets.add_to.button')}
-						onClick={() => openAddToSet(reduxDispatch, t, toAddItems([row]))}
-					/>
-				) : null}
-				<Button
-					primary
-					fullWidth
-					iconFirst
-					icon={checked ? <Check weight="bold" /> : undefined}
-					text={checked ? t('trainer.sets.picker.remove') : t('trainer.cases.select')}
-					onClick={() => {
-						setChecked(!checked);
-						onCheck(!checked);
-					}}
-				/>
-			</div>
+			{remove || onCheck || !set ? (
+				<div className={b('sheet-actions')}>
+					{remove ? (
+						<Button
+							fullWidth
+							iconFirst
+							icon={<X weight="bold" />}
+							text={t('trainer.sets.remove_from_set')}
+							disabled={!!set.offNote}
+							title={set.offNote}
+							onClick={() => {
+								onClose?.();
+								remove();
+							}}
+						/>
+					) : null}
+					{signedIn && !set ? (
+						<Button
+							fullWidth
+							iconFirst
+							icon={<Plus weight="bold" />}
+							text={t('trainer.sets.add_to.button')}
+							onClick={() => openAddToSet(reduxDispatch, t, toAddItems([row]))}
+						/>
+					) : null}
+					{onCheck ? (
+						<Button
+							primary
+							fullWidth
+							iconFirst
+							icon={checked ? <Check weight="bold" /> : undefined}
+							text={checked ? t('trainer.sets.picker.remove') : t('trainer.cases.select')}
+							onClick={() => {
+								setChecked(!checked);
+								onCheck(!checked);
+							}}
+						/>
+					) : null}
+				</div>
+			) : null}
 		</div>
 	);
 }

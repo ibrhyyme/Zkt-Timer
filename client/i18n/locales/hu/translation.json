@@ -571,11 +571,10 @@
       "loading_list": "Készletek betöltése",
       "load_error": "Nem sikerült betölteni. Ellenőrizd a kapcsolatot, és próbáld újra.",
       "retry": "Újra",
+      "whole_set": "A teljes készlet",
+      "about": "Erről a készletről",
       "add_algorithms": "Algoritmusok hozzáadása",
       "study": "Gyakorlás",
-      "study_selected_one": "Kijelöltek gyakorlása ({{count}})",
-      "study_selected_other": "Kijelöltek gyakorlása ({{count}})",
-      "row_details": "Részletek",
       "save": "Hozzáadás a készleteimhez",
       "unsave": "Eltávolítás a készleteimből",
       "share": "Megosztás",
@@ -585,7 +584,6 @@
       "create": "Létrehozás",
       "save_changes": "Mentés",
       "more_actions": "További műveletek",
-      "change_algorithm": "Algoritmus cseréje",
       "remove_from_set": "Eltávolítás a készletből",
       "reorder": "Átrendezés",
       "reorder_hint": "Változtasd meg a sorrendet a nyilakkal vagy húzással.",
@@ -612,7 +610,6 @@
       "sort_popular": "Népszerű",
       "puzzle_label": "Puzzle",
       "puzzle_all": "Minden puzzle",
-      "variant_title": "Válassz algoritmust",
       "variant_moves_one": "{{count}} forgatás",
       "variant_moves_other": "{{count}} forgatás",
       "flag_learned": "Megtanulva",
@@ -628,9 +625,6 @@
       "limit_items": "Egy készlet legfeljebb 500 algoritmust tartalmazhat.",
       "picker": {
         "search_placeholder": "Esetek vagy csoportok keresése",
-        "all_cases": "Minden eset",
-        "select_all": "Összes kijelölése",
-        "all_in_set": "Mind a készletben",
         "case_count_one": "{{count}} eset",
         "case_count_other": "{{count}} eset",
         "in_set_count_one": "{{count}} a készletben",
@@ -638,14 +632,11 @@
         "no_results": "Nincs találat erre a keresésre.",
         "more_results_one": "Az első {{count}} találat megjelenítve. Szűkítsd a keresést a többiekhez.",
         "more_results_other": "Az első {{count}} találat megjelenítve. Szűkítsd a keresést a többiekhez.",
-        "add": "Hozzáadás",
-        "clear": "Kijelölés törlése",
         "selected_title": "Kiválasztottak",
         "remove": "Eltávolítás a kiválasztottakból",
         "algorithm_chip": "Algoritmus",
         "added_one": "{{count}} algoritmus hozzáadva",
-        "added_other": "{{count}} algoritmus hozzáadva",
-        "back": "Vissza"
+        "added_other": "{{count}} algoritmus hozzáadva"
       },
       "add_to": {
         "button": "Hozzáadás készlethez",
@@ -4684,7 +4675,9 @@
     "when": "Mikor készüljön videó?",
     "when_asked": "Csak ha kérem",
     "when_every": "Minden kirakás után",
-    "make": "Videó készítése"
+    "make": "Videó készítése",
+    "as_video": "Megosztás videóként",
+    "no_moves": "Ennek a kirakásnak a forgatásai nem lettek elmentve, ezért nem készíthető róla videó."
   },
   "smart_cube": {
     "puzzle_mismatch": "A csatlakoztatott okoskocka {{cube}}, ez a munkamenet viszont {{session}}. Válts kockatípust, vagy csatlakoztass egy {{session}} okoskockát.",
@@ -5454,8 +5447,8 @@
   "privacy": {
     "title": "Adatvédelmi tájékoztató",
     "app_identity": "Alkalmazás: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Fejlesztő: İbrahim Yıldız.",
-    "last_update": "Utolsó frissítés: 2026. december 17.",
-    "last_update_solve_video": "Utolsó frissítés: 2026. december 21.",
+    "last_update": "Utolsó frissítés: 2026. december 28.",
+    "last_update_solve_video": "Utolsó frissítés: 2026. december 28.",
     "intro_1": "A ZKT Timer (\"Platform\", \"Mi\") kiemelt figyelmet fordít felhasználói (\"Felhasználó\", \"Te\") személyes adatainak biztonságára és védelmére. Jelen tájékoztató a török személyes adatok védelméről szóló 6698. számú törvénynek (\"KVKK\") és a kapcsolódó jogszabályoknak megfelelően készült, hogy tájékoztasson a személyes adataid kezeléséről, tárolásáról és továbbításáról.",
     "intro_2": "Ez a tájékoztató információs jellegű. Személyes adataidat az alábbiakban meghatározott jogalapokon kezeljük; amennyiben kifejezett hozzájárulásodra van szükség, azt külön és kifejezetten kérjük.",
     "section_1_title": "1. Adatkezelő",
@@ -5483,7 +5476,7 @@
     "section_3_item_6": "<strong>Eszköz- és alkalmazásadatok:</strong> Push értesítési token; a Google Firebase Crashlyticsen keresztül személyhez nem köthetően gyűjtött összeomlási jelentések (eszközmodell, operációs rendszer, alkalmazás-, frissítőcsomag- és WebView-verziók; nincsenek a fiókodhoz kötve); az eszközöd, operációs rendszered és alkalmazásverziód hibajegy nyitásakor; a csatlakoztatott okoskockák és időmérők eszközneve és Bluetooth-azonosítója; telefonmodell, operációs rendszer és szenzormérések a Magnet Timer kalibrálásakor; valamint terepteszt futása közben technikai adatok, például telefonmodell, nyers magnetométer-mérések, kockamodell és a kocka akkumulátorszintje.",
     "section_3_item_7": "<strong>Vásárlási adatok:</strong> Pro előfizetési állapot és tranzakcióazonosítók. A kártyaadataid soha nem jutnak el hozzánk; a fizetéseket az aStore kezeli, amelyen keresztül vásárolsz.",
     "section_3_item_8": "<strong>Kommunikációs és közösségi tartalom:</strong> Üzenetek, szobacsevegések, jelentések, támogatási kérések, valamint az ezekhez csatolt fényképek és videók.",
-    "section_3_item_9": "<strong>Eszközengedélyek:</strong> Bluetooth (okoskocka és időmérő csatlakoztatása; Android 11-en és régebbi rendszereken a Bluetooth-kereséshez helymeghatározási engedély is szükséges, de a tartózkodási helyedet nem gyűjtjük), mikrofon (a StackMat időmérő jelét kizárólag az eszközöd dekódolja, és nem kerül rögzítésre; ha videót csatolsz egy támogatási kéréshez, annak a hangja is elküldésre kerül), kamera (fénykép vagy videó csatolásához támogatási kéréshez) és naptár (a kiválasztott versenyek naptáradhoz adásához; a meglévő eseményeidet nem olvassuk), melyeket az adott funkció használatakor kérünk. Az értesítési engedélyt bejelentkezés után kérjük; ezt elutasíthatod, vagy az eszköz beállításaiban kikapcsolhatod.",
+    "section_3_item_9": "<strong>Eszközengedélyek:</strong> Bluetooth (okoskocka és időmérő csatlakoztatása; Android 11-en és régebbi rendszereken a Bluetooth-kereséshez helymeghatározási engedély is szükséges, de a tartózkodási helyedet nem gyűjtjük), mikrofon (a StackMat időmérő jelét kizárólag az eszközöd dekódolja, és nem kerül rögzítésre; ha videót csatolsz egy támogatási kéréshez, annak a hangja is elküldésre kerül), kamera (fénykép vagy videó csatolásához támogatási kéréshez), fotókönyvtár (csak iOS-en: kizárólag hozzáadási engedély, hogy a kirakásvideót a galériádba menthesd; a meglévő fotóidat nem olvassuk) és naptár (a kiválasztott versenyek naptáradhoz adásához; a meglévő eseményeidet nem olvassuk), melyeket az adott funkció használatakor kérünk. A kirakásvideó az eszközödön készül, és nem küldjük el a szervereinkre; csak akkor hagyja el az eszközödet, ha megosztod. Az értesítési engedélyt bejelentkezés után kérjük; ezt elutasíthatod, vagy az eszköz beállításaiban kikapcsolhatod.",
     "section_3_item_9_solve_video": "<strong>Eszközengedélyek:</strong> Bluetooth (okoskocka és időmérő csatlakoztatása; Android 11-en és régebbi rendszereken a Bluetooth-kereséshez helymeghatározási engedély is szükséges, de a tartózkodási helyedet nem gyűjtjük), mikrofon (a StackMat időmérő jelét kizárólag az eszközöd dekódolja, és nem kerül rögzítésre; a kirakásvideó hanggal együtt készül; ha videót csatolsz egy támogatási kéréshez, annak a hangja is elküldésre kerül), kamera (kirakásvideó felvételéhez, valamint fénykép vagy videó csatolásához támogatási kéréshez), fotókönyvtár (csak iOS-en: kizárólag hozzáadási engedély, hogy a kirakásvideót a galériádba menthesd; a meglévő fotóidat nem olvassuk) és naptár (a kiválasztott versenyek naptáradhoz adásához; a meglévő eseményeidet nem olvassuk), melyeket az adott funkció használatakor kérünk. A kirakásvideó az eszközödön készül, és nem küldjük el a szervereinkre; csak akkor hagyja el az eszközödet, ha megosztod. Az értesítési engedélyt bejelentkezés után kérjük; ezt elutasíthatod, vagy az eszköz beállításaiban kikapcsolhatod.",
     "section_3_item_10": "<strong>Hibajelentések:</strong> Ha a webhelyen vagy az appban hiba lép fel, technikai jelentés készül (a hibaüzenet, a hiba helye a kódban, a böngésző és az operációs rendszer típusa, a megnyitott oldal, az app verziója, a hiba előtti utolsó lépések (megnyitott oldalak, melyik gombot vagy linket nyomták meg, sikertelen kérések és megszakadt kapcsolat) és bejelentkezés esetén a fiókod), amelyet a saját szerverünkre küldünk. Kizárólag a hibák felderítésére, javítására és a támogatási kéréseidhez rendelésére használjuk; harmadik félnek nem adjuk át, és a hiba 90 napos inaktivitása után töröljük. A lépések nem tartalmazzák, amit beírsz, sem az üzeneteid tartalmát.",
     "section_4_title": "4. A személyes adatok gyűjtésének módja és jogalapja",
@@ -5830,6 +5823,10 @@
         "title": "Fázisok a kirakásvideódban",
         "desc": "Pro-val a kirakásvideód menet közben mutatja a Cross, F2L, OLL és PLL fázist, élő TPS-sel. Az utolsó képkockán fázissáv, fordításszám és TPS jelenik meg."
       },
+      "solve_video": {
+        "title": "Videók a korábbi kirakásokról",
+        "desc": "Ennek a kirakásnak a forgatásai nem lettek elmentve. A Basic csomagban azokról az okoskockás kirakásokról készíthetsz videót, amelyeket az alkalmazás nyitva tartása közben csinálsz. A Pro minden kirakással elmenti a forgatásokat, így bármikor készíthetsz róla videót."
+      },
       "room_climate": {
         "title": "Klíma-távirányító a szobákban",
         "desc": "Nyerj meg egy fordulót, és tiéd a távirányító: te döntöd el, milyen idő legyen a szobában."
@@ -5873,6 +5870,7 @@
       "reel_phases": "Kirakás közben kiemelve látszik az aktuális fázis",
       "reel_tps": "Élő TPS, fordításszám az utolsó képkockán",
       "reel_signature": "A videó aláírása ZKT TIMER PRO",
+      "video_any_solve": "Videó bármelyik elmentett okoskockás kirakásról",
       "climate_remote": "A forduló győztes Pro játékosa kapja a távirányítót",
       "climate_effects": "Hó, jég, hőség és lángok",
       "climate_readable": "Az idők és keverések mindig jól olvashatók maradnak"

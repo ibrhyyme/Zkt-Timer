@@ -62,6 +62,8 @@ export interface AlgSetSummaryData {
 	created_at: string;
 	/** Hidden by moderation; only ever true for the owner (and staff). */
 	hidden: boolean;
+	/** Every algorithm, for the learned count on the cards of My Sets. Only that list carries it. */
+	algorithms?: string[];
 }
 
 /** A set with every row and the caller's relation to it. */

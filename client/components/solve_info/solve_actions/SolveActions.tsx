@@ -1,18 +1,23 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageSquare, LinkSimple, PaperPlaneRight, ShareNetwork, Trash } from 'phosphor-react';
+import { FilmStrip, ImageSquare, LinkSimple, PaperPlaneRight, ShareNetwork, Trash } from 'phosphor-react';
 import { useDispatch } from 'react-redux';
 import Button from '../../common/button/Button';
 import IconButton from '../../common/icon_button/IconButton';
 import CopyIconButton from '../solve_card/CopyIconButton';
 import SendSolveModal from '../send_solve/SendSolveModal';
 import PbShareSheet from '../../timer/pb_share/PbShareSheet';
+import SolveVideoSheet from './SolveVideoSheet';
+import { openProOnlyModal } from '../../common/pro_only/openProOnlyModal';
 import { openModal } from '../../../actions/general';
 import block from '../../../styles/bem';
 import { getApiBase } from '../../../util/api-base';
 import { shareContent } from '../../../util/native-plugins';
 import { generateSolvesStatsText } from '../../../util/average_text';
 import { useMe } from '../../../util/hooks/useMe';
+import { isPro, isProEnabled } from '../../../lib/pro';
+import { cubeVideoSupported, solveHasCubeVideo } from '../../../util/solve-reel/cube_video';
+import { recentMoves } from '../../../util/solve-reel/recent_moves';
 import { Solve } from '../../../../server/schemas/Solve.schema';
 
 const b = block('solve-card');
@@ -69,6 +74,16 @@ export default function SolveActions(props: Props) {
 		);
 	}
 
+	function openVideo() {
+		const pro = !isProEnabled() || isPro(me);
+		// Basic keeps no moves: a video needs a solve made since the app was opened.
+		if (!pro && !recentMoves(solve.id)) {
+			openProOnlyModal(dispatch, t, 'solve_video');
+			return;
+		}
+		dispatch(openModal(<SolveVideoSheet solve={solve} pro={pro} />, { title: t('solve_reel.as_video'), width: 420 }));
+	}
+
 	return (
 		<div className={b('actions')}>
 			{linkShown && (
@@ -90,6 +105,9 @@ export default function SolveActions(props: Props) {
 					icon={<ImageSquare weight="bold" />}
 					onClick={openImageShare}
 				/>
+			)}
+			{!disabled && !!me && solveHasCubeVideo(solve) && cubeVideoSupported() && (
+				<IconButton variant="ghost" label={t('solve_reel.as_video')} icon={<FilmStrip weight="bold" />} onClick={openVideo} />
 			)}
 			{sendShown && (
 				<IconButton

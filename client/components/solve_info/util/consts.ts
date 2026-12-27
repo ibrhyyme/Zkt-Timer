@@ -35,30 +35,36 @@ export const STEP_NAME_MAP = {
 	ll: 'Last Layer',
 };
 
+/** The recognised case of a step as the card names it ("21", "T-Perm"); null when there is none. */
+export function getStepCaseName(step: Pick<SolveMethodStep, 'step_name' | 'oll_case_key' | 'pll_case_key'>): string | null {
+	if (step.step_name === 'oll' && step.oll_case_key) {
+		const caseName = (algorithms as any)['3_oll']?.[step.oll_case_key]?.name;
+		if (caseName) return caseName;
+	}
+	if (step.step_name === 'pll' && step.pll_case_key) {
+		const caseName = (algorithms as any)['3_pll']?.[step.pll_case_key]?.name;
+		if (caseName) return caseName;
+	}
+	// Method-agnostic path: newer rows carry case_set + case_key, which covers
+	// CMLL and COLL as well as OLL/PLL. Null when the case was not recognized
+	// (part of the CMLL set is still unmapped).
+	const anyStep = step as any;
+	if (anyStep.case_set && anyStep.case_key) {
+		const lib = CASE_SET_TO_ALG_LIBRARY[anyStep.case_set];
+		const caseName = lib ? (algorithms as any)[lib]?.[anyStep.case_key]?.name : null;
+		if (caseName) return caseName;
+		// Cases outside our algorithm library carry their standard name as the key
+		// (H-1, Pi-3, ...), which is still what a solver wants to read.
+		if (!anyStep.case_key.startsWith('333_')) return anyStep.case_key;
+	}
+	return null;
+}
+
 // OLL/PLL step'lerinde case adini ekleyerek step adini hesaplar.
 // Diger step'ler (cross, f2l, ...) STEP_NAME_MAP'ten dogrudan gelir.
 // Hem ReplayPlayer phase indicator'i hem SolutionInfo tablosu kullanir.
 export function getStepDisplayName(step: SolveMethodStep): string {
 	const baseName = STEP_NAME_MAP[step.step_name] || step.step_name;
-	if (step.step_name === 'oll' && step.oll_case_key) {
-		const caseName = (algorithms as any)['3_oll']?.[step.oll_case_key]?.name;
-		if (caseName) return `${baseName} ${caseName}`;
-	}
-	if (step.step_name === 'pll' && step.pll_case_key) {
-		const caseName = (algorithms as any)['3_pll']?.[step.pll_case_key]?.name;
-		if (caseName) return `${baseName} ${caseName}`;
-	}
-	// Method-agnostic path: newer rows carry case_set + case_key, which covers
-	// CMLL and COLL as well as OLL/PLL. Falls back to the bare step name when the
-	// case was not recognized (part of the CMLL set is still unmapped).
-	const anyStep = step as any;
-	if (anyStep.case_set && anyStep.case_key) {
-		const lib = CASE_SET_TO_ALG_LIBRARY[anyStep.case_set];
-		const caseName = lib ? (algorithms as any)[lib]?.[anyStep.case_key]?.name : null;
-		if (caseName) return `${baseName} ${caseName}`;
-		// Cases outside our algorithm library carry their standard name as the key
-		// (H-1, Pi-3, ...), which is still what a solver wants to read.
-		if (!anyStep.case_key.startsWith('333_')) return `${baseName} ${anyStep.case_key}`;
-	}
-	return baseName;
+	const caseName = getStepCaseName(step);
+	return caseName ? `${baseName} ${caseName}` : baseName;
 }

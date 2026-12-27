@@ -310,6 +310,26 @@ export function getAlgSetItems(db: Db, setId: string) {
 	}) as Promise<AlgSetItemRow[]>;
 }
 
+/** The algorithm texts of several sets in one read, grouped by set. A set without rows has no entry. */
+export async function getAlgSetAlgorithms(
+	db: Db,
+	setIds: string[]
+): Promise<Array<{set_id: string; algorithms: string[]}>> {
+	if (setIds.length === 0) return [];
+	const rows = await db.algSetItem.findMany({
+		where: {set_id: {in: setIds}},
+		select: {set_id: true, algorithm: true},
+		orderBy: ALG_SET_ITEM_ORDER,
+	});
+	const bySet = new Map<string, string[]>();
+	for (const row of rows) {
+		const list = bySet.get(row.set_id);
+		if (list) list.push(row.algorithm);
+		else bySet.set(row.set_id, [row.algorithm]);
+	}
+	return Array.from(bySet, ([set_id, algorithms]) => ({set_id, algorithms}));
+}
+
 export async function isAlgSetSavedBy(db: Db, userId: string | null | undefined, setId: string): Promise<boolean> {
 	if (!userId) return false;
 	const row = await db.algSetSave.findUnique({

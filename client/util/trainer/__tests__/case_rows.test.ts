@@ -5,7 +5,7 @@ import {
 	filterRows,
 	formatCaseTime,
 	hasGroupHeads,
-	namedSubsets,
+	namedGroups,
 	nextSort,
 	sortRows,
 	caseTitle,
@@ -81,10 +81,10 @@ it('counts and filters', () => {
 	mark(1, 1);
 	const rows = caseRows(CASES);
 	expect(statusCounts(rows)).toEqual({all: 4, todo: 2, learning: 1, learned: 1, slow: 0});
-	const all = {status: 'all', subsets: [], slot: null} as const;
-	expect(filterRows(rows, {...all, subsets: []})).toHaveLength(4);
-	expect(names(filterRows(rows, {...all, subsets: ['Connected Pairs']}))).toEqual(['F2L 5', 'F2L 6']);
-	expect(names(filterRows(rows, {...all, subsets: [], slot: 'front_right', status: 'todo'}))).toEqual(['F2L 5', 'F2L 6']);
+	const all = {status: 'all', groups: [], slot: null} as const;
+	expect(filterRows(rows, {...all, groups: []})).toHaveLength(4);
+	expect(names(filterRows(rows, {...all, groups: ['Connected Pairs']}))).toEqual(['F2L 5', 'F2L 6']);
+	expect(names(filterRows(rows, {...all, groups: [], slot: 'front_right', status: 'todo'}))).toEqual(['F2L 5', 'F2L 6']);
 });
 
 it('sorts up, down and back to the library order, cases without a value last', () => {
@@ -105,7 +105,7 @@ it('puts a head over each group with the learned number', () => {
 	const rows = caseRows(CASES);
 	expect(hasGroupHeads(rows)).toBe(true);
 	const items = tableItems(rows, true);
-	expect(items.map((item) => (item.kind === 'group' ? `${item.subset} ${item.learned}/${item.rows.length}` : item.row.label))).toEqual([
+	expect(items.map((item) => (item.kind === 'group' ? `${item.group} ${item.learned}/${item.rows.length}` : item.row.label))).toEqual([
 		'Free Pairs 0/2', 'F2L 1', 'F2L 1', 'Connected Pairs 1/2', 'F2L 5', 'F2L 6',
 	]);
 	expect(tableItems(rows, false)).toHaveLength(4);
@@ -113,10 +113,10 @@ it('puts a head over each group with the learned number', () => {
 
 it('names no group when there is one, and heads none of single cases', () => {
 	const one = caseRows(CASES.slice(0, 2));
-	expect(namedSubsets(one)).toEqual([]);
+	expect(namedGroups(one)).toEqual([]);
 	expect(hasGroupHeads(one)).toBe(false);
 	const singles = caseRows([CASES[0], CASES[2]]);
-	expect(namedSubsets(singles)).toHaveLength(2);
+	expect(namedGroups(singles)).toHaveLength(2);
 	expect(hasGroupHeads(singles)).toBe(false);
 });
 

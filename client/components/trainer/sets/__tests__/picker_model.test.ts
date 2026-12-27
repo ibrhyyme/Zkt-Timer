@@ -1,21 +1,16 @@
 /**
- * Set picker model (trainer-sets 5): library tree, step address, default variant, limit, and the
+ * Set picker model (trainer-sets 5): library tree, address, default variant, limit, and the
  * fallback to the library algorithm when the server refuses a variant (5.5).
  */
 import {
 	addedItemIds,
-	ALL_SUBSETS,
 	applyVariantFallback,
 	buildPickerSearch,
 	buildPickerTree,
-	categoryShortName,
 	defaultVariant,
-	groupSelectState,
 	groupSelection,
-	parentPickerStep,
-	parsePickerStep,
+	parsePickerGroup,
 	remainingSlots,
-	resolvePickerStep,
 	type PickerSelectionItem,
 } from '../picker/picker_model';
 import type {AlgorithmSubset} from '../../types';
@@ -38,50 +33,25 @@ describe('buildPickerTree', () => {
 		expect(tree[0].categories.map((c) => c.category)).toEqual(['PLL', 'OLL']);
 	});
 
-	it('drops empty subsets and marks one-group categories', () => {
-		const oll = tree[0].categories[1];
-		expect(oll.subsets.map((s) => s.subset)).toEqual(['Dot']);
-		expect(oll.singleSubset).toBe(true);
-		expect(tree[2].categories[0].singleSubset).toBe(true);
-		expect(tree[0].categories[0].singleSubset).toBe(false);
+	it('lists a category with every group of it', () => {
+		expect(tree[0].categories[0].cases.map((c) => c.subset)).toEqual(['Adj corners', 'Adj corners', 'Edge perm']);
+		expect(tree[0].categories[1].cases.map((c) => c.name)).toEqual(['OLL 1']);
 	});
 
 	it('keys cases by category::name and keeps the library text', () => {
 		expect(tree[0].categories[0].cases[0]).toEqual({key: 'PLL::Aa perm', category: 'PLL', subset: 'Adj corners', name: 'Aa perm', libraryAlg: 'A1'});
 	});
-
-	it('shortens prefixed category names', () => {
-		expect(categoryShortName('2x2 CLL')).toBe('CLL');
-		expect(categoryShortName('SQ1 OBL')).toBe('OBL');
-		expect(categoryShortName('PLL')).toBe('PLL');
-	});
 });
 
-describe('step address', () => {
-	const tree = buildPickerTree(LIBRARY);
-
-	it('round trips', () => {
-		const search = buildPickerSearch({group: '2x2 CLL', sub: 'H'});
-		expect(parsePickerStep(search)).toEqual({group: '2x2 CLL', sub: 'H'});
-		expect(buildPickerSearch({group: null, sub: 'H'})).toBe('');
-		expect(parsePickerStep('?sub=H')).toEqual({group: null, sub: null});
+describe('address', () => {
+	it('round trips a category', () => {
+		expect(parsePickerGroup(buildPickerSearch('2x2 CLL'))).toBe('2x2 CLL');
+		expect(buildPickerSearch(null)).toBe('');
+		expect(parsePickerGroup('')).toBeNull();
 	});
 
-	it('resolves unknown parts to the nearest valid step', () => {
-		expect(resolvePickerStep(tree, {group: 'Nope', sub: null}).category).toBeNull();
-		expect(resolvePickerStep(tree, {group: 'PLL', sub: 'Nope'}).sub).toBeNull();
-		expect(resolvePickerStep(tree, {group: 'PLL', sub: ALL_SUBSETS}).sub).toBe(ALL_SUBSETS);
-		expect(resolvePickerStep(tree, {group: 'PLL', sub: 'Edge perm'}).sub).toBe('Edge perm');
-	});
-
-	it('skips step 2 for a one-group category', () => {
-		expect(resolvePickerStep(tree, {group: 'Pyraminx LL', sub: null}).sub).toBe(ALL_SUBSETS);
-		expect(parentPickerStep(tree, {group: 'Pyraminx LL', sub: null})).toEqual({group: null, sub: null});
-	});
-
-	it('goes one step up', () => {
-		expect(parentPickerStep(tree, {group: 'PLL', sub: 'Edge perm'})).toEqual({group: 'PLL', sub: null});
-		expect(parentPickerStep(tree, {group: 'PLL', sub: null})).toEqual({group: null, sub: null});
+	it('opens the category of an old link to one of its groups', () => {
+		expect(parsePickerGroup('?group=PLL&sub=Edge+perm')).toBe('PLL');
 	});
 });
 
@@ -98,17 +68,8 @@ describe('selection', () => {
 		expect(remainingSlots(499, 5)).toBe(0);
 	});
 
-	it('knows the select all state of a group', () => {
-		const tree = buildPickerTree(LIBRARY);
-		const cases = tree[0].categories[0].cases; // Aa, T, Ua
-		expect(groupSelectState(cases, new Set(), new Map())).toBe('none');
-		expect(groupSelectState(cases, new Set(['PLL::Aa perm']), new Map([['PLL::T perm', 1]]))).toBe('some');
-		expect(groupSelectState(cases, new Set(['PLL::Aa perm']), new Map([['PLL::T perm', 1], ['PLL::Ua perm', 1]]))).toBe('all');
-		expect(groupSelectState(cases, new Set(cases.map((c) => c.key)), new Map())).toBe('done');
-	});
-
 	it('groups the selection by category in first appearance order', () => {
-		const item = (category: string, name: string): PickerSelectionItem => ({key: `${category}::${name}`, category, case_name: name, subset: '', algorithm: 'x', explicit: false});
+		const item = (category: string, name: string): PickerSelectionItem => ({key: `${category}::${name}`, category, case_name: name, subset: '', algorithm: 'x'});
 		const groups = groupSelection([item('OLL', 'OLL 1'), item('PLL', 'T perm'), item('OLL', 'OLL 2')]);
 		expect(groups.map((g) => [g.category, g.items.length])).toEqual([['OLL', 2], ['PLL', 1]]);
 	});

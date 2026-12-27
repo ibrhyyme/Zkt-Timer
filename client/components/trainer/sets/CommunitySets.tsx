@@ -7,18 +7,18 @@
  * between pages). Open to signed out visitors (2.4); needs a connection.
  */
 import React, {useCallback, useEffect, useRef, useState} from 'react';
-import ChoiceGroup from '../../common/choice_group/ChoiceGroup';
-import SelectMenu from '../../common/select_menu/SelectMenu';
 import {useHistory, useLocation} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
-import {CircleNotch, MagnifyingGlass, WifiSlash, X} from 'phosphor-react';
+import {CircleNotch, WifiSlash} from 'phosphor-react';
 import block from '../../../styles/bem';
 import Button from '../../common/button/Button';
 import {useOnlineStatus} from '../../../util/hooks/useOnlineStatus';
-import {COMMUNITY_PATH, buildSetPath} from '../../../util/trainer/url/trainer_url';
+import {COMMUNITY_PATH} from '../../../util/trainer/url/trainer_url';
 import {fetchCommunityAlgSets} from '../../../lib/alg_sets/api';
 import {ALG_SET_COMMUNITY, ALG_SET_COMMUNITY_SORTS} from '../../../../shared/trainer/alg_sets';
+import {Choice} from '../panels/algorithm_selector/CaseFilters';
 import AlgSetCard from './AlgSetCard';
+import {SearchBox, SetFrame} from './parts';
 import {
 	COMMUNITY_PUZZLES,
 	buildCommunitySearch,
@@ -30,6 +30,7 @@ import type {AlgSetSummaryData} from '../../../lib/alg_sets/types';
 import './AlgSets.scss';
 
 const b = block('alg-sets');
+const cases = block('trainer-cases');
 const SEARCH_DEBOUNCE_MS = 350;
 
 type Status = 'loading' | 'ready' | 'error';
@@ -130,59 +131,43 @@ export default function CommunitySets() {
 		return () => observer.disconnect();
 	}, [hasMore, status, loadingMore, page, load]);
 
-	const open = (set: AlgSetSummaryData) => history.push(buildSetPath(set));
 	const filtered = !!filters.q.trim() || !!filters.puzzle;
 
 	return (
-		<div className={b('page')}>
+		<SetFrame>
 			<div className={b('filters')}>
-				<label className={b('search')}>
-					<MagnifyingGlass size={18} weight="bold" aria-hidden="true" />
-					<input
-						type="search"
-						value={query}
-						maxLength={ALG_SET_COMMUNITY.QUERY_MAX_LENGTH}
-						placeholder={t('trainer.sets.search_placeholder')}
-						aria-label={t('trainer.sets.search_placeholder')}
-						onChange={(e) => setQuery(e.target.value)}
-					/>
-					{query ? (
-						<button
-							type="button"
-							className={b('search-clear')}
-							onClick={() => {
-								setQuery('');
-								setFilters({q: ''});
-							}}
-							aria-label={t('trainer.sets.clear_search')}
-						>
-							<X size={16} weight="bold" />
-						</button>
-					) : null}
-				</label>
-
-				<ChoiceGroup
-					label={t('trainer.sets.sort_label')}
-					value={filters.sort}
-					onChange={(sort) => setFilters({sort})}
-					options={ALG_SET_COMMUNITY_SORTS.map((sort) => ({value: sort, label: t(`trainer.sets.sort_${sort}`)}))}
+				<SearchBox
+					value={query}
+					maxLength={ALG_SET_COMMUNITY.QUERY_MAX_LENGTH}
+					placeholder={t('trainer.sets.search_placeholder')}
+					onChange={setQuery}
+					onClear={() => {
+						setQuery('');
+						setFilters({q: ''});
+					}}
 				/>
-
-				{/* Puzzle filter: one dropdown instead of a chip per puzzle (owner, 2026-10-13). */}
-				<label className={b('puzzle-select')}>
-					<SelectMenu
-						value={filters.puzzle || ''}
-						ariaLabel={t('trainer.sets.puzzle_label')}
-						onChange={(value) => {
-							const picked = COMMUNITY_PUZZLES.find((p) => p.key === value);
-							setFilters({puzzle: picked ? picked.key : null});
-						}}
-						options={[
-							{value: '', label: t('trainer.sets.puzzle_all')},
-							...COMMUNITY_PUZZLES.map((p) => ({value: p.key, label: p.label})),
-						]}
-					/>
-				</label>
+				<div className={b('sorts')} role="group" aria-label={t('trainer.sets.sort_label')}>
+					{ALG_SET_COMMUNITY_SORTS.map((sort) => (
+						<button
+							key={sort}
+							type="button"
+							aria-pressed={filters.sort === sort}
+							className={cases('status', {on: filters.sort === sort})}
+							onClick={() => setFilters({sort})}
+						>
+							{t(`trainer.sets.sort_${sort}`)}
+						</button>
+					))}
+				</div>
+				<Choice
+					name={t('trainer.sets.puzzle_label')}
+					value={filters.puzzle || ''}
+					options={[
+						{value: '', label: t('trainer.sets.puzzle_all')},
+						...COMMUNITY_PUZZLES.map((p) => ({value: p.key, label: p.label})),
+					]}
+					onChange={(value) => setFilters({puzzle: COMMUNITY_PUZZLES.find((p) => p.key === value)?.key ?? null})}
+				/>
 			</div>
 
 			{!online ? (
@@ -205,9 +190,9 @@ export default function CommunitySets() {
 				</div>
 			) : (
 				<>
-					<div className={b('grid', {community: true})}>
+					<div className={b('grid')}>
 						{items.map((set) => (
-							<AlgSetCard key={set.id} set={set} variant="community" onOpen={open} />
+							<AlgSetCard key={set.id} set={set} variant="community" />
 						))}
 					</div>
 					<div ref={sentinelRef} className={b('sentinel')}>
@@ -215,6 +200,6 @@ export default function CommunitySets() {
 					</div>
 				</>
 			)}
-		</div>
+		</SetFrame>
 	);
 }

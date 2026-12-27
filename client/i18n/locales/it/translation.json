@@ -580,12 +580,10 @@
       "loading_list": "Caricamento set",
       "load_error": "Impossibile caricare. Controlla la connessione e riprova.",
       "retry": "Riprova",
+      "whole_set": "Set completo",
+      "about": "Su questo set",
       "add_algorithms": "Aggiungi algoritmi",
       "study": "Allenati",
-      "study_selected_one": "Allena selezionato ({{count}})",
-      "study_selected_many": "Allena selezionati ({{count}})",
-      "study_selected_other": "Allena selezionati ({{count}})",
-      "row_details": "Dettagli",
       "save": "Aggiungi ai miei set",
       "unsave": "Rimuovi dai miei set",
       "share": "Condividi",
@@ -595,7 +593,6 @@
       "create": "Crea",
       "save_changes": "Salva",
       "more_actions": "Altre azioni",
-      "change_algorithm": "Cambia algoritmo",
       "remove_from_set": "Rimuovi dal set",
       "reorder": "Riordina",
       "reorder_hint": "Modifica l'ordine con le frecce o trascinando.",
@@ -622,7 +619,6 @@
       "sort_popular": "Popolari",
       "puzzle_label": "Puzzle",
       "puzzle_all": "Tutti i puzzle",
-      "variant_title": "Scegli algoritmo",
       "variant_moves_one": "{{count}} mossa",
       "variant_moves_many": "{{count}} mosse",
       "variant_moves_other": "{{count}} mosse",
@@ -641,9 +637,6 @@
       "limit_items": "Un set può contenere fino a 500 algoritmi.",
       "picker": {
         "search_placeholder": "Cerca casi o gruppi",
-        "all_cases": "Tutti i casi",
-        "select_all": "Seleziona tutti",
-        "all_in_set": "Tutti nel set",
         "case_count_one": "{{count}} caso",
         "case_count_many": "{{count}} casi",
         "case_count_other": "{{count}} casi",
@@ -654,15 +647,12 @@
         "more_results_one": "Mostro il primo {{count}} risultato. Affina la ricerca per vederne altri.",
         "more_results_many": "Mostro i primi {{count}} risultati. Affina la ricerca per vederne altri.",
         "more_results_other": "Mostro i primi {{count}} risultati. Affina la ricerca per vederne altri.",
-        "add": "Aggiungi",
-        "clear": "Cancella selezione",
         "selected_title": "I tuoi elementi",
         "remove": "Rimuovi dalla selezione",
         "algorithm_chip": "Algoritmo",
         "added_one": "{{count}} algoritmo aggiunto",
         "added_many": "{{count}} algoritmi aggiunti",
-        "added_other": "{{count}} algoritmi aggiunti",
-        "back": "Indietro"
+        "added_other": "{{count}} algoritmi aggiunti"
       },
       "add_to": {
         "button": "Aggiungi al set",
@@ -4721,7 +4711,9 @@
     "when": "Quando creare il video?",
     "when_asked": "Solo su richiesta",
     "when_every": "Dopo ogni risoluzione",
-    "make": "Crea video"
+    "make": "Crea video",
+    "as_video": "Condividi come video",
+    "no_moves": "Le mosse di questa risoluzione non sono state salvate, quindi il video non si può creare."
   },
   "smart_cube": {
     "puzzle_mismatch": "Lo smart cube connesso è un {{cube}} e questa sessione è per {{session}}. Cambia il tipo di puzzle o connetti uno smart cube {{session}}.",
@@ -5491,8 +5483,8 @@
   "privacy": {
     "title": "Informativa sulla privacy e protezione dei dati",
     "app_identity": "App: ZKT Timer Rubik's Timer & WCA (com.zktimer.app). Sviluppatore: İbrahim Yıldız.",
-    "last_update": "Ultimo aggiornamento: 17 dicembre 2026",
-    "last_update_solve_video": "Ultimo aggiornamento: 21 dicembre 2026",
+    "last_update": "Ultimo aggiornamento: 28 dicembre 2026",
+    "last_update_solve_video": "Ultimo aggiornamento: 28 dicembre 2026",
     "intro_1": "Su ZKT Timer (\"Piattaforma\", \"Noi\"), diamo grande importanza alla sicurezza e alla privacy dei dati personali dei nostri utenti (\"Utente\", \"Tu\"). La presente informativa è stata redatta in conformità con la Legge turca sulla protezione dei dati personali n. 6698 (\"KVKK\") e la relativa normativa per informarti su elaborazione, conservazione e trasferimento dei tuoi dati personali.",
     "intro_2": "Questa informativa ha valore informativo. I tuoi dati personali sono trattati sulle basi giuridiche indicate di seguito; ove sia richiesto il tuo consenso esplicito, questo verrà richiesto separatamente e in modo chiaro.",
     "section_1_title": "1. Titolare del trattamento",
@@ -5520,7 +5512,7 @@
     "section_3_item_6": "<strong>Dati del dispositivo e dell'app:</strong> token per le notifiche push; segnalazioni di arresto anomalo raccolte tramite Google Firebase Crashlytics senza collegamento alla tua identità (modello del dispositivo, sistema operativo, versioni dell'app, del pacchetto di aggiornamento e di WebView; non associati al tuo account); modello del dispositivo, sistema operativo e versione dell'app quando apri una richiesta di supporto; nome del dispositivo e identificatore Bluetooth di smart cube e timer collegati; modello del telefono, sistema operativo e rilevamenti dei sensori durante la calibrazione del Magnet Timer; e, durante lo svolgimento di uno studio sul campo, dati tecnici come modello del telefono, rilevamenti grezzi del magnetometro, modello del cubo e livello della batteria del cubo.",
     "section_3_item_7": "<strong>Dati di acquisto:</strong> stato dell'abbonamento Pro e ID transazione. Non riceviamo mai i dati della tua carta di credito; i pagamenti vengono gestiti dall'app store tramite cui effettui l'acquisto.",
     "section_3_item_8": "<strong>Comunicazioni e contenuti della community:</strong> messaggi, chat delle stanze, segnalazioni, richieste di supporto ed eventuali foto e video allegati.",
-    "section_3_item_9": "<strong>Autorizzazioni del dispositivo:</strong> Bluetooth (connessione a smart cube e timer; su Android 11 e versioni precedenti, la scansione Bluetooth richiede anche l'autorizzazione alla posizione, ma la tua posizione non viene raccolta), microfono (il segnale del timer Stackmat viene decodificato solo sul tuo dispositivo e non viene registrato; se alleghi un video a una richiesta di supporto, viene inviato anche l'audio), fotocamera (per allegare foto o video a una richiesta di supporto) e calendario (per aggiungere al calendario le gare che preferisci; i tuoi eventi esistenti non vengono letti) vengono richiesti solo all'uso della relativa funzione. L'autorizzazione per le notifiche viene richiesta dopo l'accesso; puoi rifiutarla o disattivarla nelle impostazioni del dispositivo.",
+    "section_3_item_9": "<strong>Autorizzazioni del dispositivo:</strong> Bluetooth (connessione a smart cube e timer; su Android 11 e versioni precedenti, la scansione Bluetooth richiede anche l'autorizzazione alla posizione, ma la tua posizione non viene raccolta), microfono (il segnale del timer Stackmat viene decodificato solo sul tuo dispositivo e non viene registrato; se alleghi un video a una richiesta di supporto, viene inviato anche l'audio), fotocamera (per allegare foto o video a una richiesta di supporto), libreria foto (solo su iOS: accesso in sola aggiunta, per salvare un video della risoluzione nella tua galleria; le tue foto esistenti non vengono lette) e calendario (per aggiungere al calendario le gare che preferisci; i tuoi eventi esistenti non vengono letti) vengono richiesti solo all'uso della relativa funzione. I video della risoluzione vengono creati sul tuo dispositivo e non vengono inviati ai nostri server; lasciano il tuo dispositivo solo se li condividi. L'autorizzazione per le notifiche viene richiesta dopo l'accesso; puoi rifiutarla o disattivarla nelle impostazioni del dispositivo.",
     "section_3_item_9_solve_video": "<strong>Autorizzazioni del dispositivo:</strong> Bluetooth (connessione a smart cube e timer; su Android 11 e versioni precedenti, la scansione Bluetooth richiede anche l'autorizzazione alla posizione, ma la tua posizione non viene raccolta), microfono (il segnale del timer Stackmat viene decodificato solo sul tuo dispositivo e non viene registrato; i video della risoluzione vengono registrati con l'audio; se alleghi un video a una richiesta di supporto, viene inviato anche l'audio), fotocamera (per registrare i video della risoluzione e per allegare foto o video a una richiesta di supporto), libreria foto (solo su iOS: accesso in sola aggiunta, per salvare un video della risoluzione nella tua galleria; le tue foto esistenti non vengono lette) e calendario (per aggiungere al calendario le gare che preferisci; i tuoi eventi esistenti non vengono letti) vengono richiesti solo all'uso della relativa funzione. I video della risoluzione vengono creati sul tuo dispositivo e non vengono inviati ai nostri server; lasciano il tuo dispositivo solo se li condividi. L'autorizzazione per le notifiche viene richiesta dopo l'accesso; puoi rifiutarla o disattivarla nelle impostazioni del dispositivo.",
     "section_3_item_10": "<strong>Segnalazioni di errore:</strong> quando si verifica un errore sul sito web o nell'app, viene inviato al nostro server un report tecnico (il messaggio di errore, il punto del codice in cui si è verificato, browser e sistema operativo, la pagina aperta, la versione dell'app, gli ultimi passaggi prima dell'errore (pagine aperte, quale pulsante o link è stato premuto, richieste non riuscite e interruzioni di connessione) e, se hai effettuato l'accesso, il tuo account). Viene utilizzato esclusivamente per individuare e risolvere gli errori e collegarli alle tue richieste di supporto, non viene condiviso con terzi ed è eliminato se l'errore non si ripresenta per 90 giorni. I passaggi non contengono ciò che scrivi né il contenuto dei tuoi messaggi.",
     "section_4_title": "4. Modalità e basi giuridiche del trattamento dei dati personali",
@@ -5867,6 +5859,10 @@
         "title": "Le fasi nel video della risoluzione",
         "desc": "Con Pro il video della risoluzione mostra Cross, F2L, OLL e PLL man mano, con il TPS in tempo reale. L'ultimo fotogramma aggiunge una barra delle fasi, il numero di mosse e il TPS."
       },
+      "solve_video": {
+        "title": "Video delle risoluzioni passate",
+        "desc": "Le mosse di questa risoluzione non sono state salvate. Con Basic puoi creare i video delle risoluzioni con smart cube fatte mentre l'app è aperta. Con Pro le mosse vengono salvate a ogni risoluzione e puoi creare il video quando vuoi."
+      },
       "room_climate": {
         "title": "Telecomando del clima nelle stanze",
         "desc": "Vinci il round e prendi il telecomando: decidi tu il clima della stanza."
@@ -5910,6 +5906,7 @@
       "reel_phases": "La fase in corso si illumina mentre risolvi",
       "reel_tps": "TPS in tempo reale, numero di mosse nell'ultimo fotogramma",
       "reel_signature": "Il video è firmato ZKT TIMER PRO",
+      "video_any_solve": "Il video di ogni risoluzione con smart cube salvata",
       "climate_remote": "L'utente Pro che vince il round prende il telecomando",
       "climate_effects": "Neve, ghiaccio, afa e fiamme",
       "climate_readable": "Tempi e scramble restano sempre leggibili"

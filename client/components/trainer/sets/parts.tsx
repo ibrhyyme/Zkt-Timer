@@ -1,18 +1,22 @@
 /**
- * Small pieces the set screens share (trainer-sets 7): owner chip, visibility tag, category
- * badges and the long press hook.
+ * Small pieces the set screens share (trainer-sets 7): the page frame, owner chip, visibility tag,
+ * search box and the long press hook.
  */
 import React, {useCallback, useRef} from 'react';
+import type {ReactNode, RefObject} from 'react';
 import {Link} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
-import {GlobeHemisphereWest, LinkSimple, LockSimple, CheckCircle} from 'phosphor-react';
+import {GlobeHemisphereWest, LinkSimple, LockSimple, CheckCircle, MagnifyingGlass, X} from 'phosphor-react';
 import block from '../../../styles/bem';
 import {getStorageURL} from '../../../util/storage';
-import {categoryBadges} from './set_ui';
+import TrainerToolbar from '../toolbar/TrainerToolbar';
 import type {AlgSetOwnerData} from '../../../lib/alg_sets/types';
 import type {AlgSetVisibility} from '../../../../shared/trainer/alg_sets';
+import '../panels/algorithm_selector/CasePage.scss';
+import './AlgSets.scss';
 
 const b = block('alg-sets');
+const frame = block('trainer-cases');
 
 export function VisibilityIcon({visibility, size = 14}: {visibility: AlgSetVisibility; size?: number}) {
 	if (visibility === 'public') return <GlobeHemisphereWest size={size} weight="bold" aria-hidden="true" />;
@@ -30,7 +34,7 @@ export function VisibilityTag({visibility}: {visibility: AlgSetVisibility}) {
 	);
 }
 
-export function OwnerAvatar({owner, size = 22}: {owner: AlgSetOwnerData; size?: number}) {
+export function OwnerAvatar({owner, size = 20}: {owner: AlgSetOwnerData; size?: number}) {
 	const initial = (owner.username || '?').charAt(0).toUpperCase();
 	const style = {width: size, height: size, fontSize: Math.round(size * 0.48)};
 	if (owner.avatar_path) {
@@ -60,18 +64,63 @@ export function OwnerChip({owner, plain = false}: {owner: AlgSetOwnerData; plain
 	);
 }
 
-export function CategoryBadges({categories, max = 3}: {categories: string[]; max?: number}) {
-	const {shown, more} = categoryBadges(categories, max);
-	if (shown.length === 0) return null;
+interface SetFrameProps {
+	/** The page's own buttons in the header. */
+	extra?: ReactNode;
+	/** The open set's name, for the title trail. */
+	setName?: string;
+	scrollRef?: RefObject<HTMLDivElement>;
+	/** Under the scrolling part. */
+	footer?: ReactNode;
+	children: ReactNode;
+}
+
+/** The frame of a category's page: the header, the page scrolling under it, a bar at the bottom. */
+export function SetFrame({extra, setName, scrollRef, footer, children}: SetFrameProps) {
 	return (
-		<span className={b('badges')}>
-			{shown.map((category) => (
-				<span key={category} className={b('badge')}>
-					{category}
-				</span>
-			))}
-			{more > 0 ? <span className={b('badge', {more: true})}>+{more}</span> : null}
-		</span>
+		<div className={frame()}>
+			<TrainerToolbar extra={extra} openSetName={setName} />
+			<div ref={scrollRef} className={frame('scroll')}>
+				<div className={frame('page')}>{children}</div>
+			</div>
+			{footer}
+		</div>
+	);
+}
+
+interface SearchBoxProps {
+	value: string;
+	placeholder: string;
+	maxLength: number;
+	disabled?: boolean;
+	onChange: (value: string) => void;
+	onClear: () => void;
+}
+
+export function SearchBox({value, placeholder, maxLength, disabled, onChange, onClear}: SearchBoxProps) {
+	const {t} = useTranslation();
+	return (
+		<label className={b('search')}>
+			<MagnifyingGlass size={18} aria-hidden="true" />
+			<input
+				type="search"
+				value={value}
+				maxLength={maxLength}
+				placeholder={placeholder}
+				aria-label={placeholder}
+				disabled={disabled}
+				enterKeyHint="search"
+				onChange={(e) => onChange(e.target.value)}
+				onKeyDown={(e) => {
+					if (e.key === 'Escape') onClear();
+				}}
+			/>
+			{value ? (
+				<button type="button" className={b('search-clear')} onClick={onClear} aria-label={t('trainer.sets.clear_search')}>
+					<X size={16} weight="bold" />
+				</button>
+			) : null}
+		</label>
 	);
 }
 
