@@ -1234,12 +1234,6 @@ type RoomSolveEntry {
   cube_type: String
 }
 
-type OllcpStatType {
-  alg_id: String
-  correct: Int
-  total: Int
-}
-
 type TrainerLearnedType {
   alg_id: String
   status: Int
@@ -3156,12 +3150,6 @@ input WarmupSolveInput {
   started_at: Float
 }
 
-input OllcpStatInput {
-  alg_id: String
-  correct: Int
-  total: Int
-}
-
 input TrainerLearnedInput {
   alg_id: String
   status: Int
@@ -3386,7 +3374,6 @@ type Query {
   dailyGoalReminderStatus: DailyGoalReminderResult
   myRoomSolveEntries(sinceDays: Int): [RoomSolveEntry]
   myWarmupSolveEntries(sinceDays: Int): [WarmupSolveEntry]
-  myOllcpStats: [OllcpStatType]
   myTrainerLearned: [TrainerLearnedType]
   wcaCompetitions(filter: WcaCompetitionFilterInput): [WcaCompetition]
   viewerCountry: String
@@ -3788,8 +3775,6 @@ type Mutation {
   setDailyGoalCountRoomSolves(enabled: Boolean): DailyGoalReminderResult
   setDailyGoalCountWarmupSolves(enabled: Boolean): DailyGoalReminderResult
   removeDailyGoal(scrambleSubset: String, cubeType: String): Boolean
-  recordOllcpAttempt(correct: Boolean, algId: String): OllcpStatType
-  mergeOllcpStats(entries: [OllcpStatInput]): Boolean
   saveTrainerLearned(entries: [TrainerLearnedInput]): Boolean
   authenticateWithWca(code: String): WcaOAuthResult
   completeWcaSignup(pendingToken: String, acceptedTerms: Boolean!, username: String): PublicUserAccount

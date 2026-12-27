@@ -12,6 +12,7 @@ import {parseTrainerPath, parseTrainerSearch, trainerViewForPath} from '../../ut
 import {createTrainerState, trainerReducer} from './trainer_reducer';
 import {filterForMode, checkedKey} from '../../util/trainer/set_queue';
 import {parseStudyModeParam, resolveStudyMode} from '../../util/trainer/study_mode';
+import {studyRecord, writeLastStudy} from '../../util/trainer/last_study';
 import {useLearnedSync} from './hooks/useLearnedSync';
 import {getSmartCubeManager} from '../../util/smart_cube/connection_manager';
 import {toastError} from '../../util/toast';
@@ -129,8 +130,8 @@ const initialState: TrainerSessionState = createTrainerState(loadOptions(), {
  *   `/trainer/standard|smart`): the study mode comes from `?mode=`, else the remembered
  *   `lastMode` (2.3).
  * - A cold `/trainer/algorithms/train?set=<code>` opens on the set loading state (6.1).
- * - Other entries (recognition, efficiency, ollcp) start from their own root view.
- * - `/trainer/modes`: the Trainers page. Bare/unknown path: the hub. The last-used mode is
+ * - Other entries (recognition, efficiency) start from their own root view.
+ * - `/trainer/modes` and a bare or unknown path: the menu. The last-used mode is
  *   intentionally NOT restored there.
  */
 function resolveInitialNav(
@@ -269,6 +270,15 @@ export function TrainerProvider({children}: TrainerProviderProps) {
 		writeDeviceCopy(blob);
 		scheduleServerPush(blob);
 	}, [state.options, scheduleServerPush]);
+
+	// The menu's "pick up where you left off": the round as it stands after every solve and every
+	// move to another case, never under a running timer.
+	useEffect(() => {
+		if (state.timerState === 'RUNNING') return;
+		const study = studyRecord(state, Date.now());
+		if (study) writeLastStudy(localStorage, getMe()?.id, study);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [state.view, state.algorithmQueue, state.queueIndex, state.roundSolved, state.timerState === 'RUNNING']);
 
 	// Set study: the cards follow the study mode (trainer-sets 6.5). Smart Cube runs only the 3x3
 	// rows; switching back to Standard brings the others back. The rule is filterForMode; the

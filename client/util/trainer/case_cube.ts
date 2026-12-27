@@ -13,7 +13,6 @@ import {CubeModel} from '../../components/timer/smart_cube/cube_view/render/cube
 import {parseMove} from '../../components/timer/smart_cube/cube_view/render/notation';
 import type {CapLook, CapLooks} from '../../components/timer/smart_cube/cube_view/render/cube_renderer';
 import {cleanAlgorithmForCubing, getOrientationRotation} from './algorithm_engine';
-import {LL_FACELET_INDICES} from './pattern_utils';
 import type {CubeFace} from '../../components/trainer/types';
 
 const TOKEN = /\(|\)\s*\d*'?|[^\s()]+/g;
@@ -117,19 +116,6 @@ export function heldRotation(algorithm: string[]): {turns: string[]; inMask: boo
 // ---------------------------------------------------------------------------------------
 
 type MaskValue = string | {mask: string} | null;
-
-/**
- * The 2D last layer pattern (LLPatternView) of a case as the cube in the hand stands: the centres
- * home, whatever cube rotation the algorithm leaves behind. The pattern files keep that rotation in.
- */
-export function heldLLPattern(algorithm: string): string | null {
-	const turns = algTurns(algorithm);
-	if (!turns) return null;
-	const model = new CubeModel(3);
-	[...heldRotation(turns).turns, ...invertTurns(turns)].forEach((turn) => model.applyMove(turn));
-	const facelets = model.getFacelets();
-	return LL_FACELET_INDICES.map((i) => facelets[i]).join('');
-}
 
 /** A cubing.js stickering mask for the 3x3 (stickering_remap.ts), as plain data. */
 export interface StickeringMaskData {

@@ -26,7 +26,7 @@ export interface CheckedAlgorithm {
 	subset: string;
 }
 
-export type TrainerMode = 'standard' | 'smart' | 'recognition' | 'efficiency' | 'ollcp' | 'csp-trace';
+export type TrainerMode = 'standard' | 'smart' | 'recognition' | 'efficiency' | 'csp-trace';
 /** The two ways to study in the Algorithm Trainer. Same values as TrainerMode, so every `mode === 'smart'` check keeps working. */
 export type StudyMode = Extract<TrainerMode, 'standard' | 'smart'>;
 export type TimerState = 'IDLE' | 'READY' | 'RUNNING' | 'STOPPED';
@@ -55,10 +55,10 @@ export type SmartPhase = 'idle' | 'ready' | 'solving' | 'completed';
 
 export type CubeFace = 'U' | 'D' | 'F' | 'B' | 'R' | 'L';
 
-/** How to hold the smart cube for the case on the screen. Without a front any one will do. */
+/** How to hold the smart cube for the case on the screen. */
 export interface HoldingAsk {
 	top: CubeFace;
-	front: CubeFace | null;
+	front: CubeFace;
 }
 
 export type TrainerBackView = 'none' | 'side-by-side' | 'top-right';
@@ -120,6 +120,34 @@ export interface StartSetStudyPayload {
 	set: Omit<ActiveStudySet, 'items'>;
 	/** Every row of the set, in set order, already converted with toCheckedAlgorithm. */
 	items: CheckedAlgorithm[];
+	resume?: StudyResume;
+}
+
+/** A round left half way (last_study.ts), by card key (`category::name`). */
+export interface StudyResume {
+	/** The round's order; keys whose case is gone are skipped. */
+	order: string[];
+	index: number;
+	/** Cases solved in the round, with their times in ms. */
+	solved: Record<string, number>;
+	round: number;
+}
+
+export interface StartStudyPayload {
+	/** The cards in their own (unshuffled) order. They can come from several categories. */
+	items: CheckedAlgorithm[];
+	/** The category page the study belongs to; '' when the cards come from several. */
+	category: string;
+	resume?: StudyResume;
+}
+
+export interface StudySession {
+	solves: number;
+	/** Their times added up, in ms. */
+	time: number;
+	/** The ones the smart cube followed to the end, and how many of those had no wrong turn. */
+	followed: number;
+	clean: number;
 }
 
 export interface TrainerSessionState {
@@ -133,6 +161,19 @@ export interface TrainerSessionState {
 	checkedAlgorithms: CheckedAlgorithm[];
 	algorithmQueue: CheckedAlgorithm[];
 	currentAlgorithm: CheckedAlgorithm | null;
+
+	// Round: one pass over algorithmQueue. The study does not end, the next round follows.
+	/** 1 for the first pass. */
+	round: number;
+	/** Place of currentAlgorithm in algorithmQueue. */
+	queueIndex: number;
+	/**
+	 * Time in ms of the cases solved in this round, by card key. Can hold keys the queue lacks
+	 * (a set's 2x2 rows while Smart Cube mode leaves them out): count over the queue.
+	 */
+	roundSolved: Record<string, number>;
+	/** Every solve since the study opened, over all its rounds. */
+	session: StudySession;
 
 	// Set study (trainer-sets 6.1). activeSet is set by START_SET_STUDY and cleared when the
 	// study ends (any view but training, a category change, another entry mode).
@@ -192,7 +233,8 @@ export type TrainerAction =
 	| {type: 'REMOVE_CHECKED_ALGORITHM'; payload: string}
 	| {type: 'SET_CURRENT_ALGORITHM'; payload: CheckedAlgorithm | null}
 	| {type: 'SET_ALGORITHM_QUEUE'; payload: CheckedAlgorithm[]}
-	| {type: 'SET_TIMER_STATE'; payload: TimerState}
+	/** clean: the smart cube followed the solve that ends here, and whether it had no wrong turn. */
+	| {type: 'SET_TIMER_STATE'; payload: TimerState; clean?: boolean}
 	| {type: 'SET_TIMER_VALUE'; payload: number}
 	/** payload: Date.now() at the start. Puts the timer in RUNNING from zero. */
 	| {type: 'START_TIMER'; payload: number}
@@ -220,6 +262,8 @@ export type TrainerAction =
 	/** Changes only the study mode (no view or queue change). remember=false skips writing lastMode. */
 	| {type: 'SET_STUDY_MODE'; payload: StudyMode; remember?: boolean}
 	| {type: 'START_SET_STUDY'; payload: StartSetStudyPayload}
+	/** Opens the training view with these cards, from the first round or where a round was left. */
+	| {type: 'START_STUDY'; payload: StartStudyPayload}
 	/** Replaces the cards of the running set study (mode filter), keeping the current card when it is still in. */
 	| {type: 'SET_STUDY_ROWS'; payload: CheckedAlgorithm[]}
 	| {type: 'SET_PENDING_SET'; payload: string | null};

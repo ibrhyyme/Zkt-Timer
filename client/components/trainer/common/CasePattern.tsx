@@ -1,7 +1,7 @@
 /**
  * CasePattern: the picture of one trainer case (trainer-sets 5.6).
  *
- * One rule for every place that shows a case: the selector card (AlgorithmCard), the set
+ * One rule for every place that shows a case: the category page's rows, the set
  * picker, the set page rows and the set cards. Priority, as the selector always had it:
  *   isometric pattern (WVLS, VHLS) → last layer pattern → 2D puzzle pattern (2x2, 4x4,
  *   Pyraminx, Skewb, Square-1) → 3D picture.

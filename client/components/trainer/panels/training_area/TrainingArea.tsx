@@ -1,3 +1,8 @@
+/**
+ * TrainingArea: the study screen under the header. The session strip on top, then the case: its
+ * name, the cube, the moves and the time in the middle, its times at the sides (StatsPanel). The
+ * same places with a smart cube and without one.
+ */
 import React, {useState, useEffect, useMemo, useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 import block from '../../../../styles/bem';
@@ -8,16 +13,18 @@ import {generateLLPattern} from '../../../../util/trainer/pattern_utils';
 import {caseScramble} from '../../../../util/trainer/case_scramble';
 import {drillCase, drilledFor, type DrilledCase} from '../../../../util/trainer/drilled_case';
 import {getAlgNotation} from '../../../../util/trainer/trainer_library';
-import {fetchDefaultAlgs, getLastTimes, getEffectiveTime, deleteTrainerSolve} from '../../hooks/useAlgorithmData';
-import {useTrainerDb} from '../../../../util/hooks/useTrainerDb';
+import {caseTitle} from '../../../../util/trainer/case_rows';
+import {fetchDefaultAlgs, getLastTimes, deleteTrainerSolve} from '../../hooks/useAlgorithmData';
 import CubeViewer from './CubeViewer';
+import SessionStrip from './SessionStrip';
+import {StudyIcons} from './StudyTools';
 import TrainerTimer from './TrainerTimer';
-import TrainerSmartCube, {type CaseView} from './TrainerSmartCube';
+import TrainerSmartCube from './TrainerSmartCube';
 import LearnedButton from './LearnedButton';
 import AlternativesPicker from '../stats_panel/AlternativesPicker';
-import TrainerTimeChart from '../stats_panel/TrainerTimeChart';
+import StatsPanel from '../stats_panel/StatsPanel';
 import {useTranslation} from 'react-i18next';
-import {CaretLeft, CaretRight, CaretDown, CaretUp, X, Plus} from 'phosphor-react';
+import {CaretDown, CaretUp, X, Plus} from 'phosphor-react';
 import {useMe} from '../../../../util/hooks/useMe';
 import {useGeneral} from '../../../../util/hooks/useGeneral';
 import {openAddToSet} from '../../sets/AddToSetSheet';
@@ -25,9 +32,14 @@ import {toAddItems} from '../../sets/add_items';
 import {useWakeLock} from '../../../../util/hooks/useWakeLock';
 import {distinctCategoryCount, smartSkipSummary} from '../../../../util/trainer/set_queue';
 import {followsSmartCube} from '../../../../util/trainer/study_mode';
+import {DEFAULT_TRAINER_OPTIONS} from '../../../../util/trainer/trainer_options_sync';
 import './SetStudy.scss';
+import './Study.scss';
 
 const b = block('trainer');
+
+/** Parts of the middle where a tap on a phone is not a tap for the timer (the timer takes its own). */
+const AREA_CONTROLS = ['timer', 'training-alg-bar', 'study-icons', 'smart-camera-pad'];
 
 /** Sets whose Smart Cube filter notice was closed in this app session (trainer-sets 6.5). */
 const smartSkipDismissed = new Set<string>();
@@ -42,7 +54,6 @@ export default function TrainingArea() {
 	const modalOpen = Array.isArray(modals) && modals.length > 0;
 	useLLPatternsReady();
 	const {currentAlgorithm, options} = state;
-	const dbVersion = useTrainerDb();
 
 	// Wake lock — timer aktifken ekran sonmesin (smart mode kendi wake lock'unu yonetir)
 	useWakeLock(options.wakeLockEnabled && state.timerState === 'RUNNING');
@@ -57,10 +68,7 @@ export default function TrainingArea() {
 	const withAUF = options.randomizeAUF ? drilled : null;
 	// 2D pattern of the drilled algorithm; the pattern files know it only without an AUF.
 	const [aufPattern, setAufPattern] = useState<{drilled: DrilledCase; pattern: string | null} | null>(null);
-	// What the smart cube's 3D view shows: the small picture beside it shows the same.
-	const [cubeView, setCubeView] = useState<CaseView | null>(null);
-	const [holdAsked, setHoldAsked] = useState(false);
-	const [showMobileAlts, setShowMobileAlts] = useState(false);
+	const [showAlts, setShowAlts] = useState(false);
 
 	// A new draw for every case that comes up, the same one again included (each ADVANCE makes a new
 	// currentAlgorithm). Its own effect: the smart cube follows it at once, without waiting for the
@@ -151,49 +159,32 @@ export default function TrainingArea() {
 		return () => { cancelled = true; };
 	}, [currentAlgorithm, options.randomizeAUF, withAUF]);
 
-	// Algoritma degistiginde mobil alternatifleri kapat
+	// Algoritma degistiginde alternatifleri kapat
 	useEffect(() => {
-		setShowMobileAlts(false);
+		setShowAlts(false);
 	}, [currentAlgorithm?.algorithm]);
 
-	// Timer calisirken mobil alternatifleri kapat
+	// Timer calisirken alternatifleri kapat
 	useEffect(() => {
-		if (state.timerState === 'RUNNING') setShowMobileAlts(false);
+		if (state.timerState === 'RUNNING') setShowAlts(false);
 	}, [state.timerState]);
 
 	// Disariya tiklaninca alternatifleri kapat
 	useEffect(() => {
-		if (!showMobileAlts) return;
-		const handleClose = () => setShowMobileAlts(false);
+		if (!showAlts) return;
+		const handleClose = () => setShowAlts(false);
 		document.addEventListener('click', handleClose);
 		return () => document.removeEventListener('click', handleClose);
-	}, [showMobileAlts]);
+	}, [showAlts]);
 
-	const chartTimes = useMemo(() => {
-		if (!currentAlgorithm) return [];
-		const records = getLastTimes(algToId(currentAlgorithm.algorithm));
-		return records.map((r) => getEffectiveTime(r)).filter((t): t is number => t !== null);
-	}, [currentAlgorithm, dbVersion]);
-
-	// Mobilde training-area'nin herhangi bir yerine dokunarak timer baslatma/durdurma
+	// On a phone a tap anywhere around the cube starts or stops the timer.
 	const handleAreaTouch = useCallback((e: React.MouseEvent) => {
-		if (window.innerWidth > 768) return;
+		// The tap that closes the list of alternatives does nothing else.
+		if (window.innerWidth > 768 || showAlts) return;
 		const target = e.target as HTMLElement;
-		// Nav butonlarina veya mobil alg header'a tiklandiginda timer tetikleme
-		if (target.closest(`.zt-trainer__timer`) || target.closest(`.zt-trainer__training-nav`) || target.closest(`.zt-trainer__training-alg-bar`)) return;
-		const timerEl = document.querySelector('.zt-trainer__timer') as HTMLElement;
-		timerEl?.click();
-	}, []);
-
-	const handlePrev = useCallback(() => {
-		if (state.timerState === 'RUNNING') return;
-		dispatch({type: 'PREVIOUS_ALGORITHM'});
-	}, [state.timerState, dispatch]);
-
-	const handleNext = useCallback(() => {
-		if (state.timerState === 'RUNNING') return;
-		dispatch({type: 'ADVANCE_ALGORITHM'});
-	}, [state.timerState, dispatch]);
+		if (AREA_CONTROLS.some((name) => target.closest(`.${b(name)}`))) return;
+		document.querySelector<HTMLElement>('.zt-trainer__timer')?.click();
+	}, [showAlts]);
 
 	// Sol/sag ok + Backspace klavye kisayollari
 	useEffect(() => {
@@ -301,6 +292,8 @@ export default function TrainingArea() {
 		mixedCategories && options.showCaseName ? (
 			<span className={b('set-category-tag')}>{currentAlgorithm.category}</span>
 		) : null;
+	const running = state.timerState === 'RUNNING';
+	const caseName = caseTitle(currentAlgorithm.name, t);
 
 	const useSmartCube = followsSmartCube(state);
 
@@ -328,22 +321,12 @@ export default function TrainingArea() {
 	const llPatternOverride = aufActive ? aufPattern.pattern : null;
 
 	return (
-		<div className={b('training-area')} onClick={handleAreaTouch}>
-			{/* Onceki/Sonraki navigasyon butonlari */}
-			{hasMultipleAlgorithms && state.timerState !== 'RUNNING' && (
-				<>
-					<button className={b('training-nav', {prev: true})} onClick={handlePrev}>
-						<CaretLeft size={24} weight="bold" />
-					</button>
-					<button className={b('training-nav', {next: true})} onClick={handleNext}>
-						<CaretRight size={24} weight="bold" />
-					</button>
-				</>
-			)}
+		<div className={b('training-area')}>
+			<SessionStrip topFace={cubeViewerTopFace} frontFace={cubeViewerFrontFace} />
 
 			{/* Set in Smart Cube mode: which rows wait for Standard (dismissable, once per session) */}
 			{showSkipNotice && (
-				<div className={b('set-notice')} role="note" onClick={(e) => e.stopPropagation()}>
+				<div className={b('set-notice')} role="note">
 					<span>
 						{t('trainer.sets.smart_skipped', {
 							count: smartSkip!.count,
@@ -362,93 +345,74 @@ export default function TrainingArea() {
 				</div>
 			)}
 
-			{/* Case name + alternatives dropdown, "Add to set" and the learning mark beside it */}
-			<div className={b('training-alg-bar')}>
-				{options.showCaseName && (
-					<div className={b('mobile-alg-header')} onClick={(e) => {
-						e.stopPropagation();
-						setShowMobileAlts((v) => !v);
-					}}>
-						{categoryTag}
-						<span className={b('mobile-alg-name')}>{currentAlgorithm.name}</span>
-						{showMobileAlts ? <CaretUp size={14} weight="bold" /> : <CaretDown size={14} weight="bold" />}
-					</div>
-				)}
-				{me && (
-					<button
-						type="button"
-						className={b('training-add-set', {hidden: state.timerState === 'RUNNING'})}
-						onClick={handleAddToSet}
-						tabIndex={state.timerState === 'RUNNING' ? -1 : undefined}
-					>
-						<Plus size={14} weight="bold" aria-hidden="true" />
-						{t('trainer.sets.add_to.button')}
-					</button>
-				)}
-				<LearnedButton algorithm={currentAlgorithm.algorithm} hidden={state.timerState === 'RUNNING'} />
-			</div>
-			<div className={b('mobile-alts-dropdown', {open: showMobileAlts})} onClick={(e) => e.stopPropagation()}>
-				<AlternativesPicker />
-			</div>
-
-			{/* Sol ust info panel: pattern + isim (desktop) */}
-			<div className={b('training-info-panel')}>
-				<div className={b('training-info-header')}>
-					<div className={b('smart-pattern-preview')}>
-						{useSmartCube ? (
-							cubeView && (
-								<CubeViewer
-									algorithm={cubeView.algorithm}
-									category={cubeView.category}
-									topFace={cubeView.holding.topFace}
-									frontFace={cubeView.holding.frontFace}
-									backView={options.backView}
-									held
-								/>
-							)
-						) : (
-							<CubeViewer
-								algorithm={displayAlg}
-								category={currentAlgorithm.category}
-								topFace={cubeViewerTopFace}
-								frontFace={cubeViewerFrontFace}
-								backView={options.backView}
-								llPatternOverride={llPatternOverride}
-							/>
-						)}
-					</div>
-					{options.showCaseName && (
-						<div className={b('training-info-meta')}>
-							{categoryTag}
-							<div className={b('training-alg-name')}>{currentAlgorithm.name}</div>
-						</div>
-					)}
-				</div>
-			</div>
-
-			{/* Ana icerik: kup + hamleler + timer + grafik */}
-			<div className={b('training-main')}>
-				{useSmartCube ? (
-					<TrainerSmartCube drilled={drilled} onShow={setCubeView} onAsk={setHoldAsked} />
-				) : (
-					<>
-						{setupAlg && (
-							<div className={b('training-setup')}>
-								<code>{t('trainer.scramble_label')}: {setupAlg}</code>
+			<div
+				className={b('study-columns')}
+				style={{'--study-cube-scale': options.cubeSize / DEFAULT_TRAINER_OPTIONS.cubeSize} as React.CSSProperties}
+			>
+				<div className={b('training-main')} onClick={handleAreaTouch}>
+					{/* Case name with its alternatives, the learning mark and "Add to set" beside it */}
+					<div className={b('training-alg-bar')}>
+						{options.showCaseName && (
+							<div className={b('case-name')}>
+								{categoryTag}
+								<button
+									type="button"
+									className={b('case-name-btn', {long: caseName.length > 12})}
+									onClick={(e) => {
+										// Not for the listener that closes the list on a click elsewhere.
+										e.stopPropagation();
+										setShowAlts((v) => !v);
+									}}
+									disabled={running}
+									aria-expanded={showAlts}
+								>
+									<span>{caseName}</span>
+									{showAlts ? <CaretUp size={14} weight="bold" /> : <CaretDown size={14} weight="bold" />}
+								</button>
+								{showAlts && (
+									<div className={b('case-alts')} onClick={(e) => e.stopPropagation()}>
+										<AlternativesPicker />
+									</div>
+								)}
 							</div>
 						)}
-						<div className={b('training-cube')}>
-							<CubeViewer
-								algorithm={displayAlg}
-								category={currentAlgorithm.category}
-								topFace={cubeViewerTopFace}
-								frontFace={cubeViewerFrontFace}
-								backView={options.backView}
-								llPatternOverride={llPatternOverride}
-							/>
-						</div>
-						{!state.isMoveMasked && (
-							<div className={b('training-main-alg')}>
+						<LearnedButton algorithm={currentAlgorithm.algorithm} disabled={running} />
+						{me && (
+							<button
+								type="button"
+								className={b('study-btn', {small: true})}
+								onClick={handleAddToSet}
+								disabled={running}
+								aria-label={t('trainer.sets.add_to.button')}
+								title={t('trainer.sets.add_to.button')}
+							>
+								<Plus size={13} weight="bold" aria-hidden="true" />
+								<span className={b('add-to-set-text')}>{t('trainer.sets.add_to.button')}</span>
+							</button>
+						)}
+					</div>
+
+					{useSmartCube ? (
+						<TrainerSmartCube drilled={drilled} />
+					) : (
+						<>
+							{setupAlg && (
+								<div className={b('training-setup')}>
+									<span>{t('trainer.scramble_label')}:</span> <code>{setupAlg}</code>
+								</div>
+							)}
+							<div className={b('training-cube')}>
+								<CubeViewer
+									algorithm={displayAlg}
+									category={currentAlgorithm.category}
+									topFace={cubeViewerTopFace}
+									frontFace={cubeViewerFrontFace}
+									backView={options.backView}
+									llPatternOverride={llPatternOverride}
+								/>
+							</div>
+							{/* Hidden moves keep their place. */}
+							<div className={b('training-main-alg', {hidden: state.isMoveMasked})}>
 								<code>{displayAlg}</code>
 								{writtenAlg && (
 									<div className={b('training-notation')}>
@@ -456,46 +420,17 @@ export default function TrainingArea() {
 									</div>
 								)}
 							</div>
-						)}
-					</>
-				)}
+							<div className={b('study-line', {keyboard: true})}>
+								{state.timerState === 'IDLE' && <span className={b('timer-hint')}>Space</span>}
+							</div>
+						</>
+					)}
 
-				{/* Smart cube: timer + chart yan yana / Standard: timer ust, chart alt */}
-				{useSmartCube ? (
-					<div className={b('smart-timer-row')}>
-						<TrainerTimer holdAsked={holdAsked} />
-						{chartTimes.length >= 3 && (
-							<div className={b('training-chart', {compact: true})}>
-								<TrainerTimeChart times={chartTimes} />
-							</div>
-						)}
-					</div>
-				) : (
-					<>
-						<TrainerTimer />
-						{chartTimes.length >= 3 && (
-							<div className={b('training-chart-row')}>
-								<div className={b('training-chart')}>
-									<TrainerTimeChart times={chartTimes} />
-								</div>
-								<div className={b('training-chart-legend')}>
-									<div className={b('training-chart-legend-item')}>
-										<span className={b('training-chart-dot', {single: true})} />
-										<span>Single</span>
-									</div>
-									<div className={b('training-chart-legend-item')}>
-										<span className={b('training-chart-dot', {ao5: true})} />
-										<span>Ao5</span>
-									</div>
-									<div className={b('training-chart-legend-item')}>
-										<span className={b('training-chart-dot', {ao12: true})} />
-										<span>Ao12</span>
-									</div>
-								</div>
-							</div>
-						)}
-					</>
-				)}
+					<TrainerTimer />
+					<StudyIcons />
+				</div>
+
+				<StatsPanel />
 			</div>
 		</div>
 	);

@@ -1,7 +1,7 @@
 /**
  * Set study additions to the training area (trainer-sets 6.1, 6.4, 6.5): the loading state of a
  * cold set link, the Smart Cube filter notice, the "nothing to run with a smart cube" state and
- * the category tag above the case name in a mixed set.
+ * the category tag by the case name in a mixed set.
  * Namespace: zt-trainer (same block as Trainer.scss). Theme variables only.
  */
 @import '../../../../styles/config';
@@ -54,7 +54,7 @@
 		display: flex;
 		align-items: flex-start;
 		gap: 0.5rem;
-		margin: 0 auto 0.5rem;
+		margin: 10px auto 0;
 		max-width: 40rem;
 		width: 100%;
 		padding: 0.5rem 0.5rem 0.5rem 0.75rem;
@@ -93,7 +93,6 @@
 
 	&__set-category-tag {
 		display: inline-block;
-		align-self: flex-start;
 		padding: 0.1rem 0.45rem;
 		border-radius: $zt-radius-md;
 		font-size: 0.75rem;
@@ -102,10 +101,6 @@
 		background: rgba(var(--primary-color), 0.15);
 		color: rgb(var(--text-color));
 		white-space: nowrap;
-	}
-
-	&__mobile-alg-header &__set-category-tag {
-		align-self: center;
 	}
 }
 

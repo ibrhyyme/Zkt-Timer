@@ -12,6 +12,8 @@
 import type {
 	CheckedAlgorithm,
 	SmartPhase,
+	StudyResume,
+	StudySession,
 	TrainerAction,
 	TrainerMode,
 	TrainerOptions,
@@ -21,7 +23,8 @@ import type {
 import {algToId} from '../../util/trainer/algorithm_engine';
 import {canStudyWithSmartCube, checkedKey, filterForMode} from '../../util/trainer/set_queue';
 import {goesSmartByItself} from '../../util/trainer/study_mode';
-import {getBestTime, getFailCount} from './hooks/useAlgorithmData';
+import {applyTrainerOptions, ORDER_OPTION_KEYS} from '../../util/trainer/trainer_options_sync';
+import {averageOfFive, getEffectiveTime, getFailCount, getLastTimes} from './hooks/useAlgorithmData';
 
 export const SMART_DEFAULTS = {
 	smartConnected: false,
@@ -45,6 +48,14 @@ const SMART_RESET = {
 	badAlg: [] as string[],
 };
 
+const FIRST_ROUND = {
+	round: 1,
+	queueIndex: 0,
+	roundSolved: {} as Record<string, number>,
+};
+
+const NO_SOLVES: StudySession = {solves: 0, time: 0, followed: 0, clean: 0};
+
 export function createTrainerState(
 	options: TrainerOptions,
 	nav: {mode: TrainerMode | null; view: TrainerView; pendingSetCode?: string | null}
@@ -57,6 +68,8 @@ export function createTrainerState(
 		checkedAlgorithms: [],
 		algorithmQueue: [],
 		currentAlgorithm: null,
+		...FIRST_ROUND,
+		session: NO_SOLVES,
 		activeSet: null,
 		pendingSetCode: nav.pendingSetCode ?? null,
 		smartAuto: false,
@@ -71,35 +84,143 @@ export function createTrainerState(
 	};
 }
 
-export function buildQueue(algorithms: CheckedAlgorithm[], options: TrainerOptions): CheckedAlgorithm[] {
+/**
+ * How slow a case is: its Ao5, or the mean of the valid times among its last five solves when
+ * there is no Ao5 (fewer solves, or a DNF in them). A case without a time counts as the slowest.
+ */
+function slowness(algId: string): number {
+	const ao5 = averageOfFive(algId);
+	if (ao5 !== null) return ao5;
+	const times = getLastTimes(algId)
+		.slice(-5)
+		.map(getEffectiveTime)
+		.filter((time): time is number => time !== null);
+	return times.length ? times.reduce((sum, time) => sum + time, 0) / times.length : Infinity;
+}
+
+/**
+ * Puts cards in the order the settings ask for: failed first and slow first (failed decides,
+ * slow breaks its ties), else random, else as given. `notFirst` is the card that closed the
+ * previous round, so the same case never comes twice in a row.
+ */
+export function buildQueue(
+	algorithms: CheckedAlgorithm[],
+	options: TrainerOptions,
+	notFirst: CheckedAlgorithm | null = null
+): CheckedAlgorithm[] {
 	let queue = [...algorithms];
 
-	// Prioritize Failed (primary) + Prioritize Slow (tie-break) combined in single sort
 	if (options.prioritizeFailed || options.prioritizeSlow) {
-		queue.sort((a, b) => {
-			if (options.prioritizeFailed) {
-				const failDiff =
-					getFailCount(algToId(b.algorithm)) - getFailCount(algToId(a.algorithm));
-				if (failDiff !== 0) return failDiff;
-			}
-			if (options.prioritizeSlow) {
-				const aTime = getBestTime(algToId(a.algorithm)) ?? Infinity;
-				const bTime = getBestTime(algToId(b.algorithm)) ?? Infinity;
-				return bTime - aTime;
-			}
-			return 0;
-		});
-	}
-
-	// Random Order: shuffle (overrides sort-based prioritization)
-	if (options.randomOrder) {
+		// The numbers come from storage: read them once per card, not once per comparison.
+		queue = queue
+			.map((card) => {
+				const algId = algToId(card.algorithm);
+				return {
+					card,
+					fails: options.prioritizeFailed ? getFailCount(algId) : 0,
+					time: options.prioritizeSlow ? slowness(algId) : 0,
+				};
+			})
+			.sort((a, b) => b.fails - a.fails || (a.time === b.time ? 0 : b.time - a.time))
+			.map(({card}) => card);
+	} else if (options.randomOrder) {
 		for (let i = queue.length - 1; i > 0; i--) {
 			const j = Math.floor(Math.random() * (i + 1));
 			[queue[i], queue[j]] = [queue[j], queue[i]];
 		}
 	}
 
+	if (queue.length > 1 && indexOfCard(queue, notFirst) === 0) {
+		const j = options.randomOrder ? 1 + Math.floor(Math.random() * (queue.length - 1)) : 1;
+		[queue[0], queue[j]] = [queue[j], queue[0]];
+	}
 	return queue;
+}
+
+type RoundState = Pick<
+	TrainerSessionState,
+	'algorithmQueue' | 'currentAlgorithm' | 'round' | 'queueIndex' | 'roundSolved'
+>;
+
+function newRound(
+	cards: CheckedAlgorithm[],
+	options: TrainerOptions,
+	round = 1,
+	notFirst: CheckedAlgorithm | null = null
+): RoundState {
+	const queue = buildQueue(cards, options, notFirst);
+	return {
+		...FIRST_ROUND,
+		round,
+		algorithmQueue: queue,
+		// A new object: the smart cube screen starts a case when the card's reference changes.
+		currentAlgorithm: queue[0] ? {...queue[0]} : null,
+	};
+}
+
+/**
+ * The running round with other cards or another order. Everything up to the current card and
+ * every solved card keeps its place; only the cards still to come are put in order again.
+ */
+function rebuildRound(state: TrainerSessionState, cards: CheckedAlgorithm[], options: TrainerOptions): RoundState {
+	// Still choosing on the category page: nothing to keep.
+	if (state.view !== 'training') return newRound(cards, options);
+
+	const {roundSolved, round, currentAlgorithm} = state;
+	const isSolved = (card: CheckedAlgorithm) => checkedKey(card) in roundSolved;
+	const byKey = new Map(cards.map((card) => [checkedKey(card), card]));
+	const kept = state.algorithmQueue.flatMap((card) => byKey.get(checkedKey(card)) ?? []);
+	const keptKeys = new Set(kept.map(checkedKey));
+	const added = cards.filter((card) => !keptKeys.has(checkedKey(card)));
+	// Cards that come back (Smart Cube to Standard) after being solved in this round go in front.
+	const queue = [...added.filter(isSolved), ...kept, ...added.filter((card) => !isSolved(card))];
+
+	const at = indexOfCard(queue, currentAlgorithm);
+	const stays = queue.map((card, i) => i <= at || isSolved(card));
+	const inPlay = new Set(queue.filter((_, i) => !stays[i]).map(checkedKey));
+	const next = buildQueue(cards.filter((card) => inPlay.has(checkedKey(card))), options);
+	const algorithmQueue = queue.map((card, i) => (stays[i] ? card : next.shift()!));
+	if (at !== -1) return {algorithmQueue, currentAlgorithm, round, queueIndex: at, roundSolved};
+
+	// The current card is gone: on to the first one not solved yet.
+	const open = algorithmQueue.findIndex((card) => !isSolved(card));
+	if (open === -1) return newRound(cards, options, algorithmQueue.length ? round + 1 : round);
+	return {algorithmQueue, currentAlgorithm: {...algorithmQueue[open]}, round, queueIndex: open, roundSolved};
+}
+
+/** Opens a round where it was left. Cards that joined since come last, cards that are gone are skipped. */
+function resumeRound(cards: CheckedAlgorithm[], options: TrainerOptions, resume: StudyResume): RoundState {
+	const byKey = new Map(cards.map((card) => [checkedKey(card), card]));
+	const known = new Set(resume.order);
+	const queue = [
+		...resume.order.flatMap((key) => byKey.get(key) ?? []),
+		...cards.filter((card) => !known.has(checkedKey(card))),
+	];
+	// The first unsolved card from the saved place on; the ones skipped before it wait for the next round.
+	const ahead = new Set(resume.order.slice(0, resume.index));
+	const at = queue.findIndex((card) => !ahead.has(checkedKey(card)) && !(checkedKey(card) in resume.solved));
+	if (at === -1) return newRound(cards, options, resume.round + 1);
+	return {
+		algorithmQueue: queue,
+		currentAlgorithm: {...queue[at]},
+		round: resume.round,
+		queueIndex: at,
+		roundSolved: resume.solved,
+	};
+}
+
+/** Moves to a place of the round. */
+function goTo(state: TrainerSessionState, index: number): TrainerSessionState {
+	const card = state.algorithmQueue[index];
+	return {
+		...state,
+		// A new object even for the same card, see newRound.
+		currentAlgorithm: card ? {...card} : null,
+		queueIndex: index,
+		timerState: 'IDLE',
+		currentTimerValue: 0,
+		...SMART_RESET,
+	};
 }
 
 /** Everything a study session holds; cleared when the session ends. */
@@ -107,6 +228,8 @@ const CLEARED_STUDY = {
 	currentAlgorithm: null,
 	checkedAlgorithms: [] as CheckedAlgorithm[],
 	algorithmQueue: [] as CheckedAlgorithm[],
+	...FIRST_ROUND,
+	session: NO_SOLVES,
 	activeSet: null,
 	pendingSetCode: null,
 	timerState: 'IDLE' as const,
@@ -147,6 +270,8 @@ function reduce(state: TrainerSessionState, action: TrainerAction): TrainerSessi
 				checkedAlgorithms: [],
 				algorithmQueue: [],
 				currentAlgorithm: null,
+				...FIRST_ROUND,
+				session: NO_SOLVES,
 				activeSet: null,
 				pendingSetCode: null,
 				timerState: 'IDLE',
@@ -156,59 +281,60 @@ function reduce(state: TrainerSessionState, action: TrainerAction): TrainerSessi
 		case 'SET_SUBSETS':
 			return {...state, selectedSubsets: action.payload};
 
-		case 'SET_CHECKED_ALGORITHMS': {
-			const queue = buildQueue(action.payload, state.options);
+		case 'SET_CHECKED_ALGORITHMS':
 			return {
 				...state,
 				checkedAlgorithms: action.payload,
-				algorithmQueue: queue,
-				currentAlgorithm: queue[0] || null,
+				...newRound(action.payload, state.options),
 				timerState: 'IDLE',
 				currentTimerValue: 0,
 			};
-		}
 
 		case 'ADD_CHECKED_ALGORITHM': {
 			const updated = [...state.checkedAlgorithms, action.payload];
-			const queue = buildQueue(updated, state.options);
-			return {
-				...state,
-				checkedAlgorithms: updated,
-				algorithmQueue: queue,
-				currentAlgorithm: state.currentAlgorithm || queue[0] || null,
-			};
+			return {...state, checkedAlgorithms: updated, ...rebuildRound(state, updated, state.options)};
 		}
 
 		case 'REMOVE_CHECKED_ALGORITHM': {
 			const key = action.payload;
 			const updated = state.checkedAlgorithms.filter((a) => checkedKey(a) !== key);
-			const queue = buildQueue(updated, state.options);
-			const current =
-				state.currentAlgorithm && checkedKey(state.currentAlgorithm) === key
-					? queue[0] || null
-					: state.currentAlgorithm;
-			return {
-				...state,
-				checkedAlgorithms: updated,
-				algorithmQueue: queue,
-				currentAlgorithm: current,
-			};
+			return {...state, checkedAlgorithms: updated, ...rebuildRound(state, updated, state.options)};
 		}
 
 		case 'SET_CURRENT_ALGORITHM':
 			return {
 				...state,
 				currentAlgorithm: action.payload,
+				queueIndex: Math.max(0, indexOfCard(state.algorithmQueue, action.payload)),
 				timerState: 'IDLE',
 				currentTimerValue: 0,
 				...SMART_RESET,
 			};
 
 		case 'SET_ALGORITHM_QUEUE':
-			return {...state, algorithmQueue: action.payload};
+			return {
+				...state,
+				algorithmQueue: action.payload,
+				queueIndex: Math.max(0, indexOfCard(action.payload, state.currentAlgorithm)),
+			};
 
-		case 'SET_TIMER_STATE':
-			return {...state, timerState: action.payload};
+		case 'SET_TIMER_STATE': {
+			// Both timers put the final time in currentTimerValue before they report STOPPED.
+			const solved = action.payload === 'STOPPED' && state.timerState === 'RUNNING' ? state.currentAlgorithm : null;
+			if (!solved) return {...state, timerState: action.payload};
+			const {solves, time, followed, clean} = state.session;
+			return {
+				...state,
+				timerState: action.payload,
+				roundSolved: {...state.roundSolved, [checkedKey(solved)]: state.currentTimerValue},
+				session: {
+					solves: solves + 1,
+					time: time + state.currentTimerValue,
+					followed: followed + (action.clean === undefined ? 0 : 1),
+					clean: clean + (action.clean ? 1 : 0),
+				},
+			};
+		}
 
 		case 'SET_TIMER_VALUE':
 			return {...state, currentTimerValue: action.payload};
@@ -268,9 +394,8 @@ function reduce(state: TrainerSessionState, action: TrainerAction): TrainerSessi
 		}
 
 		case 'START_SET_STUDY': {
-			const {set, items} = action.payload;
+			const {set, items, resume} = action.payload;
 			const cards = filterForMode(items, state.mode);
-			const queue = buildQueue(cards, state.options);
 			return {
 				...state,
 				...CLEARED_STUDY,
@@ -280,24 +405,30 @@ function reduce(state: TrainerSessionState, action: TrainerAction): TrainerSessi
 				selectedSubsets: [],
 				activeSet: {...set, items},
 				checkedAlgorithms: cards,
-				algorithmQueue: queue,
-				currentAlgorithm: queue[0] ? {...queue[0]} : null,
+				...(resume ? resumeRound(cards, state.options, resume) : newRound(cards, state.options)),
+			};
+		}
+
+		case 'START_STUDY': {
+			const {items, category, resume} = action.payload;
+			return {
+				...state,
+				...CLEARED_STUDY,
+				view: 'training',
+				selectedCategory: category,
+				selectedSubsets: [],
+				checkedAlgorithms: items,
+				...(resume ? resumeRound(items, state.options, resume) : newRound(items, state.options)),
 			};
 		}
 
 		case 'SET_STUDY_ROWS': {
 			if (!state.activeSet) return state;
 			const cards = action.payload;
-			const queue = buildQueue(cards, state.options);
-			const keep = indexOfCard(cards, state.currentAlgorithm) !== -1;
-			if (keep) {
-				return {...state, checkedAlgorithms: cards, algorithmQueue: queue};
-			}
+			const next = {...state, checkedAlgorithms: cards, ...rebuildRound(state, cards, state.options)};
+			if (next.currentAlgorithm === state.currentAlgorithm) return next;
 			return {
-				...state,
-				checkedAlgorithms: cards,
-				algorithmQueue: queue,
-				currentAlgorithm: queue[0] ? {...queue[0]} : null,
+				...next,
 				timerState: 'IDLE',
 				currentTimerValue: 0,
 				...SMART_RESET,
@@ -343,9 +474,10 @@ function reduce(state: TrainerSessionState, action: TrainerAction): TrainerSessi
 		case 'SET_OPTIONS': {
 			// Persisted by TrainerProvider's options effect (device copy + server), not here:
 			// a reducer must stay free of side effects.
-			const newOptions = {...state.options, ...action.payload};
-			const newQueue = buildQueue(state.checkedAlgorithms, newOptions);
-			return {...state, options: newOptions, algorithmQueue: newQueue};
+			const options = applyTrainerOptions(state.options, action.payload);
+			// Any other setting leaves the round alone.
+			if (ORDER_OPTION_KEYS.every((key) => options[key] === state.options[key])) return {...state, options};
+			return {...state, options, ...rebuildRound(state, state.checkedAlgorithms, options)};
 		}
 
 		case 'RESET_TRAINING':
@@ -378,62 +510,18 @@ function reduce(state: TrainerSessionState, action: TrainerAction): TrainerSessi
 		}
 
 		case 'ADVANCE_ALGORITHM': {
-			// Single card: repeat same algorithm (no queue rebuild, no cycling risk)
-			// Create new reference with spread — needed to trigger smart cube useEffect
-			if (state.algorithmQueue.length <= 1) {
-				return {
-					...state,
-					currentAlgorithm: state.currentAlgorithm ? {...state.currentAlgorithm} : null,
-					timerState: 'IDLE',
-					currentTimerValue: 0,
-					...SMART_RESET,
-				};
-			}
-
-			const currentIdx = indexOfCard(state.algorithmQueue, state.currentAlgorithm);
-			let nextIdx = currentIdx + 1;
-			if (nextIdx >= state.algorithmQueue.length) {
-				// Rebuild queue
-				const queue = buildQueue(state.checkedAlgorithms, state.options);
-				return {
-					...state,
-					algorithmQueue: queue,
-					currentAlgorithm: queue[0] ? {...queue[0]} : null,
-					timerState: 'IDLE',
-					currentTimerValue: 0,
-					...SMART_RESET,
-				};
-			}
+			// A single card has no rounds: it comes again.
+			if (state.algorithmQueue.length <= 1) return goTo(state, 0);
+			if (state.queueIndex + 1 < state.algorithmQueue.length) return goTo(state, state.queueIndex + 1);
 			return {
-				...state,
-				currentAlgorithm: {...state.algorithmQueue[nextIdx]},
-				timerState: 'IDLE',
-				currentTimerValue: 0,
-				...SMART_RESET,
+				...goTo(state, 0),
+				...newRound(state.checkedAlgorithms, state.options, state.round + 1, state.currentAlgorithm),
 			};
 		}
 
-		case 'PREVIOUS_ALGORITHM': {
-			const prevIdx = indexOfCard(state.algorithmQueue, state.currentAlgorithm);
-			if (prevIdx <= 0) {
-				// At queue start, wrap to end
-				const last = state.algorithmQueue[state.algorithmQueue.length - 1];
-				return {
-					...state,
-					currentAlgorithm: last ? {...last} : null,
-					timerState: 'IDLE',
-					currentTimerValue: 0,
-					...SMART_RESET,
-				};
-			}
-			return {
-				...state,
-				currentAlgorithm: {...state.algorithmQueue[prevIdx - 1]},
-				timerState: 'IDLE',
-				currentTimerValue: 0,
-				...SMART_RESET,
-			};
-		}
+		case 'PREVIOUS_ALGORITHM':
+			// Nothing before the first case. Wrapping to the last one would end the round from there.
+			return state.queueIndex === 0 ? state : goTo(state, state.queueIndex - 1);
 
 		// Smart Cube Actions
 		case 'SMART_CONNECTION':

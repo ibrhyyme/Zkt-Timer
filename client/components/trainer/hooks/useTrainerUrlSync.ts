@@ -3,8 +3,8 @@
  * (trainer-sets 2.5, 6.1).
  *
  * URL scope:
- *   /trainer                       hub (two cards)
- *   /trainer/modes                 the Trainers page
+ *   /trainer                       the menu
+ *   /trainer/modes                 the menu (its old second screen)
  *   /trainer/algorithms            category list, `?mode=smart`
  *   /trainer/algorithms/<slug>     one category's page, `?mode=smart`
  *   /trainer/algorithms/train      training, `?cat=<slug>` or `?set=<code>`, `&mode=smart`
@@ -25,7 +25,7 @@
  * picked on the set page in this tab (lib/alg_sets/selection.ts), or the whole set. A set that
  * cannot be opened sends the user to its page, which says why.
  *
- * OWNERSHIP: while the mode is recognition / efficiency / ollcp this hook writes no URL (their
+ * OWNERSHIP: while the mode is recognition / efficiency this hook writes no URL (their
  * own hooks do); it still reads the entry segment. Anti-echo: idempotent diffs, and the address
  * wins when both sides change at once (useUrlLeads).
  */
@@ -108,7 +108,7 @@ export function useTrainerUrlSync() {
 			return;
 		}
 
-		// recognition / efficiency / ollcp: their sub-views belong to their own hooks
+		// recognition / efficiency: their sub-views belong to their own hooks
 		if (parsed.mode) {
 			if (s.mode !== parsed.mode) follow({type: 'SET_MODE', payload: parsed.mode});
 			return;
@@ -223,7 +223,7 @@ export function useTrainerUrlSync() {
 		// The address moved in this commit too: the view is on its way to it, see useUrlLeads.
 		if (urlLeads.current) return;
 		const s = state;
-		if (s.mode === 'recognition' || s.mode === 'efficiency' || s.mode === 'ollcp' || s.mode === 'csp-trace') return;
+		if (s.mode === 'recognition' || s.mode === 'efficiency' || s.mode === 'csp-trace') return;
 
 		const loc = locRef.current;
 		const mode: StudyMode | null = isStudyModeState(s.mode) ? s.mode : null;

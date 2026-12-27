@@ -82,7 +82,7 @@ Disallow: /organizer/
 # Trainer: hub, Trainers sayfasi, Algoritmalar ve Topluluk Setleri herkese acik.
 # Google en uzun eslesmeyi uygular, "Disallow: /trainer/" bu sayfalari da kapatiyordu.
 # "?" satirlari ceviri adreslerini (?lang=tr) acar; robots.txt'de "?" duz karakterdir.
-# Geri kalanlar (calisma ekrani, setler, recognition/efficiency/ollcp) ziyaretciye
+# Geri kalanlar (calisma ekrani, setler, recognition/efficiency) ziyaretciye
 # AccountRequired gosterir, arama sonucu degeri yok.
 Allow: /trainer/modes$
 Allow: /trainer/modes?

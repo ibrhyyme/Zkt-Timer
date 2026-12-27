@@ -33,7 +33,6 @@ describe('parseTrainerPath', () => {
 	it('entries that are their own mode', () => {
 		expect(parseTrainerPath('/trainer/recognition')).toMatchObject({entry: 'recognition', mode: 'recognition', sub: null});
 		expect(parseTrainerPath('/trainer/efficiency')).toMatchObject({entry: 'efficiency', mode: 'efficiency', sub: null});
-		expect(parseTrainerPath('/trainer/ollcp/train')).toMatchObject({entry: 'ollcp', mode: 'ollcp', sub: 'train'});
 		expect(parseTrainerPath('/trainer/recognition/setup')).toMatchObject({mode: 'recognition', sub: 'setup'});
 		expect(parseTrainerPath('/trainer/efficiency/settings')).toMatchObject({mode: 'efficiency', sub: 'settings'});
 	});
@@ -77,6 +76,8 @@ describe('parseTrainerPath', () => {
 
 	it('unknown entry → unknownMode flag', () => {
 		expect(parseTrainerPath('/trainer/foo')).toMatchObject({isTrainer: true, entry: null, mode: null, unknownMode: true});
+		// The removed OLLCP recognition trainer: the URL hook sends an unknown entry to the hub.
+		expect(parseTrainerPath('/trainer/ollcp/train')).toMatchObject({isTrainer: true, entry: null, mode: null, unknownMode: true});
 	});
 });
 
@@ -269,12 +270,11 @@ describe('buildTrainerPath', () => {
 });
 
 describe('round-trip: parse(build(x)) === x for mode entries', () => {
-	const cases: Array<['recognition' | 'efficiency' | 'ollcp', string | null]> = [
+	const cases: Array<['recognition' | 'efficiency', string | null]> = [
 		['recognition', null],
 		['recognition', 'setup'],
 		['recognition', 'glossary'],
 		['efficiency', 'settings'],
-		['ollcp', 'train'],
 	];
 	cases.forEach(([mode, sub]) => {
 		it(`${mode}/${sub}`, () => {

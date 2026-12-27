@@ -123,9 +123,14 @@ describe('FrontFinder', () => {
 	it('shows the first turn of another front as pending and changes on the second', () => {
 		const finder = newFinder(T_PERM);
 		const [first, second] = run(finder, reported(['R', 'U'], HOLDINGS[1]));
-		expect(first).toMatchObject({verdict: 'partial', partial: true, mistake: false, started: true, frontChanged: false});
-		expect(second).toMatchObject({verdict: 'match', matchedCount: 2, bad: [], frontChanged: true});
+		expect(first).toMatchObject({verdict: 'partial', partial: true, undecided: true, mistake: false, started: true, frontChanged: false});
+		expect(second).toMatchObject({verdict: 'match', undecided: false, matchedCount: 2, bad: [], frontChanged: true});
 		expect(finder.getHolding()).toBe(HOLDINGS[1]);
+	});
+
+	it('a turn half done with the shown front is no question of the front', () => {
+		const [half] = run(newFinder("R2 U R U R' U' R' U' R' U R'"), reported(['R'], HOLDINGS[0]));
+		expect(half).toMatchObject({verdict: 'partial', partial: true, undecided: false});
 	});
 
 	it('keeps the shown front while U turns and M2 fit more than one', () => {

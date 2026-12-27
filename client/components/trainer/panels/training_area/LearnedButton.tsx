@@ -11,15 +11,15 @@ const b = block('trainer');
 
 interface Props {
 	algorithm: string;
-	/** The timer runs: the button keeps its place but is not there to press. */
-	hidden: boolean;
+	/** The timer runs. */
+	disabled: boolean;
 }
 
 /**
  * The learning mark of the case on screen, the same one its card has on the selection page.
  * A press goes to the next state: none, learning (orange), learned (green).
  */
-export default function LearnedButton({algorithm, hidden}: Props) {
+export default function LearnedButton({algorithm, disabled}: Props) {
 	const {t} = useTranslation();
 	useTrainerDb();
 	const algId = algToId(algorithm);
@@ -28,9 +28,9 @@ export default function LearnedButton({algorithm, hidden}: Props) {
 	return (
 		<button
 			type="button"
-			className={b('training-add-set', {hidden, learned: learned === 2, learning: learned === 1})}
+			className={b('study-btn', {small: true, learned: learned === 2, learning: learned === 1})}
 			title={t('trainer.card_learned_status')}
-			tabIndex={hidden ? -1 : undefined}
+			disabled={disabled}
 			onClick={(e) => {
 				e.stopPropagation();
 				// Space starts the timer; on a focused button it would press it again.
@@ -38,7 +38,7 @@ export default function LearnedButton({algorithm, hidden}: Props) {
 				setLearnedStatus(algId, ((learned + 1) % 3) as LearnedStatus);
 			}}
 		>
-			<BookmarkSimple size={14} weight={learned > 0 ? 'fill' : 'bold'} aria-hidden="true" />
+			<BookmarkSimple size={15} weight={learned > 0 ? 'fill' : 'bold'} aria-hidden="true" />
 			{learned === 2
 				? t('trainer.sets.flag_learned')
 				: learned === 1

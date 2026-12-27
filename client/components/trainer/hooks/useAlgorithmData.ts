@@ -23,7 +23,8 @@ export function fetchDefaultAlgs(): Promise<Record<string, AlgorithmSubset[]>> {
 
 export {fetchLibraryCategory};
 
-function getSavedAlgorithms(): Record<string, AlgorithmSubset[]> {
+/** This device's library: every category's groups and cases, with the user's own algorithms. */
+export function getSavedAlgorithms(): Record<string, AlgorithmSubset[]> {
 	try {
 		return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
 	} catch {
@@ -144,12 +145,15 @@ function recalculateBest(algId: string) {
 	}
 }
 
+/** Solves kept per algorithm; older ones are dropped. */
+export const MAX_SOLVES_KEPT = 100;
+
 export function addTime(algId: string, time: number, mistakes?: number) {
 	const records = getLastTimes(algId);
 	const rec: TrainerSolveRecord = {t: time, ts: Date.now()};
 	if (mistakes !== undefined && mistakes > 0) rec.mistakes = mistakes;
 	records.push(rec);
-	const trimmed = records.slice(-100);
+	const trimmed = records.slice(-MAX_SOLVES_KEPT);
 	saveRecords(algId, trimmed);
 	recalculateBest(algId);
 }
@@ -411,72 +415,8 @@ export function useAlgorithmData() {
 		setCategories(Object.keys(saved));
 	}, [dbVersion]);
 
-	const getSubsets = useCallback(
-		(category: string): string[] => {
-			const saved = getSavedAlgorithms();
-			if (!saved[category]) return [];
-			return saved[category].map((s) => s.subset);
-		},
-		[dbVersion]
-	);
-
-	/** Cases in a category, without expanding every algorithm (1LLL has 3,397). */
-	const getCaseCount = useCallback(
-		(category: string): number =>
-			(getSavedAlgorithms()[category] || []).reduce((sum, subset) => sum + subset.algorithms.length, 0),
-		[dbVersion]
-	);
-
-	const getAlgorithms = useCallback(
-		(category: string, subsets: string[]): AlgorithmEntry[] => {
-			const saved = getSavedAlgorithms();
-			if (!saved[category]) return [];
-
-			const result: AlgorithmEntry[] = [];
-			for (const subset of subsets) {
-				const data = saved[category].find((s) => s.subset === subset);
-				if (data) {
-					result.push(
-						...data.algorithms.map((a) => ({
-							...a,
-							algorithm: trainerAlgText(a.algorithm),
-						}))
-					);
-				}
-			}
-			return result;
-		},
-		[dbVersion]
-	);
-
-	const getAlgorithmsWithSubset = useCallback(
-		(category: string, subsets: string[]): {subset: string; algorithms: AlgorithmEntry[]}[] => {
-			const saved = getSavedAlgorithms();
-			if (!saved[category]) return [];
-
-			return subsets
-				.map((subset) => {
-					const data = saved[category].find((s) => s.subset === subset);
-					if (!data) return null;
-					return {
-						subset,
-						algorithms: data.algorithms.map((a) => ({
-							...a,
-							algorithm: trainerAlgText(a.algorithm),
-						})),
-					};
-				})
-				.filter(Boolean) as {subset: string; algorithms: AlgorithmEntry[]}[];
-		},
-		[dbVersion]
-	);
-
 	return {
 		categories,
-		getSubsets,
-		getCaseCount,
-		getAlgorithms,
-		getAlgorithmsWithSubset,
 		saveAlgorithm,
 		deleteAlgorithm,
 		exportAlgorithms,

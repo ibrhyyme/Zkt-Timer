@@ -24,7 +24,7 @@ import {sq1PieceFaces, isSq1Sequence} from '../../../util/sq1/sq1_state';
 import {buildCspHolds, traceCsp, CSP_CATEGORY, CspHold, CspOffset} from '../../../util/sq1/csp_trace';
 import {fetchLibraryMains} from '../../../util/trainer/trainer_library';
 import {generateScrambleAsync} from '../../../util/scramble-worker-manager';
-import {ALGORITHMS_BASE} from '../../../util/trainer/url/trainer_url';
+import {ALGORITHMS_BASE, HUB_PATH} from '../../../util/trainer/url/trainer_url';
 import './CspTrace.scss';
 
 const b = block('trainer-csp');
@@ -368,8 +368,7 @@ export default function CspTraceRoot() {
 	return (
 		<>
 			<TrainerModeHeader
-				kind="csp-trace"
-				trail={[{label: t('trainer.mode_header.algorithms'), onClick: goCatalog}, {label: t('trainer.csp_trace.title'), icon: true}]}
+				trail={[{label: t('trainer.title'), onClick: () => history.push(HUB_PATH)}, {label: 'Square-1', onClick: goCatalog}, {label: t('trainer.csp_trace.title')}]}
 				onBack={goCatalog}
 			/>
 			<div className={b()}>

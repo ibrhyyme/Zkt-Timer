@@ -1,6 +1,6 @@
 @import '../../styles/config';
 
-// Trainer hub and Trainers page cards (desktop grid; the phone stack is landing/CardStack.scss).
+// The Battle landing's cards (desktop grid; the phone stack is landing/CardStack.scss).
 // Accent colours are CSS variables from common/TrainerAccents.scss (light and dark theme), shared
 // with the phone stack and the mode header.
 .#{$namespace}-trainer {
@@ -68,7 +68,7 @@
 
 	&__landing-cards {
 		display: grid;
-		// Three cards (four for an admin): the column count follows the width, no breakpoint needed.
+		// Three cards: the column count follows the width, no breakpoint needed.
 		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 		gap: 18px;
 		align-items: stretch;
@@ -100,7 +100,6 @@
 		&--purple { --mode-accent: var(--trainer-accent-purple); }
 		&--green { --mode-accent: var(--trainer-accent-green); }
 		&--orange { --mode-accent: var(--trainer-accent-orange); }
-		&--red { --mode-accent: var(--trainer-accent-red); }
 
 		&:hover {
 			transform: translateY(-5px);
@@ -219,7 +218,6 @@
 		&--purple { color: rgb(var(--trainer-accent-purple)); }
 		&--green { color: rgb(var(--trainer-accent-green)); }
 		&--orange { color: rgb(var(--trainer-accent-orange)); }
-		&--red { color: rgb(var(--trainer-accent-red)); }
 	}
 
 	// Live lines above the button (the Battle hub: rating, queue count, "internet required").

@@ -3,6 +3,7 @@ import {getPrisma} from '../../database';
 import {sendPushToUser} from '../push';
 import {WcaApiService} from '../WcaApiService';
 import {fetchCompetitionRecords} from '../WcaLiveService';
+import {ZktFederationService} from '../ZktFederationService';
 import {FederationUnavailableError} from '../zkt_federation_cache';
 import {initWcaRecordRadarCronJob} from '../cron_wca_records';
 
@@ -40,6 +41,10 @@ beforeEach(() => {
 	jest
 		.spyOn(WcaApiService, 'fetchUpcomingCompetitions')
 		.mockResolvedValue([{id: 'Comp2026', name: 'Comp', start_date: today, end_date: today, event_ids: ['333']}]);
+	// The NR/TR watch has the ZKT scan run too: without this it asks the live site.
+	jest
+		.spyOn(ZktFederationService, 'fetchCompetitions')
+		.mockResolvedValue({items: [], total: 0, hasMore: false, page: 0, pageSize: 100});
 	initWcaRecordRadarCronJob();
 });
 

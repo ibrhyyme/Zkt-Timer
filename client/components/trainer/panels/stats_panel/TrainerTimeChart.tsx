@@ -1,9 +1,8 @@
 import React, {useMemo} from 'react';
 import {ParentSize} from '@visx/responsive';
 import {Group} from '@visx/group';
-import {Area, LinePath} from '@visx/shape';
+import {LinePath} from '@visx/shape';
 import {scaleLinear} from '@visx/scale';
-import * as allCurves from '@visx/curve';
 
 interface Props {
 	times: number[]; // All times in ms
@@ -41,8 +40,6 @@ function calculateTrimmedAverage(
 }
 
 function Chart({times, width, height}: Props & {width: number; height: number}) {
-	if (width < 10 || height < 10 || times.length < 2) return null;
-
 	const innerWidth = width - MARGIN.left - MARGIN.right;
 	const innerHeight = height - MARGIN.top - MARGIN.bottom;
 
@@ -50,6 +47,8 @@ function Chart({times, width, height}: Props & {width: number; height: number}) 
 
 	const ao5 = useMemo(() => calculateTrimmedAverage(times, 5, 3), [times]);
 	const ao12 = useMemo(() => calculateTrimmedAverage(times, 12, 10), [times]);
+
+	if (width < 10 || height < 10) return null;
 
 	const allValues = data.map((d) => d.value);
 	const maxVal = Math.max(...allValues) * 1.05;
@@ -78,48 +77,21 @@ function Chart({times, width, height}: Props & {width: number; height: number}) 
 
 	return (
 		<svg width={width} height={height}>
-			<defs>
-				<linearGradient id="trainer-area-gradient" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0%" stopColor="rgb(var(--primary-color))" stopOpacity={0.3} />
-					<stop offset="100%" stopColor="rgb(var(--primary-color))" stopOpacity={0.02} />
-				</linearGradient>
-			</defs>
 			<Group left={MARGIN.left} top={MARGIN.top}>
-				{/* Single times area */}
-				<Area
-					data={data}
-					x={getX}
-					y0={innerHeight}
-					y1={getY}
-					curve={allCurves.curveNatural}
-					fill="url(#trainer-area-gradient)"
-					stroke="rgb(var(--primary-color))"
-					strokeWidth={1.5}
-					strokeOpacity={0.6}
-				/>
-
-				{/* Ao5 line */}
-				{ao5Data.length >= 2 && (
-					<LinePath
-						data={ao5Data}
-						x={getX}
-						y={getY}
-						curve={allCurves.curveNatural}
-						stroke="rgba(75, 192, 192, 0.9)"
-						strokeWidth={1.5}
-					/>
-				)}
-
-				{/* Ao12 line */}
+				{/* Singles, then the averages over them. Colours and dashes as in the legend (Study.scss). */}
+				<LinePath data={data} x={getX} y={getY} stroke="rgba(var(--text-color), 0.38)" strokeWidth={1.5} />
 				{ao12Data.length >= 2 && (
 					<LinePath
 						data={ao12Data}
 						x={getX}
 						y={getY}
-						curve={allCurves.curveNatural}
-						stroke="rgba(255, 159, 64, 0.9)"
+						stroke="rgb(var(--text-color))"
 						strokeWidth={1.5}
+						strokeDasharray="4 3"
 					/>
+				)}
+				{ao5Data.length >= 2 && (
+					<LinePath data={ao5Data} x={getX} y={getY} stroke="rgb(var(--primary-color))" strokeWidth={2} />
 				)}
 			</Group>
 		</svg>

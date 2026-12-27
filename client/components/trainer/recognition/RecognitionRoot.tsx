@@ -18,7 +18,7 @@ import GlossaryView from './views/GlossaryView';
 import {Gear, ClockClockwise, House, BookOpen} from 'phosphor-react';
 import {useTranslation} from 'react-i18next';
 import {useTrainerContext} from '../TrainerContext';
-import TrainerModeHeader, {kindCrumb, trainersCrumb} from '../common/TrainerModeHeader';
+import TrainerModeHeader from '../common/TrainerModeHeader';
 import type {RecognitionView} from './types';
 
 const b = block('trainer-recognition');
@@ -52,7 +52,7 @@ function RecognitionToolbar() {
 
 	const onBack = () => {
 		if (state.view === 'home') {
-			trainerDispatch({type: 'SET_VIEW', payload: 'modes'});
+			trainerDispatch({type: 'SET_VIEW', payload: 'landing'});
 		} else {
 			// Home'a donerken aktif quest adimini temizle — quest step'in "aktif"
 			// kalmamasi icin (eski inline "Yolculuga Don" butonunun davranisi buraya tasindi).
@@ -65,10 +65,9 @@ function RecognitionToolbar() {
 
 	return (
 		<TrainerModeHeader
-			kind="recognition"
 			trail={[
-				trainersCrumb(t, () => trainerDispatch({type: 'SET_VIEW', payload: 'modes'})),
-				kindCrumb(t, 'recognition'),
+				{label: t('trainer.title'), onClick: () => trainerDispatch({type: 'SET_VIEW', payload: 'landing'})},
+				{label: t('trainer.landing_recognition_title')},
 			]}
 			onBack={onBack}
 			actions={

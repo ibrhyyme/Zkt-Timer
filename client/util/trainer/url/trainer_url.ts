@@ -2,7 +2,7 @@
  * Trainer URL vocabulary: pure (React free, testable) path and query parse/serialize.
  *
  * URL backbone: `/trainer/{entry}/{sub}`
- *   entry: modes | algorithms | sets | community | recognition | efficiency | ollcp  (none = hub)
+ *   entry: modes | algorithms | sets | community | recognition | efficiency  (none = hub)
  *   Hub (two cards, Trainers and Algorithm Sets):
  *     /trainer                           hub
  *     /trainer/modes                     Trainers: Algorithm Trainer, PLL Recognition, Cross and XCross
@@ -24,7 +24,7 @@
  *   instead of breaking (legacyAlgorithmsTarget); the server answers them with a 301.
  *   The study mode (Standard / Smart Cube) is NOT a path segment: `?mode=smart`, else the
  *   remembered `lastMode` (see util/trainer/study_mode.ts).
- *   recognition / efficiency / ollcp: `sub` is their own sub-view segment.
+ *   recognition / efficiency: `sub` is their own sub-view segment.
  */
 import type {StudyMode, TrainerMode, TrainerView} from '../../../components/trainer/types';
 import type {RecognitionView} from '../../../components/trainer/recognition/types';
@@ -32,10 +32,10 @@ import type {EfficiencyView} from '../../../components/trainer/efficiency/types'
 import {idFromSlugWithId, slugWithId} from '../../../../shared/url_slug';
 import {LANGUAGE_QUERY_PARAM} from '../../../../shared/seo_language';
 
-export type TrainerEntry = 'modes' | 'algorithms' | 'sets' | 'community' | 'recognition' | 'efficiency' | 'ollcp' | 'csp-trace';
+export type TrainerEntry = 'modes' | 'algorithms' | 'sets' | 'community' | 'recognition' | 'efficiency' | 'csp-trace';
 
 /** Entries that are their own TrainerMode (each manages its sub-views). */
-const MODE_ENTRIES: readonly TrainerMode[] = ['recognition', 'efficiency', 'ollcp', 'csp-trace'];
+const MODE_ENTRIES: readonly TrainerMode[] = ['recognition', 'efficiency', 'csp-trace'];
 const LEGACY_STUDY_ENTRIES: readonly StudyMode[] = ['standard', 'smart'];
 
 export const HUB_PATH = '/trainer';
@@ -60,7 +60,7 @@ export interface ParsedTrainerPath {
 	/** known entry segment, null on landing or non-trainer paths */
 	entry: TrainerEntry | null;
 	/**
-	 * The TrainerMode the path fixes: recognition, efficiency, ollcp. Null for the Algorithm
+	 * The TrainerMode the path fixes: recognition, efficiency. Null for the Algorithm
 	 * Trainer, whose study mode comes from `?mode=` / lastMode, not from the path.
 	 */
 	mode: TrainerMode | null;
@@ -174,7 +174,7 @@ export function parseTrainerPath(pathname: string): ParsedTrainerPath {
 }
 
 /**
- * The view a parsed path shows: the hub, the Trainers page, the Algorithm Trainer and the set
+ * The view a parsed path shows: the menu, the Algorithm Trainer and the set
  * pages. Null when the path belongs to another trainer or its sub-view is unknown
  * (`/trainer/algorithms/foo`, `/trainer/sets/abc/edit`): the caller redirects. The old
  * `/trainer/algorithms/sets` and `/community` tabs are null too; legacyAlgorithmsTarget rewrites
@@ -293,7 +293,7 @@ export function legacyAlgorithmsTarget(parsed: ParsedTrainerPath, search: string
 }
 
 /**
- * mode + sub to a pathname. For recognition, efficiency and ollcp the mode is the path segment;
+ * mode + sub to a pathname. For recognition and efficiency the mode is the path segment;
  * standard and smart map to the Algorithm Trainer (the study mode is a query, see above).
  */
 export function buildTrainerPath(mode: TrainerMode | null, sub?: string | null): string {

@@ -10,12 +10,13 @@ interface SettingSliderProps {
 	min: number;
 	max: number;
 	step?: number;
-	suffix?: string;
+	/** How the value reads beside the label; the number itself without it. */
+	format?: (value: number) => string;
 	tooltip?: string;
 	onChange: (next: number) => void;
 }
 
-export default function SettingSlider({label, value, min, max, step = 1, suffix, tooltip, onChange}: SettingSliderProps) {
+export default function SettingSlider({label, value, min, max, step = 1, format, tooltip, onChange}: SettingSliderProps) {
 	const [showTooltip, setShowTooltip] = useState(false);
 
 	return (
@@ -34,7 +35,7 @@ export default function SettingSlider({label, value, min, max, step = 1, suffix,
 						</button>
 					)}
 				</span>
-				<span className={b('settings-row-value')}>{value}{suffix || ''}</span>
+				<span className={b('settings-row-value')}>{format ? format(value) : value}</span>
 			</div>
 			{tooltip && showTooltip && (
 				<div className={b('settings-row-tooltip')}>{tooltip}</div>

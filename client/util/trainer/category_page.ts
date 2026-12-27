@@ -34,7 +34,7 @@ export function relatedCategories(category: string, available: readonly string[]
 }
 
 export interface CategoryText {
-	/** Two paragraphs above the cases: what the set is, how the page works. */
+	/** What the set is, and how the page works. A computer has the first above the cases, the rest is under them. */
 	intro: string[];
 	/** Sections under the cases, for InfoSections (which checks the shape). */
 	sections: unknown;

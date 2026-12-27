@@ -5,16 +5,14 @@ import block from '../../styles/bem';
 import {TrainerProvider, useTrainerContext} from './TrainerContext';
 import {useTrainerUrlSync} from './hooks/useTrainerUrlSync';
 import AlgorithmSelector from './panels/algorithm_selector/AlgorithmSelector';
-import AlgorithmCatalog from './panels/catalog/AlgorithmCatalog';
 import TrainingArea from './panels/training_area/TrainingArea';
-import StatsPanel from './panels/stats_panel/StatsPanel';
 import TrainerToolbar from './toolbar/TrainerToolbar';
-import TrainerLanding from './TrainerLanding';
+import TrainerMenu from './menu/TrainerMenu';
+import CategoryList from './menu/CategoryList';
 import AccountRequired from '../common/account_required/AccountRequired';
 import {useMe} from '../../util/hooks/useMe';
 import RecognitionRoot from './recognition/RecognitionRoot';
 import EfficiencyRoot from './efficiency/EfficiencyRoot';
-import OllcpRoot from './ollcp/OllcpRoot';
 import CspTraceRoot from './csp_trace/CspTraceRoot';
 import {ensureCubingReady} from '../../util/trainer/algorithm_engine';
 import {ensureKPuzzleReady} from '../../util/trainer/pattern_utils';
@@ -42,7 +40,7 @@ function TrainerContent() {
 	useTrainerUrlSync();
 
 	if (state.view === 'landing' || state.view === 'modes') {
-		return <TrainerLanding />;
+		return <TrainerMenu />;
 	}
 
 	// Square-1 CSP trace saves nothing, so visitors use it too (owner decision 2026-12-03).
@@ -50,9 +48,9 @@ function TrainerContent() {
 		return <CspTraceRoot />;
 	}
 
-	const otherTrainer = state.mode === 'recognition' || state.mode === 'efficiency' || state.mode === 'ollcp';
+	const otherTrainer = state.mode === 'recognition' || state.mode === 'efficiency';
 
-	// The hub, the Trainers page and the algorithm catalog with its category pages stay open to
+	// The menu, the category list and the category pages stay open to
 	// everyone (an SEO surface), but a training session records attempts against an account, so
 	// this is where the line is. The Community Sets list and a shared set's page stay open too
 	// (trainer-sets 2.4, hub_rules.isPublicTrainerView); the rest says what it needs inside the
@@ -71,11 +69,6 @@ function TrainerContent() {
 		return <EfficiencyRoot />;
 	}
 
-	// OLLCP recognition mode (admin-only) manages its own views
-	if (state.mode === 'ollcp') {
-		return <OllcpRoot />;
-	}
-
 	// ── Algorithm Trainer (Standard / Smart Cube) ──
 	const locked = !me && !isPublicTrainerView(state.view);
 	const accountRequired = <AccountRequired descriptionKey={accountRequiredKey(state.view)} />;
@@ -90,17 +83,10 @@ function TrainerContent() {
 			);
 		}
 		return (
-			<>
+			<div className={b('study')}>
 				<TrainerToolbar />
-				<div className={b('training-layout')}>
-					<div className={b('panel', {center: true})}>
-						<TrainingArea />
-					</div>
-					<div className={b('panel', {right: true})}>
-						<StatsPanel />
-					</div>
-				</div>
-			</>
+				<TrainingArea />
+			</div>
 		);
 	}
 
@@ -151,8 +137,10 @@ function TrainerContent() {
 		);
 	}
 
-	// Category list, or one category's page. Keyed so each list and each category (they link to
-	// each other) opens at its top.
+	// One category's page. Keyed: categories link to each other, and each opens at its top.
+	if (state.view === 'selection') return <AlgorithmSelector key={state.selectedCategory} />;
+
+	// The category list.
 	const switchRow = !locked && studySwitchPlacement(state.view, mobileMode) === 'row';
 	return (
 		<div className={bh('sheet')}>
@@ -165,17 +153,24 @@ function TrainerContent() {
 			{locked ? (
 				<div className={bh('scroll')}>{accountRequired}</div>
 			) : (
-				<div key={state.view === 'selection' ? state.selectedCategory : state.view} className={b('selection-layout')}>
-					{state.view === 'catalog' ? <AlgorithmCatalog /> : <AlgorithmSelector />}
+				<div className={b('selection-layout')}>
+					<CategoryList />
 				</div>
 			)}
 		</div>
 	);
 }
 
-/** The bar on a phone. A category page has its own h1 (AlgorithmSelector), so the bar only names it. */
+/**
+ * The bar on a phone. A category page has its own h1 (AlgorithmSelector), so the bar only names it.
+ * While studying it names the set or the category, which the header has no room for there.
+ */
 function TrainerTitle() {
 	const {state} = useTrainerContext();
+	if (state.view === 'training') {
+		const studied = state.activeSet?.name || state.currentAlgorithm?.category || state.selectedCategory;
+		return <PageTitle pageName={studied || 'Trainer'} />;
+	}
 	const category = state.view === 'selection' ? state.selectedCategory : '';
 	return <PageTitle pageName={category || 'Trainer'} heading={!category} />;
 }

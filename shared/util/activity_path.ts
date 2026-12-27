@@ -42,7 +42,7 @@ export function normalizeActivityPath(pathname: string): ActivityCategory {
 		case 'timer':
 			return 'timer';
 		case 'trainer':
-			return 'trainer'; // all sub-modes (standard/smart/recognition/efficiency/ollcp) collapse here
+			return 'trainer'; // all sub-modes (standard/smart/recognition/efficiency) collapse here
 		case 'solves':
 			return 'solves';
 		case 'solve':

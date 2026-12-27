@@ -4,32 +4,13 @@ import {useTrainerContext} from '../../TrainerContext';
 import {addTime, resetFailCount, checkAutoLearn} from '../../hooks/useAlgorithmData';
 import {algToId} from '../../../../util/trainer/algorithm_engine';
 import {followsSmartCube} from '../../../../util/trainer/study_mode';
-import {useTranslation} from 'react-i18next';
 import LiveTime from '../../../common/live_time/LiveTime';
 import {useGeneral} from '../../../../util/hooks/useGeneral';
+import {formatTrainerTime} from '../../../../util/trainer/trainer_time';
 
 const b = block('trainer');
 
-function formatTime(ms: number): string {
-	if (ms <= 0) return '0.000';
-	const totalSeconds = Math.floor(ms / 1000);
-	const minutes = Math.floor(totalSeconds / 60);
-	const seconds = totalSeconds % 60;
-	const millis = Math.floor(ms % 1000);
-
-	if (minutes > 0) {
-		return `${minutes}:${seconds.toString().padStart(2, '0')}.${millis.toString().padStart(3, '0')}`;
-	}
-	return `${seconds}.${millis.toString().padStart(3, '0')}`;
-}
-
-interface TrainerTimerProps {
-	/** The smart cube has to be held another way first: the first move is not asked for yet. */
-	holdAsked?: boolean;
-}
-
-export default function TrainerTimer({holdAsked = false}: TrainerTimerProps) {
-	const {t} = useTranslation();
+export default function TrainerTimer() {
 	const {state, dispatch} = useTrainerContext();
 	const {timerState, currentTimerValue, timerStartedAt, currentAlgorithm} = state;
 	const modals = useGeneral('modals');
@@ -162,15 +143,9 @@ export default function TrainerTimer({holdAsked = false}: TrainerTimerProps) {
 				as="div"
 				className={b('timer-value')}
 				running={timerState === 'RUNNING' || countingFromCase}
-				read={() => formatTime(Date.now() - timerStartedAt)}
-				text={formatTime(currentTimerValue)}
+				read={() => formatTrainerTime(Date.now() - timerStartedAt)}
+				text={formatTrainerTime(currentTimerValue)}
 			/>
-			{timerState === 'IDLE' && currentAlgorithm && !isSmartMode && (
-				<div className={b('timer-hint')}>Space</div>
-			)}
-			{isSmartMode && state.smartPhase === 'ready' && !holdAsked && (
-				<div className={b('timer-hint')}>{t('trainer.ble_make_first_move')}</div>
-			)}
 		</div>
 	);
 }

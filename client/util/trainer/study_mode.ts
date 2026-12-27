@@ -39,6 +39,11 @@ export function shownStudyMode({mode, smartAuto}: Pick<TrainerSessionState, 'mod
 	return mode === 'smart' || smartAuto ? 'smart' : 'standard';
 }
 
+/** The mode a trainer page works in: on the menu no trainer is open, so it is the remembered one. */
+export function menuStudyMode(state: Pick<TrainerSessionState, 'mode' | 'smartAuto' | 'options'>): StudyMode {
+	return state.mode ? shownStudyMode(state) : state.options.lastMode;
+}
+
 /** The trainer drills with a 3x3 only: a connected 2x2 cube stays on the link but is not used. */
 const has3x3Cube = (state: TrainerSessionState) => state.smartConnected && state.smartPuzzle === '333';
 

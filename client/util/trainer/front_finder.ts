@@ -9,7 +9,7 @@
  *  - When it falls off and another holding is on the algorithm, nothing is decided yet: a wrong
  *    first turn looks just like a right one with another front. The turn is shown as pending, or
  *    as the error it most likely is once a case was completed with the shown holding (doubtFront:
- *    the gyroscope sees another front).
+ *    the gyroscope sees another front, or any will do and none is seen).
  *  - One more algorithm move on that other holding decides: it is the one shown from then on, with
  *    its own mistakes. Those the old one counted were turns it misread.
  *
@@ -56,6 +56,8 @@ export interface CaseToSolve<S> {
 export interface FrontFinderResult extends Omit<SmartMoveResult, 'verdict'> {
 	/** masked: the moves are hidden, nothing is judged. */
 	verdict: SmartMoveVerdict | 'masked';
+	/** The turn is right with another front than shown: the next one tells whether it was. */
+	undecided: boolean;
 	/** Another holding is shown from this turn on. */
 	frontChanged: boolean;
 	/** The attempt began so many U turns earlier: the last ones that moved its start (moveStart). */
@@ -368,6 +370,7 @@ export class FrontFinder<S> {
 			...(pending ? {verdict: 'partial', partial: true, mistake: false} : null),
 			...(masked || byStep ? {bad: [], partial: false, mistake: false} : null),
 			...(masked ? {verdict: 'masked'} : null),
+			undecided: pending && !masked && !byStep,
 			started,
 			completed: byStep || result.completed,
 			frontChanged: this.shown !== before,

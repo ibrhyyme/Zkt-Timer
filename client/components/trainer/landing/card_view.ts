@@ -1,15 +1,16 @@
 /**
- * card_view: what one card of the hub or the Trainers page shows, already translated. The desktop
- * grid (LandingCard) and the mobile stack (CardStack) draw the same list, so the two layouts can
- * never list different trainers or texts.
+ * card_view: what one card of the Battle landing shows, already translated. The desktop grid
+ * (LandingCard) and the mobile stack (CardStack) draw the same list, so the two layouts can never
+ * show different modes or texts.
  */
 import type React from 'react';
 import type {Icon} from 'phosphor-react';
-import type {ModeAccent} from '../landing_modes';
+
+export type ModeAccent = 'blue' | 'purple' | 'green' | 'orange';
 
 export interface CardItem {
 	text: string;
-	/** Own icon and colour (the Trainers card lists each trainer); a check mark otherwise. */
+	/** Own icon and colour ; a check mark otherwise. */
 	Icon?: Icon;
 	accent?: ModeAccent;
 }
@@ -25,7 +26,7 @@ export interface CardView {
 	groupLabel?: string | null;
 	items: CardItem[];
 	onSelect: () => void;
-	/** Button text; the card's name when absent (the trainer cards). */
+	/** Button text; the card's name when absent. */
 	ctaLabel?: string;
 	/** Live lines under the list (the Battle hub's rating and queue count). */
 	footer?: React.ReactNode;

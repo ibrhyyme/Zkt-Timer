@@ -28,7 +28,6 @@ export * from './BulkEmail.resolver';
 export * from './PushToken.resolver';
 export * from './YouTubeSearch.resolver';
 export * from './DailyGoal.resolver';
-export * from './OllcpStat.resolver';
 export * from './TrainerLearned.resolver';
 export * from './WcaCompetition.resolver';
 export * from './WcaAuth.resolver';

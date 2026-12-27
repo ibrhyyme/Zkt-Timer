@@ -15,7 +15,5 @@ export default function HeaderStudySwitch() {
 	const mobileMode = useGeneral('mobile_mode');
 	const placement = studySwitchPlacement(state.view, mobileMode);
 
-	if (placement === 'header') return <StudyModeSwitch />;
-	if (placement === 'chip') return <StudyModeSwitch variant="chip" />;
-	return null;
+	return placement === 'header' ? <StudyModeSwitch /> : null;
 }

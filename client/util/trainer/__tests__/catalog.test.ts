@@ -1,4 +1,4 @@
-import {catalogPuzzles, catalogSections, categoryDisplayName, categoryInfoKey, categoryLongName} from '../catalog';
+import {catalogPuzzles, catalogSections, categoryDisplayName, categoryInfoKey, categoryLongName, studiedFirst} from '../catalog';
 
 const CATEGORIES = ['F2L', 'OLL', 'PLL', 'ZBLL', 'CMLL', '1LLL', 'VLS', '2x2 CLL', 'OLLCP', 'Pyraminx L4E', 'SQ1 CP', 'Sarah Advanced'];
 
@@ -24,6 +24,13 @@ describe('catalogSections', () => {
 	it('other puzzles have their own categories and no large section', () => {
 		expect(catalogSections(CATEGORIES, '3x3 Roux')).toEqual({regular: ['CMLL'], large: []});
 		expect(catalogSections(CATEGORIES, 'Skewb')).toEqual({regular: ['Sarah Advanced'], large: []});
+	});
+});
+
+describe('studiedFirst', () => {
+	it('puts the last studied in front and keeps the order of the rest', () => {
+		const last: Record<string, number> = {OLL: 5, PLL: 9};
+		expect(studiedFirst(['F2L', 'OLL', 'COLL', 'PLL', 'ELL'], (c) => last[c] ?? null)).toEqual(['PLL', 'OLL', 'F2L', 'COLL', 'ELL']);
 	});
 });
 

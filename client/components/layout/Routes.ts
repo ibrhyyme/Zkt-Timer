@@ -313,7 +313,7 @@ export const routes: (PageContext | RedirectPath)[] = [
 	routeRedirect('/trainer/algorithms/community', '/trainer/community'),
 	trainerRoute('/trainer/algorithms/:category'),
 	trainerRoute('/trainer/algorithms'),
-	// The Trainers page (Algorithm Trainer, PLL Recognition, Cross and XCross).
+	// The trainer's second screen until 2026-12; shows the menu.
 	trainerRoute('/trainer/modes'),
 	// Algorithm Sets, a section of their own next to the trainers: My Sets, Community Sets and
 	// one set's page. The old /trainer/algorithms/sets and /community tabs are redirect rows above.
@@ -332,13 +332,14 @@ export const routes: (PageContext | RedirectPath)[] = [
 	trainerRoute('/trainer/recognition'),
 	trainerRoute('/trainer/efficiency/settings'),
 	trainerRoute('/trainer/efficiency'),
-	trainerRoute('/trainer/ollcp/train'),
-	trainerRoute('/trainer/ollcp/detail'),
-	trainerRoute('/trainer/ollcp'),
+	// The removed OLLCP recognition trainer. The OLLCP algorithm category stays at /trainer/algorithms/ollcp.
+	routeRedirect('/trainer/ollcp/train', '/trainer'),
+	routeRedirect('/trainer/ollcp/detail', '/trainer'),
+	routeRedirect('/trainer/ollcp', '/trainer'),
 	// Square-1 CSP trace, opened from the Square-1 tab of the algorithm catalog.
 	trainerRoute('/trainer/csp-trace'),
-	// Trainer landing (mode selection) is public for SEO — anon visitors see the cards,
-	// but selecting a mode requires login (handled in TrainerLanding + restricted sub-routes).
+	// The trainer's menu is public for SEO. What a practice needs an account for, it says itself
+	// (Trainer.tsx).
 	trainerRoute('/trainer', false),
 
 	// Account

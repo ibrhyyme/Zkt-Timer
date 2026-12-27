@@ -5,7 +5,7 @@
 import React, {createContext, useContext, useReducer, useEffect, useRef, useCallback} from 'react';
 import type {ReactNode} from 'react';
 import {useLocation} from 'react-router-dom';
-import {parseTrainerPath, efficiencySubToView, parseEfficiencyQuery, type EfficiencyConfigQuery} from '../../../util/trainer/url/trainer_url';
+import {buildEfficiencySearch, buildTrainerPath, parseTrainerPath, efficiencySubToView, parseEfficiencyQuery, type EfficiencyConfigQuery} from '../../../util/trainer/url/trainer_url';
 import type {EfficiencyState, EfficiencyAction, EfficiencyView, SessionSlice, SettingsSlice} from './types';
 import {LS_SESSION, LS_SETTINGS, LS_VIEW, EFFICIENCY_TYPES, EO_AXES, ROTATION_OPTIONS, HISTORY_CAP, LENGTH_RANGES} from '../../../util/trainer/efficiency/constants';
 
@@ -94,6 +94,13 @@ function buildInitialState(initialView?: EfficiencyView, urlConfig?: EfficiencyC
 		settings: loadFromStorage<SettingsSlice>(LS_SETTINGS, defaultSettings),
 		view: initialView ?? loadView(),
 	};
+}
+
+/** The trainer's address on one type, with the cross colour and the other choices left as they were. */
+export function efficiencyTypePath(type: SessionSlice['type']): string {
+	const {session} = buildInitialState('trainer');
+	const {rotation, eoAxis, targetLength, xcrossSlot} = session;
+	return buildTrainerPath('efficiency') + buildEfficiencySearch(type, rotation, eoAxis, targetLength, xcrossSlot);
 }
 
 // ──────────────────── Reducer ────────────────────

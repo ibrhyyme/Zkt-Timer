@@ -27,12 +27,10 @@ interface Props {
 	topFace: CubeFace;
 	frontFace: CubeFace;
 	backView?: BackView;
-	/** The case as a cube in the hand is held (case_drawing.ts): beside the smart cube's own view. */
-	held?: boolean;
 	className?: string;
 }
 
-export default function CaseCube({category, algorithm, topFace, frontFace, backView = 'none', held, className}: Props) {
+export default function CaseCube({category, algorithm, topFace, frontFace, backView = 'none', className}: Props) {
 	const hostRef = useRef<HTMLDivElement>(null);
 	const cubeRef = useRef<CubeRenderer | null>(null);
 	// Bumped when a cube is built, so the effects below apply the case to it.
@@ -91,7 +89,7 @@ export default function CaseCube({category, algorithm, topFace, frontFace, backV
 		const cube = cubeRef.current;
 		if (!cube) return undefined;
 		let alive = true;
-		caseDrawing({category, algorithm, topFace, frontFace, held})
+		caseDrawing({category, algorithm, topFace, frontFace})
 			.catch(() => null)
 			.then((drawing) => {
 				if (!alive || cubeRef.current !== cube) return;
@@ -105,7 +103,7 @@ export default function CaseCube({category, algorithm, topFace, frontFace, backV
 		return () => {
 			alive = false;
 		};
-	}, [built, category, algorithm, topFace, frontFace, held]);
+	}, [built, category, algorithm, topFace, frontFace]);
 
 	useEffect(() => {
 		cubeRef.current?.setBackView(backView);

@@ -56,6 +56,24 @@ const NUMBER_RANGES: Partial<Record<keyof TrainerOptions, [number, number]>> = {
 	cubeSize: [180, 500],
 };
 
+/** The settings that decide the order of the cards. */
+export const ORDER_OPTION_KEYS = ['randomOrder', 'prioritizeSlow', 'prioritizeFailed'] as const;
+
+/**
+ * Applies a change with the rule that random order and the two priorities exclude each other
+ * (shuffling after the sort made the priorities do nothing). The one just turned on wins. When
+ * the change does not tell, as in a copy stored before the rule, the priority wins: the user
+ * turned it on, random is only the default.
+ */
+export function applyTrainerOptions(options: TrainerOptions, change: Partial<TrainerOptions>): TrainerOptions {
+	const next = {...options, ...change};
+	if (!next.randomOrder || !(next.prioritizeSlow || next.prioritizeFailed)) return next;
+	if (change.randomOrder && !change.prioritizeSlow && !change.prioritizeFailed) {
+		return {...next, prioritizeSlow: false, prioritizeFailed: false};
+	}
+	return {...next, randomOrder: false};
+}
+
 /**
  * Keeps only known keys whose value has the right shape, layered over `base`. A blob written
  * by an older or newer client (renamed key, removed option, wrong type) can never put a value
@@ -96,7 +114,7 @@ export function sanitizeTrainerOptions(
 		if (typeof value === typeof def) (out as any)[key] = value;
 	}
 
-	return out;
+	return applyTrainerOptions(out, {});
 }
 
 export interface TrainerOptionsSnapshot {

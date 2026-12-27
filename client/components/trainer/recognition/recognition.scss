@@ -2101,10 +2101,6 @@
 	}
 	&__variations-cell { text-align: center; }
 
-	// ────────── Landing card icon variant (TrainerLanding 3rd card) ──────────
-	// To be compatible with .zt-trainer__landing-card-icon in Trainer.scss,
-	// we don't use a custom class — the added `orange` modifier is defined in existing SCSS.
-
 	@include lg {
 		&__layout-sidebar { width: 320px; }
 	}

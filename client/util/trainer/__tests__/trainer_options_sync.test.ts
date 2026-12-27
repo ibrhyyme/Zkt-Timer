@@ -1,4 +1,5 @@
 import {
+	applyTrainerOptions,
 	DEFAULT_TRAINER_OPTIONS,
 	parseTrainerOptionsBlob,
 	resolveTrainerOptions,
@@ -48,6 +49,32 @@ describe('sanitizeTrainerOptions', () => {
 		const out = sanitizeTrainerOptions({autoLearnThreshold: 99, cubeSize: 20});
 		expect(out.autoLearnThreshold).toBe(10);
 		expect(out.cubeSize).toBe(180);
+	});
+});
+
+describe('random order and the priorities exclude each other', () => {
+	const order = ({randomOrder, prioritizeSlow, prioritizeFailed}: typeof DEFAULT_TRAINER_OPTIONS) => [
+		randomOrder,
+		prioritizeSlow,
+		prioritizeFailed,
+	];
+
+	it('the one turned on wins; both priorities can be on', () => {
+		const slow = applyTrainerOptions(DEFAULT_TRAINER_OPTIONS, {prioritizeSlow: true});
+		expect(order(slow)).toEqual([false, true, false]);
+		const both = applyTrainerOptions(slow, {prioritizeFailed: true});
+		expect(order(both)).toEqual([false, true, true]);
+		expect(order(applyTrainerOptions(both, {randomOrder: true}))).toEqual([true, false, false]);
+		expect(order(applyTrainerOptions(slow, {prioritizeSlow: false}))).toEqual([false, false, false]);
+	});
+
+	it('a copy stored before the rule: the priority wins, from the device and from the account', () => {
+		const old = {...DEFAULT_TRAINER_OPTIONS, randomOrder: true, prioritizeSlow: true};
+		const versioned = JSON.stringify({v: 1, ts: 5, options: old});
+		expect(order(resolveTrainerOptions(versioned, null).options)).toEqual([false, true, false]);
+		expect(order(resolveTrainerOptions(null, versioned).options)).toEqual([false, true, false]);
+		// The oldest device copies hold only what was changed; random came from the defaults.
+		expect(order(resolveTrainerOptions('{"prioritizeFailed":true}', null).options)).toEqual([false, false, true]);
 	});
 });
 

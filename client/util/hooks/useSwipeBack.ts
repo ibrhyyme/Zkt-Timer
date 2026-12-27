@@ -177,13 +177,16 @@ export function useSwipeBack(options: UseSwipeBackOptions): UseSwipeBackReturn {
 		target.addEventListener('touchstart', handleTouchStart as EventListener, opts);
 		target.addEventListener('touchmove', handleTouchMove as EventListener, opts);
 		target.addEventListener('touchend', handleTouchEnd as EventListener, opts);
+		// The system took the gesture over (Android's own back swipe): no touchend comes.
+		target.addEventListener('touchcancel', cancel);
 
 		return () => {
 			target.removeEventListener('touchstart', handleTouchStart as EventListener, opts);
 			target.removeEventListener('touchmove', handleTouchMove as EventListener, opts);
 			target.removeEventListener('touchend', handleTouchEnd as EventListener, opts);
+			target.removeEventListener('touchcancel', cancel);
 		};
-	}, [disabled, useWindow, containerRef, handleTouchStart, handleTouchMove, handleTouchEnd]);
+	}, [disabled, useWindow, containerRef, handleTouchStart, handleTouchMove, handleTouchEnd, cancel]);
 
 	useEffect(() => {
 		if (disabled && phase !== 'idle') {

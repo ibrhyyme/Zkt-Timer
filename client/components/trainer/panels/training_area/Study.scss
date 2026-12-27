@@ -1,0 +1,1430 @@
+/**
+ * The study screen: the header's buttons there, the session strip, and the case between its times.
+ * Everything a solve can bring up (how to hold the cube, the fix, the first move) has its place
+ * kept, so nothing below it moves.
+ * Namespace: zt-trainer (same block as Trainer.scss). Theme variables only.
+ */
+@import '../../../../styles/config';
+
+// The cube is drawn in a square, and no corner of it comes nearer to the edges than this in any
+// position: what stands above and below reaches into the empty part.
+$cube-rim-top: 0.078;
+// On a phone the second cube of a back slot case keeps clear of the buttons above.
+$cube-rim-top-phone: 0.04;
+// The holding line stands right under the lowest corner of a cube held upright.
+$cube-rim-hold: 0.14;
+
+$study-done-color: rgba(var(--text-color), 0.38);
+
+.#{$namespace}-trainer {
+	// The study screen begins right under the top bar, for the cube's sake.
+	&:has(> &__study) {
+		@include bp-up($bp-lg) {
+			height: calc(100dvh - var(--nav-h) - var(--trainer-shell-gap) + var(--wrapper-padding));
+			margin-top: calc(-1 * var(--wrapper-padding));
+
+			> .#{$namespace}-page-title {
+				display: none;
+			}
+		}
+
+		// A long set name on a phone: one line, the second one belongs to the cube.
+		@include bp-down($bp-md) {
+			> .#{$namespace}-page-title .#{$namespace}-page-title__title-text {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+		}
+	}
+
+	&__study {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		width: 100%;
+		max-width: 1280px;
+		min-height: 0;
+		margin: 0 auto;
+
+		// ── Header: the switch stands with the buttons, not in the middle. ──
+		.#{$namespace}-trainer-header {
+			display: flex;
+			gap: 6px;
+			padding: 0.5rem 0;
+			border-bottom-color: $zt-divider;
+
+			// The arrow in line with what stands under it.
+			&__back {
+				margin-left: -10px;
+			}
+
+			&__center {
+				margin-left: auto;
+			}
+
+			&__actions {
+				gap: 6px;
+			}
+
+			&__ble .#{$namespace}-trainer-header__ble-label {
+				display: block;
+			}
+
+			&__ble {
+				gap: $zt-space-2;
+				min-height: 38px;
+				padding: 0 14px 0 10px;
+				font-size: 0.875rem;
+				font-weight: 600;
+
+				// Connected, it is the way out: nothing to draw the eye to.
+				&--connected {
+					background: $zt-control-bg;
+					color: rgb(var(--text-color));
+
+					&:hover {
+						background: $zt-control-bg-hover;
+						filter: none;
+					}
+				}
+			}
+		}
+
+		.#{$namespace}-trainer-mode-switch {
+			gap: 6px;
+
+			// Every solve locks it for a moment.
+			&--disabled {
+				opacity: 1;
+			}
+
+			&__side {
+				gap: $zt-space-2;
+				min-height: 38px;
+				padding: 0 14px 0 10px;
+				font-size: 0.875rem;
+				font-weight: 600;
+
+				&:disabled {
+					cursor: default;
+				}
+			}
+
+			// The icon without its tile, on either side.
+			&__side .#{$namespace}-trainer-mode-switch__side-icon {
+				width: auto;
+				height: auto;
+				background: none;
+				box-shadow: none;
+			}
+		}
+
+		@include bp-down($bp-md) {
+			.#{$namespace}-trainer-header {
+				min-height: 0;
+				padding: 0.5rem 0 0.25rem;
+				border-bottom: 0;
+
+				// The bar above names the set or the category.
+				&__trail {
+					display: none;
+				}
+
+				&__left {
+					flex: 0 0 auto;
+				}
+
+				&__back {
+					width: 32px;
+					margin-left: -7px;
+				}
+
+				&__center {
+					flex: 1 1 auto;
+				}
+
+				&__actions {
+					gap: 0;
+				}
+
+				// Its icon only; the words stay for a screen reader.
+				&__ble {
+					width: 38px;
+					padding: 0;
+					justify-content: center;
+
+					&--connected {
+						background: transparent;
+					}
+				}
+
+				&__ble-label {
+					position: absolute;
+					width: 1px;
+					height: 1px;
+					overflow: hidden;
+					clip-path: inset(50%);
+				}
+
+				&__ble--busy svg {
+					display: none;
+				}
+			}
+
+			.#{$namespace}-trainer-mode-switch {
+				flex: 1;
+				min-width: 0;
+
+				&__side {
+					flex: 1 1 0;
+					justify-content: center;
+					gap: 6px;
+					min-width: 0;
+					padding: 0 $zt-space-1;
+				}
+			}
+		}
+	}
+
+	&__training-area {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-height: 0;
+		container-type: size;
+		line-height: 1.35;
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding-bottom: $zt-space-4;
+	}
+
+	&__training-empty {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 100%;
+		color: $zt-text-muted;
+		text-align: center;
+	}
+
+	// ==================== Buttons of the study screen ====================
+	&__study-btn {
+		@include zt-control;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: $zt-space-2;
+		height: $zt-control-h-md;
+		padding: 0 14px 0 $zt-space-3;
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 600;
+		white-space: nowrap;
+		cursor: pointer;
+
+		svg {
+			flex-shrink: 0;
+		}
+
+		// Locked while the timer runs, and looking the same: it would blink at every solve.
+		&:disabled {
+			cursor: default;
+		}
+
+		&--small {
+			gap: 6px;
+			height: $zt-control-h-sm;
+			padding: 0 10px;
+			font-size: 0.8125rem;
+		}
+
+		&--on {
+			background: $zt-control-bg-active;
+			border-color: $zt-control-border-hover;
+		}
+
+		// The learning mark, same colours as on the set pages.
+		&--learned svg {
+			color: rgb(var(--success-color));
+		}
+
+		&--learning svg {
+			color: rgb(var(--warning-color));
+		}
+	}
+
+	// ==================== Session strip ====================
+	&__strip {
+		display: grid;
+		flex-shrink: 0;
+		grid-template-columns: 150px minmax(0, 1fr) 210px;
+		align-items: center;
+		gap: 28px;
+		height: 92px;
+		border-bottom: 1px solid $zt-divider;
+	}
+
+	&__strip-place {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: $zt-space-2;
+	}
+
+	&__strip-count {
+		font-family: $zt-font-mono;
+		font-size: 1.75rem;
+		font-weight: 700;
+		line-height: 1.15;
+	}
+
+	&__strip-single {
+		font-size: 1.25rem;
+		font-weight: 700;
+	}
+
+	&__strip-round,
+	&__strip-left {
+		color: $zt-text-muted;
+	}
+
+	&__strip-left {
+		flex-basis: 100%;
+	}
+
+	&__strip-cases {
+		display: flex;
+		align-items: flex-start;
+		justify-content: center;
+		gap: $zt-space-2;
+		min-width: 0;
+	}
+
+	&__strip-row {
+		--strip-square: 44px;
+		--strip-pad: 4px;
+		display: flex;
+		gap: 10px;
+		min-width: 0;
+	}
+
+	&__strip-tile {
+		position: relative;
+		display: flex;
+		flex: 0 0 auto;
+		flex-direction: column;
+		align-items: center;
+		width: calc(var(--strip-square) + 2 * var(--strip-pad));
+	}
+
+	&__strip-picture,
+	&__strip-box {
+		width: var(--strip-square);
+		height: var(--strip-square);
+		margin: var(--strip-pad);
+	}
+
+	&__strip-picture {
+		display: block;
+		border-radius: 3px;
+	}
+
+	&__strip-tile--now &__strip-picture {
+		box-shadow: 0 0 0 2px rgb(var(--background-color)), 0 0 0 4px rgb(var(--primary-color));
+	}
+
+	&__strip-box {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 3px;
+		box-shadow: inset 0 0 0 1px rgba(var(--text-color), 0.2);
+		color: $zt-text-muted;
+		font-family: $zt-font-mono;
+		font-size: 0.875rem;
+	}
+
+	// A single case's last times: as wide as the time.
+	&__strip-row--single &__strip-tile {
+		width: auto;
+	}
+
+	&__strip-row--single &__strip-box {
+		width: auto;
+		min-width: var(--strip-square);
+		padding: 0 6px;
+		font-size: 0.75rem;
+	}
+
+	&__strip-tick {
+		position: absolute;
+		top: 0;
+		right: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 15px;
+		height: 15px;
+		border-radius: 50%;
+		background: rgb(var(--success-color));
+		color: rgb(var(--background-color));
+	}
+
+	&__strip-below {
+		font-size: 0.75rem;
+		font-weight: 600;
+		line-height: 1.2;
+		white-space: nowrap;
+
+		&--time {
+			font-family: $zt-font-mono;
+			font-weight: 500;
+		}
+	}
+
+	&__strip-arrow {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: $zt-control-h-sm;
+		height: 52px;
+		padding: 0;
+		border: 0;
+		border-radius: $zt-radius-md;
+		background: transparent;
+		color: rgb(var(--text-color));
+		cursor: pointer;
+		transition: background $zt-transition;
+		@include zt-focus-ring;
+
+		&:hover:not(:disabled) {
+			background: $zt-control-bg;
+		}
+
+		&:disabled {
+			cursor: default;
+		}
+
+		// The round's first case: nothing before it.
+		&--off {
+			color: rgba(var(--text-color), 0.3);
+		}
+	}
+
+	&__strip-session {
+		display: grid;
+		gap: 3px;
+		margin: 0;
+		font-size: 0.875rem;
+
+		> div {
+			display: flex;
+			justify-content: space-between;
+			gap: $zt-space-2;
+		}
+
+		dt {
+			color: $zt-text-muted;
+			font-weight: 500;
+		}
+
+		dd {
+			margin: 0;
+			font-weight: 700;
+			white-space: nowrap;
+		}
+	}
+
+	&__strip-number {
+		font-family: $zt-font-mono;
+	}
+
+	// How many solves the cube followed: on a computer the count stands two lines above.
+	&__strip-of {
+		display: none;
+	}
+
+	@include bp-down($bp-md) {
+		&__strip {
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: 2px $zt-space-2;
+			height: auto;
+			padding: 4px 0 6px;
+		}
+
+		// One line; what does not fit beside the counter stays out of sight.
+		&__strip-place {
+			height: 1.75rem;
+			overflow: hidden;
+		}
+
+		&__strip-count,
+		&__strip-single {
+			font-size: 1.25rem;
+			line-height: 1.75rem;
+		}
+
+		&__strip-left {
+			flex-basis: auto;
+			font-size: 0.875rem;
+		}
+
+		&__strip-round {
+			font-size: 0.875rem;
+
+			~ .#{$namespace}-trainer__strip-left {
+				display: none;
+			}
+		}
+
+		&__strip-session {
+			grid-row: 1;
+			grid-column: 2;
+			display: flex;
+			align-items: baseline;
+			gap: 10px;
+
+			> div {
+				gap: 4px;
+			}
+		}
+
+		&__strip-solves#{&}__strip-solves {
+			display: none;
+		}
+
+		&__strip-of {
+			display: inline;
+			font-family: inherit;
+			font-weight: inherit;
+		}
+
+		&__strip-cases {
+			grid-column: 1 / -1;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0;
+		}
+
+		&__strip-row {
+			--strip-square: 31px;
+			--strip-pad: 2px;
+			gap: 4px;
+		}
+
+		&__strip-tile {
+			padding: 2px 0;
+		}
+
+		&__strip-tick {
+			width: 12px;
+			height: 12px;
+
+			svg {
+				width: 8px;
+				height: 8px;
+			}
+		}
+
+		// The times do not fit under squares of this size.
+		&__strip-below {
+			display: none;
+		}
+
+		&__strip-row--single {
+			flex: 1;
+			justify-content: center;
+		}
+
+		// Over the squares beside it, so the whole arrow can be pressed.
+		&__strip-arrow {
+			position: relative;
+			z-index: 1;
+			height: 39px;
+			margin: 0 -7px;
+		}
+	}
+
+	// ==================== The case and its times ====================
+	// The cube takes what the rest leaves of the screen (`cqh`: the training area's height), so the
+	// time and the icons under it are in sight too; with the longest holding line and an algorithm of
+	// two lines on a small phone, still the time. Never larger than its setting.
+	&__study-columns {
+		--study-cube: clamp(140px, min(436px * var(--study-cube-scale, 1), (100cqh - 306px - var(--study-notice, 0px)) / #{1 - $cube-rim-top - $cube-rim-hold}), 100cqw);
+		display: grid;
+		grid-template-columns: 290px minmax(0, 1fr) 290px;
+		align-items: start;
+		gap: $zt-space-5;
+		padding-top: 20px;
+
+		@include bp-down($bp-xl) {
+			grid-template-columns: 240px minmax(0, 1fr) 240px;
+		}
+
+		// One column: the case and the icons under it, its numbers in a row, the last solves, the chart.
+		@include bp-down($bp-lg) {
+			--study-cube: clamp(140px, min(436px * var(--study-cube-scale, 1), (100cqh - 350px - var(--study-notice, 0px)) / #{1 - $cube-rim-top - $cube-rim-hold}), 100cqw);
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+		}
+
+		@include bp-down($bp-md) {
+			--study-cube-max: 316px;
+			--study-cube: clamp(140px, min(var(--study-cube-max) * var(--study-cube-scale, 1), (100cqh - 311px - var(--study-notice, 0px)) / #{1 - $cube-rim-top-phone - $cube-rim-hold}), 100cqw);
+			padding-top: 10px;
+		}
+
+		// An open foldable: wide, and as high as a phone.
+		@media (min-width: $bp-sm) and (max-width: $bp-md) {
+			--study-cube-max: 380px;
+		}
+	}
+
+	// The notice of a mixed set stands above: the cube gives it the room until it is closed.
+	&__set-notice + .#{$namespace}-trainer__study-columns {
+		--study-notice: 64px;
+	}
+
+	&__training-main {
+		container-type: inline-size;
+		display: flex;
+		grid-row: 1;
+		grid-column: 2;
+		flex-direction: column;
+		align-items: center;
+		min-width: 0;
+	}
+
+	// ── Name, learning mark, "Add to set" ──
+	&__training-alg-bar {
+		position: relative;
+		z-index: 10;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: $zt-space-2;
+		max-width: 100%;
+
+		@include bp-down($bp-md) {
+			flex-wrap: nowrap;
+			justify-content: flex-end;
+			width: 100%;
+		}
+	}
+
+	// Up to 375px wide: "Add to set" is its plus only, and the name takes two lines at most, or the
+	// icons under the time are cut off.
+	@container (max-width: 350px) {
+		&__add-to-set-text {
+			display: none;
+		}
+
+		&__case-name-btn span {
+			display: -webkit-box;
+			overflow: hidden;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 2;
+		}
+	}
+
+	&__add-to-set-text {
+		font-weight: inherit;
+	}
+
+	// The narrowest phones: the name first, the buttons' air gives way.
+	@container (max-width: 335px) {
+		&__training-alg-bar &__study-btn--small {
+			gap: $zt-space-1;
+			padding: 0 6px;
+		}
+	}
+
+	&__case-name {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+		min-width: 0;
+		margin-right: $zt-space-2;
+
+		@include bp-down($bp-md) {
+			// Its list opens over the whole width.
+			position: static;
+			margin-right: auto;
+
+			// A mixed set's category above the name: beside it the name would break.
+			&:has(> .#{$namespace}-trainer__set-category-tag) {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 0;
+
+				.#{$namespace}-trainer__case-name-btn {
+					min-height: 24px;
+				}
+			}
+		}
+	}
+
+	&__case-name-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: $zt-space-2;
+		min-width: 0;
+		min-height: $zt-control-h-sm;
+		padding: 0;
+		border: 0;
+		border-radius: $zt-radius-md;
+		background: transparent;
+		color: rgb(var(--text-color));
+		font-family: inherit;
+		font-size: 1.25rem;
+		font-weight: 700;
+		text-align: left;
+		cursor: pointer;
+		@include zt-focus-ring;
+
+		span {
+			font-weight: inherit;
+		}
+
+		svg {
+			flex-shrink: 0;
+		}
+
+		&:disabled {
+			cursor: default;
+		}
+
+		// "F2L 37 - Back Right" beside two buttons: two lines, as high as they are.
+		@include bp-down($bp-md) {
+			&--long {
+				font-size: 1rem;
+				line-height: 1.1;
+				text-wrap: balance;
+			}
+		}
+	}
+
+	&__case-alts {
+		position: absolute;
+		top: calc(100% + 6px);
+		left: 0;
+		z-index: 1;
+		width: max-content;
+		max-width: min(420px, 100cqw);
+	}
+
+	&__alt-picker {
+		@include zt-menu-panel;
+	}
+
+	&__alt-picker-label {
+		@include zt-menu-group-label;
+		display: block;
+	}
+
+	&__alt-picker-list {
+		@include zt-menu-scroll;
+		max-height: min(320px, 45dvh);
+		overflow-y: auto;
+	}
+
+	&__alt-picker-item {
+		@include zt-menu-row;
+		justify-content: space-between;
+		padding-top: 6px;
+		padding-bottom: 6px;
+		white-space: normal;
+
+		code {
+			font-family: $zt-font-mono;
+			font-size: inherit;
+			overflow-wrap: anywhere;
+		}
+
+		svg {
+			flex-shrink: 0;
+		}
+
+		&:hover {
+			@include zt-menu-row-hover;
+		}
+
+		&--selected,
+		&--selected:hover {
+			@include zt-menu-row-selected;
+
+			.#{$namespace}-trainer__alt-notation {
+				color: inherit;
+			}
+		}
+	}
+
+	// ── The cube ──
+	&__smart-cube-area {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+	}
+
+	&__smart-cube-wrapper {
+		position: relative;
+		// A finger on the cube or on the time never moves the page.
+		touch-action: none;
+		width: var(--study-cube);
+		height: var(--study-cube);
+		margin: calc(var(--study-cube) * -#{$cube-rim-top}) 0 calc(var(--study-cube) * -#{$cube-rim-hold});
+
+		@include bp-down($bp-md) {
+			margin-top: calc(var(--study-cube) * -#{$cube-rim-top-phone});
+		}
+	}
+
+	// The drawing of a back slot case is larger than this and lies over what is around it.
+	&__smart-cube-viewer {
+		display: flow-root;
+		width: 100%;
+		height: 100%;
+
+		canvas {
+			pointer-events: none;
+		}
+	}
+
+	// How to hold the cube. Hidden, it keeps its place, in the empty rim under the lowest corner.
+	&__smart-hold {
+		position: relative;
+		visibility: hidden;
+		max-width: 100%;
+		padding: $zt-space-1 $zt-space-3;
+		border-radius: $zt-radius-sm;
+		background: rgb(var(--trainer-accent-amber));
+		color: $status-fill-text-dark;
+		font-size: 1.1rem;
+		font-weight: 700;
+		line-height: 1.3;
+		text-align: center;
+		text-wrap: balance;
+
+		@include bp-down($bp-md) {
+			padding: $zt-space-1 $zt-space-2;
+			font-size: 1rem;
+		}
+
+		// In some languages it begins with the name of a color.
+		&::first-letter {
+			text-transform: uppercase;
+		}
+
+		&--asked {
+			visibility: visible;
+		}
+	}
+
+	&__smart-camera-pad {
+		position: absolute;
+		top: 12%;
+		right: 0;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 48px;
+		border: 1px dashed $zt-control-border-hover;
+		border-radius: $zt-radius-md;
+		cursor: grab;
+		touch-action: none;
+
+		&:active {
+			cursor: grabbing;
+		}
+
+		// A second cube stands there: under it, above the holding line.
+		&--low {
+			top: auto;
+			bottom: #{$cube-rim-hold * 100%};
+		}
+	}
+
+	&__smart-camera-dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: $zt-text-muted;
+	}
+
+	// The first turn off the algorithm: red at the edges, the cube stays visible. Not over the
+	// name above the cube and the moves below it.
+	&__error-flash {
+		position: absolute;
+		inset: 8% 0 12%;
+		z-index: 5;
+		border-radius: $zt-radius-md;
+		background: radial-gradient(
+			circle farthest-corner at center,
+			rgba(var(--error-color), 0) 30%,
+			rgba(var(--error-color), 0.55) 100%
+		);
+		opacity: 0;
+		pointer-events: none;
+		animation: trainer-error-flash 300ms ease-out;
+	}
+
+	// ── The cube of the standard mode: 3D by our engine, a flat pattern, or cubing.js ──
+	&__training-cube {
+		touch-action: none;
+		display: flex;
+		justify-content: center;
+		margin: $zt-space-3 0;
+	}
+
+	&__cube-viewer {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		> svg {
+			width: calc(var(--study-cube) * 0.55);
+			height: calc(var(--study-cube) * 0.55);
+		}
+
+		twisty-player {
+			width: calc(var(--study-cube) * 0.7);
+			height: calc(var(--study-cube) * 0.7);
+		}
+	}
+
+	// As large to the eye as the smart cube's: that one keeps an empty rim to turn in.
+	&__case-cube {
+		--case-cube: calc(var(--study-cube) * 0.92);
+
+		@include bp-up($bp-md) {
+			--case-cube: min(var(--study-cube) * 0.92, (100cqh - 363px) / 0.91);
+		}
+
+		width: var(--case-cube);
+		height: var(--case-cube);
+		margin: calc(var(--case-cube) * -0.09) 0 0;
+	}
+
+	&__training-setup {
+		position: relative;
+		max-width: 100%;
+		text-wrap: balance;
+		margin-top: $zt-space-3;
+		color: $zt-text-muted;
+		text-align: center;
+
+		code {
+			color: rgb(var(--text-color));
+			font-family: $zt-font-mono;
+			font-size: 1.125rem;
+			font-weight: 600;
+		}
+	}
+
+	// ── The moves ──
+	&__smart-moves,
+	&__training-main-alg code {
+		font-family: $zt-font-mono;
+		font-size: 1.375rem;
+		font-weight: 600;
+
+		@include bp-down($bp-md) {
+			font-size: 1.1875rem;
+		}
+	}
+
+	&__smart-moves {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0 14px;
+		max-width: 100%;
+		min-height: 34px;
+
+		// The timer's own list: its spacing gives way to the row's.
+		.#{$namespace}-timer-scramble__turn {
+			margin: 0;
+			font-weight: 600;
+			text-shadow: none;
+		}
+
+		.#{$namespace}-timer-scramble__turn--current {
+			font-weight: 700;
+		}
+
+		// Done, a move can still be read: on a solved case the whole algorithm is.
+		.#{$namespace}-timer-scramble__turn.#{$namespace}-timer-scramble__turn--done {
+			animation-name: trainer-turn-done;
+		}
+
+		.#{$namespace}-timer-scramble__turn.#{$namespace}-timer-scramble__turn--settled {
+			color: $study-done-color !important;
+			-webkit-text-fill-color: $study-done-color !important;
+		}
+
+		// Struck through, not just red: "you left the algorithm here" also for a red-green
+		// colour-blind user.
+		.#{$namespace}-timer-scramble__turn--red {
+			text-decoration: line-through;
+		}
+
+		&--hidden {
+			visibility: hidden;
+		}
+
+		@include bp-down($bp-md) {
+			gap: 0 9px;
+			min-height: 30px;
+		}
+	}
+
+	&__training-main-alg {
+		position: relative;
+		max-width: 100%;
+		text-align: center;
+		text-wrap: balance;
+		word-spacing: 0.15em;
+
+		&--hidden {
+			visibility: hidden;
+		}
+	}
+
+	// The source's own spelling under the algorithm (FTO: Wegner's notation with rotations).
+	&__training-notation {
+		margin-top: 2px;
+		color: $zt-text-muted;
+		font-size: 0.8125rem;
+
+		code {
+			font-size: 0.875rem;
+			font-weight: 500;
+		}
+	}
+
+	// ── One line for what to do now ──
+	&__study-line {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 26px;
+		max-width: 100%;
+		white-space: nowrap;
+
+		// The standard mode names a key there.
+		@include bp-down($bp-md) {
+			&--keyboard {
+				display: none;
+			}
+		}
+	}
+
+	&__timer-hint {
+		color: $zt-text-muted;
+	}
+
+	&__smart-correction {
+		color: rgb(var(--warning-color));
+		font-family: $zt-font-mono;
+		font-size: 1.0625rem;
+		font-weight: 600;
+	}
+
+	// ── The time ──
+	&__timer {
+		position: relative;
+		padding: 2px $zt-space-5 0;
+		text-align: center;
+		cursor: pointer;
+		touch-action: none;
+		user-select: none;
+
+		&--ready .#{$namespace}-trainer__timer-value {
+			color: rgb(var(--success-color));
+		}
+
+		&--running .#{$namespace}-trainer__timer-value {
+			color: rgb(var(--primary-color));
+			@include timer-digits-running;
+		}
+
+		&--stopped .#{$namespace}-trainer__timer-value {
+			color: rgb(var(--warning-color));
+		}
+	}
+
+	&__timer-value {
+		// As wide as the digits, so the grow scales them and not a full-width box.
+		width: fit-content;
+		margin: 0 auto;
+		color: rgb(var(--text-color));
+		font-family: $zt-font-mono;
+		font-size: 4.5rem;
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+		line-height: 1;
+		@include timer-digits;
+
+		@include bp-down($bp-md) {
+			font-size: 4rem;
+		}
+	}
+
+	// ── Bare icons in one column; a computer has them by name beside the case (study-tools) ──
+	&__study-icons {
+		display: flex;
+		justify-content: center;
+		gap: $zt-space-5;
+
+		@include bp-up($bp-lg) {
+			display: none;
+		}
+	}
+
+	&__study-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		border-radius: $zt-radius-md;
+		background: transparent;
+		color: $zt-text-muted;
+		cursor: pointer;
+		transition: color $zt-transition;
+		@include zt-focus-ring;
+
+		&--on {
+			color: rgb(var(--text-color));
+		}
+
+		// Out of the way during a solve, in the same place.
+		.#{$namespace}-trainer__study-icons--running & {
+			color: $study-done-color;
+		}
+	}
+
+	// ==================== The case's times ====================
+	&__stats {
+		grid-row: 1;
+		min-width: 0;
+
+		&--case {
+			grid-column: 1;
+		}
+
+		&--recent {
+			grid-column: 3;
+		}
+
+		@include bp-down($bp-lg) {
+			display: contents;
+		}
+	}
+
+	&__stats-title {
+		margin: 0 0 $zt-space-3;
+		font-size: 1rem;
+		font-weight: 700;
+
+		// The row of numbers under the timer needs no title.
+		@include bp-down($bp-lg) {
+			.#{$namespace}-trainer__stats--case & {
+				display: none;
+			}
+		}
+	}
+
+	&__stats-empty {
+		margin: 0;
+		color: $zt-text-muted;
+		font-size: 0.875rem;
+	}
+
+	&__stats-rows {
+		margin: 0 0 $zt-space-4;
+
+		> div {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: $zt-space-2;
+			padding: $zt-space-2 0;
+			border-bottom: 1px solid $zt-divider;
+		}
+
+		dt {
+			color: $zt-text-muted;
+		}
+
+		dd {
+			margin: 0;
+			font-family: $zt-font-mono;
+			font-size: 1.0625rem;
+			font-weight: 700;
+		}
+
+		@include bp-down($bp-lg) {
+			display: flex;
+			justify-content: space-between;
+			gap: $zt-space-2;
+			order: 1;
+			margin: $zt-space-3 0 0;
+			padding: $zt-space-3 0;
+			border: solid $zt-divider;
+			border-width: 1px 0;
+
+			> div {
+				display: block;
+				padding: 0;
+				border: 0;
+			}
+
+			dt {
+				font-size: 0.8125rem;
+			}
+
+			dd {
+				font-size: 1rem;
+			}
+		}
+	}
+
+	&__stats-recent {
+		@include bp-down($bp-lg) {
+			order: 2;
+			margin-top: 18px;
+		}
+	}
+
+	// Beside the case the rows keep their place, so the buttons below stay where they are from one
+	// case to the next. Three rows where five would push them out of sight.
+	&__stats-last {
+		--last-solves: 5;
+
+		@include bp-up($bp-lg) {
+			min-height: calc(28px + var(--last-solves) * 36px);
+
+			@container (max-height: 570px) {
+				--last-solves: 3;
+
+				tbody tr:nth-child(n + 4) {
+					display: none;
+				}
+			}
+		}
+	}
+
+	&__stats-table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.875rem;
+
+		th,
+		td {
+			height: 36px;
+			padding: 0;
+			vertical-align: middle;
+			border-bottom: 1px solid $zt-divider;
+			text-align: right;
+
+			&:first-child {
+				color: $zt-text-muted;
+				text-align: left;
+			}
+		}
+
+		th {
+			height: 28px;
+			padding-bottom: 9px;
+			color: $zt-text-muted;
+			font-size: 0.8125rem;
+			font-weight: 600;
+		}
+
+		td {
+			font-family: $zt-font-mono;
+
+			&:nth-child(2) {
+				font-weight: 700;
+			}
+		}
+
+		tbody tr {
+			cursor: pointer;
+			transition: background $zt-transition;
+
+			&:hover {
+				background: $zt-control-bg;
+			}
+		}
+	}
+
+	&__stats-chart {
+		@include bp-down($bp-lg) {
+			order: 3;
+			margin-top: 18px;
+		}
+	}
+
+	&__stats-plot {
+		height: 130px;
+	}
+
+	&__stats-legend {
+		display: flex;
+		gap: $zt-space-4;
+		margin-top: 10px;
+		font-size: 0.8125rem;
+	}
+
+	// The colours and dashes of TrainerTimeChart.
+	&__stats-line {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+
+		&::before {
+			width: 14px;
+			border-top: 3px solid;
+			content: '';
+		}
+
+		&--single::before {
+			border-color: rgba(var(--text-color), 0.38);
+		}
+
+		&--ao5::before {
+			border-color: rgb(var(--primary-color));
+		}
+
+		&--ao12::before {
+			border-top-style: dashed;
+		}
+	}
+
+	// It deletes the times above it: a quiet line that belongs to them, not one of the buttons below.
+	&__stats-reset {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-height: $zt-control-h-sm;
+		margin-top: $zt-space-1;
+		padding: 0;
+		border: 0;
+		border-radius: $zt-radius-md;
+		background: transparent;
+		color: $zt-text-muted;
+		font-family: inherit;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: color $zt-transition;
+		@include zt-focus-ring;
+
+		&:hover {
+			color: rgb(var(--text-color));
+		}
+
+		&--none {
+			visibility: hidden;
+		}
+
+		@include bp-down($bp-lg) {
+			order: 4;
+			align-self: flex-start;
+			margin-top: $zt-space-3;
+		}
+	}
+
+	&__study-tools {
+		display: flex;
+		flex-direction: column;
+		margin-top: $zt-space-4;
+		border-radius: $zt-radius-md;
+		background: $zt-control-bg;
+
+		@include bp-down($bp-lg) {
+			display: none;
+		}
+	}
+
+	&__study-tool {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 38px;
+		padding: 0 $zt-space-3;
+		border: 0;
+		border-radius: $zt-radius-md;
+		background: transparent;
+		color: rgb(var(--text-color));
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 600;
+		text-align: left;
+		cursor: pointer;
+		transition: background $zt-transition;
+		@include zt-focus-ring;
+
+		> span {
+			display: flex;
+			flex-shrink: 0;
+			color: $zt-text-muted;
+		}
+
+		+ .#{$namespace}-trainer__study-tool {
+			border-top: 1px solid $zt-divider;
+			border-top-left-radius: 0;
+			border-top-right-radius: 0;
+		}
+
+		&:hover:not(:disabled) {
+			background: $zt-control-bg-hover;
+		}
+
+		&:disabled {
+			cursor: default;
+		}
+
+		&--on {
+			background: $zt-control-bg-active;
+
+			> span {
+				color: rgb(var(--text-color));
+			}
+		}
+	}
+}
+
+@keyframes trainer-turn-done {
+	0%, 15% {
+		color: $primaryGreen;
+		-webkit-text-fill-color: $primaryGreen;
+	}
+
+	100% {
+		color: $study-done-color;
+		-webkit-text-fill-color: $study-done-color;
+	}
+}
+
+@keyframes trainer-error-flash {
+	0% { opacity: 0; }
+	35% { opacity: 1; }
+	100% { opacity: 0; }
+}

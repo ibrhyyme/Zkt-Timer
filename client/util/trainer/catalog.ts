@@ -29,6 +29,11 @@ export function catalogSections(categories: readonly string[], puzzle: TrainerCu
 	return {regular, large};
 }
 
+/** Studied categories first, the last studied in front; the others keep their order. */
+export function studiedFirst(categories: readonly string[], lastStudied: (category: string) => number | null): string[] {
+	return [...categories].sort((a, b) => (lastStudied(b) ?? 0) - (lastStudied(a) ?? 0));
+}
+
 const NAME_PREFIXES = ['2x2 ', '4x4 ', '5x5 ', 'Megaminx ', 'Pyraminx ', 'SQ1 ', 'FTO '];
 
 /** A category's name under its puzzle tab: the puzzle prefix is already the tab ("2x2 CLL" → "CLL"). */

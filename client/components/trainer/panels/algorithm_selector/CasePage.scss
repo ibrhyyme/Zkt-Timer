@@ -1,0 +1,1137 @@
+@import '../../../../styles/config';
+
+// One category's page: the head, the case table with the open case beside it, the texts, and the
+// study bar under the scrolling part. Row heights come from CaseTable (--row-h, --head-h): a long
+// table places its rows by them.
+.#{$namespace}-trainer-cases {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+
+	@mixin column {
+		width: 100%;
+		max-width: 1280px;
+		margin-right: auto;
+		margin-left: auto;
+	}
+
+	> .#{$namespace}-trainer-header {
+		@include column;
+		padding-right: 0;
+		padding-left: 0;
+		border-bottom: 0;
+
+		// The arrow, not its button, stands over the page's left edge.
+		.#{$namespace}-trainer-header__back {
+			margin-left: -10px;
+		}
+
+		.#{$namespace}-trainer-header__actions {
+			gap: 6px;
+		}
+	}
+
+	&__scroll {
+		flex: 1;
+		min-height: 0;
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-gutter: stable both-edges;
+
+		@include bp-down($bp-md) {
+			scrollbar-gutter: auto;
+		}
+	}
+
+	&__page {
+		@include column;
+		padding-bottom: $zt-space-6;
+	}
+
+	// ── Head ──
+	&__head {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: $zt-space-6;
+		margin: $zt-space-2 0 $zt-space-4;
+
+		@include bp-down($bp-md) {
+			margin: $zt-space-3 0;
+		}
+	}
+
+	&__intro {
+		min-width: 0;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 1.75rem;
+		font-weight: 800;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+
+		@include bp-down($bp-md) {
+			font-size: 1.25rem;
+		}
+	}
+
+	&__intro-text {
+		max-width: 100ch;
+		margin: $zt-space-1 0 0;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		color: $zt-text-muted;
+	}
+
+	&__progress {
+		flex: 0 0 340px;
+
+		@include bp-down($bp-lg) {
+			flex-basis: 260px;
+		}
+
+		@include bp-down($bp-md) {
+			flex: 1;
+		}
+	}
+
+	&__progress-text {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 $zt-space-3;
+		margin: 0 0 $zt-space-2;
+		font-size: 0.9375rem;
+		line-height: 1.4;
+		color: $zt-text-muted;
+
+		strong {
+			font-weight: 700;
+			color: rgb(var(--text-color));
+		}
+
+		@include bp-down($bp-md) {
+			margin-bottom: 6px;
+			font-size: 0.875rem;
+		}
+	}
+
+	&__progress-bar {
+		display: flex;
+		height: 6px;
+		overflow: hidden;
+		border-radius: $zt-radius-full;
+		background: $zt-control-bg;
+	}
+
+	&__progress-learned {
+		background: rgb(var(--primary-color));
+	}
+
+	&__progress-learning {
+		background: rgba(var(--text-color), 0.45);
+	}
+
+	// ── Filters ──
+	&__card {
+		@include zt-card(0);
+
+		@include bp-down($bp-md) {
+			border: 0;
+			border-radius: 0;
+			background: none;
+		}
+	}
+
+	&__filters {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: $zt-space-3 $zt-space-4;
+		padding: $zt-space-3 $zt-space-4;
+
+		@include bp-down($bp-lg) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		@include bp-down($bp-md) {
+			gap: $zt-space-2;
+			padding: 0 0 $zt-space-3;
+		}
+	}
+
+	&__statuses,
+	&__fields,
+	&__groups {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		min-width: 0;
+	}
+
+	// One row on a phone, scrolled sideways: the cases have to start on the first screen.
+	&__statuses {
+		@include bp-down($bp-md) {
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scrollbar-width: none;
+			touch-action: pan-x pan-y;
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+		}
+	}
+
+	&__groups {
+		grid-column: 1 / -1;
+		align-items: center;
+	}
+
+	&__groups-label {
+		margin-right: $zt-space-1;
+		font-size: 0.8125rem;
+		color: $zt-text-muted;
+	}
+
+	&__fields {
+		justify-content: flex-end;
+
+		@include bp-down($bp-lg) {
+			justify-content: flex-start;
+		}
+	}
+
+	&__status,
+	&__chip,
+	&__pdf,
+	&__field,
+	&__other,
+	&__mark-choice {
+		@include zt-control;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: $zt-space-2;
+		min-width: 0;
+		height: 34px;
+		padding: 0 $zt-space-3;
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1.2;
+		color: rgb(var(--text-color));
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	&__status {
+		flex-shrink: 0;
+	}
+
+	&__status--on,
+	&__mark-choice--on {
+		&,
+		&:hover:not(:disabled),
+		&:active:not(:disabled) {
+			background: rgb(var(--primary-color));
+			color: rgb(var(--theme-primary-opposite));
+		}
+
+		.#{$namespace}-trainer-cases__count {
+			color: inherit;
+		}
+	}
+
+	&__count {
+		font-family: $zt-font-mono;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: $zt-text-muted;
+	}
+
+	&__chip {
+		gap: 6px;
+		height: 28px;
+		padding: 0 $zt-space-2;
+		font-size: 0.8125rem;
+
+		&--on,
+		&--on:hover:not(:disabled) {
+			border-color: rgb(var(--primary-color));
+			background: rgba(var(--primary-color), 0.18);
+		}
+	}
+
+	&__pdf {
+		&:disabled {
+			color: $zt-text-muted;
+			cursor: not-allowed;
+		}
+	}
+
+	&__field {
+		justify-content: flex-start;
+
+		@include bp-down($bp-md) {
+			flex: 1 1 calc(50% - 6px);
+			gap: 6px;
+			padding: 0 10px;
+		}
+	}
+
+	&__field-name {
+		flex-shrink: 0;
+		font-weight: 500;
+		color: $zt-text-muted;
+
+		// Short of room on a phone, the name gives way before the value.
+		@include bp-down($bp-md) {
+			flex-shrink: 1;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+
+	&__field-value {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+
+		@include bp-down($bp-md) {
+			flex-shrink: 0;
+			max-width: 72%;
+		}
+	}
+
+	&__field-caret {
+		flex-shrink: 0;
+		margin-left: auto;
+	}
+
+	&__face {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	&__face-color {
+		flex-shrink: 0;
+		width: 12px;
+		height: 12px;
+		border: 1px solid $zt-control-border-hover;
+		border-radius: 50%;
+
+		// The stickers' own colours, as the pictures have them (LLPatternView).
+		&--u {
+			background: #ffffff;
+		}
+
+		&--d {
+			background: #fedd00;
+		}
+
+		&--f {
+			background: #009b48;
+		}
+
+		&--b {
+			background: #0046ad;
+		}
+
+		&--r {
+			background: #b71234;
+		}
+
+		&--l {
+			background: #ff5800;
+		}
+	}
+
+	&__menu {
+		@include zt-menu-panel;
+		z-index: 10001;
+		min-width: 220px;
+		padding: 0;
+		overflow: hidden;
+
+		@include bp-down($bp-md) {
+			max-width: $zt-menu-max-w-phone;
+		}
+	}
+
+	&__menu-list {
+		max-height: min(420px, var(--radix-popover-content-available-height, 420px));
+		padding: $zt-space-1 0;
+		@include zt-menu-scroll;
+
+		@include bp-down($bp-md) {
+			max-height: $zt-menu-max-h-phone;
+		}
+	}
+
+	&__option {
+		@include zt-menu-row;
+
+		&:hover,
+		&:focus-visible {
+			@include zt-menu-row-hover;
+		}
+
+		&--on {
+			font-weight: 700;
+		}
+	}
+
+	&__option-label {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	&__option-check {
+		display: inline-flex;
+		flex: 0 0 14px;
+	}
+
+	// ── Table ──
+	&__main {
+		display: flex;
+		border-top: 1px solid $zt-card-border;
+	}
+
+	&__list {
+		flex: 1;
+		min-width: 0;
+	}
+
+	&__row {
+		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: 46px 50px minmax(0, 0.42fr) minmax(0, 1fr) 66px 66px 62px 104px 132px;
+		align-items: center;
+		height: var(--row-h);
+		border-bottom: 1px solid $zt-card-border;
+		cursor: pointer;
+
+		@include bp-down($bp-lg) {
+			grid-template-columns: 46px 50px minmax(0, 0.5fr) minmax(0, 1fr) 66px 104px 48px;
+		}
+
+		@include bp-down($bp-md) {
+			grid-template-columns: 38px 52px minmax(0, 1fr) 64px 60px;
+		}
+
+		&:hover {
+			background: $zt-card-bg;
+		}
+
+		&--checked,
+		&--checked:hover {
+			background: rgba(var(--primary-color), 0.1);
+		}
+
+		&--open {
+			box-shadow: inset 2px 0 0 rgb(var(--primary-color));
+		}
+
+		&--group {
+			grid-template-columns: 46px auto minmax(0, 1fr);
+			height: var(--head-h);
+
+			@include bp-down($bp-md) {
+				grid-template-columns: 38px auto minmax(0, 1fr);
+			}
+
+			&,
+			&:hover {
+				background: $zt-card-bg;
+				cursor: default;
+			}
+		}
+
+		&--head {
+			position: sticky;
+			top: 0;
+			z-index: 2;
+			height: 34px;
+			cursor: default;
+
+			&,
+			&:hover {
+				background: rgb(var(--background-color));
+				box-shadow: inset 0 0 0 999px $zt-card-bg;
+			}
+		}
+	}
+
+	&__cell {
+		min-width: 0;
+		font-size: 0.875rem;
+
+		&--best,
+		&--ao5,
+		&--solves {
+			font-family: $zt-font-mono;
+			text-align: right;
+		}
+
+		&--last {
+			padding-left: $zt-space-4;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		&--all {
+			grid-column: 2 / 4;
+			overflow: hidden;
+			font-size: 0.8125rem;
+			font-weight: 700;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		&--head {
+			font-family: inherit;
+			font-size: 0.8125rem;
+		}
+
+		&--alg#{&}--head {
+			color: $zt-text-muted;
+		}
+
+		&--name {
+			padding-right: $zt-space-3;
+			line-height: 1.25;
+
+			@include bp-down($bp-md) {
+				padding: 0 $zt-space-2;
+			}
+		}
+
+		&--best,
+		&--solves {
+			@include bp-down($bp-lg) {
+				display: none;
+			}
+		}
+
+		&--alg,
+		&--last {
+			@include bp-down($bp-md) {
+				display: none;
+			}
+		}
+	}
+
+	&__check {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: var(--row-h);
+		cursor: pointer;
+
+		.#{$namespace}-trainer-cases__row--group &,
+		.#{$namespace}-trainer-cases__row--head & {
+			height: 34px;
+		}
+
+		@include bp-down($bp-md) {
+			justify-content: flex-start;
+		}
+	}
+
+	&__check-input {
+		position: absolute;
+		width: 18px;
+		height: 18px;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
+
+		&:focus-visible + .#{$namespace}-trainer-cases__check-box {
+			outline: 2px solid rgb(var(--primary-color));
+			outline-offset: 2px;
+		}
+	}
+
+	&__check-box {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 18px;
+		height: 18px;
+		border: 1px solid rgba(var(--text-color), 0.45);
+		border-radius: $zt-radius-sm;
+
+		&--on {
+			border-color: rgb(var(--primary-color));
+			background: rgb(var(--primary-color));
+			color: rgb(var(--theme-primary-opposite));
+		}
+	}
+
+	&__cell--pic {
+		width: 40px;
+		height: 40px;
+
+		@include bp-down($bp-md) {
+			width: 44px;
+			height: 44px;
+		}
+	}
+
+	&__name {
+		display: block;
+		max-width: 100%;
+		padding: 0;
+		overflow: hidden;
+		border: 0;
+		border-radius: $zt-radius-sm;
+		background: none;
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 700;
+		line-height: 1.3;
+		color: rgb(var(--text-color));
+		text-align: left;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		cursor: pointer;
+		@include zt-focus-ring;
+
+		@include bp-down($bp-md) {
+			font-size: 0.9375rem;
+		}
+	}
+
+	&__detail {
+		display: block;
+		overflow: hidden;
+		font-size: 0.8125rem;
+		color: $zt-text-muted;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__studied {
+		display: none;
+
+		@include bp-down($bp-md) {
+			display: inline;
+		}
+	}
+
+	&__slot + &__studied::before {
+		content: ', ';
+	}
+
+	// Two lines hold the longest algorithm; the open case shows it whole.
+	&__alg {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		font-family: $zt-font-mono;
+		font-size: 0.875rem;
+		line-height: 1.35;
+	}
+
+	&__sort {
+		display: inline-flex;
+		align-items: center;
+		gap: $zt-space-1;
+		height: 28px;
+		padding: 0;
+		border: 0;
+		border-radius: $zt-radius-sm;
+		background: none;
+		font-family: inherit;
+		font-size: inherit;
+		font-weight: 600;
+		color: $zt-text-muted;
+		white-space: nowrap;
+		cursor: pointer;
+		@include zt-focus-ring;
+
+		&:hover,
+		&--on {
+			color: rgb(var(--text-color));
+		}
+	}
+
+	&__cell--status {
+		padding-left: $zt-space-3;
+
+		@include bp-down($bp-lg) {
+			padding-left: 0;
+			text-align: center;
+		}
+	}
+
+	// The narrow column is the bookmark's; sorting by it stays on wider screens.
+	&__cell--status#{&}__cell--head {
+		@include bp-down($bp-lg) {
+			visibility: hidden;
+		}
+	}
+
+	&__mark {
+		display: inline-flex;
+		align-items: center;
+		justify-content: flex-start;
+		gap: $zt-space-2;
+		min-width: 40px;
+		max-width: 100%;
+		height: 40px;
+		padding: 0;
+		border: 0;
+		border-radius: $zt-radius-md;
+		background: none;
+		font-family: inherit;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: $zt-text-muted;
+		cursor: pointer;
+		@include zt-focus-ring;
+
+		@include bp-down($bp-lg) {
+			justify-content: center;
+		}
+
+		svg {
+			flex-shrink: 0;
+		}
+
+		&--learning,
+		&--learned {
+			color: rgb(var(--text-color));
+		}
+
+		&--learning svg {
+			color: rgb(var(--warning-color));
+		}
+
+		&--learned svg {
+			color: rgb(var(--success-color));
+		}
+
+		&:hover {
+			color: rgb(var(--text-color));
+		}
+	}
+
+	&__mark-text {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+
+		@include bp-down($bp-lg) {
+			display: none;
+		}
+	}
+
+	&__group {
+		margin: 0;
+		font-size: 0.875rem;
+		font-weight: 700;
+		line-height: 1.3;
+		white-space: nowrap;
+	}
+
+	&__group-count {
+		padding-left: $zt-space-3;
+		overflow: hidden;
+		font-size: 0.8125rem;
+		color: $zt-text-muted;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__empty {
+		margin: 0;
+		padding: $zt-space-6 $zt-space-4;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		color: $zt-text-muted;
+		text-align: center;
+	}
+
+	// ── The open case ──
+	&__inspector {
+		flex: 0 0 268px;
+		min-width: 0;
+		border-left: 1px solid $zt-card-border;
+	}
+
+	&__open {
+		position: sticky;
+		top: 0;
+
+		> * {
+			padding: $zt-space-3 $zt-space-4;
+		}
+
+		> * + * {
+			border-top: 1px solid $zt-card-border;
+		}
+	}
+
+	&__sheet {
+		display: flex;
+		flex-direction: column;
+
+		> * {
+			padding: $zt-space-3 0;
+		}
+
+		> :first-child {
+			padding-top: 0;
+		}
+
+		> * + * {
+			border-top: 1px solid $zt-card-border;
+		}
+	}
+
+	&__sheet-actions {
+		display: flex;
+		gap: $zt-space-2;
+	}
+
+	&__about {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-4;
+	}
+
+	&__about-pic {
+		flex: 0 0 88px;
+		height: 88px;
+	}
+
+	&__about-body {
+		min-width: 0;
+	}
+
+	&__about-name {
+		margin: 0;
+		font-size: 1.125rem;
+		font-weight: 700;
+		line-height: 1.3;
+		overflow-wrap: anywhere;
+	}
+
+	// The sheet's title already says it.
+	&__sheet &__about-name {
+		display: none;
+	}
+
+	&__about-detail {
+		margin: $zt-space-1 0 0;
+		font-size: 0.875rem;
+		line-height: 1.4;
+		color: $zt-text-muted;
+	}
+
+	&__part {
+		margin: 0;
+
+		&--stats {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: $zt-space-2 $zt-space-4;
+		}
+
+		&--marks {
+			display: flex;
+			gap: 6px;
+		}
+	}
+
+	&__case-alg {
+		margin: 0 0 $zt-space-3;
+		text-align: center;
+
+		code {
+			font-family: $zt-font-mono;
+			font-size: 0.9375rem;
+			font-weight: 600;
+			line-height: 1.5;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	&__alt-written {
+		display: block;
+		font-size: 0.8125rem;
+		line-height: 1.45;
+		color: $zt-text-muted;
+	}
+
+	&__other {
+		width: 100%;
+	}
+
+	&__alts {
+		display: flex;
+		flex-direction: column;
+		max-height: 260px;
+		margin-top: $zt-space-2;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
+	&__alt-row {
+		display: flex;
+		align-items: center;
+
+		& + & {
+			border-top: 1px solid $zt-card-border;
+		}
+	}
+
+	&__alt {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: space-between;
+		gap: $zt-space-2;
+		min-width: 0;
+		padding: $zt-space-2;
+		border: 0;
+		background: none;
+		color: rgb(var(--text-color));
+		text-align: left;
+		cursor: pointer;
+
+		code {
+			font-family: $zt-font-mono;
+			font-size: 0.8125rem;
+			line-height: 1.45;
+			overflow-wrap: anywhere;
+		}
+
+		svg {
+			flex-shrink: 0;
+		}
+
+		&:hover {
+			background: $zt-control-bg;
+		}
+
+		&--used {
+			background: rgba(var(--primary-color), 0.1);
+		}
+
+		&:focus-visible {
+			outline: 2px solid rgb(var(--primary-color));
+			outline-offset: -2px;
+		}
+	}
+
+	&__alt-delete {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: 0 0 32px;
+		height: 32px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: $zt-text-muted;
+		cursor: pointer;
+		@include zt-focus-ring;
+	}
+
+	&__link {
+		padding: 0;
+		border: 0;
+		border-radius: $zt-radius-sm;
+		background: none;
+		font-family: inherit;
+		font-size: 0.8125rem;
+		color: $zt-text-muted;
+		text-align: left;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+		cursor: pointer;
+		@include zt-focus-ring;
+
+		&:hover {
+			color: rgb(var(--text-color));
+		}
+	}
+
+	&__alts &__link {
+		padding: $zt-space-2;
+	}
+
+	&__stat {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: $zt-space-2;
+
+		dt {
+			font-size: 0.8125rem;
+			color: $zt-text-muted;
+		}
+
+		dd {
+			margin: 0;
+			font-family: $zt-font-mono;
+			font-size: 0.9375rem;
+			font-weight: 600;
+		}
+	}
+
+	&__solves-title {
+		margin: 0 0 $zt-space-2;
+		font-size: 0.875rem;
+		color: $zt-text-muted;
+	}
+
+	&__bars {
+		display: flex;
+		align-items: flex-end;
+		gap: $zt-space-1;
+		height: 48px;
+	}
+
+	&__bar {
+		flex: 0 1 calc(10% - 4px);
+		min-height: 3px;
+		background: rgba(var(--text-color), 0.35);
+
+		&--best {
+			background: rgb(var(--primary-color));
+		}
+
+		&--dnf {
+			height: 3px;
+			background: rgb(var(--error-color));
+		}
+	}
+
+	&__solves--empty &__bars {
+		border-bottom: 1px solid $zt-control-border;
+	}
+
+	&__mark-choice {
+		flex: 1 1 auto;
+		padding: 0 $zt-space-2;
+		font-size: 0.8125rem;
+	}
+
+	// ── Under the table ──
+	&__texts {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-5;
+		margin-top: $zt-space-6;
+
+		// Clear of the menu tab at the screen's edge.
+		@include bp-down($bp-md) {
+			padding-right: $zt-space-3;
+		}
+	}
+
+	&__text {
+		max-width: 68ch;
+		margin: 0;
+		font-size: 0.9375rem;
+		line-height: 1.6;
+		color: rgba(var(--text-color), 0.85);
+	}
+
+	&__related-title {
+		margin: 0 0 $zt-space-3;
+		font-size: 1.125rem;
+		font-weight: 700;
+	}
+
+	&__related {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-2;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__related-link {
+		@include zt-control;
+		display: inline-flex;
+		align-items: center;
+		height: 34px;
+		padding: 0 $zt-space-3;
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: rgb(var(--text-color));
+		text-decoration: none;
+	}
+
+	// ── Header buttons on a phone ──
+	&__info {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		border: 0;
+		border-radius: $zt-radius-md;
+		background: none;
+		color: rgb(var(--text-color));
+		cursor: pointer;
+		@include zt-focus-ring;
+	}
+
+	// ── Study bar ──
+	&__study {
+		@include column;
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap: $zt-space-4;
+		box-sizing: border-box;
+		padding: $zt-space-3 $zt-space-4;
+		border-top: 1px solid $zt-control-border;
+		background: $zt-card-bg;
+
+		@include bp-down($bp-md) {
+			gap: $zt-space-2;
+			padding: $zt-space-2 0;
+			background: none;
+		}
+	}
+
+	&__study-count {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+		font-size: 0.875rem;
+		font-weight: 700;
+		line-height: 1.4;
+	}
+
+	&__study-start {
+		flex: 0 0 180px;
+		margin-left: auto;
+
+		@include bp-down($bp-md) {
+			flex: 1 1 auto;
+			max-width: 60%;
+		}
+	}
+}

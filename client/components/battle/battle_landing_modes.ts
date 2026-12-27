@@ -7,7 +7,7 @@
  */
 import type {Icon} from 'phosphor-react';
 import {Globe, UsersThree} from 'phosphor-react';
-import type {ModeAccent} from '../trainer/landing_modes';
+import type {ModeAccent} from '../trainer/landing/card_view';
 
 export type BattleModeId = 'online' | 'offline';
 

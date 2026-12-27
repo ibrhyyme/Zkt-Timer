@@ -13,12 +13,14 @@ const CLIENT = path.resolve(__dirname, '../..');
 
 const BASELINE = {
 	// 26: the login/signup scene (zkt_auth) lost its orbs, halo, glass card, gradient button and glows (2026-11-26).
-	scssBackdropBlur: 26,
+	// 24: the trainer's study screen lost its two glass panels (2026-12-27).
+	scssBackdropBlur: 24,
 	// 157: the competitions pages lost their loading-bar, search and skeleton gradients (2026-11-11).
 	// 138: the same auth scene pass (2026-11-26). 139: one back on purpose, the black contact
 	// shadow under the auth cube (owner-approved the same day; a shadow, not a halo).
 	// 138: the messages list lost its gradient row divider (2026-12-08).
-	scssGradient: 138,
+	// 139: the glowing pen tip on the launch logo, dark theme only (owner-approved 2026-12-27).
+	scssGradient: 139,
 	tsxBackdropBlur: 9,
 	tsxBgGradient: 3,
 	tsxInlineEffect: 6,
@@ -34,18 +36,21 @@ const BASELINE = {
 	// 425: the auth scene went onto the corner tokens (2026-11-26).
 	// 401: the messages page went onto the corner tokens (2026-12-08).
 	// 387: the admin panel rework (nav rail, site settings, users, user page) went onto tokens (2026-12-13).
-	scssHandRadius: 387,
+	// 385: the trainer menu replaced the landing cards (2026-12-27); shadows and --button-color below too.
+	scssHandRadius: 385,
 	// 116: the WCA loading bar's glow went (2026-11-11).
 	// 103: the auth scene's glows went (2026-11-26).
 	// 102: the messages page's thread menu took zt-menu-panel (2026-12-08).
-	scssDropShadow: 102,
+	scssDropShadow: 96,
 	// 65: the admin user page lost its fixed Tailwind colours (2026-12-13).
 	tsxFixedTailwindColor: 65,
 	// 116: the competition list row's hover lost --button-color (2026-11-09).
 	// 103: the competitions section's rows and the calendar button left --button-color (2026-11-11).
 	// 90: the messages page's surfaces left --button-color (2026-12-08).
 	// 88: the admin user page's surfaces left --button-color (2026-12-13).
-	scssButtonColor: 88,
+	// 76: the trainer's category page became a table (2026-12-27).
+	// 66: and its study screen took the control surface (2026-12-27).
+	scssButtonColor: 66,
 	tsxButtonColor: 25,
 	// 65: the admin panel rework (2026-12-13).
 	tsxRoundedXl: 65,
@@ -174,6 +179,7 @@ describe('design language: every menu has one source', () => {
 		'components/rooms/FriendlyRoom.scss',
 		'components/solves/Solves.scss',
 		'components/common/color_picker/ColorPicker.scss',
+		'components/trainer/panels/algorithm_selector/CasePage.scss',
 	];
 
 	it.each(MENUS)('%s takes its panel from zt-menu-panel', (rel) => {

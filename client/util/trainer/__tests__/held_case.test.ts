@@ -1,11 +1,10 @@
 import {CubeModel} from '../../../components/timer/smart_cube/cube_view/render/cube_model';
 import type {CubeFace} from '../../../components/trainer/types';
 import {getAdjacentFaces, getDefaultFrontFace, getPuzzleType, getStickering, isLLCategory} from '../algorithm_engine';
-import {algTurns, capLooksFromMask, caseTurns, heldLLPattern, heldRotation, invertTurns, type StickeringMaskData} from '../case_cube';
+import {algTurns, capLooksFromMask, caseTurns, heldRotation, invertTurns, type StickeringMaskData} from '../case_cube';
 import type {CapLooks} from '../../../components/timer/smart_cube/cube_view/render/cube_renderer';
 import {caseDrawing} from '../case_drawing';
 import {holdingFor} from '../holding';
-import {LL_FACELET_INDICES} from '../pattern_utils';
 import {faceTurns} from '../__fixtures__/face_turns';
 import {stickeringMask} from '../__fixtures__/stickering_masks';
 
@@ -131,37 +130,6 @@ describe('the case on the smart cube screen stands as the cube is held', () => {
 	it('never has to guess which reading of the mask is right', () => {
 		const ties = turned.filter(([, algorithm]) => heldRotation(algTurns(algorithm) as string[])?.tie);
 		expect(ties).toEqual([]);
-	});
-
-	it('the 2D picture beside it shows the same case, for every front', async () => {
-		const cases = main.filter(([category]) => isLLCategory(category));
-		expect(cases.length).toBeGreaterThan(400);
-		const out: string[] = [];
-		for (const [i, [category, algorithm]] of [...cases, ...turned.filter((c) => isLLCategory(c[0]))].entries()) {
-			const pattern = heldLLPattern(algorithm);
-			// Every front for the algorithms that leave the cube turned, one after another for the rest.
-			for (const frontFace of i < cases.length ? [getAdjacentFaces('D')[i % 4]] : getAdjacentFaces('D')) {
-				const drawing = await caseDrawing({category, algorithm, topFace: 'D', frontFace, held: true});
-				const view = new CubeModel(3);
-				drawing?.turns.forEach((turn) => view.applyMove(turn));
-				const facelets = view.getFacelets();
-				const {side} = holdingFor('D', frontFace);
-				if (LL_FACELET_INDICES.map((i) => side[facelets[i] as CubeFace]).join('') !== pattern) {
-					out.push(`${category}: ${algorithm} (${frontFace})`);
-				}
-			}
-		}
-		expect(out).toEqual([]);
-	});
-
-	it('the 2D picture is the one of the pattern file, but for algorithms that leave the cube turned', () => {
-		// eslint-disable-next-line @typescript-eslint/no-var-requires
-		const file = require('../../../../public/trainer/ll-patterns.json') as Record<string, string>;
-		const known = main.filter(([category, algorithm]) => isLLCategory(category) && file[algorithm]);
-		const differs = known.filter(([, algorithm]) => heldLLPattern(algorithm) !== file[algorithm]);
-		expect(known.length).toBeGreaterThan(400);
-		expect(differs.length).toBeGreaterThan(0);
-		expect(differs.filter((c) => !turned.includes(c))).toEqual([]);
 	});
 
 	it('leaves the case pictures as they are', async () => {

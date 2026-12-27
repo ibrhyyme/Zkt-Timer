@@ -6,6 +6,7 @@ import SettingToggle from './SettingToggle';
 import SettingSlider from './SettingSlider';
 import SettingSelect from './SettingSelect';
 import type {TrainerBackView, TrainerOptions} from '../types';
+import {applyTrainerOptions, DEFAULT_TRAINER_OPTIONS} from '../../../util/trainer/trainer_options_sync';
 
 const b = block('trainer');
 
@@ -27,11 +28,11 @@ interface TrainerSettingsModalProps {
 }
 
 export default function TrainerSettingsModal({initialOptions, onOptionChange, smartMode = false}: TrainerSettingsModalProps) {
-	const {t} = useTranslation();
+	const {t, i18n} = useTranslation();
 	const [options, setLocalOptions] = useState<TrainerOptions>(initialOptions);
 
 	const set = <K extends keyof TrainerOptions>(key: K, value: TrainerOptions[K]) => {
-		setLocalOptions((prev) => ({...prev, [key]: value}));
+		setLocalOptions((prev) => applyTrainerOptions(prev, {[key]: value}));
 		onOptionChange(key, value);
 	};
 
@@ -106,7 +107,7 @@ export default function TrainerSettingsModal({initialOptions, onOptionChange, sm
 					min={180}
 					max={500}
 					step={20}
-					suffix="px"
+					format={(v) => new Intl.NumberFormat(i18n.language, {style: 'percent'}).format(v / DEFAULT_TRAINER_OPTIONS.cubeSize)}
 					onChange={(v) => set('cubeSize', v)}
 				/>
 				<SettingSelect<TrainerBackView>

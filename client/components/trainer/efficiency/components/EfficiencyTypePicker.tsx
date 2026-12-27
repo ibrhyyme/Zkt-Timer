@@ -14,7 +14,7 @@ interface Props {
 	onChange: (type: EfficiencyType) => void;
 }
 
-const LABEL_KEY: Record<EfficiencyType, string> = {
+export const EFFICIENCY_TYPE_LABEL: Record<EfficiencyType, string> = {
 	cross: 'trainer.efficiency.type_cross',
 	xcross: 'trainer.efficiency.type_xcross',
 	eocross: 'trainer.efficiency.type_eocross',
@@ -33,7 +33,7 @@ export default function EfficiencyTypePicker({value, onChange}: Props) {
 					className={b('segment-btn', {active: value === type})}
 					onClick={() => onChange(type)}
 				>
-					{t(LABEL_KEY[type], {defaultValue: type})}
+					{t(EFFICIENCY_TYPE_LABEL[type], {defaultValue: type})}
 				</button>
 			))}
 		</div>

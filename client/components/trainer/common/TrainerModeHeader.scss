@@ -2,8 +2,7 @@
 
 // Shared trainer header (every trainer page): a breadcrumb bar on the page background with a
 // hairline under it, no box. Hierarchy comes from type (size and weight), never from a faded
-// colour. Accent colours from TrainerAccents.scss colour the icon only: a tinted fill never
-// carries text or an icon in its own hue.
+// colour.
 .#{$namespace}-trainer-header {
 	// Sticky: stays on top in whichever container scrolls (recognition and efficiency scroll their
 	// own root; in the Algorithm Trainer it is a fixed flex item already).
@@ -123,28 +122,6 @@
 		text-overflow: ellipsis;
 	}
 
-	// The trainer's coloured icon, no tile behind it.
-	&__icon {
-		display: inline-flex;
-		flex-shrink: 0;
-
-		&--blue {
-			color: rgb(var(--trainer-accent-blue));
-		}
-		&--purple {
-			color: rgb(var(--trainer-accent-purple));
-		}
-		&--green {
-			color: rgb(var(--trainer-accent-green));
-		}
-		&--orange {
-			color: rgb(var(--trainer-accent-orange));
-		}
-		&--red {
-			color: rgb(var(--trainer-accent-red));
-		}
-	}
-
 	// Center slot, mode specific (study mode switch, efficiency type picker).
 	&__center {
 		grid-column: 2;
@@ -200,51 +177,6 @@
 			background: rgba(var(--text-color), 0.12);
 			box-shadow: inset 0 0 0 1px rgba(var(--text-color), 0.18);
 		}
-	}
-
-	// Labelled filled action (OLLCP "Study"): accent fill, contrasting text.
-	&__cta {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-		min-height: 38px;
-		padding: 0 0.9rem;
-		border-radius: $zt-radius-md;
-		border: none;
-		background: rgb(var(--trainer-accent-red));
-		color: rgb(var(--trainer-accent-on));
-		cursor: pointer;
-		font-family: inherit;
-		font-size: 0.85rem;
-		font-weight: 700;
-		white-space: nowrap;
-		transition: filter 0.15s ease, transform 0.1s ease;
-
-		&:hover {
-			filter: brightness(1.08);
-		}
-		&:active {
-			transform: scale(0.97);
-		}
-		&:disabled {
-			opacity: 0.5;
-			cursor: not-allowed;
-			transform: none;
-		}
-	}
-	&__cta-count {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-width: 18px;
-		height: 18px;
-		padding: 0 5px;
-		border-radius: $zt-radius-md;
-		background: rgb(var(--trainer-accent-on));
-		color: rgb(var(--trainer-accent-red));
-		font-size: 0.72rem;
-		font-weight: 800;
-		line-height: 1;
 	}
 
 	// Smart cube connect button: filled, contrasting text.
@@ -309,10 +241,8 @@
 		padding: 0.4rem 0.6rem 0.4rem 0.35rem;
 		gap: 0.4rem;
 
-		// The trainer's icon gives way to its name on a phone.
 		&__crumb--link,
-		&__sep,
-		&__icon {
+		&__sep {
 			display: none;
 		}
 		&__crumb--current {
@@ -331,46 +261,6 @@
 		}
 		&__actions {
 			gap: 0.15rem;
-		}
-
-		// Studying with a smart cube: the mode chip and up to six buttons. The page name shows only
-		// if it fits (it wraps out of the row, the case name is right below), then the buttons narrow.
-		&:has(&__center):has(&__ble) {
-			gap: 0.25rem;
-
-			.#{$namespace}-trainer-header {
-				&__left {
-					flex: 1 1 38px;
-					flex-wrap: wrap;
-					height: 38px;
-					min-width: 38px;
-					overflow: hidden;
-				}
-				&__trail {
-					flex: 1 1 2rem;
-					height: 38px;
-				}
-				&__center {
-					flex-shrink: 0;
-				}
-				&__actions {
-					flex: 0 1 auto;
-					gap: 0;
-					min-width: 0;
-				}
-				&__btn {
-					flex: 0 1 36px;
-					min-width: 30px;
-				}
-				&__ble {
-					min-width: 0;
-					padding: 0 0.5rem;
-				}
-				&__ble-label {
-					overflow: hidden;
-					text-overflow: ellipsis;
-				}
-			}
 		}
 	}
 }

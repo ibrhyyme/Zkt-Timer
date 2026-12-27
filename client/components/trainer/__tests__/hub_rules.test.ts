@@ -38,10 +38,10 @@ describe('study mode switch placement (2.2)', () => {
 		}
 	});
 
-	it('mobile: a row on the category list and a category, a chip in training', () => {
+	it('mobile: a row on the category list and a category, in the header in training', () => {
 		expect(studySwitchPlacement('catalog', true)).toBe('row');
 		expect(studySwitchPlacement('selection', true)).toBe('row');
-		expect(studySwitchPlacement('training', true)).toBe('chip');
+		expect(studySwitchPlacement('training', true)).toBe('header');
 	});
 
 	it('never on the set page (it draws its own), the picker, the hub or the Trainers page', () => {

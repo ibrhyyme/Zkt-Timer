@@ -92,15 +92,20 @@ function copyDir(src, dest, excludes) {
 // WKWebView draws the page much later than the hide call lands, so the splash faded into an
 // empty background and the logo popped back: a blink on every launch. iOS has no ANR to
 // avoid, and the plugin's own 10 s auto-hide still caps it. The spin restarts at the hide so
-// its delay again matches the fade.
+// its delay again covers the fade.
 //
 // The cube (shared/boot_cube.ts) replaces the spinning logo once it plays. On iOS it is held until
-// the same moment, or its first turns would run unseen behind the splash.
+// the same moment, or its first turns would run unseen behind the splash. The logo then stands
+// still until the splash has faded (data-still): the splash is the same logo standing still, and
+// one already moving below it showed a double outline. Android's fade is launchFadeOutDuration
+// (300 ms, native config) and has run for about 100 ms when the cube is ready.
 //
 // Running the bundle blocks the page's thread for about a second. The cube cannot be put on screen
 // on a blocked thread (once there it moves by itself). So the bundle is loaded at once (preload)
 // but runs when the cube is on screen, or after BOOT_CUBE_WAIT_MS if it is not by then.
 const BOOT_CUBE_WAIT_MS = 250;
+const IOS_SPLASH_FADE_MS = 150;
+const ANDROID_STILL_MS = 200;
 const BOOT_CUBE_JS = esbuild.buildSync({
 	entryPoints: [path.join(ROOT, 'shared', 'boot_cube.ts')],
 	bundle: true,
@@ -126,14 +131,14 @@ const INDEX_HTML = `<!DOCTYPE html>
 	</head>
 	<body>
 		<div id="boot-cover" class="zt-loading-cover" aria-hidden="true"><span class="zt-boot-cube"></span><span class="zt-logo spin" style="width:8rem;height:8rem;animation-delay:300ms"><img class="zt-logo__img zt-logo__img--dark" src="/public/images/zkt-logo.png?v=2" alt=""><img class="zt-logo__img zt-logo__img--light" src="/public/images/zkt-logo-white.png?v=2" alt=""></span></div>
-		<script>try{(function(C){if(C.getPlatform()!=='ios'){C.nativePromise('SplashScreen','hide',{}).catch(function(){});return}var i=[].slice.call(document.querySelectorAll('#boot-cover img'));Promise.all(i.map(function(m){return m.decode().catch(function(){})})).then(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){[].forEach.call(document.querySelectorAll('.zt-loading-cover .spin'),function(s){s.getAnimations().forEach(function(a){a.startTime=document.timeline.currentTime})});C.nativePromise('SplashScreen','hide',{fadeOutDuration:300}).catch(function(){});var c=document.querySelector('#boot-cover .zt-boot-cube');c.removeAttribute('data-hold');c.dispatchEvent(new Event('release'))})})})})(window.Capacitor)}catch(e){}</script>
+		<script>try{(function(C){if(C.getPlatform()!=='ios'){C.nativePromise('SplashScreen','hide',{}).catch(function(){});return}var i=[].slice.call(document.querySelectorAll('#boot-cover img'));Promise.all(i.map(function(m){return m.decode().catch(function(){})})).then(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){[].forEach.call(document.querySelectorAll('.zt-loading-cover .spin'),function(s){s.getAnimations().forEach(function(a){a.startTime=document.timeline.currentTime})});C.nativePromise('SplashScreen','hide',{fadeOutDuration:${IOS_SPLASH_FADE_MS}}).catch(function(){});var c=document.querySelector('#boot-cover .zt-boot-cube');c.removeAttribute('data-hold');c.dispatchEvent(new Event('release'))})})})})(window.Capacitor)}catch(e){}</script>
 		<div id="app"></div>
 	</body>
 	<script type="text/javascript">
 		window.__STORE__ = "{}";
 		window.__ASSET_VERSION__ = ${JSON.stringify(version)};
 	</script>
-	<script>(function(){var started=false;function run(){if(started)return;started=true;var s=document.createElement('script');s.src='/dist/app.min.js?v=${version}';document.body.appendChild(s)}setTimeout(run,${BOOT_CUBE_WAIT_MS});try{${BOOT_CUBE_JS}var c=document.querySelector('#boot-cover .zt-boot-cube'),C=window.Capacitor;if(C&&C.getPlatform()==='ios')c.setAttribute('data-hold','');zktBootCube.startBootCube(c,run)}catch(e){}})()</script>
+	<script>(function(){var started=false;function run(){if(started)return;started=true;var s=document.createElement('script');s.src='/dist/app.min.js?v=${version}';document.body.appendChild(s)}setTimeout(run,${BOOT_CUBE_WAIT_MS});try{${BOOT_CUBE_JS}var c=document.querySelector('#boot-cover .zt-boot-cube'),C=window.Capacitor;if(C){var ios=C.getPlatform()==='ios';c.setAttribute('data-still',ios?${IOS_SPLASH_FADE_MS}:${ANDROID_STILL_MS});if(ios)c.setAttribute('data-hold','')}zktBootCube.startBootCube(c,run)}catch(e){}})()</script>
 </html>
 `;
 

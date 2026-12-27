@@ -69,7 +69,7 @@
 	}
 }
 
-// The turning cube over the still logo (shared/boot_cube.ts). It takes no room of its own: it
+// The turning cube and its hexagon over the still logo (shared/boot_cube.ts). It takes no room of its own: it
 // hangs from the logo's top edge, so it stays on the logo when a message pushes that up.
 .#{$namespace}-boot-cube {
 	position: relative;
@@ -82,10 +82,54 @@
 		position: absolute;
 		top: 4rem;
 		left: 0;
-		width: 16.5rem;
+		width: 8.25rem;
 		max-width: none;
-		height: 16.5rem;
+		height: 8.25rem;
 		transform: translate(-50%, -50%);
+	}
+
+	// 5 of the render's units across, 1.71875rem each. boot_cube.ts moves the parts in shares of this.
+	&__ring {
+		position: absolute;
+		top: 4rem;
+		left: 0;
+		width: 8.59375rem;
+		height: 8.59375rem;
+		transform: translate(-50%, -50%);
+
+		span,
+		svg {
+			position: absolute;
+			top: 0;
+			left: 0;
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+
+		> span:first-child {
+			opacity: 0.22;
+		}
+
+		> span:nth-child(2) {
+			overflow: hidden;
+		}
+
+		// A pen tip, a quarter of the ring wide: the size its path is reckoned in.
+		> i {
+			position: absolute;
+			top: 37.5%;
+			left: 37.5%;
+			width: 25%;
+			height: 25%;
+			opacity: 0;
+			background: radial-gradient(circle, #fff 11%, currentColor 20%, transparent 65%);
+
+			.theme-light & {
+				background: currentColor;
+				clip-path: circle(13.9%);
+			}
+		}
 	}
 
 	&.is-on + .zt-logo {

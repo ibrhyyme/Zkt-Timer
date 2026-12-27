@@ -1,8 +1,7 @@
 /**
- * LandingCard: one card of the hub or the Trainers page, on desktop (grid) and on the phone
- * (CardStack). The whole card is the click target; the button at the bottom is its visible
- * target. `collapsed`: only the head (top row, name, description), for a card another card in
- * the phone stack covers. Styles in TrainerLanding.scss.
+ * LandingCard: one card of the Battle landing, on desktop (grid) and on the phone (CardStack).
+ * The whole card is the click target; the button at the bottom is its visible target. Styles in
+ * TrainerLanding.scss.
  */
 import React from 'react';
 import {Check, Cube} from 'phosphor-react';
@@ -13,18 +12,15 @@ const b = block('trainer');
 
 interface Props {
 	card: CardView;
-	collapsed?: boolean;
 	className?: string;
-	style?: React.CSSProperties;
 }
 
-export default function LandingCard({card, collapsed = false, className, style}: Props) {
-	const cls = b('landing-card', {[card.accent]: true, collapsed, disabled: !!card.disabled}).toString();
+export default function LandingCard({card, className}: Props) {
+	const cls = b('landing-card', {[card.accent]: true, disabled: !!card.disabled}).toString();
 	const open = card.disabled ? undefined : card.onSelect;
 	return (
 		<div
 			className={className ? `${cls} ${className}` : cls}
-			style={style}
 			onClick={open}
 			role="button"
 			tabIndex={card.disabled ? -1 : 0}
@@ -45,7 +41,7 @@ export default function LandingCard({card, collapsed = false, className, style}:
 			<h2 className={b('landing-card-name')}>{card.title}</h2>
 			<p className={b('landing-card-desc')}>{card.desc}</p>
 
-			{!collapsed && card.items.length ? (
+			{card.items.length ? (
 				<div className={b('landing-card-groups')}>
 					<div className={b('landing-card-group')}>
 						{card.groupLabel ? <span className={b('landing-card-group-label')}>{card.groupLabel}</span> : null}
@@ -63,9 +59,9 @@ export default function LandingCard({card, collapsed = false, className, style}:
 				</div>
 			) : null}
 
-			{!collapsed && card.footer ? <div className={b('landing-card-footer')}>{card.footer}</div> : null}
+			{card.footer ? <div className={b('landing-card-footer')}>{card.footer}</div> : null}
 
-			{collapsed || card.disabled ? null : (
+			{card.disabled ? null : (
 				<button type="button" className={b('landing-card-cta')} tabIndex={-1}>
 					{card.ctaLabel || card.title}
 				</button>

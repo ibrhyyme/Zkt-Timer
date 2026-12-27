@@ -1790,7 +1790,6 @@ export type Mutation = {
   markConversationRead?: Maybe<Scalars['Boolean']['output']>;
   markNotificationAsRead?: Maybe<Notification>;
   markSupportTicketRead?: Maybe<SupportTicket>;
-  mergeOllcpStats?: Maybe<Scalars['Boolean']['output']>;
   mergeSessions?: Maybe<Session>;
   moveSolvesToThisDevice?: Maybe<DeviceMoveResult>;
   publishTopAverages?: Maybe<TopAverage>;
@@ -1798,7 +1797,6 @@ export type Mutation = {
   publishWcaRecord?: Maybe<WcaRecord>;
   recordActivityHeartbeat?: Maybe<ActivityHeartbeatResult>;
   recordMagnetTelemetry?: Maybe<MagnetTelemetryResult>;
-  recordOllcpAttempt?: Maybe<OllcpStatType>;
   recordProfileView: Scalars['Boolean']['output'];
   recordSmartCubeTelemetry?: Maybe<SmartCubeTelemetryResult>;
   recordSolveView: Scalars['Boolean']['output'];
@@ -2345,11 +2343,6 @@ export type MutationMarkSupportTicketReadArgs = {
 };
 
 
-export type MutationMergeOllcpStatsArgs = {
-  entries?: InputMaybe<Array<InputMaybe<OllcpStatInput>>>;
-};
-
-
 export type MutationMergeSessionsArgs = {
   newSessionId?: InputMaybe<Scalars['String']['input']>;
   oldSessionId?: InputMaybe<Scalars['String']['input']>;
@@ -2385,12 +2378,6 @@ export type MutationRecordActivityHeartbeatArgs = {
 
 export type MutationRecordMagnetTelemetryArgs = {
   events?: InputMaybe<Array<InputMaybe<MagnetTelemetryInput>>>;
-};
-
-
-export type MutationRecordOllcpAttemptArgs = {
-  algId?: InputMaybe<Scalars['String']['input']>;
-  correct?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -2993,19 +2980,6 @@ export type NotificationPreference = {
   zkt_judge_request?: Maybe<Scalars['Boolean']['output']>;
 };
 
-export type OllcpStatInput = {
-  alg_id?: InputMaybe<Scalars['String']['input']>;
-  correct?: InputMaybe<Scalars['Int']['input']>;
-  total?: InputMaybe<Scalars['Int']['input']>;
-};
-
-export type OllcpStatType = {
-  __typename?: 'OllcpStatType';
-  alg_id?: Maybe<Scalars['String']['output']>;
-  correct?: Maybe<Scalars['Int']['output']>;
-  total?: Maybe<Scalars['Int']['output']>;
-};
-
 export type OtherDeviceSolves = {
   __typename?: 'OtherDeviceSolves';
   count?: Maybe<Scalars['Int']['output']>;
@@ -3267,7 +3241,6 @@ export type Query = {
   myCompetitionFollows?: Maybe<Array<Maybe<CompetitionFollow>>>;
   myCubeState?: Maybe<MyCubeState>;
   myDeletedRecords?: Maybe<DeletedRecords>;
-  myOllcpStats?: Maybe<Array<Maybe<OllcpStatType>>>;
   myRecordWatches?: Maybe<Array<Maybe<RecordWatch>>>;
   myRoomSolveEntries?: Maybe<Array<Maybe<RoomSolveEntry>>>;
   mySessionIds?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
