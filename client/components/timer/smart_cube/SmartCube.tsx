@@ -463,6 +463,7 @@ export default function SmartCube() {
 				// which could disagree with the engine — a stray turn after a solve showed
 				// the first move as half-done on a physically solved cube.
 				setTimerParams({ smartMatchStatus: event.matchStatus });
+				cubeViewRef.current?.scrambled(event.matchStatus.filter((s) => s === 'perfect').length);
 				break;
 
 			case 'TIMER_START': {
@@ -1190,6 +1191,7 @@ export default function SmartCube() {
 						ref={cubeViewRef}
 						connected={smartCubeConnected}
 						size={effectiveCubeSize}
+						followsScramble
 						keepVisualOnClear={!!preservedScrambleRef.current}
 						onStreamCleared={() => {
 							// Only when the clear was not a finished scramble: resetMoves already

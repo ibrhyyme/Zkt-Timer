@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { isAppVisible, onVisibilityChange } from '../../../../util/app-visibility';
 import type { SmartTurn } from '../../../../util/smart_scramble';
 import { getSmartCubeManager } from '../../../../util/smart_cube/connection_manager';
+import { GyroHome } from '../../../../util/smart_cube/gyro_home';
 import type { SmartCubePuzzle } from '../../../../../shared/smart_cube/puzzle';
 import { useCubePalette } from '../../../../util/cube_colors/useCubePalette';
 import { HOME_TILT_DEG, HOME_TURN_DEG } from './view_defaults';
@@ -26,6 +27,8 @@ export interface SmartCubeViewHandle {
 	syncToFacelets: (facelets: string) => void;
 	/** Drop the gyro basis so the next reading re-establishes "home" orientation. */
 	resetGyro: () => void;
+	/** So many moves of the scramble came right: they tell how the cube is held (gyro_home.ts). */
+	scrambled: (done: number) => void;
 }
 
 interface Props {
@@ -59,16 +62,19 @@ interface Props {
 	gyroSource?: { subscribeGyro: (listener: (event: any) => void) => () => void } | null;
 	/** Which cube to draw. Left out, the connected cube's (a 2x2 for the GAN 251 UI and WCU_MY22). */
 	puzzle?: SmartCubePuzzle;
+	/** The caller reports the scramble's moves (`scrambled`): a sensor that feels gravity keeps the cube's own tilt. */
+	followsScramble?: boolean;
 }
 
 const SmartCubeView = forwardRef<SmartCubeViewHandle, Props>(function SmartCubeView(
-	{ connected, size, hidden, keepVisualOnClear, onStreamCleared, turns, gyroSource, puzzle: puzzleProp },
+	{ connected, size, hidden, keepVisualOnClear, onStreamCleared, turns, gyroSource, puzzle: puzzleProp, followsScramble },
 	ref
 ) {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const rendererRef = useRef<CubeRenderer | null>(null);
 
-	const gyroBasisRef = useRef<THREE.Quaternion | null>(null);
+	const gyroHomeRef = useRef<GyroHome | null>(null);
+	gyroHomeRef.current ??= new GyroHome();
 	// The viewing angle (see view_defaults.ts). The idle cube, the gyro view and "reset
 	// gyro" all derive from this one quaternion, so they move together.
 	const HOME_ORIENTATION = useRef(
@@ -162,6 +168,11 @@ const SmartCubeView = forwardRef<SmartCubeViewHandle, Props>(function SmartCubeV
 		}
 	}, [smartTurns]);
 
+	const drawStance = (stance: THREE.Quaternion) => {
+		cubeQuaternion.current.multiplyQuaternions(HOME_ORIENTATION.current, stance);
+		rendererRef.current?.setOrientation(cubeQuaternion.current);
+	};
+
 	// ── Gyro ──
 	// The manager owns the cube and reports whether it has a gyroscope (the driver raises it
 	// from the HARDWARE packet), so this component only asks for the stream. Subscribing is
@@ -173,24 +184,18 @@ const SmartCubeView = forwardRef<SmartCubeViewHandle, Props>(function SmartCubeV
 		// has no gyro to offer and the whole subscription is skipped.
 		const source = gyroSource === undefined ? getSmartCubeManager() : gyroSource;
 		if (!source) return;
+		const home = gyroHomeRef.current;
+		home.linked();
 		const unsubscribe = source.subscribeGyro((event: any) => {
 			if (event.type !== 'GYRO' || !event.quaternion) return;
 			const { x: qx, y: qy, z: qz, w: qw } = event.quaternion;
 			const quat = new THREE.Quaternion(qx, qz, -qy, qw).normalize();
-
-			if (!gyroBasisRef.current) {
-				// Capture the first full reading and invert it, same as the reference project.
-				gyroBasisRef.current = quat.clone().conjugate();
-			}
-
-			cubeQuaternion.current.copy(
-				quat.premultiply(gyroBasisRef.current).premultiply(HOME_ORIENTATION.current)
-			);
-			rendererRef.current?.setOrientation(cubeQuaternion.current);
+			const upright = !!followsScramble && !!event.upright && puzzle === '333';
+			drawStance(home.read(quat, Date.now(), upright));
 		});
 
 		return () => unsubscribe();
-	}, [connected, gyroSource]);
+	}, [connected, gyroSource, puzzle, followsScramble]);
 
 	useImperativeHandle(ref, () => ({
 		syncToFacelets: (facelets: string) => {
@@ -202,9 +207,12 @@ const SmartCubeView = forwardRef<SmartCubeViewHandle, Props>(function SmartCubeV
 			cube.setFacelets(facelets);
 		},
 		resetGyro: () => {
-			gyroBasisRef.current = null;
-			cubeQuaternion.current.copy(HOME_ORIENTATION.current);
-			rendererRef.current?.setOrientation(cubeQuaternion.current);
+			drawStance(gyroHomeRef.current.press());
+		},
+		scrambled: (done: number) => {
+			// A 2x2 has no centres: which way its core lies says nothing about the colours.
+			const stance = puzzle === '333' && gyroHomeRef.current.scrambled(done, Date.now());
+			if (stance) drawStance(stance);
 		},
 	}));
 
