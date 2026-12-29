@@ -3523,7 +3523,7 @@
     "view_details": "Pokaż szczegóły"
   },
   "admin_regular_solvers": {
-    "hint": "Użytkownicy, którzy układali przez co najmniej {{min}} z ostatnich {{days}} dni (bez adminów)",
+    "hint": "Użytkownicy, którzy układają codziennie od co najmniej {{min}} dni (bez adminów). Brak ułożenia dzisiaj nie przerywa jeszcze serii.",
     "hide_pro": "Ukryj użytkowników Pro",
     "count": "Użytkownicy: {{count}}",
     "col_user": "Użytkownik",
@@ -3539,7 +3539,12 @@
     "gift_failed": "Nie udało się wysłać wiadomości",
     "loading": "Ładowanie...",
     "failed": "Nie udało się załadować listy",
-    "empty": "Brak użytkowników z ułożeniami przez {{min}} dni w tym okresie"
+    "empty": "Nikt nie układa codziennie od {{min}} dni",
+    "streak": "Dni z rzędu: {{count}}",
+    "remove": "Usuń z listy",
+    "removed_toast": "Usunięto z listy: {{username}}",
+    "undo": "Cofnij",
+    "remove_failed": "Nie udało się zmienić listy"
   },
   "admin_nav": {
     "audit_log": "Dziennik zdarzeń",
@@ -3913,6 +3918,8 @@
     "action_account_delete": "Usuń konto",
     "action_push_send": "Wyślij powiadomienie",
     "action_pro_gift_offer": "Oferta prezentu Pro",
+    "action_regular_solver_hide": "Usunięcie z aktywnych kostkarzy",
+    "action_regular_solver_show": "Przywrócenie do aktywnych kostkarzy",
     "action_reports_resolve": "Zamknij zgłoszenia",
     "action_support_ticket_resolve": "Zamknij zgłoszenie pomocy",
     "action_site_config_update": "Ustawienie strony",
@@ -6804,6 +6811,9 @@
   },
   "cancel_question": {
     "body": "Cześć, jestem İbrahim, twórca ZKT Timer. Widzę, że Twoja subskrypcja Pro została anulowana, nic nie szkodzi. Staramy się ulepszać aplikację, więc bardzo pomogłoby nam poznać powód. Jeśli chcesz się nim podzielić, możesz napisać do mnie tutaj."
+  },
+  "pro_thanks": {
+    "body": "Cześć! Dziękujemy za Twoje członkostwo Pro. Wszystko, co daje Pro, jest opisane na zktimer.app/pro. Jeśli na czymś utkniesz, możesz napisać do nas tutaj."
   },
   "welcome_message": {
     "body": "Cześć {{name}}, jak leci? Tu {{sender}}, twórca timera. Mam nadzieję, że aplikacja Ci się spodoba, czeka tu na Ciebie mnóstwo funkcji. Jeśli natrafisz na problem lub masz ciekawy pomysł, napisz do mnie przez Ustawienia konta > Pomoc. A tak przy okazji, skąd wiesz o ZKT Timer?",

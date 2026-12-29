@@ -60,6 +60,10 @@ describe('classifyTouchTarget', () => {
 		expect(info.blocked).toBe(true);
 	});
 
+	it("blocks the streamer's last solve row, the gaps between its buttons included", () => {
+		expect(classifyTouchTarget(chain('zt-timer', 'zt-streamer-overlay__last')).blocked).toBe(true);
+	});
+
 	it('keeps the desktop scramble off the start surface even though it sits inside main', () => {
 		const info = classifyTouchTarget(chain(...desktopMain, 'zt-timer-scramble', 'zt-timer-scramble__body'));
 

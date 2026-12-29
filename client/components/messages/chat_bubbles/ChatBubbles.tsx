@@ -895,7 +895,14 @@ export default function ChatBubbles() {
 								    div inside a span is invalid markup that hydration trips over. */}
 								{m.body && (
 									<div className={b('msg-body')}>
-										<MessageBody body={m.body} compact trusted={threadAccepted} />
+										{/* The path does not change when the link is to the page underneath,
+										    so the window is closed here too. */}
+										<MessageBody
+											body={m.body}
+											compact
+											trusted={threadAccepted}
+											onOpenPage={() => setOpenId(null)}
+										/>
 									</div>
 								)}
 									{m.gif_id && (

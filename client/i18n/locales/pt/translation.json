@@ -3491,7 +3491,7 @@
     "view_details": "Ver detalhes"
   },
   "admin_regular_solvers": {
-    "hint": "Membros que resolveram em pelo menos {{min}} dos últimos {{days}} dias, exceto admins",
+    "hint": "Membros que resolvem todos os dias há pelo menos {{min}} dias, exceto admins. Ainda não ter resolvido hoje não quebra a sequência.",
     "hide_pro": "Ocultar membros Pro",
     "count": "Membros: {{count}}",
     "col_user": "Membro",
@@ -3507,7 +3507,12 @@
     "gift_failed": "Não foi possível enviar a mensagem",
     "loading": "Carregando...",
     "failed": "Não foi possível carregar a lista",
-    "empty": "Nenhum membro resolveu em {{min}} dias nesse período"
+    "empty": "Nenhum membro resolve todos os dias há {{min}} dias",
+    "streak": "{{count}} dias seguidos",
+    "remove": "Remover da lista",
+    "removed_toast": "{{username}} saiu da lista",
+    "undo": "Desfazer",
+    "remove_failed": "Não foi possível alterar a lista"
   },
   "admin_nav": {
     "audit_log": "Registro de auditoria",
@@ -3878,6 +3883,8 @@
     "action_account_delete": "Excluir conta",
     "action_push_send": "Enviar notificação",
     "action_pro_gift_offer": "Oferta de presente Pro",
+    "action_regular_solver_hide": "Remoção dos cubers frequentes",
+    "action_regular_solver_show": "Retorno aos cubers frequentes",
     "action_reports_resolve": "Fechar denúncias",
     "action_support_ticket_resolve": "Fechar chamado",
     "action_site_config_update": "Ajuste do site",
@@ -6766,6 +6773,9 @@
   },
   "cancel_question": {
     "body": "Oi, eu sou o İbrahim, desenvolvedor do ZKT Timer. Vi que você cancelou sua assinatura Pro, tudo bem. Estamos trabalhando para deixar o app melhor, então ajudaria muito saber por que você cancelou. Se quiser contar, pode me escrever por aqui."
+  },
+  "pro_thanks": {
+    "body": "Oi! Obrigado pela sua assinatura Pro. Tudo o que vem com o Pro está em zktimer.app/pro. Se você travar em alguma coisa, pode escrever para a gente por aqui."
   },
   "welcome_message": {
     "body": "Olá, {{name}}, tudo bem? Eu sou o {{sender}}, desenvolvedor do timer. Espero que esteja gostando do app, tem muita coisa esperando por você. Se encontrar algum problema ou tiver uma ideia, pode falar comigo em Configurações da conta > Suporte. A propósito, como você conheceu o ZKT Timer?",

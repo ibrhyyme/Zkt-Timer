@@ -10,6 +10,7 @@ import { toggleSetting } from '../../../db/settings/update';
 import { fetchSolves } from '../../../db/solves/query';
 import { canUseStreamerMode } from '../../../lib/streamer-mode';
 import HistorySolveRow from '../../modules/history/solve_row/HistorySolveRow';
+import StreamerLastSolve from './StreamerLastSolve';
 
 const b = block('streamer-overlay');
 
@@ -17,8 +18,8 @@ const b = block('streamer-overlay');
 const STREAMER_HISTORY_LIMIT = 5;
 
 interface Props {
-	/** Off on a phone: its wide screen holds the scramble and the time, nothing else. */
-	history: boolean;
+	/** A phone's wide screen: the last solve in one row, no room for the history. */
+	phone: boolean;
 }
 
 // Overlay shown ONLY while Streamer Mode is active. The rest of the page chrome
@@ -27,11 +28,11 @@ interface Props {
 // STAY on the clean stream layout:
 //   1. a floating toggle (the only way left to switch the mode back off, since
 //      the header toggle is hidden with the rest of the chrome), and
-//   2. a small bottom-left mini-history so the streamer can delete a bad/last
-//      solve without bringing the whole UI back.
+//   2. a small bottom-left mini-history (a phone: the last solve alone) so the streamer
+//      can delete a bad/last solve without bringing the whole UI back.
 // Neither piece is mirrored (only the time display is), so both read normally on
 // the streamer's own monitor.
-export default function StreamerOverlay({ history }: Props) {
+export default function StreamerOverlay({ phone }: Props) {
 	const { t } = useTranslation();
 	const me = useMe();
 	const context = useContext(TimerContext);
@@ -64,7 +65,9 @@ export default function StreamerOverlay({ history }: Props) {
 				<Broadcast weight="fill" size={20} />
 			</button>
 
-			{history && solves.length > 0 && (
+			{phone && <StreamerLastSolve />}
+
+			{!phone && solves.length > 0 && (
 				<div className={b('history')}>
 					{solves.map((solve, i) => (
 						<HistorySolveRow key={solve.id} index={i} solve={solve} />

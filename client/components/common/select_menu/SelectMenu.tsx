@@ -3,6 +3,7 @@
 
 import React from 'react';
 import FancyDropdown, {FancyDropdownGroup, FancyDropdownOption} from '../../timer/header_control/FancyDropdown';
+import SearchSelect from './SearchSelect';
 import block from '../../../styles/bem';
 import './SelectMenu.scss';
 
@@ -23,13 +24,33 @@ interface Props {
 	fullWidth?: boolean;
 	className?: string;
 	align?: 'start' | 'end';
+	/** A search box over the list, for one too long to scroll through (every country). */
+	searchable?: boolean;
 }
 
 export default function SelectMenu(props: Props) {
-	const {value, onChange, options, groups, ariaLabel, placeholder, disabled, fullWidth, className, align} = props;
+	const {value, onChange, options, groups, ariaLabel, placeholder, disabled, fullWidth, className, align, searchable} = props;
 
 	const current = value === null || value === undefined ? '' : String(value);
 	const selected = (options || groups?.flatMap((group) => group.options) || []).find((option) => option.value === current);
+
+	const triggerLabel = selected ? selected.label : placeholder ?? current;
+	const triggerClassName = [b({full: fullWidth}), className].filter(Boolean).join(' ');
+
+	if (searchable) {
+		return (
+			<SearchSelect
+				value={current}
+				onChange={onChange}
+				groups={groups || [{options: options || []}]}
+				triggerLabel={triggerLabel}
+				ariaLabel={ariaLabel}
+				disabled={disabled}
+				align={align}
+				className={triggerClassName}
+			/>
+		);
+	}
 
 	return (
 		<FancyDropdown
@@ -37,11 +58,11 @@ export default function SelectMenu(props: Props) {
 			onValueChange={onChange}
 			options={options}
 			groups={groups}
-			triggerLabel={selected ? selected.label : placeholder ?? current}
+			triggerLabel={triggerLabel}
 			ariaLabel={ariaLabel}
 			disabled={disabled}
 			align={align}
-			className={[b({full: fullWidth}), className].filter(Boolean).join(' ')}
+			className={triggerClassName}
 		/>
 	);
 }

@@ -1,5 +1,6 @@
 import {getPrisma} from '../../database';
 import {askWhyTheyLeft} from '../../services/cancel_question';
+import {thankForPro} from '../../services/pro_thanks';
 import {revenueCatWebhookHandler} from '../revenuecat_webhook';
 
 jest.mock('../../database');
@@ -18,6 +19,10 @@ jest.mock('../../services/admin_notification', () => ({
 	notifyAdminsOfProCancellation: jest.fn(),
 }));
 jest.mock('../../services/cancel_question', () => ({askWhyTheyLeft: jest.fn()}));
+jest.mock('../../services/pro_thanks', () => ({
+	...jest.requireActual('../../services/pro_thanks'),
+	thankForPro: jest.fn(),
+}));
 jest.mock('../../resources/notification_types/membership_granted', () => jest.fn());
 jest.mock('../../i18n_server', () => ({createI18nInstance: jest.fn()}));
 
@@ -374,5 +379,45 @@ describe('asking why they left', () => {
 	])('does not ask after %s', async (_, over) => {
 		await send({...cancel, ...over});
 		expect(askWhyTheyLeft).not.toHaveBeenCalled();
+	});
+});
+
+describe('thanking for a purchase', () => {
+	const buy = (over: any = {}) => ({
+		type: 'INITIAL_PURCHASE',
+		environment: 'PRODUCTION',
+		product_id: MONTHLY,
+		original_transaction_id: 't1',
+		purchased_at_ms: NOW.getTime(),
+		expiration_at_ms: daysFromNow(30).getTime(),
+		...over,
+	});
+
+	beforeEach(() => {
+		(thankForPro as jest.Mock).mockClear();
+	});
+
+	it.each([
+		['a first subscription', {}, {is_pro: false}],
+		['a trial', {period_type: 'TRIAL'}, {is_pro: false}],
+		['a purchase the app has already synced', {}, {iap_product_id: MONTHLY, pro_expires_at: daysFromNow(30)}],
+		['lifetime', {type: 'NON_RENEWING_PURCHASE', product_id: LIFETIME, expiration_at_ms: null}, {is_pro: false}],
+	])('thanks for %s', async (_, event, row) => {
+		member(row);
+		expect(await send(buy(event))).toBe(200);
+		expect(thankForPro).toHaveBeenCalledWith('u1');
+	});
+
+	it.each([
+		['a renewal', {type: 'RENEWAL'}, {iap_product_id: MONTHLY}],
+		['a plan change', {type: 'PRODUCT_CHANGE', product_id: YEARLY}, {iap_product_id: MONTHLY}],
+		['a plan change on Google Play', {store: 'PLAY_STORE', product_id: `${YEARLY}:yearly`}, {iap_product_id: `${MONTHLY}:monthly`}],
+		['a sandbox purchase', {environment: 'SANDBOX'}, {is_pro: false}],
+		['a sandbox lifetime', {type: 'NON_RENEWING_PURCHASE', product_id: LIFETIME, environment: 'SANDBOX'}, {is_pro: false}],
+		['a promotional grant', {store: 'PROMOTIONAL'}, {is_pro: false}],
+	])('says nothing for %s', async (_, event, row) => {
+		member(row);
+		expect(await send(buy(event))).toBe(200);
+		expect(thankForPro).not.toHaveBeenCalled();
 	});
 });

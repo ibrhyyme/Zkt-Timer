@@ -17,6 +17,8 @@ import {
 } from '../models/iap';
 import {notifyAdminsOfProCancellation} from '../services/admin_notification';
 import {askWhyTheyLeft} from '../services/cancel_question';
+import {isPlanChange, thankForPro} from '../services/pro_thanks';
+import {getPrisma} from '../database';
 import {MoneyEvent, paymentFromEvent} from '../util/store_revenue';
 
 interface RCEvent extends MoneyEvent {
@@ -64,6 +66,12 @@ function toDate(ms?: number | null): Date | null {
 function isRefund(event: RCEvent): boolean {
 	const reason = event.type === 'EXPIRATION' ? event.expiration_reason : event.cancel_reason;
 	return reason === 'CUSTOMER_SUPPORT' || (event.type === 'CANCELLATION' && event.price < 0);
+}
+
+/** The store product the member had before this event. */
+async function heldProduct(userId: string): Promise<string | null> {
+	const member = await getPrisma().userAccount.findUnique({where: {id: userId}, select: {iap_product_id: true}});
+	return member?.iap_product_id ?? null;
 }
 
 /**
@@ -126,6 +134,7 @@ export async function revenueCatWebhookHandler(req: Request, res: Response): Pro
 					: event.type === 'PRODUCT_CHANGE'
 						? 'change'   // upgrade/downgrade
 						: 'silent';   // RENEWAL — silent, automatic renewal
+				const held = event.type === 'INITIAL_PURCHASE' ? await heldProduct(userId) : null;
 				await applyIapPurchase(
 					{
 						userId,
@@ -137,6 +146,13 @@ export async function revenueCatWebhookHandler(req: Request, res: Response): Pro
 					},
 					pushKind
 				);
+				if (
+					event.type === 'INITIAL_PURCHASE' &&
+					event.environment === 'PRODUCTION' &&
+					!isPlanChange(held, productId)
+				) {
+					void thankForPro(userId);
+				}
 				break;
 			}
 			case 'NON_RENEWING_PURCHASE': {
@@ -153,6 +169,7 @@ export async function revenueCatWebhookHandler(req: Request, res: Response): Pro
 					},
 					'initial'
 				);
+				if (event.environment === 'PRODUCTION') void thankForPro(userId);
 				break;
 			}
 			case 'CANCELLATION': {

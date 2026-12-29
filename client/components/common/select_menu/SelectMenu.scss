@@ -14,3 +14,65 @@
 		width: 100%;
 	}
 }
+
+// The searchable list (SearchSelect.tsx): a FancyDropdown panel with a search box on top. One
+// width and height whatever the search leaves, so the box stays under the finger.
+.#{$namespace}-fancy-dropdown__panel.#{$namespace}-select-menu__panel {
+	display: flex;
+	flex-direction: column;
+	width: #{'min(260px, calc(100vw - 24px))'};
+	height: #{'min(400px, var(--radix-popover-content-available-height, 400px), var(--zt-menu-max-h, 100vh))'};
+
+	@include bp-down($bp-md) {
+		width: $zt-menu-max-w-phone;
+	}
+}
+
+.#{$namespace}-select-menu {
+	&__search {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap: $zt-space-2;
+		height: $zt-control-h-md;
+		padding: 0 $zt-space-3;
+		border-bottom: 1px solid $zt-menu-separator;
+
+		&:focus-within {
+			border-bottom-color: rgb(var(--primary-color));
+		}
+	}
+
+	&__search-icon {
+		flex-shrink: 0;
+		color: $zt-text-muted;
+	}
+
+	&__search-input {
+		all: unset;
+		flex: 1;
+		min-width: 0;
+		height: 100%;
+		color: rgb(var(--text-color));
+		font-family: inherit;
+		// 16px keeps iOS Safari from zooming into the field
+		font-size: 16px;
+
+		&::placeholder {
+			color: $zt-text-muted;
+		}
+	}
+
+	&__list {
+		flex: 1;
+		min-height: 0;
+		padding: $zt-space-1 0;
+		@include zt-menu-scroll;
+	}
+
+	&__empty {
+		padding: $zt-space-2 $zt-space-3;
+		color: $zt-text-muted;
+		font-size: $zt-menu-font;
+	}
+}

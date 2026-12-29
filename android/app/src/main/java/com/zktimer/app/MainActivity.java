@@ -23,12 +23,20 @@ public class MainActivity extends BridgeActivity {
 
     private long lastRendererRestartAt = 0;
 
+    /** Streamer Mode on a phone (LandscapeHoldPlugin). Read and written on the UI thread. */
+    private boolean landscapeHeld = false;
+
     @Override
     public void onConfigurationChanged(android.content.res.Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         updateOrientationLock();
         // The core SystemBars plugin re-applies its own decor background here; ours goes last.
         applyWindowBackground();
+    }
+
+    void holdLandscape(boolean on) {
+        landscapeHeld = on;
+        updateOrientationLock();
     }
 
     private void updateOrientationLock() {
@@ -46,8 +54,10 @@ public class MainActivity extends BridgeActivity {
             // Foldable acik / kucuk tablet → serbest
             target = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
         } else {
-            // Normal telefon → portrait kilitli
-            target = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
+            // Normal telefon → portrait kilitli, yalniz yayinci modunda yatay
+            target = landscapeHeld
+                ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
         }
 
         // Re-applying the same value still forces a window relayout, and this runs on every
@@ -75,6 +85,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(MagnetDetectorPlugin.class);
         registerPlugin(NativeCalendarPlugin.class);
         registerPlugin(MediaSaverPlugin.class);
+        registerPlugin(LandscapeHoldPlugin.class);
         super.onCreate(savedInstanceState);
 
         // Deferred by one frame rather than called inline. The system hands the splash

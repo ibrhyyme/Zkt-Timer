@@ -3459,7 +3459,7 @@
     "view_details": "Részletek"
   },
   "admin_regular_solvers": {
-    "hint": "Tagok, akik legalább {{min}} napon raktak ki az elmúlt {{days}} napban (adminok nélkül)",
+    "hint": "Tagok, akik legalább {{min}} napja minden nap raktak ki kockát (adminok nélkül). Ha valaki ma még nem rakott ki, attól a sorozata nem szakad meg.",
     "hide_pro": "Pro tagok elrejtése",
     "count": "Tagok: {{count}}",
     "col_user": "Tag",
@@ -3475,7 +3475,12 @@
     "gift_failed": "Nem sikerült elküldeni az üzenetet",
     "loading": "Betöltés...",
     "failed": "A lista nem tölthető be",
-    "empty": "Ebben az időszakban egy tag sem rakott ki {{min}} napon"
+    "empty": "Egy tag sem rakott ki {{min}} napon át minden nap",
+    "streak": "{{count}} nap egymás után",
+    "remove": "Eltávolítás a listáról",
+    "removed_toast": "{{username}} lekerült a listáról",
+    "undo": "Visszavonás",
+    "remove_failed": "Nem sikerült módosítani a listát"
   },
   "admin_nav": {
     "audit_log": "Auditnapló",
@@ -3843,6 +3848,8 @@
     "action_account_delete": "Fiók törlése",
     "action_push_send": "Értesítés küldése",
     "action_pro_gift_offer": "Pro ajándékajánlat",
+    "action_regular_solver_hide": "Eltávolítás a rendszeres kirakók közül",
+    "action_regular_solver_show": "Visszatétel a rendszeres kirakók közé",
     "action_reports_resolve": "Jelentések lezárása",
     "action_support_ticket_resolve": "Támogatási jegy lezárása",
     "action_site_config_update": "Webhelybeállítás",
@@ -6728,6 +6735,9 @@
   },
   "cancel_question": {
     "body": "Szia, İbrahim vagyok, a ZKT Timer fejlesztője. Láttam, hogy lemondtad a Pro előfizetésedet, semmi gond. Azon dolgozunk, hogy jobb legyen az app, ezért sokat segítene, ha tudnánk, miért mondtad le. Ha szívesen megosztod, itt írhatsz nekem."
+  },
+  "pro_thanks": {
+    "body": "Szia! Köszönjük a Pro-tagságodat. Minden, ami a Pro része, itt található: zktimer.app/pro. Ha valahol elakadsz, ide írhatsz nekünk."
   },
   "welcome_message": {
     "body": "Szia {{name}}, hogy vagy? Én vagyok {{sender}}, az időmérő fejlesztője. Remélem, tetszik az app, rengeteg minden vár még rád benne. Ha hibát találsz vagy ötleted van, elérsz itt: Fiókbeállítások > Támogatás. Egyébként hol hallottál a ZKT Timer-ről?",

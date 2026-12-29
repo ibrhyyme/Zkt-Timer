@@ -3427,7 +3427,7 @@
     "view_details": "詳細を見る"
   },
   "admin_regular_solvers": {
-    "hint": "直近{{days}}日間のうち{{min}}日以上ソルブしたメンバー（管理者を除く）",
+    "hint": "{{min}}日以上、毎日ソルブを続けているメンバー（管理者を除く）。今日まだソルブしていなくても連続記録は途切れません。",
     "hide_pro": "Proメンバーを非表示",
     "count": "メンバー: {{count}}",
     "col_user": "メンバー",
@@ -3443,7 +3443,12 @@
     "gift_failed": "メッセージを送信できませんでした",
     "loading": "読み込み中…",
     "failed": "リストを読み込めませんでした",
-    "empty": "この期間内に{{min}}日ソルブしたメンバーはいません"
+    "empty": "{{min}}日間毎日ソルブしたメンバーはいません",
+    "streak": "{{count}}日連続",
+    "remove": "リストから外す",
+    "removed_toast": "{{username}}さんをリストから外しました",
+    "undo": "元に戻す",
+    "remove_failed": "リストを変更できませんでした"
   },
   "admin_nav": {
     "audit_log": "監査ログ",
@@ -3808,6 +3813,8 @@
     "action_account_delete": "アカウントを削除",
     "action_push_send": "通知を送信",
     "action_pro_gift_offer": "Proギフトオファー",
+    "action_regular_solver_hide": "アクティブキューバーから除外",
+    "action_regular_solver_show": "アクティブキューバーに戻す",
     "action_reports_resolve": "通報を完了にする",
     "action_support_ticket_resolve": "サポートチケットを完了にする",
     "action_site_config_update": "サイト設定変更",
@@ -6690,6 +6697,9 @@
   },
   "cancel_question": {
     "body": "こんにちは、ZKT Timer開発者のİbrahimです。Proの定期購入を解約されたことを知りました。まったく問題ありません。アプリをもっと良くしたいと思って開発を続けているので、解約の理由を教えていただけるととても助かります。よければ、このままここに書いてください。"
+  },
+  "pro_thanks": {
+    "body": "こんにちは！Proにご加入いただき、ありがとうございます。Proで使える機能は zktimer.app/pro にすべて載っています。わからないことがあれば、ここにメッセージを送ってください。"
   },
   "welcome_message": {
     "body": "こんにちは、{{name}}さん！タイマー開発者の{{sender}}です。アプリを気に入っていただけると嬉しいです。たくさんの機能を用意しています。不具合やご意見があれば、アカウント設定 > サポートからいつでもご連絡ください。ところで、ZKT Timerはどこで知りましたか？",

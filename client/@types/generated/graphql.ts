@@ -1846,6 +1846,7 @@ export type Mutation = {
   setPremiumStatus?: Maybe<UserAccount>;
   setProStatus?: Maybe<UserAccount>;
   setRecordWatchEnabled?: Maybe<RecordWatch>;
+  setRegularSolverHidden?: Maybe<Scalars['Boolean']['output']>;
   setSetting?: Maybe<Setting>;
   setTimerBackgroundMobileSame: TimerBackground;
   setTyping?: Maybe<Scalars['Boolean']['output']>;
@@ -2614,6 +2615,12 @@ export type MutationSetProStatusArgs = {
 export type MutationSetRecordWatchEnabledArgs = {
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
   id?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationSetRegularSolverHiddenArgs = {
+  hidden?: InputMaybe<Scalars['Boolean']['input']>;
+  userId?: InputMaybe<Scalars['String']['input']>;
 };
 
 

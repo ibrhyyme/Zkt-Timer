@@ -79,16 +79,17 @@ export class AdminProUserRow {
 	promo_code?: string;
 }
 
-/** A member who solved on many days of the last 30 (owner, 2026-12-09: the people to write to). */
+/** A member who solves every day (owner, 2026-12-29: not one day missed; the people to write to). */
 @ObjectType()
 export class AdminRegularSolverRow {
 	@Field(() => UserAccountForAdmin)
 	user: UserAccountForAdmin;
 
-	/** Istanbul calendar days of the window with at least one timer solve. */
+	/** Days in a row with a timer solve, on the member's own calendar, up to today or yesterday. */
 	@Field(() => Int)
 	active_days: number;
 
+	/** Timer solves inside that streak. */
 	@Field(() => Int)
 	solve_count: number;
 

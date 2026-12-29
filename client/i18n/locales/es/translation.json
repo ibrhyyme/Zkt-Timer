@@ -3459,7 +3459,7 @@
     "view_details": "Ver detalles"
   },
   "admin_regular_solvers": {
-    "hint": "Miembros que resolvieron en al menos {{min}} de los últimos {{days}} días, sin contar admins",
+    "hint": "Miembros que llevan al menos {{min}} días resolviendo cada día, sin contar admins. No haber resuelto todavía hoy no rompe la racha.",
     "hide_pro": "Ocultar miembros Pro",
     "count": "Miembros: {{count}}",
     "col_user": "Miembro",
@@ -3475,7 +3475,12 @@
     "gift_failed": "No se pudo enviar el mensaje",
     "loading": "Cargando...",
     "failed": "No se pudo cargar la lista",
-    "empty": "Ningún miembro resolvió {{min}} días en este periodo"
+    "empty": "Ningún miembro lleva {{min}} días resolviendo cada día",
+    "streak": "{{count}} días seguidos",
+    "remove": "Quitar de la lista",
+    "removed_toast": "{{username}} ya no está en la lista",
+    "undo": "Deshacer",
+    "remove_failed": "No se pudo cambiar la lista"
   },
   "admin_nav": {
     "audit_log": "Registro de acciones",
@@ -3843,6 +3848,8 @@
     "action_account_delete": "Eliminar cuenta",
     "action_push_send": "Enviar notificación",
     "action_pro_gift_offer": "Oferta de Pro de regalo",
+    "action_regular_solver_hide": "Quitar de resolutores habituales",
+    "action_regular_solver_show": "Devolver a resolutores habituales",
     "action_reports_resolve": "Cerrar reportes",
     "action_support_ticket_resolve": "Cerrar ticket de soporte",
     "action_site_config_update": "Ajuste del sitio",
@@ -6729,6 +6736,9 @@
   },
   "cancel_question": {
     "body": "Hola, soy İbrahim, el desarrollador de ZKT Timer. He visto que has cancelado tu suscripción Pro, no pasa nada. Estamos trabajando para mejorar la app, así que nos ayudaría mucho saber por qué la cancelaste. Si quieres contármelo, puedes escribirme aquí."
+  },
+  "pro_thanks": {
+    "body": "¡Hola! Gracias por tu suscripción Pro. Todo lo que incluye Pro está en zktimer.app/pro. Si te atascas con algo, puedes escribirnos por aquí."
   },
   "welcome_message": {
     "body": "¡Hola {{name}}! ¿Qué tal? Soy {{sender}}, el desarrollador del timer. Espero que te guste mi app, tiene muchas funciones esperándote. Si tienes algún problema o idea, puedes contactarme desde Ajustes de cuenta > Soporte. Por cierto, ¿dónde conociste ZKT Timer?",

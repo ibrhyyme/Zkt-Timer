@@ -455,7 +455,7 @@ export default function Timer(props: TimerProps) {
 				<TimerContext.Provider value={context}>
 					<KeyWatcher>
 						<HeaderControl />
-						{isStreamer && <StreamerOverlay history={!streamerSide.side} />}
+						{isStreamer && <StreamerOverlay phone={streamerSide.side} />}
 						{/* "New feature" bubble (lib/feature_tips). Only on the plain timer, gone
 						    the moment a solve or inspection starts. */}
 						{!props.inModal && (

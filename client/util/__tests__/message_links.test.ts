@@ -1,4 +1,5 @@
-import {firstYoutubeVideo, parseMessageBody, toSafeHref, youtubeVideoId} from '../message-links';
+import {firstYoutubeVideo, inAppPage, parseMessageBody, toSafeHref, youtubeVideoId} from '../message-links';
+import {SUPPORTED_LANGUAGES} from '../../../shared/i18n_language';
 
 const links = (body: string) =>
 	parseMessageBody(body)
@@ -99,5 +100,58 @@ describe('firstYoutubeVideo', () => {
 
 	it('returns nothing when there is no video', () => {
 		expect(firstYoutubeVideo(parseMessageBody('https://example.com'))).toBeNull();
+	});
+});
+
+describe('our own addresses', () => {
+	it('links a bare zktimer.app page and keeps the sentence around it', () => {
+		const body = 'Hepsi zktimer.app/pro sayfasında, gerisi (zktimer.app/help).';
+		expect(links(body)).toEqual(['https://zktimer.app/pro', 'https://zktimer.app/help']);
+		expect(rebuilt(body)).toBe(body);
+	});
+
+	it.each([
+		'zktimer.app.baska.com/pro',
+		'xzktimer.app/pro',
+		'ğzktimer.app/pro',
+		'baska.zktimer.app/pro',
+		'my-zktimer.app/pro',
+		'zktimer.app@baska.com/pro',
+		'biri@zktimer.app/pro',
+		'zktimer.app',
+	])('leaves %s as text', (body) => {
+		expect(links(body)).toEqual([]);
+		expect(rebuilt(body)).toBe(body);
+	});
+
+	it('opens the Pro page inside the native app, with or without the scheme', () => {
+		expect(inAppPage(links('zktimer.app/pro')[0])).toBe('/pro');
+		expect(inAppPage(links('https://zktimer.app/pro.')[0])).toBe('/pro');
+	});
+
+	it.each([...SUPPORTED_LANGUAGES])('the thank-you for buying Pro links exactly the Pro page in %s', (code) => {
+		// eslint-disable-next-line @typescript-eslint/no-var-requires
+		const {body} = require(`../../i18n/locales/${code}/translation.json`).pro_thanks;
+		expect(links(body)).toEqual(['https://zktimer.app/pro']);
+	});
+
+	it.each([
+		'zktimer.app/redeem?code=ABC',
+		'zktimer.app/pro?code=ABC',
+		'zktimer.app/pro#billing',
+		'zktimer.app/pro/x',
+		'zktimer.app/oauth/wca?code=1',
+		'zktimer.app/help',
+		'zktimer.app/login',
+		'zktimer.app/account/connected-accounts',
+		'http://zktimer.app/pro',
+		'https://zktimer.app:8443/pro',
+		'https://biri@zktimer.app/pro',
+		'https://zktimer.app@baska.com/pro',
+		'https://zktimer.app.baska.com/pro',
+		'https://baska.com/pro',
+	])('sends %s to the browser', (body) => {
+		expect(links(body)).toHaveLength(1);
+		expect(inAppPage(links(body)[0])).toBeNull();
 	});
 });

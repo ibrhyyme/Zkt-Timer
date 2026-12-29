@@ -3,6 +3,13 @@
 // The two Pro lists (paid, granted) borrow the user table from AdminUsers.scss and
 // add the paid list's filter bar and the tags of their own columns.
 .#{$namespace}-admin-pro-users {
+	// The regular solvers table has one column more, with a button in it.
+	&--dense .#{$namespace}-admin-users__cell,
+	&--dense .#{$namespace}-admin-users__header-cell {
+		padding-left: 12px;
+		padding-right: 12px;
+	}
+
 	&__toolbar {
 		display: flex;
 		align-items: center;
@@ -46,6 +53,13 @@
 		margin-left: 6px;
 		font-family: $zt-font-mono;
 		font-weight: 500;
+	}
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-3;
+		white-space: nowrap;
 	}
 
 	&__tags {

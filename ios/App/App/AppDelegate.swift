@@ -77,7 +77,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             }
             return .landscape
         }
-        return .portrait
+        // Yayinci modunda yatay (LandscapeHoldPlugin)
+        return LandscapeHoldPlugin.isOn ? .landscape : .portrait
     }
 
 }

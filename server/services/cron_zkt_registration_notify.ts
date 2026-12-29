@@ -4,6 +4,7 @@ import {logger} from './logger';
 import {getPrisma} from '../database';
 import {acquireRedisLock, createRedisKey, getRedisPubClient, RedisNamespace} from './redis';
 import {sendPushToUser} from './push';
+import {pickSender} from './support_auto_reply';
 import {getZktOrigin} from '../../shared/integration';
 import {digestBody, groupFeedEvents, type ZktFeedEvent} from './zkt_registration_digest';
 import ZktAdminRegistrationNotification from '../resources/notification_types/zkt_admin_registration';
@@ -14,7 +15,8 @@ import ZktAdminRegistrationNotification from '../resources/notification_types/zk
 // ZKT accounts linked (Integration.zkt_user_id, service_name 'zkt').
 //
 // The federation decides who is told (its ADMIN role, sent back as
-// `recipients`); this side only maps those accounts to ours. Polls the feed
+// `recipients`); this side only maps those accounts to ours. The admin who sends
+// the automatic messages is left out: they asked not to get these. Polls the feed
 // (/api/internal/v1/registration-events) rather than taking a webhook, so a
 // registration on the federation never waits on this app, and a poller that was
 // down catches up from its cursor.
@@ -115,7 +117,8 @@ async function notify(events: ZktFeedEvent[], recipients: string[]): Promise<voi
 		where: {service_name: 'zkt', zkt_user_id: {in: recipients}},
 		select: {user: true},
 	});
-	const admins = [...new Map(links.map((l) => [l.user.id, l.user])).values()];
+	const senderId = await pickSender();
+	const admins = [...new Map(links.map((l) => [l.user.id, l.user])).values()].filter((a) => a.id !== senderId);
 	if (admins.length === 0) {
 		logger.info('[ZktRegistrationNotify] no linked admin account to notify', {events: events.length});
 		return;

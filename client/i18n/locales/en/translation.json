@@ -3459,7 +3459,7 @@
     "view_details": "View Details"
   },
   "admin_regular_solvers": {
-    "hint": "Members who solved on at least {{min}} of the last {{days}} days, admins excluded",
+    "hint": "Members who have solved every day for at least {{min}} days, admins excluded. Not having solved yet today does not break a streak.",
     "hide_pro": "Hide Pro members",
     "count": "Members: {{count}}",
     "col_user": "Member",
@@ -3475,7 +3475,12 @@
     "gift_failed": "Could not send the message",
     "loading": "Loading...",
     "failed": "Could not load the list",
-    "empty": "No member solved on {{min}} days in this period"
+    "empty": "No member has solved every day for {{min}} days",
+    "streak": "{{count}} days in a row",
+    "remove": "Remove from list",
+    "removed_toast": "{{username}} was removed from the list",
+    "undo": "Undo",
+    "remove_failed": "Could not change the list"
   },
   "admin_nav": {
     "audit_log": "Audit Log",
@@ -3843,6 +3848,8 @@
     "action_account_delete": "Delete account",
     "action_push_send": "Send notification",
     "action_pro_gift_offer": "Pro gift offer",
+    "action_regular_solver_hide": "Remove from regular solvers",
+    "action_regular_solver_show": "Return to regular solvers",
     "action_reports_resolve": "Close reports",
     "action_support_ticket_resolve": "Close support ticket",
     "action_site_config_update": "Site setting",
@@ -6728,6 +6735,9 @@
   },
   "cancel_question": {
     "body": "Hi, I'm İbrahim, the developer of ZKT Timer. I saw that you cancelled your Pro subscription, and that's fine. We're working on making the app better, so it would really help us to know why you cancelled. If you'd like to share, you can write to me here."
+  },
+  "pro_thanks": {
+    "body": "Hi! Thank you for your Pro membership. Everything that comes with Pro is listed at zktimer.app/pro. If you get stuck on something, you can write to us here."
   },
   "welcome_message": {
     "body": "Hi {{name}}, how are you? I'm {{sender}}, the developer of the timer. I hope you like my app, there's a lot in it waiting for you. If you run into a problem or have an idea, you can reach me from Account Settings > Support. By the way, where did you hear about ZKT Timer?",

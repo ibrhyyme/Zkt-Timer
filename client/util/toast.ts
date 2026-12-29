@@ -1,3 +1,4 @@
+import { createElement } from 'react';
 import { toast, ToastOptions } from 'react-toastify';
 import { showNativeToast } from './native-plugins';
 import { isNative } from './platform';
@@ -37,6 +38,34 @@ export function toastSuccess(message: string) {
 		return;
 	}
 	toast.success(message, toastOptions);
+}
+
+/**
+ * A success toast with one button, such as taking the action back. Drawn by the web view
+ * in the native app too, because a native toast has no button.
+ */
+export function toastSuccessWithAction(message: string, actionLabel: string, onAction: () => void) {
+	toast.success(
+		({closeToast}) =>
+			createElement(
+				'div',
+				{className: 'zt-toast-action'},
+				createElement('span', null, message),
+				createElement(
+					'button',
+					{
+						type: 'button',
+						className: 'zt-toast-action__button',
+						onClick: () => {
+							closeToast();
+							onAction();
+						},
+					},
+					actionLabel
+				)
+			),
+		{...toastOptions, autoClose: 8000, closeOnClick: false}
+	);
 }
 
 export function toastWarning(message: string) {

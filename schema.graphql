@@ -3852,6 +3852,7 @@ type Mutation {
   reportAlgSet(note: String, reason: String, set_id: String): Boolean
   adminSetAlgSetHidden(reason: String, hidden: Boolean, set_id: String): AlgSet
   adminVoidBattleMatch(id: String): VoidBattleMatchResult
+  setRegularSolverHidden(hidden: Boolean, userId: String): Boolean
   zktJudgeRequest(input: ZktJudgeRequestInput): JSON
   zktJudgeSelfGrant(input: ZktJudgeRequestInput): JSON
   zktJudgeApprovalPreview(token: String): JSON

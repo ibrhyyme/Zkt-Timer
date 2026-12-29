@@ -35,6 +35,8 @@ const BLOCKED_CLASSES = [
 	'zt-timer-cube-label',
 	// The strip above the phone timer (Play app / sign up), its text and padding included.
 	'zt-anon-banner',
+	// Streamer Mode on a phone: the last solve's row, the gaps between its buttons included.
+	'zt-streamer-overlay__last',
 ];
 
 // The timer's own touch surface. A press may only PRIME the timer from here.

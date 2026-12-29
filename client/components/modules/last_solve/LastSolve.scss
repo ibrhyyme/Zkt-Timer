@@ -1,71 +1,111 @@
-.zt-last-solve {
-	position: relative;
+@import '../../../styles/config';
+
+// The last solve: its time first, what it was under it, and what can be done with it.
+//
+// Everything is sized from the module itself, never from the window: a tile is dragged from
+// 240x140 to a whole rail or bar, and a room draws the same module in its footer.
+.#{$namespace}-last-solve {
+	// In a wide module the buttons would drift away from the time they belong to.
+	$width: 440px;
+
+	container: last-solve / size;
 	height: 100%;
-	display: flex;
-	justify-content: center;
+	color: rgb(var(--text-color));
 
-	&__top {
+	&--empty {
 		display: flex;
-		box-sizing: border-box;
-		flex-direction: row;
-		width: 100%;
-		justify-content: space-between;
-		align-items: flex-start;
+		align-items: center;
+		justify-content: center;
+		color: $zt-text-muted;
+		font-size: 0.875rem;
+		text-align: center;
 	}
 
+	&__card {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-2;
+		height: 100%;
+		max-width: $width;
+		margin: 0 auto;
+	}
+
+	&__result {
+		display: flex;
+		flex: 1 1 0;
+		flex-direction: column;
+		justify-content: center;
+		min-height: 0;
+		text-align: center;
+	}
+
+	// As large as the digits fit. A mono digit is 0.6em wide, which gives the width's limit; the
+	// height's is what the name and the buttons leave.
 	&__time {
-		margin-bottom: 15px;
+		--fit-width: calc(min(100cqi, #{$width}) / (var(--chars) * 0.61));
 
-		h5,
-		h6 {
-			color: rgb(var(--text-color));
-			font-size: 0.9rem;
-			font-weight: 500;
-			opacity: 0.7;
+		font-family: $zt-font-mono;
+		font-size: min(var(--fit-width), (100cqh - 64px) * 0.85, 120px);
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: 0;
+		white-space: nowrap;
+
+		&--plusTwo {
+			color: rgb(var(--warning-color));
 		}
 
-		h4 {
-			color: rgb(var(--text-color));
-			font-size: 2.3rem;
-			font-weight: bold;
-		}
-
-		h6 {
-			font-size: 1rem;
-		}
-
-		&--dnf h4 {
-			color: rgb(var(--error-color)) !important;
-		}
-
-		&--plusTwo h4 {
-			color: rgb(var(--warning-color)) !important;
+		&--dnf {
+			color: rgb(var(--error-color));
 		}
 	}
 
-	&__more {
-		position: absolute;
-		top: 0;
-		right: 0;
+	&__type {
+		margin-top: 2px;
+		color: $zt-text-muted;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		line-height: 1.25;
+		overflow-wrap: anywhere;
+	}
+
+	&__actions,
+	&__group {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-1;
 	}
 
 	&__actions {
-		display: flex;
-		flex-direction: row;
-		position: absolute;
-		bottom: 0;
-		left: 0;
-		width: 100%;
+		flex: none;
 		justify-content: space-between;
-		align-items: center;
+	}
 
-		> * {
-			display: flex;
-			flex-direction: row;
+	// The lowest tiles: tighter lines, and a name's second line takes its height from the digits.
+	@container last-solve (max-height: 130px) {
+		&__card {
+			gap: $zt-space-1;
+		}
 
-			> *:not(:last-child) {
-				margin-right: 5px;
-			}
+		&__time {
+			font-size: min(var(--fit-width), (100cqh - 52px) * 0.9);
+			line-height: 1;
+		}
+
+		&__result--longName &__time {
+			font-size: min(var(--fit-width), (100cqh - 65px) * 0.9);
+		}
+
+		&__type {
+			margin-top: 0;
+			line-height: 1.15;
+		}
+	}
+
+	// A narrow module has no room for the longest "Delete" beside the other three.
+	@container last-solve (max-width: 279px) {
+		&__delete span {
+			display: none;
 		}
 	}
 }

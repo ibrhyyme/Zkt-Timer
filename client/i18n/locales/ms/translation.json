@@ -3427,7 +3427,7 @@
     "view_details": "Lihat Butiran"
   },
   "admin_regular_solvers": {
-    "hint": "Ahli yang menyelesaikan sekurang-kurangnya {{min}} daripada {{days}} hari terakhir, admin dikecualikan",
+    "hint": "Ahli yang menyelesaikan kiub setiap hari selama sekurang-kurangnya {{min}} hari, admin dikecualikan. Belum menyelesaikan hari ini tidak memutuskan rentetan.",
     "hide_pro": "Sembunyikan ahli Pro",
     "count": "Ahli: {{count}}",
     "col_user": "Ahli",
@@ -3443,7 +3443,12 @@
     "gift_failed": "Gagal menghantar mesej",
     "loading": "Memuatkan...",
     "failed": "Gagal memuatkan senarai",
-    "empty": "Tiada ahli yang menyelesaikan pada {{min}} hari dalam tempoh ini"
+    "empty": "Tiada ahli yang menyelesaikan setiap hari selama {{min}} hari",
+    "streak": "{{count}} hari berturut-turut",
+    "remove": "Buang daripada senarai",
+    "removed_toast": "{{username}} dibuang daripada senarai",
+    "undo": "Buat asal",
+    "remove_failed": "Senarai tidak dapat diubah"
   },
   "admin_nav": {
     "audit_log": "Log Audit",
@@ -3808,6 +3813,8 @@
     "action_account_delete": "Padam akaun",
     "action_push_send": "Hantar pemberitahuan",
     "action_pro_gift_offer": "Tawaran hadiah Pro",
+    "action_regular_solver_hide": "Buang daripada penyelesai kerap",
+    "action_regular_solver_show": "Kembalikan ke penyelesai kerap",
     "action_reports_resolve": "Tutup laporan",
     "action_support_ticket_resolve": "Tutup tiket sokongan",
     "action_site_config_update": "Tetapan laman",
@@ -6690,6 +6697,9 @@
   },
   "cancel_question": {
     "body": "Hai, saya İbrahim, pembangun ZKT Timer. Saya nampak anda sudah membatalkan langganan Pro, tidak mengapa. Kami sedang berusaha menjadikan aplikasi ini lebih baik, jadi kami akan sangat terbantu kalau tahu sebab anda membatalkannya. Kalau sudi berkongsi, anda boleh tulis kepada saya di sini."
+  },
+  "pro_thanks": {
+    "body": "Hai! Terima kasih kerana melanggan Pro. Semua ciri Pro disenaraikan di zktimer.app/pro. Kalau ada yang anda kurang pasti, anda boleh menulis di sini."
   },
   "welcome_message": {
     "body": "Hai {{name}}, apa khabar? Saya {{sender}}, pembangun timer ini. Saya harap anda sukakan aplikasi ini, banyak fungsi menanti anda. Jika ada sebarang masalah atau idea, hubungi saya di Tetapan Akaun > Bantuan. Btw, dari mana anda tahu tentang ZKT Timer?",

@@ -75,6 +75,12 @@ model UserAccount {
   /// When the member was asked why they stopped their Pro subscription
   /// (services/cancel_question.ts). Once per person; doubles as the claim.
   cancel_asked_at            DateTime?
+  /// When the member was thanked for buying Pro (services/pro_thanks.ts). Once per person;
+  /// doubles as the claim.
+  pro_thanked_at             DateTime?
+  /// When an admin took the member off the regular solvers list
+  /// (AdminReport.resolver setRegularSolverHidden). Null while they may be listed.
+  regular_solver_hidden_at   DateTime?
   action_log                 ActionLog[]
   admin_actions_done            AdminAuditLog[]         @relation("admin_audit_actor")
   admin_actions_received        AdminAuditLog[]         @relation("admin_audit_target")

@@ -3459,7 +3459,7 @@
     "view_details": "Tingnan ang Detalye"
   },
   "admin_regular_solvers": {
-    "hint": "Mga member na nag-solve nang kahit {{min}} sa nakaraang {{days}} araw, hindi kasama ang admins",
+    "hint": "Mga member na araw-araw nag-solve nang hindi bababa sa {{min}} araw, hindi kasama ang admins. Hindi napuputol ang streak kung wala pang solve ngayong araw.",
     "hide_pro": "Itago ang Pro members",
     "count": "Mga Member: {{count}}",
     "col_user": "Member",
@@ -3475,7 +3475,12 @@
     "gift_failed": "Hindi maipadala ang mensahe",
     "loading": "Naglo-load...",
     "failed": "Hindi ma-load ang listahan",
-    "empty": "Walang member na nag-solve nang {{min}} araw sa panahong ito"
+    "empty": "Walang member na araw-araw nag-solve nang {{min}} araw",
+    "streak": "{{count}} araw na sunod-sunod",
+    "remove": "Alisin sa listahan",
+    "removed_toast": "Inalis sa listahan si {{username}}",
+    "undo": "I-undo",
+    "remove_failed": "Hindi mabago ang listahan"
   },
   "admin_nav": {
     "audit_log": "Audit Log",
@@ -3843,6 +3848,8 @@
     "action_account_delete": "I-delete ang account",
     "action_push_send": "Magpadala ng notification",
     "action_pro_gift_offer": "Alok ng regalong Pro",
+    "action_regular_solver_hide": "Pag-alis sa mga regular na solver",
+    "action_regular_solver_show": "Pagbalik sa mga regular na solver",
     "action_reports_resolve": "Isara ang reports",
     "action_support_ticket_resolve": "Isara ang support ticket",
     "action_site_config_update": "Setting ng site",
@@ -6728,6 +6735,9 @@
   },
   "cancel_question": {
     "body": "Hi, ako si İbrahim, ang developer ng ZKT Timer. Nakita kong kinansela mo ang Pro subscription mo, okay lang iyon. Sinisikap naming pagandahin pa ang app, kaya malaking tulong sa amin kung malalaman namin kung bakit mo kinansela. Kung gusto mong i-share, pwede mo akong sulatan dito."
+  },
+  "pro_thanks": {
+    "body": "Hi! Salamat sa Pro membership mo. Nasa zktimer.app/pro ang lahat ng kasama sa Pro. Kung may hindi malinaw, puwede kang sumulat sa amin dito."
   },
   "welcome_message": {
     "body": "Hi {{name}}, kumusta? Ako si {{sender}}, ang developer ng timer. Sana nagugustuhan mo ang app ko, marami pang naghihintay para sa iyo dito. Kung may problema ka o may naiisip na idea, pwede mo akong kontakin mula sa Account Settings > Support. Nga pala, saan mo nalaman ang tungkol sa ZKT Timer?",

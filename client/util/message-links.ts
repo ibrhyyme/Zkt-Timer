@@ -10,8 +10,23 @@
 export type MessageSegment = {type: 'text'; value: string} | {type: 'link'; href: string; label: string};
 
 // Deliberately narrow: an explicit http(s) scheme, or a bare `www.` host. Matching
-// every dotted word would turn "3.  Sonra U R U' R'" and file names into links.
-const URL_PATTERN = /(?:https?:\/\/|www\.)[^\s<>"'`]+/gi;
+// every dotted word would turn "3.  Sonra U R U' R'" and file names into links. Our own
+// pages are the one exception: `zktimer.app/...` works without a scheme.
+const URL_PATTERN = /(?:https?:\/\/|www\.|zktimer\.app\/)[^\s<>"'`]+/gi;
+
+// A character that makes a bare `zktimer.app/` the tail of another address or word.
+// Checked by hand because iOS before 16.4 cannot parse a regex lookbehind.
+const JOINED_BEFORE = /[\p{L}\p{N}_.@:/\\-]/u;
+
+// The only links that may open inside the native app. Members write to each other, so a
+// page that does something with its address (gift code, sign-in, OAuth, settings) must
+// never be here: those stay in the external browser.
+const IN_APP_PAGES = new Map([['https://zktimer.app/pro', '/pro']]);
+
+/** The route for a link that opens inside the native app, or null for the browser. */
+export function inAppPage(href: string): string | null {
+	return IN_APP_PAGES.get(href) ?? null;
+}
 
 // Trailing punctuation almost always belongs to the sentence, not the address.
 const TRAILING_JUNK = /[.,;:!?'"]+$/;
@@ -77,7 +92,9 @@ export function parseMessageBody(body: string): MessageSegment[] {
 
 	while ((match = URL_PATTERN.exec(body)) !== null) {
 		const label = trimTrailing(match[0]);
-		const href = label ? toSafeHref(label) : null;
+		const joined =
+			/^zktimer/i.test(match[0]) && match.index > 0 && JOINED_BEFORE.test(body[match.index - 1]);
+		const href = label && !joined ? toSafeHref(label) : null;
 
 		// Rewind so the punctuation that was trimmed off is still rendered as text.
 		URL_PATTERN.lastIndex = match.index + (label.length || match[0].length);

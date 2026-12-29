@@ -15,7 +15,7 @@ import {b, I18N_LOCALE_MAP, formatDateRange, formatDayMonth, foldText, countryFl
 import {awaitsApproval, displayZktStatus, isPastCompetition, localTodayStr} from './competition-past';
 import CompEventFilter from './CompEventFilter';
 import {getEventFilter, setEventFilter} from './eventFilterStorage';
-import {continentKey, getHomeCountry, getRegionFilter, isCountry, matchesRegion, setHomeCountry, setRegionFilter} from './competition-region';
+import {COUNTRY_SEARCH_WORDS, continentKey, getHomeCountry, getRegionFilter, isCountry, matchesRegion, setHomeCountry, setRegionFilter} from './competition-region';
 import SelectMenu from '../../common/select_menu/SelectMenu';
 import {WCA_CONTINENTS, WCA_COUNTRIES} from '../../../../shared/wca_geo';
 import {countryName} from '../../../util/country-name';
@@ -576,12 +576,18 @@ export default function CompetitionList() {
 		return () => timers.forEach(clearTimeout);
 	}, [listPrefetchKey]);
 
-	// Country names in the reader's language, sorted the way that language sorts.
+	// Country names in the reader's language, sorted the way that language sorts. A search
+	// also finds a country by its English name, the one WCA pages carry, and by its everyday
+	// name where that differs.
 	const countryOptions = useMemo(
 		() =>
-			WCA_COUNTRIES.map((c) => ({iso2: c.iso2, name: countryName(c.iso2, locale)}))
+			WCA_COUNTRIES.map((c) => ({iso2: c.iso2, name: countryName(c.iso2, locale), english: c.name}))
 				.sort((x, y) => x.name.localeCompare(y.name, locale))
-				.map((c) => ({value: c.iso2, label: `${countryFlag(c.iso2)} ${c.name}`})),
+				.map((c) => ({
+					value: c.iso2,
+					label: `${countryFlag(c.iso2)} ${c.name}`,
+					keywords: [c.name, c.english, ...(COUNTRY_SEARCH_WORDS[c.iso2] ?? [])],
+				})),
 		[locale]
 	);
 	// The home picker offers only countries with something ahead: picking one with
@@ -895,11 +901,15 @@ export default function CompetitionList() {
 						value={region}
 						onChange={changeRegion}
 						ariaLabel={t('my_schedule.filter_by_region')}
+						searchable
 						groups={[
 							{options: [{value: '', label: t('my_schedule.region_world')}]},
 							{
 								header: t('my_schedule.region_continents'),
-								options: WCA_CONTINENTS.map((c) => ({value: c.id, label: t(continentKey(c.id))})),
+								options: WCA_CONTINENTS.map((c) => {
+									const name = t(continentKey(c.id));
+									return {value: c.id, label: name, keywords: [name, c.name]};
+								}),
 							},
 							{header: t('my_schedule.region_countries'), options: countryOptions},
 						]}

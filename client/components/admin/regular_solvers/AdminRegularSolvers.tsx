@@ -12,7 +12,7 @@ import IconButton from '../../common/icon_button/IconButton';
 import AvatarImage from '../../common/avatar/avatar_image/AvatarImage';
 import {openDirectMessage} from '../../../util/chat-bubbles';
 import {countryName} from '../../../util/country-name';
-import {toastError, toastSuccess} from '../../../util/toast';
+import {toastError, toastSuccess, toastSuccessWithAction} from '../../../util/toast';
 import {openManageUser} from '../manage_user/manage_user_util';
 import '../users/AdminUsers.scss';
 import '../pro_users/AdminProUsers.scss';
@@ -51,13 +51,18 @@ const SEND_PRO_GIFT_OFFER_MUTATION = gql`
 	}
 `;
 
-/** The server's window (REGULAR_SOLVER_DAYS): today and the 29 days before it. */
-const WINDOW_DAYS = 30;
-/** The server's REGULAR_SOLVER_MIN_DAYS: the bar for the Pro gift (owner, 2026-12-09). */
+const SET_HIDDEN_MUTATION = gql`
+	mutation SetRegularSolverHidden($userId: String!, $hidden: Boolean!) {
+		setRegularSolverHidden(userId: $userId, hidden: $hidden)
+	}
+`;
+
+/** The server's REGULAR_SOLVER_MIN_DAYS: the bar for the Pro gift (owner, 2026-12-29). */
 const MIN_DAYS = 15;
 const PAGE_SIZE = 50;
 
 interface Row {
+	/** Days in a row, up to today or yesterday. */
 	active_days: number;
 	solve_count: number;
 	last_solve_at: string;
@@ -73,9 +78,9 @@ interface Row {
 }
 
 /**
- * Members who solve nearly every day, for the owner to write to (owner, 2026-12-09: the
- * 3-month Pro gifts). The most days with a solve in the last 30 first, then the most solves;
- * those already holding Pro are hidden unless asked for.
+ * Members who solve every day, for the owner to write to (owner, 2026-12-09: the 3-month
+ * Pro gifts). The longest streak first, then the most solves in it; those already holding
+ * Pro are hidden unless asked for, those taken off the list stay off.
  */
 export default function AdminRegularSolvers() {
 	const {t, i18n} = useTranslation();
@@ -87,6 +92,12 @@ export default function AdminRegularSolvers() {
 	// Offers sent from this page, so a row shows it without a refetch.
 	const [offered, setOffered] = React.useState<Record<string, string>>({});
 	const [sending, setSending] = React.useState<string | null>(null);
+	// Taken off the list from this page, so an undo puts the row back in its place.
+	const [hidden, setHidden] = React.useState<Record<string, boolean>>({});
+	const [reload, setReload] = React.useState(0);
+	// The undo is pressed later, when the list may have been fetched again without the row.
+	const latestRows = React.useRef(rows);
+	latestRows.current = rows;
 
 	React.useEffect(() => {
 		let cancelled = false;
@@ -104,7 +115,7 @@ export default function AdminRegularSolvers() {
 		return () => {
 			cancelled = true;
 		};
-	}, [hidePro]);
+	}, [hidePro, reload]);
 
 	// One press sends the Pro gift offer in the member's language (owner, 2026-12-09).
 	async function sendGiftOffer(user: Row['user']) {
@@ -122,7 +133,27 @@ export default function AdminRegularSolvers() {
 		}
 	}
 
-	const all = rows || [];
+	async function changeHidden(user: Row['user'], hide: boolean) {
+		setHidden((prev) => ({...prev, [user.id]: hide}));
+		try {
+			await gqlMutate(SET_HIDDEN_MUTATION, {userId: user.id, hidden: hide});
+			if (hide) {
+				toastSuccessWithAction(
+					t('admin_regular_solvers.removed_toast', {username: user.username}),
+					t('admin_regular_solvers.undo'),
+					() => changeHidden(user, false)
+				);
+			} else if (!latestRows.current?.some((row) => row.user.id === user.id)) {
+				setReload((n) => n + 1);
+			}
+		} catch (err: any) {
+			console.error('regular solver list change failed:', err);
+			setHidden((prev) => ({...prev, [user.id]: !hide}));
+			toastError(err?.message || t('admin_regular_solvers.remove_failed'));
+		}
+	}
+
+	const all = (rows || []).filter((row) => !hidden[row.user.id]);
 	const pageCount = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
 	const safePage = Math.min(page, pageCount - 1);
 	const pageRows = all.slice(safePage * PAGE_SIZE, (safePage + 1) * PAGE_SIZE);
@@ -161,7 +192,7 @@ export default function AdminRegularSolvers() {
 					</td>
 					<td className="zt-admin-users__cell">
 						<div className="zt-admin-users__date-main">
-							{row.active_days} / {WINDOW_DAYS}
+							{t('admin_regular_solvers.streak', {count: row.active_days})}
 						</div>
 					</td>
 					<td className="zt-admin-users__cell">
@@ -191,17 +222,23 @@ export default function AdminRegularSolvers() {
 							/>
 						)}
 					</td>
-					<td className="zt-admin-users__cell">
-						<IconButton
-							icon={<ChatCircleText weight="bold" />}
-							label={t('admin_dashboard.send_message')}
-							size="sm"
-							variant="ghost"
-							onClick={(e) => {
-								e.stopPropagation();
-								openDirectMessage(history, user);
-							}}
-						/>
+					<td className="zt-admin-users__cell" onClick={(e) => e.stopPropagation()}>
+						<div className="zt-admin-pro-users__actions">
+							<IconButton
+								icon={<ChatCircleText weight="bold" />}
+								label={t('admin_dashboard.send_message')}
+								size="sm"
+								variant="ghost"
+								onClick={() => openDirectMessage(history, user)}
+							/>
+							<Button
+								small
+								gray
+								noMargin
+								text={t('admin_regular_solvers.remove')}
+								onClick={() => changeHidden(user, true)}
+							/>
+						</div>
 					</td>
 				</tr>
 			);
@@ -209,15 +246,15 @@ export default function AdminRegularSolvers() {
 	}
 
 	return (
-		<div className="zt-admin-users zt-admin-pro-users">
+		<div className="zt-admin-users zt-admin-pro-users zt-admin-pro-users--dense">
 			<div className="zt-admin-users__container">
 				<div className="zt-admin-pro-users__toolbar">
-					<div className="zt-admin-pro-users__total">{t('admin_regular_solvers.hint', {days: WINDOW_DAYS, min: MIN_DAYS})}</div>
+					<div className="zt-admin-pro-users__total">{t('admin_regular_solvers.hint', {min: MIN_DAYS})}</div>
 					<label className="zt-admin-pro-users__filter">
 						<span>{t('admin_regular_solvers.hide_pro')}</span>
 						<Switch on={hidePro} onChange={setHidePro} />
 					</label>
-					{rows && <div className="zt-admin-pro-users__total">{t('admin_regular_solvers.count', {count: rows.length})}</div>}
+					{rows && <div className="zt-admin-pro-users__total">{t('admin_regular_solvers.count', {count: all.length})}</div>}
 				</div>
 
 				<div className="zt-admin-users__table-wrapper">

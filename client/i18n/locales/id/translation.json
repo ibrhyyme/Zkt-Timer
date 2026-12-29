@@ -3427,7 +3427,7 @@
     "view_details": "Lihat Detail"
   },
   "admin_regular_solvers": {
-    "hint": "Member yang melakukan solve setidaknya {{min}} dari {{days}} hari terakhir, tidak termasuk admin",
+    "hint": "Member yang solve setiap hari selama setidaknya {{min}} hari, tidak termasuk admin. Belum solve hari ini tidak memutus rentetan.",
     "hide_pro": "Sembunyikan member Pro",
     "count": "Member: {{count}}",
     "col_user": "Member",
@@ -3443,7 +3443,12 @@
     "gift_failed": "Gagal mengirim pesan",
     "loading": "Memuat...",
     "failed": "Gagal memuat daftar",
-    "empty": "Tidak ada member yang solve selama {{min}} hari di periode ini"
+    "empty": "Tidak ada member yang solve setiap hari selama {{min}} hari",
+    "streak": "{{count}} hari berturut-turut",
+    "remove": "Hapus dari daftar",
+    "removed_toast": "{{username}} dihapus dari daftar",
+    "undo": "Urungkan",
+    "remove_failed": "Daftar gagal diubah"
   },
   "admin_nav": {
     "audit_log": "Log Audit",
@@ -3808,6 +3813,8 @@
     "action_account_delete": "Hapus akun",
     "action_push_send": "Kirim notifikasi",
     "action_pro_gift_offer": "Penawaran hadiah Pro",
+    "action_regular_solver_hide": "Hapus dari cuber reguler",
+    "action_regular_solver_show": "Kembalikan ke cuber reguler",
     "action_reports_resolve": "Tutup laporan",
     "action_support_ticket_resolve": "Tutup tiket bantuan",
     "action_site_config_update": "Pengaturan situs",
@@ -6690,6 +6697,9 @@
   },
   "cancel_question": {
     "body": "Hai, saya İbrahim, pembuat ZKT Timer. Saya lihat kamu membatalkan langganan Pro, tidak apa-apa. Kami sedang berusaha membuat aplikasinya lebih baik, jadi kami akan sangat terbantu kalau tahu kenapa kamu membatalkannya. Kalau mau berbagi, kamu bisa menulis ke saya di sini."
+  },
+  "pro_thanks": {
+    "body": "Hai! Terima kasih sudah berlangganan Pro. Semua fitur Pro tertulis di zktimer.app/pro. Kalau ada yang membingungkan, kamu bisa menulis di sini."
   },
   "welcome_message": {
     "body": "Hai {{name}}, apa kabar? Saya {{sender}}, pembuat timer ini. Semoga kamu suka aplikasinya, ada banyak hal menarik di sini untukmu. Jika ada kendala atau ide, kamu bisa menghubungi saya lewat Pengaturan Akun > Bantuan. Ngomong-ngomong, tahu ZKT Timer dari mana ya?",

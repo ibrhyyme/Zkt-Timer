@@ -21,7 +21,7 @@ const BUILDER: Reference = {
 	project: 'ZKT Timer',
 	user: 'ibrhyyme',
 	username: 'ibrhyyme',
-	link: '',
+	link: 'https://github.com/ibrhyyme/Zkt-Timer',
 	descKey: 'credits.builder_ibrhyyme',
 };
 

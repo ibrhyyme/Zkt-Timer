@@ -3442,7 +3442,7 @@
     "view_details": "Detayları Gör"
   },
   "admin_regular_solvers": {
-    "hint": "Son {{days}} günün en az {{min}} gününde çözüm yapan üyeler, adminler hariç",
+    "hint": "En az {{min}} gündür her gün çözüm yapan üyeler, adminler hariç. Bugün henüz çözmemiş olmak seriyi bozmaz.",
     "hide_pro": "Pro olanları gizle",
     "count": "{{count}} üye",
     "col_user": "Üye",
@@ -3458,7 +3458,12 @@
     "gift_failed": "Mesaj gönderilemedi",
     "loading": "Yükleniyor...",
     "failed": "Liste yüklenemedi",
-    "empty": "Bu aralıkta {{min}} gün çözüm yapan üye yok"
+    "empty": "En az {{min}} gündür her gün çözüm yapan üye yok",
+    "streak": "Arka arkaya {{count}} gün",
+    "remove": "Listeden kaldır",
+    "removed_toast": "{{username}} listeden kaldırıldı",
+    "undo": "Geri al",
+    "remove_failed": "Liste değiştirilemedi"
   },
   "admin_nav": {
     "audit_log": "İşlem Kaydı",
@@ -3826,6 +3831,8 @@
     "action_account_delete": "Hesap silme",
     "action_push_send": "Bildirim gönderme",
     "action_pro_gift_offer": "Pro hediye teklifi",
+    "action_regular_solver_hide": "Düzenli çözenler listesinden kaldırma",
+    "action_regular_solver_show": "Düzenli çözenler listesine geri alma",
     "action_reports_resolve": "Raporları kapatma",
     "action_support_ticket_resolve": "Destek talebini kapatma",
     "action_site_config_update": "Site ayarı",
@@ -6706,6 +6713,9 @@
   },
   "cancel_question": {
     "body": "Selam, ben İbrahim, ZKT Timer'ın geliştiricisiyim. Pro aboneliğini iptal ettiğini gördüm, sorun değil. Uygulamayı daha iyi bir hale getirmek için uğraşıyoruz, bu yüzden neden iptal ettiğini öğrenebilirsek çok işimize yarar. Paylaşmak istersen buradan yazabilirsin."
+  },
+  "pro_thanks": {
+    "body": "Merhaba! Pro aboneliğin için teşekkür ederiz. Pro ile gelen özelliklerin hepsi zktimer.app/pro sayfasında yazıyor. Takıldığın bir şey olursa buradan yazabilirsin."
   },
   "welcome_message": {
     "body": "Merhaba {{name}}, nasılsın? Ben {{sender}}, timer'ın geliştiricisiyim. Umarım uygulamamı beğenirsin, birçok özellik seni bekliyor. Bir sorun ya da önerin olursa Hesap Ayarları > Destek kısmından bana ulaşabilirsin. Bu arada ZKT Timer'ı nereden duydun?",

@@ -20,6 +20,7 @@ class ZKTBridgeViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(NativeCalendarPlugin())
         bridge?.registerPluginInstance(MediaSaverPlugin())
         bridge?.registerPluginInstance(safeAreaPlugin)
+        bridge?.registerPluginInstance(LandscapeHoldPlugin())
 
         // The page itself never rubber-bands (feedback 2.0). The web layer asks for the
         // same with `overscroll-behavior: none` on html/body, but WebKit only honours that
@@ -39,6 +40,11 @@ class ZKTBridgeViewController: CAPBridgeViewController {
             name: .capacitorDecidePolicyForNavigationAction,
             object: nil
         )
+    }
+
+    // Capacitor builds this from Info.plist, which allows an iPhone portrait only.
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+        return LandscapeHoldPlugin.isOn ? .landscape : super.supportedInterfaceOrientations
     }
 
     // WebKit can leave env(safe-area-inset-*) at 0 for the whole session; the web

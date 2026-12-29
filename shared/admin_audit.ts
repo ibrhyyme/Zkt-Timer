@@ -16,6 +16,8 @@ export const ADMIN_AUDIT_ACTIONS = [
 	'user_data_export',
 	'push_send',
 	'pro_gift_offer',
+	'regular_solver_hide',
+	'regular_solver_show',
 	'reports_resolve',
 	'support_ticket_resolve',
 	'site_config_update',

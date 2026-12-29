@@ -61,6 +61,25 @@ html {
 	z-index: 10000000;
 }
 
+.#{$namespace}-toast-action {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+
+	&__button {
+		flex-shrink: 0;
+		margin-left: auto;
+		padding: 8px 12px;
+		border: 0;
+		border-radius: $zt-radius-md;
+		background-color: rgba(var(--text-color), 0.16);
+		color: rgb(var(--text-color));
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+}
+
 .Toastify__toast {
 	background-color: rgb(var(--background-color));
 	z-index: 1000000000;

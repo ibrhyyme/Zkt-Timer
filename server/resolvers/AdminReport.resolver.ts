@@ -1,5 +1,5 @@
 import {Prisma} from '@prisma/client';
-import {Arg, Authorized, Int, Query, Resolver} from 'type-graphql';
+import {Arg, Authorized, Ctx, Int, Mutation, Query, Resolver} from 'type-graphql';
 import {Role} from '../middlewares/auth';
 import {getPrisma} from '../database';
 import GraphQLError from '../util/graphql_error';
@@ -12,6 +12,9 @@ import {
 	GrowthCountry,
 } from '../schemas/AdminReport.schema';
 import {classifyMembership} from '../util/pro_membership';
+import {GraphQLContext} from '../@types/interfaces/server.interface';
+import {recordAdminAction} from '../services/admin_audit';
+import {findRegularSolvers} from '../services/regular_solvers';
 
 type GrowthMetric = 'signups' | 'solves';
 
@@ -25,12 +28,6 @@ const SOLVE_LOCAL = Prisma.sql`((s.created_at AT TIME ZONE 'UTC') AT TIME ZONE '
 const TIMER_SOLVE = Prisma.sql`(s.trainer_name IS NULL OR s.trainer_name = '')`;
 
 const COUNTRY_LIMIT = 15;
-
-/** The regular solvers list: today and the 29 Istanbul days before it, at most this many rows. */
-export const REGULAR_SOLVER_DAYS = 30;
-/** The bar for the Pro gift (owner, 2026-12-09: "30'da 15"): fewer solving days are not listed. */
-export const REGULAR_SOLVER_MIN_DAYS = 15;
-const REGULAR_SOLVER_LIMIT = 300;
 
 interface RawBucket {
 	key: string;
@@ -222,54 +219,15 @@ export class AdminReportResolver {
 	}
 
 	/**
-	 * Members who solve nearly every day: the days of the last 30 with a timer solve,
-	 * most first, then the solve count. A day is when the solve was done (ended_at,
-	 * Istanbul calendar), and only solves done after signing up count: solves made
-	 * before that (timed without an account, or imported from another timer) arrive
-	 * with their own dates and gave a days-old member 15 days. s.created_at only
-	 * narrows the scan to rows written inside the window (its index). Only members with
-	 * at least REGULAR_SOLVER_MIN_DAYS solving days are listed. Admins are left out, and
-	 * with hidePro so is anyone holding Pro or Premium.
+	 * Members who solve every day (services/regular_solvers.ts). Admins are left out, so are
+	 * members taken off the list, and with hidePro anyone holding Pro or Premium.
 	 */
 	@Authorized([Role.ADMIN])
 	@Query(() => [AdminRegularSolverRow])
 	async adminRegularSolvers(
 		@Arg('hidePro', {nullable: true, defaultValue: true}) hidePro?: boolean,
 	): Promise<AdminRegularSolverRow[]> {
-		const tierFilter = hidePro === false ? Prisma.empty : Prisma.sql`AND NOT (u.is_pro OR u.is_premium)`;
-		const rows = await getPrisma().$queryRaw<
-			Array<{user_id: string; active_days: number; solve_count: number; last_solve_at: Date}>
-		>`
-			WITH bounds AS (
-				SELECT (date_trunc('day', now() AT TIME ZONE 'Europe/Istanbul')
-					- make_interval(days => ${REGULAR_SOLVER_DAYS - 1}::int)) AT TIME ZONE 'Europe/Istanbul' AS since
-			),
-			per_user AS (
-				SELECT s.user_id,
-					COUNT(DISTINCT (t.at AT TIME ZONE 'Europe/Istanbul')::date)::int AS active_days,
-					COUNT(*)::int AS solve_count,
-					MAX(t.at) AS last_solve_at
-				FROM solve s
-				JOIN user_account m ON m.id = s.user_id
-				CROSS JOIN bounds b
-				CROSS JOIN LATERAL (
-					SELECT COALESCE(to_timestamp(s.ended_at / 1000.0), s.created_at AT TIME ZONE 'UTC') AS at
-				) t
-				WHERE ${TIMER_SOLVE}
-					AND s.created_at >= (b.since AT TIME ZONE 'UTC')
-					AND t.at >= b.since
-					AND t.at >= (m.created_at AT TIME ZONE 'UTC')
-					AND t.at < now() + interval '1 hour'
-				GROUP BY s.user_id
-				HAVING COUNT(DISTINCT (t.at AT TIME ZONE 'Europe/Istanbul')::date) >= ${REGULAR_SOLVER_MIN_DAYS}::int
-			)
-			SELECT p.user_id, p.active_days, p.solve_count, p.last_solve_at
-			FROM per_user p
-			JOIN user_account u ON u.id = p.user_id
-			WHERE NOT u.admin ${tierFilter}
-			ORDER BY p.active_days DESC, p.solve_count DESC
-			LIMIT ${REGULAR_SOLVER_LIMIT}::int
-		`;
+		const rows = await findRegularSolvers(hidePro !== false);
 		if (rows.length === 0) return [];
 
 		const users = await getPrisma().userAccount.findMany({
@@ -292,9 +250,30 @@ export class AdminReportResolver {
 			.filter((r) => byId.has(r.user_id))
 			.map((r) => ({
 				user: byId.get(r.user_id) as any,
-				active_days: Number(r.active_days),
-				solve_count: Number(r.solve_count),
+				active_days: r.streak_days,
+				solve_count: r.solve_count,
 				last_solve_at: r.last_solve_at,
 			}));
+	}
+
+	/** Takes a member off the regular solvers list for good, or puts them back (the undo). */
+	@Authorized([Role.ADMIN])
+	@Mutation(() => Boolean)
+	async setRegularSolverHidden(
+		@Ctx() context: GraphQLContext,
+		@Arg('userId') userId: string,
+		@Arg('hidden') hidden: boolean,
+	): Promise<boolean> {
+		const {count} = await getPrisma().userAccount.updateMany({
+			where: {id: userId},
+			data: {regular_solver_hidden_at: hidden ? new Date() : null},
+		});
+		if (count === 0) throw new GraphQLError(ErrorCode.BAD_INPUT, 'User not found');
+		await recordAdminAction({
+			actorId: context.user.id,
+			action: hidden ? 'regular_solver_hide' : 'regular_solver_show',
+			targetUserId: userId,
+		});
+		return true;
 	}
 }

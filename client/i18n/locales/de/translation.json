@@ -3459,7 +3459,7 @@
     "view_details": "Details anzeigen"
   },
   "admin_regular_solvers": {
-    "hint": "Mitglieder mit Solves an mind. {{min}} der letzten {{days}} Tage, ohne Admins",
+    "hint": "Mitglieder, die seit mindestens {{min}} Tagen jeden Tag Solves machen, ohne Admins. Wer heute noch nicht gelöst hat, behält seine Serie.",
     "hide_pro": "Pro-Mitglieder ausblenden",
     "count": "Mitglieder: {{count}}",
     "col_user": "Mitglied",
@@ -3475,7 +3475,12 @@
     "gift_failed": "Nachricht konnte nicht gesendet werden",
     "loading": "Laden...",
     "failed": "Liste konnte nicht geladen werden",
-    "empty": "Kein Mitglied mit Solves an {{min}} Tagen in diesem Zeitraum"
+    "empty": "Kein Mitglied hat {{min}} Tage lang jeden Tag gelöst",
+    "streak": "{{count}} Tage in Folge",
+    "remove": "Von der Liste entfernen",
+    "removed_toast": "{{username}} wurde von der Liste entfernt",
+    "undo": "Rückgängig",
+    "remove_failed": "Liste konnte nicht geändert werden"
   },
   "admin_nav": {
     "audit_log": "Audit-Log",
@@ -3843,6 +3848,8 @@
     "action_account_delete": "Konto löschen",
     "action_push_send": "Benachrichtigung senden",
     "action_pro_gift_offer": "Pro-Geschenkangebot",
+    "action_regular_solver_hide": "Aus Aktive Cuber entfernt",
+    "action_regular_solver_show": "Wieder in Aktive Cuber aufgenommen",
     "action_reports_resolve": "Meldungen schließen",
     "action_support_ticket_resolve": "Support-Ticket schließen",
     "action_site_config_update": "Website-Einstellung",
@@ -6728,6 +6735,9 @@
   },
   "cancel_question": {
     "body": "Hi, ich bin İbrahim, der Entwickler von ZKT Timer. Ich habe gesehen, dass du dein Pro-Abo gekündigt hast, das ist völlig in Ordnung. Wir arbeiten daran, die App besser zu machen, deshalb würde es uns sehr helfen zu wissen, warum du gekündigt hast. Wenn du magst, schreib mir einfach hier."
+  },
+  "pro_thanks": {
+    "body": "Hallo! Danke für deine Pro-Mitgliedschaft. Alles, was zu Pro gehört, steht auf zktimer.app/pro. Wenn du irgendwo nicht weiterkommst, kannst du uns hier schreiben."
   },
   "welcome_message": {
     "body": "Hi {{name}}, wie geht's dir? Ich bin {{sender}}, der Entwickler des Timers. Ich hoffe dir gefällt die App, es gibt einiges zu entdecken! Wenn du ein Problem hast oder eine Idee loswerden willst, erreichst du mich über Kontoeinstellungen > Support. Woher kennst du ZKT Timer eigentlich?",

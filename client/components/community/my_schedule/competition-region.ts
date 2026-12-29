@@ -21,6 +21,15 @@ const MULTI_COUNTRY_CONTINENT: Record<string, string> = {
 	XS: '_South America',
 };
 
+// What people type for a country whose official name they do not use. For the search only,
+// never shown, so these are not translated.
+export const COUNTRY_SEARCH_WORDS: Record<string, string[]> = {
+	AE: ['UAE', 'BAE', 'Dubai'],
+	GB: ['UK', 'England', 'Great Britain', 'İngiltere'],
+	NL: ['Holland'],
+	US: ['USA', 'America', 'ABD'],
+};
+
 export function isCountry(code: string): boolean {
 	return !!COUNTRY_TO_CONTINENT[code];
 }

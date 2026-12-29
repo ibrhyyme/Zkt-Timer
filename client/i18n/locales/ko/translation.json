@@ -3427,7 +3427,7 @@
     "view_details": "자세히 보기"
   },
   "admin_regular_solvers": {
-    "hint": "최근 {{days}}일 중 최소 {{min}}일 이상 솔빙한 회원 (관리자 제외)",
+    "hint": "최소 {{min}}일 동안 하루도 빠짐없이 솔빙한 회원 (관리자 제외). 오늘 아직 솔빙하지 않았어도 연속 기록은 끊기지 않아요.",
     "hide_pro": "Pro 회원 숨기기",
     "count": "회원 수: {{count}}명",
     "col_user": "회원",
@@ -3443,7 +3443,12 @@
     "gift_failed": "메시지를 보내지 못했어요",
     "loading": "불러오는 중...",
     "failed": "목록을 불러오지 못했어요",
-    "empty": "해당 기간에 {{min}}일 이상 솔빙한 회원이 없어요"
+    "empty": "{{min}}일 동안 매일 솔빙한 회원이 없어요",
+    "streak": "{{count}}일 연속",
+    "remove": "목록에서 제거",
+    "removed_toast": "{{username}}님을 목록에서 제거했어요",
+    "undo": "실행 취소",
+    "remove_failed": "목록을 변경하지 못했어요"
   },
   "admin_nav": {
     "audit_log": "감사 로그",
@@ -3808,6 +3813,8 @@
     "action_account_delete": "계정 삭제",
     "action_push_send": "알림 전송",
     "action_pro_gift_offer": "Pro 선물 혜택 제공",
+    "action_regular_solver_hide": "단골 큐버에서 제거",
+    "action_regular_solver_show": "단골 큐버로 되돌리기",
     "action_reports_resolve": "신고 처리",
     "action_support_ticket_resolve": "문의 티켓 처리",
     "action_site_config_update": "사이트 설정",
@@ -6690,6 +6697,9 @@
   },
   "cancel_question": {
     "body": "안녕하세요, ZKT Timer 개발자 İbrahim이에요. Pro 구독을 취소하신 걸 봤어요, 괜찮아요. 저희는 앱을 더 좋게 만들려고 노력하고 있어서, 취소하신 이유를 알 수 있다면 큰 도움이 될 것 같아요. 괜찮으시면 여기에 편하게 적어 주세요."
+  },
+  "pro_thanks": {
+    "body": "안녕하세요! Pro를 구독해 주셔서 감사합니다. Pro에 포함된 기능은 zktimer.app/pro 페이지에 모두 나와 있어요. 막히는 부분이 있으면 여기로 메시지를 보내 주세요."
   },
   "welcome_message": {
     "body": "안녕하세요 {{name}} 님, 반가워요! 타이머 개발자 {{sender}}예요. 앱이 마음에 드셨으면 좋겠어요, 준비된 기능이 정말 많거든요. 문제나 좋은 아이디어가 있다면 계정 설정 > 지원에서 언제든 연락해 주세요. 그런데 혹시 ZKT Timer는 어디서 알게 되셨나요?",

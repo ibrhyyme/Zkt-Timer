@@ -32,6 +32,8 @@ export interface FancyDropdownOption {
 	badge?: React.ReactNode;
 	// A line under the label, e.g. why the row is unavailable. Wraps, unlike the label.
 	description?: React.ReactNode;
+	// The names a searchable SelectMenu finds the row by. Without them, its label.
+	keywords?: string[];
 }
 
 export interface FancyDropdownGroup {

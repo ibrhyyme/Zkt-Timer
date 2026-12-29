@@ -3491,7 +3491,7 @@
     "view_details": "Voir les détails"
   },
   "admin_regular_solvers": {
-    "hint": "Membres ayant résolu au moins {{min}} des {{days}} derniers jours, hors admins",
+    "hint": "Membres qui résolvent chaque jour depuis au moins {{min}} jours, hors admins. Ne pas avoir encore résolu aujourd'hui n'interrompt pas la série.",
     "hide_pro": "Masquer les membres Pro",
     "count": "Membres : {{count}}",
     "col_user": "Membre",
@@ -3507,7 +3507,12 @@
     "gift_failed": "Impossible d'envoyer le message",
     "loading": "Chargement…",
     "failed": "Impossible de charger la liste",
-    "empty": "Aucun membre n'a résolu {{min}} jours sur cette période"
+    "empty": "Aucun membre ne résout chaque jour depuis {{min}} jours",
+    "streak": "{{count}} jours de suite",
+    "remove": "Retirer de la liste",
+    "removed_toast": "{{username}} ne figure plus dans la liste",
+    "undo": "Annuler",
+    "remove_failed": "Impossible de modifier la liste"
   },
   "admin_nav": {
     "audit_log": "Journal d'audit",
@@ -3878,6 +3883,8 @@
     "action_account_delete": "Supprimer le compte",
     "action_push_send": "Envoyer une notification",
     "action_pro_gift_offer": "Offre cadeau Pro",
+    "action_regular_solver_hide": "Retrait des cubeurs réguliers",
+    "action_regular_solver_show": "Retour dans les cubeurs réguliers",
     "action_reports_resolve": "Clôturer les signalements",
     "action_support_ticket_resolve": "Clôturer le ticket d'assistance",
     "action_site_config_update": "Paramètre du site",
@@ -6766,6 +6773,9 @@
   },
   "cancel_question": {
     "body": "Salut, je suis İbrahim, le développeur de ZKT Timer. J'ai vu que tu as annulé ton abonnement Pro, pas de souci. On travaille à améliorer l'appli, alors ça nous aiderait beaucoup de savoir pourquoi tu l'as annulé. Si tu veux m'en parler, tu peux m'écrire ici."
+  },
+  "pro_thanks": {
+    "body": "Salut ! Merci pour ton abonnement Pro. Tout ce que Pro comprend est indiqué sur zktimer.app/pro. Si tu bloques sur quelque chose, tu peux nous écrire ici."
   },
   "welcome_message": {
     "body": "Salut {{name}}, comment vas-tu ? C'est {{sender}}, le créateur du chrono. J'espère que l'appli te plaît, plein de choses t'y attendent ! En cas de souci ou d'idée, écris-moi via Paramètres du compte > Assistance. Au fait, comment as-tu découvert ZKT Timer ?",

@@ -1,4 +1,5 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+import { holdLandscape } from '../../../util/landscape-hold';
 
 // A phone by its short side, the same 600 the native shells use to lock phones upright.
 const UPRIGHT_PHONE = '(orientation: portrait) and (max-width: 599.98px)';
@@ -17,10 +18,19 @@ function read(): 'upright' | 'sideways' | null {
 
 /**
  * Streamer Mode on a phone is a wide screen with one scramble line over giant digits
- * (_TimerStreamerSide.scss). The app keeps phones upright, so there the page itself is drawn
- * turned; a phone browser that already rotated needs only the layout.
+ * (_TimerStreamerSide.scss). The app lays its window on its side for it; an app from before that
+ * plugin keeps the phone upright, so there the page itself is drawn turned. A window already on
+ * its side, a rotated phone browser included, needs only the layout.
  */
 export function useStreamerSide(enabled: boolean): { side: boolean; turned: boolean } {
 	const phone = useSyncExternalStore(subscribe, read, () => null);
+
+	// Follows the mode, not the phone's current side: the window is neither for a moment as it turns.
+	useEffect(() => {
+		if (!enabled) return undefined;
+		holdLandscape(true);
+		return () => holdLandscape(false);
+	}, [enabled]);
+
 	return { side: enabled && !!phone, turned: enabled && phone === 'upright' };
 }

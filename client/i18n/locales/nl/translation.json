@@ -3459,7 +3459,7 @@
     "view_details": "Details bekijken"
   },
   "admin_regular_solvers": {
-    "hint": "Leden met ten minste één solve op minstens {{min}} van de afgelopen {{days}} dagen, exclusief admins",
+    "hint": "Leden die al minstens {{min}} dagen elke dag solven, exclusief admins. Wie vandaag nog niet heeft gesolved, houdt zijn reeks.",
     "hide_pro": "Pro-leden verbergen",
     "count": "Leden: {{count}}",
     "col_user": "Lid",
@@ -3475,7 +3475,12 @@
     "gift_failed": "Kon het bericht niet verzenden",
     "loading": "Laden...",
     "failed": "Kon de lijst niet laden",
-    "empty": "Geen lid heeft op {{min}} dagen gesolved in deze periode"
+    "empty": "Geen lid heeft {{min}} dagen lang elke dag gesolved",
+    "streak": "{{count}} dagen op rij",
+    "remove": "Van de lijst halen",
+    "removed_toast": "{{username}} is van de lijst gehaald",
+    "undo": "Ongedaan maken",
+    "remove_failed": "Kon de lijst niet wijzigen"
   },
   "admin_nav": {
     "audit_log": "Auditlog",
@@ -3843,6 +3848,8 @@
     "action_account_delete": "Account verwijderen",
     "action_push_send": "Melding sturen",
     "action_pro_gift_offer": "Pro-cadeau aanbieden",
+    "action_regular_solver_hide": "Van regelmatige solvers gehaald",
+    "action_regular_solver_show": "Teruggezet bij regelmatige solvers",
     "action_reports_resolve": "Meldingen sluiten",
     "action_support_ticket_resolve": "Supportticket sluiten",
     "action_site_config_update": "Site-instelling",
@@ -6728,6 +6735,9 @@
   },
   "cancel_question": {
     "body": "Hoi, ik ben İbrahim, de maker van ZKT Timer. Ik zag dat je je Pro-abonnement hebt opgezegd, dat is prima. We werken eraan om de app beter te maken, dus het zou ons erg helpen om te weten waarom je hebt opgezegd. Als je het wilt delen, kun je me hier schrijven."
+  },
+  "pro_thanks": {
+    "body": "Hoi! Bedankt voor je Pro-lidmaatschap. Alles wat bij Pro hoort, staat op zktimer.app/pro. Loop je ergens op vast, dan kun je ons hier schrijven."
   },
   "welcome_message": {
     "body": "Hoi {{name}}, hoe gaat het? Ik ben {{sender}}, de maker van de timer. Ik hoop dat je de app fijn vindt, er staat van alles voor je klaar. Loop je ergens tegenaan of heb je een idee, dan kun je me bereiken via Accountinstellingen > Support. Hoe heb je trouwens gehoord over ZKT Timer?",

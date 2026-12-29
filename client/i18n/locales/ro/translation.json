@@ -3491,7 +3491,7 @@
     "view_details": "Vezi detalii"
   },
   "admin_regular_solvers": {
-    "hint": "Membri care au rezolvat în cel puțin {{min}} din ultimele {{days}} zile, fără admini",
+    "hint": "Membri care rezolvă în fiecare zi de cel puțin {{min}} zile, fără admini. Dacă nu au rezolvat încă azi, seria nu se întrerupe.",
     "hide_pro": "Ascunde membrii Pro",
     "count": "Membri: {{count}}",
     "col_user": "Membru",
@@ -3507,7 +3507,12 @@
     "gift_failed": "Nu s-a putut trimite mesajul",
     "loading": "Se încarcă...",
     "failed": "Nu s-a putut încărca lista",
-    "empty": "Niciun membru nu a rezolvat în {{min}} zile în această perioadă"
+    "empty": "Niciun membru nu rezolvă în fiecare zi de {{min}} zile",
+    "streak": "Zile la rând: {{count}}",
+    "remove": "Elimină din listă",
+    "removed_toast": "{{username}} nu mai apare în listă",
+    "undo": "Anulează",
+    "remove_failed": "Lista nu a putut fi modificată"
   },
   "admin_nav": {
     "audit_log": "Jurnal de audit",
@@ -3878,6 +3883,8 @@
     "action_account_delete": "Șterge contul",
     "action_push_send": "Trimite notificare",
     "action_pro_gift_offer": "Ofertă cadou Pro",
+    "action_regular_solver_hide": "Eliminare din rezolvitorii constanți",
+    "action_regular_solver_show": "Readucere la rezolvitorii constanți",
     "action_reports_resolve": "Închide rapoarte",
     "action_support_ticket_resolve": "Închide tichetul de asistență",
     "action_site_config_update": "Setare site",
@@ -6766,6 +6773,9 @@
   },
   "cancel_question": {
     "body": "Salut, sunt İbrahim, dezvoltatorul ZKT Timer. Am văzut că ți-ai anulat abonamentul Pro, nicio problemă. Lucrăm ca să facem aplicația mai bună, așa că ne-ar ajuta mult să știm de ce l-ai anulat. Dacă vrei să-mi spui, îmi poți scrie aici."
+  },
+  "pro_thanks": {
+    "body": "Salut! Îți mulțumim pentru abonamentul Pro. Tot ce include Pro este scris pe zktimer.app/pro. Dacă te blochezi undeva, ne poți scrie aici."
   },
   "welcome_message": {
     "body": "Salut {{name}}, ce faci? Sunt {{sender}}, dezvoltatorul timerului. Sper să-ți placă aplicația mea, te așteaptă multe lucruri faine în ea. Dacă ai vreo problemă sau o idee, îmi poți scrie oricând din Setări cont > Asistență. Apropo, de unde ai auzit de ZKT Timer?",

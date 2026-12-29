@@ -1,9 +1,11 @@
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
+import {useHistory} from 'react-router-dom';
 import {PlayCircle} from 'phosphor-react';
 import block from '../../../styles/bem';
 import {openInAppBrowser} from '../../../util/external-link';
-import {firstYoutubeVideo, parseMessageBody, youtubeThumbnail} from '../../../util/message-links';
+import {firstYoutubeVideo, inAppPage, parseMessageBody, youtubeThumbnail} from '../../../util/message-links';
+import {isNative} from '../../../util/platform';
 import {serverPath} from '../../../util/api-base';
 import './MessageBody.scss';
 
@@ -23,6 +25,8 @@ interface Props {
 	 * nothing and costs a spammer their whole reason for sending it.
 	 */
 	trusted?: boolean;
+	/** Called when a link opens a page of the app itself, so a window over it can close. */
+	onOpenPage?: () => void;
 }
 
 /**
@@ -35,8 +39,9 @@ interface Props {
  * The body is still rendered as text nodes. Nothing here builds HTML from user input,
  * so a message containing markup shows up as the characters that were typed.
  */
-export default function MessageBody({body, compact, trusted = true}: Props) {
+export default function MessageBody({body, compact, trusted = true, onOpenPage}: Props) {
 	const {t} = useTranslation();
+	const history = useHistory();
 	const [coverFailed, setCoverFailed] = useState(false);
 
 	const segments = parseMessageBody(body);
@@ -48,7 +53,14 @@ export default function MessageBody({body, compact, trusted = true}: Props) {
 		// with no way back into the app.
 		e.preventDefault();
 		e.stopPropagation();
-		openInAppBrowser(href);
+		// The in-app browser is signed out, so a member who has Pro would be shown the offer.
+		const page = isNative() ? inAppPage(href) : null;
+		if (page) {
+			history.push(page);
+			onOpenPage?.();
+		} else {
+			openInAppBrowser(href);
+		}
 	}
 
 	return (
@@ -63,7 +75,9 @@ export default function MessageBody({body, compact, trusted = true}: Props) {
 						<a
 							key={i}
 							className={b('link')}
-							href={segment.href}
+							// The app-wide listener (layout/App.tsx) takes every click on another
+							// origin first, so a page of our own needs its route here to reach open().
+							href={(isNative() && inAppPage(segment.href)) || segment.href}
 							target="_blank"
 							// noopener/noreferrer: the opened page must not get a handle on
 							// this tab. nofollow: a DM is not an endorsement, and without it

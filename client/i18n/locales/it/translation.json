@@ -3491,7 +3491,7 @@
     "view_details": "Vedi dettagli"
   },
   "admin_regular_solvers": {
-    "hint": "Membri che hanno risolto in almeno {{min}} degli ultimi {{days}} giorni, esclusi gli admin",
+    "hint": "Membri che risolvono ogni giorno da almeno {{min}} giorni, esclusi gli admin. Non aver ancora risolto oggi non interrompe la serie.",
     "hide_pro": "Nascondi membri Pro",
     "count": "Membri: {{count}}",
     "col_user": "Membro",
@@ -3507,7 +3507,12 @@
     "gift_failed": "Impossibile inviare il messaggio",
     "loading": "Caricamento...",
     "failed": "Impossibile caricare l'elenco",
-    "empty": "Nessun membro attivo per {{min}} giorni in questo periodo"
+    "empty": "Nessun membro risolve ogni giorno da {{min}} giorni",
+    "streak": "{{count}} giorni di fila",
+    "remove": "Rimuovi dall'elenco",
+    "removed_toast": "{{username}} non è più nell'elenco",
+    "undo": "Annulla",
+    "remove_failed": "Impossibile modificare l'elenco"
   },
   "admin_nav": {
     "audit_log": "Registro attività",
@@ -3878,6 +3883,8 @@
     "action_account_delete": "Elimina account",
     "action_push_send": "Invia notifica",
     "action_pro_gift_offer": "Offerta regalo Pro",
+    "action_regular_solver_hide": "Rimozione dai cuber abituali",
+    "action_regular_solver_show": "Ritorno tra i cuber abituali",
     "action_reports_resolve": "Chiudi segnalazioni",
     "action_support_ticket_resolve": "Chiudi ticket di assistenza",
     "action_site_config_update": "Impostazione del sito",
@@ -6766,6 +6773,9 @@
   },
   "cancel_question": {
     "body": "Ciao, sono İbrahim, lo sviluppatore di ZKT Timer. Ho visto che hai annullato l'abbonamento Pro, nessun problema. Stiamo lavorando per migliorare l'app, quindi ci aiuterebbe molto sapere perché l'hai annullato. Se ti va di dirmelo, puoi scrivermi qui."
+  },
+  "pro_thanks": {
+    "body": "Ciao! Grazie per il tuo abbonamento Pro. Tutto ciò che è incluso in Pro si trova su zktimer.app/pro. Se ti blocchi su qualcosa, puoi scriverci qui."
   },
   "welcome_message": {
     "body": "Ciao {{name}}, come va? Sono {{sender}}, lo sviluppatore del timer. Spero ti piaccia, ci sono tantissime funzioni pronte per te. Se riscontri un problema o hai un'idea, puoi contattarmi da Impostazioni account > Supporto. A proposito, come hai conosciuto ZKT Timer?",

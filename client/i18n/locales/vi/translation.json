@@ -3427,7 +3427,7 @@
     "view_details": "Xem chi tiết"
   },
   "admin_regular_solvers": {
-    "hint": "Thành viên có lượt giải ít nhất {{min}} trong {{days}} ngày qua, không tính admin",
+    "hint": "Thành viên giải mỗi ngày trong ít nhất {{min}} ngày, không tính admin. Hôm nay chưa giải thì chuỗi vẫn chưa bị ngắt.",
     "hide_pro": "Ẩn thành viên Pro",
     "count": "Thành viên: {{count}}",
     "col_user": "Thành viên",
@@ -3443,7 +3443,12 @@
     "gift_failed": "Không thể gửi tin nhắn",
     "loading": "Đang tải...",
     "failed": "Không thể tải danh sách",
-    "empty": "Không có thành viên nào giải đủ {{min}} ngày trong giai đoạn này"
+    "empty": "Không có thành viên nào giải mỗi ngày trong {{min}} ngày",
+    "streak": "{{count}} ngày liên tiếp",
+    "remove": "Xóa khỏi danh sách",
+    "removed_toast": "Đã xóa {{username}} khỏi danh sách",
+    "undo": "Hoàn tác",
+    "remove_failed": "Không thể thay đổi danh sách"
   },
   "admin_nav": {
     "audit_log": "Nhật ký kiểm toán",
@@ -3808,6 +3813,8 @@
     "action_account_delete": "Xóa tài khoản",
     "action_push_send": "Gửi thông báo",
     "action_pro_gift_offer": "Đề xuất tặng Pro",
+    "action_regular_solver_hide": "Xóa khỏi cuber tích cực",
+    "action_regular_solver_show": "Đưa lại vào cuber tích cực",
     "action_reports_resolve": "Đóng báo cáo",
     "action_support_ticket_resolve": "Đóng yêu cầu hỗ trợ",
     "action_site_config_update": "Cài đặt trang web",
@@ -6690,6 +6697,9 @@
   },
   "cancel_question": {
     "body": "Chào bạn, mình là İbrahim, lập trình viên của ZKT Timer. Mình thấy bạn đã hủy gói Pro, không sao cả. Bọn mình đang cố gắng làm app tốt hơn, nên biết được lý do bạn hủy sẽ giúp bọn mình rất nhiều. Nếu muốn chia sẻ, bạn cứ nhắn cho mình ở đây."
+  },
+  "pro_thanks": {
+    "body": "Chào bạn! Cảm ơn bạn đã đăng ký Pro. Tất cả tính năng của Pro đều có tại zktimer.app/pro. Nếu gặp vướng mắc gì, bạn có thể nhắn ngay tại đây."
   },
   "welcome_message": {
     "body": "Chào {{name}}, bạn khỏe không? Mình là {{sender}}, lập trình viên của timer này. Hy vọng bạn sẽ thích app, còn nhiều điều thú vị đang chờ bạn khám phá đấy. Nếu gặp lỗi hoặc có ý tưởng mới, bạn có thể nhắn cho mình từ Cài đặt tài khoản > Hỗ trợ. Nhân tiện, bạn biết đến ZKT Timer từ đâu thế?",

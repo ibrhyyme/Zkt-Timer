@@ -1,11 +1,10 @@
-import React from 'react';
+import React, { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import './LastSolve.scss';
 import { useDispatch } from 'react-redux';
-import { Info } from 'phosphor-react';
+import { Info, Trash } from 'phosphor-react';
 import { openModal } from '../../../actions/general';
 import SolveInfo from '../../solve_info/SolveInfo';
-import Scramble from '../scramble/ScrambleVisual';
 import { getTimeString } from '../../../util/time';
 import { fetchLastSolve, fetchSolve, FilterSolvesOptions } from '../../../db/solves/query';
 import { toggleDnfSolveDb, togglePlusTwoSolveDb } from '../../../db/solves/operations';
@@ -13,7 +12,7 @@ import { deleteSolveDb } from '../../../db/solves/update';
 import { useWarmup, warmupLocksSolve } from '../../../lib/warmup/store';
 import block from '../../../styles/bem';
 import { useSolveDb } from '../../../util/hooks/useSolveDb';
-import { getCubeTypeInfoById } from '../../../util/cubes/util';
+import { getCubeTypeBucketLabel } from '../../../util/cubes/util';
 import Button from '../../common/button/Button';
 
 const b = block('last-solve');
@@ -35,18 +34,18 @@ function LastSolve(props: Props) {
 	const lastSolve = fetchLastSolve(filterOptions);
 
 	if (!lastSolve) {
-		return null;
+		return <div className={b({ empty: true })}>{t('timer_modules.no_solves_yet')}</div>;
 	}
 
 	const editLocked = warmupLocksSolve(warmup, lastSolve.id);
 
 	const dnf = lastSolve.dnf;
 	const plusTwo = lastSolve.plus_two;
-	const cubeType = lastSolve.cube_type;
-	const scramble = lastSolve.scramble;
-
 	const time = getTimeString(lastSolve.time);
-	const cubeTypeName = getCubeTypeInfoById(cubeType).name;
+	// A WCA solve is named by its event, as on the solve card.
+	const cubeTypeName = getCubeTypeBucketLabel(lastSolve.cube_type, lastSolve.scramble_subset);
+	// "3x3 CFOP > Last slot + last layer" wraps in a narrow module, up to 42 letters in some languages.
+	const longName = cubeTypeName.length > 30;
 
 	function plusTwoAction() {
 		const dbSolve = fetchSolve(lastSolve.id);
@@ -69,25 +68,34 @@ function LastSolve(props: Props) {
 
 	return (
 		<div className={b()}>
-			<div className={b('top')}>
-				<div className={b('time', { dnf, plusTwo })}>
-					<h5>{t('timer_modules.last_solve')}</h5>
-					<h4>{time}</h4>
-					<h6>{cubeTypeName}</h6>
+			<div className={b('card')}>
+				<div className={b('result', { longName })}>
+					{/* The digits take the size their count leaves room for, see the stylesheet. */}
+					<div className={b('time', { dnf, plusTwo })} style={{ '--chars': time.length } as CSSProperties}>
+						{time}
+					</div>
+					<div className={b('type')}>{cubeTypeName}</div>
 				</div>
-				<div className={b('scramble')}>
-					<Scramble frontFace still width="70px" scramble={scramble} cubeType={cubeType} />
-				</div>
-			</div>
 
-			<div className={b('actions')}>
-				<div>
-					<Button gray icon={<Info weight="bold" />} onClick={showSolveInfo} />
-					<Button gray text="+2" onClick={plusTwoAction} warning={plusTwo} disabled={editLocked} />
-					<Button gray text="DNF" onClick={dnfAction} danger={dnf} disabled={editLocked} />
-				</div>
-				<div>
-					<Button danger flat title={t('timer_modules.delete_solve')} text={t('solve_info.delete')} onClick={deleteAction} disabled={editLocked} />
+				<div className={b('actions')}>
+					<div className={b('group')}>
+						<Button small gray text="+2" onClick={plusTwoAction} warning={plusTwo} disabled={editLocked} />
+						<Button small gray text="DNF" onClick={dnfAction} danger={dnf} disabled={editLocked} />
+					</div>
+					<div className={b('group')}>
+						<Button small transparent icon={<Info weight="bold" />} onClick={showSolveInfo} />
+						<Button
+							small
+							transparent
+							iconFirst
+							className={b('delete')}
+							icon={<Trash weight="bold" />}
+							title={t('timer_modules.delete_solve')}
+							text={t('solve_info.delete')}
+							onClick={deleteAction}
+							disabled={editLocked}
+						/>
+					</div>
 				</div>
 			</div>
 		</div>
