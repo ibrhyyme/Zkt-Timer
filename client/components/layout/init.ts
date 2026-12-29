@@ -52,6 +52,7 @@ import { fetchSiteConfig } from '../../util/hooks/useSiteConfig';
 import { backfillLocalStepRows } from '../../db/solves/local-analysis';
 import { trimHeavyFields } from '../../db/solves/trim_heavy';
 import { refreshCubes } from '../../lib/cubes/sync';
+import { refreshSavedSolves } from '../../lib/saved_solves/sync';
 import { migrateCubeLink } from '../../db/solves/migrate_cube_link';
 import { getDeviceId, initDeviceId } from '../../util/device-id';
 import { markOtherDevicesCheck } from '../timer/other_devices_card/other_devices';
@@ -377,6 +378,7 @@ async function loadNonCriticalData(
 			.catch(() => false)
 			.then(() => migrateCubeLink())
 			.catch((e) => console.error('[Boot] cubes failed:', e));
+		void refreshSavedSolves({ force: true });
 	}
 
 	try {

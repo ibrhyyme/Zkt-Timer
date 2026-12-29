@@ -2988,6 +2988,24 @@
     "split_move_button_other": "솔빙 {{countText}}개 이동",
     "split_done_other": "솔빙 {{countText}}개를 \"{{name}}\"(으)로 이동했어요"
   },
+  "saved_solves": {
+    "save": "솔빙 저장",
+    "unsave": "저장 목록에서 빼기",
+    "saved_toast": "솔빙을 저장했어요. 솔빙 기록 페이지의 저장됨에서 볼 수 있어요.",
+    "saved": "저장됨",
+    "filter": "저장됨",
+    "empty_title": "아직 저장한 솔빙이 없어요",
+    "empty_text": "마음에 드는 솔빙을 열고 카드의 저장 버튼을 누르세요. 저장한 솔빙은 여기에 모여요.",
+    "profile_title": "내가 가장 좋아하는 솔빙",
+    "profile_empty": "저장한 솔빙 중 최대 3개를 고르면 프로필 방문자가 열어 볼 수 있어요. 고르기 전에는 나에게만 보여요.",
+    "choose": "솔빙 고르기",
+    "change": "변경",
+    "pick_text": "저장한 솔빙 중 최대 3개를 고르세요. 프로필을 방문하는 누구나 열어 볼 수 있어요.",
+    "pick_count": "{{n}} / {{max}} 선택됨",
+    "pick_full": "솔빙은 최대 3개까지 고를 수 있어요. 새로 추가하려면 먼저 하나를 빼세요.",
+    "pick_done": "프로필에 표시",
+    "pick_clear": "프로필에서 빼기"
+  },
   "solves_list": {
     "page_title": "솔빙 기록",
     "filter": "필터",

@@ -3046,6 +3046,24 @@
     "split_done_many": "{{countText}} risoluzioni spostate in \"{{name}}\"",
     "split_done_other": "{{countText}} risoluzioni spostate in \"{{name}}\""
   },
+  "saved_solves": {
+    "save": "Salva la risoluzione",
+    "unsave": "Rimuovi dalle salvate",
+    "saved_toast": "Risoluzione salvata. La trovi nella pagina Risoluzioni, in Salvate.",
+    "saved": "Salvata",
+    "filter": "Salvate",
+    "empty_title": "Nessuna risoluzione salvata",
+    "empty_text": "Apri una risoluzione che ti piace e premi il pulsante Salva sulla sua scheda. Le risoluzioni salvate restano qui.",
+    "profile_title": "Le mie risoluzioni preferite",
+    "profile_empty": "Scegli fino a 3 delle risoluzioni che hai salvato, così chi visita il tuo profilo può aprirle. Fino ad allora questo riquadro lo vedi solo tu.",
+    "choose": "Scegli le risoluzioni",
+    "change": "Cambia",
+    "pick_text": "Scegli fino a 3 delle risoluzioni che hai salvato. Chiunque visiti il tuo profilo può aprirle.",
+    "pick_count": "{{n}} / {{max}} selezionate",
+    "pick_full": "Puoi scegliere al massimo 3 risoluzioni. Togline una per aggiungerne un'altra.",
+    "pick_done": "Mostra nel profilo",
+    "pick_clear": "Rimuovi dal profilo"
+  },
   "solves_list": {
     "page_title": "Risoluzioni",
     "filter": "Filtra",

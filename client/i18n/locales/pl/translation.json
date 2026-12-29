@@ -3075,6 +3075,24 @@
     "split_done_many": "Przeniesiono {{countText}} ułożeń do „{{name}}”",
     "split_done_other": "Przeniesiono {{countText}} ułożenia do „{{name}}”"
   },
+  "saved_solves": {
+    "save": "Zapisz ułożenie",
+    "unsave": "Usuń z zapisanych",
+    "saved_toast": "Ułożenie zapisane. Znajdziesz je na stronie Ułożenia, w Zapisanych.",
+    "saved": "Zapisane",
+    "filter": "Zapisane",
+    "empty_title": "Nie masz jeszcze zapisanych ułożeń",
+    "empty_text": "Otwórz ułożenie, które lubisz, i naciśnij przycisk zapisu na jego karcie. Zapisane ułożenia zostają tutaj.",
+    "profile_title": "Moje ulubione ułożenia",
+    "profile_empty": "Wybierz do 3 zapisanych ułożeń, żeby osoby odwiedzające twój profil mogły je otworzyć. Do tego czasu to pole widzisz tylko ty.",
+    "choose": "Wybierz ułożenia",
+    "change": "Zmień",
+    "pick_text": "Wybierz do 3 zapisanych ułożeń. Każdy, kto odwiedzi twój profil, może je otworzyć.",
+    "pick_count": "Wybrano {{n}} / {{max}}",
+    "pick_full": "Możesz wybrać najwyżej 3 ułożenia. Usuń jedno, żeby dodać inne.",
+    "pick_done": "Pokaż w profilu",
+    "pick_clear": "Usuń z profilu"
+  },
   "solves_list": {
     "page_title": "Ułożenia",
     "filter": "Filtruj",

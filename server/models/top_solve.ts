@@ -98,7 +98,8 @@ export function submitTopAverage(user: UserAccount, solves: SolveClientType[]) {
 	});
 }
 
-export function getUserTopSolves(user) {
+/** `own`: the member reads their own records, notes included. */
+export function getUserTopSolves(user, own = false) {
 	return getPrisma().topSolve.findMany({
 		where: {
 			user_id: user.id,
@@ -106,12 +107,15 @@ export function getUserTopSolves(user) {
 		orderBy: {
 			time: 'asc',
 		},
-		include: topSolveInclude,
+		include: own ? {...topSolveInclude, solve: true} : topSolveInclude,
 	});
 }
 
+// Records are read by everyone; the notes on a solve are its owner's.
+const publicSolve = {omit: {notes: true}} as const;
+
 const topSolveInclude = {
-	solve: true,
+	solve: publicSolve,
 	user: {
 		include: {
 			badges: {
@@ -130,11 +134,11 @@ const topSolveInclude = {
 };
 
 const topAverageInclude = {
-	solve_1: true,
-	solve_2: true,
-	solve_3: true,
-	solve_4: true,
-	solve_5: true,
+	solve_1: publicSolve,
+	solve_2: publicSolve,
+	solve_3: publicSolve,
+	solve_4: publicSolve,
+	solve_5: publicSolve,
 	user: {
 		include: {
 			badges: {
@@ -199,7 +203,8 @@ export function getTopSolves(cubeType, page, scrambleSubset?: string | null) {
 	});
 }
 
-export function getUserTopAverages(user) {
+/** `own`: the member reads their own averages, notes included. */
+export function getUserTopAverages(user, own = false) {
 	return getPrisma().topAverage.findMany({
 		where: {
 			user_id: user.id,
@@ -207,7 +212,9 @@ export function getUserTopAverages(user) {
 		orderBy: {
 			time: 'asc',
 		},
-		include: topAverageInclude,
+		include: own
+			? {...topAverageInclude, solve_1: true, solve_2: true, solve_3: true, solve_4: true, solve_5: true}
+			: topAverageInclude,
 	});
 }
 

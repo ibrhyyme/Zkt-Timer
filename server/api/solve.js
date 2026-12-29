@@ -82,10 +82,12 @@ const orderByMap = {
 
 // Both solve reads are open to anyone holding an id or share code. `solve_views` lists
 // who opened the solve and when (viewer_id per row); that is the owner's business, not
-// the next visitor's. The client never selects it, so non-owners get an empty list.
-function hideSolveViewsFromOthers(solve, user) {
+// the next visitor's. The client never selects it, so non-owners get an empty list. The
+// notes are the owner's as well: no card shows them, but the answer carried them.
+function hidePrivatePartsFromOthers(solve, user) {
 	if (solve && (!user || user.id !== solve.user_id)) {
 		solve.solve_views = [];
+		solve.notes = null;
 	}
 	return solve;
 }
@@ -110,7 +112,7 @@ export const queryActions = {
 			});
 		}
 
-		return hideSolveViewsFromOthers(solve, context?.user);
+		return hidePrivatePartsFromOthers(solve, context?.user);
 	},
 
 	solveByShareCode: async (_, {shareCode}, {user, req}) => {
@@ -132,7 +134,7 @@ export const queryActions = {
 
 		// No view is recorded here (see recordSolveView): this query also serves the SSR
 		// prefetch, which reaches the API without the visitor's cookie.
-		return hideSolveViewsFromOthers(solve, user);
+		return hidePrivatePartsFromOthers(solve, user);
 	},
 
 	solveList: async (_, {cubeType, filters, sortBy, page, includeAll}, {user}) => {

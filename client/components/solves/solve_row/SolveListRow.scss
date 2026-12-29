@@ -16,9 +16,9 @@
 	position: relative;
 	margin-bottom: 4px;
 	display: grid;
-	// Not three equal columns. The time is the hero and needs the least room;
-	// the scramble is the longest text and was being squeezed into a third.
-	grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.7fr) minmax(0, 1.5fr);
+	// The picture has a fixed width and takes only that, so a long label ("3x3 > One-Handed")
+	// wraps in its own column instead of running over the time.
+	grid-template-columns: minmax(min-content, 0.85fr) minmax(0, 1fr) 100px;
 
 	// Each row is now a grid cell, so it is narrow again: time and date stack, the
 	// method label and the cube picture sit beside them.
@@ -71,8 +71,38 @@
 	}
 
 	&--selecting {
-		grid-template-columns: 40px minmax(0, 0.8fr) minmax(0, 0.7fr) minmax(0, 1.5fr);
+		grid-template-columns: 40px minmax(min-content, 0.85fr) minmax(0, 1fr) 100px;
 		cursor: default;
+
+		// The box to tick takes the label's room on a phone: the label goes under the time, as on a desktop.
+		@include bp-down($bp-sm) {
+			grid-template-columns: 40px minmax(0, 1fr) 100px;
+			row-gap: $zt-space-1;
+
+			#{$self}__checkbox-area,
+			#{$self}__scramble {
+				grid-row: 1 / span 2;
+			}
+
+			#{$self}__scramble {
+				grid-column: 3;
+			}
+
+			#{$self}__center {
+				grid-area: 2 / 2;
+				justify-content: flex-start;
+			}
+		}
+	}
+
+	// The area takes the click. A click on the box's own label comes back as a second one from its
+	// input, which undid the choice.
+	&__checkbox-area {
+		cursor: pointer;
+
+		> * {
+			pointer-events: none;
+		}
 	}
 
 	// Date and the smart-cube tag sit on one line under the time instead of the
@@ -104,6 +134,16 @@
 		}
 	}
 
+	// In the corner, clear of a long time (1:02.34) and of the puzzle's label beside it.
+	&__saved {
+		position: absolute;
+		top: $zt-space-3;
+		right: $zt-space-3;
+		width: 16px;
+		height: 16px;
+		color: rgb(var(--primary-color));
+	}
+
 	&__time {
 		&--dnf {
 			color: rgb(var(--error-color)) !important;
@@ -115,6 +155,21 @@
 	}
 
 	&__center {
+		.#{$namespace}-common__emblem span {
+			white-space: normal;
+		}
+
+		// The narrowest phones: a time over a minute leaves little for "Megaminx".
+		@media (max-width: 380px) {
+			.#{$namespace}-common__emblem {
+				padding: 3px 7px;
+			}
+
+			.#{$namespace}-common__emblem__body {
+				font-size: 0.85rem;
+			}
+		}
+
 		width: 100%;
 		display: flex;
 		margin-top: 0;

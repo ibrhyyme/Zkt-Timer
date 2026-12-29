@@ -3046,6 +3046,24 @@
     "split_done_many": "{{countText}} résolutions déplacées vers « {{name}} »",
     "split_done_other": "{{countText}} résolutions déplacées vers « {{name}} »"
   },
+  "saved_solves": {
+    "save": "Enregistrer la résolution",
+    "unsave": "Retirer des enregistrées",
+    "saved_toast": "Résolution enregistrée. Tu la retrouveras sur la page Résolutions, dans Enregistrées.",
+    "saved": "Enregistrée",
+    "filter": "Enregistrées",
+    "empty_title": "Aucune résolution enregistrée",
+    "empty_text": "Ouvre une résolution que tu aimes et appuie sur le bouton Enregistrer de sa carte. Tes résolutions enregistrées restent ici.",
+    "profile_title": "Mes résolutions préférées",
+    "profile_empty": "Choisis jusqu'à 3 de tes résolutions enregistrées pour que les visiteurs de ton profil puissent les ouvrir. En attendant, toi seul vois ce cadre.",
+    "choose": "Choisir des résolutions",
+    "change": "Changer",
+    "pick_text": "Choisis jusqu'à 3 de tes résolutions enregistrées. Toute personne qui visite ton profil peut les ouvrir.",
+    "pick_count": "{{n}} / {{max}} sélectionnées",
+    "pick_full": "Tu peux choisir 3 résolutions au maximum. Retires-en une pour en ajouter une autre.",
+    "pick_done": "Afficher sur le profil",
+    "pick_clear": "Retirer du profil"
+  },
   "solves_list": {
     "page_title": "Résolutions",
     "filter": "Filtrer",

@@ -94,6 +94,12 @@
 		}
 	}
 
+	// Two classes: IconButton's ghost variant sets its own colour.
+	&__save--on.#{$namespace}-icon-button,
+	&__save--on.#{$namespace}-icon-button:hover:not(:disabled) {
+		color: rgb(var(--primary-color));
+	}
+
 	// --- A row between hairlines: the scramble, the smart summary ---
 	&__section {
 		padding: $zt-space-3 0;
@@ -138,6 +144,17 @@
 	}
 
 	@include bp-down($bp-sm) {
+		// Seven actions with Edit are 336px; a 360px phone has 328. The icons give up the
+		// missing pixels between them, never below a 32px target.
+		&__actions {
+			min-width: 0;
+
+			> .#{$namespace}-icon-button {
+				flex: 0 1 $zt-control-h-md;
+				min-width: $zt-control-h-sm;
+			}
+		}
+
 		&__head {
 			gap: $zt-space-3;
 		}

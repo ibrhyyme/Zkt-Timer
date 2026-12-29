@@ -1,0 +1,256 @@
+@import '../../../styles/config';
+
+// The profile's chosen solves, and the window they are chosen in.
+.#{$namespace}-favorite-solves {
+	margin-bottom: 20px;
+
+	&__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: $zt-control-h-sm;
+		margin-bottom: $zt-space-3;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 1.125rem;
+		font-weight: 700;
+		color: rgb(var(--text-color));
+	}
+
+	// One, two or three: the row is always full, so a single solve leaves no hole beside it.
+	&__list {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: $zt-space-3;
+	}
+
+	&__card {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: $zt-space-3;
+		min-width: 0;
+		padding: $zt-space-4;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-lg;
+		background: rgb(var(--module-color));
+		color: rgb(var(--text-color));
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+		transition: border-color $zt-transition;
+
+		&:hover {
+			border-color: $zt-control-border-hover;
+		}
+
+		@include zt-focus-ring;
+	}
+
+	&__main {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	&__time {
+		font-family: $zt-font-mono;
+		font-size: 2.25rem;
+		font-weight: 700;
+		line-height: 1.1;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__date {
+		margin-top: $zt-space-1;
+		font-size: 0.875rem;
+		color: $zt-text-muted;
+	}
+
+	&__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-1;
+		margin-top: $zt-space-3;
+	}
+
+	&__visual {
+		flex-shrink: 0;
+		width: 84px;
+	}
+
+	// Only the member sees this, before the first choice.
+	&__empty {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: $zt-space-4 $zt-space-5;
+		padding: $zt-space-4;
+		border: 1px dashed $zt-control-border;
+		border-radius: $zt-radius-lg;
+
+		p {
+			margin: 0;
+			max-width: 60ch;
+			color: $zt-text-muted;
+			line-height: 1.5;
+		}
+
+		@include bp-down($bp-md) {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+}
+
+.#{$namespace}-pick-favorites {
+	display: flex;
+	flex-direction: column;
+
+	// A fixed height on a desktop: the window does not grow or shrink with the list.
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-2;
+		height: min(420px, 50vh);
+		overflow-y: auto;
+		scrollbar-gutter: stable;
+	}
+
+	&__row {
+		display: flex;
+		align-items: center;
+		flex-shrink: 0;
+		gap: $zt-space-3;
+		padding: $zt-space-2 $zt-space-3;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-md;
+		background: $zt-card-bg;
+		color: rgb(var(--text-color));
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+		transition: border-color $zt-transition;
+
+		@include zt-focus-ring;
+
+		&--on {
+			border-color: rgb(var(--primary-color));
+			background: rgba(var(--primary-color), 0.08);
+		}
+
+		// Readable, but plainly not a choice right now.
+		&--blocked {
+			border-style: dashed;
+			background: transparent;
+			color: $zt-text-muted;
+		}
+	}
+
+	&__tick {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 20px;
+		height: 20px;
+		border: 1px solid $zt-control-border-hover;
+		border-radius: $zt-radius-sm;
+
+		svg {
+			width: 14px;
+			height: 14px;
+		}
+	}
+
+	&__row--on &__tick {
+		border-color: rgb(var(--primary-color));
+		background: rgb(var(--primary-color));
+		color: rgb(var(--theme-primary-opposite));
+	}
+
+	&__row--blocked &__tick {
+		border-color: transparent;
+	}
+
+	&__time {
+		min-width: 4.5ch;
+		font-family: $zt-font-mono;
+		font-size: 1.25rem;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__info {
+		display: flex;
+		flex: 1;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: $zt-space-1 $zt-space-2;
+		min-width: 0;
+	}
+
+	&__date {
+		font-size: 0.875rem;
+		color: $zt-text-muted;
+	}
+
+	&__visual {
+		flex-shrink: 0;
+		width: 44px;
+	}
+
+	&__footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: $zt-space-3;
+		min-height: $zt-control-h-lg;
+		margin-top: $zt-space-4;
+
+		> .#{$namespace}-common-button {
+			flex-shrink: 0;
+		}
+	}
+
+	&__count {
+		font-size: 0.9375rem;
+		line-height: 1.4;
+		color: $zt-text-muted;
+
+		&--refused {
+			color: rgb(var(--text-color));
+			font-weight: 600;
+		}
+	}
+
+	&__empty {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: $zt-space-6 $zt-space-4;
+		text-align: center;
+
+		svg {
+			width: 32px;
+			height: 32px;
+			color: $zt-text-muted;
+		}
+
+		h3 {
+			margin: $zt-space-3 0 $zt-space-1;
+			font-size: 1.0625rem;
+			font-weight: 700;
+			color: rgb(var(--text-color));
+		}
+
+		p {
+			max-width: 340px;
+			margin: 0;
+			color: $zt-text-muted;
+			line-height: 1.5;
+		}
+	}
+}

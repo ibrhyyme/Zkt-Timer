@@ -2988,6 +2988,24 @@
     "split_move_button_other": "Pindah {{countText}} solve",
     "split_done_other": "{{countText}} solve dipindahkan ke \"{{name}}\""
   },
+  "saved_solves": {
+    "save": "Simpan solve",
+    "unsave": "Keluarkan daripada disimpan",
+    "saved_toast": "Solve telah disimpan. Anda boleh melihatnya di halaman Solve, di bahagian Disimpan.",
+    "saved": "Disimpan",
+    "filter": "Disimpan",
+    "empty_title": "Belum ada solve yang disimpan",
+    "empty_text": "Buka solve yang anda suka, kemudian tekan butang simpan pada kadnya. Solve yang anda simpan ada di sini.",
+    "profile_title": "Solve kegemaran saya",
+    "profile_empty": "Pilih sehingga 3 solve yang disimpan supaya pelawat profil anda boleh membukanya. Sebelum itu, hanya anda yang nampak kotak ini.",
+    "choose": "Pilih solve",
+    "change": "Tukar",
+    "pick_text": "Pilih sehingga 3 solve yang disimpan. Sesiapa yang melawat profil anda boleh membukanya.",
+    "pick_count": "{{n}} / {{max}} dipilih",
+    "pick_full": "Anda boleh memilih paling banyak 3 solve. Keluarkan satu dahulu untuk menambah yang lain.",
+    "pick_done": "Tunjukkan di profil",
+    "pick_clear": "Keluarkan daripada profil"
+  },
   "solves_list": {
     "page_title": "Solve",
     "filter": "Tapis",

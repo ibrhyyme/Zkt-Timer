@@ -3017,6 +3017,24 @@
     "split_done_one": "{{countText}} resolución movida a \"{{name}}\"",
     "split_done_other": "{{countText}} resoluciones movidas a \"{{name}}\""
   },
+  "saved_solves": {
+    "save": "Guardar resolución",
+    "unsave": "Quitar de guardadas",
+    "saved_toast": "Resolución guardada. La encuentras en la página Resoluciones, en Guardadas.",
+    "saved": "Guardada",
+    "filter": "Guardadas",
+    "empty_title": "Aún no tienes resoluciones guardadas",
+    "empty_text": "Abre una resolución que te guste y pulsa el botón de guardar en su tarjeta. Las que guardes se quedan aquí.",
+    "profile_title": "Mis resoluciones favoritas",
+    "profile_empty": "Elige hasta 3 de tus resoluciones guardadas para que quienes visiten tu perfil puedan abrirlas. Hasta entonces, solo tú ves este recuadro.",
+    "choose": "Elegir resoluciones",
+    "change": "Cambiar",
+    "pick_text": "Elige hasta 3 de tus resoluciones guardadas. Cualquiera que visite tu perfil puede abrirlas.",
+    "pick_count": "{{n}} / {{max}} seleccionadas",
+    "pick_full": "Puedes elegir 3 resoluciones como máximo. Quita una para añadir otra.",
+    "pick_done": "Mostrar en el perfil",
+    "pick_clear": "Quitar del perfil"
+  },
   "solves_list": {
     "page_title": "Resoluciones",
     "filter": "Filtrar",

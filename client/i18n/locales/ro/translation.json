@@ -3046,6 +3046,24 @@
     "split_done_few": "{{countText}} rezolvări mutate în „{{name}}”",
     "split_done_other": "{{countText}} de rezolvări mutate în „{{name}}”"
   },
+  "saved_solves": {
+    "save": "Salvează rezolvarea",
+    "unsave": "Scoate din salvate",
+    "saved_toast": "Rezolvare salvată. O găsești pe pagina Rezolvări, la Salvate.",
+    "saved": "Salvată",
+    "filter": "Salvate",
+    "empty_title": "Nu ai încă rezolvări salvate",
+    "empty_text": "Deschide o rezolvare care îți place și apasă butonul de salvare de pe cardul ei. Rezolvările salvate rămân aici.",
+    "profile_title": "Rezolvările mele preferate",
+    "profile_empty": "Alege până la 3 dintre rezolvările salvate, ca vizitatorii profilului tău să le poată deschide. Până atunci, doar tu vezi acest chenar.",
+    "choose": "Alege rezolvări",
+    "change": "Schimbă",
+    "pick_text": "Alege până la 3 dintre rezolvările salvate. Oricine îți vizitează profilul le poate deschide.",
+    "pick_count": "{{n}} / {{max}} selectate",
+    "pick_full": "Poți alege cel mult 3 rezolvări. Scoate una ca să adaugi alta.",
+    "pick_done": "Arată în profil",
+    "pick_clear": "Scoate din profil"
+  },
   "solves_list": {
     "page_title": "Rezolvări",
     "filter": "Filtru",

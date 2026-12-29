@@ -22,6 +22,7 @@ import { bucketHasMethodSteps } from '../../../shared/util/solve/solve_steps';
 import SolveCubeTag from './solve_cube/SolveCubeTag';
 import SolveStanding from './solve_standing/SolveStanding';
 import { getSolveDb } from '../../db/solves/init';
+import { forgetSolves } from '../../lib/saved_solves/store';
 import { emitEvent } from '../../util/event_handler';
 import { toastError } from '../../util/toast';
 import { useTranslation } from 'react-i18next';
@@ -239,6 +240,7 @@ export default function SolveInfo(props: Props) {
 				getSolveDb().remove(localSolve);
 				emitEvent('solveDbUpdatedEvent', localSolve);
 			}
+			forgetSolves([id]);
 
 			toastError(t('solve_info.deleted_from_other_device'));
 			onComplete ? onComplete() : dispatch(closeModal());
@@ -359,12 +361,15 @@ export default function SolveInfo(props: Props) {
 	const bucketLabel = getCubeTypeBucketLabel(cubeType, solve.scramble_subset);
 	const cubeTypeInfo = baseCubeTypeInfo ? { ...baseCubeTypeInfo, name: bucketLabel || baseCubeTypeInfo.name } : baseCubeTypeInfo;
 
+	// Not every opener knows whose solve it is (the list of an average on someone's profile does not).
+	const othersSolve = !!solve.user_id && solve.user_id !== me?.id;
+
 	const layoutProps: SolveLayoutProps = {
 		solve,
 		dbSolve,
 		effSolve,
 		user,
-		disabled: !!disabled,
+		disabled: !!disabled || othersSolve,
 		editMode,
 		mobileMode,
 		toggleEditMode,

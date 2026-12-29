@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FilmStrip, ImageSquare, LinkSimple, PaperPlaneRight, ShareNetwork, Trash } from 'phosphor-react';
+import { BookmarkSimple, FilmStrip, ImageSquare, LinkSimple, PaperPlaneRight, ShareNetwork, Trash } from 'phosphor-react';
 import { useDispatch } from 'react-redux';
 import Button from '../../common/button/Button';
 import IconButton from '../../common/icon_button/IconButton';
@@ -18,6 +18,9 @@ import { useMe } from '../../../util/hooks/useMe';
 import { isPro, isProEnabled } from '../../../lib/pro';
 import { cubeVideoSupported, solveHasCubeVideo } from '../../../util/solve-reel/cube_video';
 import { recentMoves } from '../../../util/solve-reel/recent_moves';
+import { toastSuccess } from '../../../util/toast';
+import { useSavedSolves } from '../../../lib/saved_solves/store';
+import { canSaveSolve, setSolveSaved } from '../../../lib/saved_solves/sync';
 import { Solve } from '../../../../server/schemas/Solve.schema';
 
 const b = block('solve-card');
@@ -48,6 +51,7 @@ export default function SolveActions(props: Props) {
 	const me = useMe();
 	const dispatch = useDispatch();
 	const [sendOpen, setSendOpen] = useState(false);
+	const saved = useSavedSolves().saved.includes(solve.id);
 
 	const solveUrl = getApiBase() + '/solve/' + solve.share_code;
 
@@ -84,8 +88,26 @@ export default function SolveActions(props: Props) {
 		dispatch(openModal(<SolveVideoSheet solve={solve} pro={pro} />, { title: t('solve_reel.as_video'), width: 420 }));
 	}
 
+	function toggleSave() {
+		setSolveSaved(solve.id, !saved);
+		// Where saved solves are kept, told once.
+		if (!saved && !localStorage.getItem('zkt_saved_hint')) {
+			localStorage.setItem('zkt_saved_hint', '1');
+			toastSuccess(t('saved_solves.saved_toast'));
+		}
+	}
+
 	return (
 		<div className={b('actions')}>
+			{!disabled && canSaveSolve(solve, me?.id) && (
+				<IconButton
+					variant="ghost"
+					className={b('save', { on: saved })}
+					label={t(saved ? 'saved_solves.unsave' : 'saved_solves.save')}
+					icon={<BookmarkSimple weight={saved ? 'fill' : 'bold'} />}
+					onClick={toggleSave}
+				/>
+			)}
 			{linkShown && (
 				<>
 					<CopyIconButton

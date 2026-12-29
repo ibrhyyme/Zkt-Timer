@@ -3017,6 +3017,24 @@
     "split_done_one": "{{countText}} solve moved to \"{{name}}\"",
     "split_done_other": "{{countText}} solves moved to \"{{name}}\""
   },
+  "saved_solves": {
+    "save": "Save solve",
+    "unsave": "Remove from saved",
+    "saved_toast": "Solve saved. You'll find it under Saved on the Solves page.",
+    "saved": "Saved",
+    "filter": "Saved",
+    "empty_title": "No saved solves yet",
+    "empty_text": "Open a solve you love and press the save button on its card. Your saved solves stay here.",
+    "profile_title": "My favorite solves",
+    "profile_empty": "Pick up to 3 of your saved solves so visitors to your profile can open them. Until you do, only you see this box.",
+    "choose": "Choose solves",
+    "change": "Change",
+    "pick_text": "Pick up to 3 of your saved solves. Anyone who visits your profile can open them.",
+    "pick_count": "{{n}} / {{max}} selected",
+    "pick_full": "You can pick 3 solves at most. Remove one to add another.",
+    "pick_done": "Show on profile",
+    "pick_clear": "Remove from profile"
+  },
   "solves_list": {
     "page_title": "Solves",
     "filter": "Filter",

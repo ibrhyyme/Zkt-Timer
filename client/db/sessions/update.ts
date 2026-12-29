@@ -18,6 +18,7 @@ import { canWriteSync } from '../../lib/sync-gate';
 import { requestPersist } from '../persist';
 import { generateId } from '../../../shared/code';
 import { recordDeletedSolves } from '../../components/daily-goal/helpers/deleted-solves';
+import { forgetSolves } from '../../lib/saved_solves/store';
 import { addToQueue, transformQueue } from '../../util/offline-queue';
 import { requestQueueFlush } from '../../util/offline-sync';
 import { isConnectivityError } from '../../util/offline-replay';
@@ -169,6 +170,7 @@ export async function deleteSessionDb(session: Session, onConfirmed?: () => void
 		session_id: session.id,
 	});
 	recordDeletedSolves(removedSolves);
+	forgetSolves(removedSolves.map((s) => s.id));
 
 	postProcessDbUpdate(session, true, true);
 	updateLocalDbOrderValueForAllSessions();
@@ -198,6 +200,7 @@ export async function bulkDeleteSessionsDb(ids: string[], onConfirmed?: () => vo
 	sessionDb.removeWhere((s) => ids.includes(s.id));
 	solveDb.removeWhere((s) => ids.includes(s.session_id));
 	recordDeletedSolves(removedSolves);
+	forgetSolves(removedSolves.map((s) => s.id));
 
 	const remainingIds = fetchSessions().map((s) => s.id);
 	for (let i = 0; i < remainingIds.length; i += 1) {

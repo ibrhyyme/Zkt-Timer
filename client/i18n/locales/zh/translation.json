@@ -2991,6 +2991,24 @@
     "split_done_one": "{{countText}} 次还原已移到“{{name}}”",
     "split_done_other": "{{countText}} 次还原已移到“{{name}}”"
   },
+  "saved_solves": {
+    "save": "收藏这次还原",
+    "unsave": "取消收藏",
+    "saved_toast": "已收藏。可在还原记录页面的“已收藏”中查看。",
+    "saved": "已收藏",
+    "filter": "已收藏",
+    "empty_title": "还没有收藏的还原",
+    "empty_text": "打开一次你喜欢的还原，点击卡片上的收藏按钮。收藏的还原都会放在这里。",
+    "profile_title": "我最喜欢的还原",
+    "profile_empty": "从收藏的还原中最多选 3 个，查看你个人资料的人就能打开。选择之前，这一栏只有你能看到。",
+    "choose": "选择还原",
+    "change": "更改",
+    "pick_text": "从收藏的还原中最多选 3 个。任何查看你个人资料的人都能打开。",
+    "pick_count": "已选 {{n}} / {{max}}",
+    "pick_full": "最多只能选 3 个还原。要添加新的，请先移除一个。",
+    "pick_done": "在个人资料中显示",
+    "pick_clear": "从个人资料中移除"
+  },
   "solves_list": {
     "page_title": "还原记录",
     "filter": "筛选",

@@ -27,6 +27,7 @@ import { canWriteSync } from '../../lib/sync-gate';
 import { syncAnonSolveCount } from '../../util/anon-mode';
 import { addSolveTombstones } from '../../util/solve-tombstones';
 import { recordDeletedSolves } from '../../components/daily-goal/helpers/deleted-solves';
+import { forgetSolves } from '../../lib/saved_solves/store';
 import { stripLokiJsMetadata } from '../lokijs';
 import { localStepRowsForNewSolve } from './local-analysis';
 
@@ -216,6 +217,7 @@ export async function deleteSolveDb(solve: Solve, confirmed: boolean = false): P
 	// locally would otherwise re-upload it through its backfill pass, and the tombstone
 	// also covers the case where the request never lands.
 	addSolveTombstones([solve.id]);
+	forgetSolves([solve.id]);
 	// Before postProcessDbUpdate, whose solveDbUpdatedEvent makes the goal progress
 	// recount: the tally has to be in place by then.
 	recordDeletedSolves([snapshot]);
@@ -424,6 +426,7 @@ export async function deleteAllSolvesInSessionDb(sessionId: string, confirmed: b
 
 	solveDb.removeWhere({ session_id: sessionId });
 	addSolveTombstones(solvesToRemove.map((s) => s.id));
+	forgetSolves(solvesToRemove.map((s) => s.id));
 	recordDeletedSolves(solvesToRemove);
 
 	clearSolveStatCacheForSession(sessionId);
@@ -485,6 +488,7 @@ export async function deleteMultipleSolvesDb(solves: Solve[], confirmed: boolean
 	// Remove from local DB
 	solveDb.removeWhere(s => ids.includes(s.id));
 	addSolveTombstones(ids);
+	forgetSolves(ids);
 	recordDeletedSolves(removed);
 
 	if (solves.length > 0) {

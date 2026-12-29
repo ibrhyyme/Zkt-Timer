@@ -5,6 +5,8 @@
  */
 
 import { requestQueueFlush } from '../../util/offline-sync';
+import { pushSavedSolves, refreshSavedSolves } from '../../lib/saved_solves/sync';
+import { addEventListener } from '../../util/event_handler';
 import { initNetworkListener } from '../../util/native-plugins';
 import { onVisibilityChange } from '../../util/app-visibility';
 import { isNative } from '../../util/platform';
@@ -14,6 +16,11 @@ import { toastWarning } from '../../util/toast';
 import i18n from '../../i18n/i18n';
 
 let listenersRegistered = false;
+
+// Saved solves go after the queue: the server can only save a solve it already has.
+function syncAfter(trigger: 'online' | 'resume') {
+    void requestQueueFlush(trigger).finally(() => refreshSavedSolves({ force: trigger === 'online' }));
+}
 
 /**
  * Start online/offline event listeners
@@ -30,19 +37,22 @@ export function initOfflineSyncListener() {
 
     // Sync when online
     window.addEventListener('online', () => {
-        void requestQueueFlush('online');
+        syncAfter('online');
     });
 
     // Native network listener — more reliable than navigator.onLine
     initNetworkListener((connected) => {
-        if (connected) void requestQueueFlush('online');
+        if (connected) syncAfter('online');
     });
 
     // Coming back to the app (tab focus, native resume): the connection may have come back
     // while nothing was listening, e.g. the app was suspended.
     onVisibilityChange((visible) => {
-        if (visible) void requestQueueFlush('resume');
+        if (visible) syncAfter('resume');
     });
+
+    // The queue also retries on its own timer, with neither of the above.
+    addEventListener('offlineSyncCompleted', () => void pushSavedSolves());
 
     // Register Service Worker
     registerServiceWorker();

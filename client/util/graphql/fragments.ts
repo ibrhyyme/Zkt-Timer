@@ -354,6 +354,20 @@ export const PROFILE_FRAGMENT = gql`
 		top_averages {
 			...TopAverageFragment
 		}
+		# Only what the server gives a visitor (FAVORITE_SOLVE_SELECT in server/models/saved_solve.ts).
+		favorite_solves {
+			id
+			time
+			raw_time
+			cube_type
+			scramble_subset
+			scramble
+			dnf
+			plus_two
+			started_at
+			is_smart_cube
+			is_virtual_cube
+		}
 		header_image {
 			...ImageFragment
 		}

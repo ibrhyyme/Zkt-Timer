@@ -29,7 +29,8 @@ export interface DmGateResult {
  */
 const messageInclude = {
 	sender: publicUserInclude,
-	solve: true,
+	// The notes on a solve are its owner's, not the reader's.
+	solve: {omit: {notes: true}},
 	reactions: {select: {user_id: true, emoji: true}},
 	// One level only. A reply to a reply shows the line it answers, not the whole
 	// chain, which is what every messenger does and what keeps this query flat.

@@ -3017,6 +3017,24 @@
     "split_done_one": "{{countText}} solve verplaatst naar \"{{name}}\"",
     "split_done_other": "{{countText}} solves verplaatst naar \"{{name}}\""
   },
+  "saved_solves": {
+    "save": "Solve opslaan",
+    "unsave": "Verwijderen uit opgeslagen",
+    "saved_toast": "Solve opgeslagen. Je vindt hem op de pagina Solves, bij Opgeslagen.",
+    "saved": "Opgeslagen",
+    "filter": "Opgeslagen",
+    "empty_title": "Nog geen opgeslagen solves",
+    "empty_text": "Open een solve die je mooi vindt en druk op de opslaanknop op de kaart. Je opgeslagen solves blijven hier staan.",
+    "profile_title": "Mijn favoriete solves",
+    "profile_empty": "Kies maximaal 3 van je opgeslagen solves, zodat bezoekers van je profiel ze kunnen openen. Tot die tijd zie alleen jij dit vak.",
+    "choose": "Solves kiezen",
+    "change": "Wijzigen",
+    "pick_text": "Kies maximaal 3 van je opgeslagen solves. Iedereen die je profiel bezoekt, kan ze openen.",
+    "pick_count": "{{n}} / {{max}} gekozen",
+    "pick_full": "Je kunt maximaal 3 solves kiezen. Haal er eerst een weg om een andere toe te voegen.",
+    "pick_done": "Op profiel tonen",
+    "pick_clear": "Van profiel halen"
+  },
   "solves_list": {
     "page_title": "Solves",
     "filter": "Filteren",

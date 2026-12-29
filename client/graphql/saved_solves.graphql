@@ -1,0 +1,30 @@
+# Saved solves (server/resolvers/SavedSolve.resolver.ts).
+
+fragment SavedSolveFragment on SavedSolve {
+	solve_id
+	saved
+	set_at
+	profile_place
+}
+
+query MySavedSolves {
+	mySavedSolves {
+		...SavedSolveFragment
+	}
+}
+
+mutation SaveSolves($changes: [SavedSolveChange]!) {
+	saveSolves(changes: $changes) {
+		saved_solves {
+			...SavedSolveFragment
+		}
+		waiting
+		gone
+	}
+}
+
+mutation SetProfileSolves($ids: [String]!) {
+	setProfileSolves(ids: $ids) {
+		...SavedSolveFragment
+	}
+}

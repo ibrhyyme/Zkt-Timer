@@ -3002,6 +3002,24 @@
     "split_done_one": "{{countText}} çözüm \"{{name}}\" sezonuna taşındı",
     "split_done_other": "{{countText}} çözüm \"{{name}}\" sezonuna taşındı"
   },
+  "saved_solves": {
+    "save": "Çözümü kaydet",
+    "unsave": "Kaydedilenlerden çıkar",
+    "saved_toast": "Çözüm kaydedildi. Çözümler sayfasında, Kaydedilenler'de bulursun.",
+    "saved": "Kaydedildi",
+    "filter": "Kaydedilenler",
+    "empty_title": "Henüz kaydettiğin çözüm yok",
+    "empty_text": "Sevdiğin bir çözümü aç, kartındaki kaydet düğmesine bas. Kaydettiklerin burada durur.",
+    "profile_title": "En sevdiğim çözümler",
+    "profile_empty": "Kaydettiğin çözümlerden en fazla 3 tanesini seç, profiline girenler açıp bakabilsin. Seçene kadar bu alanı yalnız sen görürsün.",
+    "choose": "Çözüm seç",
+    "change": "Değiştir",
+    "pick_text": "Kaydettiğin çözümlerden en fazla 3 tane seç. Profiline giren herkes bunları açıp bakabilir.",
+    "pick_count": "{{n}} / {{max}} seçili",
+    "pick_full": "En fazla 3 çözüm seçebilirsin. Yenisini eklemek için önce birini çıkar.",
+    "pick_done": "Profilde göster",
+    "pick_clear": "Profilden kaldır"
+  },
   "solves_list": {
     "page_title": "Çözümler",
     "filter": "Filtre",

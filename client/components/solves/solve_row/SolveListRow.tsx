@@ -12,6 +12,7 @@ import { getCubeTypeBucketLabel } from '../../../util/cubes/util';
 import { useGeneral } from '../../../util/hooks/useGeneral';
 import block from '../../../styles/bem';
 import Tag from '../../common/tag/Tag';
+import { BookmarkSimple } from 'phosphor-react';
 import { Solve } from '../../../../server/schemas/Solve.schema';
 
 import Checkbox from '../../common/checkbox/Checkbox';
@@ -20,6 +21,8 @@ const b = block('solve-list-row');
 
 interface Props {
 	solve: Solve;
+	/** Saved by the member: a quiet mark in the corner, the row itself opens the card. */
+	saved?: boolean;
 	selectionMode?: boolean;
 	isSelected?: boolean;
 	onToggleSelect?: () => void;
@@ -27,7 +30,7 @@ interface Props {
 
 export default function SolveListRow(props: Props) {
 	const { t } = useTranslation();
-	const { solve, selectionMode, isSelected, onToggleSelect } = props;
+	const { solve, saved, selectionMode, isSelected, onToggleSelect } = props;
 
 	const dispatch = useDispatch();
 	const mobileMode = useGeneral('mobile_mode');
@@ -71,6 +74,7 @@ export default function SolveListRow(props: Props) {
 
 	return (
 		<div className={b({ selecting: selectionMode, dnf, plusTwo })} onClick={openSolve}>
+			{saved && <BookmarkSimple weight="fill" className={b('saved')} aria-label={t('saved_solves.saved')} />}
 			{selectionMode && (
 				<div
 					className={b('checkbox-area')}

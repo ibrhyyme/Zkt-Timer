@@ -96,6 +96,36 @@
 		}
 	}
 
+	// The "Saved" filter before the first saved solve: says where the save button is.
+	&__no-saved {
+		grid-column: 1 / -1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		max-width: 340px;
+		margin: $zt-space-7 auto;
+		text-align: center;
+
+		svg {
+			width: 32px;
+			height: 32px;
+			color: $zt-text-muted;
+		}
+
+		h3 {
+			margin: $zt-space-3 0 $zt-space-1;
+			font-size: 1.0625rem;
+			font-weight: 700;
+			color: rgb(var(--text-color));
+		}
+
+		p {
+			margin: 0;
+			color: $zt-text-muted;
+			line-height: 1.5;
+		}
+	}
+
 	&__pagination {
 		margin: 20px auto 0;
 		display: flex;

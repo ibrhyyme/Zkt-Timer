@@ -12,6 +12,7 @@ import { openModal } from '../../../actions/general';
 import HistoryModal from '../../modules/history/history_modal/HistoryModal';
 import Tag from '../../common/tag/Tag';
 import { getAverage } from '../../../db/solves/stats/solves/average/average';
+import { fetchSolve } from '../../../db/solves/query';
 import Button from '../../common/button/Button';
 import { gql, useMutation } from '@apollo/client';
 import { toastError } from '../../../util/toast';
@@ -79,9 +80,12 @@ export default function PbCard(props: Props) {
 		if (single) {
 			dispatch(openModal(<SolveInfo disabled solveId={firstSolve.id} />));
 		} else {
+			// The window exports the solves with their notes. Those come only with a member's own
+			// records, and not in a page the server rendered, so this device fills them in.
+			const withNotes = solves.map((solve) => ({ ...solve, notes: solve.notes ?? fetchSolve(solve.id)?.notes }));
 			dispatch(
 				openModal(
-					<HistoryModal solves={solves} time={time} description={`Average of ${solves.length} by ${user.username}`} />
+					<HistoryModal solves={withNotes} time={time} description={`Average of ${solves.length} by ${user.username}`} />
 				)
 			);
 		}

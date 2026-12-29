@@ -3075,6 +3075,24 @@
     "split_done_many": "{{countText}} složení přesunuto do „{{name}}“",
     "split_done_other": "{{countText}} složení přesunuto do „{{name}}“"
   },
+  "saved_solves": {
+    "save": "Uložit složení",
+    "unsave": "Odebrat z uložených",
+    "saved_toast": "Složení uloženo. Najdeš ho na stránce Složení v Uložených.",
+    "saved": "Uloženo",
+    "filter": "Uložené",
+    "empty_title": "Zatím nemáš uložená složení",
+    "empty_text": "Otevři složení, které se ti líbí, a stiskni na jeho kartě tlačítko uložit. Uložená složení zůstanou tady.",
+    "profile_title": "Moje oblíbená složení",
+    "profile_empty": "Vyber až 3 uložená složení, aby si je návštěvníci tvého profilu mohli otevřít. Do té doby toto pole vidíš jen ty.",
+    "choose": "Vybrat složení",
+    "change": "Změnit",
+    "pick_text": "Vyber až 3 uložená složení. Otevřít si je může každý, kdo navštíví tvůj profil.",
+    "pick_count": "Vybráno {{n}} / {{max}}",
+    "pick_full": "Můžeš vybrat nejvýš 3 složení. Nejdřív jedno odeber, pak přidej jiné.",
+    "pick_done": "Zobrazit v profilu",
+    "pick_clear": "Odebrat z profilu"
+  },
   "solves_list": {
     "page_title": "Složení",
     "filter": "Filtr",

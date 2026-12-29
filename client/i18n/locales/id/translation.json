@@ -2988,6 +2988,24 @@
     "split_move_button_other": "Pindahkan {{countText}} solve",
     "split_done_other": "{{countText}} solve dipindahkan ke \"{{name}}\""
   },
+  "saved_solves": {
+    "save": "Simpan solve",
+    "unsave": "Hapus dari tersimpan",
+    "saved_toast": "Solve disimpan. Kamu bisa melihatnya di halaman Solve, di bagian Tersimpan.",
+    "saved": "Tersimpan",
+    "filter": "Tersimpan",
+    "empty_title": "Belum ada solve tersimpan",
+    "empty_text": "Buka solve yang kamu suka, lalu tekan tombol simpan di kartunya. Solve yang kamu simpan ada di sini.",
+    "profile_title": "Solve favoritku",
+    "profile_empty": "Pilih sampai 3 solve tersimpan supaya pengunjung profilmu bisa membukanya. Sebelum itu, hanya kamu yang melihat kotak ini.",
+    "choose": "Pilih solve",
+    "change": "Ubah",
+    "pick_text": "Pilih sampai 3 solve tersimpan. Siapa pun yang mengunjungi profilmu bisa membukanya.",
+    "pick_count": "{{n}} / {{max}} dipilih",
+    "pick_full": "Kamu bisa memilih paling banyak 3 solve. Lepas satu dulu untuk menambah yang lain.",
+    "pick_done": "Tampilkan di profil",
+    "pick_clear": "Hapus dari profil"
+  },
   "solves_list": {
     "page_title": "Solve",
     "filter": "Filter",

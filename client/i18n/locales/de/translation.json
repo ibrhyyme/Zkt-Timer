@@ -3017,6 +3017,24 @@
     "split_done_one": "{{countText}} Solve nach „{{name}}“ verschoben",
     "split_done_other": "{{countText}} Solves nach „{{name}}“ verschoben"
   },
+  "saved_solves": {
+    "save": "Solve speichern",
+    "unsave": "Aus Gespeicherten entfernen",
+    "saved_toast": "Solve gespeichert. Du findest ihn auf der Seite Solves unter Gespeichert.",
+    "saved": "Gespeichert",
+    "filter": "Gespeichert",
+    "empty_title": "Noch keine gespeicherten Solves",
+    "empty_text": "Öffne einen Solve, den du magst, und drück auf seiner Karte auf Speichern. Deine gespeicherten Solves bleiben hier.",
+    "profile_title": "Meine Lieblings-Solves",
+    "profile_empty": "Wähle bis zu 3 deiner gespeicherten Solves aus, damit Besucher deines Profils sie öffnen können. Bis dahin siehst nur du dieses Feld.",
+    "choose": "Solves auswählen",
+    "change": "Ändern",
+    "pick_text": "Wähle bis zu 3 deiner gespeicherten Solves. Alle, die dein Profil besuchen, können sie öffnen.",
+    "pick_count": "{{n}} / {{max}} ausgewählt",
+    "pick_full": "Du kannst höchstens 3 Solves auswählen. Entferne erst einen, um einen anderen hinzuzufügen.",
+    "pick_done": "Im Profil zeigen",
+    "pick_clear": "Aus dem Profil entfernen"
+  },
   "solves_list": {
     "page_title": "Solves",
     "filter": "Filter",

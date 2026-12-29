@@ -122,6 +122,7 @@ model UserAccount {
   smart_cube_telemetry          SmartCubeTelemetry[]
   magnet_telemetry              MagnetTelemetry[]
   solves                        Solve[]
+  saved_solves                  SavedSolve[]
   solve_views                   SolveView[]             @relation("solve_view_user")
   viewed_solve                  SolveView[]             @relation("solve_view_viewer")
   timer_background              TimerBackground?
@@ -622,6 +623,7 @@ model Solve {
   top_average_5        TopAverage[]      @relation("solve_5")
   top_solve            TopSolve[]
   messages             Message[]
+  saved                SavedSolve?
 
   @@index([created_at])
   @@index([session_id])
@@ -637,6 +639,23 @@ model Solve {
   // deploy with CREATE INDEX CONCURRENTLY so db push finds nothing to do on the big table.
   @@index([cube_id])
   @@map("solve")
+}
+
+/// A solve its owner saved. Own solves only.
+model SavedSolve {
+  solve_id      String      @id
+  user_id       String
+  /// false: no longer saved. The row stays, or an older change from another device would bring it back.
+  saved         Boolean     @default(true)
+  /// When the member pressed save, on their device (never later than the server's clock). Newest wins.
+  set_at        DateTime
+  /// 1 to 3: shown on the profile, in this order. Null: not shown.
+  profile_place Int?
+  solve         Solve       @relation(fields: [solve_id], references: [id], onDelete: Cascade)
+  user          UserAccount @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, profile_place])
+  @@map("saved_solve")
 }
 
 model EmailLog {

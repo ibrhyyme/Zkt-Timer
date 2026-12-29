@@ -2988,6 +2988,24 @@
     "split_move_button_other": "Chuyển {{countText}} lượt giải",
     "split_done_other": "Đã chuyển {{countText}} lượt giải sang \"{{name}}\""
   },
+  "saved_solves": {
+    "save": "Lưu lượt giải",
+    "unsave": "Bỏ khỏi mục đã lưu",
+    "saved_toast": "Đã lưu lượt giải. Bạn xem lại trong mục Đã lưu ở trang Lượt giải.",
+    "saved": "Đã lưu",
+    "filter": "Đã lưu",
+    "empty_title": "Chưa có lượt giải nào được lưu",
+    "empty_text": "Mở một lượt giải bạn thích rồi nhấn nút lưu trên thẻ của nó. Các lượt giải đã lưu sẽ nằm ở đây.",
+    "profile_title": "Lượt giải yêu thích của tôi",
+    "profile_empty": "Chọn tối đa 3 lượt giải đã lưu để người ghé trang cá nhân của bạn có thể mở xem. Trước khi bạn chọn, chỉ bạn thấy khung này.",
+    "choose": "Chọn lượt giải",
+    "change": "Thay đổi",
+    "pick_text": "Chọn tối đa 3 lượt giải đã lưu. Ai ghé trang cá nhân của bạn cũng mở xem được.",
+    "pick_count": "Đã chọn {{n}} / {{max}}",
+    "pick_full": "Bạn chỉ chọn được tối đa 3 lượt giải. Hãy bỏ một lượt để thêm lượt khác.",
+    "pick_done": "Hiện trên trang cá nhân",
+    "pick_clear": "Gỡ khỏi trang cá nhân"
+  },
   "solves_list": {
     "page_title": "Lượt giải",
     "filter": "Lọc",

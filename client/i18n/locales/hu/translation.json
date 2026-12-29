@@ -3017,6 +3017,24 @@
     "split_done_one": "{{countText}} kirakás áthelyezve ide: „{{name}}”",
     "split_done_other": "{{countText}} kirakás áthelyezve ide: „{{name}}”"
   },
+  "saved_solves": {
+    "save": "Kirakás mentése",
+    "unsave": "Törlés a mentettek közül",
+    "saved_toast": "Kirakás elmentve. A Kirakások oldalon, a Mentettek között találod.",
+    "saved": "Elmentve",
+    "filter": "Mentettek",
+    "empty_title": "Még nincs mentett kirakásod",
+    "empty_text": "Nyiss meg egy kirakást, amit szeretsz, és nyomd meg a kártyáján a mentés gombot. A mentett kirakásaid itt maradnak.",
+    "profile_title": "Kedvenc kirakásaim",
+    "profile_empty": "Válassz legfeljebb 3 mentett kirakást, hogy a profilod látogatói megnyithassák őket. Addig ezt a mezőt csak te látod.",
+    "choose": "Kirakások kiválasztása",
+    "change": "Módosítás",
+    "pick_text": "Válassz legfeljebb 3 mentett kirakást. Bárki megnyithatja őket, aki felkeresi a profilodat.",
+    "pick_count": "{{n}} / {{max}} kiválasztva",
+    "pick_full": "Legfeljebb 3 kirakást választhatsz. Vegyél ki egyet, ha másikat adnál hozzá.",
+    "pick_done": "Megjelenítés a profilon",
+    "pick_clear": "Levétel a profilról"
+  },
   "solves_list": {
     "page_title": "Kirakások",
     "filter": "Szűrő",

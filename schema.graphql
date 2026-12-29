@@ -138,6 +138,7 @@ type Profile {
   user: PublicUserAccount
   top_solves: [TopSolve]
   top_averages: [TopAverage]
+  favorite_solves: [Solve]
 }
 
 type Image {
@@ -2904,6 +2905,19 @@ type AdminUserDetail {
   push_devices: [AdminUserPushDevice]
 }
 
+type SavedSolve {
+  solve_id: String
+  saved: Boolean
+  set_at: DateTime
+  profile_place: Int
+}
+
+type SaveSolvesResult {
+  saved_solves: [SavedSolve]
+  waiting: [String]
+  gone: [String]
+}
+
 type Notification {
   id: String
   user_id: String
@@ -3327,6 +3341,12 @@ input ZktJudgeEntryInput {
   deviceSeq: Int
 }
 
+input SavedSolveChange {
+  solve_id: String
+  saved: Boolean
+  set_at: DateTime
+}
+
 type Query {
   userSearch(pageArgs: PaginationArgsInput): PaginatedUserAccounts
   solves(skip: Int, take: Int): [Solve]
@@ -3461,6 +3481,7 @@ type Query {
   zktJudgeHelpers(competitionId: String): JSON
   zktJudgeHelperSearch(query: String, competitionId: String): JSON
   yearReview(timeZone: String, year: Int): YearReview
+  mySavedSolves: [SavedSolve]
   solve(id: String): Solve
   solveList(cubeType: String, filters: [SolvesFilter], sortBy: SolvesSortBy, page: Int, includeAll: Boolean): SolveList
   solveByShareCode(shareCode: String): Solve
@@ -3861,6 +3882,8 @@ type Mutation {
   zktJudgeEndGrant(all: Boolean, cardId: String, grantId: String, competitionId: String): JSON
   zktJudgeHelperAdd(userId: String, competitionId: String): JSON
   zktJudgeHelperRemove(userId: String, memberId: String, competitionId: String): JSON
+  saveSolves(changes: [SavedSolveChange]): SaveSolvesResult
+  setProfileSolves(ids: [String]): [SavedSolve]
   deleteSolve(id: String): Solve!
   updateSolve(id: String, input: SolveInput): Solve!
   deleteTrainingSolves(id: String): Void

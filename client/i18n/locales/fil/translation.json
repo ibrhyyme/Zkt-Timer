@@ -3017,6 +3017,24 @@
     "split_done_one": "Nalipat ang {{countText}} solve sa \"{{name}}\"",
     "split_done_other": "Nalipat ang {{countText}} na solve sa \"{{name}}\""
   },
+  "saved_solves": {
+    "save": "I-save ang solve",
+    "unsave": "Alisin sa naka-save",
+    "saved_toast": "Na-save ang solve. Makikita mo ito sa Mga Solve page, sa Naka-save.",
+    "saved": "Naka-save",
+    "filter": "Naka-save",
+    "empty_title": "Wala ka pang naka-save na solve",
+    "empty_text": "Buksan ang solve na gusto mo at pindutin ang save button sa card nito. Dito mapupunta ang mga naka-save mo.",
+    "profile_title": "Mga paborito kong solve",
+    "profile_empty": "Pumili ng hanggang 3 sa mga naka-save mong solve para mabuksan ng mga bumibisita sa profile mo. Hangga't wala kang napipili, ikaw lang ang nakakakita nito.",
+    "choose": "Pumili ng solve",
+    "change": "Palitan",
+    "pick_text": "Pumili ng hanggang 3 sa mga naka-save mong solve. Mabubuksan ito ng kahit sinong bumisita sa profile mo.",
+    "pick_count": "{{n}} / {{max}} napili",
+    "pick_full": "Hanggang 3 solve lang ang puwede. Mag-alis muna ng isa para makapagdagdag.",
+    "pick_done": "Ipakita sa profile",
+    "pick_clear": "Alisin sa profile"
+  },
   "solves_list": {
     "page_title": "Mga Solve",
     "filter": "Filter",

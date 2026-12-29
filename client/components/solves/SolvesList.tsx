@@ -4,7 +4,7 @@ import './Solves.scss';
 import CubePicker from '../common/cube_picker/CubePicker';
 import SubsetPicker from '../timer/header_control/SubsetPicker';
 import Empty from '../common/empty/Empty';
-import { SortAscending, SortDescending, Share, Funnel, ListChecks, Trash, X, CheckSquare, Timer } from 'phosphor-react';
+import { SortAscending, SortDescending, Share, Funnel, ListChecks, Trash, X, CheckSquare, BookmarkSimple, Timer } from 'phosphor-react';
 import SolveListRow from './solve_row/SolveListRow';
 import Loading from '../common/loading/Loading';
 import { formatInteger } from '../../util/locale_format';
@@ -32,6 +32,7 @@ import { useLocation } from 'react-router-dom';
 import { puzzleOfBucket } from '../../../shared/cube_puzzle';
 import { canReadSync } from '../../lib/sync-gate';
 import CubeFilterPicker from './cube_filter/CubeFilterPicker';
+import { useSavedSolves } from '../../lib/saved_solves/store';
 import { useCubeFilter } from './cube_filter/useCubeFilter';
 import { cubeFitsPuzzle } from './cube_filter/cube_filter_options';
 
@@ -59,6 +60,8 @@ export default function SolvesList() {
 	const [solves, setSolves] = useState<Solve[]>([]);
 	const [filters, setFilters] = useState<FilterSolvesOptions>({});
 	const updateCount = useSolveDb();
+	const { saved: savedIds } = useSavedSolves();
+	const [savedOnly, setSavedOnly] = useState(false);
 
 	// useLocation, not window.location: same value on the server and in the first client frame
 	const { search } = useLocation();
@@ -103,7 +106,7 @@ export default function SolvesList() {
 		setTotalResults(() => results);
 		setMoreResults(() => moreResults);
 		setSolves(() => list);
-	}, [updateCount, cubeType, scrambleSubset, jsonStr(filters), page, sortBy, sortInverse, selectedCubeId]);
+	}, [updateCount, cubeType, scrambleSubset, jsonStr(filters), page, sortBy, sortInverse, selectedCubeId, savedOnly, savedIds]);
 
 	// Reset selection when filters change or mode closed
 	useEffect(() => {
@@ -156,6 +159,9 @@ export default function SolvesList() {
 		}
 		if (selectedCubeId) {
 			final.cube_id = selectedCubeId;
+		}
+		if (savedOnly) {
+			final.id = { $in: savedIds } as any;
 		}
 		return final;
 	}
@@ -363,13 +369,23 @@ export default function SolvesList() {
 			<SolveListRow
 				key={solve.id}
 				solve={solve}
+				saved={savedIds.includes(solve.id)}
 				selectionMode={isSelectionMode}
 				isSelected={selectedSolves.has(solve.id)}
 				onToggleSelect={() => toggleSelectSolve(solve.id)}
 			/>
 		));
 	} else if (solves && !solves.length) {
-		body = <Empty text={t('solves_list.no_solves_found')} />;
+		body =
+			savedOnly && !savedIds.length ? (
+				<div className={b('no-saved')}>
+					<BookmarkSimple weight="bold" />
+					<h3>{t('saved_solves.empty_title')}</h3>
+					<p>{t('saved_solves.empty_text')}</p>
+				</div>
+			) : (
+				<Empty text={t('solves_list.no_solves_found')} />
+			);
 	} else {
 		body = <Loading />;
 	}
@@ -457,6 +473,16 @@ export default function SolvesList() {
 										onChange={changeCubeFilter}
 									/>
 								)}
+								<Button
+									text={t('saved_solves.filter')}
+									icon={<BookmarkSimple weight={savedOnly ? 'fill' : 'bold'} />}
+									gray={!savedOnly}
+									theme={savedOnly ? CommonType.PRIMARY : undefined}
+									onClick={() => {
+										setPage(0);
+										setSavedOnly(!savedOnly);
+									}}
+								/>
 								<Dropdown
 									openLeft
 									text={filterText}

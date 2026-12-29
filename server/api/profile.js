@@ -48,10 +48,11 @@ export const queryActions = {
 
 		profileUser = profileUser[0];
 
+		const own = user?.id === profileUser.id;
 		const result = await Promise.all([
 			getOrCreateUserProfile(profileUser),
-			getUserTopSolves(profileUser),
-			getUserTopAverages(profileUser),
+			getUserTopSolves(profileUser, own),
+			getUserTopAverages(profileUser, own),
 		]);
 
 		const profile = result[0];

@@ -55,6 +55,7 @@ import {
 } from './profile_bundle';
 import {useBattleLaunch} from '../battle/useBattleLaunch';
 import CuberCardCanvas from './cuber_card/CuberCardCanvas';
+import FavoriteSolves from './favorite_solves/FavoriteSolves';
 import YearReviewEntry from '../year_review/YearReviewEntry';
 import {captureCuberCard, shareOrDownloadCuberCard} from '../../util/cuber_card';
 import {toastError, toastSuccess} from '../../util/toast';
@@ -732,6 +733,9 @@ function ProfileContent() {
 							<span className={b('stat-label')}>{t('profile.goal_3x3')}</span>
 						</div>
 					</div>
+
+					{/* The solves the member chose to show; nothing here until they choose */}
+					<FavoriteSolves own={myProfile} solves={profile.favorite_solves as any[]} />
 
 					{/* Records */}
 					{recordsSection}
