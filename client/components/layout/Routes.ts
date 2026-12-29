@@ -94,7 +94,7 @@ import MySchedule from '../community/my_schedule/MySchedule';
 import Rankings from '../rankings/Rankings';
 import LinksPage from '../links/LinksPage';
 import YearReview from '../year_review/YearReview';
-import { ENDLESS_PATHS, ENDLESS_SET_PATH } from '../trainer/drills/drill_modes';
+import { ATTACK_PATHS, ENDLESS_PATHS, ENDLESS_SET_PATH } from '../trainer/drills/drill_modes';
 
 /**
  * Page-specific tags for the server-rendered <head>.
@@ -342,6 +342,7 @@ export const routes: (PageContext | RedirectPath)[] = [
 	// The smart cube practices without a stop: one address for each category that has one, none for others.
 	trainerRoute('/trainer/oll-to-pll'),
 	...ENDLESS_PATHS.map((path) => trainerRoute(path)),
+	...ATTACK_PATHS.map((path) => trainerRoute(path)),
 	// An algorithm set's, `?set=<code>`.
 	trainerRoute(ENDLESS_SET_PATH),
 	// The trainer's menu is public for SEO. What a practice needs an account for, it says itself

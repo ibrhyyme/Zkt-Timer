@@ -14,6 +14,7 @@ const bh = block('trainer-header');
 const PARTS: {title: string; text: string}[] = [
 	{title: 'trainer.menu.learn', text: 'trainer.guide.learn'},
 	{title: 'trainer.menu.endless', text: 'trainer.guide.endless'},
+	{title: 'trainer.menu.attack', text: 'trainer.guide.attack'},
 	{title: 'trainer.guide.eye_cross_title', text: 'trainer.guide.eye_cross'},
 	{title: 'trainer.menu.sets', text: 'trainer.guide.sets'},
 	{title: 'trainer.guide.modes_title', text: 'trainer.guide.modes'},

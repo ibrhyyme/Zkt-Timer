@@ -62,7 +62,7 @@ function DrillCube({drill, mode, onAsked}: Props) {
 	const heldRef = useRef(false);
 	const [hold, setHold] = useState<HoldingAsk & {asked: boolean} | null>(null);
 
-	const {containerRef, cubeRef, stanceRef, stand: standAs, showBack, secondCube, turnView} = useHandCube(() => {
+	const {containerRef, cubeRef, stanceRef, stand: standAs, showBack, secondCube, pad} = useHandCube(() => {
 		drawnRef.current = '';
 		draw();
 	});
@@ -252,7 +252,7 @@ function DrillCube({drill, mode, onAsked}: Props) {
 		<div className={b('smart-cube-area')}>
 			<div className={b('smart-cube-wrapper')}>
 				<div ref={containerRef} className={b('smart-cube-viewer')} />
-				{showCameraPad && <CameraPad low={secondCube} onTurn={turnView} />}
+				{showCameraPad && <CameraPad low={secondCube} {...pad} />}
 			</div>
 			<HoldLine hold={hold} asked={asked} />
 		</div>

@@ -69,7 +69,7 @@ export default function SolveCardHeader({ layout, canShareLink, editable = true 
 					<h2 className={b('time')}>{time}</h2>
 					{standing}
 					<div className={b('meta')}>
-						<Avatar small user={user} hideBadges profile={user?.profile} />
+						{(user || !solve.user_id) && <Avatar small user={user} hideBadges profile={user?.profile} />}
 						<Tag icon={<Cube weight="bold" />} neutral text={cubeTypeInfo?.name} />
 						{cubeTag}
 						<span className={b('date')}>{getFullFormattedDate(endedAt)}</span>

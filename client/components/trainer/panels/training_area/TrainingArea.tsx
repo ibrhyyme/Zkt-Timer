@@ -33,7 +33,7 @@ import {toAddItems} from '../../sets/add_items';
 import {useWakeLock} from '../../../../util/hooks/useWakeLock';
 import {distinctCategoryCount, smartSkipSummary} from '../../../../util/trainer/set_queue';
 import {followsSmartCube} from '../../../../util/trainer/study_mode';
-import {DEFAULT_TRAINER_OPTIONS} from '../../../../util/trainer/trainer_options_sync';
+import {studyCubeScale} from '../../../../util/trainer/trainer_options_sync';
 import './SetStudy.scss';
 import './Study.scss';
 
@@ -331,7 +331,7 @@ export default function TrainingArea() {
 
 			<div
 				className={b('study-columns')}
-				style={{'--study-cube-scale': options.cubeSize / DEFAULT_TRAINER_OPTIONS.cubeSize} as React.CSSProperties}
+				style={{'--study-cube-scale': studyCubeScale(options)} as React.CSSProperties}
 			>
 				<div className={b('training-main')} onClick={handleAreaTouch}>
 					{/* Case name with its alternatives, the learning mark and "Add to set" beside it */}

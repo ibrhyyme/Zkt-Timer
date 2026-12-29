@@ -93,9 +93,14 @@ interface TrainerSmartCubeProps {
 	 * cube in the hand first there: it is only on the screen, and the next one starts at once.
 	 */
 	tell?: (event: CaseEvent) => void;
+	/**
+	 * Attack: the cube alone, without a word that helps (no moves, no "Fix", no flash). The case is judged as
+	 * ever, and the next one comes without a pause: the attempt's one clock runs on.
+	 */
+	bare?: boolean;
 }
 
-export default function TrainerSmartCube({drilled, tell}: TrainerSmartCubeProps) {
+export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerSmartCubeProps) {
 	const {t} = useTranslation();
 	const {state, dispatch} = useTrainerContext();
 	const {currentAlgorithm, options} = state;
@@ -125,9 +130,11 @@ export default function TrainerSmartCube({drilled, tell}: TrainerSmartCubeProps)
 	// back on it.
 	const caseViewRef = useRef<CaseView | null>(null);
 	const caseViewsRef = useRef<CaseView[]>([]);
+	/** The case the turns are followed on. After a pass, not yet the one that was dealt. */
+	const followedRef = useRef<DrilledCase['card'] | null>(null);
 
 	// The 3D cube: our engine (cube_view/render/), as the timer's live cube
-	const {containerRef, cubeRef, stanceRef, stand: standAs, showBack: showBackAs, secondCube, turnView} = useHandCube((cube) => {
+	const {containerRef, cubeRef, stanceRef, stand: standAs, showBack: showBackAs, secondCube, pad} = useHandCube((cube) => {
 		cube.setMoves(caseViewRef.current?.turns ?? []);
 		cube.setCapLooks(caseViewRef.current?.looks ?? null);
 	});
@@ -210,7 +217,7 @@ export default function TrainerSmartCube({drilled, tell}: TrainerSmartCubeProps)
 	const currentAlgorithmRef = useRef(currentAlgorithm);
 	currentAlgorithmRef.current = currentAlgorithm;
 	const isMoveMaskedRef = useRef(state.isMoveMasked);
-	isMoveMaskedRef.current = state.isMoveMasked;
+	isMoveMaskedRef.current = state.isMoveMasked && !bare;
 	const optionsRef = useRef(options);
 	optionsRef.current = options;
 
@@ -239,6 +246,9 @@ export default function TrainerSmartCube({drilled, tell}: TrainerSmartCubeProps)
 
 	// -- Solve complete --
 	const handleSolveComplete = useCallback(() => {
+		// Its last turn came just after it was passed.
+		if (bare && followedRef.current !== currentAlgorithmRef.current) return;
+
 		let finalTime = Date.now() - timerStartRef.current;
 		if (solutionMovesRef.current.length > 0) {
 			const hasCubeTimestamps = solutionMovesRef.current.some(m => m.cubeTimestamp != null);
@@ -282,8 +292,8 @@ export default function TrainerSmartCube({drilled, tell}: TrainerSmartCubeProps)
 		// Move to next algorithm (minimal delay — for completion feedback)
 		setTimeout(() => {
 			dispatch({type: 'ADVANCE_ALGORITHM'});
-		}, 150);
-	}, [dispatch, setBad, tell]);
+		}, bare ? 0 : 150);
+	}, [dispatch, setBad, tell, bare]);
 
 	const show = useCallback((view: CaseView) => {
 		caseViewRef.current = view;
@@ -692,6 +702,7 @@ export default function TrainerSmartCube({drilled, tell}: TrainerSmartCubeProps)
 			dispatch({type: 'SET_USER_ALG', payload: algMoves});
 			dispatch({type: 'SET_ORIGINAL_USER_ALG', payload: algMoves});
 
+			followedRef.current = drilled.card;
 			caseViewsRef.current = views;
 			drawInRef.current = drawIn;
 			dueHoldingRef.current = holdings[0];
@@ -871,46 +882,50 @@ export default function TrainerSmartCube({drilled, tell}: TrainerSmartCubeProps)
 			{/* 3D Cube */}
 			<div className={b('smart-cube-wrapper')}>
 				<div ref={containerRef} className={b('smart-cube-viewer')} />
-				{options.flashingError && flashKey > 0 && (
+				{options.flashingError && flashKey > 0 && !bare && (
 					<div key={flashKey} className={b('error-flash')} />
 				)}
-				{state.showCameraPad && <CameraPad low={secondCube} onTurn={turnView} />}
+				{state.showCameraPad && !bare && <CameraPad low={secondCube} {...pad} />}
 			</div>
 
 			<HoldLine hold={hold} asked={asked} />
 
-			{/* The scramble, then the solution moves in its place. Hidden ones keep their place too. */}
-			<div className={b('smart-rows')}>
-				{scrambleLine && (
-					<div className={b('smart-moves', {scramble: true, hidden: !scrambling})}>
-						<span className={b('smart-scramble-label')}>{t('trainer.scramble_label')}</span>
-						<ScrambleMoveList
-							moves={scrambleLine.moves}
-							matchStatus={sequenceMatchStatus(
-								scrambleLine.moves.length,
-								scrambleLine.done,
-								scrambleLine.tone ?? undefined
-							)}
-							useBlueMatch={useBlueMatch}
-						/>
+			{!bare && (
+				<>
+					{/* The scramble, then the solution moves in its place. Hidden ones keep their place too. */}
+					<div className={b('smart-rows')}>
+						{scrambleLine && (
+							<div className={b('smart-moves', {scramble: true, hidden: !scrambling})}>
+								<span className={b('smart-scramble-label')}>{t('trainer.scramble_label')}</span>
+								<ScrambleMoveList
+									moves={scrambleLine.moves}
+									matchStatus={sequenceMatchStatus(
+										scrambleLine.moves.length,
+										scrambleLine.done,
+										scrambleLine.tone ?? undefined
+									)}
+									useBlueMatch={useBlueMatch}
+								/>
+							</div>
+						)}
+						<div className={b('smart-moves', {hidden: state.isMoveMasked || scrambling})}>
+							<ScrambleMoveList moves={state.userAlg} matchStatus={algMatchStatus} useBlueMatch={useBlueMatch} />
+						</div>
 					</div>
-				)}
-				<div className={b('smart-moves', {hidden: state.isMoveMasked || scrambling})}>
-					<ScrambleMoveList moves={state.userAlg} matchStatus={algMatchStatus} useBlueMatch={useBlueMatch} />
-				</div>
-			</div>
 
-			{/* One line for what to do now, always there. */}
-			<div className={b('study-line')}>
-				{state.smartPhase === 'ready' && !asked && (
-					<span className={b('timer-hint')}>
-						{t(linked ? 'trainer.ble_make_first_move' : 'trainer.drill.connect_title')}
-					</span>
-				)}
-				{correctionText && (
-					<span className={b('smart-correction')}>{t('trainer.smart_fix', {moves: correctionText})}</span>
-				)}
-			</div>
+					{/* One line for what to do now, always there. */}
+					<div className={b('study-line')}>
+						{state.smartPhase === 'ready' && !asked && (
+							<span className={b('timer-hint')}>
+								{t(linked ? 'trainer.ble_make_first_move' : 'trainer.drill.connect_title')}
+							</span>
+						)}
+						{correctionText && (
+							<span className={b('smart-correction')}>{t('trainer.smart_fix', {moves: correctionText})}</span>
+						)}
+					</div>
+				</>
+			)}
 		</div>
 	);
 }

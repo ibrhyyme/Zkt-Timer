@@ -24,7 +24,7 @@ export const DEFAULT_TRAINER_OPTIONS: TrainerOptions = {
 	randomizeAUF: true,
 	autoLearnEnabled: true,
 	autoLearnThreshold: 5,
-	cubeSize: 280,
+	cubeSize: 250,
 	wakeLockEnabled: true,
 	flashingError: true,
 	showCaseName: true,
@@ -36,6 +36,12 @@ export const DEFAULT_TRAINER_OPTIONS: TrainerOptions = {
 	frontFace: 'F',
 	lastMode: 'standard',
 };
+
+/**
+ * How much of its measure in Study.scss the cube takes (`--study-cube-scale`). The measure is the size at 280,
+ * the default until 2026-12-29, so a stored size stays as large as it was.
+ */
+export const studyCubeScale = ({cubeSize}: TrainerOptions) => cubeSize / 280;
 
 export const TRAINER_OPTIONS_BLOB_VERSION = 1;
 

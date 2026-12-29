@@ -858,6 +858,21 @@
       "earlier": "Anterioare",
       "later": "Următoare"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Recordul tău: {{time}}",
+      "pass": "Sari peste",
+      "new_record": "Record nou",
+      "all_done": "Toate cazurile făcute",
+      "some_done": "{{done}} din {{total}} cazuri",
+      "faster": "Înainte {{time}}, cu {{seconds}} secunde mai rapid",
+      "slower": "Recordul tău e {{time}}, acum cu {{seconds}} secunde mai lent",
+      "first_record": "E primul tău record",
+      "needs_all": "Se pune ca record doar cu toate cazurile.",
+      "passed": "Peste care ai sărit",
+      "slowest": "Au durat cel mai mult",
+      "learn_passed": "Învață cazurile sărite"
+    },
     "menu": {
       "learn": "Învață algoritmi",
       "eye": "Antrenează-ți ochiul",
@@ -867,6 +882,9 @@
       "endless_other": "Altele",
       "endless_last_layer": "Ultimul strat",
       "endless_last_pair": "Ultima pereche",
+      "attack": "Attack",
+      "attack_desc": "{{n}} de {{category}}-uri, un singur timp",
+      "your_record": "Recordul tău",
       "slowest": "Cele mai lente cazuri ale tale",
       "slowest_desc": "După media ultimelor cinci rezolvări.",
       "slowest_none": "Rezolvă un caz de cinci ori și cele lente apar aici.",
@@ -894,6 +912,7 @@
       "title": "Cum se folosește Trainerul?",
       "learn": "Începe aici un algoritm nou. Deschide o categorie, alege cazurile și apasă Începe. Faci scramble-ul, cazul apare pe cubul din mâna ta și execuți algoritmul.",
       "endless": "Ca să devii mai rapid la algoritmii pe care îi știi. Fără scramble: apare un caz pe ecran, îl rezolvi și vine imediat următorul. Ai nevoie de un smart cube.",
+      "attack": "Ca să te testezi. Rezolvă toate PLL-urile sau toate OLL-urile într-un singur timp, apoi încearcă să-ți bați recordul. Dacă apare un caz pe care nu îl știi, apasă Sari peste. Ai nevoie de un smart cube.",
       "eye_cross_title": "Antrenează-ți ochiul și Cross",
       "eye_cross": "Exersezi să recunoști un PLL din două părți și să planifici crucea în minte înainte să o rezolvi.",
       "sets": "Adună cazurile pe care vrei să le exersezi în setul tău sau folosește seturile altora.",
@@ -5821,7 +5840,7 @@
     },
     "training": {
       "title": "Antrenament",
-      "modes": "Trei secțiuni: Trainer de algoritmi (Standard și Smart Cube), Recunoaștere PLL, Cross și XCross",
+      "modes": "Cinci secțiuni: învățarea algoritmilor, Fără sfârșit și Attack cu smart cube, Recunoaștere PLL, Cross și XCross",
       "sets": "Seturi pentru PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP și Roux",
       "puzzles": "Seturi pentru 2x2, 4x4, Pyraminx, Skewb și Square-1",
       "weak": "Timp și rată de reușită salvate pentru fiecare algoritm",
@@ -7280,6 +7299,7 @@
           "Învață algoritmi: deschide o categorie precum OLL, PLL, F2L sau ZBLL, alege cazurile și apasă Începe. Faci scramble-ul și cazul apare pe cubul din mâna ta. Folosește „Adaugă la set” ca să salvezi un algoritm într-unul dintre seturile tale.",
           "Smart cube: schimbi modul cu butoanele Standard / Smart cube din partea de sus a paginii. Cu cubul conectat, timpul merge după mutările tale, iar dacă greșești o mutare, ecranul îți arată cum o corectezi.",
           "Fără sfârșit: ai nevoie de un smart cube. Fără scramble, în locul cazului terminat vine imediat următorul. Într-o categorie precum OLL sau PLL primești cazurile marcate Învățat; din Setări le poți alege pe toate. În De la OLL la PLL termini OLL-ul și rezolvi PLL-ul rămas.",
+          "Attack: ai nevoie de un smart cube. Fiecare PLL sau fiecare OLL apare o dată și le rezolvi pe toate într-un singur timp. Timpul pornește la prima ta mutare și nu se oprește între cazuri. Poți trece peste un caz necunoscut cu Sari peste, dar pentru record trebuie să le faci pe toate.",
           "Cross și XCross: compară numărul de mișcări folosite de tine pentru cross cu cea mai scurtă soluție posibilă.",
           "Recunoaștere PLL: tastezi litera cazului, fără să fie nevoie să rezolvi cubul. Măsoară cât de repede recunoști cazul.",
           "Seturi de algoritmi: adună algoritmii pe care vrei să-i exersezi în propriile seturi și trimite-i prietenilor. Din Seturile comunității, din partea de sus a paginii Seturile mele, poți găsi și salva seturi create de alții."

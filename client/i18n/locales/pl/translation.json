@@ -878,6 +878,21 @@
       "earlier": "Wcześniejsze",
       "later": "Późniejsze"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Twój rekord: {{time}}",
+      "pass": "Pomiń",
+      "new_record": "Nowy rekord",
+      "all_done": "Wszystkie przypadki zrobione",
+      "some_done": "Przypadki: {{done}} z {{total}}",
+      "faster": "Poprzednio {{time}}, szybciej o {{seconds}} s",
+      "slower": "Twój rekord to {{time}}, wolniej o {{seconds}} s",
+      "first_record": "To twój pierwszy rekord",
+      "needs_all": "Rekord liczy się tylko ze wszystkimi przypadkami.",
+      "passed": "Pominięte",
+      "slowest": "Zajęły najwięcej czasu",
+      "learn_passed": "Naucz się pominiętych"
+    },
     "menu": {
       "learn": "Ucz się algorytmów",
       "eye": "Trenuj oko",
@@ -887,6 +902,9 @@
       "endless_other": "Inne",
       "endless_last_layer": "Ostatnia warstwa",
       "endless_last_pair": "Ostatnia para",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}} pod rząd, jeden czas",
+      "your_record": "Twój rekord",
       "slowest": "Twoje najwolniejsze przypadki",
       "slowest_desc": "Według średniej z ostatnich pięciu ułożeń.",
       "slowest_none": "Ułóż przypadek pięć razy, a wolne pojawią się tutaj.",
@@ -914,6 +932,7 @@
       "title": "Jak korzystać z Trenera?",
       "learn": "Tu zaczynasz nowy algorytm. Otwórz kategorię, wybierz przypadki i naciśnij Start. Po scramble przypadek jest na kostce w twojej ręce, a ty wykonujesz algorytm.",
       "endless": "Żeby przyspieszyć algorytmy, które już znasz. Bez scramble: przypadek pojawia się na ekranie, układasz go i od razu masz następny. Potrzebny jest smart cube.",
+      "attack": "Żeby się sprawdzić. Ułóż wszystkie PLL albo wszystkie OLL na jeden czas, a potem spróbuj pobić swój rekord. Jeśli trafisz na przypadek, którego nie znasz, naciśnij Pomiń. Potrzebny jest smart cube.",
       "eye_cross_title": "Trenuj oko i Cross",
       "eye_cross": "Ćwiczysz rozpoznawanie PLL z dwóch stron i planowanie crossa w głowie, zanim go ułożysz.",
       "sets": "Zbierz przypadki, które chcesz ćwiczyć, we własnym zestawie albo skorzystaj z zestawów innych.",
@@ -5857,7 +5876,7 @@
     },
     "training": {
       "title": "Trening",
-      "modes": "Trzy tryby: Trener algorytmów (standardowy i smart cube), Rozpoznawanie PLL, Cross i XCross",
+      "modes": "Pięć trybów: nauka algorytmów, Bez końca i Attack ze smart cube, Rozpoznawanie PLL, Cross i XCross",
       "sets": "Zestawy PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP i Roux",
       "puzzles": "Zestawy do 2x2, 4x4, Pyraminxa, Skewba i Square-1",
       "weak": "Zapisywany czas i skuteczność dla każdego algorytmu",
@@ -7319,6 +7338,7 @@
           "Ucz się algorytmów: otwórz kategorię, na przykład OLL, PLL, F2L albo ZBLL, wybierz przypadki i naciśnij Start. Po scramble przypadek jest na kostce w twojej ręce. Użyj opcji „Dodaj do zestawu”, aby zapisać wybrany algorytm w jednym ze swoich zestawów.",
           "Smart Cube: tryb zmienisz przyciskami Standardowy / Smart Cube na górze strony. Po połączeniu kostki czas idzie za twoimi ruchami, a gdy źle przekręcisz, ekran pokaże, jak to poprawić.",
           "Bez końca: potrzebny jest smart cube. Nie ma scramble, w miejsce ukończonego przypadku od razu wchodzi następny. W kategoriach takich jak OLL czy PLL dostajesz przypadki oznaczone jako Nauczone; w Ustawieniach możesz wybrać wszystkie. W Od OLL do PLL kończysz OLL i układasz PLL, które zostało.",
+          "Attack: potrzebny jest smart cube. Każdy PLL albo każdy OLL pojawia się raz, a ty układasz wszystkie na jeden czas. Czas rusza z twoim pierwszym ruchem i nie zatrzymuje się między przypadkami. Nieznany przypadek możesz pominąć przyciskiem Pomiń, ale do rekordu trzeba zrobić wszystkie.",
           "Cross i XCross: porównuje liczbę ruchów zużytych na crossa z najkrótszym możliwym rozwiązaniem.",
           "Rozpoznawanie PLL: wpisujesz literę przypadku na klawiaturze, bez konieczności układania. Mierzy, jak szybko rozpoznajesz dany case.",
           "Zestawy algorytmów: zbieraj algorytmy do ćwiczeń we własnych zestawach i udostępniaj je znajomym. W Zestawach społeczności na górze Moich zestawów znajdziesz i zapiszesz zestawy udostępnione przez innych."

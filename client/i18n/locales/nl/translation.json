@@ -838,6 +838,21 @@
       "earlier": "Eerdere",
       "later": "Latere"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Je record: {{time}}",
+      "pass": "Overslaan",
+      "new_record": "Nieuw record",
+      "all_done": "Alle cases gedaan",
+      "some_done": "{{done}} van de {{total}} cases",
+      "faster": "Eerst {{time}}, je was {{seconds}} seconden sneller",
+      "slower": "Je record is {{time}}, je was {{seconds}} seconden langzamer",
+      "first_record": "Dit is je eerste record",
+      "needs_all": "Het telt alleen als record met alle cases.",
+      "passed": "Overgeslagen",
+      "slowest": "Duurden het langst",
+      "learn_passed": "Overgeslagen cases leren"
+    },
     "menu": {
       "learn": "Algoritmes leren",
       "eye": "Train je oog",
@@ -847,6 +862,9 @@
       "endless_other": "Meer",
       "endless_last_layer": "Laatste laag",
       "endless_last_pair": "Laatste paar",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}}'s in één tijd",
+      "your_record": "Je record",
       "slowest": "Je langzaamste cases",
       "slowest_desc": "Op basis van het gemiddelde van de laatste vijf solves.",
       "slowest_none": "Los een case vijf keer op en de langzame verschijnen hier.",
@@ -874,6 +892,7 @@
       "title": "Hoe werkt de Trainer?",
       "learn": "Begin hier met een nieuw algoritme. Open een categorie, kies je cases en druk op Start. Doe de scramble en de case ligt op de kubus in je hand, klaar voor het algoritme.",
       "endless": "Om sneller te worden in algoritmes die je al kent. Geen scrambles: er komt een case op het scherm, je lost hem op en de volgende staat er. Je hebt een smart cube nodig.",
+      "attack": "Om jezelf te testen. Los alle PLL's of alle OLL's op in één tijd en probeer daarna je record te verbeteren. Komt er een case die je niet kent, druk dan op Overslaan. Je hebt een smart cube nodig.",
       "eye_cross_title": "Train je oog en Cross",
       "eye_cross": "Je oefent een PLL herkennen vanaf twee kanten en de cross in je hoofd plannen voordat je hem oplost.",
       "sets": "Verzamel de cases die je wilt oefenen in je eigen set, of gebruik sets van anderen.",
@@ -5785,7 +5804,7 @@
     },
     "training": {
       "title": "Training",
-      "modes": "Drie onderdelen: Algoritmetrainer (standaard en smart cube), PLL-herkenning, Cross en XCross",
+      "modes": "Vijf onderdelen: algoritmes leren, Eindeloos en Attack met een smart cube, PLL-herkenning, Cross en XCross",
       "sets": "Sets voor PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP en Roux",
       "puzzles": "Sets voor 2x2, 4x4, Pyraminx, Skewb en Square-1",
       "weak": "Tijd en slagingspercentage bijgehouden voor elk algoritme",
@@ -7241,6 +7260,7 @@
           "Algoritmes leren: open een categorie zoals OLL, PLL, F2L of ZBLL, kies je cases en druk op Start. Doe de scramble en de case ligt op de kubus in je hand. Gebruik 'Aan set toevoegen' om een algoritme in een van je eigen sets te zetten.",
           "Smart cube: wissel met de knoppen Standaard / Smart cube boven aan de pagina. Met een verbonden kubus loopt de tijd mee met je zetten, en draai je verkeerd, dan staat op het scherm hoe je het herstelt.",
           "Eindeloos: je hebt een smart cube nodig. Geen scrambles, de volgende case komt in de plaats van de case die je afmaakte. In een categorie zoals OLL of PLL krijg je de cases die je als Geleerd hebt gemarkeerd; in Instellingen kun je ze allemaal kiezen. In Van OLL naar PLL maak je de OLL af en los je de PLL op die overblijft.",
+          "Attack: je hebt een smart cube nodig. Elke PLL of elke OLL komt één keer langs en je lost ze allemaal op in één tijd. De tijd start bij je eerste zet en loopt door tussen de cases. Met Overslaan sla je een case over die je niet kent, maar voor een record moet je ze allemaal doen.",
           "Cross en XCross: vergelijkt het aantal zetten dat je voor het kruis hebt gebruikt met de kortste oplossing.",
           "PLL-herkenning: typ de letter van de case op je toetsenbord, oplossen is niet nodig. Dit meet hoe snel je herkent.",
           "Algoritmesets: verzamel de algoritmes die je wilt oefenen in je eigen sets en deel ze met vrienden. Via Community-sets bovenaan Mijn sets kun je sets van anderen ontdekken en opslaan."

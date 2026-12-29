@@ -811,6 +811,7 @@ $study-done-color: rgba(var(--text-color), 0.38);
 		position: relative;
 		visibility: hidden;
 		max-width: 100%;
+		margin-top: $zt-space-1;
 		padding: $zt-space-1 $zt-space-3;
 		border-radius: $zt-radius-sm;
 		background: rgb(var(--trainer-accent-amber));

@@ -878,6 +878,21 @@
       "earlier": "Dřívější",
       "later": "Pozdější"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Tvůj rekord: {{time}}",
+      "pass": "Přeskočit",
+      "new_record": "Nový rekord",
+      "all_done": "Všechny případy hotové",
+      "some_done": "{{done}} z {{total}} případů",
+      "faster": "Předtím {{time}}, zrychlení o {{seconds}} s",
+      "slower": "Tvůj rekord je {{time}}, tentokrát o {{seconds}} s pomaleji",
+      "first_record": "Tohle je tvůj první rekord",
+      "needs_all": "Jako rekord se počítá jen se všemi případy.",
+      "passed": "Přeskočené",
+      "slowest": "Trvaly nejdéle",
+      "learn_passed": "Naučit se přeskočené"
+    },
     "menu": {
       "learn": "Uč se algoritmy",
       "eye": "Trénuj oko",
@@ -887,6 +902,9 @@
       "endless_other": "Další",
       "endless_last_layer": "Poslední vrstva",
       "endless_last_pair": "Poslední pár",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}} za sebou, jeden čas",
+      "your_record": "Tvůj rekord",
       "slowest": "Tvoje nejpomalejší případy",
       "slowest_desc": "Podle průměru posledních pěti složení.",
       "slowest_none": "Když případ složíš pětkrát, pomalé se ukážou tady.",
@@ -914,6 +932,7 @@
       "title": "Jak používat Trainer?",
       "learn": "Tady začni nový algoritmus. Otevři kategorii, vyber si případy a klepni na Začít. Po scramblu máš případ na kostce v ruce a provedeš algoritmus.",
       "endless": "Na zrychlení algoritmů, které už umíš. Bez scramblu: na obrazovce se objeví případ, složíš ho a hned přijde další. Potřebuješ smart kostku.",
+      "attack": "Vyzkoušej, jak na tom jsi. Slož všechny PLL nebo všechny OLL na jeden čas a pak zkus překonat svůj rekord. Když přijde případ, který neznáš, stiskni Přeskočit. Potřebuješ smart kostku.",
       "eye_cross_title": "Trénuj oko a Cross",
       "eye_cross": "Procvičíš si poznat PLL ze dvou stran a naplánovat cross v hlavě, než ho složíš.",
       "sets": "Případy, které chceš trénovat, si slož do vlastní sady, nebo použij sady ostatních.",
@@ -5857,7 +5876,7 @@
     },
     "training": {
       "title": "Trénink",
-      "modes": "Tři části: Trenažér algoritmů (Standard a Smart kostka), rozpoznávání PLL, Cross a XCross",
+      "modes": "Pět částí: učení algoritmů, Nekonečně a Attack se smart kostkou, rozpoznávání PLL, Cross a XCross",
       "sets": "Sady PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP a Roux",
       "puzzles": "Sady pro 2x2, 4x4, Pyraminx, Skewb a Square-1",
       "weak": "Čas a úspěšnost zaznamenané pro každý algoritmus",
@@ -7319,6 +7338,7 @@
           "Uč se algoritmy: otevři kategorii jako OLL, PLL, F2L nebo ZBLL, vyber si případy a klepni na Začít. Po scramblu máš případ na kostce v ruce. Pomocí tlačítka Přidat do sady si můžeš libovolný algoritmus uložit do svých sad.",
           "Smart kostka: režim přepneš tlačítky Standardní / Smart kostka nahoře na stránce. S připojenou kostkou čas běží podle tvých tahů, a když otočíš špatně, obrazovka ukáže, jak to opravit.",
           "Nekonečně: potřebuješ smart kostku. Bez scramblu, místo dokončeného případu hned přijde další. V kategoriích jako OLL nebo PLL dostáváš případy označené Naučeno; v Nastavení můžeš zvolit všechny. V Od OLL k PLL dokončíš OLL a složíš PLL, které zbylo.",
+          "Attack: potřebuješ smart kostku. Každé PLL nebo každé OLL přijde jednou a složíš je všechna na jeden čas. Čas se spustí tvým prvním tahem a mezi případy se nezastavuje. Neznámý případ můžeš vynechat tlačítkem Přeskočit, ale pro rekord musíš složit všechny.",
           "Cross a XCross: porovná počet tahů, které jsi použil na cross, s nejkratším možným řešením.",
           "Rozpoznávání PLL: na klávesnici zadáváš písmeno daného případu, kostku není třeba skládat. Měří se pouze rychlost tvého rozpoznání.",
           "Sady algoritmů: poskládej si algoritmy k procvičování do vlastních sad a sdílej je s přáteli. V Komunitních sadách v horní části Moje sady můžeš objevovat a ukládat sady od ostatních."

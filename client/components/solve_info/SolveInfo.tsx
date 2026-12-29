@@ -117,7 +117,10 @@ export default function SolveInfo(props: Props) {
 		updateSolve();
 	}, []);
 
-	const user = solve?.user || me;
+	// Not every opener knows whose solve it is (the list of an average on someone's profile does not).
+	const othersSolve = !!solve?.user_id && solve.user_id !== me?.id;
+	// Someone else's solve can come without its owner: then no name, never the viewer's.
+	const user = solve?.user || (othersSolve ? undefined : me);
 
 	function updateSolve(targetSolveId?: string) {
 		const id = targetSolveId || shownIdRef.current;
@@ -360,9 +363,6 @@ export default function SolveInfo(props: Props) {
 	const baseCubeTypeInfo = getCubeTypeInfoById(cubeType);
 	const bucketLabel = getCubeTypeBucketLabel(cubeType, solve.scramble_subset);
 	const cubeTypeInfo = baseCubeTypeInfo ? { ...baseCubeTypeInfo, name: bucketLabel || baseCubeTypeInfo.name } : baseCubeTypeInfo;
-
-	// Not every opener knows whose solve it is (the list of an average on someone's profile does not).
-	const othersSolve = !!solve.user_id && solve.user_id !== me?.id;
 
 	const layoutProps: SolveLayoutProps = {
 		solve,

@@ -3,20 +3,20 @@
  * renderer in its place, its size, the back view, the user's colours and the angle it is seen from.
  * What is on the cube and how it stands comes from the screen.
  */
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import type {MutableRefObject, RefObject} from 'react';
 import * as THREE from 'three';
 import {isAppVisible, onVisibilityChange} from '../../../../util/app-visibility';
 import {useCubePalette} from '../../../../util/cube_colors/useCubePalette';
-import {HOME_TILT_DEG, HOME_TURN_DEG} from '../../../timer/smart_cube/cube_view/view_defaults';
 import {CubeRenderer} from '../../../timer/smart_cube/cube_view/render/cube_renderer';
 import type {BackView} from '../../../timer/smart_cube/cube_view/render/stage';
+import {keepViewAngle, readViewAngle, TRAINER_VIEW} from '../../../../util/trainer/view_angle';
+import type {ViewAngle} from '../../../../util/trainer/view_angle';
+import type {CameraPadProps} from './HandCubeParts';
 
 const DEG = Math.PI / 180;
 
-/** Where the cube is seen from. The home angle is shared with the timer's cube view. */
-const viewFrom = (tilt: number, turn: number) =>
-	new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt * DEG, turn * DEG, 0));
+const viewFrom = ({tilt, turn}: ViewAngle) => new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt * DEG, -turn * DEG, 0));
 
 export interface HandCube {
 	containerRef: RefObject<HTMLDivElement | null>;
@@ -29,8 +29,8 @@ export interface HandCube {
 	/** `beside`: a second cube, larger than the setting's, for what is solved in the back. */
 	showBack: (back: BackView) => void;
 	secondCube: boolean;
-	/** The camera pad: how far from its middle it is touched, -0.5 to 0.5. */
-	turnView: (x: number, y: number) => void;
+	/** For the camera pad. The angle it gives is kept, for every smart cube page of the trainer. */
+	pad: Omit<CameraPadProps, 'low'>;
 }
 
 /** `draw` puts the case on a cube that was just built. */
@@ -38,7 +38,8 @@ export function useHandCube(draw: (cube: CubeRenderer) => void): HandCube {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const cubeRef = useRef<CubeRenderer | null>(null);
 	const stanceRef = useRef(new THREE.Quaternion());
-	const homeRef = useRef(viewFrom(HOME_TILT_DEG, -HOME_TURN_DEG));
+	const [first] = useState(readViewAngle);
+	const angleRef = useRef(first);
 	const backRef = useRef<BackView>('none');
 	const [secondCube, setSecondCube] = useState(false);
 	const drawRef = useRef(draw);
@@ -50,18 +51,27 @@ export function useHandCube(draw: (cube: CubeRenderer) => void): HandCube {
 	faceColorsRef.current = cubeColors.nxn;
 	const paletteKey = cubeColors.nxn.join(',');
 
-	const seen = () => stanceRef.current.clone().premultiply(homeRef.current);
+	const seen = () => viewFrom(angleRef.current).multiply(stanceRef.current);
 
 	const stand = useCallback((stance: THREE.Quaternion) => {
 		stanceRef.current.copy(stance);
 		cubeRef.current?.setOrientation(seen());
 	}, []);
 
-	const turnView = useCallback((x: number, y: number) => {
-		// Centred on the home angle, so touching the middle of the pad leaves the view
-		// where it is instead of snapping it to a different default.
-		homeRef.current = viewFrom(HOME_TILT_DEG - y * 90, -HOME_TURN_DEG + x * 120);
-		cubeRef.current?.setOrientation(seen());
+	const pad = useMemo(() => {
+		const see = (angle: ViewAngle) => {
+			angleRef.current = angle;
+			cubeRef.current?.setOrientation(seen());
+		};
+		return {
+			// The pad's middle is the trainer's own angle.
+			onTurn: (x: number, y: number) => see({tilt: TRAINER_VIEW.tilt - y * 90, turn: TRAINER_VIEW.turn - x * 120}),
+			onTurned: () => keepViewAngle(angleRef.current),
+			onHome: () => {
+				see(TRAINER_VIEW);
+				keepViewAngle(null);
+			},
+		};
 	}, []);
 
 	/** Its place is sized by the stylesheet, from the cube size option and the room on the screen. */
@@ -102,7 +112,7 @@ export function useHandCube(draw: (cube: CubeRenderer) => void): HandCube {
 			cube = new CubeRenderer({
 				size: 3,
 				faceColors: faceColorsRef.current,
-				tableTilt: HOME_TILT_DEG * DEG,
+				tableTilt: TRAINER_VIEW.tilt * DEG,
 				orientation: seen(),
 			});
 		} catch (error) {
@@ -136,5 +146,5 @@ export function useHandCube(draw: (cube: CubeRenderer) => void): HandCube {
 		cubeRef.current?.setFaceColors(faceColorsRef.current);
 	}, [paletteKey]);
 
-	return {containerRef, cubeRef, stanceRef, stand, showBack, secondCube, turnView};
+	return {containerRef, cubeRef, stanceRef, stand, showBack, secondCube, pad};
 }

@@ -79,7 +79,7 @@ export function RecentTimes<T extends {index: number}>({solves, columns, all, to
 
 	return (
 		<>
-			<div className={`${bt('stats-recent')} ${b('recent', {empty})}`}>
+			<div className={`${bt('stats-recent')} ${b('recent', {empty, all})}`}>
 				<h2 className={bt('stats-title')}>{t(all ? 'trainer.drill.all_times' : 'trainer.recent_times')}</h2>
 				<div className={all ? undefined : bt('stats-last')}>
 					{empty ? (
@@ -131,6 +131,20 @@ export function RecentTimes<T extends {index: number}>({solves, columns, all, to
 			)}
 		</>
 	);
+}
+
+/** Goes on to study these cases with the smart cube; a set's stay in the set. */
+export function useStudyThese(set?: StudySet): (cards: DrillCase[]) => void {
+	const {dispatch} = useTrainerContext();
+	return (cards) => {
+		dispatch({type: 'SET_STUDY_MODE', payload: 'smart', remember: false});
+		if (set) {
+			dispatch({type: 'START_SET_STUDY', payload: startSetStudyPayload(set, getBestTime, cards.map(checkedKey))});
+			return;
+		}
+		const items = cards.map((card) => ({...card, bestTime: getBestTime(algToId(card.algorithm))}));
+		dispatch({type: 'START_STUDY', payload: {items, category: ''}});
+	};
 }
 
 export interface SlowCase {
@@ -186,19 +200,9 @@ interface SummaryProps {
 
 export function DrillSummary({title, mean, numbers, lists, set, onRestart}: SummaryProps) {
 	const {t} = useTranslation();
-	const {dispatch} = useTrainerContext();
+	const studyThese = useStudyThese(set);
 	const shown = lists.filter(({cases}) => cases.length > 0);
-
-	const studyThese = () => {
-		const cards = shown.flatMap(({cases}) => cases.map(({card}) => card));
-		dispatch({type: 'SET_STUDY_MODE', payload: 'smart', remember: false});
-		if (set) {
-			dispatch({type: 'START_SET_STUDY', payload: startSetStudyPayload(set, getBestTime, cards.map(checkedKey))});
-			return;
-		}
-		const items = cards.map((card) => ({...card, bestTime: getBestTime(algToId(card.algorithm))}));
-		dispatch({type: 'START_STUDY', payload: {items, category: ''}});
-	};
+	const cards = shown.flatMap(({cases}) => cases.map(({card}) => card));
 
 	return (
 		<div className={b('summary')}>
@@ -220,7 +224,7 @@ export function DrillSummary({title, mean, numbers, lists, set, onRestart}: Summ
 			</div>
 			<div className={b('summary-actions')}>
 				{shown.length > 0 && (
-					<Button primary iconFirst icon={<Play weight="fill" />} text={t('trainer.menu.study_these')} onClick={studyThese} />
+					<Button primary iconFirst icon={<Play weight="fill" />} text={t('trainer.menu.study_these')} onClick={() => studyThese(cards)} />
 				)}
 				<Button gray iconFirst icon={<ArrowCounterClockwise />} text={t('trainer.drill.restart')} onClick={onRestart} />
 			</div>

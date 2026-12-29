@@ -838,6 +838,21 @@
       "earlier": "Frühere",
       "later": "Spätere"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Dein Rekord: {{time}}",
+      "pass": "Überspringen",
+      "new_record": "Neuer Rekord",
+      "all_done": "Alle Fälle geschafft",
+      "some_done": "{{done}} von {{total}} Fällen",
+      "faster": "Vorher {{time}}, du warst {{seconds}} Sekunden schneller",
+      "slower": "Dein Rekord ist {{time}}, dir fehlten {{seconds}} Sekunden",
+      "first_record": "Das ist dein erster Rekord",
+      "needs_all": "Als Rekord zählt es nur mit allen Fällen.",
+      "passed": "Übersprungen",
+      "slowest": "Haben am längsten gedauert",
+      "learn_passed": "Übersprungene lernen"
+    },
     "menu": {
       "learn": "Algorithmen lernen",
       "eye": "Auge trainieren",
@@ -847,6 +862,9 @@
       "endless_other": "Mehr",
       "endless_last_layer": "Letzte Ebene",
       "endless_last_pair": "Letztes Paar",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}}s am Stück, eine Zeit",
+      "your_record": "Dein Rekord",
       "slowest": "Deine langsamsten Fälle",
       "slowest_desc": "Nach dem Durchschnitt der letzten fünf Solves.",
       "slowest_none": "Löse einen Fall fünfmal, dann erscheinen die langsamen hier.",
@@ -874,6 +892,7 @@
       "title": "Wie funktioniert der Trainer?",
       "learn": "Hier fängst du mit einem neuen Algorithmus an. Öffne eine Kategorie, wähle deine Fälle und tippe auf Starten. Nach dem Scramble liegt der Fall auf dem Cube in deiner Hand, und du führst den Algorithmus aus.",
       "endless": "Damit wirst du bei Algorithmen schneller, die du schon kannst. Ohne Scramble: Ein Fall erscheint auf dem Bildschirm, du löst ihn, und der nächste ist da. Du brauchst einen Smart Cube.",
+      "attack": "Damit testest du dich selbst. Löse alle PLLs oder alle OLLs in einer Zeit und versuche dann, deinen Rekord zu schlagen. Kommt ein Fall, den du nicht kennst, tippe auf „Überspringen“. Du brauchst einen Smart Cube.",
       "eye_cross_title": "Auge trainieren und Cross",
       "eye_cross": "Du übst, ein PLL an zwei Seiten zu erkennen und das Cross im Kopf zu planen, bevor du es löst.",
       "sets": "Sammle die Fälle, die du üben willst, in einem eigenen Set oder nimm Sets von anderen.",
@@ -5785,7 +5804,7 @@
     },
     "training": {
       "title": "Training",
-      "modes": "Drei Bereiche: Algorithmus-Trainer (Standard und Smart Cube), PLL-Erkennung, Cross und XCross",
+      "modes": "Fünf Bereiche: Algorithmen lernen, Endlos und Attack mit Smart Cube, PLL-Erkennung, Cross und XCross",
       "sets": "PLL-, OLL-, F2L-, COLL-, ZBLL-, ZBLS-, WVLS-, VHLS-, OLLCP- und Roux-Sets",
       "puzzles": "Sets für 2x2, 4x4, Pyraminx, Skewb und Square-1",
       "weak": "Zeit und Erfolgsquote für jeden Algorithmus gespeichert",
@@ -7241,6 +7260,7 @@
           "Algorithmen lernen: Öffne eine Kategorie wie OLL, PLL, F2L oder ZBLL, wähle deine Fälle und tippe auf Starten. Nach dem Scramble liegt der Fall auf dem Cube in deiner Hand. Mit „Zu Set hinzufügen“ packst du einen Algorithmus in eines deiner Sets.",
           "Smart Cube: Wechsle oben auf der Seite mit den Schaltflächen Standard / Smart Cube. Ist dein Cube verbunden, läuft die Zeit mit deinen Zügen. Drehst du falsch, steht auf dem Bildschirm, wie du es korrigierst.",
           "Endlos: Du brauchst einen Smart Cube. Es gibt keinen Scramble, für jeden fertigen Fall kommt sofort der nächste. In Kategorien wie OLL oder PLL kommen die Fälle, die du als „Gelernt“ markiert hast; in den Einstellungen kannst du auf alle umstellen. Bei „Von OLL zu PLL“ löst du nach dem OLL gleich das PLL, das übrig bleibt.",
+          "Attack: Du brauchst einen Smart Cube. Alle PLLs oder alle OLLs kommen je einmal, und du löst sie in einer Zeit. Die Zeit startet mit deiner ersten Drehung und läuft zwischen den Fällen weiter. Unbekannte Fälle kannst du mit „Überspringen“ auslassen, für einen Rekord musst du aber alle lösen.",
           "Cross und XCross: Vergleicht deine Zuganzahl für das Cross mit der kürzesten Lösung.",
           "PLL-Erkennung: Tippe den Buchstaben des Falls auf der Tastatur ein, ganz ohne Lösen. Gemessen wird, wie schnell du erkennst.",
           "Algorithmen-Sets: Sammle Algorithmen, die du üben willst, in eigenen Sets und teile sie mit Freunden. Unter Community-Sets oben in „Meine Sets“ findest du Sets anderer und kannst sie speichern."

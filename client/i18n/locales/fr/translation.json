@@ -858,6 +858,21 @@
       "earlier": "Précédents",
       "later": "Suivants"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Ton record : {{time}}",
+      "pass": "Passer",
+      "new_record": "Nouveau record",
+      "all_done": "Tous les cas sont faits",
+      "some_done": "{{done}} cas sur {{total}}",
+      "faster": "Avant {{time}}, tu as gagné {{seconds}} secondes",
+      "slower": "Ton record est {{time}}, il t'a manqué {{seconds}} secondes",
+      "first_record": "C'est ton premier record",
+      "needs_all": "Un record compte seulement si tu fais tous les cas.",
+      "passed": "Ceux que tu as passés",
+      "slowest": "Les plus longs",
+      "learn_passed": "Apprendre ceux que tu as passés"
+    },
     "menu": {
       "learn": "Apprendre des algorithmes",
       "eye": "Entraîne ton œil",
@@ -867,6 +882,9 @@
       "endless_other": "Autres",
       "endless_last_layer": "Dernière couche",
       "endless_last_pair": "Dernière paire",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}} en un seul temps",
+      "your_record": "Ton record",
       "slowest": "Tes cas les plus lents",
       "slowest_desc": "Selon la moyenne des cinq dernières résolutions.",
       "slowest_none": "Résous un cas cinq fois et les plus lents apparaîtront ici.",
@@ -894,6 +912,7 @@
       "title": "Comment utiliser le Trainer ?",
       "learn": "Commence ici un nouvel algorithme. Ouvre une catégorie, choisis tes cas et appuie sur Commencer. Fais le mélange : le cas est sur le cube que tu as en main, et tu exécutes l'algorithme.",
       "endless": "Pour aller plus vite sur les algorithmes que tu connais. Pas de mélange : un cas apparaît à l'écran, tu le résous et le suivant arrive. Il faut un smart cube.",
+      "attack": "Pour te tester. Résous toutes les PLL ou toutes les OLL en un seul temps, puis essaie de battre ton record. Si tu tombes sur un cas que tu ne connais pas, appuie sur Passer. Il faut un smart cube.",
       "eye_cross_title": "Entraîne ton œil et Cross",
       "eye_cross": "Tu t'entraînes à reconnaître une PLL à partir de deux faces et à planifier la cross dans ta tête avant de la faire.",
       "sets": "Rassemble les cas à travailler dans ton propre set, ou utilise les sets d'autres cubeurs.",
@@ -5821,7 +5840,7 @@
     },
     "training": {
       "title": "Entraînement",
-      "modes": "Trois sections : Entraîneur d'algorithmes (standard et smart cube), Reconnaissance PLL, Croix et XCross",
+      "modes": "Cinq sections : apprendre des algorithmes, Sans fin et Attack avec un smart cube, Reconnaissance PLL, Croix et XCross",
       "sets": "Sets d'algos PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP et Roux",
       "puzzles": "Sets pour 2x2, 4x4, Pyraminx, Skewb et Square-1",
       "weak": "Temps et taux de réussite enregistrés pour chaque algorithme",
@@ -7280,6 +7299,7 @@
           "Apprendre des algorithmes : ouvre une catégorie comme OLL, PLL, F2L ou ZBLL, choisis tes cas et appuie sur Commencer. Fais le mélange et le cas est sur le cube que tu as en main. Utilise Ajouter au set pour placer un algorithme qui te plaît dans l'un de tes sets.",
           "Smart cube : passe d'un mode à l'autre avec les boutons Standard / Smart cube en haut de la page. Une fois ton cube connecté, le temps suit tes mouvements, et si tu te trompes l'écran t'indique comment corriger.",
           "Sans fin : il faut un smart cube. Pas de mélange, le cas suivant remplace celui que tu viens de finir. Dans une catégorie comme OLL ou PLL, tu reçois les cas marqués Appris ; les Paramètres permettent de les prendre tous. Dans De l'OLL à la PLL, tu finis l'OLL puis tu résous la PLL qui reste.",
+          "Attack : il faut un smart cube. Chaque PLL ou chaque OLL vient une fois et tu les résous toutes en un seul temps. Le temps démarre à ton premier mouvement et ne s'arrête pas entre les cas. Avec Passer, tu peux sauter un cas que tu ne connais pas, mais il faut les faire tous pour un record.",
           "Croix et XCross : compare le nombre de mouvements utilisés pour ta croix à la solution la plus courte.",
           "Reconnaissance PLL : tape la lettre du cas au clavier, sans avoir à résoudre le cube. Cela mesure ta vitesse de reconnaissance.",
           "Sets d'algorithmes : rassemble les algorithmes que tu veux travailler dans tes propres sets et partage-les avec tes amis. Depuis Sets de la communauté en haut de Mes sets, découvre les sets partagés par d'autres cubeurs et enregistre-les."

@@ -107,7 +107,7 @@ export default function TrainerSettingsModal({initialOptions, onOptionChange, dr
 					value={options.cubeSize}
 					min={180}
 					max={500}
-					step={20}
+					step={10}
 					format={(v) => new Intl.NumberFormat(i18n.language, {style: 'percent'}).format(v / DEFAULT_TRAINER_OPTIONS.cubeSize)}
 					onChange={(v) => set('cubeSize', v)}
 				/>

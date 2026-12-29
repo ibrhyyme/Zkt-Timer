@@ -4,7 +4,7 @@
  */
 import {F2L_SLOTS} from '../../../util/trainer/case_rows';
 import {DRILL_TARGETS} from '../../../util/trainer/drills/types';
-import type {F2LSettings} from '../../../util/trainer/drills/types';
+import type {DrillTarget, F2LSettings} from '../../../util/trainer/drills/types';
 
 const KEY = 'trainer_drill';
 
@@ -16,25 +16,32 @@ export interface DrillChoices extends F2LSettings {
 	cases: DrillCases;
 }
 
+/**
+ * As it is stored: the target under a new name. Until 2026-12-29 every change wrote the old default of 25
+ * as `target` too, chosen or not, so that one is not read.
+ */
+type Stored = Omit<DrillChoices, 'target'> & {goal: DrillTarget};
+
 export function readDrillChoices(): DrillChoices {
-	let saved: Partial<DrillChoices> = {};
+	let saved: Partial<Stored> = {};
 	try {
 		saved = JSON.parse(localStorage.getItem(KEY) || '{}') ?? {};
 	} catch {
 		// Unreadable: the defaults.
 	}
-	const {target, openSlots, cases} = saved;
+	const {goal, openSlots, cases} = saved;
 	const slots = F2L_SLOTS.filter((slot) => Array.isArray(openSlots) && openSlots.includes(slot));
 	return {
-		target: target !== undefined && DRILL_TARGETS.includes(target) ? target : 25,
+		target: goal !== undefined && DRILL_TARGETS.includes(goal) ? goal : null,
 		openSlots: slots.length ? slots : [...F2L_SLOTS],
 		cases: cases === 'all' ? 'all' : 'learned',
 	};
 }
 
-export function writeDrillChoices(choices: DrillChoices) {
+export function writeDrillChoices({target, ...choices}: DrillChoices) {
 	try {
-		localStorage.setItem(KEY, JSON.stringify(choices));
+		const stored: Stored = {...choices, goal: target};
+		localStorage.setItem(KEY, JSON.stringify(stored));
 	} catch {
 		// Full or blocked storage: they last for the visit.
 	}

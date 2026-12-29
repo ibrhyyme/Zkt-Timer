@@ -818,6 +818,21 @@
       "earlier": "Sebelumnya",
       "later": "Seterusnya"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Rekod anda: {{time}}",
+      "pass": "Langkau",
+      "new_record": "Rekod baharu",
+      "all_done": "Semua kes siap",
+      "some_done": "{{done}} daripada {{total}} kes",
+      "faster": "Sebelum ini {{time}}, anda lebih pantas {{seconds}} saat",
+      "slower": "Rekod anda {{time}}, kali ini lebih perlahan {{seconds}} saat",
+      "first_record": "Ini rekod pertama anda",
+      "needs_all": "Rekod dikira kalau semua kes siap.",
+      "passed": "Yang anda langkau",
+      "slowest": "Paling lama",
+      "learn_passed": "Pelajari yang dilangkau"
+    },
     "menu": {
       "learn": "Belajar formula",
       "eye": "Latih mata anda",
@@ -827,6 +842,9 @@
       "endless_other": "Lagi",
       "endless_last_layer": "Lapisan terakhir",
       "endless_last_pair": "Pasangan terakhir",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}} berturut-turut, satu masa",
+      "your_record": "Rekod anda",
       "slowest": "Kes paling perlahan anda",
       "slowest_desc": "Berdasarkan purata lima penyelesaian terakhir.",
       "slowest_none": "Selesaikan satu kes lima kali, yang perlahan akan muncul di sini.",
@@ -854,6 +872,7 @@
       "title": "Bagaimana cara guna Trainer?",
       "learn": "Mulakan formula baharu di sini. Buka kategori, pilih kes anda dan tekan Mula. Selepas scramble, kes itu ada pada kiub di tangan anda dan anda jalankan formulanya.",
       "endless": "Untuk melajukan formula yang anda dah hafal. Tanpa scramble: kes muncul di skrin, anda selesaikan, dan kes seterusnya terus datang. Perlukan smart cube.",
+      "attack": "Untuk menguji diri. Selesaikan semua PLL atau semua OLL dalam satu masa, kemudian cuba pecahkan rekod anda. Kalau muncul kes yang anda tak tahu, tekan Langkau. Perlukan smart cube.",
       "eye_cross_title": "Latih mata anda dan Cross",
       "eye_cross": "Anda berlatih mengecam PLL dari dua sisi dan merancang cross dalam kepala sebelum menyelesaikannya.",
       "sets": "Kumpulkan kes yang anda mahu latih dalam set sendiri, atau guna set orang lain.",
@@ -5749,7 +5768,7 @@
     },
     "training": {
       "title": "Latihan",
-      "modes": "Tiga bahagian: Trainer Formula (Standard dan Smart Cube), Pengecaman PLL, Cross dan XCross",
+      "modes": "Lima bahagian: belajar formula, Tanpa henti dan Attack dengan smart cube, Pengecaman PLL, Cross dan XCross",
       "sets": "Set PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP dan Roux",
       "puzzles": "Set untuk 2x2, 4x4, Pyraminx, Skewb dan Square-1",
       "weak": "Masa dan kadar kejayaan disimpan untuk setiap formula",
@@ -7202,6 +7221,7 @@
           "Belajar formula: buka kategori seperti OLL, PLL, F2L atau ZBLL, pilih kes anda dan tekan Mula. Selepas scramble, kes itu ada pada kiub di tangan anda. Tekan Tambah ke set untuk simpan formula yang disukai ke dalam set anda.",
           "Smart Cube: tukar mod dengan butang Standard / Smart Cube di bahagian atas halaman. Apabila kiub disambungkan, masa berjalan ikut gerakan anda, dan jika tersalah putar, skrin tunjukkan cara membetulkannya.",
           "Tanpa henti: perlukan smart cube. Tiada scramble, kes seterusnya terus menggantikan kes yang siap. Dalam kategori seperti OLL atau PLL, yang muncul ialah kes yang anda tandakan Dah hafal; di Tetapan anda boleh pilih semuanya. Dalam Dari OLL ke PLL, anda siapkan OLL dan kemudian PLL yang tinggal.",
+          "Attack: perlukan smart cube. Setiap PLL atau setiap OLL muncul sekali dan anda selesaikan semuanya dalam satu masa. Masa bermula dengan pusingan pertama anda dan tidak berhenti antara kes. Kes yang anda tak tahu boleh dilangkau dengan Langkau, tetapi untuk rekod anda perlu siapkan semuanya.",
           "Cross dan XCross: bandingkan bilangan pusingan yang anda guna untuk cross dengan solusi paling pendek.",
           "Pengecaman PLL: taip huruf kes pada papan kekunci tanpa perlu selesaikan kiub. Mod ini mengukur sepantas mana anda mengecam kes.",
           "Set Formula: kumpulkan formula yang ingin dilatih dalam set sendiri dan kongsi dengan rakan. Cari dan simpan set daripada pengguna lain melalui Set Komuniti di bahagian atas Set Saya."

@@ -34,9 +34,21 @@
 		min-height: 38px;
 
 		.#{$namespace}-trainer__study-btn {
+			position: relative;
 			height: 38px;
 			margin-left: auto;
 			padding: 0 14px;
+
+			// It ends a practice without a target, pressed by a thumb with the cube in the other hand.
+			@include bp-down($bp-md) {
+				min-width: 72px;
+
+				&::after {
+					position: absolute;
+					inset: -5px 0;
+					content: '';
+				}
+			}
 		}
 	}
 
@@ -373,7 +385,7 @@
 
 	&__targets.#{$namespace}-choice-group {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr) minmax(min-content, 1.4fr);
+		grid-template-columns: minmax(min-content, 1.4fr) repeat(3, 1fr);
 		gap: 6px;
 
 		.#{$namespace}-choice-group__option {
@@ -461,6 +473,13 @@
 	&__connect-text {
 		margin: 0;
 		color: $zt-text-muted;
+	}
+
+	// Hundreds of rows after a long practice: the chart comes first.
+	& &__recent--all {
+		@include bp-down($bp-lg) {
+			order: 4;
+		}
 	}
 
 	// Below the settings an empty list says nothing.
@@ -604,16 +623,21 @@
 		gap: $zt-space-2;
 		margin-top: 22px;
 
+		// Two equal ones on a phone, under each other where a language needs the width.
 		@include bp-down($bp-md) {
+			flex-wrap: wrap;
+			align-self: stretch;
 			margin-top: $zt-space-4;
 
 			> * {
-				flex: 1;
+				flex: 1 1 calc(50% - #{$zt-space-1});
+				min-width: max-content;
 			}
 
 			.#{$namespace}-common-button {
 				width: 100%;
 				height: $zt-control-h-lg;
+				padding: 0 $zt-space-2;
 			}
 		}
 	}

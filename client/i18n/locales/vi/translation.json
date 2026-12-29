@@ -818,6 +818,21 @@
       "earlier": "Trước đó",
       "later": "Sau đó"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Kỷ lục của bạn: {{time}}",
+      "pass": "Bỏ qua",
+      "new_record": "Kỷ lục mới",
+      "all_done": "Đã xong mọi trường hợp",
+      "some_done": "{{done}} trên {{total}} trường hợp",
+      "faster": "Trước đây {{time}}, bạn nhanh hơn {{seconds}} giây",
+      "slower": "Kỷ lục của bạn là {{time}}, lần này chậm hơn {{seconds}} giây",
+      "first_record": "Đây là kỷ lục đầu tiên của bạn",
+      "needs_all": "Chỉ tính kỷ lục khi làm hết mọi trường hợp.",
+      "passed": "Bạn đã bỏ qua",
+      "slowest": "Tốn nhiều thời gian nhất",
+      "learn_passed": "Học các trường hợp đã bỏ qua"
+    },
     "menu": {
       "learn": "Học công thức",
       "eye": "Luyện mắt",
@@ -827,6 +842,9 @@
       "endless_other": "Khác",
       "endless_last_layer": "Tầng cuối",
       "endless_last_pair": "Cặp cuối",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}} liền mạch, một lần bấm giờ",
+      "your_record": "Kỷ lục của bạn",
       "slowest": "Các trường hợp chậm nhất của bạn",
       "slowest_desc": "Theo trung bình năm lần giải gần nhất.",
       "slowest_none": "Giải một trường hợp năm lần, những trường hợp chậm sẽ hiện ở đây.",
@@ -854,6 +872,7 @@
       "title": "Cách dùng Trình luyện tập",
       "learn": "Bắt đầu một công thức mới ở đây. Mở một nhóm, chọn trường hợp rồi nhấn Bắt đầu. Xoay theo scramble, trường hợp sẽ hiện ra trên khối Rubik trong tay bạn và bạn thực hiện công thức.",
       "endless": "Để làm nhanh hơn những công thức bạn đã thuộc. Không cần scramble: trường hợp hiện trên màn hình, bạn giải xong là có ngay trường hợp mới. Cần có smart cube.",
+      "attack": "Để thử sức mình. Giải hết mọi PLL hoặc mọi OLL trong một lần bấm giờ, rồi cố phá kỷ lục của mình. Gặp trường hợp chưa biết thì nhấn Bỏ qua. Cần có smart cube.",
       "eye_cross_title": "Luyện mắt và Cross",
       "eye_cross": "Bạn tập nhận ra PLL từ hai mặt và tính trước cross trong đầu rồi mới giải.",
       "sets": "Gom các trường hợp muốn luyện vào bộ của riêng bạn, hoặc dùng bộ của người khác.",
@@ -5749,7 +5768,7 @@
     },
     "training": {
       "title": "Luyện tập",
-      "modes": "3 chế độ: Trình luyện công thức (chuẩn và Rubik thông minh), nhận diện PLL, Cross và XCross",
+      "modes": "5 phần: học công thức, Không ngừng và Attack với smart cube, nhận diện PLL, Cross và XCross",
       "sets": "Bộ công thức PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP và Roux",
       "puzzles": "Bộ công thức cho 2x2, 4x4, Pyraminx, Skewb và Square-1",
       "weak": "Lưu thời gian và tỷ lệ thành công cho từng công thức",
@@ -7202,6 +7221,7 @@
           "Học công thức: mở một nhóm như OLL, PLL, F2L hay ZBLL, chọn trường hợp rồi nhấn Bắt đầu. Xoay theo scramble là trường hợp hiện ra trên khối Rubik trong tay bạn. Dùng nút \"Thêm vào bộ\" để lưu công thức bạn thích vào bộ riêng của mình.",
           "Smart cube: đổi chế độ bằng nút Tiêu chuẩn / Smart cube ở đầu trang. Khi đã kết nối khối Rubik, đồng hồ chạy theo các bước xoay của bạn, và nếu xoay sai thì màn hình sẽ chỉ cách sửa.",
           "Không ngừng: cần có smart cube. Không có scramble, giải xong một trường hợp là có ngay trường hợp mới. Ở nhóm như OLL hay PLL, bạn nhận các trường hợp đã đánh dấu Đã thuộc; trong Cài đặt có thể chọn tất cả. Với Từ OLL sang PLL, bạn giải xong OLL rồi giải tiếp PLL còn lại.",
+          "Attack: cần có smart cube. Mỗi PLL hoặc mỗi OLL xuất hiện một lần và bạn giải hết trong một lần bấm giờ. Đồng hồ chạy từ bước xoay đầu tiên của bạn và không dừng giữa các trường hợp. Bạn có thể nhấn Bỏ qua khi gặp trường hợp chưa biết, nhưng muốn có kỷ lục thì phải làm hết.",
           "Cross và XCross: so sánh số bước bạn dùng để giải cross với cách giải tối ưu ngắn nhất.",
           "Nhận diện PLL: bạn chỉ cần gõ ký tự của trường hợp đó trên bàn phím mà không cần giải. Ứng dụng sẽ đo tốc độ nhận diện của bạn.",
           "Bộ công thức: gom các công thức bạn muốn luyện vào bộ riêng và chia sẻ với bạn bè. Trong mục Bộ cộng đồng ở đầu trang Bộ của tôi, bạn có thể tìm và lưu các bộ do người khác chia sẻ."

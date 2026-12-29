@@ -838,6 +838,21 @@
       "earlier": "Earlier ones",
       "later": "Later ones"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Your record: {{time}}",
+      "pass": "Skip",
+      "new_record": "New record",
+      "all_done": "All cases done",
+      "some_done": "{{done}} of {{total}} cases",
+      "faster": "Your old record was {{time}}, {{seconds}} seconds slower",
+      "slower": "Your record is {{time}}, {{seconds}} seconds faster",
+      "first_record": "This is your first record",
+      "needs_all": "Only a run with every case counts as a record.",
+      "passed": "You skipped",
+      "slowest": "Took the longest",
+      "learn_passed": "Learn the skipped ones"
+    },
     "menu": {
       "learn": "Learn algorithms",
       "eye": "Train your eye",
@@ -847,6 +862,9 @@
       "endless_other": "More",
       "endless_last_layer": "Last layer",
       "endless_last_pair": "Last pair",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}}s in one timed run",
+      "your_record": "Your record",
       "slowest": "Your slowest cases",
       "slowest_desc": "By the average of the last five solves.",
       "slowest_none": "Solve a case five times and the slow ones show up here.",
@@ -874,6 +892,7 @@
       "title": "How does the trainer work?",
       "learn": "Start a new algorithm here. Open a category, pick your cases and press Start. Do the scramble and the case is on the cube in your hands, ready for the algorithm.",
       "endless": "For getting faster at the algorithms you know. No scrambles: a case comes up on the screen, you solve it and the next one is there. Needs a smart cube.",
+      "attack": "For testing yourself. Solve every PLL or every OLL in a single timed run, then try to beat your record. If a case comes up that you don't know, press Skip. Needs a smart cube.",
       "eye_cross_title": "Train your eye and Cross",
       "eye_cross": "Practice telling a PLL from two of its sides, and planning the cross in your head before you solve it.",
       "sets": "Collect the cases you want to practice in your own set, or use sets other people made.",
@@ -5785,7 +5804,7 @@
     },
     "training": {
       "title": "Training",
-      "modes": "Three parts: Algorithm Trainer (Standard and Smart Cube), PLL Recognition, Cross and XCross",
+      "modes": "Five parts: learning algorithms, Endless and Attack with a smart cube, PLL Recognition, Cross and XCross",
       "sets": "PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP and Roux sets",
       "puzzles": "Sets for 2x2, 4x4, Pyraminx, Skewb and Square-1",
       "weak": "Time and success rate kept for every algorithm",
@@ -7241,6 +7260,7 @@
           "Learn algorithms: open a category like OLL, PLL, F2L or ZBLL, pick your cases and press Start. Do the scramble and the case is on the cube in your hands. Use Add to set to put an algorithm you like in one of your sets.",
           "Smart Cube: switch with the Standard / Smart Cube buttons at the top of the page. With your cube connected the time follows your moves, and after a wrong turn the screen shows how to fix it.",
           "Endless: needs a smart cube. No scrambles, the next case takes the place of the one you finished. In a category like OLL or PLL you get the cases you marked Learned; Settings can switch it to all of them. In OLL to PLL you finish the OLL and solve the PLL it leaves.",
+          "Attack: needs a smart cube. Every PLL or every OLL comes up once and you solve them all in a single timed run. The time starts with your first turn and does not stop between cases. You can press Skip on a case you don't know, but a record needs all of them.",
           "Cross and XCross: compares how many moves you used for the cross against the shortest solution.",
           "PLL recognition: you type the case's letter on the keyboard, no solving needed. It measures how fast you recognise.",
           "Algorithm Sets: collect the algorithms you want to practice in your own sets and share them with friends. From Community Sets at the top of My Sets you can find sets others shared and save them."

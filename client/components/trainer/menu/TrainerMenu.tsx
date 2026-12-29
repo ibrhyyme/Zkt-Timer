@@ -21,6 +21,7 @@ import StarterCard from './StarterCard';
 import LearnSection from './LearnSection';
 import SetsSection from './SetsSection';
 import EndlessSection from './EndlessSection';
+import AttackSection from './AttackSection';
 import TrainerGuideButton from './TrainerGuide';
 import {CrossSection, EyeSection} from './PracticeSections';
 import './TrainerMenu.scss';
@@ -56,6 +57,7 @@ export default function TrainerMenu() {
 					{/* What one does to get faster: right column on a computer, over the categories on a phone. */}
 					<div className={b('side')}>
 						<EndlessSection data={data} />
+						<AttackSection data={data} />
 					</div>
 					<LearnSection data={data} titled />
 					<div className={b('side')}>

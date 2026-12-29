@@ -838,6 +838,21 @@
       "earlier": "Anteriores",
       "later": "Siguientes"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Tu récord: {{time}}",
+      "pass": "Saltar",
+      "new_record": "Nuevo récord",
+      "all_done": "Todos los casos hechos",
+      "some_done": "{{done}} de {{total}} casos",
+      "faster": "Antes {{time}}, has mejorado {{seconds}} segundos",
+      "slower": "Tu récord es {{time}}, te faltaron {{seconds}} segundos",
+      "first_record": "Es tu primer récord",
+      "needs_all": "Solo cuenta como récord si haces todos.",
+      "passed": "Los que saltaste",
+      "slowest": "Los que más tardaste",
+      "learn_passed": "Aprender los que saltaste"
+    },
     "menu": {
       "learn": "Aprende algoritmos",
       "eye": "Entrena la vista",
@@ -847,6 +862,9 @@
       "endless_other": "Más",
       "endless_last_layer": "Última capa",
       "endless_last_pair": "Último par",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}} en un solo tiempo",
+      "your_record": "Tu récord",
       "slowest": "Tus casos más lentos",
       "slowest_desc": "Según la media de las últimas cinco resoluciones.",
       "slowest_none": "Resuelve un caso cinco veces y los lentos aparecerán aquí.",
@@ -874,6 +892,7 @@
       "title": "¿Cómo se usa el Entrenador?",
       "learn": "Empieza aquí un algoritmo nuevo. Abre una categoría, elige tus casos y pulsa Empezar. Haz la mezcla y el caso queda en el cubo que tienes en la mano, listo para el algoritmo.",
       "endless": "Para ganar velocidad con los algoritmos que ya sabes. Sin mezclas: aparece un caso en la pantalla, lo resuelves y llega el siguiente. Necesitas un cubo inteligente.",
+      "attack": "Para ponerte a prueba. Resuelve todos los PLL o todos los OLL en un solo tiempo y luego intenta batir tu récord. Si sale un caso que no sabes, pulsa Saltar. Necesitas un cubo inteligente.",
       "eye_cross_title": "Entrena la vista y Cross",
       "eye_cross": "Practicas reconocer un PLL desde dos caras y planificar la cruz en la cabeza antes de resolverla.",
       "sets": "Reúne en tu propio set los casos que quieres practicar o usa los sets de otros.",
@@ -5785,7 +5804,7 @@
     },
     "training": {
       "title": "Entrenamiento",
-      "modes": "Tres partes: Entrenador de algoritmos (Estándar y Cubo inteligente), Reconocimiento PLL, Cross y XCross",
+      "modes": "Cinco partes: aprender algoritmos, Sin fin y Attack con cubo inteligente, Reconocimiento PLL, Cross y XCross",
       "sets": "Sets de PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP y Roux",
       "puzzles": "Sets de 2x2, 4x4, Pyraminx, Skewb y Square-1",
       "weak": "Tiempo y porcentaje de acierto de cada algoritmo",
@@ -7242,6 +7261,7 @@
           "Aprende algoritmos: abre una categoría como OLL, PLL, F2L o ZBLL, elige tus casos y pulsa Empezar. Haz la mezcla y el caso queda en el cubo que tienes en la mano. Con Añadir a un set puedes guardar un algoritmo que te guste en uno de tus sets.",
           "Cubo inteligente: cambia con los botones Estándar / Cubo inteligente de la parte superior de la página. Con el cubo conectado, el tiempo sigue tus movimientos y, si giras mal, la pantalla te dice cómo corregirlo.",
           "Sin fin: necesitas un cubo inteligente. No hay mezclas, el siguiente caso ocupa el lugar del que terminaste. En una categoría como OLL o PLL salen los casos que marcaste como Aprendido; en Ajustes puedes elegirlos todos. En De OLL a PLL terminas la OLL y resuelves la PLL que queda.",
+          "Attack: necesitas un cubo inteligente. Cada PLL u OLL sale una vez y los resuelves todos en un solo tiempo. El tiempo empieza con tu primer giro y no se detiene entre un caso y otro. Con Saltar puedes pasar los que no sabes, pero para un récord hay que hacerlos todos.",
           "Cross y XCross: compara cuántos movimientos usaste para la cruz con la solución más corta.",
           "Reconocimiento de PLL: escribes la letra del caso con el teclado, sin resolver. Mide lo rápido que reconoces.",
           "Sets de algoritmos: reúnes los algoritmos que quieres practicar en tus propios sets y los compartes con tus amigos. Desde Sets de la comunidad, arriba en Mis sets, puedes encontrar sets que otros compartieron y guardarlos."

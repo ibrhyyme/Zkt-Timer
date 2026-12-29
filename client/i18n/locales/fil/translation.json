@@ -838,6 +838,21 @@
       "earlier": "Mga nauna",
       "later": "Mga sumunod"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Record mo: {{time}}",
+      "pass": "I-skip",
+      "new_record": "Bagong record",
+      "all_done": "Tapos lahat ng cases",
+      "some_done": "{{done}} sa {{total}} cases",
+      "faster": "Dati {{time}}, mas mabilis ka ng {{seconds}} segundo",
+      "slower": "Record mo ang {{time}}, mas mabagal ka ng {{seconds}} segundo",
+      "first_record": "Ito ang una mong record",
+      "needs_all": "Record lang kapag natapos lahat ng cases.",
+      "passed": "Mga na-skip mo",
+      "slowest": "Pinakamatagal",
+      "learn_passed": "Aralin ang mga na-skip"
+    },
     "menu": {
       "learn": "Matuto ng algorithms",
       "eye": "Sanayin ang mata",
@@ -847,6 +862,9 @@
       "endless_other": "Iba pa",
       "endless_last_layer": "Last layer",
       "endless_last_pair": "Last pair",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}}, isang tuloy-tuloy na oras",
+      "your_record": "Record mo",
       "slowest": "Pinakamabagal mong cases",
       "slowest_desc": "Batay sa average ng huling limang solve.",
       "slowest_none": "I-solve ang isang case nang limang beses at lalabas dito ang mababagal.",
@@ -874,6 +892,7 @@
       "title": "Paano gamitin ang Trainer?",
       "learn": "Dito magsimula ng bagong algorithm. Buksan ang category, piliin ang cases mo at pindutin ang Simulan. Gawin ang scramble at nasa cube na hawak mo ang case, tapos gawin ang algorithm.",
       "endless": "Para bumilis sa algorithms na alam mo na. Walang scramble: lalabas ang case sa screen, iso-solve mo, at may kasunod agad. Kailangan ng smart cube.",
+      "attack": "Para subukan ang sarili mo. I-solve ang lahat ng PLL o lahat ng OLL sa isang oras, tapos subukang talunin ang record mo. Kapag lumabas ang case na hindi mo alam, pindutin ang I-skip. Kailangan ng smart cube.",
       "eye_cross_title": "Sanayin ang mata at Cross",
       "eye_cross": "Magsanay kumilala ng PLL mula sa dalawang gilid, at magplano ng cross sa isip bago ito i-solve.",
       "sets": "Ipunin sa sarili mong set ang cases na gusto mong sanayin, o gamitin ang sets ng iba.",
@@ -5785,7 +5804,7 @@
     },
     "training": {
       "title": "Training",
-      "modes": "Tatlong bahagi: Algorithm Trainer (Standard at Smart Cube), PLL Recognition, Cross at XCross",
+      "modes": "Limang bahagi: pag-aaral ng algorithms, Endless at Attack gamit ang smart cube, PLL Recognition, Cross at XCross",
       "sets": "Mga set ng PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP, at Roux",
       "puzzles": "Mga set para sa 2x2, 4x4, Pyraminx, Skewb, at Square-1",
       "weak": "Naitatala ang oras at success rate sa bawat algorithm",
@@ -7241,6 +7260,7 @@
           "Matuto ng algorithms: buksan ang category tulad ng OLL, PLL, F2L o ZBLL, piliin ang cases mo at pindutin ang Simulan. Gawin ang scramble at nasa cube na hawak mo ang case. Gamitin ang \"Add to set\" para ilagay ang algorithm sa sarili mong set.",
           "Smart Cube: lumipat gamit ang Standard / Smart Cube buttons sa itaas ng page. Kapag nakakonekta ang cube, susunod ang oras sa moves mo, at kapag mali ang ikot, ipapakita ng screen kung paano ayusin.",
           "Endless: kailangan ng smart cube. Walang scramble, may kasunod agad kapalit ng natapos mong case. Sa category tulad ng OLL o PLL, lalabas ang cases na minarkahan mong Natutunan; puwede mong piliin ang lahat sa Settings. Sa OLL papuntang PLL, tatapusin mo ang OLL at iso-solve ang natirang PLL.",
+          "Attack: kailangan ng smart cube. Tig-isang beses lalabas ang bawat PLL o bawat OLL at iso-solve mo lahat sa isang oras. Nagsisimula ang oras sa una mong turn at hindi humihinto sa pagitan ng cases. Puwede mong pindutin ang I-skip sa case na hindi mo alam, pero para maging record kailangang matapos lahat.",
           "Cross at XCross: kinukumpara ang dami ng moves mo sa cross laban sa pinakamaikling solusyon.",
           "PLL recognition: i-type lang ang letter ng case sa keyboard nang hindi kailangang mag-solve. Sinusukat nito kung gaano ka kabilis mag-recognise.",
           "Algorithm Sets: ipunin ang algorithms na gusto mong i-practice sa sarili mong sets at i-share sa iba. Sa Community Sets sa itaas ng My Sets, puwede kang mag-browse at mag-save ng sets ng ibang cubers."

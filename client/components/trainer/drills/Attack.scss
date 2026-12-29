@@ -1,0 +1,152 @@
+/**
+ * Attack: one centred column with the cube, the time and "Skip", then its result. On the study screen's page
+ * (Study.scss: the header, the cube and its size); the result's lists are the practices' own (Drill.scss).
+ */
+@import '../../../styles/config';
+
+.#{$namespace}-trainer-attack {
+	&__play,
+	&__result {
+		display: flex;
+		flex: 1 0 auto;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		max-width: 720px;
+		margin: 0 auto;
+		padding-top: $zt-space-5;
+
+		@include bp-down($bp-md) {
+			padding-top: $zt-space-4;
+		}
+
+		p {
+			margin: 0;
+		}
+	}
+
+	&__result {
+		justify-content: center;
+	}
+
+	&__play {
+		// What the rest leaves of the screen, as on the study screen; the divisor is the cube's empty rim there.
+		--study-cube: clamp(140px, min(436px * var(--study-cube-scale, 1), (100cqh - 354px) / 0.782), 100cqw);
+
+		@include bp-down($bp-md) {
+			--study-cube: clamp(140px, min(436px * var(--study-cube-scale, 1), (100cqh - 314px) / 0.82), 100cqw);
+		}
+	}
+
+	&__count {
+		min-height: 1.35em;
+		font-family: $zt-font-mono;
+		font-size: 1.25rem;
+		font-weight: 700;
+	}
+
+	&__steps {
+		display: flex;
+		gap: 4px;
+		width: 100%;
+		margin-top: $zt-space-3;
+
+		// 57 of them.
+		@include bp-down($bp-md) {
+			&:has(> :nth-child(30)) {
+				gap: 2px;
+			}
+		}
+	}
+
+	&__result &__steps {
+		margin-top: $zt-space-5;
+	}
+
+	&__step {
+		flex: 1;
+		height: 8px;
+		border-radius: $zt-radius-sm;
+		background: $zt-control-bg-hover;
+
+		&--done {
+			background: rgb(var(--primary-color));
+		}
+
+		&--now {
+			background: rgb(var(--text-color));
+		}
+
+		&--passed {
+			background: transparent;
+			box-shadow: inset 0 0 0 1px $zt-text-muted;
+		}
+	}
+
+	&__cube {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		width: 100%;
+		padding-top: $zt-space-4;
+	}
+
+	// Always there: nothing moves as it comes and goes.
+	&__todo {
+		height: 26px;
+		color: $zt-text-muted;
+		white-space: nowrap;
+	}
+
+	&__time {
+		// Eight digits fit in every width.
+		font-family: $zt-font-mono;
+		font-size: min(6.5rem, 100cqw / 4.6);
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+		line-height: 1;
+
+		@include bp-down($bp-md) {
+			font-size: min(5rem, 100cqw / 4.6);
+		}
+
+		&--record {
+			color: rgb(var(--primary-color));
+		}
+	}
+
+	&__play &__line,
+	&__result &__line {
+		min-height: 1.35em;
+		margin-top: $zt-space-3;
+		color: $zt-text-muted;
+		text-align: center;
+		text-wrap: balance;
+	}
+
+	&__pass {
+		@include zt-control;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: $zt-space-2;
+		min-width: 140px;
+		height: $zt-control-h-lg;
+		margin-top: $zt-space-5;
+		padding: 0 $zt-space-5;
+		font-family: inherit;
+		font-size: 1rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	&__label {
+		margin: 0 0 $zt-space-2;
+		font-size: 1.25rem;
+		font-weight: 700;
+	}
+
+	&__lists {
+		width: 100%;
+	}
+}

@@ -25,7 +25,7 @@ export interface DrillTurn {
 
 /** Endless: null. */
 export type DrillTarget = 10 | 25 | 50 | null;
-export const DRILL_TARGETS: DrillTarget[] = [10, 25, 50, null];
+export const DRILL_TARGETS: DrillTarget[] = [null, 10, 25, 50];
 
 export interface FlowSettings {
 	target: DrillTarget;

@@ -405,7 +405,7 @@ export default function SolvesList() {
 					<div className="w-full mb-2 flex flex-row flex-wrap items-center justify-center gap-2">
 						{/* Bulk Selection Toolbar */}
 						{isSelectionMode ? (
-							<div className="flex items-center gap-2 w-full animate-in fade-in slide-in-from-top-2 duration-200 p-2 bg-blue-900/20 rounded-lg border border-blue-500/30">
+							<div className="flex flex-wrap items-center gap-2 w-full animate-in fade-in slide-in-from-top-2 duration-200 p-2 bg-blue-900/20 rounded-lg border border-blue-500/30">
 								<Button
 									onClick={selectAllMatchingFilter}
 									text={t('solves_list.select_all', { count: totalResults })}
@@ -473,16 +473,18 @@ export default function SolvesList() {
 										onChange={changeCubeFilter}
 									/>
 								)}
-								<Button
-									text={t('saved_solves.filter')}
-									icon={<BookmarkSimple weight={savedOnly ? 'fill' : 'bold'} />}
-									gray={!savedOnly}
-									theme={savedOnly ? CommonType.PRIMARY : undefined}
-									onClick={() => {
-										setPage(0);
-										setSavedOnly(!savedOnly);
-									}}
-								/>
+								{me && (
+									<Button
+										text={t('saved_solves.filter')}
+										icon={<BookmarkSimple weight={savedOnly ? 'fill' : 'bold'} />}
+										gray={!savedOnly}
+										theme={savedOnly ? CommonType.PRIMARY : undefined}
+										onClick={() => {
+											setPage(0);
+											setSavedOnly(!savedOnly);
+										}}
+									/>
+								)}
 								<Dropdown
 									openLeft
 									text={filterText}

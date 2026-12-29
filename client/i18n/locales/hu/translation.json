@@ -838,6 +838,21 @@
       "earlier": "Korábbiak",
       "later": "Későbbiek"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "A rekordod: {{time}}",
+      "pass": "Kihagyás",
+      "new_record": "Új rekord",
+      "all_done": "Minden eset kész",
+      "some_done": "{{total}} esetből {{done}}",
+      "faster": "Eddig {{time}}, most {{seconds}} másodperccel gyorsabb",
+      "slower": "A rekordod {{time}}, most {{seconds}} másodperccel lassabb",
+      "first_record": "Ez az első rekordod",
+      "needs_all": "Csak az összes esettel számít rekordnak.",
+      "passed": "Kihagyott esetek",
+      "slowest": "A leghosszabb esetek",
+      "learn_passed": "Kihagyottak tanulása"
+    },
     "menu": {
       "learn": "Tanulj algoritmusokat",
       "eye": "Edzd a szemed",
@@ -847,6 +862,9 @@
       "endless_other": "Egyéb",
       "endless_last_layer": "Utolsó réteg",
       "endless_last_pair": "Utolsó pár",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}} egymás után, egy idővel",
+      "your_record": "A rekordod",
       "slowest": "A leglassabb eseteid",
       "slowest_desc": "Az utolsó öt kirakás átlaga alapján.",
       "slowest_none": "Rakj ki egy esetet ötször, és a lassúak itt jelennek meg.",
@@ -874,6 +892,7 @@
       "title": "Hogyan működik a Gyakorló?",
       "learn": "Itt kezdj új algoritmust. Nyiss meg egy kategóriát, válaszd ki az eseteket, és nyomd meg az Indítás gombot. A keverés után az eset ott van a kezedben lévő kockán, és végrehajtod az algoritmust.",
       "endless": "A már ismert algoritmusok gyorsításához. Nincs keverés: megjelenik egy eset a képernyőn, kirakod, és máris jön a következő. Okoskocka kell hozzá.",
+      "attack": "Hogy próbára tedd magad. Rakd ki az összes PLL-t vagy az összes OLL-t egyetlen idővel, aztán próbáld megdönteni a rekordodat. Ha olyan eset jön, amit nem ismersz, nyomd meg a Kihagyás gombot. Okoskocka kell hozzá.",
       "eye_cross_title": "Edzd a szemed és Cross",
       "eye_cross": "Gyakorlod, hogy két oldalról felismerd a PLL-t, és hogy kirakás előtt fejben megtervezd a crosst.",
       "sets": "Gyűjtsd saját készletbe a gyakorolni kívánt eseteket, vagy használd mások készleteit.",
@@ -5785,7 +5804,7 @@
     },
     "training": {
       "title": "Gyakorlás",
-      "modes": "Három rész: Algoritmusgyakorló (Normál és Okoskocka), PLL-felismerés, Cross és XCross",
+      "modes": "Öt rész: algoritmusok tanulása, Végtelen és Attack okoskockával, PLL-felismerés, Cross és XCross",
       "sets": "PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP és Roux készletek",
       "puzzles": "Készletek 2x2-höz, 4x4-hez, Pyraminxhez, Skewbhöz és Square-1-hez",
       "weak": "Idő- és sikerességi statisztika minden algoritmushoz",
@@ -7241,6 +7260,7 @@
           "Tanulj algoritmusokat: nyiss meg egy kategóriát, például OLL, PLL, F2L vagy ZBLL, válaszd ki az eseteket, és nyomd meg az Indítás gombot. A keverés után az eset ott van a kezedben lévő kockán. A „Hozzáadás készlethez” gombbal saját készletbe mentheted a kívánt algoritmust.",
           "Okoskocka: az oldal tetején lévő Normál / Okoskocka gombokkal váltasz. Csatlakoztatott kockával az idő a lépéseidet követi, és ha rosszul forgatsz, a képernyő megmutatja, hogyan javítsd ki.",
           "Végtelen: okoskocka kell hozzá. Nincs keverés, a kész eset helyére azonnal jön a következő. Az olyan kategóriákban, mint az OLL vagy a PLL, a Megtanulva jelölésű esetek jönnek; a Beállításokban az összeset is választhatod. Az OLL-ből PLL-be gyakorlatban befejezed az OLL-t, majd kirakod a megmaradt PLL-t.",
+          "Attack: okoskocka kell hozzá. Minden PLL vagy minden OLL egyszer jön elő, és az összeset egyetlen idővel rakod ki. Az idő az első fordításoddal indul, és az esetek között sem áll meg. Az ismeretlen esetet a Kihagyás gombbal átugorhatod, de rekordhoz mindet ki kell raknod.",
           "Cross és XCross: összehasonlítja a crosshoz használt lépésszámodat a lehető legrövidebb megoldással.",
           "PLL-felismerés: a billentyűzeten leütöd az eset betűjét, kirakás nem szükséges. A felismerési sebességedet méri.",
           "Algoritmus-készletek: gyűjtsd össze a gyakorolni kívánt algoritmusokat saját készletekbe, és oszd meg őket másokkal. A Saját készletek tetején lévő Közösségi készleteknél mások megosztott készleteit is megtalálod és elmentheted."

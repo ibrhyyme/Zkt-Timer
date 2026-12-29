@@ -1,11 +1,12 @@
 /**
- * The smart cube practices without a stop: OLL to PLL, and an endless one for every category a smart
- * cube can follow. The category of an endless one is in its name and its address (/trainer/endless-coll);
- * the one that goes through an algorithm set has the set's code in the query, as studying it has.
+ * The smart cube practices without a stop: OLL to PLL, an endless one for every category a smart
+ * cube can follow, and Attack (every case once, in one time) for PLL and OLL. The category of an endless
+ * one is in its name and its address (/trainer/endless-coll), an Attack's too (/trainer/attack-pll);
+ * the endless one that goes through an algorithm set has the set's code in the query, as studying it has.
  */
 import type {TFunction} from 'i18next';
 import {categoryToSlug} from '../../../util/trainer/url/category_slug';
-import type {DrillMode, EndlessMode} from '../types';
+import type {AttackMode, DrillMode, EndlessMode} from '../types';
 
 /** On the menu by name, the others behind "Other". Advanced F2L is part of endless F2L. */
 export const ENDLESS_MAIN: readonly string[] = ['F2L', 'OLL', 'PLL', 'COLL', 'ZBLL'];
@@ -52,13 +53,33 @@ export function endlessCategory(mode: DrillMode): string | null {
 	return CATEGORY_OF_MODE.get(mode) ?? null;
 }
 
+/** The categories with an Attack. */
+export const ATTACK_CATEGORIES = ['PLL', 'OLL'] as const;
+export type AttackCategory = (typeof ATTACK_CATEGORIES)[number];
+
+const attackMode = (category: AttackCategory): AttackMode => `attack-${categoryToSlug(category)}`;
+
+export function attackPath(category: AttackCategory): string {
+	return `/trainer/${attackMode(category)}`;
+}
+
+export const ATTACK_PATHS: readonly string[] = ATTACK_CATEGORIES.map(attackPath);
+
+/** The category an Attack goes through, null for another practice. */
+export function attackCategory(mode: string): AttackCategory | null {
+	return ATTACK_CATEGORIES.find((category) => attackMode(category) === mode) ?? null;
+}
+
 export function isDrillMode(mode: string | null): mode is DrillMode {
-	return mode === 'oll-to-pll' || mode === ENDLESS_SET || (mode !== null && CATEGORY_OF_MODE.has(mode));
+	if (mode === null) return false;
+	return mode === 'oll-to-pll' || mode === ENDLESS_SET || CATEGORY_OF_MODE.has(mode) || attackCategory(mode) !== null;
 }
 
 export function drillTitle(mode: DrillMode, t: TFunction): string {
 	// Its page has the set's name (SetEndless).
 	if (mode === ENDLESS_SET) return t('trainer.menu.endless');
+	const attacked = attackCategory(mode);
+	if (attacked) return t('trainer.attack.title', {category: attacked});
 	const category = endlessCategory(mode);
 	return category ? t('trainer.drill.endless_title', {category}) : t('trainer.drill.flow_title');
 }

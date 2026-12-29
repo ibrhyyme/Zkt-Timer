@@ -858,6 +858,21 @@
       "earlier": "Precedenti",
       "later": "Successivi"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Il tuo record: {{time}}",
+      "pass": "Salta",
+      "new_record": "Nuovo record",
+      "all_done": "Hai fatto tutti i casi",
+      "some_done": "{{done}} casi su {{total}}",
+      "faster": "Prima {{time}}, hai guadagnato {{seconds}} secondi",
+      "slower": "Il tuo record è {{time}}, ti sono mancati {{seconds}} secondi",
+      "first_record": "È il tuo primo record",
+      "needs_all": "Vale come record solo se li fai tutti.",
+      "passed": "Quelli che hai saltato",
+      "slowest": "Quelli più lunghi",
+      "learn_passed": "Impara quelli saltati"
+    },
     "menu": {
       "learn": "Impara gli algoritmi",
       "eye": "Allena l'occhio",
@@ -867,6 +882,9 @@
       "endless_other": "Altri",
       "endless_last_layer": "Ultimo strato",
       "endless_last_pair": "Ultima coppia",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}} in un unico tempo",
+      "your_record": "Il tuo record",
       "slowest": "I tuoi casi più lenti",
       "slowest_desc": "In base alla media delle ultime cinque risoluzioni.",
       "slowest_none": "Risolvi un caso cinque volte e quelli lenti compariranno qui.",
@@ -894,6 +912,7 @@
       "title": "Come si usa il Trainer?",
       "learn": "Qui inizi un algoritmo nuovo. Apri una categoria, scegli i casi e premi Inizia. Fai lo scramble: il caso è sul cubo che hai in mano e tu esegui l'algoritmo.",
       "endless": "Per diventare più veloce con gli algoritmi che conosci. Niente scramble: un caso appare sullo schermo, lo risolvi e arriva il prossimo. Serve uno smart cube.",
+      "attack": "Per metterti alla prova. Risolvi tutte le PLL o tutte le OLL in un unico tempo, poi prova a battere il tuo record. Se arriva un caso che non conosci, premi Salta. Serve uno smart cube.",
       "eye_cross_title": "Allena l'occhio e Cross",
       "eye_cross": "Ti alleni a riconoscere una PLL da due lati e a pianificare la cross a mente prima di risolverla.",
       "sets": "Raccogli i casi da allenare in un tuo set, oppure usa i set degli altri.",
@@ -5821,7 +5840,7 @@
     },
     "training": {
       "title": "Training",
-      "modes": "Tre sezioni: Trainer algoritmi (Standard e Smart cube), Riconoscimento PLL, Cross e XCross",
+      "modes": "Cinque sezioni: imparare gli algoritmi, Senza fine e Attack con smart cube, Riconoscimento PLL, Cross e XCross",
       "sets": "Set per PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP e Roux",
       "puzzles": "Set per 2x2, 4x4, Pyraminx, Skewb e Square-1",
       "weak": "Tempi e percentuale di successo salvati per ogni algoritmo",
@@ -7280,6 +7299,7 @@
           "Impara gli algoritmi: apri una categoria come OLL, PLL, F2L o ZBLL, scegli i casi e premi Inizia. Fai lo scramble e il caso è sul cubo che hai in mano. Usa \"Aggiungi al set\" per salvare un algoritmo in uno dei tuoi set.",
           "Smart cube: cambia modalità con i pulsanti Standard / Smart cube in cima alla pagina. Con il cubo connesso il tempo segue le tue mosse e, se sbagli, lo schermo ti dice come correggere.",
           "Senza fine: serve uno smart cube. Niente scramble, al posto del caso finito arriva subito il prossimo. In una categoria come OLL o PLL arrivano i casi che hai segnato come Imparato; dalle Impostazioni puoi sceglierli tutti. In Da OLL a PLL finisci l'OLL e risolvi la PLL che resta.",
+          "Attack: serve uno smart cube. Ogni PLL oppure ogni OLL arriva una volta e le risolvi tutte in un unico tempo. Il tempo parte con la tua prima mossa e non si ferma tra un caso e l'altro. Con Salta puoi passare oltre un caso che non conosci, ma per un record devi farli tutti.",
           "Cross e XCross: confronta quante mosse hai usato per la cross rispetto alla soluzione ottimale.",
           "Riconoscimento PLL: digiti la lettera del caso sulla tastiera, senza dover risolvere. Misura la velocità con cui riconosci il caso.",
           "Set di algoritmi: raggruppa gli algoritmi che vuoi allenare in set personalizzati e condividili con gli amici. Da \"Set della community\" in cima a \"I miei set\" puoi trovare e salvare i set condivisi da altri."

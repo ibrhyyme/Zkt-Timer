@@ -6,10 +6,25 @@ import {
 	sameTrainerOptions,
 	sanitizeTrainerOptions,
 	serializeTrainerOptions,
+	studyCubeScale,
 	trainerOptionsDeviceKey,
 } from '../trainer_options_sync';
 
 const aufOff = {...DEFAULT_TRAINER_OPTIONS, randomizeAUF: false};
+
+describe('the size of the cube', () => {
+	const shown = (stored: unknown) => studyCubeScale(resolveTrainerOptions(stored, null).options);
+
+	it('stays what it was for a stored setting, the old default included', () => {
+		for (const cubeSize of [180, 240, 280, 300, 500]) {
+			expect(shown(serializeTrainerOptions({...DEFAULT_TRAINER_OPTIONS, cubeSize}, 5))).toBe(cubeSize / 280);
+		}
+	});
+
+	it('is smaller where nothing is stored', () => {
+		expect(shown(null)).toBeCloseTo(0.893, 3);
+	});
+});
 
 describe('sanitizeTrainerOptions', () => {
 	it('fills missing keys from defaults', () => {

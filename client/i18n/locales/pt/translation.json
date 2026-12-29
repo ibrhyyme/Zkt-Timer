@@ -858,6 +858,21 @@
       "earlier": "Anteriores",
       "later": "Próximos"
     },
+    "attack": {
+      "title": "{{category}} Attack",
+      "record": "Seu recorde: {{time}}",
+      "pass": "Pular",
+      "new_record": "Novo recorde",
+      "all_done": "Todos os casos feitos",
+      "some_done": "{{done}} de {{total}} casos",
+      "faster": "Antes {{time}}, você baixou {{seconds}} segundos",
+      "slower": "Seu recorde é {{time}}, faltaram {{seconds}} segundos",
+      "first_record": "Este é seu primeiro recorde",
+      "needs_all": "Só conta como recorde se você fizer todos.",
+      "passed": "Os que você pulou",
+      "slowest": "Os que mais demoraram",
+      "learn_passed": "Aprender os que você pulou"
+    },
     "menu": {
       "learn": "Aprenda algoritmos",
       "eye": "Treine o olhar",
@@ -867,6 +882,9 @@
       "endless_other": "Mais",
       "endless_last_layer": "Última camada",
       "endless_last_pair": "Último par",
+      "attack": "Attack",
+      "attack_desc": "{{n}} {{category}}s em um só tempo",
+      "your_record": "Seu recorde",
       "slowest": "Seus casos mais lentos",
       "slowest_desc": "Pela média das últimas cinco resoluções.",
       "slowest_none": "Resolva um caso cinco vezes e os lentos aparecem aqui.",
@@ -894,6 +912,7 @@
       "title": "Como usar o Trainer?",
       "learn": "Comece aqui um algoritmo novo. Abra uma categoria, escolha seus casos e toque em Começar. Faça o embaralhamento e o caso aparece no cubo na sua mão, pronto para o algoritmo.",
       "endless": "Para ficar mais rápido nos algoritmos que você já sabe. Sem embaralhamento: um caso aparece na tela, você resolve e o próximo chega. Precisa de um smart cube.",
+      "attack": "Para se testar. Resolva todos os PLLs ou todos os OLLs em um só tempo e depois tente bater seu recorde. Se vier um caso que você não sabe, toque em Pular. Precisa de um smart cube.",
       "eye_cross_title": "Treine o olhar e Cross",
       "eye_cross": "Você treina reconhecer um PLL por dois lados e planejar a cross de cabeça antes de resolver.",
       "sets": "Junte os casos que quer praticar no seu próprio conjunto ou use os conjuntos de outras pessoas.",
@@ -5821,7 +5840,7 @@
     },
     "training": {
       "title": "Treinamento",
-      "modes": "Três modos: Treinador de Algoritmos (Padrão e Cubo Inteligente), Reconhecimento de PLL, Cross e XCross",
+      "modes": "Cinco modos: aprender algoritmos, Sem fim e Attack com smart cube, Reconhecimento de PLL, Cross e XCross",
       "sets": "Conjuntos de PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP e Roux",
       "puzzles": "Conjuntos para 2x2, 4x4, Pyraminx, Skewb e Square-1",
       "weak": "Tempo e taxa de acerto salvos para cada algoritmo",
@@ -7280,6 +7299,7 @@
           "Aprenda algoritmos: abra uma categoria como OLL, PLL, F2L ou ZBLL, escolha seus casos e toque em Começar. Faça o embaralhamento e o caso aparece no cubo na sua mão. Use Adicionar ao conjunto para salvar um algoritmo na sua lista.",
           "Smart Cube: troque de modo com os botões Padrão / Smart Cube no topo da página. Com o cubo conectado, o tempo segue seus movimentos e, se você girar errado, a tela mostra como corrigir.",
           "Sem fim: precisa de um smart cube. Não há embaralhamento, o próximo caso entra no lugar do que você terminou. Em uma categoria como OLL ou PLL vêm os casos que você marcou como Aprendido; nas Configurações dá para escolher todos. Em Do OLL ao PLL, você termina o OLL e resolve o PLL que sobrou.",
+          "Attack: precisa de um smart cube. Cada PLL ou cada OLL aparece uma vez e você resolve todos em um só tempo. O tempo começa no seu primeiro movimento e não para entre um caso e outro. Com Pular você passa um caso que não sabe, mas para valer recorde é preciso fazer todos.",
           "Cross e XCross: compara quantos movimentos você usou na cruz com a solução mais curta.",
           "Reconhecimento de PLL: digite a letra do caso no teclado, sem precisar resolver. Ele mede a sua velocidade de reconhecimento.",
           "Conjuntos de algoritmos: reúna os algoritmos que você quer treinar em conjuntos próprios e compartilhe com amigos. Em Conjuntos da comunidade, no topo de Meus conjuntos, você pode descobrir e salvar listas de outros cubers."

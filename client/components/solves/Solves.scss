@@ -135,6 +135,31 @@
 		p {
 			margin: 0 20px;
 		}
+
+		// "Предыдущая" and "Следующая" leave little beside them on a 360px phone.
+		@media (max-width: 380px) {
+			p {
+				margin: 0 $zt-space-2;
+				text-align: center;
+			}
+
+			.#{$namespace}-common-button {
+				padding-left: $zt-space-3;
+				padding-right: $zt-space-3;
+			}
+		}
+
+		// The narrowest phones: the page number goes under the buttons.
+		@media (max-width: 340px) {
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: $zt-space-2;
+
+			p {
+				order: 1;
+				width: 100%;
+			}
+		}
 	}
 }
 

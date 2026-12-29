@@ -1,6 +1,18 @@
 import {readFileSync} from 'fs';
 import {canStudyWithSmartCube} from '../../../../util/trainer/set_queue';
-import {ENDLESS_MAIN, ENDLESS_SET, endlessCategory, endlessOther, endlessPath, endlessSetPath, isDrillMode} from '../drill_modes';
+import {
+	ATTACK_CATEGORIES,
+	ATTACK_PATHS,
+	attackCategory,
+	attackPath,
+	ENDLESS_MAIN,
+	ENDLESS_SET,
+	endlessCategory,
+	endlessOther,
+	endlessPath,
+	endlessSetPath,
+	isDrillMode,
+} from '../drill_modes';
 
 const library = Object.keys(JSON.parse(readFileSync('public/trainer/default-algs.json', 'utf8')));
 
@@ -33,5 +45,24 @@ describe('the endless practices', () => {
 			{group: 'last_pair', categories: ['SV']},
 			{group: 'roux', categories: ['CMLL']},
 		]);
+	});
+});
+
+describe('Attack', () => {
+	it('PLL and OLL have one, each at its own address', () => {
+		expect(ATTACK_PATHS).toEqual(['/trainer/attack-pll', '/trainer/attack-oll']);
+		expect(attackPath('OLL')).toBe('/trainer/attack-oll');
+		expect(attackCategory('attack-pll')).toBe('PLL');
+		expect(isDrillMode('attack-oll')).toBe(true);
+		for (const mode of ['attack-coll', 'attack-', 'endless-pll', 'smart']) expect(attackCategory(mode)).toBeNull();
+		expect(isDrillMode('attack-coll')).toBe(false);
+		expect(endlessCategory('attack-pll')).toBeNull();
+	});
+
+	it('goes through the category as it is known: 21 PLLs, 57 OLLs, whatever the library', () => {
+		const cases = JSON.parse(readFileSync('public/trainer/default-algs.json', 'utf8'));
+		const count = (category: string) =>
+			cases[category].reduce((sum: number, {algorithms}: {algorithms: unknown[]}) => sum + algorithms.length, 0);
+		expect(ATTACK_CATEGORIES.map(count)).toEqual([21, 57]);
 	});
 });

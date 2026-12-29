@@ -825,6 +825,21 @@
       "earlier": "Öncekiler",
       "later": "Sonrakiler"
     },
+    "attack": {
+      "title": "{{category}} Atak",
+      "record": "Rekorun {{time}}",
+      "pass": "Geç",
+      "new_record": "Yeni rekor",
+      "all_done": "Hepsini yaptın",
+      "some_done": "{{total}} vakanın {{done}} tanesi",
+      "faster": "Eskisi {{time}}, {{seconds}} saniye hızlandın",
+      "slower": "Rekorun {{time}}, {{seconds}} saniye geride kaldın",
+      "first_record": "İlk rekorun bu",
+      "needs_all": "Hepsini yapınca rekor sayılır.",
+      "passed": "Geçtiklerin",
+      "slowest": "En çok zaman alanlar",
+      "learn_passed": "Geçtiklerini öğren"
+    },
     "menu": {
       "learn": "Algoritma öğren",
       "eye": "Gözünü eğit",
@@ -834,6 +849,9 @@
       "endless_other": "Diğer",
       "endless_last_layer": "Son katman",
       "endless_last_pair": "Son çift",
+      "attack": "Atak",
+      "attack_desc": "{{n}} {{category}}, tek sürede",
+      "your_record": "Rekorun",
       "slowest": "En yavaş vakaların",
       "slowest_desc": "Son beş çözümün ortalamasına göre.",
       "slowest_none": "Bir vakayı beş kez çözünce yavaş olanlar burada görünür.",
@@ -861,6 +879,7 @@
       "title": "Trainer nasıl kullanılır?",
       "learn": "Yeni bir algoritmaya buradan başla. Kategoriyi aç, vakalarını seç, Başla'ya bas. Karıştırmayı yapınca vaka elindeki küpte oluşur, sen de algoritmayı uygularsın.",
       "endless": "Bildiğin algoritmaları hızlandırmak için. Karıştırma yok: vaka ekrana gelir, çözersin, hemen yenisi gelir. Smart küp ister.",
+      "attack": "Kendini denemek için. Bütün PLL'leri ya da OLL'leri tek sürede çöz, sonra rekorunu kırmaya çalış. Bilmediğin vaka gelirse Geç'e bas. Smart küp ister.",
       "eye_cross_title": "Gözünü eğit ve Cross",
       "eye_cross": "PLL'i iki yüzünden tanımayı ve cross'u çözmeden önce kafanda planlamayı çalışırsın.",
       "sets": "Çalışmak istediğin vakaları kendi setinde topla ya da başkalarının setlerini kullan.",
@@ -5763,7 +5782,7 @@
     },
     "training": {
       "title": "Antrenman",
-      "modes": "Üç bölüm: Algoritma Trainer (Standart ve Smart Küp), PLL Tanıma, Cross ve XCross",
+      "modes": "Beş bölüm: Algoritma öğrenme, smart küple Sonsuz ve Atak, PLL Tanıma, Cross ve XCross",
       "sets": "PLL, OLL, F2L, COLL, ZBLL, ZBLS, WVLS, VHLS, OLLCP ve Roux setleri",
       "puzzles": "2x2, 4x4, Pyraminx, Skewb ve Square-1 setleri",
       "weak": "Her algoritma için süre ve başarı oranı",
@@ -7219,6 +7238,7 @@
           "Algoritma öğren: OLL, PLL, F2L, ZBLL gibi bir kategori aç, vakalarını seç, Başla'ya bas. Karıştırmayı yapınca vaka elindeki küpte oluşur. Beğendiğin algoritmayı Sete ekle ile setlerinden birine koyabilirsin.",
           "Smart Küp: sayfanın üstündeki Standart / Smart Küp düğmeleriyle geçersin. Küpünü bağlayınca süre hamlelerinle işler, yanlış çevirirsen nasıl düzelteceğin ekranda yazar.",
           "Sonsuz: smart küp ister. Karıştırma yok, biten vakanın yerine hemen yenisi gelir. OLL ya da PLL gibi bir kategoride Öğrendim diye işaretlediğin vakalar gelir, Ayarlar'dan hepsini seçebilirsin. OLL'den PLL'e çalışmasında OLL biter, PLL aynı küpte gelir.",
+          "Atak: smart küp ister. Bütün PLL'ler ya da OLL'ler birer kez gelir, hepsini tek sürede çözersin. Süre ilk hamlenle başlar ve vakaların arasında durmaz. Bilmediğin vakayı Geç düğmesiyle atlayabilirsin ama rekor için hepsini yapman gerekir.",
           "Cross ve XCross: karıştırmada cross'u kaç hamlede çözdüğünü en kısa çözümle karşılaştırır.",
           "PLL tanıma: vakanın harfini klavyeden yazarsın, çözmen gerekmez. Tanıma hızını ölçer.",
           "Algoritma Setleri: çalışmak istediğin algoritmaları kendi setlerinde toplar, setlerini arkadaşlarınla paylaşırsın. Setlerim sayfasının üstündeki Topluluk Setleri'nden başkalarının paylaştığı setleri bulup kaydedebilirsin."

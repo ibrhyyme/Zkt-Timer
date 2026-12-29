@@ -28,8 +28,10 @@ export interface CheckedAlgorithm {
 
 export type TrainerMode = 'standard' | 'smart' | 'recognition' | 'efficiency' | 'csp-trace' | DrillMode;
 /** The smart cube practices that go on without a stop (drills/drill_modes.ts). Also their address segments. */
-export type DrillMode = 'oll-to-pll' | EndlessMode;
+export type DrillMode = 'oll-to-pll' | EndlessMode | AttackMode;
 export type EndlessMode = `endless-${string}`;
+/** Every case of a category once, in one time. */
+export type AttackMode = `attack-${string}`;
 /** The two ways to study in the Algorithm Trainer. Same values as TrainerMode, so every `mode === 'smart'` check keeps working. */
 export type StudyMode = Extract<TrainerMode, 'standard' | 'smart'>;
 export type TimerState = 'IDLE' | 'READY' | 'RUNNING' | 'STOPPED';

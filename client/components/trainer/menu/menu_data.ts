@@ -1,6 +1,6 @@
 /**
  * What the trainer menu shows from this device: the library's categories, the statistics
- * (study_summary.ts) and the study left last (last_study.ts).
+ * (study_summary.ts), the study left last (last_study.ts) and the Attack records (attack_record.ts).
  *
  * Expanding the whole library and reading every case's statistics takes a phone a few hundred
  * milliseconds, so it runs after the menu's first paint. The expanded library is kept for the
@@ -11,6 +11,8 @@ import {useEffect, useState} from 'react';
 import {getSavedAlgorithms, useAlgorithmData} from '../hooks/useAlgorithmData';
 import {useTrainerDb} from '../../../util/hooks/useTrainerDb';
 import {useMe} from '../../../util/hooks/useMe';
+import {readAttackRecords} from '../../../util/trainer/attack_record';
+import type {AttackRecords} from '../../../util/trainer/attack_record';
 import {checkedKey} from '../../../util/trainer/set_queue';
 import {readLastStudy} from '../../../util/trainer/last_study';
 import type {LastStudy} from '../../../util/trainer/last_study';
@@ -29,6 +31,7 @@ export interface MenuData {
 	caseOf: (caseKey: string) => LibraryCase | undefined;
 	summary: StudySummary;
 	lastStudy: LastStudy | null;
+	attack: AttackRecords;
 }
 
 type Library = ReturnType<typeof getSavedAlgorithms>;
@@ -61,6 +64,7 @@ function readMenuData(userId: string | undefined): MenuData {
 		caseOf: (caseKey) => byKey.get(caseKey),
 		summary: studySummary(cases, Date.now()),
 		lastStudy: readLastStudy(localStorage, userId, (caseKey) => byKey.has(caseKey)),
+		attack: readAttackRecords(localStorage, userId),
 	};
 }
 

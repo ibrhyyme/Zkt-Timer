@@ -7,14 +7,14 @@ import type {CSSProperties, ReactNode} from 'react';
 import {useTranslation} from 'react-i18next';
 import block from '../../../styles/bem';
 import {useWakeLock} from '../../../util/hooks/useWakeLock';
-import {DEFAULT_TRAINER_OPTIONS} from '../../../util/trainer/trainer_options_sync';
+import {studyCubeScale} from '../../../util/trainer/trainer_options_sync';
 import TrainerModeHeader from '../common/TrainerModeHeader';
 import type {TrainerCrumb} from '../common/TrainerModeHeader';
 import CubeConnectButton from '../hub/CubeConnectButton';
 import TrainerSettingsButton from '../hub/TrainerSettingsButton';
-import CaseCube from '../common/CaseCube';
 import {useTrainerContext} from '../TrainerContext';
 import type {DrillMode} from '../types';
+import ConnectCube from './ConnectCube';
 import {drillTitle} from './drill_modes';
 import DrillSettings from './DrillSettings';
 import type {DrillSettingsProps} from './DrillSettings';
@@ -84,26 +84,11 @@ export default function DrillFrame(props: Props) {
 				{strip}
 				<div
 					className={bt('study-columns')}
-					style={{'--study-cube-scale': options.cubeSize / DEFAULT_TRAINER_OPTIONS.cubeSize} as CSSProperties}
+					style={{'--study-cube-scale': studyCubeScale(options)} as CSSProperties}
 				>
 					<div className={bt('training-main')}>
 						{stage === 'connect' ? (
-							<div className={b('connect')}>
-								{picture ? (
-									<CaseCube
-										category={picture.category}
-										algorithm={picture.algorithm}
-										topFace={options.topFace}
-										frontFace={options.frontFace}
-										className={b('connect-cube')}
-									/>
-								) : (
-									<div className={b('connect-cube')} />
-								)}
-								<h2 className={b('connect-title')}>{t('trainer.drill.connect_title')}</h2>
-								<p className={b('connect-text')}>{t('trainer.drill.connect_text')}</p>
-								<CubeConnectButton main />
-							</div>
+							<ConnectCube picture={picture} />
 						) : (
 							children
 						)}
