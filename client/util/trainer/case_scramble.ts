@@ -15,6 +15,17 @@ import {Search, INVERSE_SOLUTION} from '../../../shared/scramble/lib/min2phase';
 import {computeSetupInverse} from './algorithm_engine';
 import {ensureKPuzzleReady, getKPuzzle, fixOrientation, patternToGANFacelets} from './pattern_utils';
 
+/** Face turns that bring a solved cube to this state (54 facelets), null when the solver rejects it. */
+export function solverTurns(facelets: string): string | null {
+	// INVERSE_SOLUTION: the moves that build the state, not the ones that solve it. 21 moves are found
+	// at once. 20 can take a second, so they are looked for only so long: nine times in ten it is enough.
+	const solve = (most: number, tries: number) => new Search().solution(facelets, most, tries, 0, INVERSE_SOLUTION);
+	const short = solve(20, 300);
+	const result = short.startsWith('Error') ? solve(21, 1e9) : short;
+	if (result.startsWith('Error')) return null;
+	return result.trim().split(/\s+/).filter(Boolean).join(' ');
+}
+
 /**
  * Face turns that take a cube in `from` to `target`, centers ignored and both orientation
  * fixed. '' when the cube is already there, null when the solver rejects the state.
@@ -25,10 +36,7 @@ export function scrambleBetween(from: KPattern, target: KPattern): string | null
 	if (!start || !end) return null;
 	// The state that, applied after `from`, gives `target`.
 	const difference = start.invert().applyTransformation(end).toKPattern();
-	// INVERSE_SOLUTION: the moves that build the state, not the ones that solve it.
-	const result = new Search().solution(patternToGANFacelets(difference), 21, 1e9, 0, INVERSE_SOLUTION);
-	if (result.startsWith('Error')) return null;
-	return result.trim().split(/\s+/).filter(Boolean).join(' ');
+	return solverTurns(patternToGANFacelets(difference));
 }
 
 /** The 24 ways to hold a cube. */

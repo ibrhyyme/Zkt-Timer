@@ -19,6 +19,16 @@ import { TurnAnimator } from './turn_animator';
 export const LOGO_URL = '/public/images/zkt-logo.png?v=2';
 /** Per frame, how far the drawn orientation moves towards the gyro's. */
 const ORIENTATION_EASE = 0.25;
+/**
+ * The orientation moves only when a reading is further than this from the last one it moved to, so a slow
+ * turn adds up and is drawn. After STILL_MS without that the cube lies: the readings of a GAN i4 on a desk
+ * tremble, and its heading creeps by 0.3 degrees in half a minute. Of eight such stretches recorded (496 s)
+ * 10570 frames were drawn, now 43: one small step, and picking it up. Half a degree is not seen on a cube
+ * that stands.
+ */
+const MOVING_RAD = (0.1 * Math.PI) / 180;
+const LYING_RAD = (0.5 * Math.PI) / 180;
+const STILL_MS = 1000;
 /** How far a turn has to open a gap (radians off a quarter) for its inside to show fully. */
 export const GAP_FULLY_OPEN = 0.2;
 /** Frame times that mean the device cannot keep up. 30 fps throttling (iOS low power) stays under it. */
@@ -138,6 +148,8 @@ export class CubeRenderer {
 	/** Settles once the logo texture has loaded or failed; null when nothing is loading. */
 	logoLoading: Promise<void> | null = null;
 	private target = new THREE.Quaternion();
+	/** When a reading last moved it. */
+	private movedAt = 0;
 	private back: BackView = 'none';
 	private active = true;
 	private disposed = false;
@@ -223,10 +235,17 @@ export class CubeRenderer {
 	}
 
 	/**
-	 * Ease towards this orientation (the gyro's, or home). `immediate` puts the cube there on
-	 * the next frame, for a caller that eases on its own clock (the replay).
+	 * Ease towards this orientation (the gyro's, or home), unless it is the one before but for the sensor's
+	 * trembling. `immediate` puts the cube there on the next frame, however near it is, for a caller that
+	 * eases on its own clock (the replay).
 	 */
 	setOrientation(q: THREE.Quaternion, immediate = false) {
+		if (!immediate) {
+			const now = performance.now();
+			const limit = now - this.movedAt > STILL_MS ? LYING_RAD : MOVING_RAD;
+			if (this.target.angleTo(q) <= limit) return;
+			this.movedAt = now;
+		}
 		this.target.copy(q);
 		if (immediate) {
 			const root = this.stage.cubeRoot.quaternion;

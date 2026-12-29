@@ -66,6 +66,26 @@
 			.#{$namespace}-trainer-header__ble-label {
 				display: none;
 			}
+
+			.#{$namespace}-trainer-header__ble {
+				justify-content: center;
+				width: 38px;
+				padding: 0;
+			}
+
+			// Even halves while both names fit, then the longer name takes from the shorter one.
+			.#{$namespace}-trainer-mode-switch__side {
+				gap: 6px;
+				min-width: min-content;
+				padding: 5px 6px;
+			}
+		}
+
+		// The connect button is the fourth thing in the row: the names stay, their icons go.
+		&--cube .#{$namespace}-trainer-mode-switch__side-icon {
+			@include bp-down($bp-xxs) {
+				display: none;
+			}
 		}
 	}
 
@@ -73,7 +93,7 @@
 	&__columns {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 400px;
-		grid-template-rows: auto 1fr;
+		grid-template-rows: auto auto 1fr;
 		gap: $zt-space-5 $zt-space-6;
 		align-items: start;
 		margin: $zt-space-5 0;
@@ -93,6 +113,10 @@
 		flex-direction: column;
 		gap: $zt-space-5;
 		min-width: 0;
+
+		@include bp-up($bp-xl) {
+			grid-column: 2;
+		}
 	}
 
 	// On a computer the practices and the sets share the right column, beside all the categories.
@@ -101,7 +125,8 @@
 
 		@include bp-up($bp-xl) {
 			&--learn {
-				grid-row: span 2;
+				grid-row: 1 / span 3;
+				grid-column: 1;
 			}
 
 			&--sets {
@@ -738,11 +763,8 @@
 	}
 
 	&__row-detail {
-		overflow: hidden;
 		font-size: 0.875rem;
 		line-height: 1.35;
-		text-overflow: ellipsis;
-		white-space: nowrap;
 		color: $zt-text-muted;
 	}
 
@@ -755,6 +777,18 @@
 		flex-wrap: wrap;
 		gap: 6px;
 		margin-top: 6px;
+
+		// Five categories and "Other": one line on a computer, two even ones on a phone.
+		&--six {
+			@include bp-down($bp-md) {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+		}
+
+		&--six .#{$namespace}-trainer-menu__row-link {
+			padding: 0 $zt-space-2;
+		}
 	}
 
 	&__row-link {
@@ -762,10 +796,66 @@
 
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
+		gap: $zt-space-1;
 		min-height: $zt-control-h-sm;
 		padding: 0 $zt-space-3;
+		font-family: inherit;
 		font-size: 0.8125rem;
 		font-weight: 600;
 		text-decoration: none;
+		cursor: pointer;
+	}
+
+	// ── Windows: the other endless practices, the guide ──
+	&__other {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-4;
+	}
+
+	&__other-title {
+		margin: 0 0 $zt-space-2;
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: $zt-text-muted;
+	}
+
+	&__other-links {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: $zt-space-2;
+
+		.#{$namespace}-trainer-menu__row-link {
+			min-height: $zt-control-h-md;
+			padding: 0 $zt-space-2;
+		}
+	}
+
+	&__guide {
+		margin: 0;
+	}
+
+	&__guide-part {
+		padding: $zt-space-3 0;
+
+		&:first-child {
+			padding-top: 0;
+		}
+
+		& + & {
+			border-top: 1px solid $zt-card-border;
+		}
+
+		dt {
+			font-size: 1rem;
+			font-weight: 700;
+		}
+
+		dd {
+			margin: $zt-space-1 0 0;
+			line-height: 1.5;
+			color: $zt-text-muted;
+		}
 	}
 }

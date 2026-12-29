@@ -275,6 +275,8 @@ export function getDefaultSiteMapUrls(onlineBattleLaunched = false, categorySlug
 		// Visitors get a full page AccountRequired here, and robots.txt keeps them closed.
 		'/trainer/recognition',
 		'/trainer/efficiency',
+		'/trainer/oll-to-pll',
+		'/trainer/endless-',
 		// Square-1 CSP trace: open to visitors, but robots.txt closes /trainer/ for it too.
 		'/trainer/csp-trace',
 		// Judge approval tool, the native app's one-time data bridge, the link-in-bio page

@@ -52,6 +52,7 @@ import {resolveStudyMode} from '../../../util/trainer/study_mode';
 import {canStudyWithSmartCube, startSetStudyPayload} from '../../../util/trainer/set_queue';
 import {loadSetForStudy} from '../../../lib/alg_sets/types';
 import {readSetSelection} from '../../../lib/alg_sets/selection';
+import {isDrillMode} from '../drills/drill_modes';
 import {useUrlLeads} from './useUrlLeads';
 import type {StudyMode, TrainerAction, TrainerSessionState} from '../types';
 
@@ -223,7 +224,7 @@ export function useTrainerUrlSync() {
 		// The address moved in this commit too: the view is on its way to it, see useUrlLeads.
 		if (urlLeads.current) return;
 		const s = state;
-		if (s.mode === 'recognition' || s.mode === 'efficiency' || s.mode === 'csp-trace') return;
+		if (s.mode === 'recognition' || s.mode === 'efficiency' || s.mode === 'csp-trace' || isDrillMode(s.mode)) return;
 
 		const loc = locRef.current;
 		const mode: StudyMode | null = isStudyModeState(s.mode) ? s.mode : null;

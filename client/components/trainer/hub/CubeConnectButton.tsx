@@ -15,11 +15,17 @@ import {getSmartCubeManager} from '../../../util/smart_cube/connection_manager';
 import {toastError} from '../../../util/toast';
 import {setTimerParams} from '../../timer/helpers/params';
 import BleScanningModal from '../../timer/smart_cube/ble_scanning_modal/BleScanningModal';
+import Button from '../../common/button/Button';
 import {useTrainerContext} from '../TrainerContext';
 
 const bh = block('trainer-header');
 
-export default function CubeConnectButton() {
+interface Props {
+	/** The page's one action (a practice waiting for its cube), instead of a header button. */
+	main?: boolean;
+}
+
+export default function CubeConnectButton({main}: Props) {
 	const {t} = useTranslation();
 	const reduxDispatch = useDispatch();
 	const {state, dispatch} = useTrainerContext();
@@ -81,7 +87,8 @@ export default function CubeConnectButton() {
 	// already connected is deliberately left alone here.
 	useEffect(() => {
 		return () => {
-			if (scanModalOpenRef.current) {
+			// A page that goes on to something else with the cube drops this button as it connects.
+			if (scanModalOpenRef.current && !manager.activeCube) {
 				manager.cancelScan();
 				scanModalOpenRef.current = false;
 			}
@@ -142,26 +149,29 @@ export default function CubeConnectButton() {
 		handleShowAllDevices,
 	]);
 
+	const busy = state.smartScanning || state.smartConnecting;
+	const label = state.smartScanning
+		? t('trainer.scanning')
+		: state.smartConnecting
+			? t('trainer.connecting')
+			: state.smartConnected
+				? t('trainer.disconnect_cube')
+				: t('trainer.connect_cube');
+	const icon = state.smartConnected ? <BluetoothSlash size={18} /> : <Bluetooth size={18} />;
+
+	if (main) {
+		return <Button primary large iconFirst icon={icon} text={label} disabled={busy} onClick={handleBleToggle} />;
+	}
+
 	return (
 		<button
-			className={bh('ble', {
-				connected: state.smartConnected,
-				busy: state.smartScanning || state.smartConnecting,
-			})}
+			className={bh('ble', {connected: state.smartConnected, busy})}
 			onClick={handleBleToggle}
-			disabled={state.smartScanning || state.smartConnecting}
+			disabled={busy}
 		>
-			{state.smartConnected ? <BluetoothSlash size={18} /> : <Bluetooth size={18} />}
-			<span className={bh('ble-label')}>
-				{state.smartScanning
-					? t('trainer.scanning')
-					: state.smartConnecting
-						? t('trainer.connecting')
-						: state.smartConnected
-							? t('trainer.disconnect_cube')
-							: t('trainer.connect_cube')}
-			</span>
-			{(state.smartScanning || state.smartConnecting) && <span className={bh('spinner')} />}
+			{icon}
+			<span className={bh('ble-label')}>{label}</span>
+			{busy && <span className={bh('spinner')} />}
 		</button>
 	);
 }

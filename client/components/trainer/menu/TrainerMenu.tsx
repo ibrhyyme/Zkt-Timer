@@ -20,6 +20,8 @@ import StudyCard, {WeekPart} from './StudyCard';
 import StarterCard from './StarterCard';
 import LearnSection from './LearnSection';
 import SetsSection from './SetsSection';
+import EndlessSection from './EndlessSection';
+import TrainerGuideButton from './TrainerGuide';
 import {CrossSection, EyeSection} from './PracticeSections';
 import './TrainerMenu.scss';
 
@@ -33,15 +35,17 @@ export default function TrainerMenu() {
 	const phone = useIsMobile();
 	// With the mobile shell the page's title bar carries the h1 (Trainer.tsx).
 	const mobileMode = useGeneral('mobile_mode');
+	const smart = menuStudyMode(state) === 'smart';
 
 	return (
 		<div className={b()}>
 			<div className={b('page')}>
 				<header className={b('head')}>
 					{mobileMode ? null : <h1 className={b('title')}>{t('trainer.title')}</h1>}
-					<div className={b('controls')}>
+					<div className={b('controls', {cube: smart})}>
 						<StudyModeSwitch block={mobileMode} />
-						{menuStudyMode(state) === 'smart' ? <CubeConnectButton /> : null}
+						{smart ? <CubeConnectButton /> : null}
+						<TrainerGuideButton />
 						<TrainerSettingsButton />
 					</div>
 				</header>
@@ -49,6 +53,10 @@ export default function TrainerMenu() {
 				{studied ? <StudyCard data={data} week={!phone} /> : <StarterCard data={data} />}
 
 				<div className={b('columns')}>
+					{/* What one does to get faster: right column on a computer, over the categories on a phone. */}
+					<div className={b('side')}>
+						<EndlessSection data={data} />
+					</div>
 					<LearnSection data={data} titled />
 					<div className={b('side')}>
 						<EyeSection data={data} />

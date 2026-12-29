@@ -3,7 +3,7 @@ import {getDefaultFrontFace, getAdjacentFaces} from '../algorithm_engine';
 import {algTurns, heldRotation, invertTurns} from '../case_cube';
 import {caseStep} from '../case_step';
 import {FrontFinder, type CaseToSolve, type FrontFinderOps, type FrontFinderResult} from '../front_finder';
-import {holdingFor, type Holding} from '../holding';
+import {holdingAfter, holdingFor, type Holding} from '../holding';
 import {faceTurns} from '../__fixtures__/face_turns';
 import type {CubeFace} from '../../../components/trainer/types';
 
@@ -244,6 +244,45 @@ describe('FrontFinder', () => {
 		}
 	});
 
+	describe('an algorithm another front sees the end of before its last turn', () => {
+		// N perms: whoever sits opposite sees the case solved before the U2.
+		const early = ["R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R' U2", "r' D' F r U' r' F' D r2 U r' U' r' F r F' U2"];
+
+		it.each(early)('ends with that turn, with any front: %s', (alg) => {
+			for (const held of HOLDINGS) {
+				const finder = newFinder(alg);
+				const turns = reported(faceTurns(alg), held);
+				const cube = new Cube();
+				const ends = turns.map((turn) => {
+					cube.move(turn);
+					return !!finder.push(turn)?.completed || finder.reportState(cube.asString()).completed;
+				});
+				expect(ends.indexOf(true)).toBe(turns.length - 1);
+				expect(finder.hadMistakes()).toBe(false);
+				expect(finder.getHolding()).toBe(held);
+			}
+		});
+
+		it('a report that has turns nobody told still ends it for any front', () => {
+			for (const held of HOLDINGS) {
+				const finder = newFinder(early[0]);
+				const turns = reported(faceTurns(early[0]), held);
+				run(finder, turns.slice(0, 3));
+				expect(finder.reportState(statesAfter(turns)).completed).toBe(true);
+			}
+		});
+
+		it('goes on on the shown one after a wrong turn there', () => {
+			const finder = newFinder(early[0]);
+			const turns = reported(faceTurns(early[0]), HOLDINGS[0]);
+			run(finder, turns.slice(0, -2));
+			const [wrong, back, half, last] = run(finder, reported(['F', "F'", 'U', 'U'], HOLDINGS[0]));
+			expect(wrong).toMatchObject({verdict: 'wrong', completed: false});
+			expect([back, half].some((result) => result.completed)).toBe(false);
+			expect(last).toMatchObject({completed: true, frontChanged: false});
+		});
+	});
+
 	it('the state report completes the algorithm for another front, once, and never on a first turn taken back', () => {
 		const turns = reported(faceTurns(T_PERM), HOLDINGS[3]);
 		const finder = newFinder(T_PERM);
@@ -288,6 +327,31 @@ describe('FrontFinder', () => {
 			expect(results[results.length - 1].completed).toBe(true);
 			expect(finder.hadMistakes()).toBe(false);
 		});
+	});
+
+	it('a cube that was brought to the next case has nothing before it', () => {
+		const held = HOLDINGS[0];
+		const finder = newFinder(T_PERM);
+		run(finder, reported(faceTurns(T_PERM), held));
+		// The scramble, which the finder is not told about, after a U turn too many.
+		run(finder, reported(['U'], held));
+		finder.arrive(statesAfter(reported(faceTurns(INVERSE_T), held)), held);
+		expect(finder.load(algTurns(T_PERM) as string[], [held], new Cube())).toBe(0);
+		const results = run(finder, reported(faceTurns(T_PERM), held));
+		expect(results[0]).toMatchObject({started: true, givenBack: 0, verdict: 'match'});
+		expect(results[results.length - 1].completed).toBe(true);
+		expect(finder.coreState()).toBe(SOLVED);
+	});
+
+	it('a case that is passed over leaves the cube held as it was brought there', () => {
+		const chosen = holdingFor('D', 'F');
+		const held = holdingFor('D', 'L');
+		const finder = newFinder(T_PERM);
+		expect(finder.nextHoldings('PLL', chosen)[0]).not.toMatchObject({frontFace: 'L'});
+		finder.arrive(SOLVED, held);
+		finder.load(algTurns(T_PERM) as string[], [held], new Cube());
+		expect(finder.nextHoldings('OLL', chosen)[0]).toMatchObject({topFace: 'D', frontFace: 'L'});
+		expect(finder.getLeft()).toMatchObject({topFace: 'D', frontFace: 'L'});
 	});
 
 	it('reset starts the attempt over from a solved cube', () => {
@@ -1043,6 +1107,108 @@ describe('FrontFinder', () => {
 				expect(completedAt(run(finder, turns))).toBe(turns.length - 1);
 			});
 		});
+	});
+
+	describe('a wrong turn is told by the side the hand turned', () => {
+		const H_PERM = "M2 U' M2 U2 M2 U' M2";
+		const HELD = HOLDINGS[0];
+		const OPPOSITE = HOLDINGS.find(({frontFace}) => frontFace === HELD.side.B || HELD.side[frontFace] === 'B') as Holding;
+		const made = (alg: string, held = HELD) => reported(faceTurns(alg), held);
+		/** What is off the algorithm after these turns of the hand. */
+		const off = (alg: string, turns: string, holdings = [HELD]) => run(newFinder(alg, holdings), made(turns)).pop()?.bad;
+
+		it('after a slice, a wide turn or a rotation, which bring another colour on top', () => {
+			expect(off(H_PERM, 'M2 U')).toEqual(['U']);
+			expect(off("M2 U M U2 M' U M2", 'M2 U M F')).toEqual(['F']);
+			expect(off("x R' U R' D2 R U' R' D2 R2 x'", 'x U')).toEqual(['U']);
+			expect(off("r U R' U' r' F R F'", "r D'")).toEqual(["D'"]);
+		});
+
+		it('at every place of every OLL, PLL and F2L algorithm', () => {
+			// Sides that are no part of the move that is due.
+			const others: [RegExp, string[]][] = [
+				[/^[RLrlM]/, ['U', "F'", 'D']],
+				[/^[UDudE]/, ["R'", 'F', 'L']],
+				[/^[FBfbS]/, ['U', 'R', "D'"]],
+			];
+			const failures: string[] = [];
+			for (const {algorithm} of ['OLL', 'PLL', 'F2L'].flatMap((name) => library[name].flatMap((set) => set.algorithms))) {
+				const moves = algTurns(algorithm) as string[];
+				moves.forEach((move, i) => {
+					for (const wrong of others.find(([due]) => due.test(move))?.[1] ?? []) {
+						const turns = [...moves.slice(0, i), wrong].join(' ');
+						const [turn, ...more] = off(algorithm, turns) as string[];
+						// A turn that takes the one before back is not wrong yet.
+						if (more.length > 0 || (turn && turn !== wrong)) failures.push(`${turns}: ${turn} ${more}`);
+					}
+				});
+			}
+			expect(failures).toEqual([]);
+		});
+
+		it('before the rotation the algorithm begins with was made, where the cube is seen to stand so', () => {
+			const JA_PERM = "x R2 F R F' R U2 r' U r U2 x'";
+			const seen = (alg: string, turns: string[], tops: (CubeFace | null)[]) => {
+				const finder = newFinder(alg, [HELD]);
+				return turns.map((turn, i) => finder.push(turn, false, tops[i])?.bad);
+			};
+			const [untipped, tipped] = [HELD.topFace, holdingAfter(HELD, ['x']).topFace];
+			const turns = made('U D');
+			expect(seen(JA_PERM, turns, [untipped, untipped])).toEqual([['U'], ['U', 'D']]);
+			// The core's own turns are the same ones, the hand has them on other sides.
+			for (const top of [tipped, null]) expect(seen(JA_PERM, turns, [top, top])).toEqual([['B'], ['B', 'F']]);
+			// Tipped over since the first one: both as they are to be taken back now.
+			expect(seen(JA_PERM, turns, [untipped, tipped])).toEqual([['U'], ['B', 'F']]);
+			// Something of the algorithm is done, or it does not begin with a rotation that tips it.
+			const later = made('x R2 U');
+			expect(seen(JA_PERM, later, later.map(() => untipped)).pop()).toEqual(['U']);
+			expect(seen("y R U R'", made('y F'), [untipped])).toEqual([['F']]);
+		});
+
+		it('a slice among the wrong turns turns it too, two sides turned by themselves do not', () => {
+			expect(off(H_PERM, 'M2 F M U')?.slice(-1)).toEqual(['U']);
+			expect(off(T_PERM, "D R L' U")).toEqual(['D', 'R', "L'", 'U']);
+		});
+
+		it('with the front the gyroscope saw, where the turns before fit both', () => {
+			for (const seen of [null, OPPOSITE]) {
+				const finder = newFinder(H_PERM);
+				finder.doubtFront(seen);
+				expect(run(finder, made('M2', OPPOSITE)).pop()).toMatchObject({bad: [], frontChanged: false});
+				const wrong = finder.push(made('M2 R', OPPOSITE).pop() as string);
+				expect(wrong).toMatchObject({bad: [seen ? 'R' : 'L'], frontChanged: !!seen});
+			}
+		});
+
+		it('what it saw does not make a right turn with a third front wrong', () => {
+			const finder = newFinder(T_PERM);
+			const third = HOLDINGS.find((holding) => holding !== HELD && holding !== OPPOSITE) as Holding;
+			finder.doubtFront(OPPOSITE);
+			const results = run(finder, made(T_PERM, third));
+			expect(results.some(({verdict, undecided}) => verdict === 'wrong' && !undecided)).toBe(false);
+			expect(results[results.length - 1].completed).toBe(true);
+			expect(finder.getHolding()).toBe(third);
+			expect(finder.hadMistakes()).toBe(false);
+		});
+	});
+
+	it('many slices: only after an algorithm like H, Z or U', () => {
+		const slices = (alg: string) => {
+			const finder = newFinder(alg);
+			run(finder, reported(faceTurns(alg), HOLDINGS[0]));
+			return finder.hadManySlices();
+		};
+		expect([Z_PERM, "M2 U M U2 M' U M2"].map(slices)).toEqual([true, true]);
+		expect([T_PERM, "R U R' U' M' U R U' r'"].map(slices)).toEqual([false, false]);
+	});
+
+	it('ended by a report ahead of the last turns: the next case starts from what it told', () => {
+		const finder = newFinder(Z_PERM);
+		const turns = reported(faceTurns(Z_PERM), HOLDINGS[0]);
+		run(finder, turns.slice(0, -2));
+		const told = statesAfter(turns);
+		expect(finder.reportState(told).completed).toBe(true);
+		expect(finder.coreState()).toBe(told);
 	});
 
 	it('ignores turns before an algorithm is loaded, and a malformed report', () => {

@@ -4,10 +4,13 @@
 import { getSolveDb } from '../../db/solves/init';
 import { FeatureTip } from './feature_tips';
 
-// No live tip has an "already using it" state today, so every one is shown. A tip whose
-// feature has one adds a case here (feature-tip skill).
+// A tip that is not for everyone, or whose feature has an "already using it" state, adds a
+// case here (feature-tip skill).
 export function isFeatureTipRelevant(tip: FeatureTip): boolean {
 	switch (tip.id) {
+		// Practiced on a smart cube only.
+		case 'endless':
+			return !!getSolveDb()?.findOne({ is_smart_cube: true });
 		default:
 			return true;
 	}

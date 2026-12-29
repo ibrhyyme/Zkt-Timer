@@ -23,6 +23,7 @@ import {
 	heldTurn,
 	holdingFor,
 	holdingsWithTop,
+	reholdFacelets,
 	sameHolding,
 	startHoldings,
 	tellsFront,
@@ -34,22 +35,25 @@ import {addTime, incrementFailCount, resetFailCount, checkAutoLearn} from '../..
 import {useWakeLock} from '../../../../util/hooks/useWakeLock';
 import {algToId} from '../../../../util/trainer/algorithm_engine';
 import {cubeTimestampLinearFit} from '../../../../util/smart_cube_timing';
-import {isAppVisible, onVisibilityChange} from '../../../../util/app-visibility';
+import {onVisibilityChange} from '../../../../util/app-visibility';
 import type {KPattern} from 'cubing/kpuzzle';
-import type {CubeFace, HoldingAsk, SmartTurn} from '../../types';
+import type {HoldingAsk, SmartTurn} from '../../types';
 import * as THREE from 'three';
 import {useSettings} from '../../../../util/hooks/useSettings';
 import {useGeneral} from '../../../../util/hooks/useGeneral';
 import ScrambleMoveList, {isGreenBaseColor} from '../../../timer/time_display/timer_scramble/smart_scramble/ScrambleMoveList';
 import {sequenceMatchStatus} from '../../../timer/time_display/timer_scramble/smart_scramble/scramble_move_state';
-import {HOME_TILT_DEG, HOME_TURN_DEG} from '../../../timer/smart_cube/cube_view/view_defaults';
-import {CubeRenderer} from '../../../timer/smart_cube/cube_view/render/cube_renderer';
-import {useCubePalette} from '../../../../util/cube_colors/useCubePalette';
 import {getSmartCubeManager} from '../../../../util/smart_cube/connection_manager';
 import {caseStep} from '../../../../util/trainer/case_step';
 import {caseTarget} from '../../../../util/trainer/case_scramble';
+import {CaseSetup, HOLDINGS} from '../../../../util/trainer/case_setup';
+import {ARRIVES_MS} from '../../../../util/trainer/drills/hand';
+import type {CaseEvent} from '../../../../util/trainer/drills/cases_round';
+import type {DrillMoves} from '../../../../util/trainer/drills/types';
 import {FrontFinder, type FrontFinderOps} from '../../../../util/trainer/front_finder';
 import {hasOpenBackSlot} from '../../../../util/trainer/case_cube';
+import {CameraPad, HoldLine} from './HandCubeParts';
+import {useHandCube} from './useHandCube';
 
 const b = block('trainer');
 
@@ -84,22 +88,26 @@ interface CaseView {
 interface TrainerSmartCubeProps {
 	/** The case on the screen and the moves drilled for it; null until they are drawn. */
 	drilled: DrilledCase | null;
+	/**
+	 * An endless practice hears here what becomes of each case (a stable function). No case is put on the
+	 * cube in the hand first there: it is only on the screen, and the next one starts at once.
+	 */
+	tell?: (event: CaseEvent) => void;
 }
 
-export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
+export default function TrainerSmartCube({drilled, tell}: TrainerSmartCubeProps) {
 	const {t} = useTranslation();
 	const {state, dispatch} = useTrainerContext();
 	const {currentAlgorithm, options} = state;
+	const scramble = !tell;
+	// The study screen draws this only with a cube, a practice goes on showing its case without one.
+	const linked = state.smartConnected && state.smartPuzzle === '333';
 
 	// Wake lock — screen should not turn off when smart cube is connected
 	useWakeLock(options.wakeLockEnabled && state.smartConnected);
 
 	// Bumped by "reset": the case is loaded again, held as chosen in the settings.
 	const [resets, setResets] = useState(0);
-
-	// Camera pad state
-	const [isDragging, setIsDragging] = useState(false);
-	const padRef = useRef<HTMLDivElement>(null);
 
 	// Flashing error indicator — animation re-triggers after each key increment. Only the first turn
 	// off the shown algorithm flashes: whoever solves the case another way is off it in every turn.
@@ -112,36 +120,25 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 	// How the case on the screen is to be held, and whether that has to be said.
 	const [hold, setHold] = useState<(HoldingAsk & {asked: boolean}) | null>(null);
 
-	// The 3D cube: our engine (cube_view/render/), as the timer's live cube
-	const containerRef = useRef<HTMLDivElement>(null);
-	const cubeRef = useRef<CubeRenderer | null>(null);
 	// The case the cube shows before any move (orientation rotation, then the algorithm undone), and
 	// the same case for the other ways the cube may be held. Kept for "reset", which puts the cube
 	// back on it.
 	const caseViewRef = useRef<CaseView | null>(null);
 	const caseViewsRef = useRef<CaseView[]>([]);
 
-	// The user's sticker colours, as on the timer's live cube.
-	const cubeColors = useCubePalette();
-	const faceColorsRef = useRef(cubeColors.nxn);
-	faceColorsRef.current = cubeColors.nxn;
-	const paletteKey = cubeColors.nxn.join(',');
+	// The 3D cube: our engine (cube_view/render/), as the timer's live cube
+	const {containerRef, cubeRef, stanceRef, stand: standAs, showBack: showBackAs, secondCube, turnView} = useHandCube((cube) => {
+		cube.setMoves(caseViewRef.current?.turns ?? []);
+		cube.setCapLooks(caseViewRef.current?.looks ?? null);
+	});
 
 	// Gyro refs
 	const gyroViewRef = useRef<GyroView | null>(null);
 	if (gyroViewRef.current === null) gyroViewRef.current = new GyroView([CORE_HOLDING]);
-	/** How the drawn cube stands (identity before any reading): the camera pad turns the view around it. */
-	const gyroRef = useRef(new THREE.Quaternion());
-	// Shared with the timer's cube view so both show the cube from the same angle.
-	const HOME_ORIENTATION = useRef(
-		new THREE.Quaternion().setFromEuler(new THREE.Euler(HOME_TILT_DEG * Math.PI / 180, -HOME_TURN_DEG * Math.PI / 180, 0))
-	);
-	const cubeQuaternion = useRef(HOME_ORIENTATION.current.clone());
 	const unsubGyroRef = useRef<(() => void) | null>(null);
 	const holdRef = useRef('');
 	/** The case has a back slot to fill: the back is shown for it, whatever the setting says. */
 	const backSlotRef = useRef(false);
-	const [secondCube, setSecondCube] = useState(false);
 
 	// How the cube is held (top and front colour), as the 3D cube shows it. Turns and gyro come in
 	// the cube's own frame and are turned into this one for the view. Found from the turns where more
@@ -149,6 +146,32 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 	const holdingRef = useRef<Holding>(CORE_HOLDING);
 	/** The ways the first turn of the case on the screen can be made: as shown, or a cube rotation later. */
 	const startsRef = useRef<Holding[]>([]);
+	/**
+	 * The holding cases are loaded with: the one of the settings, or the one a scramble was made in with
+	 * another colour on top, until the settings change.
+	 */
+	const chosenRef = useRef<{settings: Holding; holding: Holding} | null>(null);
+
+	// The scramble. While it is made (the phase tells it a render later) turns and reports belong to
+	// it, nothing of the case is judged or timed.
+	const setupRef = useRef<CaseSetup | null>(null);
+	if (setupRef.current === null) setupRef.current = new CaseSetup();
+	const scramblingRef = useRef(false);
+	/** Its last state stays: hidden under the algorithm, it keeps the row as high as it was. */
+	const [scrambleLine, setScrambleLine] = useState<DrillMoves | null>(null);
+	/** The case is on the cube, held like this: it begins. Of the case that is loaded. */
+	const beginRef = useRef<(holding: Holding) => void>(() => undefined);
+	const drawInRef = useRef<(holding: Holding) => Promise<CaseView>>(() => Promise.reject());
+	/** The holding that is to be shown, its view may still be drawn. */
+	const dueHoldingRef = useRef<Holding>(CORE_HOLDING);
+	/** The scramble or a case ended with a report that was ahead of its last turns: those, still to come, are not the next one's. */
+	const lastTurnDueRef = useRef(false);
+	const checkTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+	/** A window is over the screen: what is turned behind it belongs to no case. */
+	const behindRef = useRef(false);
+	/** Turned there. Until the case begins anew only the manager knows the cube. */
+	const turnedBehindRef = useRef(false);
 
 	// KPattern matching: tracked cube state, expected states, matched index, pending moves. Takes
 	// turns and reports as the cube sends them.
@@ -198,18 +221,20 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 		waitedRef.current = optionsRef.current.timeFromCase ? Math.max(0, firstTurnAt - caseShownAtRef.current) : 0;
 		timerStartRef.current = firstTurnAt - waitedRef.current;
 		dispatch({type: 'START_TIMER', payload: timerStartRef.current});
-	}, [dispatch]);
+		tell?.({type: 'started', at: firstTurnAt});
+	}, [dispatch, tell]);
 
 	/** The case is on the screen, the first turn is awaited. */
 	const showCase = useCallback(() => {
 		caseShownAtRef.current = Date.now();
 		dispatch({type: 'SMART_CASE_SHOWN', payload: caseShownAtRef.current});
-	}, [dispatch]);
+		tell?.({type: 'shown', at: caseShownAtRef.current});
+	}, [dispatch, tell]);
 
 	/** The turns made off the algorithm, [] when it is followed. */
 	const setBad = useCallback((bad: string[]) => {
 		dispatch({type: 'SET_BAD_ALG', payload: bad});
-		setOwnWay((was) => goesOwnWay(was, bad));
+		setOwnWay((was) => goesOwnWay(was, bad, caseViewRef.current?.algorithm.split(' ')));
 	}, [dispatch]);
 
 	// -- Solve complete --
@@ -251,13 +276,14 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 			if (optionsRef.current.autoLearnEnabled) {
 				checkAutoLearn(algId, optionsRef.current.autoLearnThreshold);
 			}
+			tell?.({type: 'solved', case: alg, ms: finalTime - waitedRef.current, clean: !hadMistakes});
 		}
 
 		// Move to next algorithm (minimal delay — for completion feedback)
 		setTimeout(() => {
 			dispatch({type: 'ADVANCE_ALGORITHM'});
 		}, 150);
-	}, [dispatch, setBad]);
+	}, [dispatch, setBad, tell]);
 
 	const show = useCallback((view: CaseView) => {
 		caseViewRef.current = view;
@@ -266,81 +292,121 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 	}, []);
 
 	/**
-	 * Puts the drawn cube as the one in the hand stands; the renderer eases towards it, a quarter of the
-	 * way per frame. `was`: the case was drawn in that holding until now (GyroView.redrawn).
+	 * Puts the drawn cube as the one in the hand stands. `was`: the case was drawn in that holding until
+	 * now (GyroView.redrawn).
 	 */
 	const stand = useCallback((was?: Holding) => {
 		const gyro = gyroViewRef.current!;
 		const stance = gyro.orientation(holdingRef.current);
 		if (!stance) return;
-		const turn = was && gyro.redrawn(gyroRef.current, was, holdingRef.current);
+		const turn = was && gyro.redrawn(stanceRef.current, was, holdingRef.current);
 		if (turn) cubeRef.current?.turnFrame(turn);
-		gyroRef.current.copy(stance);
-		cubeQuaternion.current.copy(stance).premultiply(HOME_ORIENTATION.current);
-		cubeRef.current?.setOrientation(cubeQuaternion.current);
-	}, []);
+		standAs(stance);
+	}, [cubeRef, stanceRef, standAs]);
 
-	/** Its place is sized by the stylesheet, from the cube size option and the room on the screen. */
-	const fit = useCallback(() => {
-		const canvas = cubeRef.current?.canvas;
-		if (canvas) cubeRef.current?.resize(Math.max(1, Math.min(canvas.clientWidth, canvas.clientHeight)));
-	}, []);
-
-	/**
-	 * The back view of the setting, or a second cube beside the first for a case that is solved in the
-	 * back. For that one the canvas reaches over the edges of its place, up to the width of the study
-	 * screen's middle (100cqw, Study.scss), so nothing around it moves and nothing is cut off. That
-	 * size, a little lower, keeps the second cube off the buttons above and the first off the line below.
-	 */
+	/** The back view of the setting, or a second cube beside the first for a case that is solved in the back. */
 	const showBack = useCallback(() => {
-		const cube = cubeRef.current;
-		if (!cube) return;
 		const {backView} = optionsRef.current;
-		const beside = backView === 'none' && backSlotRef.current;
-		cube.setBackView(beside ? 'beside' : backView);
-		setSecondCube(beside || backView !== 'none');
-		const {style} = cube.canvas;
-		const side = beside ? 'min(143%, 100cqw)' : '100%';
-		if (style.width === side) return;
-		style.width = style.height = side;
-		style.margin = beside ? `calc((100% - ${side}) / 2 + 2%) calc((100% - ${side}) / 2) 0` : '';
-		fit();
-	}, [fit]);
+		showBackAs(backView === 'none' && backSlotRef.current ? 'beside' : backView);
+	}, [showBackAs]);
 
 	/**
-	 * The line that says how to hold the cube, until the first turn. On a last layer case too: any front
-	 * counts there, but a mistake is shown on the cube as it is drawn.
+	 * The line that says how to hold the cube, until the first turn, and again for a member who is lost in a
+	 * scramble. On a last layer case too: any front counts there, but a mistake is shown on the cube as it is drawn.
 	 */
 	const updateAsk = useCallback(() => {
 		const view = caseViewRef.current;
 		const gyro = gyroViewRef.current!;
 		if (!view) return;
 		const {topFace, frontFace} = view.holding;
-		const asked = awaitingBaselineRef.current && (!!gyro.getMissingTop(startsRef.current) || gyro.isAsking());
+		const asked =
+			(awaitingBaselineRef.current && (!!gyro.getMissingTop(startsRef.current) || gyro.isAsking())) ||
+			(scramblingRef.current && setupRef.current!.isLost());
 		const key = `${topFace}${frontFace}${asked}`;
 		if (key === holdRef.current) return;
 		holdRef.current = key;
-		setHold({top: topFace, front: frontFace, asked});
+		// Not asked, the line keeps its place with the words it had: others can take a line more or less.
+		setHold((was) => (was && !asked ? {...was, asked} : {top: topFace, front: frontFace, asked}));
+	}, []);
+
+	/** How the first turn of what is on the screen can be made by someone who holds the cube like this. */
+	const startsIn = useCallback((holding: Holding) => {
+		const moves = scramblingRef.current ? [] : caseViewRef.current?.algorithm.split(' ');
+		return startHoldings(holding, moves ?? []);
 	}, []);
 
 	// The cube turned out to be held another way than shown: the case is drawn that way, the turns
-	// made so far on it.
-	const showHolding = useCallback((holding: Holding) => {
-		const view = caseViewsRef.current.find((v) => v.holding === holding);
-		if (!view) return;
+	// made so far on it. `now`: how it is held after them.
+	const showHolding = useCallback((holding: Holding, now: Holding) => {
+		dueHoldingRef.current = holding;
+		const viewOf = () => caseViewsRef.current.find((v) => sameHolding(v.holding, holding));
+		const view = viewOf();
+		if (!view) {
+			// With another colour on top than the case was loaded with.
+			const drawIn = drawInRef.current;
+			void drawIn(holding).then((drawn) => {
+				if (drawInRef.current !== drawIn || !sameHolding(dueHoldingRef.current, holding) || viewOf()) return;
+				caseViewsRef.current = [...caseViewsRef.current, drawn];
+				showHolding(holding, now);
+			});
+			return;
+		}
 		const was = holdingRef.current;
 		cubeRef.current?.setMoves([
 			...view.turns,
 			...solutionMovesRef.current.map(({turn}) => heldTurn(turn, holding)),
 		]);
 		show(view);
-		const starts = startHoldings(holding, view.algorithm.split(' '));
-		gyroViewRef.current?.showAs(starts, was, trackerRef.current?.getHeldNow() ?? holding);
+		gyroViewRef.current?.showAs(startsIn(holding), was, now);
 		stand(was);
-	}, [show, stand]);
+	}, [show, stand, startsIn]);
+
+	// -- Scramble --
+	/** After a turn or a report of the scramble. */
+	const followScramble = useCallback(() => {
+		const {line, holding} = setupRef.current!;
+		if (!sameHolding(holding, holdingRef.current)) showHolding(holding, holding);
+		updateAsk();
+		if (line) setScrambleLine(line);
+		else {
+			setScrambleLine((was) => was && {...was, done: was.moves.length, tone: null, fix: []});
+			beginRef.current(holding);
+		}
+	}, [showHolding, updateAsk]);
+
+	const processScrambleTurn = useCallback(({turn}: SmartTurn) => {
+		const setup = setupRef.current!;
+		const now = Date.now();
+		awaitingBaselineRef.current = false;
+		const gyro = gyroViewRef.current!;
+		gyro.turned(now, setup.isAtStart());
+		setup.turn(turn, now, gyro.heldAs(HOLDINGS));
+		followScramble();
+	}, [followScramble]);
+
+	const processScrambleReport = useCallback((facelets: string) => {
+		const setup = setupRef.current!;
+		clearTimeout(checkTimerRef.current);
+		if (setup.report(facelets, Date.now())) {
+			checkTimerRef.current = setTimeout(() => {
+				if (!scramblingRef.current) return;
+				setup.check(Date.now());
+				followScramble();
+			}, ARRIVES_MS + 20);
+		}
+		lastTurnDueRef.current = !setup.line;
+		followScramble();
+	}, [followScramble]);
+	useEffect(() => () => clearTimeout(checkTimerRef.current), []);
 
 	// -- Core move processing (KPattern matching, see SmartAlgTracker and FrontFinder) --
 	const processMove = useCallback((smartTurn: SmartTurn) => {
+		if (scramblingRef.current) {
+			processScrambleTurn(smartTurn);
+			return;
+		}
+		if (lastTurnDueRef.current && smartTurn.stale) return;
+		lastTurnDueRef.current = false;
 		const tracker = trackerRef.current;
 		if (!tracker || !tracker.isReady()) return;
 		const now = Date.now();
@@ -365,7 +431,8 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 		// A last layer case may be begun with any front: a turn that fits another one is wrong only
 		// where the shown one is seen in the hand.
 		const anyFront = begins && isLLCategory(caseViewRef.current?.category ?? '');
-		if (doubt || (anyFront && !gyro.heldAs([tracker.getHolding()]))) tracker.doubtFront();
+		const shown = tracker.getHolding();
+		if (doubt || (anyFront && !gyro.heldAs([shown]))) tracker.doubtFront(gyro.heldAs(holdingsWithTop(shown.topFace), true));
 		updateAsk();
 
 		// Update 3D visualization
@@ -373,7 +440,7 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 
 		// Null after the algorithm was completed: the move is applied, but not judged against the
 		// old algorithm. It is kept for the next one.
-		const result = tracker.push(smartTurn.turn, isMoveMaskedRef.current);
+		const result = tracker.push(smartTurn.turn, isMoveMaskedRef.current, gyro.topNow());
 		if (!result) {
 			earlyTurnsRef.current.push(smartTurn);
 			return;
@@ -399,7 +466,7 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 				...solutionMovesRef.current.map(({turn}) => heldTurn(turn, holdingRef.current)),
 			]);
 		}
-		if (result.frontChanged) showHolding(tracker.getHolding());
+		if (result.frontChanged) showHolding(tracker.getHolding(), tracker.getHeldNow() ?? tracker.getHolding());
 
 		// Flashing error indicator (if user enabled error indicator setting)
 		if (result.mistake && !strayedRef.current) {
@@ -417,7 +484,7 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 		if (result.completed) {
 			handleSolveComplete();
 		}
-	}, [dispatch, setBad, startTimer, handleSolveComplete, showHolding, updateAsk]);
+	}, [dispatch, setBad, startTimer, handleSolveComplete, showHolding, updateAsk, processScrambleTurn]);
 
 	// -- Gyro subscription helper --
 	// Through the manager rather than straight off the cube instance: the cube can be
@@ -444,14 +511,20 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 	// `turnStream: false` on the attachment: the trainer processes moves here and never reads
 	// `timer.smartTurns`, so mirroring them into Redux would only grow an array nobody empties.
 	useEffect(() => {
+		if (!linked) return undefined;
 		const manager = getSmartCubeManager();
 		const detach = manager.attach({turnStream: false});
 
 		// Move stream, processed directly with no Redux round trip.
 		const unsubMoves = manager.subscribeMoves(({moves}) => {
-			const counted = (moves as SmartTurn[]).filter((move) => move.stale);
-			if (reportedBaselineRef.current && counted.length > 0) {
-				trackerRef.current?.takeBack(counted.map((move) => move.turn));
+			if (behindRef.current || turnedBehindRef.current) {
+				turnedBehindRef.current = true;
+				return;
+			}
+			const counted = (moves as SmartTurn[]).filter((move) => move.stale).map((move) => move.turn);
+			if (counted.length > 0) {
+				if (scramblingRef.current) setupRef.current?.takeBack(counted);
+				else if (reportedBaselineRef.current && !lastTurnDueRef.current) trackerRef.current?.takeBack(counted);
 			}
 			moves.forEach((move) => processMove(move as SmartTurn));
 		});
@@ -465,11 +538,21 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 		// - During solving: if the physical cube reached the algorithm's end state, handleSolveComplete
 		//   is triggered (safety net). Never "solved": see SmartAlgTracker.reportState.
 		const unsubFacelets = manager.subscribeFacelets((faceletStr: string) => {
+			if (behindRef.current || turnedBehindRef.current) return;
+			if (scramblingRef.current) {
+				processScrambleReport(faceletStr);
+				return;
+			}
+
 			if (smartPhaseRef.current === 'solving') {
 				// No overwrite during solving — only the end state safety net
-				const report = trackerRef.current?.reportState(faceletStr);
-				if (report?.frontChanged) showHolding(trackerRef.current!.getHolding());
-				if (report?.completed) handleSolveCompleteRef.current();
+				const tracker = trackerRef.current!;
+				const report = tracker.reportState(faceletStr);
+				if (report.frontChanged) showHolding(tracker.getHolding(), tracker.getHeldNow() ?? tracker.getHolding());
+				if (report.completed) {
+					lastTurnDueRef.current = true;
+					handleSolveCompleteRef.current();
+				}
 				return;
 			}
 
@@ -499,7 +582,7 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 			unsubGyroRef.current?.();
 			unsubGyroRef.current = null;
 		};
-	}, [processMove, subscribeToGyro, showHolding]);
+	}, [linked, processMove, processScrambleReport, subscribeToGyro, showHolding]);
 
 	// Time that counts from the case starts over after a pause: the app in the background, a modal.
 	const modals = useGeneral('modals');
@@ -514,54 +597,8 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 		});
 	}, [modalOpen, showCase]);
 
-	// -- 3D cube --
-	// Built once, on the client. It draws only when something changes (a turn, the gyro, the
-	// case), so a cube lying still costs nothing; the gyro eases in the renderer, a quarter of
-	// the way per frame, as the old loop did.
-	useEffect(() => {
-		const container = containerRef.current;
-		if (!container) return undefined;
-		let cube: CubeRenderer;
-		try {
-			cube = new CubeRenderer({
-				size: 3,
-				faceColors: faceColorsRef.current,
-				tableTilt: (HOME_TILT_DEG * Math.PI) / 180,
-				orientation: cubeQuaternion.current,
-			});
-		} catch (error) {
-			// No WebGL (blocked, lost, very old device): matching and the timer still work.
-			console.error('[TrainerSmartCube] 3D view unavailable:', error);
-			return undefined;
-		}
-		cube.setMoves(caseViewRef.current?.turns ?? []);
-		cube.setCapLooks(caseViewRef.current?.looks ?? null);
-		cubeRef.current = cube;
-		container.appendChild(cube.canvas);
-		showBack();
-		fit();
-		const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
-		if (observer) observer.observe(container);
-		else window.addEventListener('resize', fit);
-
-		cube.setActive(isAppVisible());
-		const unsubVisibility = onVisibilityChange((visible: boolean) => cube.setActive(visible));
-
-		return () => {
-			if (observer) observer.disconnect();
-			else window.removeEventListener('resize', fit);
-			unsubVisibility();
-			cube.dispose();
-			if (cubeRef.current === cube) cubeRef.current = null;
-		};
-	}, [showBack, fit]);
-
 	// The back view is drawn in the same canvas: no rebuild.
 	useEffect(showBack, [options.backView, showBack]);
-
-	useEffect(() => {
-		cubeRef.current?.setFaceColors(faceColorsRef.current);
-	}, [paletteKey]);
 
 	// -- Build patternStates when algorithm changes --
 	useEffect(() => {
@@ -583,45 +620,63 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 				whiteOnBottom: options.whiteOnBottom,
 			});
 			const finder = trackerRef.current as FrontFinder<KPattern>;
-			const seen = gyroViewRef.current!.heldAs(holdingsWithTop(effective.topFace));
-			const holdings = finder.nextHoldings(category, holdingFor(effective.topFace, effective.frontFace), seen);
+			const settings = holdingFor(effective.topFace, effective.frontFace);
+			if (!chosenRef.current || !sameHolding(chosenRef.current.settings, settings)) {
+				chosenRef.current = {settings, holding: settings};
+			}
+			const chosen = chosenRef.current.holding;
+			const gyro = gyroViewRef.current!;
+			const ways = holdingsWithTop(chosen.topFace);
+			// After many slices the sensor's heading can be a quarter off: what it saw as the case was begun
+			// tells the front, if that algorithm leaves the cube as it was held.
+			const sliced = finder.hadManySlices();
+			const heldNow = finder.getHeldNow();
+			const stayed = !!heldNow && sameHolding(heldNow, finder.getHolding());
+			const seen = !sliced || stayed ? gyro.heldAs(ways, sliced) : null;
+			const holdings = finder.nextHoldings(category, chosen, seen);
 
 			// The case on the 3D cube: the algorithm as drilled (with its AUF) undone after the
 			// orientation rotation, and the category's stickering (case_drawing.ts, as the
 			// trainer's other cube views).
 			const step = caseStep(category, drilled.card.subset);
-			const target = step ? await caseTarget(algMoves.join(' ')) : null;
-			const views: CaseView[] = await Promise.all(
-				holdings.map(async (holding) => {
-					const {topFace, frontFace} = holding;
-					const algorithm = algMoves.join(' ');
-					const drawing = await caseDrawing({category, algorithm, topFace, frontFace, held: true});
-					// An algorithm the engine cannot read: the cube just turned to the orientation.
-					const {turns, looks} = drawing ?? {turns: holding.rotation.split(' ').filter(Boolean), looks: null};
-					return {category, algorithm, holding, turns, looks};
-				})
-			);
+			const algorithm = algMoves.join(' ');
+			const target = step || scramble ? await caseTarget(algorithm) : null;
+			const drawIn = async (holding: Holding): Promise<CaseView> => {
+				const {topFace, frontFace} = holding;
+				const drawing = await caseDrawing({category, algorithm, topFace, frontFace, held: true});
+				// An algorithm the engine cannot read: the cube just turned to the orientation.
+				const {turns, looks} = drawing ?? {turns: holding.rotation.split(' ').filter(Boolean), looks: null};
+				return {category, algorithm, holding, turns, looks};
+			};
+			const views = await Promise.all(holdings.map(drawIn));
 
 			// Another case was picked meanwhile: its setup must not be overwritten by this one.
 			if (stale) return;
 			// No await from here on: a turn made meanwhile must not fall between the old case and this one.
 
-			const early = earlyTurnsRef.current;
+			const away = turnedBehindRef.current && !behindRef.current;
+			if (away) {
+				turnedBehindRef.current = false;
+				finder.reset(getSmartCubeManager().trackerState);
+			}
+			const early = scramble ? [] : earlyTurnsRef.current;
 			earlyTurnsRef.current = [];
+			// With a scramble the setup takes them (takeBack).
+			if (scramble) lastTurnDueRef.current = false;
 
 			// The cube stands as the last algorithm left it, or it has to be held as the case is shown.
 			const left = finder.getLeft();
-			startsRef.current = startHoldings(holdings[0], algMoves);
-			gyroViewRef.current?.load(startsRef.current, !!left && sameHolding(left, holdings[0]));
+			startsRef.current = startHoldings(holdings[0], scramble ? [] : algMoves);
+			const goesOn = !!left && sameHolding(left, holdings[0]);
+			gyro.load(startsRef.current, goesOn, sliced && !away);
 
 			// Expected states from the current cube state (reflects the physical cube via FACELETS
 			// when BLE is connected; solved if nothing is known yet), progress cleared.
-			const ownTurns = finder.load(
-				algMoves,
-				holdings,
-				kpuzzle.defaultPattern(),
-				step && target && {state: target, done: step}
-			);
+			const solved = kpuzzle.defaultPattern();
+			const load = (ways: Holding[]) =>
+				finder.load(algMoves, ways, solved, step && target && {state: target, done: step});
+			const cube = scramblingRef.current && !away ? setupRef.current!.getCube() : finder.coreState();
+			const ownTurns = scramble ? 0 : load(holdings);
 
 			looseTurnsRef.current = early.slice(0, early.length - ownTurns);
 			solutionMovesRef.current = [];
@@ -638,6 +693,8 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 			dispatch({type: 'SET_ORIGINAL_USER_ALG', payload: algMoves});
 
 			caseViewsRef.current = views;
+			drawInRef.current = drawIn;
+			dueHoldingRef.current = holdings[0];
 			const was = holdingRef.current;
 			cubeRef.current?.setMoves(views[0].turns);
 			show(views[0]);
@@ -648,9 +705,51 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 
 			// No scramble: the case is on the screen and the turns are followed from whatever state
 			// the cube in the hand is in, so the next case starts at once.
-			showCase();
+			if (!scramble) {
+				showCase();
+				early.slice(early.length - ownTurns).forEach(processMove);
+				return;
+			}
 
-			early.slice(early.length - ownTurns).forEach(processMove);
+			const setup = setupRef.current!;
+			beginRef.current = (holding) => {
+				const wasMade = scramblingRef.current;
+				scramblingRef.current = false;
+				// Held with another colour on top than chosen: the next cases are shown so too.
+				if (holding.topFace !== chosen.topFace) {
+					chosenRef.current = {settings, holding};
+					finder.nextHoldings(category, holding);
+				}
+				const cubeNow = setup.getCube();
+				finder.arrive(cubeNow, wasMade ? holding : null);
+				// The case is on the cube: it can be begun with another front only where the algorithm solves it from there too.
+				const solvesFrom = (way: Holding) => {
+					const seenCube = faceletsToPattern(reholdFacelets(cubeNow, CORE_HOLDING, way));
+					if (!seenCube || sameHolding(way, holding)) return false;
+					const end = fixOrientation(seenCube.applyAlg(algorithm));
+					return step ? step(patternToGANFacelets(end)) : isIdenticalIgnoringCenters(end, solved);
+				};
+				load(target ? [holding, ...holdingsWithTop(holding.topFace).filter(solvesFrom)] : holdings);
+				startsRef.current = startHoldings(holding, algMoves);
+				if (wasMade) gyroViewRef.current?.followed([holding], true);
+				gyroViewRef.current?.load(startsRef.current, wasMade || (!!left && sameHolding(left, holding)));
+				awaitingBaselineRef.current = true;
+				updateAsk();
+				showCase();
+			};
+			setup.begin(
+				target && patternToGANFacelets(target),
+				cube ?? getSmartCubeManager().trackerState,
+				holdings,
+				cube === null
+			);
+			scramblingRef.current = !!setup.line;
+			setScrambleLine(setup.line);
+			if (setup.line) dispatch({type: 'SMART_SET_PHASE', payload: 'scrambling'});
+			else {
+				if (!sameHolding(setup.holding, holdings[0])) showHolding(setup.holding, setup.holding);
+				beginRef.current(setup.holding);
+			}
 		};
 
 		setupPatterns();
@@ -659,6 +758,7 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 		};
 	}, [
 		drilled,
+		scramble,
 		resets,
 		options.topFace,
 		options.frontFace,
@@ -669,6 +769,7 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 		show,
 		showBack,
 		showCase,
+		showHolding,
 		stand,
 		updateAsk,
 	]);
@@ -686,7 +787,8 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 	const offTone = state.badAlg.length === 0 || pending === 'front' ? undefined : pending ?? 'wrong';
 
 	// -- Correction moves display --
-	const correctionText = offTone === 'wrong' && !ownWay ? undoTurns(state.badAlg).join(' ') : '';
+	const caseFix = offTone === 'wrong' && !ownWay ? undoTurns(state.badAlg, drilled?.moves) : [];
+	const correctionText = (state.smartPhase === 'scrambling' ? scrambleLine?.fix ?? [] : caseFix).join(' ');
 
 	// -- Algorithm move list --
 	// Drawn by the same component as the timer's smart scramble, so a move being
@@ -697,17 +799,13 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 	// Green-based themes: confirm in blue so it stands out from green move text.
 	const useBlueMatch = isGreenBaseColor(useSettings('text_color'));
 
-	// -- Issue 4a: Menu handlers --
-	const handleResetState = useCallback(async () => {
+	const startOver = useCallback(() => {
+		const tracker = trackerRef.current!;
 		// Visual reset: back to the case
 		cubeRef.current?.setMoves(caseViewRef.current?.turns ?? []);
-		// Tracker cube reset (GAN)
-		const cube = getSmartCubeManager().activeCube;
-		if (cube?._trackerCube) {
-			const CubeJS = (await import('cubejs')).default;
-			cube._trackerCube = new CubeJS();
-		}
-		trackerRef.current?.reset(SOLVED_STATE);
+		// The cube is where it is: the attempt, or the scramble that takes it to the case, begins there.
+		if (scramble) tracker.forget();
+		else tracker.reset(tracker.coreState() ?? SOLVED_STATE);
 		setPending(null);
 		solutionMovesRef.current = [];
 		earlyTurnsRef.current = [];
@@ -718,16 +816,36 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 		setBad([]);
 		dispatch({type: 'SET_TIMER_STATE', payload: 'IDLE'});
 		dispatch({type: 'SET_TIMER_VALUE', payload: 0});
-		showCase();
+		if (!scramble) showCase();
 		setResets((n) => n + 1);
-	}, [dispatch, setBad, showCase]);
+	}, [dispatch, setBad, showCase, scramble]);
+
+	// The case that was being solved, or whose cube was turned behind the window, begins anew.
+	useEffect(() => {
+		behindRef.current = modalOpen;
+		if (modalOpen ? smartPhaseRef.current === 'solving' : turnedBehindRef.current) startOver();
+	}, [modalOpen, startOver]);
+
+	// -- Issue 4a: Menu handlers --
+	const handleResetState = useCallback(() => {
+		chosenRef.current = null;
+		startOver();
+	}, [startOver]);
+
+	/** The member says that the cube in the hand is solved, whatever it reported. */
+	const handleMarkSolved = useCallback(async () => {
+		await getSmartCubeManager().resetCubeState();
+		// As after turns behind a window: the case begins anew with the cube as the manager has it.
+		turnedBehindRef.current = true;
+		startOver();
+	}, [startOver]);
 
 	const handleResetGyro = useCallback(() => {
 		// Held as the case is shown, or will be once it rests with the right colour on top.
 		const view = caseViewRef.current;
-		if (view) gyroViewRef.current?.reset(startHoldings(view.holding, view.algorithm.split(' ')));
+		if (view) gyroViewRef.current?.reset(startsIn(view.holding));
 		updateAsk();
-	}, [updateAsk]);
+	}, [startsIn, updateAsk]);
 
 	// -- Toolbar event listeners (reset/gyro from toolbar buttons) --
 	useEffect(() => {
@@ -736,44 +854,17 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 
 		window.addEventListener('trainer:smart-reset', onReset);
 		window.addEventListener('trainer:smart-gyro-reset', onGyroReset);
+		window.addEventListener('trainer:smart-mark-solved', handleMarkSolved);
 
 		return () => {
 			window.removeEventListener('trainer:smart-reset', onReset);
 			window.removeEventListener('trainer:smart-gyro-reset', onGyroReset);
+			window.removeEventListener('trainer:smart-mark-solved', handleMarkSolved);
 		};
-	}, [handleResetState, handleResetGyro]);
+	}, [handleResetState, handleResetGyro, handleMarkSolved]);
 
-	// -- Issue 4b: Camera angle XY pad --
-	const handlePadPointerDown = useCallback((e: React.PointerEvent) => {
-		setIsDragging(true);
-		(e.target as HTMLElement).setPointerCapture(e.pointerId);
-	}, []);
-
-	const handlePadPointerMove = useCallback((e: React.PointerEvent) => {
-		if (!isDragging || !padRef.current) return;
-		const rect = padRef.current.getBoundingClientRect();
-		const nx = (e.clientX - rect.left) / rect.width - 0.5;
-		const ny = (e.clientY - rect.top) / rect.height - 0.5;
-		// Centred on the home angle, so touching the middle of the pad leaves the view
-		// where it is instead of snapping it to a different default.
-		const yaw = (-HOME_TURN_DEG + nx * 120) * Math.PI / 180;
-		const pitch = (HOME_TILT_DEG - ny * 90) * Math.PI / 180;
-		HOME_ORIENTATION.current.setFromEuler(new THREE.Euler(pitch, yaw, 0));
-		// Shown at once, also for a cube without a gyroscope (it used to wait for a reading).
-		cubeQuaternion.current.copy(gyroRef.current).premultiply(HOME_ORIENTATION.current);
-		cubeRef.current?.setOrientation(cubeQuaternion.current);
-	}, [isDragging]);
-
-	const handlePadPointerUp = useCallback(() => {
-		setIsDragging(false);
-	}, []);
-
-	const holdText = ({top, front}: HoldingAsk) => {
-		const color = (face: CubeFace) => t(`trainer.smart_hold.${face.toLowerCase()}`);
-		return t('trainer.smart_hold.text', {top: color(top), front: color(front)});
-	};
-
-	const asked = !!hold?.asked && state.smartPhase === 'ready';
+	const scrambling = state.smartPhase === 'scrambling';
+	const asked = linked && !!hold?.asked && (state.smartPhase === 'ready' || scrambling);
 
 	return (
 		<div className={b('smart-cube-area')}>
@@ -783,32 +874,38 @@ export default function TrainerSmartCube({drilled}: TrainerSmartCubeProps) {
 				{options.flashingError && flashKey > 0 && (
 					<div key={flashKey} className={b('error-flash')} />
 				)}
-				{state.showCameraPad && (
-					<div
-						ref={padRef}
-						className={b('smart-camera-pad', {low: secondCube})}
-						onPointerDown={handlePadPointerDown}
-						onPointerMove={handlePadPointerMove}
-						onPointerUp={handlePadPointerUp}
-						onPointerCancel={handlePadPointerUp}
-					>
-						<div className={b('smart-camera-dot')} />
-					</div>
-				)}
+				{state.showCameraPad && <CameraPad low={secondCube} onTurn={turnView} />}
 			</div>
 
-			{/* Always there, seen only when asked: nothing below moves as it comes and goes. */}
-			<div className={b('smart-hold', {asked})}>{hold ? holdText(hold) : '\u00a0'}</div>
+			<HoldLine hold={hold} asked={asked} />
 
-			{/* Solution moves. Hidden ones keep their place too. */}
-			<div className={b('smart-moves', {hidden: state.isMoveMasked})}>
-				<ScrambleMoveList moves={state.userAlg} matchStatus={algMatchStatus} useBlueMatch={useBlueMatch} />
+			{/* The scramble, then the solution moves in its place. Hidden ones keep their place too. */}
+			<div className={b('smart-rows')}>
+				{scrambleLine && (
+					<div className={b('smart-moves', {scramble: true, hidden: !scrambling})}>
+						<span className={b('smart-scramble-label')}>{t('trainer.scramble_label')}</span>
+						<ScrambleMoveList
+							moves={scrambleLine.moves}
+							matchStatus={sequenceMatchStatus(
+								scrambleLine.moves.length,
+								scrambleLine.done,
+								scrambleLine.tone ?? undefined
+							)}
+							useBlueMatch={useBlueMatch}
+						/>
+					</div>
+				)}
+				<div className={b('smart-moves', {hidden: state.isMoveMasked || scrambling})}>
+					<ScrambleMoveList moves={state.userAlg} matchStatus={algMatchStatus} useBlueMatch={useBlueMatch} />
+				</div>
 			</div>
 
 			{/* One line for what to do now, always there. */}
 			<div className={b('study-line')}>
 				{state.smartPhase === 'ready' && !asked && (
-					<span className={b('timer-hint')}>{t('trainer.ble_make_first_move')}</span>
+					<span className={b('timer-hint')}>
+						{t(linked ? 'trainer.ble_make_first_move' : 'trainer.drill.connect_title')}
+					</span>
 				)}
 				{correctionText && (
 					<span className={b('smart-correction')}>{t('trainer.smart_fix', {moves: correctionText})}</span>

@@ -180,7 +180,7 @@ $study-done-color: rgba(var(--text-color), 0.38);
 					flex: 1 1 0;
 					justify-content: center;
 					gap: 6px;
-					min-width: 0;
+					min-width: min-content;
 					padding: 0 $zt-space-1;
 				}
 			}
@@ -243,6 +243,14 @@ $study-done-color: rgba(var(--text-color), 0.38);
 		&--on {
 			background: $zt-control-bg-active;
 			border-color: $zt-control-border-hover;
+		}
+
+		// Its icon alone, in a list of cases.
+		&--bare {
+			width: 28px;
+			padding: 0;
+			background: transparent;
+			color: $zt-text-muted;
 		}
 
 		// The learning mark, same colours as on the set pages.
@@ -932,6 +940,7 @@ $study-done-color: rgba(var(--text-color), 0.38);
 	}
 
 	// ── The moves ──
+	&__smart-rows,
 	&__smart-moves,
 	&__training-main-alg code {
 		font-family: $zt-font-mono;
@@ -941,6 +950,28 @@ $study-done-color: rgba(var(--text-color), 0.38);
 		@include bp-down($bp-md) {
 			font-size: 1.1875rem;
 		}
+	}
+
+	// The scramble and the algorithm lie in one place: nothing moves when one takes over from the
+	// other. Two lines are kept, whatever their length: what comes next can be shorter.
+	&__smart-rows {
+		display: grid;
+		justify-items: center;
+		max-width: 100%;
+		min-height: 2.7em;
+
+		> * {
+			grid-area: 1 / 1;
+			align-content: center;
+		}
+	}
+
+	// The label is written in the page's own type: the mono of the moves is not for words.
+	&__smart-scramble-label {
+		color: $zt-text-muted;
+		font-family: $defaultFontFamily;
+		font-size: 0.875rem;
+		font-weight: 500;
 	}
 
 	&__smart-moves {
@@ -987,6 +1018,13 @@ $study-done-color: rgba(var(--text-color), 0.38);
 		@include bp-down($bp-md) {
 			gap: 0 9px;
 			min-height: 30px;
+		}
+
+		// 21 moves and the label on two lines, on a phone 360 wide too.
+		&--scramble {
+			@media (max-width: 380px) {
+				column-gap: 6px;
+			}
 		}
 	}
 

@@ -109,6 +109,22 @@ export function heldTurn(turn: string, holding: Holding): string {
 	return (holding.side[turn[0] as CubeFace] ?? turn[0]) + turn.slice(1);
 }
 
+/** A side of the solver in one holding, as it is called in another. */
+export function renamedTurn(turn: string, from: Holding, to: Holding): string {
+	const face = FACES.find((core) => from.side[core] === turn[0]) as CubeFace;
+	return to.side[face] + turn.slice(1);
+}
+
+/** The two sides of a slice turn as the cube reports them. */
+const SLICES: Record<string, string> = {"L' R": 'M', "L R'": "M'", "D' U": 'E', "D U'": "E'", "B F'": 'S', "B' F": "S'"};
+export const sliceOf = (turns: string[]): string | undefined => SLICES[[...turns].sort().join(' ')];
+
+/** These two turns as the slice they are, where the algorithm has that one. Else they are two sides turned. */
+export function sliceIn(alg: string[], turns: string[]): string | undefined {
+	const slice = sliceOf(turns);
+	return slice && alg.some((move) => move.includes(slice[0])) ? slice : undefined;
+}
+
 function invertRotation(rotation: string): string {
 	return rotation
 		.split(' ')

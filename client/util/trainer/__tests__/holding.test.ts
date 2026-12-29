@@ -7,6 +7,8 @@ import {
 	holdingFor,
 	holdingsForCase,
 	reholdFacelets,
+	renamedTurn,
+	sliceOf,
 	startHoldings,
 	tellsFront,
 	tippedTo,
@@ -215,6 +217,16 @@ describe('holding', () => {
 				`U${getDefaultFrontFace('U')}`
 			);
 		});
+	});
+
+	it('a slice is told from its two sides in any order, and turns the sides the way it does in the hand', () => {
+		for (const slice of ['M', "M'", 'E', "E'", 'S', "S'"]) {
+			expect(sliceOf(faceTurns(slice))).toBe(slice);
+			expect(sliceOf(faceTurns(slice).reverse())).toBe(slice);
+			const [reported] = faceTurns(`${slice} U`).slice(2);
+			expect(renamedTurn(reported, CORE_HOLDING, holdingAfter(CORE_HOLDING, [slice]))).toBe('U');
+		}
+		for (const pair of ['R L', "R' L'", "R U'", 'R', "U D'2"]) expect(sliceOf(pair.split(' '))).toBeUndefined();
 	});
 
 	it('moves of the front and of the side tell which face was in front, those of one alone do not', () => {

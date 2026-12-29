@@ -4,7 +4,7 @@
  * both ends, and what was solved since the study opened. With a single case there is no round: its
  * last times stand there instead.
  */
-import React, {useMemo, useRef, useState} from 'react';
+import React, {useMemo, useRef} from 'react';
 import {useTranslation} from 'react-i18next';
 import {CaretLeft, CaretRight, Check} from 'phosphor-react';
 import block from '../../../../styles/bem';
@@ -12,23 +12,18 @@ import {useTrainerContext} from '../../TrainerContext';
 import CasePattern from '../../common/CasePattern';
 import {getEffectiveTime, getLastTimes} from '../../hooks/useAlgorithmData';
 import {useTrainerDb} from '../../../../util/hooks/useTrainerDb';
-import useIsomorphicLayoutEffect from '../../../../util/hooks/useIsomorphicLayoutEffect';
 import {algToId} from '../../../../util/trainer/algorithm_engine';
 import {checkedKey} from '../../../../util/trainer/set_queue';
 import {stripWindow} from '../../../../util/trainer/strip_window';
 import {followsSmartCube} from '../../../../util/trainer/study_mode';
 import {formatTrainerTime} from '../../../../util/trainer/trainer_time';
 import type {CheckedAlgorithm, CubeFace} from '../../types';
+import {useStripRoom} from './useStripRoom';
 
 const b = block('trainer');
 
 /** How many of a single case's last times are shown. */
 const LAST_TIMES = 5;
-
-function outerWidth(el: Element): number {
-	const {marginLeft, marginRight} = getComputedStyle(el);
-	return el.getBoundingClientRect().width + parseFloat(marginLeft) + parseFloat(marginRight);
-}
 
 interface Props {
 	/** How the cases are drawn, as on the study screen. */
@@ -44,25 +39,10 @@ export default function SessionStrip({topFace, frontFace}: Props) {
 	const running = state.timerState === 'RUNNING';
 	const single = queue.length <= 1;
 
-	// How many squares fit next to each other. Measured, their size and gap are the stylesheet's.
+	// How many squares fit next to each other.
 	const rowRef = useRef<HTMLDivElement>(null);
-	const [fits, setFits] = useState(0);
-	useIsomorphicLayoutEffect(() => {
-		const row = rowRef.current;
-		const box = row?.parentElement;
-		if (!row || !box) return undefined;
-		const measure = () => {
-			const tile = row.firstElementChild?.getBoundingClientRect().width || 0;
-			const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-			const arrows = [...box.children].reduce((width, el) => (el === row ? width : width + outerWidth(el)), 0);
-			if (tile) setFits(Math.floor((box.clientWidth - arrows + gap) / (tile + gap)));
-		};
-		measure();
-		if (typeof ResizeObserver === 'undefined') return undefined;
-		const observer = new ResizeObserver(measure);
-		observer.observe(box);
-		return () => observer.disconnect();
-	}, [single, !currentAlgorithm]);
+	const {width, tile: square, gap} = useStripRoom(rowRef, [single, !currentAlgorithm]);
+	const fits = square ? Math.floor((width + gap) / (square + gap)) : 0;
 
 	const lastTimes = useMemo(() => {
 		if (!single || !currentAlgorithm) return [];

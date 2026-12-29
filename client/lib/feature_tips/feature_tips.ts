@@ -3,7 +3,8 @@
 // do, or the app would talk all the time and nobody would read it (owner, 2026-11-03).
 //
 // Rules: one tip per app open, newest first, once per feature (answered, or shown
-// FEATURE_TIP_MAX_VIEWS times), never during a solve, never on a device with no solves yet
+// FEATURE_TIP_MAX_VIEWS times; one more time when a cube or a solve took it away before it
+// could be read, interruptFeatureTip), never during a solve, never on a device with no solves yet
 // (a first visit, where everything is new), never for a feature that already existed when
 // the user started (first solve on this device after its release: to them it is not new),
 // not for someone already using the feature, and gone FEATURE_TIP_LIFETIME_DAYS after
@@ -33,6 +34,13 @@ export interface FeatureTip {
 
 export const FEATURE_TIPS: FeatureTip[] = [
 	{
+		id: 'endless',
+		releasedAt: '2026-12-29',
+		titleKey: 'feature_tips.endless_title',
+		textKey: 'feature_tips.endless',
+		to: '/trainer',
+	},
+	{
 		id: 'year_review_2026',
 		releasedAt: '2026-12-15',
 		titleKey: 'feature_tips.year_review_title',
@@ -52,6 +60,8 @@ export const FEATURE_TIPS: FeatureTip[] = [
 export const FEATURE_TIP_LIFETIME_DAYS = 30;
 /** Shown this many times without an answer, a tip counts as seen. Owner rule: a tip shows once. */
 export const FEATURE_TIP_MAX_VIEWS = 1;
+/** Taken away sooner than this, a tip was not read. */
+export const FEATURE_TIP_READ_MS = 5000;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -60,10 +70,12 @@ export interface FeatureTipState {
 	seen: string[];
 	/** How many times each tip has been shown. */
 	views: Record<string, number>;
+	/** Tips that already got their second showing (interruptFeatureTip). */
+	interrupted: string[];
 }
 
 export function emptyFeatureTipState(): FeatureTipState {
-	return { seen: [], views: {} };
+	return { seen: [], views: {}, interrupted: [] };
 }
 
 /** Anything unreadable starts over rather than throwing. */
@@ -71,17 +83,31 @@ export function parseFeatureTipState(raw: string | null | undefined): FeatureTip
 	if (!raw) return emptyFeatureTipState();
 	try {
 		const parsed = JSON.parse(raw);
-		const seen = Array.isArray(parsed?.seen) ? parsed.seen.filter((id: unknown) => typeof id === 'string') : [];
+		const ids = (list: unknown): string[] =>
+			Array.isArray(list) ? list.filter((id: unknown) => typeof id === 'string') : [];
 		const views: Record<string, number> = {};
 		if (parsed?.views && typeof parsed.views === 'object') {
 			for (const [id, n] of Object.entries(parsed.views)) {
 				if (typeof n === 'number' && Number.isFinite(n)) views[id] = n;
 			}
 		}
-		return { seen, views };
+		return { seen: ids(parsed?.seen), views, interrupted: ids(parsed?.interrupted) };
 	} catch {
 		return emptyFeatureTipState();
 	}
+}
+
+/**
+ * The state after a connecting cube or a starting solve took the tip off the screen. Before it
+ * could be read, that showing does not count, once: the second one counts however it ends.
+ */
+export function interruptFeatureTip(state: FeatureTipState, id: string, shownForMs: number): FeatureTipState {
+	if (shownForMs >= FEATURE_TIP_READ_MS || state.interrupted.includes(id)) return state;
+	return {
+		...state,
+		views: { ...state.views, [id]: (state.views[id] || 1) - 1 },
+		interrupted: [...state.interrupted, id],
+	};
 }
 
 /** Start of the release day in ms (UTC), NaN when unreadable. */

@@ -1159,6 +1159,11 @@
 			gap: $zt-space-2;
 			padding: $zt-space-2 0;
 			background: none;
+
+			// Two buttons fill a phone's row in most languages: the count goes on a line above them.
+			&--two {
+				flex-wrap: wrap;
+			}
 		}
 	}
 
@@ -1170,6 +1175,15 @@
 		font-size: 0.875rem;
 		font-weight: 700;
 		line-height: 1.4;
+
+		@include bp-down($bp-md) {
+			&--above {
+				flex: 1 0 100%;
+				flex-direction: row;
+				justify-content: space-between;
+				gap: $zt-space-3;
+			}
+		}
 	}
 
 	&__study-whole {
@@ -1177,13 +1191,26 @@
 		color: $zt-text-muted;
 	}
 
+	&__study-endless {
+		flex-shrink: 0;
+		margin-left: auto;
+	}
+
 	&__study-start {
 		flex: 0 0 180px;
 		margin-left: auto;
 
+		&--beside {
+			margin-left: 0;
+		}
+
 		@include bp-down($bp-md) {
 			flex: 1 1 auto;
 			max-width: 60%;
+
+			&--beside {
+				max-width: none;
+			}
 		}
 	}
 }

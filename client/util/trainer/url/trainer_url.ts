@@ -2,7 +2,9 @@
  * Trainer URL vocabulary: pure (React free, testable) path and query parse/serialize.
  *
  * URL backbone: `/trainer/{entry}/{sub}`
- *   entry: modes | algorithms | sets | community | recognition | efficiency  (none = hub)
+ *   entry: modes | algorithms | sets | community | recognition | efficiency | oll-to-pll | endless-<category>
+ *          | endless-set (?set=<code>)
+ *          (none = hub)
  *   Hub (two cards, Trainers and Algorithm Sets):
  *     /trainer                           hub
  *     /trainer/modes                     Trainers: Algorithm Trainer, PLL Recognition, Cross and XCross
@@ -26,13 +28,14 @@
  *   remembered `lastMode` (see util/trainer/study_mode.ts).
  *   recognition / efficiency: `sub` is their own sub-view segment.
  */
-import type {StudyMode, TrainerMode, TrainerView} from '../../../components/trainer/types';
+import type {DrillMode, StudyMode, TrainerMode, TrainerView} from '../../../components/trainer/types';
 import type {RecognitionView} from '../../../components/trainer/recognition/types';
 import type {EfficiencyView} from '../../../components/trainer/efficiency/types';
+import {isDrillMode} from '../../../components/trainer/drills/drill_modes';
 import {idFromSlugWithId, slugWithId} from '../../../../shared/url_slug';
 import {LANGUAGE_QUERY_PARAM} from '../../../../shared/seo_language';
 
-export type TrainerEntry = 'modes' | 'algorithms' | 'sets' | 'community' | 'recognition' | 'efficiency' | 'csp-trace';
+export type TrainerEntry = 'modes' | 'algorithms' | 'sets' | 'community' | 'recognition' | 'efficiency' | 'csp-trace' | DrillMode;
 
 /** Entries that are their own TrainerMode (each manages its sub-views). */
 const MODE_ENTRIES: readonly TrainerMode[] = ['recognition', 'efficiency', 'csp-trace'];
@@ -166,6 +169,11 @@ export function parseTrainerPath(pathname: string): ParsedTrainerPath {
 	}
 	if (LEGACY_STUDY_ENTRIES.includes(seg as StudyMode)) {
 		return {...NOT_TRAINER, isTrainer: true, entry: 'algorithms', legacyMode: seg as StudyMode, sub: parts[2] ?? null};
+	}
+	if (isDrillMode(seg)) {
+		// One screen each: a longer address is not theirs.
+		if (parts.length > 2) return {...NOT_TRAINER, isTrainer: true, unknownMode: true};
+		return {...NOT_TRAINER, isTrainer: true, entry: seg, mode: seg};
 	}
 	if (MODE_ENTRIES.includes(seg as TrainerMode)) {
 		return {...NOT_TRAINER, isTrainer: true, entry: seg as TrainerEntry, mode: seg as TrainerMode, sub: parts[2] ?? null};

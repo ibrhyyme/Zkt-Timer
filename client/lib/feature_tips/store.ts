@@ -1,7 +1,7 @@
 // Where the device remembers which feature tips it has shown. localStorage, wrapped: a
 // private window or blocked storage only means a tip may show again.
 
-import { FeatureTipState, parseFeatureTipState } from './feature_tips';
+import { FeatureTipState, interruptFeatureTip, parseFeatureTipState } from './feature_tips';
 
 const STORAGE_KEY = 'zt_feature_tips';
 // Set by hand in one browser (localStorage.zt_feature_tip_preview = '<tip id>') to see a tip
@@ -56,6 +56,11 @@ export function countFeatureTipView(id: string) {
 	const state = readFeatureTipState();
 	state.views[id] = (state.views[id] || 0) + 1;
 	writeFeatureTipState(state);
+}
+
+/** A cube or a solve took the tip away after `shownForMs`. */
+export function noteFeatureTipInterrupted(id: string, shownForMs: number) {
+	writeFeatureTipState(interruptFeatureTip(readFeatureTipState(), id, shownForMs));
 }
 
 export function featureTipShownThisLoad(): boolean {

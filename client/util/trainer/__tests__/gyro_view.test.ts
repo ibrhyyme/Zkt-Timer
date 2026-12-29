@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {GyroView} from '../gyro_view';
-import {CORE_HOLDING, holdingAfter, holdingFor, startHoldings, type Holding} from '../holding';
+import {CORE_HOLDING, holdingAfter, holdingFor, holdingsWithTop, startHoldings, type Holding} from '../holding';
 import {decodeGyroSamples} from '../../../../shared/smart_cube/gyro_codec';
 import zperm from '../../../../shared/smart_cube/__tests__/fixtures/gani4_zperm_solve.json';
 
@@ -214,6 +214,19 @@ describe('the cube comes: how it is held is not known yet', () => {
 		expect(drawn(gyro, YELLOW)).toBeLessThan(1);
 	});
 
+	it.each([180, 270, 360])('turned in the hand, and begun %s ms later: taken from after that', (later) => {
+		const gyro = new GyroView([CORE_HOLDING]);
+		const hand = new Hand(gyro);
+		hand.keep(LEVEL, 900);
+		hand.move(LEVEL, yaw(90), 270);
+		// Not as calm as before yet.
+		for (let i = 0; i < later / 90; i++) hand.read(yaw(90).multiply(turn(1, 0, 0, i % 2 ? 0 : 4)));
+		hand.turned();
+		// The turns were followed to their end by someone who holds the cube so.
+		gyro.followed([holdingsWithTop('U').find(({quat}) => quat.angleTo(yaw(90).multiply(CORE_HOLDING.quat)) < 0.01)!], true);
+		expect(hand.off(yaw(90))).toBeLessThan(5);
+	});
+
 	it('it lay on the desk with the right colour on top: straight again once it is in the hand', () => {
 		const gyro = new GyroView([YELLOW]);
 		const hand = new Hand(gyro, YELLOW);
@@ -261,6 +274,23 @@ describe('the cube comes: how it is held is not known yet', () => {
 		hand.keep(yaw(12), 270);
 		hand.turned();
 		expect(hand.off(LEVEL, YELLOW)).toBeLessThan(13);
+	});
+
+	it('the face on top is told while the cube leans little, by a sensor that feels gravity', () => {
+		for (const held of [CORE_HOLDING, holdingFor('D', 'F')]) {
+			const {gyro, hand} = underWay(held);
+			const top = (deg: number) => {
+				hand.read(turn(1, 0, 0, deg));
+				return gyro.topNow();
+			};
+			expect([0, 25, -25].map(top)).toEqual([held.topFace, held.topFace, held.topFace]);
+			expect([35, 45, 55, -45].map(top)).toEqual([null, null, null, null]);
+			// Tipped over as by an x, and not quite.
+			const tipped = holdingAfter(held, ['x']).topFace;
+			expect([-90, -65].map(top)).toEqual([tipped, tipped]);
+		}
+		const {gyro} = underWay(CORE_HOLDING, false);
+		expect(gyro.topNow()).toBeNull();
 	});
 
 	describe('the colour that has to come on top', () => {
@@ -497,6 +527,41 @@ describe('once an algorithm was followed to its end the heading is known', () =>
 		gyro.reset([RED]);
 		hand.keep(LEVEL, 900);
 		expect(gyro.heldAs(FRONTS)).toBeNull();
+	});
+
+	it.each([70, 85, -100, 130])('after many slices it can be off by %d degrees: all of it is the sensor\'s', (deg) => {
+		const {gyro, hand} = known();
+		hand.slip(deg);
+		hand.read(LEVEL);
+		gyro.load([RED], true, true);
+		hand.keep(PITCHED, 400);
+		expect(hand.off(PITCHED)).toBeLessThan(1);
+		expect(gyro.isAsking()).toBe(false);
+		expect(hand.turned()).toBe(false);
+		expect(hand.off(PITCHED)).toBeLessThan(1);
+	});
+
+	it.each([70, -100])('and a quarter turn since then is the hand\'s (%d)', (deg) => {
+		const {gyro, hand} = known();
+		hand.slip(deg);
+		hand.read(LEVEL);
+		gyro.load([RED], true, true);
+		hand.held = GREEN;
+		hand.keep(LEVEL, 400);
+		expect(hand.off(LEVEL, RED)).toBeLessThan(1);
+		expect(gyro.heldAs(FRONTS)).toBe(FRONTS[1]);
+		expect(gyro.isAsking()).toBe(true);
+	});
+
+	it('how it was held as the algorithm was begun is told after it, whatever was lost on the way', () => {
+		const {gyro, hand} = known();
+		gyro.load([RED], true);
+		hand.keep(LEVEL, 400);
+		hand.turned();
+		hand.slip(85);
+		hand.read(LEVEL);
+		expect(gyro.heldAs(FRONTS)).not.toBe(FRONTS[0]);
+		expect(gyro.heldAs(FRONTS, true)).toBe(FRONTS[0]);
 	});
 
 	it.each([true, false])('begun with another front than the heading said, only the turns can tell (%s)', (tells) => {

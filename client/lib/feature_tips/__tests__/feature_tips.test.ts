@@ -7,7 +7,9 @@ import {
 	FEATURE_TIPS,
 	FEATURE_TIP_LIFETIME_DAYS,
 	FEATURE_TIP_MAX_VIEWS,
+	FEATURE_TIP_READ_MS,
 	emptyFeatureTipState,
+	interruptFeatureTip,
 	isFeatureTipLive,
 	parseFeatureTipState,
 	pickFeatureTip,
@@ -45,14 +47,14 @@ describe('pickFeatureTip', () => {
 	});
 
 	it('skips a tip that was answered', () => {
-		const state = { seen: ['a'], views: {} };
+		const state = { ...emptyFeatureTipState(), seen: ['a'] };
 		expect(pickFeatureTip([tip('a'), tip('b')], state, now)?.id).toBe('b');
 	});
 
 	it('stops after the most views without an answer', () => {
-		const state = { seen: [], views: { a: FEATURE_TIP_MAX_VIEWS } };
+		const state = { ...emptyFeatureTipState(), views: { a: FEATURE_TIP_MAX_VIEWS } };
 		expect(pickFeatureTip([tip('a')], state, now)).toBeNull();
-		const once = { seen: [], views: { a: FEATURE_TIP_MAX_VIEWS - 1 } };
+		const once = { ...emptyFeatureTipState(), views: { a: FEATURE_TIP_MAX_VIEWS - 1 } };
 		expect(pickFeatureTip([tip('a')], once, now)?.id).toBe('a');
 	});
 
@@ -69,7 +71,7 @@ describe('pickFeatureTip', () => {
 		const newer = tip('newer', '2026-11-10');
 		const at = Date.parse('2026-11-12T12:00:00Z');
 		expect(pickFeatureTip([older, newer], emptyFeatureTipState(), at)?.id).toBe('newer');
-		const answered = { seen: ['newer'], views: {} };
+		const answered = { ...emptyFeatureTipState(), seen: ['newer'] };
 		expect(pickFeatureTip([older, newer], answered, at)?.id).toBe('older');
 	});
 
@@ -78,7 +80,7 @@ describe('pickFeatureTip', () => {
 		const newer = tip('newer', '2026-11-10');
 		const at = Date.parse('2026-11-12T12:00:00Z');
 		const startedBetween = Date.parse('2026-11-05T09:00:00Z');
-		const state = { seen: ['newer'], views: {} };
+		const state = { ...emptyFeatureTipState(), seen: ['newer'] };
 		expect(pickFeatureTip([older, newer], state, at, undefined, startedBetween)).toBeNull();
 		expect(pickFeatureTip([older, newer], emptyFeatureTipState(), at, undefined, startedBetween)?.id).toBe('newer');
 		// Someone who was here before both releases still gets both.
@@ -92,9 +94,34 @@ describe('pickFeatureTip', () => {
 	});
 });
 
+describe('interruptFeatureTip', () => {
+	const now = release + DAY;
+	const shown = (state: ReturnType<typeof emptyFeatureTipState>) => ({
+		...state,
+		views: { ...state.views, a: (state.views.a || 0) + 1 },
+	});
+	const next = (state: ReturnType<typeof emptyFeatureTipState>) => pickFeatureTip([tip('a')], state, now)?.id;
+
+	it('shows a tip again that went before it could be read, one time only', () => {
+		const first = interruptFeatureTip(shown(emptyFeatureTipState()), 'a', FEATURE_TIP_READ_MS - 1);
+		expect(next(first)).toBe('a');
+		const second = interruptFeatureTip(shown(first), 'a', 0);
+		expect(next(second)).toBeUndefined();
+	});
+
+	it('counts a tip that was up long enough to read', () => {
+		expect(next(interruptFeatureTip(shown(emptyFeatureTipState()), 'a', FEATURE_TIP_READ_MS))).toBeUndefined();
+	});
+
+	it('leaves the other tips alone', () => {
+		const state = { ...shown(emptyFeatureTipState()), seen: ['c'], interrupted: ['b'] };
+		expect(interruptFeatureTip(state, 'a', 0)).toEqual({ seen: ['c'], views: { a: 0 }, interrupted: ['b', 'a'] });
+	});
+});
+
 describe('parseFeatureTipState', () => {
 	it('reads what it wrote', () => {
-		const state = { seen: ['a'], views: { a: 2 } };
+		const state = { seen: ['a'], views: { a: 2 }, interrupted: ['b'] };
 		expect(parseFeatureTipState(JSON.stringify(state))).toEqual(state);
 	});
 
@@ -104,6 +131,15 @@ describe('parseFeatureTipState', () => {
 		expect(parseFeatureTipState(JSON.stringify({ seen: [1, 'a'], views: { a: 'x', b: 1 } }))).toEqual({
 			seen: ['a'],
 			views: { b: 1 },
+			interrupted: [],
+		});
+	});
+
+	it('reads a record from before second showings', () => {
+		expect(parseFeatureTipState('{"seen":["a"],"views":{"b":1}}')).toEqual({
+			seen: ['a'],
+			views: { b: 1 },
+			interrupted: [],
 		});
 	});
 });

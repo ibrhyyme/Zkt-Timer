@@ -1,0 +1,662 @@
+/**
+ * The smart cube practices without a stop, on the study screen's own parts (Study.scss): what
+ * they add is the row of stages under the time, their table and chart, the wait for a cube and the
+ * summary.
+ */
+@import '../../../styles/config';
+
+.#{$namespace}-trainer-drill {
+	// ── Height the cube gives up for the row of stages (Study.scss subtracts it) ──
+	.#{$namespace}-trainer__study-columns {
+		--study-notice: 62px;
+
+		@include bp-down($bp-md) {
+			--study-notice: 16px;
+		}
+	}
+
+	// No line of moves there, and no name above the cube.
+	&--f2l .#{$namespace}-trainer__study-columns {
+		--study-notice: -4px;
+
+		@include bp-down($bp-md) {
+			--study-notice: -14px;
+		}
+	}
+
+	// ── Header ──
+	&__head {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: $zt-space-2;
+		width: 100%;
+		min-height: 38px;
+
+		.#{$namespace}-trainer__study-btn {
+			height: 38px;
+			margin-left: auto;
+			padding: 0 14px;
+		}
+	}
+
+	&__head-name {
+		display: none;
+		overflow: hidden;
+		margin: 0 auto 0 $zt-space-1;
+		font-size: 1.125rem;
+		font-weight: 700;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+
+		@include bp-down($bp-md) {
+			display: block;
+		}
+	}
+
+	// Beside a class of Study.scss, whose place in the bundle is not certain: one class more.
+	& &__bar {
+		@include bp-down($bp-md) {
+			display: none;
+		}
+	}
+
+	& &__bar-name {
+		cursor: default;
+	}
+
+	// ── Strip ──
+	&__strip {
+		// Nothing solved, nowhere to leaf to.
+		&--still .#{$namespace}-trainer__strip-arrow {
+			visibility: hidden;
+		}
+
+		@include bp-down($bp-md) {
+			&--pairs .#{$namespace}-trainer__strip-row {
+				gap: 6px;
+			}
+		}
+	}
+
+	&__pair {
+		display: flex;
+	}
+
+	// A finished pair opens its detail.
+	& &__tile {
+		padding: 0;
+		border: 0;
+		border-radius: $zt-radius-md;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+		transition: background $zt-transition;
+		@include zt-focus-ring;
+
+		&:hover,
+		&[data-state='open'] {
+			background: $zt-control-bg;
+		}
+	}
+
+	// The current one is a number too in endless F2L.
+	.#{$namespace}-trainer__strip-tile--now .#{$namespace}-trainer__strip-box {
+		background: $zt-control-bg;
+		box-shadow: 0 0 0 2px rgb(var(--background-color)), 0 0 0 4px rgb(var(--primary-color));
+		color: rgb(var(--text-color));
+		font-weight: 700;
+	}
+
+	// ── Under the time ──
+	& &__timer {
+		cursor: default;
+	}
+
+	&__warning {
+		font-weight: 600;
+
+		@include bp-down($bp-md) {
+			font-size: 0.875rem;
+		}
+	}
+
+	&__stages {
+		display: flex;
+		justify-content: center;
+		margin: 14px 0 0;
+
+		@include bp-down($bp-md) {
+			margin-top: $zt-space-1;
+		}
+	}
+
+	&__stage {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 2px;
+		min-width: 112px;
+		padding: 0 $zt-space-4;
+		color: $zt-text-muted;
+
+		+ .#{$namespace}-trainer-drill__stage {
+			border-left: 1px solid $zt-divider;
+		}
+
+		dt {
+			font-size: 0.8125rem;
+			font-weight: 500;
+			white-space: nowrap;
+		}
+
+		dd {
+			margin: 0;
+			font-family: $zt-font-mono;
+			font-size: 1.125rem;
+			font-variant-numeric: tabular-nums;
+			font-weight: 500;
+
+			// The big time's shape (small decimals, a point pulled in) is too tight at this size.
+			.#{$namespace}-live-time__whole,
+			.#{$namespace}-live-time__point,
+			.#{$namespace}-live-time__fraction {
+				margin: 0;
+				font-size: inherit;
+				letter-spacing: 0;
+			}
+		}
+
+		&--active {
+			color: rgb(var(--text-color));
+
+			dt {
+				font-weight: 600;
+			}
+
+			dd {
+				font-weight: 700;
+			}
+		}
+
+		@include bp-down($bp-md) {
+			gap: 0;
+			min-width: 104px;
+			padding: 0 $zt-space-2;
+
+			dd {
+				font-size: 1rem;
+			}
+		}
+	}
+
+	// ── Tables ──
+	&__table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.875rem;
+
+		th,
+		td {
+			height: 36px;
+			padding: 0;
+			vertical-align: middle;
+			border-bottom: 1px solid $zt-divider;
+			text-align: right;
+
+			&:first-child {
+				color: $zt-text-muted;
+				text-align: left;
+			}
+
+			// The menu tab lies over the edge of a phone.
+			@include bp-down($bp-md) {
+				&:last-child {
+					padding-right: 14px;
+				}
+			}
+		}
+
+		thead > tr > * {
+			height: 28px;
+			padding-bottom: 9px;
+			color: $zt-text-muted;
+			font-size: 0.8125rem;
+			font-weight: 600;
+		}
+
+		td {
+			font-family: $zt-font-mono;
+			font-variant-numeric: tabular-nums;
+
+			&:last-child {
+				font-weight: 700;
+			}
+		}
+
+		&--all tbody > tr > * {
+			height: 30px;
+		}
+
+		&--means {
+			font-size: 1rem;
+
+			tbody > tr > * {
+				height: 38px;
+				font-weight: 500;
+			}
+
+			tbody td:nth-child(2) {
+				font-weight: 700;
+			}
+
+			tbody tr:last-child > * {
+				color: rgb(var(--text-color));
+			}
+		}
+	}
+
+	&__column--words#{&}__column--words {
+		padding-left: $zt-space-2;
+		font-family: inherit;
+		font-weight: 600;
+		text-align: left;
+	}
+
+	&__case-link {
+		padding: 6px 0;
+		border: 0;
+		border-radius: $zt-radius-sm;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+		@include zt-focus-ring;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__means {
+		@include bp-down($bp-lg) {
+			order: 1;
+			margin-top: $zt-space-3;
+			border-top: 1px solid $zt-divider;
+			padding-top: $zt-space-2;
+		}
+	}
+
+	&__chart {
+		margin-top: 22px;
+
+		svg {
+			display: block;
+			width: 100%;
+			max-width: 440px;
+		}
+
+		@include bp-down($bp-lg) {
+			order: 3;
+		}
+	}
+
+	&__chart-floor {
+		stroke: $zt-control-border;
+	}
+
+	@each $tone, $color in (1: rgba(var(--text-color), 0.22), 2: rgb(var(--primary-color)), 3: rgba(var(--text-color), 0.62)) {
+		&__chart-bar--tone-#{$tone} {
+			fill: $color;
+		}
+
+		&__legend-item--tone-#{$tone}::before {
+			background: $color;
+		}
+	}
+
+	&__legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $zt-space-1 $zt-space-4;
+		margin-top: 10px;
+		font-size: 0.8125rem;
+	}
+
+	&__legend-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+
+		&::before {
+			width: 10px;
+			height: 10px;
+			border-radius: $zt-radius-full;
+			content: '';
+		}
+	}
+
+	// ── Settings, beside the cube and in the settings modal ──
+	&__settings {
+		@include bp-down($bp-lg) {
+			order: 1;
+		}
+
+		// The modal's rows keep this distance.
+		.#{$namespace}-trainer__settings-section-body & {
+			padding: 0.85rem 1rem;
+
+			@include bp-down($bp-sm) {
+				padding: 0.75rem 0.85rem;
+			}
+		}
+	}
+
+	&__setting-name {
+		margin: 18px 0 $zt-space-2;
+		font-size: 0.875rem;
+		font-weight: 600;
+
+		&:first-child {
+			margin-top: 0;
+		}
+
+		small {
+			margin-left: 6px;
+			color: $zt-text-muted;
+			font-size: 0.8125rem;
+			font-weight: 500;
+		}
+	}
+
+	&__targets.#{$namespace}-choice-group {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr) minmax(min-content, 1.4fr);
+		gap: 6px;
+
+		.#{$namespace}-choice-group__option {
+			height: $zt-control-h-md;
+			padding: 0 $zt-space-1;
+			border-radius: $zt-radius-md;
+			font-variant-numeric: tabular-nums;
+		}
+	}
+
+	&__slots {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px;
+	}
+
+	&__slot {
+		@include zt-control;
+		height: $zt-control-h-md;
+		padding: 0 $zt-space-1;
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 600;
+		cursor: pointer;
+
+		&--open,
+		&--open:hover:not(:disabled),
+		&--open:active:not(:disabled) {
+			background: rgb(var(--primary-color));
+			border-color: rgb(var(--primary-color));
+			color: rgb(var(--theme-primary-opposite));
+		}
+	}
+
+	// ── No cube yet ──
+	&__connect {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: $zt-space-2;
+		width: 100%;
+		padding-top: $zt-space-5;
+		text-align: center;
+
+		.#{$namespace}-common-button__wrapper {
+			margin-top: $zt-space-3;
+		}
+
+		@include bp-down($bp-md) {
+			padding: $zt-space-3 0 $zt-space-2;
+
+			.#{$namespace}-common-button__wrapper,
+			.#{$namespace}-common-button {
+				width: 100%;
+			}
+		}
+
+		@include bp-down($bp-xxs) {
+			padding-top: $zt-space-1;
+		}
+	}
+
+	&__connect-cube {
+		width: 300px;
+		height: 300px;
+
+		@include bp-down($bp-md) {
+			width: 148px;
+			height: 148px;
+
+			// A phone as low as an iPhone SE: settings and button on one screen.
+			@media (max-height: 700px) {
+				width: 84px;
+				height: 84px;
+			}
+		}
+	}
+
+	&__connect-title {
+		margin: 0;
+		font-size: 1.25rem;
+		font-weight: 700;
+	}
+
+	&__connect-text {
+		margin: 0;
+		color: $zt-text-muted;
+	}
+
+	// Below the settings an empty list says nothing.
+	&__recent--empty {
+		@include bp-down($bp-lg) {
+			display: none;
+		}
+	}
+
+	// ── Summary ──
+	&__summary {
+		width: 100%;
+		max-width: 690px;
+
+		@include bp-down($bp-md) {
+			padding-top: $zt-space-2;
+		}
+	}
+
+	&__summary-title {
+		margin: 0;
+		font-size: 1.25rem;
+		font-weight: 700;
+		text-align: center;
+	}
+
+	&__summary-label {
+		margin: 18px 0 0;
+		color: $zt-text-muted;
+		font-size: 0.875rem;
+		font-weight: 500;
+		text-align: center;
+
+		@include bp-down($bp-md) {
+			margin-top: $zt-space-2;
+		}
+	}
+
+	&__summary-mean {
+		margin: 0;
+		font-family: $zt-font-mono;
+		font-size: 3.25rem;
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+		line-height: 1.1;
+		text-align: center;
+
+		@include bp-down($bp-md) {
+			font-size: 2.75rem;
+		}
+	}
+
+	&__lists--two {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0 $zt-space-5;
+
+		@include bp-down($bp-md) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	&__list-title {
+		margin: 26px 0 $zt-space-1;
+		font-size: 1rem;
+		font-weight: 700;
+
+		@include bp-down($bp-md) {
+			margin-top: 18px;
+		}
+	}
+
+	&__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__case {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 64px;
+		border-bottom: 1px solid $zt-divider;
+
+		@include bp-down($bp-md) {
+			min-height: 56px;
+			// The menu tab lies over the edge of a phone.
+			padding: 6px 10px 6px 0;
+		}
+	}
+
+	&__case-picture {
+		flex: 0 0 44px;
+		width: 44px;
+		height: 44px;
+	}
+
+	&__case-body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	&__case-name {
+		font-weight: 600;
+	}
+
+	&__case-detail {
+		display: flex;
+		flex-direction: column;
+		color: $zt-text-muted;
+		font-size: 0.8125rem;
+
+		code {
+			font-family: $zt-font-mono;
+			overflow-wrap: anywhere;
+			word-spacing: -2px;
+
+			@include bp-down($bp-md) {
+				font-size: 0.75rem;
+			}
+		}
+	}
+
+	&__case-time {
+		font-family: $zt-font-mono;
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+	}
+
+	&__case-actions {
+		display: flex;
+		gap: 2px;
+	}
+
+	&__summary-actions {
+		display: flex;
+		justify-content: center;
+		gap: $zt-space-2;
+		margin-top: 22px;
+
+		@include bp-down($bp-md) {
+			margin-top: $zt-space-4;
+
+			> * {
+				flex: 1;
+			}
+
+			.#{$namespace}-common-button {
+				width: 100%;
+				height: $zt-control-h-lg;
+			}
+		}
+	}
+
+	// ── A finished pair, pressed ──
+	&__detail {
+		@include zt-menu-panel;
+		z-index: 100;
+		width: 300px;
+		padding: $zt-space-3 14px;
+		color: rgb(var(--text-color));
+
+		p {
+			margin: 6px 0 0;
+			color: $zt-text-muted;
+			font-size: 0.8125rem;
+		}
+
+		code {
+			display: block;
+			margin-top: 2px;
+			font-family: $zt-font-mono;
+			font-size: 0.9375rem;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	&__detail p#{&}__detail-head {
+		display: flex;
+		justify-content: space-between;
+		gap: $zt-space-2;
+		margin: 0;
+		color: rgb(var(--text-color));
+		font-size: 1rem;
+		font-weight: 700;
+
+		span {
+			font-weight: inherit;
+		}
+	}
+
+	&__detail-time {
+		font-family: $zt-font-mono;
+		font-weight: 700;
+	}
+}

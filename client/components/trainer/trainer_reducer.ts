@@ -24,6 +24,7 @@ import {algToId} from '../../util/trainer/algorithm_engine';
 import {canStudyWithSmartCube, checkedKey, filterForMode} from '../../util/trainer/set_queue';
 import {goesSmartByItself} from '../../util/trainer/study_mode';
 import {applyTrainerOptions, ORDER_OPTION_KEYS} from '../../util/trainer/trainer_options_sync';
+import {isDrillMode} from './drills/drill_modes';
 import {averageOfFive, getEffectiveTime, getFailCount, getLastTimes} from './hooks/useAlgorithmData';
 
 export const SMART_DEFAULTS = {
@@ -135,6 +136,11 @@ export function buildQueue(
 		[queue[0], queue[j]] = [queue[j], queue[0]];
 	}
 	return queue;
+}
+
+/** The settings the queue is put in order by. A practice without a stop brings its cases at random, whatever they say. */
+function orderOptions({mode, options}: TrainerSessionState): TrainerOptions {
+	return isDrillMode(mode) ? {...options, randomOrder: true, prioritizeSlow: false, prioritizeFailed: false} : options;
 }
 
 type RoundState = Pick<
@@ -285,7 +291,7 @@ function reduce(state: TrainerSessionState, action: TrainerAction): TrainerSessi
 			return {
 				...state,
 				checkedAlgorithms: action.payload,
-				...newRound(action.payload, state.options),
+				...newRound(action.payload, orderOptions(state)),
 				timerState: 'IDLE',
 				currentTimerValue: 0,
 			};
@@ -357,6 +363,8 @@ function reduce(state: TrainerSessionState, action: TrainerAction): TrainerSessi
 			writeTrainerMode(action.payload);
 			return {
 				...state,
+				// A practice's cards are not the member's pick on a category page.
+				...(isDrillMode(state.mode) && CLEARED_STUDY),
 				mode: action.payload,
 				view: action.payload === 'standard' || action.payload === 'smart' ? 'catalog' : 'selection',
 				activeSet: null,
@@ -476,7 +484,8 @@ function reduce(state: TrainerSessionState, action: TrainerAction): TrainerSessi
 			// a reducer must stay free of side effects.
 			const options = applyTrainerOptions(state.options, action.payload);
 			// Any other setting leaves the round alone.
-			if (ORDER_OPTION_KEYS.every((key) => options[key] === state.options[key])) return {...state, options};
+			const sameOrder = isDrillMode(state.mode) || ORDER_OPTION_KEYS.every((key) => options[key] === state.options[key]);
+			if (sameOrder) return {...state, options};
 			return {...state, options, ...rebuildRound(state, state.checkedAlgorithms, options)};
 		}
 
@@ -515,7 +524,7 @@ function reduce(state: TrainerSessionState, action: TrainerAction): TrainerSessi
 			if (state.queueIndex + 1 < state.algorithmQueue.length) return goTo(state, state.queueIndex + 1);
 			return {
 				...goTo(state, 0),
-				...newRound(state.checkedAlgorithms, state.options, state.round + 1, state.currentAlgorithm),
+				...newRound(state.checkedAlgorithms, orderOptions(state), state.round + 1, state.currentAlgorithm),
 			};
 		}
 

@@ -70,6 +70,10 @@ describe('mergeAUFEdges (random AUF)', () => {
 		expect(mergeAUFEdges(['U', "R2'", "U2'", 'U'], true, true, fakeSimplify)).toEqual(['U', "R2'", "U'"]);
 	});
 
+	it('merges the post AUF also when none was added in front', () => {
+		expect(mergeAUFEdges(['U', "M'", 'U2', 'U2'], false, true, fakeSimplify)).toEqual(['U', "M'"]);
+	});
+
 	it("leaves a stored U2' in the middle alone even when both edges merge", () => {
 		expect(mergeAUFEdges(['U2', "U2'", 'R', "U2'", 'R', "U'", 'U'], true, true, fakeSimplify)).toEqual(['R', "U2'", 'R']);
 	});

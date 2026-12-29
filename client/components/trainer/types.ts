@@ -26,7 +26,10 @@ export interface CheckedAlgorithm {
 	subset: string;
 }
 
-export type TrainerMode = 'standard' | 'smart' | 'recognition' | 'efficiency' | 'csp-trace';
+export type TrainerMode = 'standard' | 'smart' | 'recognition' | 'efficiency' | 'csp-trace' | DrillMode;
+/** The smart cube practices that go on without a stop (drills/drill_modes.ts). Also their address segments. */
+export type DrillMode = 'oll-to-pll' | EndlessMode;
+export type EndlessMode = `endless-${string}`;
 /** The two ways to study in the Algorithm Trainer. Same values as TrainerMode, so every `mode === 'smart'` check keeps working. */
 export type StudyMode = Extract<TrainerMode, 'standard' | 'smart'>;
 export type TimerState = 'IDLE' | 'READY' | 'RUNNING' | 'STOPPED';
@@ -50,8 +53,8 @@ export interface SmartTurn {
 	stale?: boolean;
 }
 
-/** `ready`: the case is on the screen, waiting for the first move. */
-export type SmartPhase = 'idle' | 'ready' | 'solving' | 'completed';
+/** `scrambling`: the case is being put on the cube. `ready`: it is there (or on the screen), waiting for the first move. */
+export type SmartPhase = 'idle' | 'scrambling' | 'ready' | 'solving' | 'completed';
 
 export type CubeFace = 'U' | 'D' | 'F' | 'B' | 'R' | 'L';
 

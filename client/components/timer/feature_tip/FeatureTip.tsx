@@ -7,6 +7,8 @@ import block from '../../../styles/bem';
 import Button from '../../common/button/Button';
 import { CloseButton } from '../../common/icon_button/IconButton';
 import { useGeneral } from '../../../util/hooks/useGeneral';
+import { useSmartCubeStore } from '../../../util/hooks/useSmartCubeStore';
+import { useTimerStore } from '../../../util/hooks/useTimerStore';
 import { FEATURE_TIPS, FeatureTip as FeatureTipDef, pickFeatureTip } from '../../../lib/feature_tips/feature_tips';
 import { firstSolveTime, isFeatureTipRelevant } from '../../../lib/feature_tips/relevance';
 import {
@@ -15,6 +17,7 @@ import {
 	featureTipShownThisLoad,
 	languageSwitchCardShownThisLoad,
 	markFeatureTipSeen,
+	noteFeatureTipInterrupted,
 	noteFeatureTipShown,
 	otherDevicesCardShownThisLoad,
 	readFeatureTipPreview,
@@ -55,11 +58,19 @@ function PresetBackgroundsVisual() {
  * The card that tells about a new feature (lib/feature_tips): a live picture of it, its
  * name, one sentence, and "Take a look", which opens the feature's page and nothing more.
  */
-export default function FeatureTip({ blocked }: Props) {
+export default function FeatureTip(props: Props) {
 	const { t } = useTranslation();
 	const history = useHistory();
 	const modals = useGeneral('modals');
+	// With a cube in the hand the next turn may be the scramble, which the card covers on a phone.
+	const cubeConnected = useSmartCubeStore('smartCubeConnected');
+	// Looking for one already counts: the search window is over the card, nobody reads it there.
+	const cubeScanning = useTimerStore('smartCubeScanning');
+	const cubeConnecting = useTimerStore('smartCubeConnecting');
+	const blocked = props.blocked || cubeConnected || cubeScanning || cubeConnecting;
 	const [tip, setTip] = useState<FeatureTipDef | null>(null);
+	// When the tip came up; null for a preview, which leaves no record.
+	const shownAtRef = useRef<number | null>(null);
 
 	const blockedRef = useRef(blocked);
 	blockedRef.current = blocked;
@@ -91,6 +102,7 @@ export default function FeatureTip({ blocked }: Props) {
 			if (!next) return;
 			noteFeatureTipShown();
 			countFeatureTipView(next.id);
+			shownAtRef.current = Date.now();
 			setTip(next);
 		}, SHOW_DELAY_MS);
 		return () => clearTimeout(timer);
@@ -102,9 +114,11 @@ export default function FeatureTip({ blocked }: Props) {
 		return () => clearTimeout(timer);
 	}, [tip]);
 
-	// A solve starting takes the screen back at once.
+	// A solve starting or a cube being connected takes the screen back at once.
 	useEffect(() => {
-		if (blocked) setTip(null);
+		if (!blocked || !tip) return;
+		if (shownAtRef.current !== null) noteFeatureTipInterrupted(tip.id, Date.now() - shownAtRef.current);
+		setTip(null);
 	}, [blocked]);
 
 	if (!tip) return null;

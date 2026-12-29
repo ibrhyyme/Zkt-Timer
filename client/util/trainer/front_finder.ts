@@ -34,10 +34,14 @@ import {
 	holdingsForCase,
 	holdingsWithTop,
 	reholdFacelets,
+	renamedTurn,
 	sameHolding,
+	sliceIn,
+	sliceOf,
 	type Holding,
 } from './holding';
 import {SmartAlgTracker, type CubeStateOps, type SmartMoveResult, type SmartMoveVerdict} from './smart_alg_tracker';
+import type {CubeFace} from '../../components/trainer/types';
 
 export interface FrontFinderOps<S> extends CubeStateOps<S> {
 	/** `state` with the turns on it that take a cube from `start` to `end`. */
@@ -63,6 +67,9 @@ export interface FrontFinderResult extends Omit<SmartMoveResult, 'verdict'> {
 	/** The attempt began so many U turns earlier: the last ones that moved its start (moveStart). */
 	givenBack: number;
 }
+
+/** Quarters of a slice: a U perm has six, two single ones cost the sensor less than a hand's lean. */
+const MANY_SLICES = 4;
 
 interface Candidate<S> {
 	holding: Holding;
@@ -93,6 +100,8 @@ export class FrontFinder<S> {
 	private afterOtherWay = false;
 	/** The holding a case was completed with, when no other one fitted that case. */
 	private confirmed: Holding | null = null;
+	/** The front the gyroscope saw as the attempt began, where it is not the shown one. */
+	private seen: Holding | null = null;
 	/** How the cube may have been held when this case came up (heldAfter). */
 	private held: Holding[] = [];
 	/** The last holding with the chosen top, for a last layer case after the top was turned away. */
@@ -165,9 +174,18 @@ export class FrontFinder<S> {
 		return this.held[0] ?? null;
 	}
 
-	/** The cube may be held with another front than shown: a turn that fits another one is not called wrong yet. */
-	doubtFront(): void {
+	/**
+	 * The cube may be held with another front than shown: a turn that fits another one is not called wrong yet.
+	 * `seen`: the one the gyroscope sees. It is shown once a turn is wrong with any front.
+	 */
+	doubtFront(seen: Holding | null = null): void {
 		this.confirmed = null;
+		this.seen = seen;
+	}
+
+	/** So many slices in the attempt that the gyroscope can have lost its heading (GyroView.load). */
+	hadManySlices(): boolean {
+		return this.turns.filter((turn, i) => sliceOf([turn, this.turns[i - 1] ?? ''])).length >= MANY_SLICES;
 	}
 
 	/** The next case is one like the first: held as chosen in the settings. */
@@ -228,6 +246,7 @@ export class FrontFinder<S> {
 		const again = byStep && algMoves.join(' ') === this.algMoves.join(' ');
 		this.algMoves = algMoves;
 		this.anyFront = this.nextAnyFront;
+		this.seen = null;
 		// A case that has its step done from the start cannot tell when it is solved.
 		this.target = target && !target.done(this.ops.write(target.state)) ? target : null;
 		this.afterOtherWay = byStep;
@@ -310,6 +329,17 @@ export class FrontFinder<S> {
 		return true;
 	}
 
+	/**
+	 * The cube was brought to this state for the next case: no turn before it is part of an attempt.
+	 * `held`: how it was held for that, null when nobody turned it.
+	 */
+	arrive(facelets: string, held: Holding | null): void {
+		if (held) this.held = [held];
+		this.early = null;
+		this.byStep = false;
+		this.setBaseline(facelets);
+	}
+
 	/** The baseline was a report that already had these turns, which arrive only now. */
 	takeBack(turns: string[]): void {
 		this.loose = [];
@@ -319,14 +349,14 @@ export class FrontFinder<S> {
 		});
 	}
 
-	/** The cube is solved in the hand, the attempt starts over. How it was held is forgotten. */
-	reset(solvedFacelets: string): void {
+	/** The attempt starts over with the cube in this state. How it was held is forgotten. */
+	reset(facelets: string): void {
 		this.forget();
 		this.early = null;
 		this.done = false;
 		this.turns = [];
 		this.loose = [];
-		this.setBaseline(solvedFacelets);
+		this.setBaseline(facelets);
 		this.candidates.forEach((candidate) => {
 			candidate.tracker.resetProgress();
 			Object.assign(candidate, this.fresh(candidate.tracker));
@@ -345,9 +375,10 @@ export class FrontFinder<S> {
 
 	/**
 	 * One turn the cube reported. Null when nothing is loaded, or the case is already solved.
-	 * `masked`: the moves are hidden, so nothing is judged, only the end is told.
+	 * `masked`: the moves are hidden, so nothing is judged, only the end is told. `top`: the core's face
+	 * the gyroscope sees on top.
 	 */
-	push(turn: string, masked = false): FrontFinderResult | null {
+	push(turn: string, masked = false, top: CubeFace | null = null): FrontFinderResult | null {
 		if (this.candidates.length === 0) return null;
 		if (this.done) {
 			if (!this.early) this.early = {from: this.coreState() as string, turns: []};
@@ -368,6 +399,7 @@ export class FrontFinder<S> {
 		return {
 			...result,
 			...(pending ? {verdict: 'partial', partial: true, mistake: false} : null),
+			bad: this.asMade(result, top),
 			...(masked || byStep ? {bad: [], partial: false, mistake: false} : null),
 			...(masked ? {verdict: 'masked'} : null),
 			undecided: pending && !masked && !byStep,
@@ -378,11 +410,43 @@ export class FrontFinder<S> {
 		};
 	}
 
+	/**
+	 * The turns off the algorithm by the sides the hand has them on. The cube can have been turned in it since
+	 * the case came up: by what is done of the algorithm (after an M or an x another colour is on top), and by
+	 * a slice among these turns, where the algorithm has that slice.
+	 */
+	private asMade({bad, matchedCount}: SmartMoveResult, top: CubeFace | null): string[] {
+		if (bad.length === 0) return bad;
+		const {holding} = this.candidates[this.shown];
+		// A rotation that comes next is made before any turn.
+		const next = this.algMoves.findIndex((move, i) => i >= matchedCount && !/^\(*[xyz]/.test(move));
+		let held = holdingAfter(holding, this.algMoves.slice(0, next));
+		// The one the algorithm begins with, unless the cube is seen to stand as before it.
+		const atStart = this.algMoves.slice(0, next).every((move) => /^\(*[xyz]/.test(move));
+		if (atStart && held.topFace !== holding.topFace && top === holding.topFace) held = holding;
+		let half: string[] = [];
+		return bad.map((turn) => {
+			const made = renamedTurn(turn, holding, held);
+			const slice = sliceIn(this.algMoves, [...half, made]);
+			half = [made];
+			if (slice) {
+				held = holdingAfter(held, [slice]);
+				half = [];
+			}
+			return made;
+		});
+	}
+
 	/** One turn for every holding. */
 	private feed(turn: string, masked: boolean): void {
 		for (const candidate of this.candidates) {
 			const left = this.turnsDone(candidate);
-			const last = candidate.tracker.push(heldTurn(turn, candidate.holding)) as SmartMoveResult;
+			const last = candidate.tracker.push(heldTurn(turn, candidate.holding));
+			if (!last) {
+				// It was at its end, and the shown holding still on the algorithm (decide): it is not held so.
+				candidate.last = {...(candidate.last as SmartMoveResult), completed: false, bad: [turn], partial: false};
+				continue;
+			}
 			candidate.last = last;
 			if (last.mistake) candidate.open++;
 			if (last.bad.length === 0 && !last.completed && candidate.open > 0) {
@@ -461,12 +525,18 @@ export class FrontFinder<S> {
 			return state !== null && c.tracker.reportState(state);
 		};
 		const shown = this.candidates[before];
-		const found = shown && reached(shown) ? shown : this.candidates.find(reached);
+		// Nothing the turns did not tell, and by them the shown holding is on the algorithm: it ends there.
+		const told = shown && stateOf(shown);
+		const on = !!told && this.follows(shown) && this.ops.same(told, shown.tracker.getCurrent() as S);
+		const found = shown && reached(shown) ? shown : on ? undefined : this.candidates.find(reached);
 		if (found) {
 			this.shown = this.candidates.indexOf(found);
 			this.complete(false);
 		}
-		return {completed: !!found || this.stepDone(stateOf), frontChanged: this.shown !== before};
+		const completed = !!found || this.stepDone(stateOf);
+		// The next case goes on from there, also when the last turns were lost or come after it.
+		if (completed) this.candidates.forEach((candidate) => candidate.tracker.setCurrent(stateOf(candidate) as S));
+		return {completed, frontChanged: this.shown !== before};
 	}
 
 	private complete(onlyOneFits: boolean): void {
@@ -479,17 +549,25 @@ export class FrontFinder<S> {
 	/** Which holding is shown after a turn. True: the shown one fell off, another may be the real one. */
 	private decide(): boolean {
 		const shown = this.candidates[this.shown];
-		if (shown.last?.completed) return false;
+		// While it is on the algorithm it ends with its last turn, also where another holding saw its own
+		// end before: an N perm with a U2 after it is solved without that U2 for whoever sits opposite.
+		if (shown.last?.completed || this.follows(shown)) return false;
 		const completed = this.candidates.findIndex((c) => c.last?.completed);
 		if (completed >= 0) {
 			this.shown = completed;
 			return false;
 		}
-		if (this.follows(shown)) return false;
 
 		const lead = (c: Candidate<S>) => this.turnsDone(c) - this.turnsDone(shown);
 		const others = this.candidates.filter((c) => this.follows(c) && lead(c) >= 0).sort((a, b) => lead(b) - lead(a));
-		if (others.length === 0) return false;
+		if (others.length === 0) {
+			// A wrong turn, however it is held: it is told by the front that was seen.
+			const off = (c: Candidate<S>) => c.last?.bad.length ?? 0;
+			const seen = this.candidates.findIndex((c) => !!this.seen && sameHolding(c.holding, this.seen));
+			const real = this.candidates[seen];
+			if (real && lead(real) >= 0 && off(real) <= off(shown)) this.shown = seen;
+			return false;
+		}
 		if (lead(others[0]) < 2) return this.confirmed?.rotation !== shown.holding.rotation;
 		this.shown = this.candidates.indexOf(others[0]);
 		return false;
@@ -504,7 +582,8 @@ export class FrontFinder<S> {
 		return this.algMoves.slice(0, last?.matchedCount ?? 0).filter((move) => !/^\(*[xyz]/.test(move)).length;
 	}
 
-	private coreState(): string | null {
+	/** The cube's state (its own frame) as the turns and reports have it, null before any. */
+	coreState(): string | null {
 		const shown = this.candidates[this.shown];
 		const state = shown?.tracker.getCurrent() ?? null;
 		return state === null ? this.known : reholdFacelets(this.ops.write(state), shown.holding, CORE_HOLDING);

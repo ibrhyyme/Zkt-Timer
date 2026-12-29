@@ -45,6 +45,12 @@ const LYING_DEG = 2;
 const LYING_MS = 4000;
 /** How far back the reading before a turn may be. A wide first turn has turned the core by the time it is reported. */
 const BEFORE_TURN_MS = 600;
+/**
+ * And how short a time it takes the hand to make one. The cube was turned in the hand since a reading that
+ * is further than this from how it stood then: of 83 first turns of a recorded GAN i4 that were 5.
+ */
+const TURN_MS = 150;
+const AWAY_DEG = 45;
 /** The hand's own heading. Less than this is not worth moving the cube on the screen for. */
 const HAND_DEG = 15;
 /**
@@ -53,7 +59,7 @@ const HAND_DEG = 15;
  */
 const SLIP_DEG = 60;
 const UNSURE_DEG = 10;
-/** The front can be told only this near to it, right after the last turn. */
+/** The front can be told only this near to it, right after the last turn, and so can the top (9 of 10 recorded turns were). */
 const FRONT_DEG = 30;
 /** Tipped further than this from how it should stand, the cube says nothing about its heading. */
 const TIPPED_DEG = 45;
@@ -68,9 +74,12 @@ interface Reading extends Moment {
 	moved: number;
 }
 
+/** Where up is for the core (upright sensors only). */
+const upIn = (reading: THREE.Quaternion) => VERTICAL.clone().applyQuaternion(reading.clone().conjugate());
+
 /** The core's face that is on top (upright sensors only). */
 function topOf(reading: THREE.Quaternion): CubeFace {
-	const {x, y, z} = VERTICAL.clone().applyQuaternion(reading.clone().conjugate());
+	const {x, y, z} = upIn(reading);
 	const most = Math.max(Math.abs(x), Math.abs(y), Math.abs(z));
 	if (Math.abs(y) === most) return y > 0 ? 'U' : 'D';
 	if (Math.abs(x) === most) return x > 0 ? 'R' : 'L';
@@ -109,6 +118,8 @@ export class GyroView {
 	/** A case was loaded and no turn made yet; its heading was not looked at since. */
 	private waiting = false;
 	private due = false;
+	/** The heading as the case was loaded, all of it the sensor's: the last one had many slices. What is added since is the hand's. */
+	private slipped = 0;
 
 	/**
 	 * `starts`: how the cube may be held as the first turn is made, the way the case is shown first.
@@ -131,11 +142,13 @@ export class GyroView {
 
 	/**
 	 * A case was loaded. The basis stays. `left`: the last one left the cube held in the first of
-	 * these, else that is only how the case is shown.
+	 * these, else that is only how the case is shown. `sliced`: it had many slices, so the sensor
+	 * can have lost more than SLIP_DEG.
 	 */
-	load(starts: Holding[], left: boolean): void {
+	load(starts: Holding[], left: boolean, sliced = false): void {
 		if (this.provisional && !sameHolding(starts[0], this.starts[0])) this.reset(starts);
 		this.starts = starts;
+		this.slipped = left && sliced && this.basis && this.reading ? this.offFrom(starts[0], this.reading).heading : 0;
 		this.asking = !left;
 		this.waiting = true;
 		this.due = true;
@@ -195,7 +208,7 @@ export class GyroView {
 		if (begins) this.start = before;
 		if (this.known) {
 			const near = this.nearest(before, this.starts);
-			if (near && quartersIn(near.heading)) doubt = true;
+			if (near && this.turnedBy(near.heading)) doubt = true;
 			if (near && this.due) this.takeSlipOut(near.heading);
 		} else if (this.provisional && !this.upright) this.countFrom(before);
 		// As the case is shown, if that can be.
@@ -247,15 +260,24 @@ export class GyroView {
 		if (near) this.turnBasis(quartersIn(near.heading));
 	}
 
-	/** The one of these the cube is held in, null when that cannot be told. */
-	heldAs(holdings: Holding[]): Holding | null {
-		if (!this.known || !this.reading) return null;
+	/** The one of these the cube is held in (`then`: was held in as the algorithm was begun), null when that cannot be told. */
+	heldAs(holdings: Holding[], then = false): Holding | null {
+		const reading = then ? this.start : this.reading;
+		if (!this.known || !reading) return null;
 		return (
 			holdings.find((holding) => {
-				const {heading, tilt} = this.offFrom(holding, this.reading as THREE.Quaternion);
+				const {heading, tilt} = this.offFrom(holding, reading);
 				return Math.abs(heading) <= FRONT_DEG * DEG && tilt <= TIPPED_DEG * DEG;
 			}) ?? null
 		);
+	}
+
+	/** The core's face that is on top now, null where the sensor does not feel gravity or the cube leans too far to tell. */
+	topNow(): CubeFace | null {
+		if (!this.upright || !this.reading) return null;
+		const {x, y, z} = upIn(this.reading);
+		const most = Math.max(Math.abs(x), Math.abs(y), Math.abs(z));
+		return most >= Math.cos(FRONT_DEG * DEG) ? topOf(this.reading) : null;
 	}
 
 	/** Should the member be asked to hold the cube as the case is shown? Not known to be, or seen not to be. */
@@ -317,13 +339,14 @@ export class GyroView {
 		const near = this.waiting && this.nearest(quat, this.starts);
 		if (!near) return;
 		const first = this.due;
+		const turned = this.turnedBy(near.heading);
 		if (first) {
-			if (Math.abs(Math.abs(near.heading) / DEG - SLIP_DEG) < UNSURE_DEG) return;
+			if (Math.abs(Math.abs(near.heading - this.slipped) / DEG - SLIP_DEG) < UNSURE_DEG) return;
 			this.takeSlipOut(near.heading);
 			this.due = false;
 		}
 		if (!this.known) return;
-		if (!quartersIn(near.heading)) this.asking = false;
+		if (!turned) this.asking = false;
 		// It came so, or it stays so: not a look at a side of the case.
 		else if (first || atRest) this.asking = true;
 	}
@@ -342,18 +365,26 @@ export class GyroView {
 	}
 
 	private calmest(at: number): THREE.Quaternion {
+		const held = [...this.recent].reverse().find((reading) => at - reading.at >= TURN_MS);
 		let best: Reading | null = null;
 		for (const reading of this.recent) {
 			if (reading.moved === Infinity || at - reading.at > BEFORE_TURN_MS) continue;
+			if (held && reading.quat.angleTo(held.quat) > AWAY_DEG * DEG) continue;
 			if (!best || reading.moved <= best.moved) best = reading;
 		}
 		return best?.quat ?? (this.reading as THREE.Quaternion);
 	}
 
+	/** The quarters of a heading that are the hand's. */
+	private turnedBy(heading: number): number {
+		return quartersIn(heading - this.slipped);
+	}
+
 	/** Takes the sensor's error in the heading out. */
 	private takeSlipOut(heading: number): void {
-		const slip = heading - quartersIn(heading);
+		const slip = heading - this.turnedBy(heading);
 		if (Math.abs(slip) > HAND_DEG * DEG) this.turnBasis(slip);
+		this.slipped = 0;
 	}
 
 	/** The holding this reading is nearest to, null when it is tipped too far from all of them. */

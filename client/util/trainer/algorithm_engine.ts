@@ -569,7 +569,7 @@ export function buildRandomAUFAlg(
 	const randomAUF = AUF[Math.floor(Math.random() * AUF.length)];
 	if (randomAUF.length === 0) return [...algMoves];
 
-	let result = [...algMoves];
+	const result = [...algMoves];
 	const kpattern = faceletsToPattern(SOLVED_STATE);
 	if (!kpattern) return result;
 
@@ -592,13 +592,12 @@ export function buildRandomAUFAlg(
 		}
 	}
 
-	if ((areNotIdentical && !isOLL) || (isOLL && !isSymmetricOLL(result.join(' ')))) {
-		result.unshift(randomAUF);
-		// Cancel the AUF moves into their neighbouring U moves
-		result = mergeAUFEdges(result, true, result.length > algMoves.length + 1, simplifyAlg);
-	}
+	const tail = result.length > algMoves.length;
+	const head = (areNotIdentical && !isOLL) || (isOLL && !isSymmetricOLL(result.join(' ')));
+	if (head) result.unshift(randomAUF);
 
-	return result;
+	// Cancel the AUF moves into their neighbouring U moves
+	return mergeAUFEdges(result, head, tail, simplifyAlg);
 }
 
 /**

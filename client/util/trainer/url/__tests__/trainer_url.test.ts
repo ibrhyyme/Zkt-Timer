@@ -37,6 +37,16 @@ describe('parseTrainerPath', () => {
 		expect(parseTrainerPath('/trainer/efficiency/settings')).toMatchObject({mode: 'efficiency', sub: 'settings'});
 	});
 
+	it('the smart cube practices are modes of their own', () => {
+		for (const mode of ['oll-to-pll', 'endless-f2l', 'endless-2-look-oll', 'endless-set'] as const) {
+			expect(parseTrainerPath(`/trainer/${mode}`)).toMatchObject({entry: mode, mode, unknownMode: false});
+			expect(buildTrainerPath(mode)).toBe(`/trainer/${mode}`);
+		}
+		for (const path of ['/trainer/endless-4x4-pll-parity', '/trainer/endless-', '/trainer/endless-pll/train']) {
+			expect(parseTrainerPath(path)).toMatchObject({mode: null, unknownMode: true});
+		}
+	});
+
 	it('algorithm trainer: the path carries no study mode', () => {
 		expect(parseTrainerPath('/trainer/algorithms')).toMatchObject({entry: 'algorithms', mode: null, sub: null, legacyMode: null, categorySlug: null});
 		expect(parseTrainerPath('/trainer/algorithms/train')).toMatchObject({entry: 'algorithms', sub: 'train', categorySlug: null});

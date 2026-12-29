@@ -11,7 +11,7 @@ import {useLLPatternsReady} from '../../../../util/trainer/ll_patterns';
 import {isLLCategory, getDefaultFrontFace, getPuzzleType, algToId, expandNotation, computeSetupInverse, getEffectiveOrientation} from '../../../../util/trainer/algorithm_engine';
 import {generateLLPattern} from '../../../../util/trainer/pattern_utils';
 import {caseScramble} from '../../../../util/trainer/case_scramble';
-import {drillCase, drilledFor, type DrilledCase} from '../../../../util/trainer/drilled_case';
+import type {DrilledCase} from '../../../../util/trainer/drilled_case';
 import {getAlgNotation} from '../../../../util/trainer/trainer_library';
 import {caseTitle} from '../../../../util/trainer/case_rows';
 import {fetchDefaultAlgs, getLastTimes, deleteTrainerSolve} from '../../hooks/useAlgorithmData';
@@ -21,6 +21,7 @@ import {StudyIcons} from './StudyTools';
 import TrainerTimer from './TrainerTimer';
 import TrainerSmartCube from './TrainerSmartCube';
 import LearnedButton from './LearnedButton';
+import {useDrilledCase} from './useDrilledCase';
 import AlternativesPicker from '../stats_panel/AlternativesPicker';
 import StatsPanel from '../stats_panel/StatsPanel';
 import {useTranslation} from 'react-i18next';
@@ -61,28 +62,11 @@ export default function TrainingArea() {
 	const hasMultipleAlgorithms = state.checkedAlgorithms.length > 1;
 
 	const [setupAlg, setSetupAlg] = useState<string | null>(null);
-	// The moves drilled for the case on the screen, random AUF included. Drawn here once, for every
-	// part that shows or follows them (picture, scramble, smart cube).
-	const [drawnCase, setDrawnCase] = useState<DrilledCase | null>(null);
-	const drilled = drilledFor(drawnCase, currentAlgorithm);
+	const drilled = useDrilledCase();
 	const withAUF = options.randomizeAUF ? drilled : null;
 	// 2D pattern of the drilled algorithm; the pattern files know it only without an AUF.
 	const [aufPattern, setAufPattern] = useState<{drilled: DrilledCase; pattern: string | null} | null>(null);
 	const [showAlts, setShowAlts] = useState(false);
-
-	// A new draw for every case that comes up, the same one again included (each ADVANCE makes a new
-	// currentAlgorithm). Its own effect: the smart cube follows it at once, without waiting for the
-	// scramble or the pattern below.
-	useEffect(() => {
-		if (!currentAlgorithm || getPuzzleType(currentAlgorithm.category) !== '3x3x3') return undefined;
-		let cancelled = false;
-		drillCase(currentAlgorithm, options.randomizeAUF).then((drawn) => {
-			if (!cancelled) setDrawnCase(drawn);
-		});
-		return () => {
-			cancelled = true;
-		};
-	}, [currentAlgorithm, options.randomizeAUF]);
 
 	// Setup algoritmasi
 	useEffect(() => {

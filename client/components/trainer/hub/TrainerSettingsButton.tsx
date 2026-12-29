@@ -5,14 +5,19 @@ import {useTranslation} from 'react-i18next';
 import {GearSix} from 'phosphor-react';
 import block from '../../../styles/bem';
 import {openModal} from '../../../actions/general';
-import {menuStudyMode} from '../../../util/trainer/study_mode';
 import TrainerSettingsModal from '../options/TrainerSettingsModal';
+import type {DrillSettingsProps} from '../drills/DrillSettings';
 import {useTrainerContext} from '../TrainerContext';
 import type {TrainerOptions} from '../types';
 
 const bh = block('trainer-header');
 
-export default function TrainerSettingsButton() {
+interface Props {
+	/** On a smart cube practice: its own settings, in place of what does not apply there. */
+	drill?: DrillSettingsProps;
+}
+
+export default function TrainerSettingsButton({drill}: Props) {
 	const {t} = useTranslation();
 	const reduxDispatch = useDispatch();
 	const {state, dispatch} = useTrainerContext();
@@ -28,7 +33,7 @@ export default function TrainerSettingsButton() {
 			<TrainerSettingsModal
 				initialOptions={state.options}
 				onOptionChange={onOptionChange}
-				smartMode={menuStudyMode(state) === 'smart'}
+				drill={drill}
 			/>,
 			{
 				title: t('trainer.settings'),

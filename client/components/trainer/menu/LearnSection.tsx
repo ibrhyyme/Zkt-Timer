@@ -28,9 +28,6 @@ import {
 } from '../../../util/trainer/catalog';
 import {CUBE_TYPE_PUZZLE, cubeTypeOfCategory} from '../../../../shared/trainer/alg_sets';
 import type {TrainerCubeType} from '../../../../shared/trainer/alg_sets';
-import {useLLPatternsReady} from '../../../util/trainer/ll_patterns';
-import {usePuzzlePatternsReady} from '../../../util/trainer/puzzle_patterns';
-import {useIsometricPatternsReady} from '../../../util/trainer/isometric_patterns';
 import Sq1Renderer from '../../modules/scramble/Sq1Renderer';
 import LoadingIcon from '../../common/LoadingIcon';
 import {useTrainerContext} from '../TrainerContext';
@@ -56,10 +53,6 @@ export default function LearnSection({data, titled = false}: Props) {
 	const {t} = useTranslation();
 	const {state} = useTrainerContext();
 	const phone = useIsMobile();
-	// Re-render when the pattern files are loaded.
-	useLLPatternsReady();
-	usePuzzlePatternsReady();
-	useIsometricPatternsReady();
 
 	const mode = menuStudyMode(state);
 	const puzzles = catalogPuzzles(Object.keys(data?.categories ?? {}), mode);

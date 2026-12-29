@@ -294,3 +294,53 @@ describe('START_STUDY', () => {
 		expect(place(resume(CARDS, 7, CARDS))).toEqual(['1', 0, 3]);
 	});
 });
+
+describe('a practice without a stop', () => {
+	const practice = (options: Partial<TrainerOptions>) =>
+		run(
+			createTrainerState({...DEFAULT_TRAINER_OPTIONS, ...options}, {mode: 'standard', view: 'landing'}),
+			{type: 'SET_MODE', payload: 'endless-oll'},
+			{type: 'SET_CHECKED_ALGORITHMS', payload: CARDS}
+		);
+	const inOrder = names(CARDS);
+
+	it('brings its cases at random, whatever the study settings say', () => {
+		stats.times = Object.fromEntries(CARDS.map((c, i) => [algToId(c.algorithm), [{t: 9000 - i * 1000}]]));
+		stats.fails = Object.fromEntries(CARDS.map((c, i) => [algToId(c.algorithm), 8 - i]));
+		for (const options of [ORDERED, SLOW, FAILED]) {
+			const deals = [1, 2, 3].map(() => names(practice(options).algorithmQueue));
+			expect(deals.some((deal) => deal !== inOrder)).toBe(true);
+			deals.forEach((deal) => expect([...deal].sort().join('')).toBe(inOrder));
+		}
+	});
+
+	it('goes on at random after the last case, never with the same one again', () => {
+		for (let i = 0; i < 20; i++) {
+			const last = solve(practice(ORDERED), 7);
+			const next = solve(last);
+			expect([next.round, next.queueIndex]).toEqual([2, 0]);
+			expect(next.currentAlgorithm!.name).not.toBe(last.currentAlgorithm!.name);
+		}
+	});
+
+	it('stays as it is when a setting changes the order of studies', () => {
+		const s = solve(practice(RANDOM), 3);
+		for (const options of [ORDERED, SLOW, FAILED]) {
+			const after = run(s, {type: 'SET_OPTIONS', payload: options});
+			expect(after.algorithmQueue).toBe(s.algorithmQueue);
+			expect(place(after)).toEqual(place(s));
+		}
+	});
+
+	it('takes its cards away when another trainer or the menu opens', () => {
+		const s = solve(practice(RANDOM), 3);
+		for (const leave of [
+			{type: 'SET_MODE', payload: 'smart'},
+			{type: 'SET_MODE', payload: 'endless-pll'},
+			{type: 'SET_VIEW', payload: 'landing'},
+		] as TrainerAction[]) {
+			const after = run(s, leave);
+			expect([after.checkedAlgorithms, after.algorithmQueue, after.currentAlgorithm]).toEqual([[], [], null]);
+		}
+	});
+});

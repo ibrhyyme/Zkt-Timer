@@ -3,11 +3,11 @@
  * category's page with the set's cases, grouped by category.
  *
  * Who sees which button:
- *   owner: Start, Add algorithms, Share (a private set first offers to open sharing), Edit,
+ *   owner: Start, Endless (3x3 cases, on a smart cube), Add algorithms, Share (a private set first offers to open sharing), Edit,
  *          Reset link, Reorder, Delete; in an open case another algorithm and "Remove from set".
- *   others: Start, Save / Remove from my sets, Report; Share only on a public set (a link set is
+ *   others: Start, Endless, Save / Remove from my sets, Report; Share only on a public set (a link set is
  *          the owner's to pass on, 7.4).
- *   signed out: read only; Start and Save lead to the login page and back.
+ *   signed out: read only; Start, Endless and Save lead to the login page and back.
  *
  * Loading: the device copy paints at once, the server copy follows (9.3). Rows whose algorithm
  * changed since the device copy carry "Algorithm changed" once. Offline without a copy, or a set
@@ -60,9 +60,10 @@ import {algToId} from '../../../util/trainer/algorithm_engine';
 import {caseRows, caseTitle} from '../../../util/trainer/case_rows';
 import type {CaseRow} from '../../../util/trainer/case_rows';
 import {cardOf} from '../../../util/trainer/study_summary';
-import {checkedKey, startSetStudyPayload, trainerAlgText} from '../../../util/trainer/set_queue';
-import {MY_SETS_PATH, COMMUNITY_PATH, buildSetPath, parseSetPath, setPathSegment} from '../../../util/trainer/url/trainer_url';
+import {canStudyWithSmartCube, checkedKey, startSetStudyPayload, trainerAlgText} from '../../../util/trainer/set_queue';
+import {MY_SETS_PATH, COMMUNITY_PATH, buildSetPath, keepLanguageParam, parseSetPath, setPathSegment} from '../../../util/trainer/url/trainer_url';
 import {getBestTime} from '../hooks/useAlgorithmData';
+import {endlessSetPath} from '../drills/drill_modes';
 import {
 	removeAlgSetItems,
 	reorderAlgSetItems,
@@ -291,6 +292,11 @@ export default function AlgSetPage() {
 			return;
 		}
 		dispatch({type: 'START_SET_STUDY', payload: startSetStudyPayload(toStudySet(set), getBestTime, pickedKeys)});
+	}
+
+	function startEndless() {
+		if (!set) return;
+		history.push(me ? keepLanguageParam(endlessSetPath(set.code), location.search) : loginRedirectPath(here));
 	}
 
 	async function toggleSave() {
@@ -600,6 +606,9 @@ export default function AlgSetPage() {
 		</div>
 	);
 
+	const pickedRows = rows.filter((row) => pickedKeys.has(checkedKey(row)));
+	const onSmartCube = (some: CaseRow[]) => some.some((row) => canStudyWithSmartCube(row.category));
+
 	return (
 		<>
 			{title}
@@ -610,10 +619,12 @@ export default function AlgSetPage() {
 				footer={
 					rows.length ? (
 						<StudyBar
-							cards={rows.filter((row) => pickedKeys.has(checkedKey(row))).map(cardOf)}
+							cards={pickedRows.map(cardOf)}
 							whole={rows.length}
 							onClear={() => pick(rows, false)}
 							onStart={start}
+							onEndless={onSmartCube(rows) ? startEndless : undefined}
+							endlessOff={pickedRows.length > 0 && !onSmartCube(pickedRows)}
 						/>
 					) : null
 				}

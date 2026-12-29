@@ -15,6 +15,8 @@ import {useMe} from '../../util/hooks/useMe';
 import RecognitionRoot from './recognition/RecognitionRoot';
 import EfficiencyRoot from './efficiency/EfficiencyRoot';
 import CspTraceRoot from './csp_trace/CspTraceRoot';
+import DrillRoot from './drills/DrillRoot';
+import {drillTitle, ENDLESS_SET, isDrillMode} from './drills/drill_modes';
 import {ensureCubingReady} from '../../util/trainer/algorithm_engine';
 import {ensureKPuzzleReady} from '../../util/trainer/pattern_utils';
 import {loadLLPatterns} from '../../util/trainer/ll_patterns';
@@ -49,7 +51,8 @@ function TrainerContent() {
 		return <CspTraceRoot />;
 	}
 
-	const otherTrainer = state.mode === 'recognition' || state.mode === 'efficiency';
+	const drill = isDrillMode(state.mode) ? state.mode : null;
+	const otherTrainer = state.mode === 'recognition' || state.mode === 'efficiency' || drill !== null;
 
 	// The menu, the category list and the category pages stay open to
 	// everyone (an SEO surface), but a training session records attempts against an account, so
@@ -68,6 +71,10 @@ function TrainerContent() {
 	// Efficiency mode (cross/xcross/eocross) manages its own views
 	if (state.mode === 'efficiency') {
 		return <EfficiencyRoot />;
+	}
+
+	if (drill) {
+		return <DrillRoot key={drill} mode={drill} />;
 	}
 
 	// ── Algorithm Trainer (Standard / Smart Cube) ──
@@ -134,9 +141,11 @@ function TrainerTitle() {
 		const studied = state.activeSet?.name || state.currentAlgorithm?.category || state.selectedCategory;
 		return <PageTitle pageName={studied || 'Trainer'} />;
 	}
-	// A set's page and the set picker know their own names.
+	// A set's page, the set picker and a set's endless practice know their own names.
 	if (state.view === 'set' || (state.view === 'set-add' && me)) return null;
+	if (state.mode === ENDLESS_SET && me) return null;
 	if (state.view === 'sets') return <PageTitle pageName={t('trainer.sets.my_sets')} />;
+	if (isDrillMode(state.mode)) return <PageTitle pageName={drillTitle(state.mode, t)} />;
 	const category = state.view === 'selection' ? state.selectedCategory : '';
 	return <PageTitle pageName={category || 'Trainer'} heading={!category} />;
 }

@@ -560,10 +560,10 @@ function ProPageContent() {
 								)}
 							</div>
 
-							{iapCancellation && isIapPro && (
+							{iapCancellation && isIapPro && expiryLabel && (
 								<div className={b('notice', {warn: true})}>
 									<Warning weight="fill" />
-									<span>{t('pro_page.iap.cancellation_notice', {date: expiryLabel || ''})}</span>
+									<span>{t('pro_page.iap.cancellation_notice', {date: expiryLabel})}</span>
 								</div>
 							)}
 							{iapBillingIssue && isIapPro && (
@@ -590,7 +590,11 @@ function ProPageContent() {
 								{!canPurchase && userIsPro && !isIapPro ? (
 									<div className={b('active')}>
 										<CheckCircle weight="fill" />
-										<span>{t('pro_page.iap.granted_pro', {date: expiryLabel || ''})}</span>
+										<span>
+											{expiryLabel
+												? t('pro_page.iap.granted_pro', {date: expiryLabel})
+												: t('pro_page.pro_active_desc')}
+										</span>
 									</div>
 								) : isCurrentPlan ? (
 									<div className={b('active')}>
@@ -621,10 +625,10 @@ function ProPageContent() {
 												<span>{t('pro_page.iap.already_lifetime_hint')}</span>
 											</p>
 										)}
-										{downgradeBlocked && (
+										{downgradeBlocked && expiryLabel && (
 											<p className={b('hint')}>
 												<Info />
-												<span>{t('pro_page.iap.downgrade_blocked_hint', {date: expiryLabel || ''})}</span>
+												<span>{t('pro_page.iap.downgrade_blocked_hint', {date: expiryLabel})}</span>
 											</p>
 										)}
 									</>
