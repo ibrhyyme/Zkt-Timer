@@ -26,6 +26,9 @@ const openModals: symbol[] = [];
 // the modal waits for the next press.
 const OPEN_POPUP_SELECTOR = '[data-radix-popper-content-wrapper], [role="listbox"], [role="menu"]';
 
+const FOCUSABLE_SELECTOR =
+	'a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled), video[controls], [tabindex="0"]';
+
 export interface IModalProps {
 	onComplete?: (data?: any) => void;
 	onClose?: () => void;
@@ -50,6 +53,12 @@ export interface IModalProps {
 	sheetOnPhone?: boolean;
 	/** A Pro surface: the frame wears Pro's gold instead of the user's theme colour. */
 	pro?: boolean;
+	/**
+	 * Names the window for a screen reader. A named modal is a real dialog: the focus moves into
+	 * it (to the element marked data-modal-focus), Tab stays inside, and closing gives the focus
+	 * back to what opened it.
+	 */
+	label?: string;
 }
 
 export default function Modal(props: IModalProps) {
@@ -71,6 +80,7 @@ export default function Modal(props: IModalProps) {
 		position,
 		sheetOnPhone,
 		pro,
+		label,
 	} = props;
 
 	const isBottomSheet = position === 'bottom';
@@ -91,6 +101,9 @@ export default function Modal(props: IModalProps) {
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const mobileMode = useGeneral('mobile_mode');
+
+	// Read before the blur below.
+	const [openedFrom] = useState(() => (typeof document !== 'undefined' ? document.activeElement : null));
 
 	useEffect(() => {
 		(document.activeElement as any)?.blur();
@@ -144,6 +157,31 @@ export default function Modal(props: IModalProps) {
 			if (index !== -1) openModals.splice(index, 1);
 		};
 	}, []);
+
+	useEffect(() => {
+		const center = centerRef.current;
+		if (!label || !center) return undefined;
+		(center.querySelector<HTMLElement>('[data-modal-focus]') || center).focus({ preventScroll: true });
+
+		return () => {
+			if (openedFrom instanceof HTMLElement && openedFrom.isConnected) openedFrom.focus({ preventScroll: true });
+		};
+	}, []);
+
+	function keepFocusInside(event: React.KeyboardEvent) {
+		if (event.key !== 'Tab') return;
+		const items = [...centerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)].filter(
+			(item) => item.getClientRects().length > 0
+		);
+		const edge = event.shiftKey ? items[0] : items[items.length - 1];
+		if (!edge || (document.activeElement !== edge && document.activeElement !== centerRef.current)) return;
+		event.preventDefault();
+		(event.shiftKey ? items[items.length - 1] : items[0]).focus();
+	}
+
+	const dialogProps = label
+		? { role: 'dialog', 'aria-modal': true, 'aria-label': label, tabIndex: -1, onKeyDown: keepFocusInside }
+		: null;
 
 	const { translateX: swipeX, progress: swipeProgress, phase: swipePhase } = useSwipeBack({
 		containerRef: modalRef,
@@ -214,7 +252,7 @@ export default function Modal(props: IModalProps) {
 
 	return (
 		<div ref={modalRef} className={b({ active, fullSize, compact, 'position-bottom': isBottomSheet, sheet: phoneSheet, pro })} style={style} {...backdropClose}>
-			<div ref={centerRef} className={b('center')} style={centerStyle} onClick={(e) => e.stopPropagation()}>
+			<div ref={centerRef} className={b('center')} style={centerStyle} onClick={(e) => e.stopPropagation()} {...dialogProps}>
 				{/* A real button: it is the sheet's only close, for a screen reader too. */}
 				{phoneSheet ? <button type="button" className={b('grabber')} data-sheet-handle aria-label={t('common.close')} /> : null}
 				{/* Close before the header: on phones it floats right and stays sticky, and a

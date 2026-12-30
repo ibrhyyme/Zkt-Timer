@@ -457,7 +457,13 @@
     "translate_btn": "Traducir automáticamente a otros idiomas",
     "translate_loading": "Traduciendo...",
     "translate_success": "Traducido a 4 idiomas",
-    "translate_error": "Error de traducción"
+    "translate_error": "Error de traducción",
+    "field_video_url": "URL del video (opcional)",
+    "video_hint": "MP4, hasta {{size}} MB. Si también añades una imagen, será la portada del video, y las versiones antiguas de la app mostrarán esa imagen en lugar del video.",
+    "invalid_video": "El video debe ser un archivo MP4 o un enlace que empiece por https y termine en .mp4. Una dirección de YouTube no funciona.",
+    "choose_file": "Elegir archivo",
+    "remove_file": "Quitar archivo",
+    "open_preview": "Ver en la ventana"
   },
   "create_room": {
     "title": "Crear nueva sala",
@@ -3362,10 +3368,6 @@
     "cube_type": "Tipo de cubo",
     "single": "Individual",
     "average": "Promedio",
-    "category_feature": "🎉 Novedad",
-    "category_bugfix": "🔧 Corrección de error",
-    "category_important": "⚠️ Importante",
-    "category_info": "ℹ️ Información",
     "loading": "Cargando...",
     "history_load_error": "Error al cargar el historial",
     "no_announcement_history": "Aún no has visto ningún anuncio",
@@ -3548,14 +3550,18 @@
     "boot_downloading_solves": "Descargando tus resoluciones... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Novedad",
-    "bugfix": "🔧 Corrección de error",
-    "important": "⚠️ Importante",
-    "info": "ℹ️ Información",
+    "feature": "Novedad",
+    "bugfix": "Corrección de error",
+    "important": "Importante",
+    "info": "Información",
     "close": "Cerrar",
     "next": "Siguiente",
     "got_it": "Entendido",
-    "view_details": "Ver detalles"
+    "view_details": "Ver detalles",
+    "sections": "Secciones",
+    "open_full": "Abrir a pantalla completa",
+    "sound_on": "Activar el sonido",
+    "sound_off": "Quitar el sonido"
   },
   "admin_regular_solvers": {
     "hint": "Miembros que llevan al menos {{min}} días resolviendo cada día, sin contar admins. No haber resuelto todavía hoy no rompe la racha.",

@@ -5,15 +5,16 @@ import { Plus, Trash, PencilSimple, Eye, BellRinging } from 'phosphor-react';
 import { GetAllAnnouncementsDocument, DeleteAnnouncementDocument, Announcement } from '../../../@types/generated/graphql';
 import { gqlQueryTyped, gqlMutateTyped } from '../../api';
 import CreateAnnouncementModal from './CreateAnnouncementModal';
-import AnnouncementModal from '../../announcements/AnnouncementModal';
+import { useDispatch } from 'react-redux';
+import { announcementModal } from '../../announcements/AnnouncementModal';
 
 export default function AdminAnnouncements() {
 	const {t} = useTranslation();
+	const dispatch = useDispatch();
 	const [announcements, setAnnouncements] = useState<Announcement[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [showCreateModal, setShowCreateModal] = useState(false);
 	const [editingAnnouncement, setEditingAnnouncement] = useState<Announcement | null>(null);
-	const [selectedAnnouncement, setSelectedAnnouncement] = useState<Announcement | null>(null);
 	const [filter, setFilter] = useState({ category: '', isDraft: undefined as boolean | undefined });
 
 	useEffect(() => {
@@ -134,7 +135,7 @@ export default function AdminAnnouncements() {
 									announcements.map((announcement) => (
 										<tr
 											key={announcement.id}
-											onClick={() => setSelectedAnnouncement(announcement)}
+											onClick={() => dispatch(announcementModal([announcement], t))}
 											className="hover:bg-white/[0.02] transition-colors group cursor-pointer"
 										>
 											<td className="p-5">
@@ -232,6 +233,7 @@ export default function AdminAnnouncements() {
 						category: editingAnnouncement.category,
 						priority: editingAnnouncement.priority,
 						imageUrl: editingAnnouncement.imageUrl,
+						videoUrl: editingAnnouncement.videoUrl,
 						targetUrl: (editingAnnouncement as any).targetUrl,
 						translations: (editingAnnouncement as any).translations,
 						isDraft: editingAnnouncement.isDraft,
@@ -242,14 +244,6 @@ export default function AdminAnnouncements() {
 						setEditingAnnouncement(null);
 						fetchAnnouncements();
 					}}
-				/>
-			)}
-
-			{/* View Modal */}
-			{selectedAnnouncement && (
-				<AnnouncementModal
-					announcement={selectedAnnouncement}
-					onClose={() => setSelectedAnnouncement(null)}
 				/>
 			)}
 		</div>

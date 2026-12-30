@@ -1572,6 +1572,7 @@ model Announcement {
   category    AnnouncementCategory  @default(INFO)
   priority    Int                   @default(0)  // Yüksek = daha önemli (0-10)
   imageUrl    String?               @map("image_url")  // Opsiyonel header resmi
+  videoUrl    String?               @map("video_url")  // MP4 shown in place of the image; the image is then its cover (and what older apps show)
   isDraft     Boolean               @default(false) @map("is_draft")  // Taslak mı?
   createdAt   DateTime              @default(now()) @map("created_at")
   publishedAt DateTime?             @map("published_at")  // Yayınlanma tarihi

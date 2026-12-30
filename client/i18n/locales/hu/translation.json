@@ -457,7 +457,13 @@
     "translate_btn": "Automatikus fordítás más nyelvekre",
     "translate_loading": "Fordítás...",
     "translate_success": "Lefordítva 4 nyelvre",
-    "translate_error": "A fordítás nem sikerült"
+    "translate_error": "A fordítás nem sikerült",
+    "field_video_url": "Videó URL (nem kötelező)",
+    "video_hint": "MP4, legfeljebb {{size}} MB. Ha képet is hozzáadsz, az lesz a videó borítója, és az alkalmazás régebbi verziói azt a képet mutatják a videó helyett.",
+    "invalid_video": "A videó MP4-fájl legyen, vagy https-sel kezdődő és .mp4-re végződő link. YouTube-cím nem működik.",
+    "choose_file": "Fájl kiválasztása",
+    "remove_file": "Fájl eltávolítása",
+    "open_preview": "Megnézem az ablakban"
   },
   "create_room": {
     "title": "Új szoba létrehozása",
@@ -3362,10 +3368,6 @@
     "cube_type": "Kockatípus",
     "single": "Single",
     "average": "Átlag",
-    "category_feature": "🎉 Újdonság",
-    "category_bugfix": "🔧 Hibajavítás",
-    "category_important": "⚠️ Fontos",
-    "category_info": "ℹ️ Infó",
     "loading": "Betöltés...",
     "history_load_error": "Nem sikerült betölteni az előzményeket",
     "no_announcement_history": "Még egyetlen hírt sem tekintettél meg",
@@ -3548,14 +3550,18 @@
     "boot_downloading_solves": "Kirakások letöltése... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Újdonság",
-    "bugfix": "🔧 Hibajavítás",
-    "important": "⚠️ Fontos",
-    "info": "ℹ️ Infó",
+    "feature": "Újdonság",
+    "bugfix": "Hibajavítás",
+    "important": "Fontos",
+    "info": "Infó",
     "close": "Bezárás",
     "next": "Tovább",
     "got_it": "Értem",
-    "view_details": "Részletek"
+    "view_details": "Részletek",
+    "sections": "Szakaszok",
+    "open_full": "Megnyitás teljes képernyőn",
+    "sound_on": "Hang bekapcsolása",
+    "sound_off": "Hang kikapcsolása"
   },
   "admin_regular_solvers": {
     "hint": "Tagok, akik legalább {{min}} napja minden nap raktak ki kockát (adminok nélkül). Ha valaki ma még nem rakott ki, attól a sorozata nem szakad meg.",

@@ -20,6 +20,9 @@ export class Announcement {
 	@Field({ nullable: true })
 	imageUrl?: string;
 
+	@Field({ nullable: true })
+	videoUrl?: string; // MP4; imageUrl is then its cover
+
 	@Field()
 	isDraft: boolean;
 
@@ -80,6 +83,9 @@ export class CreateAnnouncementInput {
 	@Field({ nullable: true })
 	imageUrl?: string;
 
+	@Field({ nullable: true })
+	videoUrl?: string;
+
 	@Field({ defaultValue: false })
 	isDraft: boolean;
 
@@ -116,6 +122,9 @@ export class UpdateAnnouncementInput {
 
 	@Field({ nullable: true })
 	imageUrl?: string;
+
+	@Field({ nullable: true })
+	videoUrl?: string;
 
 	@Field({ nullable: true })
 	isDraft?: boolean;

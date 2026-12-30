@@ -453,7 +453,13 @@
     "translate_btn": "다른 언어로 자동 번역",
     "translate_loading": "번역 중...",
     "translate_success": "4개 언어로 번역 완료",
-    "translate_error": "번역에 실패했어요"
+    "translate_error": "번역에 실패했어요",
+    "field_video_url": "동영상 URL (선택)",
+    "video_hint": "MP4, 최대 {{size}} MB. 이미지도 추가하면 동영상 커버가 되고, 예전 버전 앱에서는 동영상 대신 그 이미지가 보여요.",
+    "invalid_video": "동영상은 MP4 파일이거나 https로 시작해서 .mp4로 끝나는 링크여야 해요. YouTube 주소는 쓸 수 없어요.",
+    "choose_file": "파일 선택",
+    "remove_file": "파일 빼기",
+    "open_preview": "창에서 보기"
   },
   "create_room": {
     "title": "새 방 만들기",
@@ -3333,10 +3339,6 @@
     "cube_type": "큐브 종류",
     "single": "싱글",
     "average": "평균",
-    "category_feature": "🎉 새 기능",
-    "category_bugfix": "🔧 버그 수정",
-    "category_important": "⚠️ 중요 안내",
-    "category_info": "ℹ️ 안내",
     "loading": "불러오는 중...",
     "history_load_error": "히스토리를 불러오지 못했어요",
     "no_announcement_history": "아직 확인한 공지사항이 없어요",
@@ -3516,14 +3518,18 @@
     "boot_downloading_solves": "솔빙 다운로드 중... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 새로운 기능",
-    "bugfix": "🔧 버그 수정",
-    "important": "⚠️ 중요",
-    "info": "ℹ️ 안내",
+    "feature": "새로운 기능",
+    "bugfix": "버그 수정",
+    "important": "중요",
+    "info": "안내",
     "close": "닫기",
     "next": "다음",
     "got_it": "확인했어요",
-    "view_details": "자세히 보기"
+    "view_details": "자세히 보기",
+    "sections": "항목",
+    "open_full": "전체 화면으로 열기",
+    "sound_on": "소리 켜기",
+    "sound_off": "소리 끄기"
   },
   "admin_regular_solvers": {
     "hint": "최소 {{min}}일 동안 하루도 빠짐없이 솔빙한 회원 (관리자 제외). 오늘 아직 솔빙하지 않았어도 연속 기록은 끊기지 않아요.",

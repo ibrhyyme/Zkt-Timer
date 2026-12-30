@@ -93,6 +93,11 @@
 		transform: translateY(12px);
 		box-sizing: border-box;
 
+		// Only a named modal takes the focus itself; it is a place to start from, not a control.
+		&:focus {
+			outline: none;
+		}
+
 		// noPadding: the body draws its own surface (solve card, history), so the frame
 		// steps back entirely.
 		&[style*="padding: 0"] {

@@ -261,6 +261,7 @@ query getActiveAnnouncements {
 		category
 		priority
 		imageUrl
+		videoUrl
 		targetUrl
 		createdAt
 		hasViewed
@@ -276,6 +277,7 @@ query getAllAnnouncements($filter: AnnouncementFilterInput) {
 		category
 		priority
 		imageUrl
+		videoUrl
 		targetUrl
 		translations
 		isDraft
@@ -298,6 +300,7 @@ query getMyAnnouncementHistory($limit: Int!, $offset: Int!) {
 		category
 		priority
 		imageUrl
+		videoUrl
 		targetUrl
 		createdAt
 	}

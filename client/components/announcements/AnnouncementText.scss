@@ -1,0 +1,64 @@
+@import '../../styles/config';
+
+.#{$namespace}-announcement-text {
+	color: rgb(var(--text-color));
+
+	&__section {
+		& + & {
+			margin-top: $zt-space-5;
+			padding-top: $zt-space-5;
+			border-top: 1px solid $zt-divider;
+		}
+	}
+
+	&__heading {
+		margin-bottom: $zt-space-2;
+		font-size: 1.0625rem;
+		font-weight: 700;
+		line-height: 1.35;
+		letter-spacing: 0.03em;
+		overflow-wrap: anywhere;
+
+		// Focused from the section list so that reading goes on from here.
+		&:focus:not(:focus-visible) {
+			outline: none;
+		}
+	}
+
+	// 16px on a phone: rem is 14px there.
+	&__paragraph,
+	&__list li {
+		font-size: 1.125rem;
+		font-weight: 400;
+		line-height: 1.6;
+		overflow-wrap: anywhere;
+		white-space: pre-line;
+	}
+
+	&__paragraph + &__paragraph,
+	&__paragraph + &__list,
+	&__list + &__paragraph {
+		margin-top: $zt-space-3;
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: $zt-space-3;
+
+		li {
+			position: relative;
+			padding-left: $zt-space-5;
+
+			&::before {
+				content: '';
+				position: absolute;
+				top: calc(0.8em - 3px);
+				left: $zt-space-1;
+				width: 6px;
+				height: 6px;
+				background: rgb(var(--primary-color));
+			}
+		}
+	}
+}

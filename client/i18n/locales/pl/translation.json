@@ -465,7 +465,13 @@
     "translate_btn": "Przetłumacz automatycznie na inne języki",
     "translate_loading": "Tłumaczenie...",
     "translate_success": "Przetłumaczono na 4 języki",
-    "translate_error": "Tłumaczenie nie powiodło się"
+    "translate_error": "Tłumaczenie nie powiodło się",
+    "field_video_url": "URL wideo (opcjonalnie)",
+    "video_hint": "MP4, do {{size}} MB. Jeśli dodasz też obraz, będzie okładką wideo, a starsze wersje aplikacji pokażą go zamiast wideo.",
+    "invalid_video": "Wideo musi być plikiem MP4 albo linkiem, który zaczyna się od https i kończy na .mp4. Adres z YouTube nie zadziała.",
+    "choose_file": "Wybierz plik",
+    "remove_file": "Usuń plik",
+    "open_preview": "Zobacz w oknie"
   },
   "create_room": {
     "title": "Utwórz nowy pokój",
@@ -3420,10 +3426,6 @@
     "cube_type": "Rodzaj kostki",
     "single": "Single",
     "average": "Średnia",
-    "category_feature": "🎉 Nowość",
-    "category_bugfix": "🔧 Poprawka",
-    "category_important": "⚠️ Ważne",
-    "category_info": "ℹ️ Info",
     "loading": "Wczytywanie...",
     "history_load_error": "Nie udało się wczytać historii",
     "no_announcement_history": "Nie masz jeszcze żadnych ogłoszeń",
@@ -3612,14 +3614,18 @@
     "boot_downloading_solves": "Pobieranie twoich ułożeń... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Nowość",
-    "bugfix": "🔧 Poprawka błędu",
-    "important": "⚠️ Ważne",
-    "info": "ℹ️ Informacja",
+    "feature": "Nowość",
+    "bugfix": "Poprawka błędu",
+    "important": "Ważne",
+    "info": "Informacja",
     "close": "Zamknij",
     "next": "Dalej",
     "got_it": "Jasne",
-    "view_details": "Pokaż szczegóły"
+    "view_details": "Pokaż szczegóły",
+    "sections": "Sekcje",
+    "open_full": "Otwórz na pełnym ekranie",
+    "sound_on": "Włącz dźwięk",
+    "sound_off": "Wyłącz dźwięk"
   },
   "admin_regular_solvers": {
     "hint": "Użytkownicy, którzy układają codziennie od co najmniej {{min}} dni (bez adminów). Brak ułożenia dzisiaj nie przerywa jeszcze serii.",

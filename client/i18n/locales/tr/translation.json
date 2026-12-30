@@ -457,7 +457,13 @@
     "translate_btn": "Diğer dillere otomatik çevir",
     "translate_loading": "Çevriliyor...",
     "translate_success": "4 dile çevrildi",
-    "translate_error": "Çeviri başarısız oldu"
+    "translate_error": "Çeviri başarısız oldu",
+    "field_video_url": "Video bağlantısı (Opsiyonel)",
+    "video_hint": "MP4, en fazla {{size}} MB. Resim de eklersen videonun kapağı olur; uygulamanın eski sürümleri video yerine o resmi gösterir.",
+    "invalid_video": "Video bir MP4 dosyası ya da https ile başlayıp .mp4 ile biten bir bağlantı olmalı. YouTube adresi çalışmaz.",
+    "choose_file": "Dosya seç",
+    "remove_file": "Dosyayı kaldır",
+    "open_preview": "Pencerede gör"
   },
   "create_room": {
     "title": "Yeni Oda Oluştur",
@@ -3347,10 +3353,6 @@
     "cube_type": "Küp Türü",
     "single": "Tekli",
     "average": "Ortalama",
-    "category_feature": "🎉 Yenilik",
-    "category_bugfix": "🔧 Düzeltme",
-    "category_important": "⚠️ Önemli",
-    "category_info": "ℹ️ Bilgi",
     "loading": "Yükleniyor...",
     "history_load_error": "Geçmiş yüklenemedi",
     "no_announcement_history": "Henüz duyuru görüntülemedin",
@@ -3531,14 +3533,18 @@
     "boot_downloading_solves": "Çözümlerin indiriliyor... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Yenilik",
-    "bugfix": "🔧 Düzeltme",
-    "important": "⚠️ Önemli",
-    "info": "ℹ️ Bilgi",
+    "feature": "Yenilik",
+    "bugfix": "Düzeltme",
+    "important": "Önemli",
+    "info": "Bilgi",
     "close": "Kapat",
     "next": "Sonraki",
     "got_it": "Anladım",
-    "view_details": "Detayları Gör"
+    "view_details": "Detayları Gör",
+    "sections": "Bölümler",
+    "open_full": "Tam ekran aç",
+    "sound_on": "Sesi aç",
+    "sound_off": "Sesi kapat"
   },
   "admin_regular_solvers": {
     "hint": "En az {{min}} gündür her gün çözüm yapan üyeler, adminler hariç. Bugün henüz çözmemiş olmak seriyi bozmaz.",

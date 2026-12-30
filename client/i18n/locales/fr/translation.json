@@ -461,7 +461,13 @@
     "translate_btn": "Traduire automatiquement",
     "translate_loading": "Traduction...",
     "translate_success": "Traduit en 4 langues",
-    "translate_error": "Échec de la traduction"
+    "translate_error": "Échec de la traduction",
+    "field_video_url": "URL de la vidéo (optionnel)",
+    "video_hint": "MP4, {{size}} Mo maximum. Si tu ajoutes aussi une image, elle sert de couverture à la vidéo, et les anciennes versions de l'appli affichent cette image à la place de la vidéo.",
+    "invalid_video": "La vidéo doit être un fichier MP4 ou un lien qui commence par https et finit par .mp4. Une adresse YouTube ne fonctionne pas.",
+    "choose_file": "Choisir un fichier",
+    "remove_file": "Retirer le fichier",
+    "open_preview": "Voir dans la fenêtre"
   },
   "create_room": {
     "title": "Créer un salon",
@@ -3391,10 +3397,6 @@
     "cube_type": "Type de cube",
     "single": "Single",
     "average": "Moyenne",
-    "category_feature": "🎉 Nouveauté",
-    "category_bugfix": "🔧 Correction",
-    "category_important": "⚠️ Important",
-    "category_info": "ℹ️ Info",
     "loading": "Chargement...",
     "history_load_error": "Échec du chargement de l'historique",
     "no_announcement_history": "Tu n'as consulté aucune annonce pour l'instant",
@@ -3580,14 +3582,18 @@
     "boot_downloading_solves": "Téléchargement de tes résolutions… {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Nouveauté",
-    "bugfix": "🔧 Correctif",
-    "important": "⚠️ Important",
-    "info": "ℹ️ Info",
+    "feature": "Nouveauté",
+    "bugfix": "Correctif",
+    "important": "Important",
+    "info": "Info",
     "close": "Fermer",
     "next": "Suivant",
     "got_it": "Compris",
-    "view_details": "Voir les détails"
+    "view_details": "Voir les détails",
+    "sections": "Sections",
+    "open_full": "Ouvrir en plein écran",
+    "sound_on": "Activer le son",
+    "sound_off": "Couper le son"
   },
   "admin_regular_solvers": {
     "hint": "Membres qui résolvent chaque jour depuis au moins {{min}} jours, hors admins. Ne pas avoir encore résolu aujourd'hui n'interrompt pas la série.",

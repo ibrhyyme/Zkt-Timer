@@ -457,7 +457,13 @@
     "translate_btn": "I-auto-translate sa ibang wika",
     "translate_loading": "Isinasalin...",
     "translate_success": "Naisalin sa 4 na wika",
-    "translate_error": "Bigo ang pagsasalin"
+    "translate_error": "Bigo ang pagsasalin",
+    "field_video_url": "Video URL (Opsyonal)",
+    "video_hint": "MP4, hanggang {{size}} MB. Kung magdadagdag ka rin ng image, iyon ang magiging cover ng video, at iyon ang ipapakita ng mga lumang version ng app sa halip na video.",
+    "invalid_video": "Dapat MP4 file ang video, o link na nagsisimula sa https at nagtatapos sa .mp4. Hindi gagana ang YouTube address.",
+    "choose_file": "Pumili ng file",
+    "remove_file": "Alisin ang file",
+    "open_preview": "Tingnan sa window"
   },
   "create_room": {
     "title": "Gumawa ng Bagong Room",
@@ -3362,10 +3368,6 @@
     "cube_type": "Uri ng Cube",
     "single": "Single",
     "average": "Average",
-    "category_feature": "🎉 Feature",
-    "category_bugfix": "🔧 Bug Fix",
-    "category_important": "⚠️ Mahalaga",
-    "category_info": "ℹ️ Impormasyon",
     "loading": "Naglo-load...",
     "history_load_error": "Bumagsak ang pag-load ng history",
     "no_announcement_history": "Wala ka pang tinitignang mga anunsyo",
@@ -3548,14 +3550,18 @@
     "boot_downloading_solves": "Dina-download ang iyong solves... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Feature",
-    "bugfix": "🔧 Bugfix",
-    "important": "⚠️ Importante",
-    "info": "ℹ️ Impormasyon",
+    "feature": "Feature",
+    "bugfix": "Bugfix",
+    "important": "Importante",
+    "info": "Impormasyon",
     "close": "Isara",
     "next": "Susunod",
     "got_it": "Nakuha ko",
-    "view_details": "Tingnan ang Detalye"
+    "view_details": "Tingnan ang Detalye",
+    "sections": "Mga seksyon",
+    "open_full": "Buksan sa full screen",
+    "sound_on": "Buksan ang tunog",
+    "sound_off": "Patayin ang tunog"
   },
   "admin_regular_solvers": {
     "hint": "Mga member na araw-araw nag-solve nang hindi bababa sa {{min}} araw, hindi kasama ang admins. Hindi napuputol ang streak kung wala pang solve ngayong araw.",

@@ -457,7 +457,13 @@
     "translate_btn": "अन्य भाषाओं में ऑटो-ट्रांसलेट करें",
     "translate_loading": "ट्रांसलेट हो रहा है...",
     "translate_success": "4 भाषाओं में ट्रांसलेट हो गया",
-    "translate_error": "ट्रांसलेशन नहीं हो सका"
+    "translate_error": "ट्रांसलेशन नहीं हो सका",
+    "field_video_url": "वीडियो URL (वैकल्पिक)",
+    "video_hint": "MP4, ज़्यादा से ज़्यादा {{size}} MB। अगर आप इमेज भी जोड़ें, तो वह वीडियो का कवर बनती है और ऐप के पुराने वर्शन वीडियो की जगह वही इमेज दिखाते हैं।",
+    "invalid_video": "वीडियो MP4 फ़ाइल हो या ऐसा लिंक जो https से शुरू और .mp4 पर खत्म हो। YouTube का पता काम नहीं करेगा।",
+    "choose_file": "फ़ाइल चुनें",
+    "remove_file": "फ़ाइल हटाएँ",
+    "open_preview": "विंडो में देखें"
   },
   "create_room": {
     "title": "नया रूम बनाएँ",
@@ -3362,10 +3368,6 @@
     "cube_type": "क्यूब का प्रकार",
     "single": "सिंगल",
     "average": "एवरेज",
-    "category_feature": "🎉 नया फीचर",
-    "category_bugfix": "🔧 बग फिक्स",
-    "category_important": "⚠️ ज़रूरी",
-    "category_info": "ℹ️ जानकारी",
     "loading": "लोड हो रहा है...",
     "history_load_error": "हिस्ट्री लोड नहीं हो सकी",
     "no_announcement_history": "आपने अभी तक कोई घोषणा नहीं देखी है",
@@ -3548,14 +3550,18 @@
     "boot_downloading_solves": "आपके सॉल्व डाउनलोड हो रहे हैं... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 नया फ़ीचर",
-    "bugfix": "🔧 बग फ़िक्स",
-    "important": "⚠️ ज़रूरी",
-    "info": "ℹ️ जानकारी",
+    "feature": "नया फ़ीचर",
+    "bugfix": "बग फ़िक्स",
+    "important": "ज़रूरी",
+    "info": "जानकारी",
     "close": "बंद करें",
     "next": "आगे",
     "got_it": "समझ गया",
-    "view_details": "डिटेल्स देखें"
+    "view_details": "डिटेल्स देखें",
+    "sections": "सेक्शन",
+    "open_full": "फ़ुल स्क्रीन में खोलें",
+    "sound_on": "आवाज़ चालू करें",
+    "sound_off": "आवाज़ बंद करें"
   },
   "admin_regular_solvers": {
     "hint": "वो मेंबर्स जो कम से कम {{min}} दिनों से हर दिन सॉल्व कर रहे हैं, एडमिन शामिल नहीं। आज अभी तक सॉल्व न करने से स्ट्रीक नहीं टूटती।",

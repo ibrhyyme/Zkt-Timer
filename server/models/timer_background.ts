@@ -36,7 +36,7 @@ export function isVideoBackgroundFile(fileName: string): boolean {
 	return VIDEO_EXTENSIONS.has(String(fileName || '').split('.').pop().toLowerCase());
 }
 
-async function readStreamToBuffer(createReadStream, maxBytes: number): Promise<Buffer> {
+export async function readStreamToBuffer(createReadStream, maxBytes: number): Promise<Buffer> {
 	const stream = createReadStream();
 	const chunks: Buffer[] = [];
 	let total = 0;

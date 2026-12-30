@@ -461,7 +461,13 @@
     "translate_btn": "Tradu automat în alte limbi",
     "translate_loading": "Se traduce...",
     "translate_success": "Tradus în 4 limbi",
-    "translate_error": "Traducerea a eșuat"
+    "translate_error": "Traducerea a eșuat",
+    "field_video_url": "URL video (opțional)",
+    "video_hint": "MP4, cel mult {{size}} MB. Dacă adaugi și o imagine, ea devine coperta videoclipului, iar versiunile mai vechi ale aplicației arată imaginea în locul lui.",
+    "invalid_video": "Videoclipul trebuie să fie un fișier MP4 sau un link care începe cu https și se termină cu .mp4. O adresă de YouTube nu merge.",
+    "choose_file": "Alege fișierul",
+    "remove_file": "Scoate fișierul",
+    "open_preview": "Vezi în fereastră"
   },
   "create_room": {
     "title": "Creează o cameră nouă",
@@ -3391,10 +3397,6 @@
     "cube_type": "Tip de cub",
     "single": "Single",
     "average": "Medie",
-    "category_feature": "🎉 Funcție nouă",
-    "category_bugfix": "🔧 Remediere",
-    "category_important": "⚠️ Important",
-    "category_info": "ℹ️ Info",
     "loading": "Se încarcă...",
     "history_load_error": "Nu s-a putut încărca istoricul",
     "no_announcement_history": "Nu ai vizualizat niciun anunț încă",
@@ -3580,14 +3582,18 @@
     "boot_downloading_solves": "Se descarcă rezolvările tale... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Noutate",
-    "bugfix": "🔧 Rezolvare bug",
-    "important": "⚠️ Important",
-    "info": "ℹ️ Info",
+    "feature": "Noutate",
+    "bugfix": "Rezolvare bug",
+    "important": "Important",
+    "info": "Info",
     "close": "Închide",
     "next": "Înainte",
     "got_it": "Am înțeles",
-    "view_details": "Vezi detalii"
+    "view_details": "Vezi detalii",
+    "sections": "Secțiuni",
+    "open_full": "Deschide pe tot ecranul",
+    "sound_on": "Pornește sunetul",
+    "sound_off": "Oprește sunetul"
   },
   "admin_regular_solvers": {
     "hint": "Membri care rezolvă în fiecare zi de cel puțin {{min}} zile, fără admini. Dacă nu au rezolvat încă azi, seria nu se întrerupe.",

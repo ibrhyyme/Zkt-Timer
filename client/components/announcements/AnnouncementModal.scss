@@ -1,0 +1,253 @@
+@import '../../styles/config';
+
+// The announcement window: title and buttons stay, the text scrolls between them. The frame
+// (backdrop, corner, close button, the phone sheet and its handle) is common/modal/Modal; this
+// steps out to the frame's edges so the hairlines and the scrollbar sit on them.
+.#{$namespace}-announcement {
+	$self: &;
+	$frame-pad: $zt-space-5;
+	$frame-pad-phone: 20px;
+	$close-room: $zt-control-h-md + $zt-space-5;
+
+	--pad: #{$frame-pad};
+	--pad-foot: #{$zt-space-4};
+	--body-end: #{$close-room};
+
+	display: grid;
+	grid-template: 'head' auto 'sections' auto 'body' minmax(0, 1fr) 'foot' auto / minmax(0, 1fr);
+	max-height: calc(90vh - 2px);
+	max-height: calc(90dvh - 2px);
+	margin: -$frame-pad;
+	color: rgb(var(--text-color));
+
+	// Several in a row: one height for all, or the window would jump on every Next.
+	&--several {
+		height: 620px;
+	}
+
+	&__head {
+		grid-area: head;
+		padding: var(--pad) var(--pad) $zt-space-4;
+		padding-right: $close-room;
+		border-bottom: 1px solid $zt-divider;
+	}
+
+	&__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: $zt-space-1 $zt-space-4;
+		font-size: 0.9375rem;
+		line-height: 1.4;
+		color: $zt-text-muted;
+
+		time {
+			font: inherit;
+		}
+	}
+
+	&__count {
+		font-family: $zt-font-mono;
+		font-size: 0.875rem;
+	}
+
+	&__title {
+		margin-top: $zt-space-2;
+		font-size: 1.75rem;
+		font-weight: 700;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
+	}
+
+	&__body {
+		grid-area: body;
+		position: relative;
+		padding: $zt-space-5 var(--pad);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		outline: none;
+	}
+
+	&__foot {
+		grid-area: foot;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: $zt-space-2;
+		padding: $zt-space-4 var(--pad) var(--pad-foot);
+		border-top: 1px solid $zt-divider;
+	}
+
+	&__sections {
+		grid-area: sections;
+		position: relative;
+		overflow: auto;
+	}
+
+	&__section-link {
+		@include zt-focus-ring;
+
+		color: $zt-text-muted;
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+
+		&:focus-visible {
+			outline-offset: -2px;
+		}
+
+		&:hover,
+		&--active {
+			color: rgb(var(--text-color));
+		}
+	}
+
+	// A computer has the width for the list beside the text, the way Settings has its rail.
+	@include content-desktop {
+		&--nav {
+			grid-template: 'head head' auto 'sections body' minmax(0, 1fr) 'foot foot' auto / 232px minmax(0, 1fr);
+		}
+
+		&__sections {
+			display: flex;
+			flex-direction: column;
+			padding: $zt-space-3 0;
+			border-right: 1px solid $zt-divider;
+		}
+
+		&__section-link {
+			flex-shrink: 0;
+			min-height: $zt-control-h-md;
+			padding: $zt-space-2 $zt-space-4 $zt-space-2 var(--pad);
+			line-height: 1.3;
+			text-align: left;
+			overflow-wrap: anywhere;
+
+			&--active {
+				background: $zt-control-bg;
+				box-shadow: inset 2px 0 0 rgb(var(--primary-color));
+			}
+		}
+	}
+
+	// A phone gets it as one line that moves along with the text.
+	@include content-mobile {
+		&__sections {
+			display: flex;
+			gap: $zt-space-5;
+			padding: 0 var(--pad);
+			border-bottom: 1px solid $zt-divider;
+			scrollbar-width: none;
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+		}
+
+		&__section-link {
+			flex-shrink: 0;
+			height: $zt-control-h-md;
+			padding: 0;
+			border-bottom: 2px solid transparent;
+			white-space: nowrap;
+
+			&--active {
+				border-bottom-color: rgb(var(--primary-color));
+			}
+		}
+	}
+
+	// The phone sheet: the handle's row is above, and the sheet's own bottom padding (the home
+	// indicator's room included) moves into the footer.
+	.#{$namespace}-modal--sheet & {
+		--pad: #{$frame-pad-phone};
+		--pad-foot: calc(#{$zt-space-3} + #{sa(bottom)});
+		--body-end: #{$frame-pad-phone};
+
+		max-height: calc(90vh - 36px);
+		max-height: calc(90dvh - 36px);
+		// The frame holds its content to 100%, which is narrower than edge to edge.
+		max-width: none;
+		margin: 0 (-$frame-pad-phone) calc(-24px - #{sa(bottom)});
+
+		#{$self}__head {
+			padding: 0 var(--pad) $zt-space-3;
+		}
+
+		#{$self}__title {
+			margin-top: $zt-space-1;
+			font-size: 1.4375rem;
+		}
+
+		#{$self}__body {
+			padding: $zt-space-4 var(--pad) $zt-space-5;
+		}
+
+		#{$self}__foot {
+			padding-top: $zt-space-3;
+
+			> * {
+				flex: 1 1 auto;
+			}
+
+			button {
+				width: 100%;
+			}
+		}
+	}
+
+	.#{$namespace}-modal--sheet &--several {
+		height: 100vh;
+		height: 100dvh;
+	}
+
+	// A phone on its side is about 350px high: title and buttons move beside the text, which
+	// gets the whole height, and the section list gives way.
+	@media (max-height: $bp-short-height) and (min-width: $bp-sm) {
+		&,
+		.#{$namespace}-modal--sheet & {
+			grid-template: 'head body' minmax(0, 1fr) 'foot body' auto / 248px minmax(0, 1fr);
+			height: 100vh;
+			height: 100dvh;
+
+			#{$self}__sections {
+				display: none;
+			}
+
+			#{$self}__head {
+				padding-right: $zt-space-4;
+				padding-left: max(var(--pad), #{sa(left)});
+				border-bottom: 0;
+				overflow-y: auto;
+			}
+
+			#{$self}__title {
+				font-size: 1.4375rem;
+			}
+
+			#{$self}__body {
+				padding-right: max(var(--body-end), #{sa(right)});
+				border-left: 1px solid $zt-divider;
+			}
+
+			#{$self}__foot {
+				flex-direction: column;
+				padding-left: max(var(--pad), #{sa(left)});
+				padding-right: $zt-space-4;
+				border-top: 0;
+
+				> * {
+					flex: none;
+					width: 100%;
+				}
+
+				button {
+					width: 100%;
+				}
+			}
+		}
+	}
+}

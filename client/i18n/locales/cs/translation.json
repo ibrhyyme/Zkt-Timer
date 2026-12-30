@@ -465,7 +465,13 @@
     "translate_btn": "Automaticky přeložit do dalších jazyků",
     "translate_loading": "Překládání...",
     "translate_success": "Přeloženo do 4 jazyků",
-    "translate_error": "Překlad selhal"
+    "translate_error": "Překlad selhal",
+    "field_video_url": "URL videa (nepovinné)",
+    "video_hint": "MP4, nejvýš {{size}} MB. Když přidáš i obrázek, bude titulním snímkem videa a starší verze aplikace ukážou místo videa jeho.",
+    "invalid_video": "Video musí být soubor MP4 nebo odkaz, který začíná https a končí .mp4. Adresa z YouTube fungovat nebude.",
+    "choose_file": "Vybrat soubor",
+    "remove_file": "Odebrat soubor",
+    "open_preview": "Zobrazit v okně"
   },
   "create_room": {
     "title": "Vytvořit novou místnost",
@@ -3420,10 +3426,6 @@
     "cube_type": "Typ kostky",
     "single": "Single",
     "average": "Průměr",
-    "category_feature": "🎉 Novinka",
-    "category_bugfix": "🔧 Oprava chyby",
-    "category_important": "⚠️ Důležité",
-    "category_info": "ℹ️ Info",
     "loading": "Načítání...",
     "history_load_error": "Historii se nepodařilo načíst",
     "no_announcement_history": "Zatím jsi neviděl žádná oznámení",
@@ -3612,14 +3614,18 @@
     "boot_downloading_solves": "Stahování tvých složení... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Novinka",
-    "bugfix": "🔧 Oprava chyby",
-    "important": "⚠️ Důležité",
-    "info": "ℹ️ Info",
+    "feature": "Novinka",
+    "bugfix": "Oprava chyby",
+    "important": "Důležité",
+    "info": "Info",
     "close": "Zavřít",
     "next": "Další",
     "got_it": "Rozumím",
-    "view_details": "Zobrazit podrobnosti"
+    "view_details": "Zobrazit podrobnosti",
+    "sections": "Části",
+    "open_full": "Otevřít na celou obrazovku",
+    "sound_on": "Zapnout zvuk",
+    "sound_off": "Vypnout zvuk"
   },
   "admin_regular_solvers": {
     "hint": "Uživatelé, kteří skládají každý den už alespoň {{min}} dní (bez adminů). Když dnes ještě neskládali, série se nepřeruší.",

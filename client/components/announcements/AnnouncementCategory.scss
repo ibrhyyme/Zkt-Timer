@@ -1,0 +1,29 @@
+@import '../../styles/config';
+
+.#{$namespace}-announcement-category {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font: inherit;
+	font-weight: 600;
+	color: rgb(var(--text-color));
+
+	svg {
+		flex-shrink: 0;
+		width: 16px;
+		height: 16px;
+		color: $zt-text-muted;
+	}
+
+	&--type-feature svg {
+		color: rgb(var(--primary-color));
+	}
+
+	&--type-bugfix svg {
+		color: rgb(var(--success-color));
+	}
+
+	&--type-important svg {
+		color: rgb(var(--error-color));
+	}
+}

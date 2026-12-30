@@ -15,6 +15,10 @@ import { sendPushToAll, sendPushToAllLocalized, sendPushToPlatforms } from '../s
 import { translateAnnouncement } from '../util/gemini';
 import { SUPPORTED_LANGUAGES, matchSupportedLanguage } from '../../shared/i18n_language';
 import { changedFields, recordAdminAction } from '../services/admin_audit';
+import { FileUpload, GraphQLUpload } from '../util/graphql_upload';
+import { releaseAnnouncementMedia, storeAnnouncementMedia } from '../models/announcement_media';
+import { MAX_ANNOUNCEMENT_VIDEO_MB, isPlayableVideoUrl } from '../../shared/announcement_media';
+import { logger } from '../services/logger';
 
 const ANNOUNCEMENT_CATEGORIES = ['FEATURE', 'BUGFIX', 'IMPORTANT', 'INFO'];
 const MAX_ANNOUNCEMENT_TITLE_LENGTH = 200;
@@ -44,6 +48,16 @@ function validateAnnouncementFields(title?: string, content?: string, category?:
 	}
 	if (priority !== undefined && (!Number.isInteger(priority) || priority < 0 || priority > 1000)) {
 		throw new GraphQLError(ErrorCode.BAD_INPUT, 'Priority must be between 0 and 1000');
+	}
+}
+
+// '' is a cleared field, undefined one the caller did not send.
+function validateAnnouncementMedia(imageUrl?: string, videoUrl?: string) {
+	if (imageUrl && !/^https?:\/\//i.test(imageUrl)) {
+		throw new GraphQLError(ErrorCode.BAD_INPUT, 'Image must be a web address');
+	}
+	if (videoUrl && !isPlayableVideoUrl(videoUrl)) {
+		throw new GraphQLError(ErrorCode.BAD_INPUT, 'Video must be the https address of an MP4 file');
 	}
 }
 
@@ -236,6 +250,7 @@ export class AnnouncementResolver {
 		@Ctx() context: GraphQLContext
 	): Promise<Announcement> {
 		validateAnnouncementFields(input.title, input.content, input.category, input.priority);
+		validateAnnouncementMedia(input.imageUrl, input.videoUrl);
 		try {
 			const announcement = await context.prisma.announcement.create({
 				data: {
@@ -243,7 +258,8 @@ export class AnnouncementResolver {
 					content: input.content,
 					category: input.category as any,
 					priority: input.priority,
-					imageUrl: input.imageUrl,
+					imageUrl: input.imageUrl || null,
+					videoUrl: input.videoUrl || null,
 					isDraft: input.isDraft,
 					showInApp: input.showInApp,
 					publishedAt: input.isDraft ? null : new Date(),
@@ -320,6 +336,27 @@ export class AnnouncementResolver {
 		}
 	}
 
+	// Admin - Upload a picture or an MP4 for an announcement; returns its address
+	@Authorized([Role.ADMIN])
+	@Mutation(() => String)
+	async uploadAnnouncementMedia(
+		@Arg('file', () => GraphQLUpload) file: Promise<FileUpload>,
+		@Arg('video') video: boolean
+	): Promise<string> {
+		const { createReadStream, filename } = await file;
+		try {
+			return await storeAnnouncementMedia(filename, createReadStream, video);
+		} catch (error) {
+			logger.warn('Failed to upload announcement media', { error });
+			if (error.message === 'FILE_TOO_LARGE') {
+				throw new GraphQLError(ErrorCode.BAD_INPUT, `File is larger than ${MAX_ANNOUNCEMENT_VIDEO_MB} MB`);
+			}
+			throw new GraphQLError(ErrorCode.BAD_INPUT, 'File could not be read', {
+				i18nKey: video ? 'create_announcement.invalid_video' : 'upload.invalid_file',
+			});
+		}
+	}
+
 	// Admin - Translate TR content to 4 languages (EN/ES/RU/ZH) using Gemini
 	@Authorized([Role.ADMIN])
 	@Mutation(() => TranslateAnnouncementResult)
@@ -344,6 +381,7 @@ export class AnnouncementResolver {
 		@Ctx() context: GraphQLContext
 	): Promise<Announcement> {
 		validateAnnouncementFields(input.title, input.content, input.category, input.priority);
+		validateAnnouncementMedia(input.imageUrl, input.videoUrl);
 		try {
 			const existing = await context.prisma.announcement.findUnique({ where: { id } });
 			if (!existing) {
@@ -362,8 +400,8 @@ export class AnnouncementResolver {
 			}
 
 			// Empty string → null (field was cleared)
-			if (updateData.targetUrl === '') {
-				updateData.targetUrl = null;
+			for (const field of ['targetUrl', 'imageUrl', 'videoUrl']) {
+				if (updateData[field] === '') updateData[field] = null;
 			}
 
 			const announcement = await context.prisma.announcement.update({
@@ -373,6 +411,9 @@ export class AnnouncementResolver {
 					_count: { select: { views: true } }
 				}
 			});
+			for (const field of ['imageUrl', 'videoUrl'] as const) {
+				if (existing[field] !== announcement[field]) await releaseAnnouncementMedia(existing[field]);
+			}
 			// Field names only: the texts can be long and the announcement itself holds them.
 			const changed = Object.keys(changedFields(existing, updateData));
 			await recordAdminAction({
@@ -435,6 +476,8 @@ export class AnnouncementResolver {
 	): Promise<boolean> {
 		try {
 			const deleted = await context.prisma.announcement.delete({ where: { id } });
+			await releaseAnnouncementMedia(deleted.imageUrl);
+			await releaseAnnouncementMedia(deleted.videoUrl);
 			await recordAdminAction({
 				actorId: context.user.id,
 				action: 'announcement_delete',

@@ -453,7 +453,13 @@
     "translate_btn": "他言語に自動翻訳",
     "translate_loading": "翻訳中...",
     "translate_success": "4言語に翻訳しました",
-    "translate_error": "翻訳に失敗しました"
+    "translate_error": "翻訳に失敗しました",
+    "field_video_url": "動画URL (任意)",
+    "video_hint": "MP4、最大{{size}} MB。画像も追加すると動画のカバーになります。古いバージョンのアプリでは、動画の代わりにその画像が表示されます。",
+    "invalid_video": "動画はMP4ファイルか、httpsで始まり.mp4で終わるリンクにしてください。YouTubeのアドレスは使えません。",
+    "choose_file": "ファイルを選択",
+    "remove_file": "ファイルを外す",
+    "open_preview": "ウィンドウで見る"
   },
   "create_room": {
     "title": "ルームを作成",
@@ -3333,10 +3339,6 @@
     "cube_type": "パズルの種類",
     "single": "シングル",
     "average": "平均",
-    "category_feature": "🎉 新機能",
-    "category_bugfix": "🔧 バグ修正",
-    "category_important": "⚠️ 重要",
-    "category_info": "ℹ️ お知らせ",
     "loading": "読み込み中...",
     "history_load_error": "履歴の読み込みに失敗しました",
     "no_announcement_history": "お知らせの履歴はまだありません",
@@ -3516,14 +3518,18 @@
     "boot_downloading_solves": "ソルブをダウンロード中… {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 新機能",
-    "bugfix": "🔧 バグ修正",
-    "important": "⚠️ 重要",
-    "info": "ℹ️ お知らせ",
+    "feature": "新機能",
+    "bugfix": "バグ修正",
+    "important": "重要",
+    "info": "お知らせ",
     "close": "閉じる",
     "next": "次へ",
     "got_it": "OK",
-    "view_details": "詳細を見る"
+    "view_details": "詳細を見る",
+    "sections": "項目一覧",
+    "open_full": "全画面で開く",
+    "sound_on": "音声をオンにする",
+    "sound_off": "音声をオフにする"
   },
   "admin_regular_solvers": {
     "hint": "{{min}}日以上、毎日ソルブを続けているメンバー（管理者を除く）。今日まだソルブしていなくても連続記録は途切れません。",

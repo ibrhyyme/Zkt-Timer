@@ -453,7 +453,13 @@
     "translate_btn": "Terjemahkan otomatis ke bahasa lain",
     "translate_loading": "Menerjemahkan...",
     "translate_success": "Diterjemahkan ke 4 bahasa",
-    "translate_error": "Gagal menerjemahkan"
+    "translate_error": "Gagal menerjemahkan",
+    "field_video_url": "URL video (opsional)",
+    "video_hint": "MP4, maksimal {{size}} MB. Kalau kamu juga menambahkan gambar, gambar itu jadi sampul video, dan versi lama aplikasi menampilkan gambar itu sebagai ganti video.",
+    "invalid_video": "Video harus berupa file MP4, atau tautan yang diawali https dan diakhiri .mp4. Alamat YouTube tidak bisa dipakai.",
+    "choose_file": "Pilih file",
+    "remove_file": "Hapus file",
+    "open_preview": "Lihat di jendela"
   },
   "create_room": {
     "title": "Buat Ruangan Baru",
@@ -3333,10 +3339,6 @@
     "cube_type": "Jenis Kubus",
     "single": "Single",
     "average": "Rata-rata",
-    "category_feature": "🎉 Fitur",
-    "category_bugfix": "🔧 Perbaikan Bug",
-    "category_important": "⚠️ Penting",
-    "category_info": "ℹ️ Info",
     "loading": "Memuat...",
     "history_load_error": "Gagal memuat riwayat",
     "no_announcement_history": "Kamu belum membaca pengumuman apa pun",
@@ -3516,14 +3518,18 @@
     "boot_downloading_solves": "Mengunduh solve kamu... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Fitur",
-    "bugfix": "🔧 Perbaikan Bug",
-    "important": "⚠️ Penting",
-    "info": "ℹ️ Info",
+    "feature": "Fitur",
+    "bugfix": "Perbaikan Bug",
+    "important": "Penting",
+    "info": "Info",
     "close": "Tutup",
     "next": "Lanjut",
     "got_it": "Paham",
-    "view_details": "Lihat Detail"
+    "view_details": "Lihat Detail",
+    "sections": "Bagian",
+    "open_full": "Buka layar penuh",
+    "sound_on": "Nyalakan suara",
+    "sound_off": "Matikan suara"
   },
   "admin_regular_solvers": {
     "hint": "Member yang solve setiap hari selama setidaknya {{min}} hari, tidak termasuk admin. Belum solve hari ini tidak memutus rentetan.",

@@ -1,0 +1,30 @@
+@import '../../styles/config';
+
+.#{$namespace}-announcement-viewer {
+	// Black on every theme, the way a player is; the close glyph follows it.
+	--text-color: 255, 255, 255;
+
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	padding: sa(top) sa(right) sa(bottom) sa(left);
+	background: #000;
+
+	img,
+	video {
+		display: block;
+		max-width: 100%;
+		max-height: 100%;
+	}
+
+	&__close {
+		position: absolute;
+		top: calc(#{$zt-space-2} + #{sa(top)});
+		right: calc(#{$zt-space-2} + #{sa(right)});
+		// Bare on a bright picture too.
+		filter: drop-shadow(0 0 2px #000);
+	}
+}

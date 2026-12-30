@@ -41,11 +41,13 @@ const store = createStore(reducers, preloadedState, applyMiddleware(promise(), t
 
 const apolloClient = initApollo();
 setStore(store);
+setRoutePaths(routes.map((route) => route.path));
 
 delete window.__STORE__;
 
 import '../styles/index.scss';
 import { mapSingleRoute } from './map_route';
+import { setRoutePaths } from '../util/open_route';
 import { ApolloProvider } from '@apollo/client';
 import { DataProvider } from '../providers/DataProvider';
 

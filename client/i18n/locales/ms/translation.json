@@ -453,7 +453,13 @@
     "translate_btn": "Terjemah automatik ke bahasa lain",
     "translate_loading": "Sedang menterjemah...",
     "translate_success": "Diterjemah ke 4 bahasa",
-    "translate_error": "Terjemahan gagal"
+    "translate_error": "Terjemahan gagal",
+    "field_video_url": "URL video (pilihan)",
+    "video_hint": "MP4, sehingga {{size}} MB. Jika anda tambah imej juga, imej itu menjadi muka depan video, dan versi lama aplikasi memaparkan imej itu sebagai ganti video.",
+    "invalid_video": "Video mesti fail MP4, atau pautan yang bermula dengan https dan berakhir dengan .mp4. Alamat YouTube tidak boleh digunakan.",
+    "choose_file": "Pilih fail",
+    "remove_file": "Buang fail",
+    "open_preview": "Lihat dalam tetingkap"
   },
   "create_room": {
     "title": "Cipta Bilik Baharu",
@@ -3333,10 +3339,6 @@
     "cube_type": "Jenis Kiub",
     "single": "Single",
     "average": "Purata",
-    "category_feature": "🎉 Ciri Baharu",
-    "category_bugfix": "🔧 Pembetulan Pepijat",
-    "category_important": "⚠️ Penting",
-    "category_info": "ℹ️ Info",
     "loading": "Memuatkan...",
     "history_load_error": "Gagal memuatkan sejarah",
     "no_announcement_history": "Anda belum melihat sebarang pengumuman lagi",
@@ -3516,14 +3518,18 @@
     "boot_downloading_solves": "Memuat turun solve anda... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Ciri Baharu",
-    "bugfix": "🔧 Pembaikan Pepijat",
-    "important": "⚠️ Penting",
-    "info": "ℹ️ Info",
+    "feature": "Ciri Baharu",
+    "bugfix": "Pembaikan Pepijat",
+    "important": "Penting",
+    "info": "Info",
     "close": "Tutup",
     "next": "Seterusnya",
     "got_it": "Faham",
-    "view_details": "Lihat Butiran"
+    "view_details": "Lihat Butiran",
+    "sections": "Bahagian",
+    "open_full": "Buka skrin penuh",
+    "sound_on": "Hidupkan bunyi",
+    "sound_off": "Matikan bunyi"
   },
   "admin_regular_solvers": {
     "hint": "Ahli yang menyelesaikan kiub setiap hari selama sekurang-kurangnya {{min}} hari, admin dikecualikan. Belum menyelesaikan hari ini tidak memutuskan rentetan.",

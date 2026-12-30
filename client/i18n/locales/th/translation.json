@@ -453,7 +453,13 @@
     "translate_btn": "แปลภาษาอื่นอัตโนมัติ",
     "translate_loading": "กำลังแปล...",
     "translate_success": "แปลเป็น 4 ภาษาแล้ว",
-    "translate_error": "แปลภาษาไม่สำเร็จ"
+    "translate_error": "แปลภาษาไม่สำเร็จ",
+    "field_video_url": "URL วิดีโอ (ไม่บังคับ)",
+    "video_hint": "MP4 ขนาดไม่เกิน {{size}} MB ถ้าเพิ่มรูปภาพด้วย รูปนั้นจะเป็นภาพปกของวิดีโอ และแอปเวอร์ชันเก่าจะแสดงรูปนั้นแทนวิดีโอ",
+    "invalid_video": "วิดีโอต้องเป็นไฟล์ MP4 หรือลิงก์ที่ขึ้นต้นด้วย https และลงท้ายด้วย .mp4 ที่อยู่ของ YouTube ใช้ไม่ได้",
+    "choose_file": "เลือกไฟล์",
+    "remove_file": "เอาไฟล์ออก",
+    "open_preview": "ดูในหน้าต่าง"
   },
   "create_room": {
     "title": "สร้างห้องใหม่",
@@ -3333,10 +3339,6 @@
     "cube_type": "ประเภทรูบิค",
     "single": "Single",
     "average": "ค่าเฉลี่ย",
-    "category_feature": "🎉 ฟีเจอร์ใหม่",
-    "category_bugfix": "🔧 แก้ไขบั๊ก",
-    "category_important": "⚠️ สำคัญ",
-    "category_info": "ℹ️ ข้อมูล",
     "loading": "กำลังโหลด...",
     "history_load_error": "โหลดประวัติไม่สำเร็จ",
     "no_announcement_history": "คุณยังไม่ได้ดูประกาศใดๆ",
@@ -3516,14 +3518,18 @@
     "boot_downloading_solves": "กำลังดาวน์โหลดการแก้ของคุณ... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 ฟีเจอร์ใหม่",
-    "bugfix": "🔧 แก้บั๊ก",
-    "important": "⚠️ สำคัญ",
-    "info": "ℹ️ ข้อมูล",
+    "feature": "ฟีเจอร์ใหม่",
+    "bugfix": "แก้บั๊ก",
+    "important": "สำคัญ",
+    "info": "ข้อมูล",
     "close": "ปิด",
     "next": "ถัดไป",
     "got_it": "รับทราบ",
-    "view_details": "ดูรายละเอียด"
+    "view_details": "ดูรายละเอียด",
+    "sections": "หัวข้อ",
+    "open_full": "เปิดเต็มจอ",
+    "sound_on": "เปิดเสียง",
+    "sound_off": "ปิดเสียง"
   },
   "admin_regular_solvers": {
     "hint": "สมาชิกที่เล่นทุกวันติดต่อกันอย่างน้อย {{min}} วัน (ไม่รวมแอดมิน) ถ้าวันนี้ยังไม่ได้เล่นก็ยังนับต่อเนื่อง",

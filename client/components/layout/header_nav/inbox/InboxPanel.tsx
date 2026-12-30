@@ -18,6 +18,7 @@ import {
 } from '../../../../@types/generated/graphql';
 import {bubblesAvailable, openChatBubble} from '../../../../util/chat-bubbles';
 import {openInAppBrowser} from '../../../../util/external-link';
+import {openRoute} from '../../../../util/open_route';
 import {NOTIFICATION_FRAGMENT} from '../../../../util/graphql/fragments';
 import {useInbox, refreshInbox, useDmMessageListener, useDmPresence} from '../../../../util/hooks/useInbox';
 import {useMe} from '../../../../util/hooks/useMe';
@@ -513,13 +514,11 @@ export default function InboxPanel() {
 		}
 
 		const announcement = row.data;
-		if (row.unread) {
-			void markAnnouncementViewed(announcement.id).catch(() => {});
-		}
+		const marked = row.unread ? markAnnouncementViewed(announcement.id).catch(() => {}) : undefined;
 		if (announcement.targetUrl) {
 			const {path, external} = toRoutePath(announcement.targetUrl);
 			if (external) openInAppBrowser(path);
-			else history.push(path);
+			else openRoute(path, history.push, marked);
 		}
 		void load();
 	}

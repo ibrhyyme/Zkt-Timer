@@ -1,13 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
 import SelectMenu from '../../common/select_menu/SelectMenu';
 import { useTranslation } from 'react-i18next';
 import { createPortal } from 'react-dom';
 import { X, Translate, CircleNotch } from 'phosphor-react';
 import { gql } from '@apollo/client';
-import { gqlMutate } from '../../api';
+import { gqlMutate, gqlMutateTyped } from '../../api';
+import { Announcement, UploadAnnouncementMediaDocument } from '../../../@types/generated/graphql';
 import Checkbox from '../../common/checkbox/Checkbox';
 import { toastError, toastSuccess } from '../../../util/toast';
-import { renderRichText } from '../../../util/rich_text';
+import { getGqlErrorMessage } from '../../../util/gql-error';
+import { parseAnnouncement } from '../../../util/announcement_text';
+import { MAX_ANNOUNCEMENT_VIDEO_MB, isPlayableVideoUrl } from '../../../../shared/announcement_media';
+import { announcementModal } from '../../announcements/AnnouncementModal';
+import AnnouncementMedia from '../../announcements/AnnouncementMedia';
+import AnnouncementText from '../../announcements/AnnouncementText';
+import MediaField from './MediaField';
 import { useBackdropClose } from '../../../util/hooks/useBackdropClose';
 
 const CREATE_ANNOUNCEMENT = gql`
@@ -37,13 +45,12 @@ const TRANSLATE_ANNOUNCEMENT = gql`
 	}
 `;
 
-const LANG_TABS = [
-	{ code: 'tr', label: 'TR' },
-	{ code: 'en', label: 'EN' },
-	{ code: 'es', label: 'ES' },
-	{ code: 'ru', label: 'RU' },
-	{ code: 'zh', label: 'ZH' },
-] as const;
+// Always offered, and the ones the translate button fills. A language that came with the
+// announcement gets a tab of its own, or saving would drop it.
+const TRANSLATED_LANGS = ['en', 'es', 'ru', 'zh'];
+
+// Under the server's multipart limit and nginx's; the picture is shrunk on the server.
+const MAX_IMAGE_MB = 30;
 
 const PLATFORMS = [
 	{ key: 'WEB', label: 'Web' },
@@ -63,6 +70,7 @@ interface AnnouncementForEdit {
 	category: string;
 	priority: number;
 	imageUrl?: string | null;
+	videoUrl?: string | null;
 	targetUrl?: string | null;
 	translations?: string | null; // JSON string
 	isDraft: boolean;
@@ -76,28 +84,38 @@ interface CreateAnnouncementModalProps {
 }
 
 function parseTranslations(raw?: string | null): Record<string, LangContent> {
-	const empty = {
-		en: { title: '', content: '' },
-		es: { title: '', content: '' },
-		ru: { title: '', content: '' },
-		zh: { title: '', content: '' },
-	};
-	if (!raw) return empty;
+	let parsed: Record<string, Partial<LangContent>> = {};
 	try {
-		const parsed = JSON.parse(raw);
-		return {
-			en: { title: parsed.en?.title || '', content: parsed.en?.content || '' },
-			es: { title: parsed.es?.title || '', content: parsed.es?.content || '' },
-			ru: { title: parsed.ru?.title || '', content: parsed.ru?.content || '' },
-			zh: { title: parsed.zh?.title || '', content: parsed.zh?.content || '' },
-		};
+		parsed = JSON.parse(raw || '{}');
 	} catch {
-		return empty;
+		// Unreadable: start from empty tabs.
 	}
+	const langs = [...new Set([...TRANSLATED_LANGS, ...Object.keys(parsed)])];
+	return Object.fromEntries(
+		langs.map((lang) => [lang, { title: parsed[lang]?.title || '', content: parsed[lang]?.content || '' }])
+	);
+}
+
+async function uploadFile(file: File, video: boolean): Promise<string> {
+	const res = await gqlMutateTyped(UploadAnnouncementMediaDocument, { file, video });
+	return res.data.uploadAnnouncementMedia;
+}
+
+/** A local address for a picked file, let go when the file changes or the form closes. */
+function useFileUrl(file: File | null): string {
+	const url = useMemo(() => (file ? URL.createObjectURL(file) : ''), [file]);
+	useEffect(
+		() => () => {
+			if (url) URL.revokeObjectURL(url);
+		},
+		[url]
+	);
+	return url;
 }
 
 export default function CreateAnnouncementModal(props: CreateAnnouncementModalProps) {
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const { onClose, announcement } = props;
 	const isEdit = !!announcement;
 	const [activeLang, setActiveLang] = useState('tr');
@@ -107,6 +125,7 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 		category: announcement?.category || 'INFO',
 		priority: announcement?.priority ?? 0,
 		imageUrl: announcement?.imageUrl || '',
+		videoUrl: announcement?.videoUrl || '',
 		targetUrl: announcement?.targetUrl || '',
 		isDraft: announcement?.isDraft || false,
 		isActive: announcement?.isActive ?? true,
@@ -120,9 +139,23 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 	const [translations, setTranslations] = useState<Record<string, LangContent>>(
 		parseTranslations(announcement?.translations)
 	);
+	// Picked from the computer; they go up on save, not when picked.
+	const [imageFile, setImageFile] = useState<File | null>(null);
+	const [videoFile, setVideoFile] = useState<File | null>(null);
+	const shownImage = useFileUrl(imageFile) || formData.imageUrl.trim();
+	const shownVideo = useFileUrl(videoFile) || (isPlayableVideoUrl(formData.videoUrl.trim()) ? formData.videoUrl.trim() : '');
 	const [loading, setLoading] = useState(false);
 	const [translating, setTranslating] = useState(false);
 	const [error, setError] = useState('');
+
+	// The form can be closed while a file is still going up. Nothing may be saved after that.
+	const closedRef = useRef(false);
+	useEffect(() => {
+		closedRef.current = false;
+		return () => {
+			closedRef.current = true;
+		};
+	}, []);
 
 	const activeTitle = activeLang === 'tr' ? formData.title : translations[activeLang]?.title || '';
 	const activeContent = activeLang === 'tr' ? formData.content : translations[activeLang]?.content || '';
@@ -151,6 +184,43 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 		return Object.keys(filtered).length > 0 ? JSON.stringify(filtered) : undefined;
 	}
 
+	/** The addresses to save: a picked file goes up first. A failed save keeps what went up. */
+	async function uploadMedia(): Promise<{ imageUrl: string; videoUrl: string }> {
+		const media = { imageUrl: formData.imageUrl.trim(), videoUrl: formData.videoUrl.trim() };
+		if (imageFile) {
+			media.imageUrl = await uploadFile(imageFile, false);
+			setFormData((current) => ({ ...current, imageUrl: media.imageUrl }));
+			setImageFile(null);
+		}
+		if (videoFile && !closedRef.current) {
+			media.videoUrl = await uploadFile(videoFile, true);
+			setFormData((current) => ({ ...current, videoUrl: media.videoUrl }));
+			setVideoFile(null);
+		}
+		return media;
+	}
+
+	function openPreview() {
+		dispatch(
+			announcementModal(
+				[
+					{
+						id: 'preview',
+						title: activeTitle || t('create_announcement.field_title'),
+						content: activeContent || t('create_announcement.preview_content_placeholder'),
+						category: formData.category,
+						createdAt: new Date(),
+						imageUrl: shownImage,
+						videoUrl: shownVideo,
+						targetUrl: formData.targetUrl.trim(),
+					} as Announcement,
+				],
+				t,
+				{ preview: true }
+			)
+		);
+	}
+
 	function togglePlatform(platform: string) {
 		const current = formData.notificationPlatforms;
 		const next = current.includes(platform) ? current.filter((p) => p !== platform) : [...current, platform];
@@ -168,6 +238,7 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 			const data = result?.data?.translateAnnouncementContent;
 			if (!data) throw new Error('Empty response');
 			setTranslations({
+				...translations,
 				en: { title: data.title.en, content: data.content.en },
 				es: { title: data.title.es, content: data.content.es },
 				ru: { title: data.title.ru, content: data.content.ru },
@@ -185,9 +256,16 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 
+		if (!videoFile && formData.videoUrl.trim() && !isPlayableVideoUrl(formData.videoUrl.trim())) {
+			setError(t('create_announcement.invalid_video'));
+			return;
+		}
+
 		try {
 			setLoading(true);
 			setError('');
+			const media = await uploadMedia();
+			if (closedRef.current) return;
 			if (isEdit && announcement) {
 				await gqlMutate(UPDATE_ANNOUNCEMENT, {
 					id: announcement.id,
@@ -196,7 +274,7 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 						content: formData.content,
 						category: formData.category,
 						priority: parseInt(formData.priority.toString()),
-						imageUrl: formData.imageUrl,
+						...media,
 						targetUrl: formData.targetUrl.trim() || '',
 						isDraft: formData.isDraft,
 						isActive: formData.isActive,
@@ -211,7 +289,7 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 						content: formData.content,
 						category: formData.category,
 						priority: parseInt(formData.priority.toString()),
-						imageUrl: formData.imageUrl,
+						...media,
 						targetUrl: formData.targetUrl.trim() || undefined,
 						isDraft: formData.isDraft,
 						showInApp: formData.showInApp,
@@ -224,7 +302,7 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 			onClose();
 		} catch (err) {
 			console.error('Failed to save announcement:', err);
-			setError(t('create_announcement.error'));
+			setError(getGqlErrorMessage(err, t, 'create_announcement.error'));
 		} finally {
 			setLoading(false);
 		}
@@ -253,8 +331,8 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 				{/* Scrollable Content */}
 				<form onSubmit={handleSubmit} className="overflow-y-auto flex-1 px-5 py-4">
 					{/* Language Tabs */}
-					<div className="flex gap-1 bg-zinc-900 p-1 rounded-lg mb-4">
-						{LANG_TABS.map(({ code, label }) => (
+					<div className="flex flex-wrap gap-1 bg-zinc-900 p-1 rounded-lg mb-4">
+						{['tr', ...Object.keys(translations)].map((code) => (
 							<button
 								key={code}
 								type="button"
@@ -264,7 +342,7 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 										: 'text-zinc-400 hover:text-white hover:bg-zinc-700'
 									}`}
 							>
-								{label}
+								{code.toUpperCase()}
 								{code === 'tr' && ' *'}
 							</button>
 						))}
@@ -331,18 +409,27 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 					)}
 
 					{activeLang === 'tr' && (
-						<div className="mb-3">
-							<label className="block text-sm font-medium text-zinc-300 mb-1.5">
-								{t('create_announcement.field_image_url')}
-							</label>
-							<input
-								type="url"
-								value={formData.imageUrl}
-								onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-								className="w-full px-3 py-2 bg-zinc-900 border border-zinc-600 rounded-lg text-white text-sm placeholder-zinc-500 focus:border-blue-500 focus:outline-none"
-								placeholder="https://..."
+						<>
+							<MediaField
+								label={t('create_announcement.field_image_url')}
+								accept="image/png,image/jpeg"
+								maxMb={MAX_IMAGE_MB}
+								url={formData.imageUrl}
+								onUrlChange={(imageUrl) => setFormData({ ...formData, imageUrl })}
+								file={imageFile}
+								onFileChange={setImageFile}
 							/>
-						</div>
+							<MediaField
+								label={t('create_announcement.field_video_url')}
+								hint={t('create_announcement.video_hint', { size: MAX_ANNOUNCEMENT_VIDEO_MB })}
+								accept="video/mp4"
+								maxMb={MAX_ANNOUNCEMENT_VIDEO_MB}
+								url={formData.videoUrl}
+								onUrlChange={(videoUrl) => setFormData({ ...formData, videoUrl })}
+								file={videoFile}
+								onFileChange={setVideoFile}
+							/>
+						</>
 					)}
 
 					{/* Content */}
@@ -493,26 +580,37 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 
 					{/* Preview */}
 					<div className="border border-zinc-700 rounded-lg p-4 bg-zinc-900/50 mt-2">
-						<h3 className="text-sm font-semibold text-zinc-400 mb-3">
-							{t('create_announcement.preview')}
-							{activeLang !== 'tr' && (
-								<span className="text-zinc-500 ml-1">({activeLang.toUpperCase()})</span>
-							)}
-						</h3>
-						<div className="text-white">
+						<div className="flex items-center justify-between gap-3 mb-3">
+							<h3 className="text-sm font-semibold text-zinc-400">
+								{t('create_announcement.preview')}
+								{activeLang !== 'tr' && (
+									<span className="text-zinc-500 ml-1">({activeLang.toUpperCase()})</span>
+								)}
+							</h3>
+							<button
+								type="button"
+								onClick={openPreview}
+								className="px-3 py-1.5 text-sm border border-zinc-600 rounded text-zinc-300 hover:bg-zinc-700 transition"
+							>
+								{t('create_announcement.open_preview')}
+							</button>
+						</div>
+						{/* The member's own theme, not the form's fixed grey: the text takes its colours from it. */}
+						<div className="rounded p-4 bg-background text-text">
 							<h4 className="text-base font-bold mb-2">
 								{activeTitle || t('create_announcement.field_title')}
 							</h4>
-							{formData.imageUrl && (
-								<img
-									src={formData.imageUrl}
-									alt="Preview"
-									className="rounded-lg mb-3 max-h-32 object-cover"
-								/>
-							)}
-							<p className="text-sm text-zinc-300 whitespace-pre-wrap leading-relaxed">
-								{activeContent ? renderRichText(activeContent) : t('create_announcement.preview_content_placeholder')}
-							</p>
+							<AnnouncementMedia
+								key={`${shownImage} ${shownVideo}`}
+								title={activeTitle || t('create_announcement.field_title')}
+								imageUrl={shownImage}
+								videoUrl={shownVideo}
+							/>
+							<AnnouncementText
+								sections={parseAnnouncement(
+									activeContent || t('create_announcement.preview_content_placeholder')
+								)}
+							/>
 						</div>
 					</div>
 				</form>

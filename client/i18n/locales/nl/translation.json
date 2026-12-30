@@ -457,7 +457,13 @@
     "translate_btn": "Automatisch vertalen naar andere talen",
     "translate_loading": "Vertalen...",
     "translate_success": "Vertaald naar 4 talen",
-    "translate_error": "Vertaling mislukt"
+    "translate_error": "Vertaling mislukt",
+    "field_video_url": "Video-URL (optioneel)",
+    "video_hint": "MP4, maximaal {{size}} MB. Voeg je ook een afbeelding toe, dan wordt dat de omslag van de video, en oudere versies van de app tonen die afbeelding in plaats van de video.",
+    "invalid_video": "De video moet een MP4-bestand zijn, of een link die met https begint en op .mp4 eindigt. Een YouTube-adres werkt niet.",
+    "choose_file": "Bestand kiezen",
+    "remove_file": "Bestand verwijderen",
+    "open_preview": "In het venster bekijken"
   },
   "create_room": {
     "title": "Nieuwe kamer maken",
@@ -3362,10 +3368,6 @@
     "cube_type": "Type kubus",
     "single": "Single",
     "average": "Gemiddelde",
-    "category_feature": "🎉 Functie",
-    "category_bugfix": "🔧 Bugfix",
-    "category_important": "⚠️ Belangrijk",
-    "category_info": "ℹ️ Info",
     "loading": "Laden...",
     "history_load_error": "Geschiedenis laden mislukt",
     "no_announcement_history": "Je hebt nog geen aankondigingen bekeken",
@@ -3548,14 +3550,18 @@
     "boot_downloading_solves": "Je solves downloaden... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Nieuwe functie",
-    "bugfix": "🔧 Bugfix",
-    "important": "⚠️ Belangrijk",
-    "info": "ℹ️ Info",
+    "feature": "Nieuwe functie",
+    "bugfix": "Bugfix",
+    "important": "Belangrijk",
+    "info": "Info",
     "close": "Sluiten",
     "next": "Volgende",
     "got_it": "Begrepen",
-    "view_details": "Details bekijken"
+    "view_details": "Details bekijken",
+    "sections": "Onderdelen",
+    "open_full": "Op volledig scherm openen",
+    "sound_on": "Geluid aanzetten",
+    "sound_off": "Geluid uitzetten"
   },
   "admin_regular_solvers": {
     "hint": "Leden die al minstens {{min}} dagen elke dag solven, exclusief admins. Wie vandaag nog niet heeft gesolved, houdt zijn reeks.",

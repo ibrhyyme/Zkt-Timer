@@ -461,7 +461,13 @@
     "translate_btn": "Traduzir automaticamente",
     "translate_loading": "Traduzindo...",
     "translate_success": "Traduzido para 4 idiomas",
-    "translate_error": "Falha na tradução"
+    "translate_error": "Falha na tradução",
+    "field_video_url": "URL do vídeo (opcional)",
+    "video_hint": "MP4, até {{size}} MB. Se você também adicionar uma imagem, ela vira a capa do vídeo, e as versões antigas do app mostram essa imagem no lugar do vídeo.",
+    "invalid_video": "O vídeo precisa ser um arquivo MP4 ou um link que comece com https e termine em .mp4. Um endereço do YouTube não funciona.",
+    "choose_file": "Escolher arquivo",
+    "remove_file": "Remover arquivo",
+    "open_preview": "Ver na janela"
   },
   "create_room": {
     "title": "Criar nova sala",
@@ -3391,10 +3397,6 @@
     "cube_type": "Tipo de cubo",
     "single": "Single",
     "average": "Média",
-    "category_feature": "🎉 Novidade",
-    "category_bugfix": "🔧 Correção de bug",
-    "category_important": "⚠️ Importante",
-    "category_info": "ℹ️ Info",
     "loading": "Carregando...",
     "history_load_error": "Erro ao carregar histórico",
     "no_announcement_history": "Você ainda não visualizou nenhum anúncio",
@@ -3580,14 +3582,18 @@
     "boot_downloading_solves": "Baixando suas resoluções... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Novidade",
-    "bugfix": "🔧 Correção",
-    "important": "⚠️ Importante",
-    "info": "ℹ️ Info",
+    "feature": "Novidade",
+    "bugfix": "Correção",
+    "important": "Importante",
+    "info": "Info",
     "close": "Fechar",
     "next": "Próximo",
     "got_it": "Entendi",
-    "view_details": "Ver detalhes"
+    "view_details": "Ver detalhes",
+    "sections": "Seções",
+    "open_full": "Abrir em tela cheia",
+    "sound_on": "Ativar o som",
+    "sound_off": "Desativar o som"
   },
   "admin_regular_solvers": {
     "hint": "Membros que resolvem todos os dias há pelo menos {{min}} dias, exceto admins. Ainda não ter resolvido hoje não quebra a sequência.",

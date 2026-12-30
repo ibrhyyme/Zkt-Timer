@@ -6,6 +6,7 @@ export interface ImageFileToBuffer {
 	width: number; // -1 for auto
 	height: number; // -1 for auto
 	quality?: number; // Default is 80
+	shrinkOnly?: boolean; // Leave a picture smaller than the frame at its own size
 }
 
 // Magic byte (file signature) check — prevents extension spoofing.
@@ -140,7 +141,9 @@ export async function getImageBufferFromFileStream(
 	(img as any)._exif = null;
 	delete (img.bitmap as any).exifBuffer;
 
-	img.scaleToFit({w: options.width, h: options.height});
+	if (!options.shrinkOnly || img.bitmap.width > options.width || img.bitmap.height > options.height) {
+		img.scaleToFit({w: options.width, h: options.height});
+	}
 	if (detected === 'jpeg') return img.getBuffer(JimpMime.jpeg, {quality: options.quality || 80});
 	return img.getBuffer(detected === 'gif' ? JimpMime.gif : JimpMime.png);
 }

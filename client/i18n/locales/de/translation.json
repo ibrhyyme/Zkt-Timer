@@ -457,7 +457,13 @@
     "translate_btn": "Automatisch in andere Sprachen übersetzen",
     "translate_loading": "Wird übersetzt...",
     "translate_success": "In 4 Sprachen übersetzt",
-    "translate_error": "Übersetzung fehlgeschlagen"
+    "translate_error": "Übersetzung fehlgeschlagen",
+    "field_video_url": "Video-URL (optional)",
+    "video_hint": "MP4, bis {{size}} MB. Fügst du auch ein Bild hinzu, wird es zum Titelbild des Videos, und ältere App-Versionen zeigen dieses Bild statt des Videos.",
+    "invalid_video": "Das Video muss eine MP4-Datei sein oder ein Link, der mit https beginnt und auf .mp4 endet. Eine YouTube-Adresse funktioniert nicht.",
+    "choose_file": "Datei auswählen",
+    "remove_file": "Datei entfernen",
+    "open_preview": "Im Fenster ansehen"
   },
   "create_room": {
     "title": "Neuen Raum erstellen",
@@ -3362,10 +3368,6 @@
     "cube_type": "Puzzle",
     "single": "Single",
     "average": "Average",
-    "category_feature": "🎉 Feature",
-    "category_bugfix": "🔧 Bugfix",
-    "category_important": "⚠️ Wichtig",
-    "category_info": "ℹ️ Info",
     "loading": "Wird geladen...",
     "history_load_error": "Verlauf konnte nicht geladen werden",
     "no_announcement_history": "Du hast dir bisher keine Ankündigungen angesehen",
@@ -3548,14 +3550,18 @@
     "boot_downloading_solves": "Lade deine Solves herunter... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Feature",
-    "bugfix": "🔧 Bugfix",
-    "important": "⚠️ Wichtig",
-    "info": "ℹ️ Info",
+    "feature": "Feature",
+    "bugfix": "Bugfix",
+    "important": "Wichtig",
+    "info": "Info",
     "close": "Schließen",
     "next": "Weiter",
     "got_it": "Verstanden",
-    "view_details": "Details anzeigen"
+    "view_details": "Details anzeigen",
+    "sections": "Abschnitte",
+    "open_full": "Im Vollbild öffnen",
+    "sound_on": "Ton einschalten",
+    "sound_off": "Ton ausschalten"
   },
   "admin_regular_solvers": {
     "hint": "Mitglieder, die seit mindestens {{min}} Tagen jeden Tag Solves machen, ohne Admins. Wer heute noch nicht gelöst hat, behält seine Serie.",

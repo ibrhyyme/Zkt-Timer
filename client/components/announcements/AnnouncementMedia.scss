@@ -1,0 +1,87 @@
+@import '../../styles/config';
+
+// The media keeps its own shape and size inside the frame: never cropped, never enlarged. The
+// height limit leaves the first lines of the text in sight under a tall video on a phone.
+.#{$namespace}-announcement-media {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	margin-bottom: $zt-space-5;
+	border-radius: $zt-radius-lg;
+	background: $zt-control-bg;
+	overflow: hidden;
+
+	&:not(&--loaded) {
+		min-height: 160px;
+	}
+
+	&__open {
+		@include zt-focus-ring;
+
+		display: flex;
+		max-width: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: zoom-in;
+
+		&:focus-visible {
+			outline-offset: -2px;
+		}
+
+		img,
+		video {
+			display: block;
+			max-width: 100%;
+			// 440px: the window's fixed rows on a phone and the first lines of the text.
+			max-height: min(38vh, 100vh - 440px);
+			max-height: min(38dvh, 100dvh - 440px);
+
+			@media (max-height: $bp-short-height) {
+				max-height: 62vh;
+				max-height: 62dvh;
+			}
+		}
+	}
+
+	// The flat overlay disc keeps the glyph readable on any frame of footage.
+	&__play,
+	&__sound {
+		@include zt-focus-ring;
+
+		position: absolute;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: $zt-control-h-md;
+		height: $zt-control-h-md;
+		padding: 0;
+		border: 0;
+		border-radius: $zt-radius-full;
+		background: $zt-overlay;
+		color: #fff;
+		cursor: pointer;
+
+		svg {
+			width: 18px;
+			height: 18px;
+		}
+	}
+
+	&__sound {
+		right: $zt-space-2;
+		bottom: $zt-space-2;
+	}
+
+	&__play {
+		top: calc(50% - 28px);
+		left: calc(50% - 28px);
+		width: 56px;
+		height: 56px;
+
+		svg {
+			width: 24px;
+			height: 24px;
+		}
+	}
+}

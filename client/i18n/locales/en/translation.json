@@ -457,7 +457,13 @@
     "translate_btn": "Auto-translate to other languages",
     "translate_loading": "Translating...",
     "translate_success": "Translated to 4 languages",
-    "translate_error": "Translation failed"
+    "translate_error": "Translation failed",
+    "field_video_url": "Video URL (Optional)",
+    "video_hint": "MP4, up to {{size}} MB. If you add an image too, it becomes the video's cover, and older versions of the app show that image instead of the video.",
+    "invalid_video": "The video must be an MP4 file, or a link that starts with https and ends in .mp4. A YouTube address will not work.",
+    "choose_file": "Choose file",
+    "remove_file": "Remove file",
+    "open_preview": "See it in the window"
   },
   "create_room": {
     "title": "Create New Room",
@@ -3362,10 +3368,6 @@
     "cube_type": "Cube Type",
     "single": "Single",
     "average": "Average",
-    "category_feature": "🎉 Feature",
-    "category_bugfix": "🔧 Bug Fix",
-    "category_important": "⚠️ Important",
-    "category_info": "ℹ️ Info",
     "loading": "Loading...",
     "history_load_error": "Failed to load history",
     "no_announcement_history": "You haven't viewed any announcements yet",
@@ -3548,14 +3550,18 @@
     "boot_downloading_solves": "Downloading your solves... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Feature",
-    "bugfix": "🔧 Bugfix",
-    "important": "⚠️ Important",
-    "info": "ℹ️ Info",
+    "feature": "Feature",
+    "bugfix": "Bugfix",
+    "important": "Important",
+    "info": "Info",
     "close": "Close",
     "next": "Next",
     "got_it": "Got It",
-    "view_details": "View Details"
+    "view_details": "View Details",
+    "sections": "Sections",
+    "open_full": "Open full screen",
+    "sound_on": "Turn sound on",
+    "sound_off": "Turn sound off"
   },
   "admin_regular_solvers": {
     "hint": "Members who have solved every day for at least {{min}} days, admins excluded. Not having solved yet today does not break a streak.",

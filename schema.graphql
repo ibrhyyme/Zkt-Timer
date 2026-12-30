@@ -3538,6 +3538,7 @@ type Announcement {
   category: String
   priority: Int
   imageUrl: String
+  videoUrl: String
   isDraft: Boolean
   createdAt: DateTime
   publishedAt: DateTime
@@ -3782,6 +3783,7 @@ type Mutation {
   publishWcaRecord(recordId: String): WcaRecord
   unpublishWcaRecord(recordId: String): WcaRecord
   createAnnouncement(input: CreateAnnouncementInput): Announcement
+  uploadAnnouncementMedia(video: Boolean, file: Upload): String
   translateAnnouncementContent(content: String, title: String): TranslateAnnouncementResult
   updateAnnouncement(input: UpdateAnnouncementInput, id: String): Announcement
   markAnnouncementAsViewed(announcementId: String): Boolean
@@ -3947,6 +3949,7 @@ input CreateAnnouncementInput {
   category: String
   priority: Int = 0
   imageUrl: String
+  videoUrl: String
   isDraft: Boolean = false
   sendNotification: Boolean = true
   showInApp: Boolean = true
@@ -3961,6 +3964,7 @@ input UpdateAnnouncementInput {
   category: String
   priority: Int
   imageUrl: String
+  videoUrl: String
   isDraft: Boolean
   isActive: Boolean
   showInApp: Boolean

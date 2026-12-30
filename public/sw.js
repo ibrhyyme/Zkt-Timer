@@ -145,7 +145,8 @@ self.addEventListener('fetch', (e) => {
 
   // Pro page clips: video is fetched in byte ranges (Safari insists on 206), which the
   // cache-first handler below cannot answer, and megabytes of video do not belong in it.
-  if (url.pathname.startsWith('/public/pro/')) {
+  // The same goes for the pictures and clips of an announcement.
+  if (url.pathname.startsWith('/public/pro/') || url.pathname.startsWith('/public/uploads/announcements/')) {
     return;
   }
 

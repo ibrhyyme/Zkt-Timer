@@ -133,6 +133,10 @@ mutation updateAnnouncement($id: String!, $input: UpdateAnnouncementInput!) {
 	}
 }
 
+mutation uploadAnnouncementMedia($file: Upload!, $video: Boolean!) {
+	uploadAnnouncementMedia(file: $file, video: $video)
+}
+
 mutation markAnnouncementAsViewed($announcementId: String!) {
 	markAnnouncementAsViewed(announcementId: $announcementId)
 }

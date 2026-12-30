@@ -184,7 +184,8 @@ app.use(helmet({
 				"https://www.openstreetmap.org",          // ZKT competition venue map embed
 				"https://www.youtube-nocookie.com",       // Room music player: the YT.Player iframe itself
 			],
-			mediaSrc: ["'self'", "blob:"],
+			// https: for a video an admin links into an announcement, the way imgSrc lets a linked picture in.
+			mediaSrc: ["'self'", "blob:", "https:"],
 			objectSrc: ["'none'"],
 			workerSrc: ["'self'", "blob:"],
 			upgradeInsecureRequests: [],

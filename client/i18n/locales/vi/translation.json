@@ -453,7 +453,13 @@
     "translate_btn": "Tự động dịch sang ngôn ngữ khác",
     "translate_loading": "Đang dịch...",
     "translate_success": "Đã dịch sang 4 ngôn ngữ",
-    "translate_error": "Dịch thất bại"
+    "translate_error": "Dịch thất bại",
+    "field_video_url": "URL video (không bắt buộc)",
+    "video_hint": "MP4, tối đa {{size}} MB. Nếu thêm cả ảnh, ảnh đó sẽ là bìa của video, và các phiên bản ứng dụng cũ sẽ hiện ảnh thay cho video.",
+    "invalid_video": "Video phải là tệp MP4, hoặc liên kết bắt đầu bằng https và kết thúc bằng .mp4. Địa chỉ YouTube không dùng được.",
+    "choose_file": "Chọn tệp",
+    "remove_file": "Gỡ tệp",
+    "open_preview": "Xem trong cửa sổ"
   },
   "create_room": {
     "title": "Tạo phòng mới",
@@ -3333,10 +3339,6 @@
     "cube_type": "Loại Rubik",
     "single": "Single",
     "average": "Trung bình",
-    "category_feature": "🎉 Tính năng",
-    "category_bugfix": "🔧 Sửa lỗi",
-    "category_important": "⚠️ Quan trọng",
-    "category_info": "ℹ️ Thông tin",
     "loading": "Đang tải...",
     "history_load_error": "Không thể tải lịch sử",
     "no_announcement_history": "Bạn chưa xem thông báo nào",
@@ -3516,14 +3518,18 @@
     "boot_downloading_solves": "Đang tải các lượt giải của bạn... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Tính năng mới",
-    "bugfix": "🔧 Sửa lỗi",
-    "important": "⚠️ Quan trọng",
-    "info": "ℹ️ Thông tin",
+    "feature": "Tính năng mới",
+    "bugfix": "Sửa lỗi",
+    "important": "Quan trọng",
+    "info": "Thông tin",
     "close": "Đóng",
     "next": "Tiếp theo",
     "got_it": "Đã hiểu",
-    "view_details": "Xem chi tiết"
+    "view_details": "Xem chi tiết",
+    "sections": "Các mục",
+    "open_full": "Mở toàn màn hình",
+    "sound_on": "Bật tiếng",
+    "sound_off": "Tắt tiếng"
   },
   "admin_regular_solvers": {
     "hint": "Thành viên giải mỗi ngày trong ít nhất {{min}} ngày, không tính admin. Hôm nay chưa giải thì chuỗi vẫn chưa bị ngắt.",

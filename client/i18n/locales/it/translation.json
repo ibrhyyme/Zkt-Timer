@@ -461,7 +461,13 @@
     "translate_btn": "Traduci automaticamente in altre lingue",
     "translate_loading": "Traduzione in corso...",
     "translate_success": "Tradotto in 4 lingue",
-    "translate_error": "Traduzione non riuscita"
+    "translate_error": "Traduzione non riuscita",
+    "field_video_url": "URL del video (facoltativo)",
+    "video_hint": "MP4, fino a {{size}} MB. Se aggiungi anche un'immagine, diventa la copertina del video e le versioni vecchie dell'app mostrano quella al posto del video.",
+    "invalid_video": "Il video deve essere un file MP4 o un link che inizia con https e finisce con .mp4. Un indirizzo YouTube non funziona.",
+    "choose_file": "Scegli file",
+    "remove_file": "Rimuovi file",
+    "open_preview": "Guarda nella finestra"
   },
   "create_room": {
     "title": "Crea nuova stanza",
@@ -3391,10 +3397,6 @@
     "cube_type": "Tipo di puzzle",
     "single": "Singolo",
     "average": "Media",
-    "category_feature": "🎉 Novità",
-    "category_bugfix": "🔧 Correzione bug",
-    "category_important": "⚠️ Importante",
-    "category_info": "ℹ️ Info",
     "loading": "Caricamento...",
     "history_load_error": "Errore durante il caricamento della cronologia",
     "no_announcement_history": "Non hai ancora visualizzato alcun annuncio",
@@ -3580,14 +3582,18 @@
     "boot_downloading_solves": "Scaricamento delle tue risoluzioni... {{count}}"
   },
   "announcement_modal": {
-    "feature": "🎉 Novità",
-    "bugfix": "🔧 Bugfix",
-    "important": "⚠️ Importante",
-    "info": "ℹ️ Info",
+    "feature": "Novità",
+    "bugfix": "Bugfix",
+    "important": "Importante",
+    "info": "Info",
     "close": "Chiudi",
     "next": "Avanti",
     "got_it": "Ho capito",
-    "view_details": "Vedi dettagli"
+    "view_details": "Vedi dettagli",
+    "sections": "Sezioni",
+    "open_full": "Apri a schermo intero",
+    "sound_on": "Attiva l'audio",
+    "sound_off": "Disattiva l'audio"
   },
   "admin_regular_solvers": {
     "hint": "Membri che risolvono ogni giorno da almeno {{min}} giorni, esclusi gli admin. Non aver ancora risolto oggi non interrompe la serie.",

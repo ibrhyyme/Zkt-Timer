@@ -21,8 +21,8 @@ const BASELINE = {
 	// 138: the messages list lost its gradient row divider (2026-12-08).
 	// 139: the glowing pen tip on the launch logo, dark theme only (owner-approved 2026-12-27).
 	scssGradient: 139,
-	tsxBackdropBlur: 9,
-	tsxBgGradient: 3,
+	tsxBackdropBlur: 8,
+	tsxBgGradient: 2,
 	tsxInlineEffect: 6,
 	// Added 2026-11-04, counted after the Timer, Sessions, Solves and Stats pass.
 	// 553: the admin dashboard's five corners went onto tokens with the growth report (2026-11-04).
@@ -37,7 +37,7 @@ const BASELINE = {
 	// 401: the messages page went onto the corner tokens (2026-12-08).
 	// 387: the admin panel rework (nav rail, site settings, users, user page) went onto tokens (2026-12-13).
 	// 385: the trainer menu replaced the landing cards (2026-12-27); shadows and --button-color below too.
-	scssHandRadius: 385,
+	scssHandRadius: 384,
 	// 116: the WCA loading bar's glow went (2026-11-11).
 	// 103: the auth scene's glows went (2026-11-26).
 	// 102: the messages page's thread menu took zt-menu-panel (2026-12-08).
@@ -53,7 +53,8 @@ const BASELINE = {
 	scssButtonColor: 66,
 	tsxButtonColor: 25,
 	// 65: the admin panel rework (2026-12-13).
-	tsxRoundedXl: 65,
+	// 56: the announcement window and its admin form (2026-12-30).
+	tsxRoundedXl: 56,
 };
 
 function stripComments(src: string): string {
