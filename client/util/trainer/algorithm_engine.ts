@@ -443,6 +443,21 @@ export function getEffectiveOrientation(opts: {
 }
 
 /**
+ * The options after a top or a front is picked by hand. The pick is made on the colours in sight, so
+ * the other one of those stays where it can, and "White on Bottom" ends: it would hide the pick.
+ */
+export function pickColour(
+	opts: {topFace: CubeFace; frontFace: CubeFace; whiteOnBottom?: boolean},
+	side: 'top' | 'front',
+	face: CubeFace
+): {topFace: CubeFace; frontFace: CubeFace; whiteOnBottom: false} {
+	const seen = getEffectiveOrientation(opts);
+	if (side === 'front') return {topFace: seen.topFace, frontFace: face, whiteOnBottom: false};
+	const frontFace = getAdjacentFaces(face).includes(seen.frontFace) ? seen.frontFace : getDefaultFrontFace(face);
+	return {topFace: face, frontFace, whiteOnBottom: false};
+}
+
+/**
  * Check if a category is a Last Layer category (OLL, PLL, COLL, OLLCP, ZBLL, etc.)
  * LL categories don't need front face selection — only top face matters.
  */
@@ -491,6 +506,15 @@ export function isTopFaceOnlyCategory(category: string): boolean {
 	if (puzzleType === '4x4x4') return true;
 	if (puzzleType === 'skewb') return true;
 	return false;
+}
+
+/**
+ * Which colours can be picked for the cases of these categories: a category's page has one, a set
+ * may mix them. The top for any cube, the front as soon as one of them is drawn by it.
+ */
+export function colourChoices(categories: string[]): {top: boolean; front: boolean} {
+	const cubes = categories.filter(isCubeShapePuzzle);
+	return {top: cubes.length > 0, front: cubes.some((category) => !isTopFaceOnlyCategory(category))};
 }
 
 /**

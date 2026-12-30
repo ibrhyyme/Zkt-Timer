@@ -9,7 +9,7 @@ import DrillSettings from '../drills/DrillSettings';
 import type {DrillSettingsProps} from '../drills/DrillSettings';
 import {readDrillChoices, writeDrillChoices} from '../drills/drill_settings';
 import type {DrillChoices} from '../drills/drill_settings';
-import type {TrainerBackView, TrainerOptions} from '../types';
+import type {TrainerBackView, TrainerCubeView, TrainerOptions} from '../types';
 import {applyTrainerOptions, DEFAULT_TRAINER_OPTIONS} from '../../../util/trainer/trainer_options_sync';
 
 const b = block('trainer');
@@ -26,14 +26,18 @@ interface TrainerSettingsModalProps {
 	onOptionChange: <K extends keyof TrainerOptions>(key: K, value: TrainerOptions[K]) => void;
 	/** Opened on a smart cube practice: its settings instead of the ones for learning algorithms. */
 	drill?: DrillSettingsProps;
+	/** Opened over a screen that follows a smart cube: what its view has no use for is left out. */
+	smartCube?: boolean;
 }
 
-export default function TrainerSettingsModal({initialOptions, onOptionChange, drill}: TrainerSettingsModalProps) {
+export default function TrainerSettingsModal({initialOptions, onOptionChange, drill, smartCube}: TrainerSettingsModalProps) {
 	const {t, i18n} = useTranslation();
 	const [options, setLocalOptions] = useState<TrainerOptions>(initialOptions);
 	const [drillChoices, setDrillChoices] = useState(() => drill?.settings ?? readDrillChoices());
 	const f2l = drill?.mode === 'endless-f2l';
 	const flow = drill?.mode === 'oll-to-pll';
+	/** The cube on the screen behind: those two always have the 3D one, as studying without a smart cube does. */
+	const view = smartCube && !f2l && !flow ? options.cubeView : '3d';
 
 	const set = <K extends keyof TrainerOptions>(key: K, value: TrainerOptions[K]) => {
 		setLocalOptions((prev) => applyTrainerOptions(prev, {[key]: value}));
@@ -102,17 +106,31 @@ export default function TrainerSettingsModal({initialOptions, onOptionChange, dr
 			</SettingsSection>
 
 			<SettingsSection title={t('trainer.settings_section_visualization')}>
-				<SettingSlider
-					label={t('trainer.option_cube_size')}
-					value={options.cubeSize}
-					min={180}
-					max={500}
-					step={10}
-					format={(v) => new Intl.NumberFormat(i18n.language, {style: 'percent'}).format(v / DEFAULT_TRAINER_OPTIONS.cubeSize)}
-					onChange={(v) => set('cubeSize', v)}
-				/>
+				{!f2l && !flow && (
+					<SettingSelect<TrainerCubeView>
+						label={t('trainer.option_cube_view')}
+						value={options.cubeView}
+						options={[
+							{value: '3d', label: t('trainer.option_cube_view_3d')},
+							{value: '2d', label: t('trainer.option_cube_view_2d')},
+							{value: 'hidden', label: t('trainer.option_cube_view_hidden')},
+						]}
+						onChange={(v) => set('cubeView', v)}
+					/>
+				)}
+				{view !== 'hidden' && (
+					<SettingSlider
+						label={t('trainer.option_cube_size')}
+						value={options.cubeSize}
+						min={180}
+						max={500}
+						step={10}
+						format={(v) => new Intl.NumberFormat(i18n.language, {style: 'percent'}).format(v / DEFAULT_TRAINER_OPTIONS.cubeSize)}
+						onChange={(v) => set('cubeSize', v)}
+					/>
+				)}
 				{/* Endless F2L always shows the second cube: back slots are solved too. */}
-				{!f2l && (
+				{!f2l && view === '3d' && (
 					<SettingSelect<TrainerBackView>
 						label={t('trainer.option_back_view')}
 						value={options.backView}
@@ -144,6 +162,13 @@ export default function TrainerSettingsModal({initialOptions, onOptionChange, dr
 							onChange={(v) => set('flashingError', v)}
 						/>
 					</>
+				)}
+				{!drill && (
+					<SettingToggle
+						label={t('trainer.option_show_case_boxes')}
+						checked={options.showCaseBoxes}
+						onChange={(v) => set('showCaseBoxes', v)}
+					/>
 				)}
 				<SettingToggle
 					label={t('trainer.option_wake_lock')}

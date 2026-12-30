@@ -12,7 +12,7 @@ import block from '../../../../styles/bem';
 import {useGeneral} from '../../../../util/hooks/useGeneral';
 import {useIsMobile} from '../../../../util/hooks/useIsMobile';
 import {useTrainerDb} from '../../../../util/hooks/useTrainerDb';
-import {getDefaultFrontFace, isIsometricCategory, isLLCategory} from '../../../../util/trainer/algorithm_engine';
+import {getDefaultFrontFace, getEffectiveOrientation, isIsometricCategory, isLLCategory} from '../../../../util/trainer/algorithm_engine';
 import {caseRows, hasGroupHeads} from '../../../../util/trainer/case_rows';
 import type {CaseRow} from '../../../../util/trainer/case_rows';
 import {LARGE_CATEGORIES, categoryInfoKey} from '../../../../util/trainer/catalog';
@@ -103,8 +103,8 @@ export default function AlgorithmSelector() {
 	};
 
 	const turned = isLLCategory(selectedCategory) || isIsometricCategory(selectedCategory);
-	const {topFace} = options;
-	const frontFace = turned ? getDefaultFrontFace(topFace) : options.frontFace;
+	const {topFace, frontFace: pickedFront} = getEffectiveOrientation(options);
+	const frontFace = turned ? getDefaultFrontFace(topFace) : pickedFront;
 
 	// A cold category address, until the library names the category.
 	if (!selectedCategory) return <TrainerToolbar />;
@@ -180,7 +180,7 @@ export default function AlgorithmSelector() {
 							groups={selectedSubsets}
 							onGroups={(subsets) => dispatch({type: 'SET_SUBSETS', payload: subsets})}
 							slots
-							coloursOf={selectedCategory}
+							coloursOf={[selectedCategory]}
 							phone={phone}
 							actions={pdf}
 							checkedKeys={checkedKeys}

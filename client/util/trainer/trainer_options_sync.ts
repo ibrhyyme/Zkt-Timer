@@ -14,7 +14,7 @@
  *
  * Pure and React free so the rules are testable in node.
  */
-import type {CubeFace, StudyMode, TrainerBackView, TrainerOptions} from '../../components/trainer/types';
+import type {CubeFace, StudyMode, TrainerBackView, TrainerCubeView, TrainerOptions} from '../../components/trainer/types';
 
 export const DEFAULT_TRAINER_OPTIONS: TrainerOptions = {
 	randomOrder: true,
@@ -28,9 +28,11 @@ export const DEFAULT_TRAINER_OPTIONS: TrainerOptions = {
 	wakeLockEnabled: true,
 	flashingError: true,
 	showCaseName: true,
+	showCaseBoxes: true,
 	whiteOnBottom: false,
 	showAllBleDevices: false,
 	timeFromCase: false,
+	cubeView: '3d',
 	backView: 'none',
 	topFace: 'U',
 	frontFace: 'F',
@@ -53,6 +55,7 @@ export function trainerOptionsDeviceKey(userId: string | null | undefined): stri
 }
 
 const FACES: readonly CubeFace[] = ['U', 'D', 'F', 'B', 'R', 'L'];
+const CUBE_VIEWS: readonly TrainerCubeView[] = ['3d', '2d', 'hidden'];
 const BACK_VIEWS: readonly TrainerBackView[] = ['none', 'side-by-side', 'top-right'];
 const STUDY_MODES: readonly StudyMode[] = ['standard', 'smart'];
 
@@ -100,6 +103,10 @@ export function sanitizeTrainerOptions(
 
 		if (key === 'topFace' || key === 'frontFace') {
 			if (FACES.includes(value as CubeFace)) (out as any)[key] = value;
+			continue;
+		}
+		if (key === 'cubeView') {
+			if (CUBE_VIEWS.includes(value as TrainerCubeView)) out.cubeView = value as TrainerCubeView;
 			continue;
 		}
 		if (key === 'backView') {

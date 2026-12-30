@@ -577,7 +577,8 @@ app.get('/api/version', (req, res) => {
 // OTA update check (Faz 2 local bundle): the @capgo/capacitor-updater plugin POSTs
 // device info here and expects {version, url} (semver!) or {message} for no-update.
 // With `manifest` the plugin downloads per file and skips every file it already holds;
-// `url` (the zip) stays because the plugin reads it unconditionally.
+// `url` (the zip) stays because the plugin reads it unconditionally. `checksum` is the
+// zip's: ignored next to a manifest; without one, plugin 8.54.2 refuses a zip that lacks it.
 // Artifacts are produced by `yarn bundle:ota` into dist/ota/ (latest.json, zip, files/)
 // and served via the existing /dist static mount. min_native gates incompatible bundles
 // away from binaries whose native plugin set is too old.
@@ -587,6 +588,7 @@ app.post('/api/ota/latest', (req, res) => {
 	let manifest: {
 		version: string;
 		file: string;
+		checksum: string;
 		min_native?: string;
 		manifest?: { file_name: string; file_hash: string; file: string }[];
 	} | null = null;
@@ -615,6 +617,7 @@ app.post('/api/ota/latest', (req, res) => {
 	res.json({
 		version: manifest.version,
 		url: otaBase + manifest.file,
+		checksum: manifest.checksum,
 		...(manifest.manifest && {
 			manifest: manifest.manifest.map((f) => ({
 				file_name: f.file_name,

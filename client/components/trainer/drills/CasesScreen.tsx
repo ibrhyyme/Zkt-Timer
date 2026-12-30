@@ -14,6 +14,7 @@ import {useLLPatternsReady} from '../../../util/trainer/ll_patterns';
 import {casesClocks, casesRound, newCasesRound} from '../../../util/trainer/drills/cases_round';
 import {endlessCards, endlessSetCards} from '../../../util/trainer/drills/create_drill';
 import {casesSummary} from '../../../util/trainer/drills/summary';
+import {shownCubeView} from '../../../util/trainer/cube_view';
 import {readSetSelection} from '../../../lib/alg_sets/selection';
 import type {StudySet} from '../../../lib/alg_sets/types';
 import type {TrainerCrumb} from '../common/TrainerModeHeader';
@@ -58,6 +59,7 @@ export default function CasesScreen({mode, set, above, settings, onSettings}: Pr
 	const noCases = useNoCases();
 	const mask = useMaskTool();
 	const tools = useCubeTools(retry);
+	const cubeTools = shownCubeView(state, 'endless') === '3d' ? [tools.gyro, tools.camera] : [tools.gyro];
 	// The strip's pictures are drawn from them.
 	useLLPatternsReady();
 	useIsometricPatternsReady();
@@ -182,7 +184,7 @@ export default function CasesScreen({mode, set, above, settings, onSettings}: Pr
 				{label: total, cell: ({totalMs}) => shortTime(totalMs)},
 			]}
 			all={stage === 'done'}
-			tools={stage === 'run' ? [tools.retry, tools.gyro, tools.camera, mask] : null}
+			tools={stage === 'run' ? [tools.retry, ...cubeTools, mask] : null}
 		/>
 	);
 
@@ -224,7 +226,7 @@ export default function CasesScreen({mode, set, above, settings, onSettings}: Pr
 					/>
 					<ToolIcons
 						tools={[tools.retry, mask]}
-						hidden={[tools.gyro, tools.camera]}
+						hidden={cubeTools}
 						running={round.startedAt !== null}
 					/>
 				</>

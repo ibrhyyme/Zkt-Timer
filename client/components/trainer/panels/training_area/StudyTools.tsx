@@ -10,6 +10,7 @@ import {ArrowCounterClockwise, CheckSquare, Compass, Crosshair, DotsThree, Eye, 
 import block from '../../../../styles/bem';
 import {anchorOf, useActionMenu} from '../../../common/action_menu/ActionMenu';
 import type {ActionMenuItem} from '../../../common/action_menu/ActionMenu';
+import {shownCubeView} from '../../../../util/trainer/cube_view';
 import {followsSmartCube} from '../../../../util/trainer/study_mode';
 import {useTrainerContext} from '../../TrainerContext';
 
@@ -36,6 +37,9 @@ export function useMaskTool(): StudyTool {
 }
 
 type CubeTools = Record<'retry' | 'gyro' | 'camera' | 'solved', StudyTool>;
+
+/** The camera pad turns the 3D cube: no button for it without one. */
+const useCamera = () => shownCubeView(useTrainerContext().state, 'study') === '3d';
 
 function useStudyTools(): {mask: StudyTool; cube: CubeTools | null} {
 	const {t} = useTranslation();
@@ -145,16 +149,22 @@ export function ToolIcons({tools, hidden, running}: ToolIconsProps) {
 
 export function StudyTools() {
 	const {mask, cube} = useStudyTools();
-	return <ToolList tools={cube ? [cube.retry, cube.gyro, cube.camera, cube.solved, mask] : [mask]} />;
+	const camera = useCamera();
+	return (
+		<ToolList
+			tools={cube ? [cube.retry, cube.gyro, ...(camera ? [cube.camera] : []), cube.solved, mask] : [mask]}
+		/>
+	);
 }
 
 export function StudyIcons() {
 	const {state} = useTrainerContext();
 	const {mask, cube} = useStudyTools();
+	const camera = useCamera();
 	return (
 		<ToolIcons
 			tools={cube ? [cube.retry, mask] : [mask]}
-			hidden={cube ? [cube.gyro, cube.camera, cube.solved] : undefined}
+			hidden={cube ? [cube.gyro, ...(camera ? [cube.camera] : []), cube.solved] : undefined}
 			running={state.timerState === 'RUNNING'}
 		/>
 	);

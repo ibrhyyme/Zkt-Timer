@@ -11,6 +11,7 @@ import block from '../../../styles/bem';
 import CasePattern from '../common/CasePattern';
 import {useStripRoom} from '../panels/training_area/useStripRoom';
 import {useTrainerContext} from '../TrainerContext';
+import {getEffectiveOrientation} from '../../../util/trainer/algorithm_engine';
 import {stripRun} from '../../../util/trainer/drills/strip_run';
 import type {DrillCase, DrillTarget} from '../../../util/trainer/drills/types';
 import type {DrillStage} from './DrillFrame';
@@ -20,7 +21,7 @@ const b = block('trainer-drill');
 const bt = block('trainer');
 
 export function DrillPicture({card}: {card: DrillCase}) {
-	const {topFace, frontFace} = useTrainerContext().state.options;
+	const {topFace, frontFace} = getEffectiveOrientation(useTrainerContext().state.options);
 	return <CasePattern category={card.category} algorithm={card.algorithm} topFace={topFace} frontFace={frontFace} fit />;
 }
 

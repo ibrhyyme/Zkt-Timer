@@ -173,7 +173,7 @@ export default function FlowScreen({settings, onSettings}: Props) {
 						</div>
 					</div>
 					<DrillCube drill={drill} mode="oll-to-pll" onAsked={setAsked} />
-					<div className={bt('smart-rows')}>
+					<div className={bt('smart-row')}>
 						<div className={bt('smart-moves', {hidden: !showMoves})}>
 							<ScrambleMoveList
 								moves={view.line.moves}

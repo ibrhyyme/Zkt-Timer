@@ -51,6 +51,21 @@ describe('sanitizeTrainerOptions', () => {
 		expect(sanitizeTrainerOptions({lastMode: 3}).lastMode).toBe('standard');
 	});
 
+	it('the view of the smart cube: the 3D cube, unless one of the others is stored', () => {
+		const read = (options: object) => parseTrainerOptionsBlob(JSON.stringify({v: 1, ts: 10, options}))?.options.cubeView;
+		expect(read({randomizeAUF: false})).toBe('3d');
+		expect(read({cubeView: '2d'})).toBe('2d');
+		expect(read({cubeView: 'hidden'})).toBe('hidden');
+		expect(read({cubeView: 'upside-down'})).toBe('3d');
+	});
+
+	it('the case squares are shown, unless they were switched off', () => {
+		const read = (options: object) => sanitizeTrainerOptions(options).showCaseBoxes;
+		expect(read({randomizeAUF: false})).toBe(true);
+		expect(read({showCaseBoxes: false})).toBe(false);
+		expect(read({showCaseBoxes: 'no'})).toBe(true);
+	});
+
 	it('a blob from a client that predates lastMode reads as standard', () => {
 		const old = JSON.stringify({v: 1, ts: 10, options: {randomizeAUF: false}});
 		expect(parseTrainerOptionsBlob(old)?.options.lastMode).toBe('standard');

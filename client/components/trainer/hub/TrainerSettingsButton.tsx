@@ -6,6 +6,7 @@ import {GearSix} from 'phosphor-react';
 import block from '../../../styles/bem';
 import {openModal} from '../../../actions/general';
 import TrainerSettingsModal from '../options/TrainerSettingsModal';
+import {followsSmartCube} from '../../../util/trainer/study_mode';
 import type {DrillSettingsProps} from '../drills/DrillSettings';
 import {useTrainerContext} from '../TrainerContext';
 import type {TrainerOptions} from '../types';
@@ -34,6 +35,7 @@ export default function TrainerSettingsButton({drill}: Props) {
 				initialOptions={state.options}
 				onOptionChange={onOptionChange}
 				drill={drill}
+				smartCube={!!drill || followsSmartCube(state)}
 			/>,
 			{
 				title: t('trainer.settings'),

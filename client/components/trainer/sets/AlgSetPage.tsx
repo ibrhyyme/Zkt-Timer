@@ -664,6 +664,7 @@ export default function AlgSetPage() {
 							groupName={t('trainer.category')}
 							groups={shownGroups}
 							onGroups={setGroups}
+							coloursOf={[...categories]}
 							phone={phone}
 							actions={pageActions}
 							checkedKeys={pickedKeys}

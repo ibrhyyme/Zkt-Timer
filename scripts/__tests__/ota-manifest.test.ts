@@ -7,7 +7,8 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import * as zlib from 'zlib';
-import {buildFileManifest} from '../../build-ota-zip';
+import AdmZip from 'adm-zip';
+import {buildFileManifest, writeBundleZip} from '../../build-ota-zip';
 
 const sha256 = (b: Buffer) => crypto.createHash('sha256').update(b).digest('hex');
 
@@ -65,5 +66,28 @@ describe('buildFileManifest', () => {
 		const copy = entries.find((e) => e.file_name === 'public/images/a-copy.png');
 		expect(a.file).toBe(copy.file);
 		expect(fs.readdirSync(filesDir)).toHaveLength(3);
+	});
+});
+
+// The plugin hashes the downloaded zip and compares it with `checksum` as a plain string, so
+// anything but the lowercase hex SHA-256 of the served bytes makes every phone refuse the zip.
+describe('writeBundleZip', () => {
+	it('returns the checksum of the written zip, with index.html at its root', () => {
+		const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ota-zip-'));
+		try {
+			const bundle = path.join(tmp, 'bundle');
+			const zipPath = path.join(tmp, 'bundle.zip');
+			fs.mkdirSync(path.join(bundle, 'dist'), {recursive: true});
+			fs.writeFileSync(path.join(bundle, 'index.html'), '<html></html>');
+			fs.writeFileSync(path.join(bundle, 'dist', 'app.min.js'), 'x'.repeat(5000));
+
+			const checksum = writeBundleZip(bundle, zipPath);
+
+			expect(checksum).toMatch(/^[0-9a-f]{64}$/);
+			expect(checksum).toBe(sha256(fs.readFileSync(zipPath)));
+			expect(new AdmZip(zipPath).getEntries().map((e) => e.entryName)).toContain('index.html');
+		} finally {
+			fs.rmSync(tmp, {recursive: true, force: true});
+		}
 	});
 });

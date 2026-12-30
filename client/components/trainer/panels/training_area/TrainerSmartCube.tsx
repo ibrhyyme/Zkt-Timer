@@ -52,6 +52,8 @@ import type {CaseEvent} from '../../../../util/trainer/drills/cases_round';
 import type {DrillMoves} from '../../../../util/trainer/drills/types';
 import {FrontFinder, type FrontFinderOps} from '../../../../util/trainer/front_finder';
 import {hasOpenBackSlot} from '../../../../util/trainer/case_cube';
+import {shownCubeView} from '../../../../util/trainer/cube_view';
+import CasePicture from './CasePicture';
 import {CameraPad, HoldLine} from './HandCubeParts';
 import {useHandCube} from './useHandCube';
 
@@ -75,7 +77,7 @@ const KPATTERN_OPS: FrontFinderOps<KPattern> = {
 /** A U turn this soon after the last turn still belongs to the solution of the case before. */
 const LAST_CASE_TURN_MS = 500;
 
-/** The case on the 3D cube, for one way of holding it. */
+/** The case as it is drawn, for one way of holding the cube. */
 interface CaseView {
 	category: string;
 	/** As drilled, with its AUF. */
@@ -105,6 +107,7 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 	const {state, dispatch} = useTrainerContext();
 	const {currentAlgorithm, options} = state;
 	const scramble = !tell;
+	const cubeView = shownCubeView(state, scramble ? 'study' : bare ? 'attack' : 'endless');
 	// The study screen draws this only with a cube, a practice goes on showing its case without one.
 	const linked = state.smartConnected && state.smartPuzzle === '333';
 
@@ -129,6 +132,8 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 	// the same case for the other ways the cube may be held. Kept for "reset", which puts the cube
 	// back on it.
 	const caseViewRef = useRef<CaseView | null>(null);
+	/** The same, for the flat picture. */
+	const [shownView, setShownView] = useState<CaseView | null>(null);
 	const caseViewsRef = useRef<CaseView[]>([]);
 	/** The case the turns are followed on. After a pass, not yet the one that was dealt. */
 	const followedRef = useRef<DrilledCase['card'] | null>(null);
@@ -137,7 +142,7 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 	const {containerRef, cubeRef, stanceRef, stand: standAs, showBack: showBackAs, secondCube, pad} = useHandCube((cube) => {
 		cube.setMoves(caseViewRef.current?.turns ?? []);
 		cube.setCapLooks(caseViewRef.current?.looks ?? null);
-	});
+	}, cubeView === '3d');
 
 	// Gyro refs
 	const gyroViewRef = useRef<GyroView | null>(null);
@@ -164,7 +169,7 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 	const setupRef = useRef<CaseSetup | null>(null);
 	if (setupRef.current === null) setupRef.current = new CaseSetup();
 	const scramblingRef = useRef(false);
-	/** Its last state stays: hidden under the algorithm, it keeps the row as high as it was. */
+	/** Its last state stays: out of sight while the case is solved, it keeps its place as high as it was. */
 	const [scrambleLine, setScrambleLine] = useState<DrillMoves | null>(null);
 	/** The case is on the cube, held like this: it begins. Of the case that is loaded. */
 	const beginRef = useRef<(holding: Holding) => void>(() => undefined);
@@ -297,6 +302,7 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 
 	const show = useCallback((view: CaseView) => {
 		caseViewRef.current = view;
+		setShownView(view);
 		holdingRef.current = view.holding;
 		cubeRef.current?.setCapLooks(view.looks);
 	}, []);
@@ -884,25 +890,35 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 	const scrambling = state.smartPhase === 'scrambling';
 	const asked = linked && !!hold?.asked && (state.smartPhase === 'ready' || scrambling);
 
+	const flash = options.flashingError && flashKey > 0 && !bare && <div key={flashKey} className={b('error-flash')} />;
+
 	return (
 		<div className={b('smart-cube-area')}>
-			{/* 3D Cube */}
-			<div className={b('smart-cube-wrapper')}>
-				<div ref={containerRef} className={b('smart-cube-viewer')} />
-				{options.flashingError && flashKey > 0 && !bare && (
-					<div key={flashKey} className={b('error-flash')} />
-				)}
-				{state.showCameraPad && <CameraPad low={secondCube} {...pad} />}
-			</div>
+			{cubeView !== 'hidden' && (
+				<div className={b('smart-cube-wrapper')}>
+					{cubeView === '3d' && <div ref={containerRef} className={b('smart-cube-viewer')} />}
+					{cubeView === '2d' && shownView && <CasePicture view={shownView} />}
+					{flash}
+					{cubeView === '3d' && state.showCameraPad && <CameraPad low={secondCube} {...pad} />}
+				</div>
+			)}
 
 			<HoldLine hold={hold} asked={asked} />
 
 			{!bare && (
-				<>
-					{/* The scramble, then the solution moves in its place. Hidden ones keep their place too. */}
-					<div className={b('smart-rows')}>
+				<div className={b('smart-rows')}>
+					{/* Hidden moves keep their place. */}
+					<div className={b('smart-row')}>
+						{cubeView === 'hidden' && flash}
+						<div className={b('smart-moves', {hidden: state.isMoveMasked, waiting: scrambling})}>
+							<ScrambleMoveList moves={state.userAlg} matchStatus={algMatchStatus} useBlueMatch={useBlueMatch} />
+						</div>
+					</div>
+
+					{/* What to do now, in one place: the scramble, what is to be taken back, the first move. */}
+					<div className={b('smart-row', {todo: true})}>
 						{scrambleLine && (
-							<div className={b('smart-moves', {scramble: true, hidden: !scrambling})}>
+							<div className={b('smart-moves', {scramble: true, hidden: !scrambling || !!correctionText})}>
 								<span className={b('smart-scramble-label')}>{t('trainer.scramble_label')}</span>
 								<ScrambleMoveList
 									moves={scrambleLine.moves}
@@ -915,23 +931,18 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 								/>
 							</div>
 						)}
-						<div className={b('smart-moves', {hidden: state.isMoveMasked || scrambling})}>
-							<ScrambleMoveList moves={state.userAlg} matchStatus={algMatchStatus} useBlueMatch={useBlueMatch} />
+						<div className={b('study-line')}>
+							{state.smartPhase === 'ready' && !asked && (
+								<span className={b('timer-hint')}>
+									{t(linked ? 'trainer.ble_make_first_move' : 'trainer.drill.connect_title')}
+								</span>
+							)}
+							{correctionText && (
+								<span className={b('smart-correction')}>{t('trainer.smart_fix', {moves: correctionText})}</span>
+							)}
 						</div>
 					</div>
-
-					{/* One line for what to do now, always there. */}
-					<div className={b('study-line')}>
-						{state.smartPhase === 'ready' && !asked && (
-							<span className={b('timer-hint')}>
-								{t(linked ? 'trainer.ble_make_first_move' : 'trainer.drill.connect_title')}
-							</span>
-						)}
-						{correctionText && (
-							<span className={b('smart-correction')}>{t('trainer.smart_fix', {moves: correctionText})}</span>
-						)}
-					</div>
-				</>
+				</div>
 			)}
 		</div>
 	);

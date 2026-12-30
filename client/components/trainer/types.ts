@@ -68,6 +68,9 @@ export interface HoldingAsk {
 
 export type TrainerBackView = 'none' | 'side-by-side' | 'top-right';
 
+/** What stands in the cube's place while a smart cube is followed. */
+export type TrainerCubeView = '3d' | '2d' | 'hidden';
+
 export interface TrainerOptions {
 	randomOrder: boolean;
 	prioritizeSlow: boolean;
@@ -80,10 +83,14 @@ export interface TrainerOptions {
 	wakeLockEnabled: boolean;
 	flashingError: boolean;
 	showCaseName: boolean;
+	/** The strip's squares over the study screen. Without them: the place, how many are left and the arrows. */
+	showCaseBoxes: boolean;
 	whiteOnBottom: boolean;
 	showAllBleDevices: boolean;
 	/** Smart cube: the time counts from the moment the case comes up, not from the first turn. */
 	timeFromCase: boolean;
+	/** As picked. What is drawn: `shownCubeView` (util/trainer/cube_view.ts). */
+	cubeView: TrainerCubeView;
 	backView: TrainerBackView;
 	topFace: CubeFace;
 	frontFace: CubeFace;

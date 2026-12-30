@@ -12,6 +12,7 @@ import {onVisibilityChange} from '../../../util/app-visibility';
 import {useMe} from '../../../util/hooks/useMe';
 import {isAttackRecord, keepAttack, readAttackRecords} from '../../../util/trainer/attack_record';
 import {caseTitle} from '../../../util/trainer/case_rows';
+import {shownCubeView} from '../../../util/trainer/cube_view';
 import {attackClock, attackOver, attackResult, attackRound, newAttack} from '../../../util/trainer/drills/attack_round';
 import type {AttackResult, AttackRound} from '../../../util/trainer/drills/attack_round';
 import {endlessCards} from '../../../util/trainer/drills/create_drill';
@@ -142,7 +143,7 @@ export default function AttackScreen({category}: {category: AttackCategory}) {
 								<SkipForward size={18} weight="fill" aria-hidden="true" />
 								{t('trainer.attack.pass')}
 							</button>
-							<ToolButton tool={camera} />
+							{shownCubeView(state, 'attack') === '3d' && <ToolButton tool={camera} />}
 						</div>
 					</div>
 				)}

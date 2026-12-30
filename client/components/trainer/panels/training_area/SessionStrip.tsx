@@ -2,7 +2,7 @@
  * SessionStrip: the line over the study screen. The place in the round, the round's cases (solved
  * ones with a tick and their time, the ones still to come by their number only) with the arrows at
  * both ends, and what was solved since the study opened. With a single case there is no round: its
- * last times stand there instead.
+ * last times stand there instead. The member can switch the squares off (`showCaseBoxes`): the rest is one line.
  */
 import React, {useMemo, useRef} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -38,10 +38,11 @@ export default function SessionStrip({topFace, frontFace}: Props) {
 	const dbVersion = useTrainerDb();
 	const running = state.timerState === 'RUNNING';
 	const single = queue.length <= 1;
+	const boxes = state.options.showCaseBoxes;
 
 	// How many squares fit next to each other.
 	const rowRef = useRef<HTMLDivElement>(null);
-	const {width, tile: square, gap} = useStripRoom(rowRef, [single, !currentAlgorithm]);
+	const {width, tile: square, gap} = useStripRoom(rowRef, [single, !currentAlgorithm, boxes]);
 	const fits = square ? Math.floor((width + gap) / (square + gap)) : 0;
 
 	const lastTimes = useMemo(() => {
@@ -104,7 +105,7 @@ export default function SessionStrip({topFace, frontFace}: Props) {
 	);
 
 	return (
-		<div className={b('strip')}>
+		<div className={b('strip', {line: !boxes})}>
 			<div className={b('strip-place')}>
 				{single ? (
 					<>
@@ -113,9 +114,11 @@ export default function SessionStrip({topFace, frontFace}: Props) {
 					</>
 				) : (
 					<>
+						{!boxes && arrow('prev', queueIndex === 0)}
 						<span className={b('strip-count')}>
 							{queueIndex + 1}/{queue.length}
 						</span>
+						{!boxes && arrow('next')}
 						{round > 1 && <span className={b('strip-round')}>{t('trainer.study.round', {n: round})}</span>}
 						<span className={b('strip-left')}>
 							{left > 0 ? t('trainer.study.left', {count: left}) : t('trainer.study.last_case')}
@@ -124,33 +127,35 @@ export default function SessionStrip({topFace, frontFace}: Props) {
 				)}
 			</div>
 
-			<div className={b('strip-cases')}>
-				{!single && arrow('prev', queueIndex === 0)}
-				<div ref={rowRef} className={b('strip-row', {single})}>
-					{single ? (
-						<>
-							{lastTimes.map((record, i) => (
-								<div key={i} className={b('strip-tile')}>
-									<span className={b('strip-box')}>
-										{record.dnf ? 'DNF' : formatTrainerTime(getEffectiveTime(record) ?? 0)}
-									</span>
-								</div>
-							))}
-							{now}
-						</>
-					) : (
-						<>
-							{queue.slice(start, end).map((card, i) => tile(card, start + i))}
-							{more > 0 && (
-								<div key="more" className={b('strip-tile')}>
-									<span className={b('strip-box')}>+{more}</span>
-								</div>
-							)}
-						</>
-					)}
+			{boxes && (
+				<div className={b('strip-cases')}>
+					{!single && arrow('prev', queueIndex === 0)}
+					<div ref={rowRef} className={b('strip-row', {single})}>
+						{single ? (
+							<>
+								{lastTimes.map((record, i) => (
+									<div key={i} className={b('strip-tile')}>
+										<span className={b('strip-box')}>
+											{record.dnf ? 'DNF' : formatTrainerTime(getEffectiveTime(record) ?? 0)}
+										</span>
+									</div>
+								))}
+								{now}
+							</>
+						) : (
+							<>
+								{queue.slice(start, end).map((card, i) => tile(card, start + i))}
+								{more > 0 && (
+									<div key="more" className={b('strip-tile')}>
+										<span className={b('strip-box')}>+{more}</span>
+									</div>
+								)}
+							</>
+						)}
+					</div>
+					{!single && arrow('next')}
 				</div>
-				{!single && arrow('next')}
-			</div>
+			)}
 
 			<dl className={b('strip-session')}>
 				<div className={b('strip-solves')}>

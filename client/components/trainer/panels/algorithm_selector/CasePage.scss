@@ -148,13 +148,15 @@
 	}
 
 	&__filters {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		// The colours and the buttons go under the marks as one when a row cannot hold both.
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
 		gap: $zt-space-3 $zt-space-4;
 		padding: $zt-space-3 $zt-space-4;
 
 		@include bp-down($bp-lg) {
-			grid-template-columns: minmax(0, 1fr);
+			flex-flow: column;
 		}
 
 		@include bp-down($bp-md) {
@@ -188,7 +190,7 @@
 	}
 
 	&__groups {
-		grid-column: 1 / -1;
+		flex-basis: 100%;
 		align-items: center;
 	}
 
@@ -198,16 +200,8 @@
 		color: $zt-text-muted;
 	}
 
-	&__fields {
-		justify-content: flex-end;
-
-		&:empty {
-			display: none;
-		}
-
-		@include bp-down($bp-lg) {
-			justify-content: flex-start;
-		}
+	&__fields:empty {
+		display: none;
 	}
 
 	&__status,

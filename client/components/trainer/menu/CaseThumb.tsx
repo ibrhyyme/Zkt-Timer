@@ -4,6 +4,7 @@
  */
 import React from 'react';
 import type {ReactNode} from 'react';
+import {getEffectiveOrientation} from '../../../util/trainer/algorithm_engine';
 import {useLLPatternsReady} from '../../../util/trainer/ll_patterns';
 import {usePuzzlePatternsReady} from '../../../util/trainer/puzzle_patterns';
 import {useIsometricPatternsReady} from '../../../util/trainer/isometric_patterns';
@@ -18,7 +19,7 @@ interface Props {
 }
 
 export default function CaseThumb({info, className, children}: Props) {
-	const {topFace, frontFace} = useTrainerContext().state.options;
+	const {topFace, frontFace} = getEffectiveOrientation(useTrainerContext().state.options);
 	useLLPatternsReady();
 	usePuzzlePatternsReady();
 	useIsometricPatternsReady();

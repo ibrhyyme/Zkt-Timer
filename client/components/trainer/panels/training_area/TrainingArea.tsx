@@ -330,7 +330,7 @@ export default function TrainingArea() {
 			)}
 
 			<div
-				className={b('study-columns')}
+				className={b('study-columns', {scramble: useSmartCube})}
 				style={{'--study-cube-scale': studyCubeScale(options)} as React.CSSProperties}
 			>
 				<div className={b('training-main')} onClick={handleAreaTouch}>

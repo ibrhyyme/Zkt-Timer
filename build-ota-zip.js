@@ -5,7 +5,7 @@
  *   bundle-<semver>.zip   index.html at the zip root (Capgo requirement)
  *   files/<sha256>[.br]   every bundle file once, named by the SHA-256 of its content,
  *                         brotli-compressed when that makes it smaller
- *   latest.json           { version, file, manifest, release, min_native, built_at }
+ *   latest.json           { version, file, checksum, manifest, release, min_native, built_at }
  *
  * /api/ota/latest (server/app.ts) reads latest.json and answers the plugin's
  * update-check POST with both the zip `url` and the per-file `manifest`. Capgo
@@ -14,6 +14,10 @@
  * builtin assets, or its capgo_downloads cache, which earlier zip downloads also
  * fill). Manifest file_hash is the SHA-256 of the UNCOMPRESSED file: the plugin
  * strips `.br` from file_name, decompresses, then checks the hash.
+ *
+ * `checksum` is the SHA-256 of the zip, lowercase hex (iOS and Android both compare it
+ * case-sensitively). The plugin reads it only when the answer has no manifest;
+ * 8.54.2 refuses a zip without one (8.51.14 did not).
  *
  * The semver is 1.0.<epoch-seconds>: Capgo requires semver and
  * the epoch patch keeps it monotonically increasing across deploys. The underlying
@@ -89,6 +93,14 @@ async function buildFileManifest(bundleDir, filesDir) {
 	);
 }
 
+/** Zips bundleDir with index.html at the zip root and returns the zip's lowercase hex SHA-256. */
+function writeBundleZip(bundleDir, zipPath) {
+	const zip = new AdmZip();
+	zip.addLocalFolder(bundleDir);
+	zip.writeZip(zipPath);
+	return crypto.createHash('sha256').update(fs.readFileSync(zipPath)).digest('hex');
+}
+
 async function main() {
 	require('dotenv').config();
 
@@ -108,15 +120,14 @@ async function main() {
 	fs.rmSync(OUT_DIR, {recursive: true, force: true});
 	fs.mkdirSync(OUT_DIR, {recursive: true});
 
-	const zip = new AdmZip();
-	zip.addLocalFolder(BUNDLE); // adds contents at zip root → index.html at root
-	zip.writeZip(path.join(OUT_DIR, fileName));
+	const checksum = writeBundleZip(BUNDLE, path.join(OUT_DIR, fileName));
 
 	const files = await buildFileManifest(BUNDLE, path.join(OUT_DIR, FILES_SUBDIR));
 
 	const latest = {
 		version,
 		file: fileName,
+		checksum,
 		manifest: files.map(({file_name, file_hash, file}) => ({file_name, file_hash, file})),
 		release,
 		min_native: MIN_NATIVE_VERSION,
@@ -135,4 +146,4 @@ if (require.main === module) {
 	main();
 }
 
-module.exports = {buildFileManifest};
+module.exports = {buildFileManifest, writeBundleZip};

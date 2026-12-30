@@ -9,7 +9,7 @@ import type { CubeFace } from '../types';
  *   - 0..8:  U face
  *   - 9..17: F face
  *   - 18..26: R face
- *   - Each char: U/F/D/B/L/R (face color) or X (gray)
+ *   - Each char: U/F/D/B/L/R (face color), in small letters dimmed, or X (gray)
  *
  * Column-major → (row, col) mapping: index = col * 3 + row
  */
@@ -81,10 +81,12 @@ export default function CubeIsometricView({ pattern, topFace = 'U', frontFace = 
 		if (!pattern || pattern.length < 27) return null;
 
 		const mapping = computeMapping(topFace, frontFace);
-		const getColor = (face: string): string => {
+		const getColor = (letter: string): string => {
+			const face = letter.toUpperCase();
 			if (face === 'X') return FACE_COLORS.X;
 			return FACE_COLORS[mapping[face as CubeFace]] || FACE_COLORS[face] || FACE_COLORS.X;
 		};
+		const getOpacity = (letter: string) => (letter === letter.toUpperCase() ? 1 : 0.5);
 
 		const N = 3;
 		const cellDx = 20;
@@ -100,6 +102,7 @@ export default function CubeIsometricView({ pattern, topFace = 'U', frontFace = 
 			for (let col = 0; col < N; col++) {
 				const cmIdx = col * N + row;
 				const color = getColor(pattern[cmIdx]);
+				const opacity = getOpacity(pattern[cmIdx]);
 
 				// Cell corner points (clockwise: top, right, bottom, left)
 				const tl: Pt = [(N + col - row) * cellDx, (col + row) * cellDy];
@@ -109,7 +112,7 @@ export default function CubeIsometricView({ pattern, topFace = 'U', frontFace = 
 
 				const pts = shrinkPolygon([tl, tr, br, bl], shrink);
 				result.push(
-					<polygon key={`u${cmIdx}`} points={ptsToString(pts)} fill={color}
+					<polygon key={`u${cmIdx}`} points={ptsToString(pts)} fill={color} fillOpacity={opacity}
 						stroke="#222" strokeWidth={0.8} strokeLinejoin="round" />
 				);
 			}
@@ -122,6 +125,7 @@ export default function CubeIsometricView({ pattern, topFace = 'U', frontFace = 
 			for (let col = 0; col < N; col++) {
 				const cmIdx = col * N + row;
 				const color = getColor(pattern[9 + cmIdx]);
+				const opacity = getOpacity(pattern[9 + cmIdx]);
 
 				const ox = col * cellDx;
 				const oy = N * cellDy + col * cellDy + row * cellH;
@@ -133,7 +137,7 @@ export default function CubeIsometricView({ pattern, topFace = 'U', frontFace = 
 
 				const pts = shrinkPolygon([tl, tr, br, bl], shrink);
 				result.push(
-					<polygon key={`f${cmIdx}`} points={ptsToString(pts)} fill={color}
+					<polygon key={`f${cmIdx}`} points={ptsToString(pts)} fill={color} fillOpacity={opacity}
 						stroke="#222" strokeWidth={0.8} strokeLinejoin="round" />
 				);
 			}
@@ -146,6 +150,7 @@ export default function CubeIsometricView({ pattern, topFace = 'U', frontFace = 
 			for (let col = 0; col < N; col++) {
 				const cmIdx = col * N + row;
 				const color = getColor(pattern[18 + cmIdx]);
+				const opacity = getOpacity(pattern[18 + cmIdx]);
 
 				const ox = N * cellDx + col * cellDx;
 				const oy = 2 * N * cellDy - col * cellDy + row * cellH;
@@ -157,7 +162,7 @@ export default function CubeIsometricView({ pattern, topFace = 'U', frontFace = 
 
 				const pts = shrinkPolygon([tl, tr, br, bl], shrink);
 				result.push(
-					<polygon key={`r${cmIdx}`} points={ptsToString(pts)} fill={color}
+					<polygon key={`r${cmIdx}`} points={ptsToString(pts)} fill={color} fillOpacity={opacity}
 						stroke="#222" strokeWidth={0.8} strokeLinejoin="round" />
 				);
 			}

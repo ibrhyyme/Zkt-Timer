@@ -1,6 +1,6 @@
 /**
  * CaseFilters: what the case table shows. The mark (all, not learned, learning, learned, slow),
- * the groups, and for one category its F2L slot and the colours the cases are drawn in. A phone puts the first in one
+ * the groups, one category's F2L slot, and the colours the cases are drawn in. A phone puts the first in one
  * row that scrolls sideways and the groups in a menu, so the table starts on the first screen.
  */
 import React from 'react';
@@ -10,7 +10,7 @@ import {useTranslation} from 'react-i18next';
 import {CaretDown, Check} from 'phosphor-react';
 import block from '../../../../styles/bem';
 import useExclusiveDropdown from '../../../../util/hooks/useExclusiveDropdown';
-import {getAdjacentFaces, getDefaultFrontFace, isCubeShapePuzzle, isTopFaceOnlyCategory} from '../../../../util/trainer/algorithm_engine';
+import {colourChoices, getAdjacentFaces, getEffectiveOrientation, pickColour} from '../../../../util/trainer/algorithm_engine';
 import {F2L_SLOTS, STATUS_FILTERS, namedGroups, statusCounts} from '../../../../util/trainer/case_rows';
 import type {CaseFilter, CaseRow, F2LSlot, StatusFilter} from '../../../../util/trainer/case_rows';
 import {subsetLabel} from '../../../../util/trainer/subset_label';
@@ -119,8 +119,8 @@ interface Props {
 	groupName: string;
 	/** With the F2L slot to pick from. */
 	slots?: boolean;
-	/** The category whose colours can be picked. */
-	coloursOf?: string;
+	/** The categories whose colours can be picked. */
+	coloursOf?: string[];
 	filter: CaseFilter;
 	onFilter: (change: Partial<CaseFilter>) => void;
 	phone: boolean;
@@ -131,11 +131,11 @@ interface Props {
 export default function CaseFilters({rows, groupName, slots = false, coloursOf, filter, onFilter, phone, actions}: Props) {
 	const {t} = useTranslation();
 	const {state, dispatch} = useTrainerContext();
-	const {options} = state;
+	const {topFace, frontFace} = getEffectiveOrientation(state.options);
 	const counts = statusCounts(rows);
 	const groups = namedGroups(rows);
 	const groupMenu = phone || groups.length > MAX_GROUP_CHIPS;
-	const cube = !!coloursOf && isCubeShapePuzzle(coloursOf);
+	const colours = colourChoices(coloursOf ?? []);
 	const faceOptions = (faces: CubeFace[]) =>
 		faces.map((face) => {
 			const name = t(`trainer.face_${face.toLowerCase()}`);
@@ -149,11 +149,8 @@ export default function CaseFilters({rows, groupName, slots = false, coloursOf, 
 			return {value: face, label: colored(name), short: colored(name.replace(/\s*[(（].*$/, ''))};
 		});
 
-	const pickTop = (topFace: string) => {
-		const top = topFace as CubeFace;
-		const front = getAdjacentFaces(top).includes(options.frontFace) ? options.frontFace : getDefaultFrontFace(top);
-		dispatch({type: 'SET_OPTIONS', payload: {topFace: top, frontFace: front}});
-	};
+	const pick = (side: 'top' | 'front') => (face: string) =>
+		dispatch({type: 'SET_OPTIONS', payload: pickColour(state.options, side, face as CubeFace)});
 
 	return (
 		<div className={b('filters')}>
@@ -176,8 +173,8 @@ export default function CaseFilters({rows, groupName, slots = false, coloursOf, 
 				{groups.length && groupMenu ? (
 					<GroupMenu name={groupName} groups={groups} picked={filter.groups} onChange={(picked) => onFilter({groups: picked})} />
 				) : null}
-				{cube ? (
-					<Choice name={t('trainer.top_layer')} value={options.topFace} options={faceOptions(FACES)} onChange={pickTop} />
+				{colours.top ? (
+					<Choice name={t('trainer.top_layer')} value={topFace} options={faceOptions(FACES)} onChange={pick('top')} />
 				) : null}
 				{slots && rows.some((row) => row.slot) ? (
 					<Choice
@@ -190,12 +187,12 @@ export default function CaseFilters({rows, groupName, slots = false, coloursOf, 
 						onChange={(slot) => onFilter({slot: (slot || null) as F2LSlot | null})}
 					/>
 				) : null}
-				{cube && !isTopFaceOnlyCategory(coloursOf) ? (
+				{colours.front ? (
 					<Choice
 						name={t('trainer.front_layer')}
-						value={options.frontFace}
-						options={faceOptions(getAdjacentFaces(options.topFace))}
-						onChange={(face) => dispatch({type: 'SET_OPTIONS', payload: {frontFace: face as CubeFace}})}
+						value={frontFace}
+						options={faceOptions(getAdjacentFaces(topFace))}
+						onChange={pick('front')}
 					/>
 				) : null}
 				{phone ? null : actions}

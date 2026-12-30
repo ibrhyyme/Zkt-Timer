@@ -455,6 +455,28 @@ $study-done-color: rgba(var(--text-color), 0.38);
 		display: none;
 	}
 
+	// Without the squares: one line, the arrows beside the place they change.
+	&__strip--line {
+		grid-template-columns: auto minmax(0, 1fr);
+		height: 52px;
+	}
+
+	&__strip--line &__strip-place {
+		flex-wrap: nowrap;
+		align-items: center;
+		white-space: nowrap;
+	}
+
+	&__strip--line &__strip-arrow {
+		height: $zt-control-h-lg;
+	}
+
+	&__strip--line &__strip-session {
+		display: flex;
+		justify-content: flex-end;
+		gap: $zt-space-5;
+	}
+
 	@include bp-down($bp-md) {
 		&__strip {
 			grid-template-columns: minmax(0, 1fr) auto;
@@ -554,6 +576,32 @@ $study-done-color: rgba(var(--text-color), 0.38);
 			height: 39px;
 			margin: 0 -7px;
 		}
+
+		&__strip--line {
+			grid-template-columns: auto minmax(0, 1fr);
+		}
+
+		&__strip--line &__strip-place {
+			height: 36px;
+			overflow: visible;
+		}
+
+		&__strip--line &__strip-round ~ &__strip-left {
+			display: inline;
+		}
+
+		// A number that does not fit beside the place stays out of sight, whole: it wraps below the edge.
+		&__strip--line &__strip-session {
+			flex-wrap: wrap;
+			gap: 0 $zt-space-2;
+			height: 1.35em;
+			overflow: hidden;
+			font-size: 0.8125rem;
+
+			&::before {
+				content: '';
+			}
+		}
 	}
 
 	// ==================== The case and its times ====================
@@ -561,7 +609,8 @@ $study-done-color: rgba(var(--text-color), 0.38);
 	// time and the icons under it are in sight too; with the longest holding line and an algorithm of
 	// two lines on a small phone, still the time. Never larger than its setting.
 	&__study-columns {
-		--study-cube: clamp(140px, min(436px * var(--study-cube-scale, 1), (100cqh - 306px - var(--study-notice, 0px)) / #{1 - $cube-rim-top - $cube-rim-hold}), 100cqw);
+		--study-room: 100cqh - var(--study-notice, 0px) - var(--study-scramble, 0px) + var(--study-strip, 0px);
+		--study-cube: clamp(140px, min(436px * var(--study-cube-scale, 1), (var(--study-room) - 306px) / #{1 - $cube-rim-top - $cube-rim-hold}), 100cqw);
 		display: grid;
 		grid-template-columns: 290px minmax(0, 1fr) 290px;
 		align-items: start;
@@ -574,7 +623,7 @@ $study-done-color: rgba(var(--text-color), 0.38);
 
 		// One column: the case and the icons under it, its numbers in a row, the last solves, the chart.
 		@include bp-down($bp-lg) {
-			--study-cube: clamp(140px, min(436px * var(--study-cube-scale, 1), (100cqh - 350px - var(--study-notice, 0px)) / #{1 - $cube-rim-top - $cube-rim-hold}), 100cqw);
+			--study-cube: clamp(140px, min(436px * var(--study-cube-scale, 1), (var(--study-room) - 350px) / #{1 - $cube-rim-top - $cube-rim-hold}), 100cqw);
 			display: flex;
 			flex-direction: column;
 			align-items: stretch;
@@ -583,7 +632,7 @@ $study-done-color: rgba(var(--text-color), 0.38);
 
 		@include bp-down($bp-md) {
 			--study-cube-max: 316px;
-			--study-cube: clamp(140px, min(var(--study-cube-max) * var(--study-cube-scale, 1), (100cqh - 311px - var(--study-notice, 0px)) / #{1 - $cube-rim-top-phone - $cube-rim-hold}), 100cqw);
+			--study-cube: clamp(140px, min(var(--study-cube-max) * var(--study-cube-scale, 1), (var(--study-room) - 311px) / #{1 - $cube-rim-top-phone - $cube-rim-hold}), 100cqw);
 			padding-top: 10px;
 		}
 
@@ -591,11 +640,29 @@ $study-done-color: rgba(var(--text-color), 0.38);
 		@media (min-width: $bp-sm) and (max-width: $bp-md) {
 			--study-cube-max: 380px;
 		}
+
+		// With a smart cube the scramble has a row under the algorithm's, the line for what to do now is in it.
+		&--scramble {
+			--study-scramble: 50px;
+
+			@include bp-down($bp-md) {
+				--study-scramble: 42px;
+			}
+		}
 	}
 
 	// The notice of a mixed set stands above: the cube gives it the room until it is closed.
 	&__set-notice + .#{$namespace}-trainer__study-columns {
 		--study-notice: 64px;
+	}
+
+	// The strip in one line gives its squares' room to the cube.
+	&__strip--line ~ &__study-columns {
+		--study-strip: 40px;
+
+		@include bp-down($bp-md) {
+			--study-strip: 33px;
+		}
 	}
 
 	&__training-main {
@@ -806,6 +873,33 @@ $study-done-color: rgba(var(--text-color), 0.38);
 		}
 	}
 
+	// The case flat, between the empty rims: as large as the 3D cube is to the eye.
+	&__smart-picture {
+		position: relative;
+		top: #{$cube-rim-top * 100% + 3%};
+		width: 74%;
+		height: 74%;
+		margin: 0 auto;
+
+		@include bp-down($bp-md) {
+			top: #{$cube-rim-top-phone * 100% + 4%};
+			width: 77%;
+			height: 77%;
+		}
+
+		// Beside it the case from behind, as large as fits: a pair is to be put in there.
+		&--two {
+			display: grid;
+			grid-template-columns: 76fr 44fr;
+			align-items: center;
+			gap: $zt-space-3;
+			left: 50%;
+			width: min(var(--study-cube) * 1.24, 100cqw);
+			margin: 0;
+			transform: translateX(-50%);
+		}
+	}
+
 	// How to hold the cube. Hidden, it keeps its place, in the empty rim under the lowest corner.
 	&__smart-hold {
 		position: relative;
@@ -916,7 +1010,7 @@ $study-done-color: rgba(var(--text-color), 0.38);
 		--case-cube: calc(var(--study-cube) * 0.92);
 
 		@include bp-up($bp-md) {
-			--case-cube: min(var(--study-cube) * 0.92, (100cqh - 363px) / 0.91);
+			--case-cube: min(var(--study-cube) * 0.92, (var(--study-room) - 363px) / 0.91);
 		}
 
 		width: var(--case-cube);
@@ -942,6 +1036,7 @@ $study-done-color: rgba(var(--text-color), 0.38);
 
 	// ── The moves ──
 	&__smart-rows,
+	&__smart-row,
 	&__smart-moves,
 	&__training-main-alg code {
 		font-family: $zt-font-mono;
@@ -953,17 +1048,52 @@ $study-done-color: rgba(var(--text-color), 0.38);
 		}
 	}
 
-	// The scramble and the algorithm lie in one place: nothing moves when one takes over from the
-	// other. Two lines are kept, whatever their length: what comes next can be shorter.
-	&__smart-rows {
+	// Two lines are kept, whatever the length of the moves: what comes next can be shorter, and nothing
+	// below moves.
+	&__smart-row {
+		position: relative;
 		display: grid;
+		align-content: center;
 		justify-items: center;
 		max-width: 100%;
 		min-height: 2.7em;
 
 		> * {
 			grid-area: 1 / 1;
-			align-content: center;
+		}
+
+		// Only where there is a scramble it is higher than the line.
+		&--todo {
+			min-height: 0;
+		}
+
+		// Words, in the page's own size.
+		&--todo > .#{$namespace}-trainer__study-line {
+			font-size: 0.9375rem;
+			font-weight: 500;
+		}
+	}
+
+	// The algorithm and what is to be done now, one right under the other.
+	&__smart-rows {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		max-width: 100%;
+	}
+
+	// With a scramble, room for two lines of each, however they share it.
+	&__study-columns--scramble &__smart-rows {
+		min-height: calc(5.4em + #{$zt-space-2});
+		margin-bottom: $zt-space-2;
+	}
+
+	&__study-columns--scramble &__smart-row {
+		align-content: start;
+		min-height: 0;
+
+		&--todo {
+			margin-top: $zt-space-2;
 		}
 	}
 
@@ -1014,6 +1144,16 @@ $study-done-color: rgba(var(--text-color), 0.38);
 
 		&--hidden {
 			visibility: hidden;
+		}
+
+		// The cube is still being scrambled: to be read, no move of it is to be made yet.
+		&--waiting {
+			opacity: 0.6;
+
+			.#{$namespace}-timer-scramble__turn.#{$namespace}-timer-scramble__turn--current {
+				font-weight: 600;
+				transform: none;
+			}
 		}
 
 		@include bp-down($bp-md) {

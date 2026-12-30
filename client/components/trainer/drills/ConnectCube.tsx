@@ -4,6 +4,7 @@ import {useTranslation} from 'react-i18next';
 import block from '../../../styles/bem';
 import CaseCube from '../common/CaseCube';
 import CubeConnectButton from '../hub/CubeConnectButton';
+import {getEffectiveOrientation} from '../../../util/trainer/algorithm_engine';
 import {useTrainerContext} from '../TrainerContext';
 import './Drill.scss';
 
@@ -12,7 +13,7 @@ const b = block('trainer-drill');
 /** `picture`: null while it is read. */
 export default function ConnectCube({picture}: {picture: {category: string; algorithm: string} | null}) {
 	const {t} = useTranslation();
-	const {topFace, frontFace} = useTrainerContext().state.options;
+	const {topFace, frontFace} = getEffectiveOrientation(useTrainerContext().state.options);
 
 	return (
 		<div className={b('connect')}>

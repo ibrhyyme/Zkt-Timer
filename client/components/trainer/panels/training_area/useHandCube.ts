@@ -33,8 +33,8 @@ export interface HandCube {
 	pad: Omit<CameraPadProps, 'low'>;
 }
 
-/** `draw` puts the case on a cube that was just built. */
-export function useHandCube(draw: (cube: CubeRenderer) => void): HandCube {
+/** `draw` puts the case on a cube that was just built. None is built while it is not `wanted`. */
+export function useHandCube(draw: (cube: CubeRenderer) => void, wanted = true): HandCube {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const cubeRef = useRef<CubeRenderer | null>(null);
 	const stanceRef = useRef(new THREE.Quaternion());
@@ -101,12 +101,12 @@ export function useHandCube(draw: (cube: CubeRenderer) => void): HandCube {
 		fit();
 	}, [fit]);
 
-	// Built once, on the client. It draws only when something changes (a turn, the gyro, the
+	// Built when it is wanted, on the client. It draws only when something changes (a turn, the gyro, the
 	// case), so a cube lying still costs nothing; the gyro eases in the renderer, a quarter of
 	// the way per frame, as the old loop did.
 	useEffect(() => {
 		const container = containerRef.current;
-		if (!container) return undefined;
+		if (!wanted || !container) return undefined;
 		let cube: CubeRenderer;
 		try {
 			cube = new CubeRenderer({
@@ -140,7 +140,7 @@ export function useHandCube(draw: (cube: CubeRenderer) => void): HandCube {
 			cube.dispose();
 			if (cubeRef.current === cube) cubeRef.current = null;
 		};
-	}, [showBack, fit]);
+	}, [wanted, showBack, fit]);
 
 	useEffect(() => {
 		cubeRef.current?.setFaceColors(faceColorsRef.current);

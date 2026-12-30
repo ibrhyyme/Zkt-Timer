@@ -10,6 +10,7 @@ import {useTranslation} from 'react-i18next';
 import {X} from 'phosphor-react';
 import block from '../../../../styles/bem';
 import {openModal} from '../../../../actions/general';
+import {getEffectiveOrientation} from '../../../../util/trainer/algorithm_engine';
 import {filterRows, sortRows} from '../../../../util/trainer/case_rows';
 import type {CaseFilter, CaseRow, CaseSort} from '../../../../util/trainer/case_rows';
 import {useIsometricPatternsReady} from '../../../../util/trainer/isometric_patterns';
@@ -102,7 +103,7 @@ export default function CaseBrowser({
 }: Props) {
 	const {t} = useTranslation();
 	const dispatch = useDispatch();
-	const {topFace, frontFace} = useTrainerContext().state.options;
+	const {topFace, frontFace} = getEffectiveOrientation(useTrainerContext().state.options);
 	const beside = useBreakpoint(WIDE) && !sheetOnly;
 	const llReady = useLLPatternsReady();
 	const puzzleReady = usePuzzlePatternsReady();
