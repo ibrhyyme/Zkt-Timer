@@ -37,7 +37,7 @@ import {algToId} from '../../../../util/trainer/algorithm_engine';
 import {cubeTimestampLinearFit} from '../../../../util/smart_cube_timing';
 import {onVisibilityChange} from '../../../../util/app-visibility';
 import type {KPattern} from 'cubing/kpuzzle';
-import type {HoldingAsk, SmartTurn} from '../../types';
+import type {CubeFace, HoldingAsk, SmartTurn} from '../../types';
 import * as THREE from 'three';
 import {useSettings} from '../../../../util/hooks/useSettings';
 import {useGeneral} from '../../../../util/hooks/useGeneral';
@@ -389,7 +389,7 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 		const now = Date.now();
 		awaitingBaselineRef.current = false;
 		const gyro = gyroViewRef.current!;
-		gyro.turned(now, setup.isAtStart());
+		gyro.turned(now, setup.isAtStart(), turn[0] as CubeFace);
 		setup.turn(turn, now, gyro.heldAs(HOLDINGS));
 		followScramble();
 	}, [followScramble]);
@@ -437,7 +437,7 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 		reportedBaselineRef.current = false;
 		const gyro = gyroViewRef.current!;
 		const begins = tracker.isAtStart();
-		const doubt = gyro.turned(now, begins);
+		const doubt = gyro.turned(now, begins, smartTurn.turn[0] as CubeFace);
 		// A last layer case may be begun with any front: a turn that fits another one is wrong only
 		// where the shown one is seen in the hand.
 		const anyFront = begins && isLLCategory(caseViewRef.current?.category ?? '');
@@ -491,9 +491,8 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 			setPending(result.undecided ? 'front' : result.partial ? 'half' : null);
 		}
 
-		if (result.completed) {
-			handleSolveComplete();
-		}
+		if (result.bad.length === 0) gyro.keep(tracker.heldInAttempt());
+		if (result.completed) handleSolveComplete();
 	}, [dispatch, setBad, startTimer, handleSolveComplete, showHolding, updateAsk, processScrambleTurn]);
 
 	// -- Gyro subscription helper --
@@ -560,6 +559,7 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 				const report = tracker.reportState(faceletStr);
 				if (report.frontChanged) showHolding(tracker.getHolding(), tracker.getHeldNow() ?? tracker.getHolding());
 				if (report.completed) {
+					gyroViewRef.current!.keep(tracker.heldInAttempt());
 					lastTurnDueRef.current = true;
 					handleSolveCompleteRef.current();
 				}
@@ -639,7 +639,7 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 			const ways = holdingsWithTop(chosen.topFace);
 			// After many slices the sensor's heading can be a quarter off: what it saw as the case was begun
 			// tells the front, if that algorithm leaves the cube as it was held.
-			const sliced = finder.hadManySlices();
+			const sliced = gyro.isUpright() ? gyro.hadManySlices() : finder.hadManySlices();
 			const heldNow = finder.getHeldNow();
 			const stayed = !!heldNow && sameHolding(heldNow, finder.getHolding());
 			const seen = !sliced || stayed ? gyro.heldAs(ways, sliced) : null;
@@ -678,7 +678,9 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 			const left = finder.getLeft();
 			startsRef.current = startHoldings(holdings[0], scramble ? [] : algMoves);
 			const goesOn = !!left && sameHolding(left, holdings[0]);
-			gyro.load(startsRef.current, goesOn, sliced && !away);
+			const followed = finder.solvedAsWritten();
+			const wasSolved = followed || finder.solvedOtherWay();
+			gyro.load(startsRef.current, goesOn, {solved: wasSolved, followed, sliced: sliced && !away});
 
 			// Expected states from the current cube state (reflects the physical cube via FACELETS
 			// when BLE is connected; solved if nothing is known yet), progress cleared.
@@ -743,7 +745,10 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 				load(target ? [holding, ...holdingsWithTop(holding.topFace).filter(solvesFrom)] : holdings);
 				startsRef.current = startHoldings(holding, algMoves);
 				if (wasMade) gyroViewRef.current?.followed([holding], true);
-				gyroViewRef.current?.load(startsRef.current, wasMade || (!!left && sameHolding(left, holding)));
+				gyroViewRef.current?.load(startsRef.current, wasMade || (!!left && sameHolding(left, holding)), {
+					solved: wasMade || wasSolved,
+					followed: wasMade || followed,
+				});
 				awaitingBaselineRef.current = true;
 				updateAsk();
 				showCase();
@@ -854,7 +859,9 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 	const handleResetGyro = useCallback(() => {
 		// Held as the case is shown, or will be once it rests with the right colour on top.
 		const view = caseViewRef.current;
-		if (view) gyroViewRef.current?.reset(startsIn(view.holding));
+		const gyro = gyroViewRef.current;
+		if (smartPhaseRef.current === 'solving' && gyro?.isUpright()) gyro.straighten(trackerRef.current!.heldInAttempt());
+		else if (view) gyro?.reset(startsIn(view.holding));
 		updateAsk();
 	}, [startsIn, updateAsk]);
 
@@ -885,7 +892,7 @@ export default function TrainerSmartCube({drilled, tell, bare = false}: TrainerS
 				{options.flashingError && flashKey > 0 && !bare && (
 					<div key={flashKey} className={b('error-flash')} />
 				)}
-				{state.showCameraPad && !bare && <CameraPad low={secondCube} {...pad} />}
+				{state.showCameraPad && <CameraPad low={secondCube} {...pad} />}
 			</div>
 
 			<HoldLine hold={hold} asked={asked} />

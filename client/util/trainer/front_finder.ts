@@ -40,6 +40,7 @@ import {
 	sliceOf,
 	type Holding,
 } from './holding';
+import {MANY_SLICES} from './gyro_view';
 import {SmartAlgTracker, type CubeStateOps, type SmartMoveResult, type SmartMoveVerdict} from './smart_alg_tracker';
 import type {CubeFace} from '../../components/trainer/types';
 
@@ -67,9 +68,6 @@ export interface FrontFinderResult extends Omit<SmartMoveResult, 'verdict'> {
 	/** The attempt began so many U turns earlier: the last ones that moved its start (moveStart). */
 	givenBack: number;
 }
-
-/** Quarters of a slice: a U perm has six, two single ones cost the sensor less than a hand's lean. */
-const MANY_SLICES = 4;
 
 interface Candidate<S> {
 	holding: Holding;
@@ -169,6 +167,12 @@ export class FrontFinder<S> {
 		return this.heldAfter()[0] ?? null;
 	}
 
+	/** How the turns of this attempt have the cube: as it is shown, until something of the algorithm is done. */
+	heldInAttempt(): Holding {
+		const isBegun = this.done || !!this.candidates[this.shown]?.last?.matchedCount;
+		return (isBegun && this.getHeldNow()) || this.getHolding();
+	}
+
 	/** How the last case left the cube, as nextHoldings goes on from there. Null when the next one starts as chosen. */
 	getLeft(): Holding | null {
 		return this.held[0] ?? null;
@@ -230,6 +234,11 @@ export class FrontFinder<S> {
 	solvedOtherWay(): boolean {
 		const shown = this.candidates[this.shown];
 		return this.done && !!shown && (shown.open > 0 || shown.bypassed);
+	}
+
+	/** The case is solved with the algorithm's own turns. */
+	solvedAsWritten(): boolean {
+		return this.done && !this.solvedOtherWay();
 	}
 
 	/**

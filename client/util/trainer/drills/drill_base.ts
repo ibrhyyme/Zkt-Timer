@@ -59,6 +59,14 @@ export abstract class DrillBase<View, Settings> implements Drill<View, Settings>
 
 	see(_holding: Holding): void {}
 
+	/** The algorithm that ended last was made as written: its turns say how the cube is held after it. */
+	asWritten = false;
+
+	/** How the turns have the cube in the hand now, null where they do not tell. */
+	heldNow(): Holding | null {
+		return null;
+	}
+
 	abstract readonly chosen: Holding;
 	abstract retry(): void;
 	abstract finish(): void;

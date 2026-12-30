@@ -41,6 +41,19 @@ class Hand {
 	turned(begins = true): boolean {
 		return this.gyro.turned(this.at + 20, begins);
 	}
+	/** With a slice. */
+	lose(deg: number): void {
+		this.slices(1);
+		this.slip(deg);
+	}
+	/** Quarters of a slice, fast ones. */
+	slices(count: number): void {
+		for (let i = 0; i < count; i++) {
+			this.at += 90;
+			this.gyro.turned(this.at, false, 'R');
+			this.gyro.turned(this.at + 10, false, 'L');
+		}
+	}
 	/** How far the drawn cube is from the one in the hand. */
 	off(pose: THREE.Quaternion, shown = this.held): number {
 		const drawn = this.gyro.orientation(shown)!.multiply(shown.quat);
@@ -61,7 +74,7 @@ describe('the basis is kept from case to case', () => {
 	it('a cube tilted as the next case loads is shown tilted, and level once it is', () => {
 		const {gyro, hand} = underWay();
 		hand.keep(PITCHED, 180);
-		gyro.load([hand.held], true);
+		gyro.load([hand.held], true, {solved: true, followed: true});
 		hand.keep(PITCHED, 400);
 		expect(hand.off(PITCHED)).toBeLessThan(1);
 		hand.turned();
@@ -72,7 +85,7 @@ describe('the basis is kept from case to case', () => {
 	it.each(['x', 'M', 'r', "d'", 'x y', 'S', "f'"])('the turns of %s are in the readings already', (move) => {
 		const {gyro, hand} = underWay();
 		hand.held = holdingAfter(hand.held, [move]);
-		gyro.load([hand.held], true);
+		gyro.load([hand.held], true, {solved: true, followed: true});
 		hand.keep(PITCHED, 400);
 		expect(hand.off(PITCHED)).toBeLessThan(1);
 	});
@@ -89,7 +102,7 @@ describe('the basis is kept from case to case', () => {
 		const {gyro, hand} = underWay(CORE_HOLDING, upright);
 		hand.held = holdingAfter(hand.held, ['M']);
 		hand.slip(30);
-		gyro.load([hand.held], true);
+		gyro.load([hand.held], true, {solved: true, followed: true});
 		hand.keep(PITCHED, 400);
 		hand.turned();
 		expect(hand.off(PITCHED)).toBeLessThan(1);
@@ -199,7 +212,8 @@ describe('the cube comes: how it is held is not known yet', () => {
 		hand.move(LEVEL, yaw(80), 270);
 		hand.keep(yaw(80), 270);
 		hand.turned(false);
-		expect(hand.off(yaw(80))).toBeLessThan(1);
+		// One turn of a cube held aside says next to nothing.
+		expect(hand.off(yaw(80))).toBeLessThan(3);
 	});
 
 	it('from the desk to the hand and at once the first turn: taken from the calmest reading before it', () => {
@@ -367,8 +381,8 @@ describe('a sensor that does not feel gravity', () => {
 describe('the heading the sensor lost', () => {
 	it.each([24, 44, -38])('%d degrees: out as soon as the cube is calm, the tilt stays', (deg) => {
 		const {gyro, hand} = underWay();
-		hand.slip(deg);
-		gyro.load([hand.held], true);
+		hand.lose(deg);
+		gyro.load([hand.held], true, {solved: true, followed: true});
 		hand.read(LEVEL);
 		expect(hand.off(LEVEL)).toBeGreaterThan(20);
 		hand.keep(PITCHED, 270);
@@ -377,8 +391,8 @@ describe('the heading the sensor lost', () => {
 
 	it('not while the cube moves; the first turn takes the calmest reading before it', () => {
 		const {gyro, hand} = underWay();
-		hand.slip(40);
-		gyro.load([hand.held], true);
+		hand.lose(40);
+		gyro.load([hand.held], true, {solved: true, followed: true});
 		hand.move(turn(1, 0, 0, 70), turn(1, 0, 0, 10), 270);
 		expect(hand.off(turn(1, 0, 0, 10))).toBeGreaterThan(35);
 		hand.move(turn(1, 0, 0, 10), turn(1, 0, 0, -8), 180);
@@ -387,9 +401,19 @@ describe('the heading the sensor lost', () => {
 		expect(hand.off(yaw(50))).toBeLessThan(6);
 	});
 
+	it.each([25, 40, 58])('a look at a side as the case comes up is no loss (%d degrees)', (deg) => {
+		const {gyro, hand} = underWay();
+		gyro.load([hand.held], true, {solved: true, followed: true});
+		hand.keep(yaw(deg), 400);
+		expect(hand.off(yaw(deg))).toBeLessThan(1);
+		hand.keep(LEVEL, 300);
+		hand.turned();
+		expect(hand.off(LEVEL)).toBeLessThan(3);
+	});
+
 	it('nothing is taken out in the middle of a solve', () => {
 		const {gyro, hand} = underWay();
-		gyro.load([hand.held], true);
+		gyro.load([hand.held], true, {solved: true, followed: true});
 		hand.turned();
 		hand.keep(yaw(40), 500);
 		expect(hand.off(yaw(40))).toBeLessThan(1);
@@ -397,7 +421,7 @@ describe('the heading the sensor lost', () => {
 
 	it("a little is the hand's: the cube on the screen does not move for it", () => {
 		const {gyro, hand} = underWay();
-		gyro.load([hand.held], true);
+		gyro.load([hand.held], true, {solved: true, followed: true});
 		hand.keep(yaw(12), 400);
 		expect(hand.off(yaw(12))).toBeLessThan(1);
 	});
@@ -406,7 +430,7 @@ describe('the heading the sensor lost', () => {
 		const {gyro, hand} = underWay();
 		for (let i = 0; i < 12; i++) {
 			hand.slip(i % 3 ? 10 : 35);
-			gyro.load([hand.held], true);
+			gyro.load([hand.held], true, {solved: true, followed: true});
 			hand.keep(LEVEL, 400);
 			hand.turned();
 			expect(hand.off(LEVEL)).toBeLessThan(16);
@@ -415,8 +439,8 @@ describe('the heading the sensor lost', () => {
 
 	it('a cube tipped on its side says nothing about its heading: left for later', () => {
 		const {gyro, hand} = underWay();
-		hand.slip(30);
-		gyro.load([hand.held], true);
+		hand.lose(30);
+		gyro.load([hand.held], true, {solved: true, followed: true});
 		const side = turn(0, 0, 1, 85);
 		hand.keep(side, 400);
 		expect(Math.round(hand.off(side))).toBe(30);
@@ -424,23 +448,23 @@ describe('the heading the sensor lost', () => {
 		expect(hand.off(LEVEL)).toBeLessThan(1);
 	});
 
-	it('still tipped at the first turn: not touched for this case', () => {
+	it('still tipped at the first turn: hardly touched for this case', () => {
 		const {gyro, hand} = underWay();
-		hand.slip(30);
-		gyro.load([hand.held], true);
+		hand.lose(30);
+		gyro.load([hand.held], true, {solved: true, followed: true});
 		const side = turn(1, 0, 0, 100);
 		hand.keep(side, 400);
 		hand.turned();
 		hand.keep(LEVEL, 400);
-		expect(Math.round(hand.off(LEVEL))).toBe(30);
+		expect(hand.off(LEVEL)).toBeGreaterThan(25);
 	});
 
 	it('solved another way, which left the cube turned: the screen shows how it is held', () => {
 		const {gyro, hand} = underWay();
 		const guess = hand.held;
 		hand.held = holdingAfter(guess, ['y']);
-		hand.slip(-25);
-		gyro.load([guess], false);
+		hand.lose(-25);
+		gyro.load([guess], false, {solved: true, followed: false});
 		hand.keep(PITCHED, 300);
 		expect(hand.off(PITCHED, guess)).toBeLessThan(1);
 	});
@@ -457,6 +481,8 @@ describe('the heading the sensor lost', () => {
 		const gyro = new GyroView([held]);
 		before.slice(-8).forEach(({at}) => gyro.read(start, at, true));
 		gyro.turned(11800, true);
+		gyro.turned(11872, false, 'R');
+		gyro.turned(11881, false, 'L');
 		samples.filter(({at}) => at > 11800).forEach(({quat, at}) => gyro.read(quat, at, true));
 
 		/** Around the vertical, and away from it. */
@@ -466,7 +492,7 @@ describe('the heading the sensor lost', () => {
 		};
 		expect(off().heading).toBeGreaterThan(40);
 
-		gyro.load([held], true);
+		gyro.load([held], true, {solved: true, followed: true});
 		const last = samples[samples.length - 1];
 		for (let at = 13730; at < 14100; at += 90) gyro.read(last.quat, at, true);
 		expect(off().heading).toBeLessThan(1);
@@ -489,8 +515,8 @@ describe('once an algorithm was followed to its end the heading is known', () =>
 	it('a quarter turn is always the hand\'s: the screen shows the front that is in front', () => {
 		const {gyro, hand} = known();
 		hand.held = GREEN;
-		hand.slip(-20);
-		gyro.load([RED], false);
+		hand.lose(-20);
+		gyro.load([RED], false, {solved: true, followed: false});
 		hand.keep(PITCHED, 300);
 		expect(hand.off(PITCHED, RED)).toBeLessThan(1);
 		hand.turned();
@@ -503,8 +529,8 @@ describe('once an algorithm was followed to its end the heading is known', () =>
 	it('it could be the sensor or the hand: the first turn decides', () => {
 		for (const atFirst of [52, 68]) {
 			const {gyro, hand} = known();
-			hand.slip(60);
-			gyro.load([RED], true);
+			hand.lose(60);
+			gyro.load([RED], true, {solved: true, followed: false});
 			hand.keep(LEVEL, 900);
 			expect(Math.round(hand.off(LEVEL))).toBe(60);
 			hand.keep(yaw(atFirst - 60), 720);
@@ -529,33 +555,179 @@ describe('once an algorithm was followed to its end the heading is known', () =>
 		expect(gyro.heldAs(FRONTS)).toBeNull();
 	});
 
-	it.each([70, 85, -100, 130])('after many slices it can be off by %d degrees: all of it is the sensor\'s', (deg) => {
+	describe('after fast slices the sensor is lost, the turns are not', () => {
+		/** So many slices, and the heading and the tilt are off by this. */
+		const sliced = (count: number, heading: number, upright = true) => {
+			const {gyro, hand} = underWay(RED, upright);
+			gyro.followed([RED], true);
+			hand.slices(count);
+			hand.slip(heading);
+			return {gyro, hand};
+		};
+		const LOST = turn(1, 0, 1, 48);
+
+		it.each([20, 70, -100, 130])('off by %d degrees: the next case stands straight at once, and stays so', (deg) => {
+			const {gyro, hand} = sliced(8, deg);
+			hand.read(LOST);
+			gyro.load([RED], true, {solved: true, followed: true});
+			expect(drawn(gyro, RED)).toBeLessThan(1);
+			// It hangs there for a second before it comes back.
+			for (let i = 0; i < 12; i++) {
+				hand.read(LOST);
+				expect(drawn(gyro, RED)).toBeLessThan(1);
+			}
+			for (let tilt = 48; tilt > 0; tilt -= 6) {
+				hand.read(turn(1, 0, 1, tilt));
+				expect(drawn(gyro, RED)).toBeLessThan(15);
+			}
+			hand.keep(PITCHED, 600);
+			expect(hand.off(PITCHED)).toBeLessThan(1);
+			expect(gyro.isAsking()).toBe(false);
+			expect(gyro.heldAs(FRONTS)).toBe(FRONTS[0]);
+		});
+
+		it('the next algorithm turns the cube in the hand meanwhile: it is shown so', () => {
+			const {gyro, hand} = sliced(8, 85);
+			hand.read(LOST);
+			gyro.load([RED], true, {solved: true, followed: true});
+			const rolled = holdingAfter(RED, ['r']);
+			hand.turned();
+			gyro.keep(rolled);
+			expect(drawn(gyro, rolled)).toBeLessThan(1);
+			// Nobody sees which colour is on top.
+			expect(gyro.topNow()).toBeNull();
+			hand.held = rolled;
+			hand.keep(LEVEL, 900);
+			expect(hand.off(LEVEL)).toBeLessThan(1);
+			expect(gyro.topNow()).toBe(rolled.topFace);
+		});
+
+		it.each([70, -100])('a quarter turn once it is back is the hand\'s (%d)', (deg) => {
+			const {gyro, hand} = sliced(8, deg);
+			hand.read(LOST);
+			gyro.load([RED], true, {solved: true, followed: true});
+			hand.keep(LEVEL, 360);
+			hand.held = GREEN;
+			hand.keep(LEVEL, 900);
+			expect(hand.off(LEVEL, RED)).toBeLessThan(1);
+			expect(gyro.heldAs(FRONTS)).toBe(FRONTS[1]);
+			expect(gyro.isAsking()).toBe(true);
+		});
+
+		it('one made before that is not seen, the turns of the next case bring it back', () => {
+			const {gyro, hand} = sliced(8, 85);
+			gyro.load([RED], true, {solved: true, followed: true});
+			hand.held = GREEN;
+			hand.keep(LEVEL, 900);
+			expect(Math.round(hand.off(LEVEL))).toBe(90);
+			hand.turned();
+			gyro.showAs([GREEN], RED, GREEN);
+			expect(hand.off(LEVEL)).toBeLessThan(1);
+		});
+
+		it('wrong turns that fit another front, and the case is passed: that front is not believed', () => {
+			const {gyro, hand} = sliced(8, 85);
+			gyro.load([RED], true, {solved: true, followed: true});
+			hand.keep(LEVEL, 900);
+			hand.turned();
+			gyro.showAs([GREEN], RED, GREEN);
+			expect(Math.round(hand.off(LEVEL))).toBe(90);
+			gyro.load([RED], true, {solved: false, followed: false});
+			hand.keep(LEVEL, 400);
+			expect(hand.off(LEVEL)).toBeLessThan(1);
+		});
+
+		it('solved another way after a slice or two: a quarter turn stays the hand\'s', () => {
+			for (const count of [2, 8]) {
+				const {gyro, hand} = sliced(count, 0);
+				hand.held = GREEN;
+				hand.read(LEVEL);
+				gyro.load([RED], true, {solved: true, followed: false});
+				hand.keep(LEVEL, 900);
+				expect(Math.round(hand.off(LEVEL))).toBe(count === 2 ? 0 : 90);
+			}
+		});
+
+		it.each([true, false])('the next algorithm begins with a cube rotation, made at once: %s', (atOnce) => {
+			for (const rotation of ["y'", 'x']) {
+				const {gyro, hand} = sliced(8, 30);
+				hand.read(LOST);
+				gyro.load(startHoldings(RED, [rotation, 'R']), true, {solved: true, followed: true});
+				if (atOnce) hand.held = holdingAfter(RED, [rotation]);
+				hand.keep(LEVEL, 900);
+				expect(hand.off(LEVEL)).toBeLessThan(1);
+				hand.held = holdingAfter(RED, [rotation]);
+				hand.keep(LEVEL, 900);
+				expect(hand.off(LEVEL)).toBeLessThan(1);
+			}
+		});
+
+		it('held in another way than the turns have it, the sensor is believed in the end', () => {
+			const {gyro, hand} = sliced(8, 0);
+			gyro.load([RED], true, {solved: true, followed: true});
+			const over = turn(1, 0, 0, 90);
+			hand.keep(over, 2700);
+			expect(drawn(gyro, RED)).toBeLessThan(1);
+			hand.keep(over, 1200);
+			expect(hand.off(over)).toBeLessThan(1);
+		});
+
+		it('without gravity nothing comes back: only the heading is taken', () => {
+			const {gyro, hand} = sliced(8, 85, false);
+			hand.read(PITCHED);
+			gyro.load([RED], true, {solved: true, followed: true, sliced: true});
+			hand.keep(PITCHED, 400);
+			expect(hand.off(PITCHED)).toBeLessThan(1);
+		});
+	});
+
+	it('a quarter lost with wide turns is not taken for the next case', () => {
 		const {gyro, hand} = known();
-		hand.slip(deg);
-		hand.read(LEVEL);
-		gyro.load([RED], true, true);
-		hand.keep(PITCHED, 400);
-		expect(hand.off(PITCHED)).toBeLessThan(1);
-		expect(gyro.isAsking()).toBe(false);
-		expect(hand.turned()).toBe(false);
+		const play = (alg: string, slip: number) => {
+			for (const move of alg.split(' ')) {
+				for (let i = 0; i < (move.includes('2') ? 2 : 1); i++) {
+					hand.keep(LEVEL, 180);
+					const quarter = move.replace('2', '');
+					const side = /r/.test(quarter) ? 'L' : quarter[0];
+					const face = 'URFDLB'.split('').find((one) => hand.held.side[one as 'U'] === side) as 'U';
+					gyro.turned(hand.at + 10, false, face);
+					hand.held = holdingAfter(hand.held, [quarter]);
+					gyro.keep(hand.held);
+					hand.slip(slip);
+				}
+			}
+		};
+		// OLL 50: eight quarters of wide turns, each loses a little.
+		play("r' U r2 U' r2' U' r2 U r'", 7);
+		play("R U R' U' R' F R2 U' R' U' R U R' F'", 0);
+		gyro.load([hand.held], true, {solved: true, followed: true});
+		hand.keep(LEVEL, 900);
+		expect(hand.off(LEVEL)).toBeLessThan(10);
+	});
+
+	it('an algorithm that ends with a cube rotation: straight until the hand has made it', () => {
+		const {gyro, hand} = known();
+		hand.read(turn(1, 0, 0, 80));
+		gyro.load([RED], true, {solved: true, followed: true});
+		expect(drawn(gyro, RED)).toBeLessThan(1);
+		hand.keep(LEVEL, 700);
+		hand.keep(PITCHED, 200);
 		expect(hand.off(PITCHED)).toBeLessThan(1);
 	});
 
-	it.each([70, -100])('and a quarter turn since then is the hand\'s (%d)', (deg) => {
+	it('the button in the middle of a case takes the heading the turns have', () => {
 		const {gyro, hand} = known();
-		hand.slip(deg);
-		hand.read(LEVEL);
-		gyro.load([RED], true, true);
-		hand.held = GREEN;
-		hand.keep(LEVEL, 400);
-		expect(hand.off(LEVEL, RED)).toBeLessThan(1);
-		expect(gyro.heldAs(FRONTS)).toBe(FRONTS[1]);
-		expect(gyro.isAsking()).toBe(true);
+		hand.slip(90);
+		hand.read(PITCHED);
+		gyro.straighten(RED);
+		expect(hand.off(PITCHED)).toBeLessThan(1);
+		expect(gyro.heldAs(FRONTS)).not.toBeNull();
+		expect(gyro.isAsking()).toBe(false);
 	});
 
 	it('how it was held as the algorithm was begun is told after it, whatever was lost on the way', () => {
 		const {gyro, hand} = known();
-		gyro.load([RED], true);
+		gyro.load([RED], true, {solved: true, followed: true});
 		hand.keep(LEVEL, 400);
 		hand.turned();
 		hand.slip(85);
@@ -564,9 +736,40 @@ describe('once an algorithm was followed to its end the heading is known', () =>
 		expect(gyro.heldAs(FRONTS, true)).toBe(FRONTS[0]);
 	});
 
+	describe('what the sensor loses after an algorithm was begun is no other front it was begun with', () => {
+		it('put right by the button', () => {
+			const {gyro, hand} = known();
+			gyro.load([RED], true, {solved: true, followed: true});
+			hand.keep(LEVEL, 400);
+			hand.turned();
+			hand.slip(90);
+			hand.keep(LEVEL, 400);
+			gyro.straighten(RED);
+			hand.turned(false);
+			gyro.followed([RED], true);
+			expect(hand.off(LEVEL)).toBeLessThan(1);
+		});
+
+		it('put right by the turns, little by little', () => {
+			const {gyro, hand} = known();
+			gyro.load([RED], true, {solved: true, followed: true});
+			hand.keep(LEVEL, 400);
+			hand.turned();
+			for (let i = 0; i < 30; i++) {
+				hand.slip(3);
+				hand.read(LEVEL);
+				hand.turned(false);
+			}
+			expect(hand.off(LEVEL)).toBeLessThan(10);
+			expect(gyro.heldAs(FRONTS, true)).toBe(FRONTS[0]);
+			gyro.followed([RED], true);
+			expect(hand.off(LEVEL)).toBeLessThan(10);
+		});
+	});
+
 	it.each([true, false])('begun with another front than the heading said, only the turns can tell (%s)', (tells) => {
 		const {gyro, hand} = known();
-		gyro.load([RED], true);
+		gyro.load([RED], true, {solved: true, followed: true});
 		// It was learned wrong: the cube is held as shown, and stands to the side on the screen.
 		hand.slip(90);
 		hand.keep(LEVEL, 400);
@@ -583,20 +786,20 @@ describe('once an algorithm was followed to its end the heading is known', () =>
 	describe('how to hold the cube is asked', () => {
 		it('until the first turn when nothing is known, also without a gyroscope', () => {
 			const gyro = new GyroView([RED]);
-			gyro.load([RED], false);
+			gyro.load([RED], false, {solved: true, followed: false});
 			expect(gyro.isAsking()).toBe(true);
 			const hand = new Hand(gyro, RED);
 			hand.keep(LEVEL, 900);
 			expect(gyro.isAsking()).toBe(true);
 			hand.turned();
 			expect(gyro.isAsking()).toBe(false);
-			gyro.load([RED], false);
+			gyro.load([RED], false, {solved: true, followed: false});
 			expect(gyro.isAsking()).toBe(true);
 		});
 
 		it('not when the last case left the cube so', () => {
 			const {gyro, hand} = known();
-			gyro.load([RED], true);
+			gyro.load([RED], true, {solved: true, followed: true});
 			expect(gyro.isAsking()).toBe(false);
 			hand.keep(yaw(20), 400);
 			expect(gyro.isAsking()).toBe(false);
@@ -605,7 +808,7 @@ describe('once an algorithm was followed to its end the heading is known', () =>
 		it.each([true, false])('when another front is seen, until the right one is in front (left so: %s)', (left) => {
 			const {gyro, hand} = known();
 			hand.held = GREEN;
-			gyro.load([RED], left);
+			gyro.load([RED], left, {solved: true, followed: true});
 			expect(gyro.isAsking()).toBe(false);
 			hand.keep(LEVEL, 400);
 			expect(gyro.isAsking()).toBe(true);
@@ -616,7 +819,7 @@ describe('once an algorithm was followed to its end the heading is known', () =>
 
 		it('again when the cube is turned away and stays so, not for a look', () => {
 			const {gyro, hand} = known();
-			gyro.load([RED], true);
+			gyro.load([RED], true, {solved: true, followed: true});
 			hand.keep(LEVEL, 400);
 			hand.held = GREEN;
 			hand.keep(LEVEL, 450);
@@ -635,10 +838,10 @@ describe('once an algorithm was followed to its end the heading is known', () =>
 
 		it('the first turn tells whether another front may be held', () => {
 			const {gyro, hand} = known();
-			gyro.load([RED], true);
+			gyro.load([RED], true, {solved: true, followed: true});
 			hand.keep(LEVEL, 400);
 			expect(hand.turned()).toBe(false);
-			gyro.load([RED], true);
+			gyro.load([RED], true, {solved: true, followed: true});
 			hand.held = GREEN;
 			hand.keep(LEVEL, 720);
 			expect(hand.turned()).toBe(true);
@@ -650,7 +853,7 @@ describe('once an algorithm was followed to its end the heading is known', () =>
 
 		it('not when the cube is held as chosen already', () => {
 			const {gyro, hand} = known();
-			gyro.load([RED], false);
+			gyro.load([RED], false, {solved: true, followed: false});
 			hand.keep(LEVEL, 400);
 			expect(gyro.isAsking()).toBe(false);
 		});

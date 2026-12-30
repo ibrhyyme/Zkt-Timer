@@ -24,11 +24,12 @@ import LiveTime from '../../common/live_time/LiveTime';
 import TrainerModeHeader from '../common/TrainerModeHeader';
 import CubeConnectButton from '../hub/CubeConnectButton';
 import TrainerSmartCube from '../panels/training_area/TrainerSmartCube';
+import type {StudyTool} from '../panels/training_area/StudyTools';
 import {useDrilledCase} from '../panels/training_area/useDrilledCase';
 import {useTrainerContext} from '../TrainerContext';
 import ConnectCube from './ConnectCube';
 import type {AttackCategory} from './drill_modes';
-import {useStudyThese} from './DrillPanels';
+import {useCubeTools, useStudyThese} from './DrillPanels';
 import {DrillPicture} from './DrillStrip';
 import {shortTime} from './StageTimes';
 import {useNoCases} from './useDrill';
@@ -49,6 +50,7 @@ export default function AttackScreen({category}: {category: AttackCategory}) {
 	const [best, setBest] = useState<number | null>(null);
 	const drilled = useDrilledCase(true);
 	const noCases = useNoCases();
+	const {gyro, camera} = useCubeTools(() => undefined);
 	// The result's pictures are drawn from them.
 	useLLPatternsReady();
 
@@ -134,15 +136,28 @@ export default function AttackScreen({category}: {category: AttackCategory}) {
 						<p className={b('todo')}>{todo}</p>
 						<BigTime clock={startedAt === null ? {from: null, ms: 0} : attackClock(round)} />
 						<p className={b('line')}>{best !== null && t('trainer.attack.record', {time: shortTime(best)})}</p>
-						<button type="button" className={b('pass')} onClick={pass}>
-							<SkipForward size={18} weight="fill" aria-hidden="true" />
-							{t('trainer.attack.pass')}
-						</button>
+						<div className={b('buttons')}>
+							<ToolButton tool={gyro} />
+							<button type="button" className={b('pass')} onClick={pass}>
+								<SkipForward size={18} weight="fill" aria-hidden="true" />
+								{t('trainer.attack.pass')}
+							</button>
+							<ToolButton tool={camera} />
+						</div>
 					</div>
 				)}
 				{!result && !running && <ConnectCube picture={card} />}
 			</div>
 		</div>
+	);
+}
+
+/** The time goes on: they change only how the cube is seen. */
+function ToolButton({tool: {label, icon, on, onSelect}}: {tool: StudyTool}) {
+	return (
+		<button type="button" className={b('tool', {on})} onClick={onSelect} aria-label={label} title={label}>
+			{icon}
+		</button>
 	);
 }
 

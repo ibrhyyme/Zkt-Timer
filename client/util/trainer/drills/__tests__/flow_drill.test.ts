@@ -2,7 +2,7 @@ import {Search} from '../../../../../shared/scramble/lib/min2phase';
 import {getMatchingOLLState, getMatchingPLLState} from '../../../../../shared/util/solve/ll_identification';
 import {algTurns} from '../../case_cube';
 import {caseStep} from '../../case_step';
-import {CORE_HOLDING, holdingFor, type Holding} from '../../holding';
+import {CORE_HOLDING, holdingAfter, holdingFor, type Holding} from '../../holding';
 import {algorithmsOf, casesOf, seeded, seenOn, Solver} from '../__fixtures__/drill';
 import {readCube, TOP_TURNS, turned} from '../cube_ops';
 import {FlowDrill} from '../flow_drill';
@@ -359,6 +359,33 @@ describe('the gyroscope', () => {
 		]);
 		solver.wait(200);
 		expect(drill.told).toBeNull();
+	});
+
+	it('is told how the cube is held after every turn, with only the last top turn left too', () => {
+		// It leaves the cube tipped in the hand.
+		const aa = {...PLLS.find(({name}) => name === 'Aa perm')!, algorithm: "x R' U R' D2 R U' R' D2 R2"};
+		const drill = newDrill(CORE_HOLDING, 4, null, [SUNE], [aa]);
+		const solver = new Solver(drill, CORE_HOLDING);
+		let left = 0;
+		for (let i = 0; i < 12; i++) {
+			let {holding} = drill.view;
+			solver.play(SUNE.algorithm);
+			solver.wait(500);
+			({holding} = drill.view);
+			const {moves} = drill.view.line;
+			solver.hold(holding);
+			for (const move of moves.slice(0, -1)) solver.play(move);
+			const {index, status} = drill.view;
+			if (index === i + 1 && status === 'running' && /^U/.test(moves[moves.length - 1])) {
+				left++;
+				expect(drill.heldNow()).toEqual(holdingAfter(holding, moves.slice(0, -1)));
+			}
+			// Tipped back for the top.
+			solver.hold(holding);
+			solver.play(moves[moves.length - 1]);
+			solver.hold(drill.view.holding);
+		}
+		expect(left).toBeGreaterThan(2);
 	});
 
 	it('is told nothing by an OLL solved another way', () => {

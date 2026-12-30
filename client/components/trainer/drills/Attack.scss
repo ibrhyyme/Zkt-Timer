@@ -124,20 +124,38 @@
 		text-wrap: balance;
 	}
 
-	&__pass {
+	&__buttons {
+		display: flex;
+		gap: $zt-space-3;
+		margin-top: $zt-space-5;
+	}
+
+	&__pass,
+	&__tool {
 		@include zt-control;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		height: $zt-control-h-lg;
+		cursor: pointer;
+	}
+
+	&__tool {
+		width: $zt-control-h-lg;
+		padding: 0;
+
+		&--on {
+			color: rgb(var(--primary-color));
+		}
+	}
+
+	&__pass {
 		gap: $zt-space-2;
 		min-width: 140px;
-		height: $zt-control-h-lg;
-		margin-top: $zt-space-5;
 		padding: 0 $zt-space-5;
 		font-family: inherit;
 		font-size: 1rem;
 		font-weight: 600;
-		cursor: pointer;
 	}
 
 	&__label {

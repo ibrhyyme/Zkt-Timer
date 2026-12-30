@@ -22,7 +22,7 @@ import type {FlowDrill} from '../../../util/trainer/drills/flow_drill';
 import {CameraPad, HoldLine} from '../panels/training_area/HandCubeParts';
 import {useHandCube} from '../panels/training_area/useHandCube';
 import {useTrainerContext} from '../TrainerContext';
-import type {DrillMode, HoldingAsk, SmartTurn} from '../types';
+import type {CubeFace, DrillMode, HoldingAsk, SmartTurn} from '../types';
 
 const b = block('trainer');
 
@@ -46,7 +46,7 @@ function DrillCube({drill, mode, onAsked}: Props) {
 	const drawnRef = useRef('');
 	const holdingRef = useRef(drill.view.holding);
 	/** Where the drill was when it was looked at last. */
-	const lastRef = useRef<{status: string; index: number; chosen: Holding} | null>(null);
+	const lastRef = useRef<{status: string; index: number; phase: string; chosen: Holding} | null>(null);
 	const toldRef = useRef(drill.told);
 	/** A turn is being worked out: the drill's news are looked at once, at its end. */
 	const busyRef = useRef(false);
@@ -125,13 +125,18 @@ function DrillCube({drill, mode, onAsked}: Props) {
 		}
 		toldRef.current = told;
 
+		const held = drill.heldNow();
+		if (held) gyro.keep(held);
+
 		// A case that waits for its first turn. The pairs of endless F2L come one after the other in the same holding.
 		const last = lastRef.current;
 		const {status, index} = drill.view;
-		lastRef.current = {status, index, chosen};
+		const phase = 'phase' in drill.view ? drill.view.phase : '';
+		lastRef.current = {status, index, phase, chosen};
 		const asChosen = last?.chosen !== chosen;
 		if (status === 'ready' && (asChosen || (flow && (last?.status !== status || last.index !== index)))) {
-			const seen = flow && gyro.heldAs(holdingsWithTop(chosen.topFace));
+			// After many slices only the turns tell.
+			const seen = flow && !gyro.hadManySlices() && gyro.heldAs(holdingsWithTop(chosen.topFace));
 			if (seen) {
 				busyRef.current = true;
 				drill.see(seen);
@@ -139,7 +144,9 @@ function DrillCube({drill, mode, onAsked}: Props) {
 			}
 			const {holding} = drill.view;
 			startsRef.current = 'line' in drill.view ? startHoldings(holding, drill.view.line.moves) : [holding];
-			gyro.load(startsRef.current, !asChosen);
+			gyro.load(startsRef.current, !asChosen, held && {solved: true, followed: drill.asWritten});
+		} else if (status === 'running' && last?.phase === 'oll' && phase !== 'oll') {
+			gyro.left([drill.view.holding], {solved: true, followed: drill.asWritten});
 		}
 		draw(turn);
 		updateAsk();
@@ -174,7 +181,7 @@ function DrillCube({drill, mode, onAsked}: Props) {
 
 		const take = ({turn, cubeTimestamp}: SmartTurn) => {
 			const at = Date.now();
-			gyro.turned(at, flow ? drill.view.status === 'ready' : !heldRef.current);
+			gyro.turned(at, flow ? drill.view.status === 'ready' : !heldRef.current, turn[0] as CubeFace, !flow);
 			heldRef.current = true;
 			busyRef.current = true;
 			drill.turn({turn, at, cubeAt: cubeTimestamp});

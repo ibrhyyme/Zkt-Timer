@@ -65,6 +65,8 @@ export class FlowDrill extends DrillBase<FlowView, FlowSettings> {
 	/** Moves on the line before the ones the finder follows. */
 	private lead = 0;
 	private ownWay = false;
+	/** The cube is held as its turns left it, not only as the case is shown. */
+	private isTurned = false;
 	/** Of this round: one chosen after its end is for the next. */
 	private target: DrillTarget;
 
@@ -86,6 +88,7 @@ export class FlowDrill extends DrillBase<FlowView, FlowSettings> {
 
 	retry(): void {
 		if (this.status === 'done') return;
+		this.isTurned = false;
 		this.begin(this.heldAtStart);
 		this.changed();
 	}
@@ -99,6 +102,7 @@ export class FlowDrill extends DrillBase<FlowView, FlowSettings> {
 		this.target = this.settings.target;
 		this.solves = [];
 		this.order = new FlowOrder(this.olls, this.ways, this.random);
+		this.isTurned = false;
 		this.deal(this.chosen);
 		this.changed();
 	}
@@ -114,6 +118,7 @@ export class FlowDrill extends DrillBase<FlowView, FlowSettings> {
 	hold(holding: Holding): void {
 		this.chosen = holding;
 		if (this.status === 'done') return;
+		this.isTurned = false;
 		this.begin(holding);
 		this.changed();
 	}
@@ -124,8 +129,17 @@ export class FlowDrill extends DrillBase<FlowView, FlowSettings> {
 		this.changed();
 	}
 
+	heldNow(): Holding | null {
+		const {phase, pll, line, finder, holding} = this;
+		if (!this.isTurned || line.tone === 'wrong') return null;
+		// While a PLL is looked at the finder has the OLL still.
+		const isFollowed = phase === 'oll' || (phase === 'pll' && pll);
+		return (isFollowed && finder.getHeldNow()) || holding;
+	}
+
 	protected step(turn: string | null, at: number, by: CubeState): void {
 		if (this.status === 'done') return;
+		this.isTurned = true;
 		if (this.status === 'ready') {
 			this.status = 'running';
 			this.ollFrom = at;
@@ -175,8 +189,9 @@ export class FlowDrill extends DrillBase<FlowView, FlowSettings> {
 		if (changed) this.drawOll(holding);
 		if (!changed && !done) return;
 		const now = this.finder.getHeldNow() ?? holding;
-		this.told = {holding, moves: this.line.moves, now, changed, followed: done && !this.finder.solvedOtherWay()};
+		this.told = {holding, moves: this.line.moves, now, changed, followed: this.finder.solvedAsWritten()};
 		if (!done) return;
+		this.asWritten = this.told.followed;
 
 		this.ollClean = !this.finder.hadMistakes();
 		this.holding = now;
@@ -315,6 +330,7 @@ export class FlowDrill extends DrillBase<FlowView, FlowSettings> {
 			clean: this.ollClean && !(pll && this.finder.hadMistakes()),
 		};
 		this.solves = [...this.solves, solve];
+		if (pll) this.asWritten = !!this.rest && this.finder.solvedAsWritten();
 		if (pll) this.order.came(pll.case);
 		if (this.reached()) this.status = 'done';
 		else this.deal(held);
