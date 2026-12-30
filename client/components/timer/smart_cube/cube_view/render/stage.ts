@@ -493,6 +493,9 @@ export class Stage {
 	}
 
 	render(back: BackView = 'none') {
+		// Lost but not announced yet: three would throw. The restore handlers draw it again.
+		if (this.renderer.getContext().isContextLost()) return;
+
 		if (this.contact && this.config.floor === 'contact' && this.shadowDirty) {
 			this.contact.render(this.renderer, this.scene, [this.blob as THREE.Object3D]);
 		}

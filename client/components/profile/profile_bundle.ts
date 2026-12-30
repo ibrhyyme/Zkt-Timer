@@ -362,6 +362,11 @@ export function loadProfileBundle(
 		])
 	);
 
+	// A caller may read only one of the two: a failed profile must not come up as an unhandled
+	// rejection of the other. Whoever does read it still gets the error.
+	first.catch(() => {});
+	settled.catch(() => {});
+
 	const entry = {first, settled};
 	inFlight.set(username, entry);
 	const clear = () => {
@@ -379,5 +384,5 @@ export function preloadProfile(username: string, viewer: BattleViewer | null): v
 	if (!username) return;
 	const cached = bundles.get(username);
 	if (cached && Date.now() - cached.at < PROFILE_FRESH_MS) return;
-	loadProfileBundle(username, viewer).settled.catch(() => {});
+	loadProfileBundle(username, viewer);
 }

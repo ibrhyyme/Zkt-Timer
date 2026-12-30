@@ -1244,6 +1244,10 @@ class World extends Animation {
 	}
 
 	update(delta: number) {
+		// The 3D context can be gone before the page hears of it (a phone that kept the app in the
+		// background): three then compiles its materials with nothing and throws on every frame.
+		if (this.renderer.getContext().isContextLost()) return;
+
 		const { cube, controls } = this.game;
 		if (cube && controls) {
 			this.skin.update({

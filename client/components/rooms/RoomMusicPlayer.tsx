@@ -53,7 +53,11 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 	const [duration, setDuration] = useState(0);
 	const seekIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
+	/** YouTube's player, once it is ready: until then the object is there but has no methods. */
 	const playerRef = useRef<any>(null);
+	const creatingRef = useRef(false);
+	/** The song picked last; null after stop. The player starts with it when it becomes ready. */
+	const wantedRef = useRef<string | null>(null);
 	const playerContainerRef = useRef<HTMLDivElement>(null);
 	const apiLoadedRef = useRef(false);
 
@@ -66,6 +70,7 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 
 	// Create or change player video
 	useEffect(() => {
+		wantedRef.current = currentVideo?.videoId ?? null;
 		if (!currentVideo || !playerContainerRef.current) return;
 
 		// The YouTube IFrame API is fetched only once the visitor picks a song. This
@@ -89,8 +94,10 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 				playerRef.current.loadVideoById({ videoId: currentVideo.videoId, suggestedQuality: 'tiny' });
 				return;
 			}
+			if (creatingRef.current) return;
+			creatingRef.current = true;
 
-			playerRef.current = new window.YT.Player(playerContainerRef.current, {
+			new window.YT.Player(playerContainerRef.current, {
 				host: 'https://www.youtube-nocookie.com',
 				height: '1',
 				width: '1',
@@ -105,10 +112,20 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 				},
 				events: {
 					onReady: (event: any) => {
+						playerRef.current = event.target;
 						// Force video quality to lowest — saves bandwidth
 						// Audio quality is independent from video quality, unaffected
 						event.target.setPlaybackQuality('tiny');
-						event.target.playVideo();
+						// Stopped, or another song picked, while the player was still loading
+						if (!wantedRef.current) {
+							event.target.stopVideo();
+							return;
+						}
+						if (wantedRef.current === currentVideo.videoId) {
+							event.target.playVideo();
+						} else {
+							event.target.loadVideoById({ videoId: wantedRef.current, suggestedQuality: 'tiny' });
+						}
 						setIsPlaying(true);
 					},
 					onStateChange: (event: any) => {
@@ -118,7 +135,7 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 							setIsPlaying(false);
 						} else if (event.data === 0) {
 							// Video ended — play next song if available
-							handleNext();
+							handleNextRef.current();
 						}
 					},
 				},
@@ -222,6 +239,10 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 		setPlaylistIndex(nextIndex);
 		setCurrentVideo({ videoId: nextVideo.videoId, title: nextVideo.title });
 	};
+
+	// The player keeps the handlers it was created with, so it reads the current one from here.
+	const handleNextRef = useRef(handleNext);
+	handleNextRef.current = handleNext;
 
 	const hasPrev = playlist.length > 0 && playlistIndex > 0;
 	const hasNext = playlist.length > 0;

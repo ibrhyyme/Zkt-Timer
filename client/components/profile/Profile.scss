@@ -40,6 +40,20 @@
 		}
 	}
 
+	&--failed {
+		justify-content: center;
+		gap: 0.75rem;
+		min-height: 300px;
+		padding: 2.5rem 1rem;
+		text-align: center;
+	}
+
+	&__failed-text {
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
 	// ========================
 	// BANNER
 	// ========================

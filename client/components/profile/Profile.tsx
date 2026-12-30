@@ -164,6 +164,9 @@ function ProfileContent() {
 	// profile is in the sitemap). Hydration starts from the same seed; the cards follow it.
 	const ssrSeed = !initialBundle && ssrProfile?.user?.username === matchUsername ? ssrProfile : undefined;
 	const [loading, setLoading] = useState(!initialBundle && !ssrSeed);
+	// The profile did not come: the account is gone, or the request failed.
+	const [failed, setFailed] = useState<'gone' | 'error' | null>(null);
+	const [attempt, setAttempt] = useState(0);
 	const [profileData, setProfileData] = useState<IProfileData>(initialBundle?.profileData ?? ssrSeed ?? null);
 	// What the viewer clicked; null until they do. The tab actually shown is
 	// derived from what is available (pickRecordsTab), so no loader has to pick it.
@@ -223,11 +226,19 @@ function ProfileContent() {
 		const viewer = {open: !!battleLaunch?.open, viewerId: me?.id || null};
 		const {first, settled} = loadProfileBundle(matchUsername, viewer, seed);
 		if (!cached) {
-			first.then((bundle) => {
-				if (!alive) return;
-				applyBundle(bundle);
-				setLoading(false);
-			});
+			first.then(
+				(bundle) => {
+					if (!alive) return;
+					applyBundle(bundle);
+					setLoading(false);
+				},
+				(error) => {
+					if (!alive) return;
+					const gone = (error?.graphQLErrors || []).some((e: any) => e?.extensions?.code === 'NOT_FOUND');
+					setFailed(gone ? 'gone' : 'error');
+					setLoading(false);
+				}
+			);
 		}
 		// The complete bundle: a refresh of a kept one, or the cards that missed the first paint.
 		settled.then(
@@ -239,7 +250,13 @@ function ProfileContent() {
 		return () => {
 			alive = false;
 		};
-	}, [matchUsername]);
+	}, [matchUsername, attempt]);
+
+	function retry() {
+		setFailed(null);
+		setLoading(true);
+		setAttempt(attempt + 1);
+	}
 
 	// What the page shows now is what the next visit starts from (a new cover).
 	useEffect(() => {
@@ -368,6 +385,18 @@ function ProfileContent() {
 		return (
 			<div className={b({ loading })}>
 				<LoadingIcon />
+			</div>
+		);
+	}
+
+	if (failed) {
+		return (
+			<div className={b({ failed: true })}>
+				<p className={b('failed-text')}>
+					{t(failed === 'gone' ? 'admin_users.manage_user.user_not_found' : 'trainer.sets.load_error')}
+				</p>
+				{failed === 'error' && <Button text={t('trainer.sets.retry')} onClick={retry} />}
+				{mobileMode && <MobileNav />}
 			</div>
 		);
 	}
