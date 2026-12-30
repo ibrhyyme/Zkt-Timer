@@ -10,6 +10,7 @@ import {openInAppBrowser} from '../../util/external-link';
 import {openRoute} from '../../util/open_route';
 import block from '../../styles/bem';
 import Button from '../common/button/Button';
+import AnnouncementAuthor from './AnnouncementAuthor';
 import AnnouncementCategory from './AnnouncementCategory';
 import AnnouncementMedia from './AnnouncementMedia';
 import AnnouncementText from './AnnouncementText';
@@ -144,6 +145,7 @@ export default function AnnouncementModal(props: Props) {
 					)}
 				</div>
 				<h2 className={b('title')}>{title}</h2>
+				<AnnouncementAuthor author={announcement.author} openPath={openTarget} />
 			</header>
 
 			{withNav && (

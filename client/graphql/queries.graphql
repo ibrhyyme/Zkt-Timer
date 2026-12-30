@@ -266,6 +266,10 @@ query getActiveAnnouncements {
 		createdAt
 		hasViewed
 		showInApp
+		author {
+			username
+			avatarPath
+		}
 	}
 }
 
@@ -289,6 +293,10 @@ query getAllAnnouncements($filter: AnnouncementFilterInput) {
 		pushSentAt
 		pushSuccessCount
 		pushTargetCount
+		author {
+			username
+			avatarPath
+		}
 	}
 }
 
@@ -303,6 +311,10 @@ query getMyAnnouncementHistory($limit: Int!, $offset: Int!) {
 		videoUrl
 		targetUrl
 		createdAt
+		author {
+			username
+			avatarPath
+		}
 	}
 }
 

@@ -3551,6 +3551,12 @@ type Announcement {
   pushSentAt: DateTime
   pushSuccessCount: Int
   pushTargetCount: Int
+  author: AnnouncementAuthor
+}
+
+type AnnouncementAuthor {
+  username: String
+  avatarPath: String
 }
 
 type UnreadAnnouncementCount {

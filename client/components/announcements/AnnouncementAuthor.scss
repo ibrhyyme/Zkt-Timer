@@ -1,0 +1,40 @@
+@import '../../styles/config';
+
+.#{$namespace}-announcement-author {
+	display: flex;
+	align-items: center;
+	gap: $zt-space-2;
+	width: fit-content;
+	min-width: 0;
+	max-width: 100%;
+	font-size: 0.9375rem;
+	line-height: 1.4;
+	color: rgb(var(--text-color));
+
+	&__picture {
+		display: inline-flex;
+		flex-shrink: 0;
+	}
+
+	&__name {
+		min-width: 0;
+		overflow: hidden;
+		font-weight: 600;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&--link {
+		@include zt-focus-ring;
+
+		min-height: $zt-control-h-md;
+		color: rgb(var(--text-color));
+		text-decoration: none;
+
+		// Underlined for the keyboard too: reset.scss takes every outline away.
+		&:hover,
+		&:focus-visible {
+			text-decoration: underline;
+		}
+	}
+}

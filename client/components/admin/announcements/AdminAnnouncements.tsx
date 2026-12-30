@@ -239,6 +239,7 @@ export default function AdminAnnouncements() {
 						isDraft: editingAnnouncement.isDraft,
 						isActive: editingAnnouncement.isActive,
 						showInApp: editingAnnouncement.showInApp ?? undefined,
+						author: editingAnnouncement.author,
 					}}
 					onClose={() => {
 						setEditingAnnouncement(null);

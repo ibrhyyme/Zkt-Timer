@@ -142,6 +142,7 @@ model UserAccount {
 
   // Announcement relations
   announcementViews             AnnouncementView[]
+  announcements_written         Announcement[]
 
   // Push notification tokens
   pushTokens                    PushToken[]
@@ -1589,6 +1590,10 @@ model Announcement {
   pushSentAt       DateTime? @map("push_sent_at")       // When the push send finished
   pushSuccessCount Int?      @map("push_success_count")  // Devices FCM accepted delivery to
   pushTargetCount  Int?      @map("push_target_count")   // Total target tokens at send time
+
+  // The admin who created it, shown under the title. Null on announcements from before 2026-12-30.
+  authorId String?      @map("author_id")
+  author   UserAccount? @relation(fields: [authorId], references: [id], onDelete: SetNull)
 
   views AnnouncementView[]
 

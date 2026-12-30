@@ -6,17 +6,19 @@ import { createPortal } from 'react-dom';
 import { X, Translate, CircleNotch } from 'phosphor-react';
 import { gql } from '@apollo/client';
 import { gqlMutate, gqlMutateTyped } from '../../api';
-import { Announcement, UploadAnnouncementMediaDocument } from '../../../@types/generated/graphql';
+import { Announcement, AnnouncementAuthor as Author, UploadAnnouncementMediaDocument } from '../../../@types/generated/graphql';
 import Checkbox from '../../common/checkbox/Checkbox';
 import { toastError, toastSuccess } from '../../../util/toast';
 import { getGqlErrorMessage } from '../../../util/gql-error';
 import { parseAnnouncement } from '../../../util/announcement_text';
 import { MAX_ANNOUNCEMENT_VIDEO_MB, isPlayableVideoUrl } from '../../../../shared/announcement_media';
 import { announcementModal } from '../../announcements/AnnouncementModal';
+import AnnouncementAuthor from '../../announcements/AnnouncementAuthor';
 import AnnouncementMedia from '../../announcements/AnnouncementMedia';
 import AnnouncementText from '../../announcements/AnnouncementText';
 import MediaField from './MediaField';
 import { useBackdropClose } from '../../../util/hooks/useBackdropClose';
+import { useMe } from '../../../util/hooks/useMe';
 
 const CREATE_ANNOUNCEMENT = gql`
 	mutation CreateAnnouncement($input: CreateAnnouncementInput) {
@@ -76,6 +78,7 @@ interface AnnouncementForEdit {
 	isDraft: boolean;
 	isActive?: boolean;
 	showInApp?: boolean;
+	author?: Author | null;
 }
 
 interface CreateAnnouncementModalProps {
@@ -118,6 +121,11 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 	const dispatch = useDispatch();
 	const { onClose, announcement } = props;
 	const isEdit = !!announcement;
+	const me = useMe();
+	// An edit keeps its first author; a new one gets whoever saves it.
+	const author: Author | null | undefined = isEdit
+		? announcement.author
+		: me.username && { username: me.username, avatarPath: me.profile?.pfp_image?.storage_path };
 	const [activeLang, setActiveLang] = useState('tr');
 	const [formData, setFormData] = useState({
 		title: announcement?.title || '',
@@ -213,6 +221,7 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 						imageUrl: shownImage,
 						videoUrl: shownVideo,
 						targetUrl: formData.targetUrl.trim(),
+						author,
 					} as Announcement,
 				],
 				t,
@@ -600,6 +609,11 @@ export default function CreateAnnouncementModal(props: CreateAnnouncementModalPr
 							<h4 className="text-base font-bold mb-2">
 								{activeTitle || t('create_announcement.field_title')}
 							</h4>
+							{author && (
+								<div className="mb-3">
+									<AnnouncementAuthor author={author} />
+								</div>
+							)}
 							<AnnouncementMedia
 								key={`${shownImage} ${shownVideo}`}
 								title={activeTitle || t('create_announcement.field_title')}

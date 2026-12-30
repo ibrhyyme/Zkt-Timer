@@ -1,5 +1,15 @@
 import { ObjectType, Field, InputType, Int } from 'type-graphql';
 
+/** The admin who wrote it. A type of its own: a user type would make every other column selectable. */
+@ObjectType()
+export class AnnouncementAuthor {
+	@Field()
+	username: string;
+
+	@Field({ nullable: true })
+	avatarPath?: string; // Storage path of the profile picture
+}
+
 @ObjectType()
 export class Announcement {
 	@Field()
@@ -58,6 +68,9 @@ export class Announcement {
 
 	@Field(() => Int, { nullable: true })
 	pushTargetCount?: number; // Total target tokens at send time
+
+	@Field(() => AnnouncementAuthor, { nullable: true })
+	author?: AnnouncementAuthor;
 }
 
 @ObjectType()

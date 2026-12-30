@@ -4,6 +4,7 @@ import { GetMyAnnouncementHistoryDocument, Announcement } from '../../@types/gen
 import { gqlQueryTyped } from '../api';
 import { useDispatch } from 'react-redux';
 import { announcementModal } from '../announcements/AnnouncementModal';
+import AnnouncementAuthor from '../announcements/AnnouncementAuthor';
 import AnnouncementCategory from '../announcements/AnnouncementCategory';
 import { getLongDate } from '../../util/dates';
 import { CaretRight, Megaphone } from 'phosphor-react';
@@ -70,6 +71,7 @@ export default function AnnouncementHistory() {
 									<span className={b('item-meta')}>
 										<AnnouncementCategory category={announcement.category} />
 										<span>{getLongDate(announcement.createdAt)}</span>
+										<AnnouncementAuthor author={announcement.author} />
 									</span>
 								</span>
 								<CaretRight weight="bold" aria-hidden />

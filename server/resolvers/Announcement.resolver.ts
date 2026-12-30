@@ -2,6 +2,7 @@ import { Resolver, Query, Mutation, Arg, Ctx, Authorized, Int } from 'type-graph
 import { GraphQLContext } from '../@types/interfaces/server.interface';
 import {
 	Announcement,
+	AnnouncementAuthor,
 	CreateAnnouncementInput,
 	UpdateAnnouncementInput,
 	AnnouncementFilterInput,
@@ -88,6 +89,16 @@ function resolveLocale(announcement: any, lang: string) {
 	};
 }
 
+// The two things readers see of the author; nothing else of the account is read here.
+const AUTHOR_INCLUDE = {
+	select: { username: true, profile: { select: { pfp_image: { select: { storage_path: true } } } } }
+} as const;
+
+function toAuthor(author: any): AnnouncementAuthor | undefined {
+	if (!author?.username) return undefined;
+	return { username: author.username, avatarPath: author.profile?.pfp_image?.storage_path };
+}
+
 @Resolver()
 export class AnnouncementResolver {
 
@@ -112,6 +123,7 @@ export class AnnouncementResolver {
 					views: {
 						where: { userId: context.user.id }
 					},
+					author: AUTHOR_INCLUDE,
 					_count: {
 						select: { views: true }
 					}
@@ -131,6 +143,7 @@ export class AnnouncementResolver {
 						...localized,
 						category: a.category as string,
 						viewCount: a._count.views,
+						author: toAuthor(a.author),
 						hasViewed: false
 					};
 				});
@@ -181,6 +194,7 @@ export class AnnouncementResolver {
 			const announcements = await context.prisma.announcement.findMany({
 				where,
 				include: {
+					author: AUTHOR_INCLUDE,
 					_count: { select: { views: true } }
 				},
 				orderBy: [
@@ -193,6 +207,7 @@ export class AnnouncementResolver {
 				...a,
 				category: a.category as string,
 				viewCount: a._count.views,
+				author: toAuthor(a.author),
 				translations: a.translations ? JSON.stringify(a.translations) : undefined
 			}));
 		} catch (error) {
@@ -219,6 +234,7 @@ export class AnnouncementResolver {
 				include: {
 					announcement: {
 						include: {
+							author: AUTHOR_INCLUDE,
 							_count: { select: { views: true } }
 						}
 					}
@@ -234,6 +250,7 @@ export class AnnouncementResolver {
 					...localized,
 					category: v.announcement.category as string,
 					viewCount: v.announcement._count.views,
+					author: toAuthor(v.announcement.author),
 					hasViewed: true
 				};
 			});
@@ -254,6 +271,7 @@ export class AnnouncementResolver {
 		try {
 			const announcement = await context.prisma.announcement.create({
 				data: {
+					authorId: context.user.id,
 					title: input.title,
 					content: input.content,
 					category: input.category as any,
@@ -267,6 +285,7 @@ export class AnnouncementResolver {
 					translations: input.translations ? JSON.parse(input.translations) : undefined
 				},
 				include: {
+					author: AUTHOR_INCLUDE,
 					_count: { select: { views: true } }
 				}
 			});
@@ -328,6 +347,7 @@ export class AnnouncementResolver {
 				...announcement,
 				category: announcement.category as string,
 				viewCount: 0,
+				author: toAuthor(announcement.author),
 				targetUrl: announcement.targetUrl || undefined,
 				translations: announcement.translations ? JSON.stringify(announcement.translations) : undefined
 			};
@@ -408,6 +428,7 @@ export class AnnouncementResolver {
 				where: { id },
 				data: updateData,
 				include: {
+					author: AUTHOR_INCLUDE,
 					_count: { select: { views: true } }
 				}
 			});
@@ -427,6 +448,7 @@ export class AnnouncementResolver {
 				...announcement,
 				category: announcement.category as string,
 				viewCount: announcement._count.views,
+				author: toAuthor(announcement.author),
 				translations: announcement.translations ? JSON.stringify(announcement.translations) : undefined
 			};
 		} catch (error) {
