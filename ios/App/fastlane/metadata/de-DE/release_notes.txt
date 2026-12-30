@@ -1,1 +1,19 @@
-Die App schließt sich beim Anmelden mit Google nicht mehr. Im Trainer kannst du Algorithmen beim Üben als „Am Lernen“ oder „Gelernt“ markieren, und die Markierungen sind auf allen deinen Geräten gleich. Der Streamer-Modus funktioniert auf dem Handy jetzt auch im Querformat. Scrambles für Smart Cubes werden auf dem Handy nicht mehr abgeschnitten.
+Hi! Wir haben den Trainer von Grund auf neu gestaltet. Und mit dem Smart Cube üben können jetzt alle.
+
+ENDLOS: ÜBEN OHNE PAUSE
+Damit du die Algorithmen, die du schon kannst, schneller hinbekommst, haben wir einen neuen Modus gebaut. Du löst einen Fall, und sofort kommt der nächste. Gescrambelt wird dazwischen nicht, und es geht weiter, bis du auf „Beenden“ tippst. Danach zeigen wir dir die Fälle, bei denen du am langsamsten warst. So siehst du gleich, woran du arbeiten solltest. Neu ist auch der Modus „Von OLL zu PLL“: Sobald du die OLL fertig hast, kommt die PLL auf demselben Cube, genau wie in einem echten Solve.
+
+ATTACK: SCHLAG DEINEN EIGENEN REKORD
+Du löst alle PLLs oder alle OLLs direkt hintereinander, in einer einzigen Zeit. Die Zeit speichern wir, und beim nächsten Mal trittst du gegen deinen eigenen Rekord an.
+
+NEUE ALGORITHMEN LERNST DU JETZT LEICHTER
+Verbinde deinen Smart Cube, mach den Scramble auf dem Bildschirm, und schon hast du den Fall, den du üben willst, in der Hand. Mit welchen Farben du den Cube hältst, ist egal, wir passen den Cube auf dem Bildschirm an deinen an. Drehst du mal falsch, schreiben wir dir, wie du es korrigierst. Du kannst auch einen Algorithmus nehmen, den du schon kennst: Wenn er den Fall löst, zählt er als richtig. Was du beim Üben auf dem Bildschirm siehst, wählst du in den Einstellungen: 3D-Cube, 2D-Bild des Falls oder keins von beiden. Die Fall-Kästchen oben kannst du auch ausblenden.
+
+ALGORITHMEN-SETS ÜBERARBEITET
+Beim Zusammenstellen eines Sets kannst du Fälle jetzt einfacher auswählen und sortieren. Und auf der Karte des Sets siehst du, wie viele Fälle du schon gelernt hast. Die Farbe der oberen Ebene kannst du jetzt auch auf der Seite des Sets wählen.
+
+MACH AUS DEINEM SOLVE EIN VIDEO
+Am Handy hat die Karte eines Smart-Cube-Solves jetzt einen Video-Button. Tippst du darauf, machen wir das Video von deinem Solve, eine Kamera brauchst du dafür nicht. Willst du selbst zu sehen sein, kannst du dich beim Lösen mit der Kamera filmen. Mit Basic bekommst du Videos von den Solves, die du seit dem Öffnen der App gemacht hast. Mit Pro von allen Solves, deren Züge gespeichert sind. In Pro-Videos zeigen wir außerdem Phasen, TPS und Züge.
+
+BEHALTE DEINE LIEBLINGS-SOLVES
+Dir ist ein Solve gelungen, den du nicht vergessen willst? Speichere ihn und zeig ihn, wenn du magst, in deinem Profil. Bis zu 3 Solves haben dort Platz.

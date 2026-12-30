@@ -1,1 +1,19 @@
-Ứng dụng không còn bị đóng khi bạn đăng nhập bằng Google. Trong phần luyện tập, bạn có thể đánh dấu công thức là Đang học hoặc Đã thuộc ngay khi đang tập, và các dấu này giống nhau trên mọi thiết bị của bạn. Chế độ Streamer giờ dùng được cả khi xoay ngang điện thoại. Công thức xáo trộn cho cube thông minh không còn bị cắt trên điện thoại.
+Chào bạn! Chúng tôi đã thiết kế lại toàn bộ Trình luyện tập. Giờ đây ai cũng có thể luyện với smart cube.
+
+KHÔNG NGỪNG: LUYỆN KHÔNG NGHỈ
+Chúng tôi làm một chế độ mới để bạn giải nhanh hơn những công thức đã thuộc. Bạn giải xong một trường hợp là trường hợp mới đến ngay. Ở giữa không phải xoay scramble, và cứ thế tiếp tục đến khi bạn nhấn "Kết thúc". Sau đó chúng tôi cho bạn xem những trường hợp bạn giải chậm nhất, nhìn vào là biết cần luyện gì. Còn có thêm chế độ "Từ OLL sang PLL": vừa xong OLL là PLL đến ngay trên cùng khối Rubik đó, y như một lượt giải thật.
+
+ATTACK: PHÁ KỶ LỤC CỦA CHÍNH BẠN
+Bạn giải liền một mạch tất cả PLL hoặc tất cả OLL trong một lần bấm giờ. Chúng tôi lưu lại thời gian, lần sau bạn sẽ đua với kỷ lục của chính mình.
+
+HỌC CÔNG THỨC MỚI GIỜ DỄ HƠN
+Kết nối smart cube, xoay theo scramble trên màn hình, thế là trường hợp cần luyện đã sẵn trong tay bạn. Bạn cầm màu nào ở trên hay phía trước cũng được, khối trên màn hình sẽ được chỉnh cho khớp với khối của bạn. Nếu bạn xoay nhầm, chúng tôi ghi luôn cách sửa. Bạn cũng có thể dùng công thức mình đã biết: miễn là giải được trường hợp đó thì được tính là đúng. Trong phần cài đặt, bạn chọn những gì hiện trên màn hình khi luyện: khối 3D, hình 2D của trường hợp, hoặc không hiện gì. Bạn cũng có thể ẩn các ô trường hợp ở phía trên.
+
+BỘ CÔNG THỨC CŨNG ĐƯỢC LÀM MỚI
+Khi tạo bộ công thức, việc chọn và sắp xếp trường hợp giờ dễ hơn. Nhìn vào thẻ của bộ, bạn cũng thấy mình đã thuộc bao nhiêu trường hợp. Giờ bạn cũng chọn được màu tầng trên ngay trong trang của bộ công thức.
+
+BIẾN LƯỢT GIẢI THÀNH VIDEO
+Trên điện thoại, thẻ của lượt giải bằng smart cube giờ có thêm nút video. Nhấn vào là chúng tôi làm video cho lượt giải của bạn, không cần mở camera. Nếu muốn có cả bạn trong video, bạn có thể quay bằng camera trong lúc giải. Thành viên Cơ bản tạo được video cho các lượt giải từ lúc mở ứng dụng. Thành viên Pro thì tạo được cho mọi lượt giải có lưu các bước xoay. Video của Pro còn hiện các giai đoạn, TPS và các bước xoay.
+
+GIỮ LẠI NHỮNG LƯỢT GIẢI BẠN THÍCH
+Vừa có một lượt giải không muốn quên? Hãy lưu lại, và nếu thích thì cho hiện trên trang cá nhân. Bạn đặt được tối đa 3 lượt giải ở đó.

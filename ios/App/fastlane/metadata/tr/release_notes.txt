@@ -1,1 +1,19 @@
-Google ile girişte uygulamanın kapanması düzeltildi. Antrenmanda algoritmaları çalışırken Öğreniyorum veya Öğrendim olarak işaretleyebilirsin, işaretler bütün cihazlarında aynı kalır. Yayıncı Modu telefonda yan ekranda da açılıyor. Smart küp karıştırmaları telefonda artık kesilmiyor.
+Selam! Trainer bölümünü baştan aşağı yeniden tasarladık. Smart küple çalışmayı da artık bütün kullanıcılara açtık.
+
+SONSUZ: ARA VERMEDEN ÇALIŞ
+Bildiğin algoritmaları hızlandırman için yeni bir mod yaptık. Bir vakayı çözüyorsun, hemen yenisi geliyor. Arada karıştırma yok, sen "Bitir"e basana kadar devam ediyor. Bitirince en yavaş kaldığın vakaları gösteriyoruz, neye çalışman gerektiğini oradan görüyorsun. OLL'den PLL'e modunu da ekledik: OLL'i bitirdiğin anda PLL aynı küpte geliyor, tıpkı gerçek bir çözümdeki gibi.
+
+ATAK: KENDİ REKORUNU KIR
+Bütün PLL'leri ya da OLL'leri peş peşe, tek sürede çözüyorsun. Süreni saklıyoruz, bir dahaki sefere kendi rekorunla yarışıyorsun.
+
+YENİ ALGORİTMA ÖĞRENMEK ARTIK DAHA KOLAY
+Smart küpünü bağla, ekrandaki karıştırmayı yap, çalışacağın vaka elindeki küpte hazır. Küpü hangi renkle tuttuğun önemli değil, ekrandaki küpü seninkine uyduruyoruz. Yanlış çevirirsen nasıl düzelteceğini de yazıyoruz. Kendi bildiğin algoritmayı da kullanabilirsin, vakayı çözüyorsa doğru sayıyoruz. Çalışırken ekranda ne göreceğini ayarlardan seçiyorsun: 3D küp, vakanın 2D resmi ya da hiçbiri. Üstteki vaka kutularını da gizleyebiliyorsun.
+
+ALGORİTMA SETLERİNİ YENİLEDİK
+Set hazırlarken vakaları seçmeyi ve sıralamayı kolaylaştırdık. Setin kartına baktığında kaç vakayı öğrendiğini de görüyorsun. Üst katman rengini de artık setin sayfasından seçebiliyorsun.
+
+ÇÖZÜMÜNÜ VİDEOYA ÇEVİR
+Telefonda, smart küple yaptığın çözümün kartında artık bir video düğmesi var. Basınca çözümünün videosunu hazırlıyoruz, kamera açmana gerek yok. Kendin de görünmek istersen çözerken kamerayla çekebiliyorsun. Basic üyeler uygulamayı açtığından beri yaptığı çözümlerin videosunu alabiliyor. Pro üyeler ise hamleleri kayıtlı bütün çözümlerinin. Pro videolarında evreleri, TPS'i ve hamleleri de gösteriyoruz.
+
+SEVDİĞİN ÇÖZÜMLERİ SAKLA
+Unutmak istemediğin bir çözüm mü yaptın? Kaydet, istersen profilinde göster. Profiline en fazla 3 çözüm koyabiliyorsun.

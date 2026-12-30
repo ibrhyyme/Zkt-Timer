@@ -1,1 +1,19 @@
-Aplikace se už nezavírá při přihlášení přes Google. V trenažéru si můžeš algoritmy při cvičení označit jako Učím se nebo Naučeno a značky jsou stejné na všech tvých zařízeních. Streamer mód teď na telefonu funguje i na šířku. Scrambly pro chytré kostky se už na telefonu neořezávají.
+Ahoj! Celý Trainer jsme navrhli znovu, od začátku do konce. A trénovat se smart kostkou teď může každý.
+
+NEKONEČNĚ: TRÉNUJ BEZ PŘESTÁVKY
+Udělali jsme nový režim, ve kterém zrychlíš algoritmy, které už umíš. Složíš případ a hned přijde další. Mezi nimi se nic nemíchá a pokračuje to, dokud nestiskneš „Ukončit“. Pak ti ukážeme případy, které ti šly nejpomaleji, takže hned vidíš, na čem zapracovat. Přidali jsme i režim „Od OLL k PLL“: jakmile dokončíš OLL, přijde na stejné kostce PLL, úplně jako při opravdovém skládání.
+
+ATTACK: PŘEKONEJ VLASTNÍ REKORD
+Skládáš všechny PLL nebo všechny OLL jeden za druhým, na jeden čas. Ten čas ti uložíme a příště závodíš se svým vlastním rekordem.
+
+NAUČIT SE NOVÝ ALGORITMUS JE TEĎ SNAZŠÍ
+Připoj smart kostku, udělej scramble z obrazovky a případ, který chceš trénovat, máš připravený v ruce. Je jedno, jakými barvami kostku držíš, tu na obrazovce přizpůsobíme té tvojí. Když se spleteš, napíšeme ti, jak to opravit. Můžeš použít i algoritmus, který už znáš: pokud případ vyřeší, bereme ho jako správný. V nastavení si vybereš, co při tréninku uvidíš na obrazovce: 3D kostka, 2D obrázek případu, nebo nic. Skrýt můžeš i políčka případů nahoře.
+
+VYLEPŠILI JSME SADY ALGORITMŮ
+Při přípravě sady se teď případy snáz vybírají i řadí. A na kartě sady vidíš, kolik případů už umíš. Barvu horní vrstvy si teď můžeš vybrat i na stránce sady.
+
+UDĚLEJ ZE SVÉHO SLOŽENÍ VIDEO
+Na telefonu má karta složení se smart kostkou nově tlačítko videa. Klepneš na něj a my připravíme video tvého složení, kameru zapínat nemusíš. Jestli v něm chceš být taky, můžeš se při skládání natočit. S Basic získáš video ze složení, která máš za sebou od otevření aplikace. S Pro ze všech, která mají uložené tahy. Ve videích Pro ukazujeme i fáze, TPS a tahy.
+
+SCHOVEJ SI OBLÍBENÁ SLOŽENÍ
+Povedlo se ti složení, na které nechceš zapomenout? Ulož si ho, a když budeš chtít, ukaž ho na svém profilu. Vejdou se tam nejvýš 3.

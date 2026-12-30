@@ -5,8 +5,13 @@ import { BattleCubesProvider } from './smart/BattleCubesProvider';
 import BattleTimer from './BattleTimer';
 import BattleMenu from './BattleMenu';
 import BattleHistory from './BattleHistory';
-import { ClockCounterClockwise, GearSix, CaretDown } from 'phosphor-react';
+import { Broadcast, ClockCounterClockwise, GearSix, CaretDown } from 'phosphor-react';
 import block from '../../styles/bem';
+import { useStreamerSolo } from './useStreamerSolo';
+import { useMe } from '../../util/hooks/useMe';
+import { useSettings } from '../../util/hooks/useSettings';
+import { toggleSetting } from '../../db/settings/update';
+import { canUseStreamerMode } from '../../lib/streamer-mode';
 import FeatureGuard from '../common/page_disabled/FeatureGuard';
 import BottomSheetNav from '../layout/nav/bottom_sheet_nav/BottomSheetNav';
 import './Battle.scss';
@@ -70,11 +75,36 @@ function useBattleLayout(): BattleLayout {
 
 function BattleInner() {
 	const { t } = useTranslation();
-	const layout = useBattleLayout();
+	const deviceLayout = useBattleLayout();
 	const { state, dispatch } = useBattle();
 	const { rounds, currentRound, settings, winStreak } = state;
+	// Two giant numbers side by side need a laptop's or a tablet's width
+	const streamerOffered =
+		canUseStreamerMode(useMe()) &&
+		(deviceLayout === 'side' || Math.min(window.innerWidth, window.innerHeight) >= 600);
+	// The timer page's own setting, so the header button works here too (battle_streamer.ts)
+	const streamer = !!useSettings('streamer_mode') && streamerOffered;
+	// A stream is watched from one side, so a tablet stands its halves upright as well
+	const layout = streamer ? 'side' : deviceLayout;
+	const round = rounds[currentRound];
+	const { solo, returning, onStatus } = useStreamerSolo(streamer, {
+		key: `${currentRound} ${round.scramble}`,
+		solved: { 1: !!round.player1Solve, 2: !!round.player2Solve },
+	});
+	const soloProps = (player: 1 | 2) => ({
+		solo: solo === player,
+		covered: !!solo && solo !== player,
+		returning: returning === player,
+		onStatus,
+	});
 	const [cubeDropdownOpen, setCubeDropdownOpen] = useState(false);
 	const dropdownRef = useRef<HTMLDivElement>(null);
+
+	// Hides the header, as on the timer page (Timer.scss)
+	useEffect(() => {
+		document.body.classList.toggle('streamer-mode-active', streamer);
+		return () => document.body.classList.remove('streamer-mode-active');
+	}, [streamer]);
 
 	// Auto-advance KALDIRILDI — yeni tur START_ROUND ile baslar
 
@@ -113,9 +143,9 @@ function BattleInner() {
 	const currentCubeName = CUBE_TYPES.find((ct) => ct.id === settings.cubeType)?.name || settings.cubeType;
 
 	return (
-		<div className={b({ side: layout === 'side' })}>
+		<div className={b({ side: layout === 'side', streamer, solo: !!solo })}>
 			<h1 className="sr-only">{t('seo.battle_title')}</h1>
-			<BattleTimer player={1} onSolve={handleSolve1} layout={layout} />
+			<BattleTimer player={1} onSolve={handleSolve1} layout={layout} streamer={streamer} {...soloProps(1)} />
 
 			{/* Toolbar */}
 			<div className={b('toolbar')}>
@@ -155,8 +185,19 @@ function BattleInner() {
 					<button className={b('toolbar-btn')} onClick={() => dispatch({ type: 'TOGGLE_MENU' })}>
 						<GearSix size={18} />
 					</button>
+					{streamerOffered && (
+						<button
+							className={b('toolbar-btn', { active: streamer })}
+							aria-label={t('quick_controls.streamer_mode')}
+							aria-pressed={streamer}
+							title={t('quick_controls.streamer_mode')}
+							onClick={() => toggleSetting('streamer_mode')}
+						>
+							<Broadcast weight={streamer ? 'fill' : 'regular'} size={18} />
+						</button>
+					)}
 				</div>
-				{settings.showWinStreak && winStreak.count >= 2 && (
+				{settings.showWinStreak && !streamer && winStreak.count >= 2 && (
 					<span className={b('toolbar-streak')}>
 						{displayPlayerName(winStreak.player === 1 ? settings.player1Name : settings.player2Name, t)} {t('battle.streak')}:{' '}
 						{winStreak.count}
@@ -164,7 +205,7 @@ function BattleInner() {
 				)}
 			</div>
 
-			<BattleTimer player={2} onSolve={handleSolve2} layout={layout} />
+			<BattleTimer player={2} onSolve={handleSolve2} layout={layout} streamer={streamer} {...soloProps(2)} />
 
 			<BattleMenu />
 			<BattleHistory />

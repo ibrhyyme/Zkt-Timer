@@ -1,1 +1,19 @@
-O app não fecha mais ao entrar com o Google. No treinador, você pode marcar os algoritmos como Aprendendo ou Aprendido enquanto pratica, e as marcas ficam iguais em todos os seus dispositivos. O Modo Streamer agora também funciona na horizontal no celular. Os embaralhamentos de cubos inteligentes não são mais cortados no celular.
+Oi! Redesenhamos o Treinador do começo ao fim. E agora o treino com cubo inteligente está aberto para todo mundo.
+
+SEM FIM: TREINE SEM PAUSA
+Criamos um modo novo para você ganhar velocidade nos algoritmos que já conhece. Você resolve um caso e o próximo já aparece. Não tem embaralhamento no meio, e continua até você tocar em "Terminar". No final, mostramos os casos em que você mais demorou, e aí você vê o que precisa treinar. Também adicionamos o modo "Do OLL ao PLL": assim que você termina o OLL, o PLL aparece no mesmo cubo, igualzinho a uma resolução de verdade.
+
+ATTACK: BATA O SEU PRÓPRIO RECORDE
+Você resolve todos os PLLs ou todos os OLLs um atrás do outro, em um tempo só. A gente guarda esse tempo, e na próxima vez você corre contra o seu próprio recorde.
+
+APRENDER UM ALGORITMO NOVO FICOU MAIS FÁCIL
+Conecte seu cubo inteligente, faça o embaralhamento da tela, e o caso que você vai treinar já está pronto na sua mão. Não importa com quais cores você segura o cubo, a gente ajusta o da tela ao seu. Se você girar errado, escrevemos como corrigir. Você também pode usar um algoritmo que já conhece: se ele resolve o caso, conta como certo. Nas configurações você escolhe o que aparece na tela enquanto treina: o cubo 3D, uma imagem 2D do caso ou nenhum dos dois. Também dá para esconder os quadros dos casos lá em cima.
+
+RENOVAMOS OS CONJUNTOS DE ALGORITMOS
+Na hora de montar um conjunto, ficou mais fácil escolher os casos e colocar em ordem. E no cartão do conjunto você vê quantos casos já aprendeu. Agora você também pode escolher a cor da camada superior na página do conjunto.
+
+TRANSFORME SUA RESOLUÇÃO EM VÍDEO
+No celular, o cartão de uma resolução feita com cubo inteligente agora tem um botão de vídeo. É só tocar que a gente prepara o vídeo da sua resolução, sem precisar abrir a câmera. Se quiser aparecer também, dá para se filmar enquanto resolve. No Basic, você consegue o vídeo das resoluções feitas desde que abriu o app. No Pro, de todas as que têm os movimentos salvos. Os vídeos do Pro também mostram as etapas, o TPS e os movimentos.
+
+GUARDE AS RESOLUÇÕES QUE VOCÊ ADORA
+Fez uma resolução que não quer esquecer? Salve e, se quiser, mostre no seu perfil. Cabem até 3 resoluções lá.

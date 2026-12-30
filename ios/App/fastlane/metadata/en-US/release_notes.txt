@@ -1,1 +1,19 @@
-Fixed the app closing when you sign in with Google. In the trainer you can mark algorithms as Learning or Learned while you practice, and the marks stay the same on all your devices. Streamer Mode now works sideways on phones. Smart cube scrambles are no longer cut off on phones.
+Hi! We've redesigned the whole Trainer. And practicing with a smart cube is now open to everyone.
+
+ENDLESS: PRACTICE WITHOUT A BREAK
+We made a new mode to help you get faster at the algorithms you already know. You solve a case and the next one comes right away. There's no scrambling in between, and it keeps going until you press "Finish". Then we show you the cases you were slowest on, so you can see what to work on. We also added an OLL to PLL mode: the moment you finish the OLL, the PLL comes up on the same cube, just like in a real solve.
+
+ATTACK: BEAT YOUR OWN RECORD
+You solve every PLL or every OLL back to back, all in one time. We save that time, so next time you're racing your own record.
+
+LEARNING A NEW ALGORITHM IS EASIER NOW
+Connect your smart cube, do the scramble on the screen, and the case you want to practice is ready in your hands. It doesn't matter which colors you hold it with, we match the cube on the screen to yours. If you make a wrong turn, we tell you how to fix it. You can also use an algorithm you already know: if it solves the case, we count it as correct. In the settings you pick what you see while you practice: the 3D cube, a 2D picture of the case, or neither. You can hide the case boxes at the top too.
+
+ALGORITHM SETS GOT BETTER
+We made it easier to pick and order cases when you put a set together. A look at the set's card also tells you how many of its cases you've learned. You can now pick the top layer color on the set's page too.
+
+TURN YOUR SOLVE INTO A VIDEO
+On your phone, the card of a smart cube solve now has a video button. Press it and we make a video of your solve, no camera needed. If you want to be in it yourself, you can film with the camera while you solve. Basic members can get a video of any solve they've done since opening the app. Pro members can get one of any solve that has its moves saved. Pro videos also show the phases, TPS and moves.
+
+KEEP THE SOLVES YOU LOVE
+Did a solve you don't want to forget? Save it, and show it on your profile if you like. You can put up to 3 solves there.

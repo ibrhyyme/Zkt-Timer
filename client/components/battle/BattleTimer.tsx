@@ -8,30 +8,48 @@ import ScrambleLines from '../common/scramble_lines/ScrambleLines';
 import ScrambleMoveList, { isGreenBaseColor } from '../timer/time_display/timer_scramble/smart_scramble/ScrambleMoveList';
 import SmartCubeView, { SmartCubeViewHandle } from '../timer/smart_cube/cube_view/SmartCubeView';
 import { useSettings } from '../../util/hooks/useSettings';
+import useIsomorphicLayoutEffect from '../../util/hooks/useIsomorphicLayoutEffect';
 import { useTranslation } from 'react-i18next';
 import block from '../../styles/bem';
 import LiveTime from '../common/live_time/LiveTime';
+import { HalfStatus, STREAMER_HOLD_MS, streamerView, streamerWidthEm } from './battle_streamer';
 import { BATTLE_KEYS, BattleLayout, battleKeyPlayer, isTypingTarget } from './battle_layout';
 
 const b = block('battle');
-
-type TimerStatus = 'RESTING' | 'PRIMING' | 'TIMING' | 'DONE';
 
 interface BattleTimerProps {
 	player: 1 | 2;
 	onSolve: (solve: BattleSolve) => void;
 	/** facing: one half upside down for a device lying flat; side: both upright (desktop, 3.0-i) */
 	layout?: BattleLayout;
+	/** Giant mirrored score and times (battle_streamer.ts) */
+	streamer?: boolean;
+	/** Streamer Mode: this player solves alone or just did, their time covers the screen (useStreamerSolo.ts) */
+	solo?: boolean;
+	/** The other player's time covers the screen */
+	covered?: boolean;
+	/** This player's time was the last to cover the screen */
+	returning?: boolean;
+	onStatus?: (player: 1 | 2, status: HalfStatus) => void;
 }
 
-export default function BattleTimer({ player, onSolve, layout = 'facing' }: BattleTimerProps) {
+export default function BattleTimer({
+	player,
+	onSolve,
+	layout = 'facing',
+	streamer = false,
+	solo = false,
+	covered = false,
+	returning = false,
+	onStatus,
+}: BattleTimerProps) {
 	const { t } = useTranslation();
 	const { state, dispatch } = useBattle();
 	const { status: cubeStatus, stream: cubeStream, connect: connectCube, disconnect: disconnectCube, markSolved, subscribeGyro, registerHandler } = useBattleCubes();
 	const { settings, currentRound, rounds, currentScramble, player1Score, player2Score, winStreak } = state;
 	const currentRoundData = rounds[currentRound];
 
-	const [status, setStatus] = useState<TimerStatus>('RESTING');
+	const [status, setStatus] = useState<HalfStatus>('RESTING');
 	const [displayTime, setDisplayTime] = useState(0);
 	const [penalty, setPenalty] = useState<'none' | 'plus2' | 'dnf'>('none');
 
@@ -51,7 +69,7 @@ export default function BattleTimer({ player, onSolve, layout = 'facing' }: Batt
 
 	const startTimeRef = useRef<number>(0);
 	const touchActiveRef = useRef(false);
-	const statusRef = useRef<TimerStatus>('RESTING');
+	const statusRef = useRef<HalfStatus>('RESTING');
 	const finalTimeRef = useRef(0);
 	const stateRef = useRef(state);
 	stateRef.current = state;
@@ -66,8 +84,23 @@ export default function BattleTimer({ player, onSolve, layout = 'facing' }: Batt
 	// Only show timer until both players finish
 	const roundActive = state.roundStarted && !bothSolved;
 
+	const [holdOver, setHoldOver] = useState(false);
+	useEffect(() => {
+		setHoldOver(false);
+		// Counted from when both times stand side by side
+		if (!streamer || !bothSolved || solo || covered) return undefined;
+		const id = setTimeout(() => setHoldOver(true), STREAMER_HOLD_MS);
+		return () => clearTimeout(id);
+	}, [streamer, bothSolved, solo, covered]);
+	// Before the paint: a frame with the solve over and the screen still covered would jump
+	useIsomorphicLayoutEffect(() => onStatus?.(player, status), [onStatus, player, status]);
+	/** What Streamer Mode draws in giant digits, null outside it. */
+	const giant = streamer ? streamerView({ status, solved: alreadySolved, holdOver }) : null;
+	// The running time as it last changed length, so the giant digits still fit past a minute
+	const [liveText, setLiveText] = useState('');
+
 	// Synchronously update statusRef and status state — don't wait for useEffect, prevent race conditions
-	const updateStatus = useCallback((newStatus: TimerStatus) => {
+	const updateStatus = useCallback((newStatus: HalfStatus) => {
 		statusRef.current = newStatus;
 		setStatus(newStatus);
 	}, []);
@@ -560,6 +593,8 @@ export default function BattleTimer({ player, onSolve, layout = 'facing' }: Batt
 		const effectiveTime = penalty === 'plus2' ? displayTime + 2 : displayTime;
 		timeText = penalty === 'dnf' ? 'DNF' : getTimeString(effectiveTime);
 	}
+	if (giant === 'score') timeText = String(player === 1 ? player1Score : player2Score);
+	const running = status === 'TIMING' && (streamer || settings.showTimeWhenSolving);
 
 	// --- Modifier ---
 	const timerMod: Record<string, boolean> = {
@@ -574,13 +609,16 @@ export default function BattleTimer({ player, onSolve, layout = 'facing' }: Batt
 		'side-right': sideLayout && player === 2,
 		priming: status === 'PRIMING',
 		timing: status === 'TIMING',
-		done: status === 'DONE' || (alreadySolved && status === 'RESTING'),
+		done: giant !== 'score' && !solo && (status === 'DONE' || (alreadySolved && status === 'RESTING')),
+		solo,
+		covered,
+		returning,
 	};
 
 	const timeMod: Record<string, boolean> = {
-		idle: isIdle,
-		dnf: penalty === 'dnf',
-		plus2: penalty === 'plus2',
+		idle: isIdle && !giant,
+		dnf: penalty === 'dnf' && giant !== 'score',
+		plus2: penalty === 'plus2' && giant !== 'score',
 	};
 
 	const score = player === 1 ? `${player1Score} - ${player2Score}` : `${player2Score} - ${player1Score}`;
@@ -602,7 +640,7 @@ export default function BattleTimer({ player, onSolve, layout = 'facing' }: Batt
 	const halfBusy = roundActive && !stillToStart;
 
 	const showPenalties = !halfBusy && (status === 'DONE' || (alreadySolved && status === 'RESTING'));
-	const showScoreBadge = settings.showScore && !halfBusy;
+	const showScoreBadge = settings.showScore && !halfBusy && !streamer;
 	/**
 	 * The streak used to carry a !showPenalties guard as well, because it sat in the top-right
 	 * corner and the penalty buttons claim that corner. The guard made it unreachable: a round
@@ -612,7 +650,7 @@ export default function BattleTimer({ player, onSolve, layout = 'facing' }: Batt
 	 * longer competes for the corner and the guard is gone.
 	 */
 	const showStreakBadge =
-		settings.showWinStreak && !halfBusy && winStreak.count >= 2 && winStreak.player === player;
+		settings.showWinStreak && !halfBusy && !streamer && winStreak.count >= 2 && winStreak.player === player;
 	// The cube button stays out of the way while a solve is running.
 	const showCubeButton = status !== 'TIMING' && !halfBusy;
 
@@ -661,7 +699,8 @@ export default function BattleTimer({ player, onSolve, layout = 'facing' }: Batt
 	// Megaminx comes in lines and keeps them, as on the timer page.
 	const scrambleInLines = !smartActive && currentScramble.includes('\n');
 	let scrambleBody: React.ReactNode = scrambleInLines ? <ScrambleLines scramble={currentScramble} /> : currentScramble;
-	if (smartActive) {
+	// Streamer Mode keeps the line up through the whole round, plain while there is nothing to turn
+	if (smartActive && !halfBusy) {
 		if (cubeMismatch) {
 			// Message only. "Mark as solved" lives in the cube button's settings panel, which is
 			// where it belongs and where it stays reachable; having it in both places offered
@@ -836,14 +875,20 @@ export default function BattleTimer({ player, onSolve, layout = 'facing' }: Batt
 				as="div"
 				className={b('time', timeMod)}
 				lang="en"
-				running={status === 'TIMING' && settings.showTimeWhenSolving}
+				style={
+					giant
+						? ({ '--zt-giant-em': streamerWidthEm(running ? liveText || '0.00' : timeText) } as React.CSSProperties)
+						: undefined
+				}
+				onLengthChange={streamer ? setLiveText : undefined}
+				running={running}
 				read={() => getTimeString((performance.now() - startTimeRef.current) / 1000)}
 				text={timeText}
 			/>
 
 			{/* Scramble — hide when round is active (someone solving). With a cube connected
 			    this area doubles as the correction display: see scrambleBody above. */}
-			{settings.showScramble && !halfBusy && status !== 'TIMING' && !readyWithCube && (
+			{settings.showScramble && (streamer || (!halfBusy && status !== 'TIMING' && !readyWithCube)) && (
 				<div
 					className={b('scramble', {
 						long: !smartActive && currentScramble.length > 150,
@@ -855,7 +900,7 @@ export default function BattleTimer({ player, onSolve, layout = 'facing' }: Batt
 			)}
 
 			{/* Stats */}
-			{settings.showStatistics && !halfBusy && playerStats && (
+			{settings.showStatistics && !halfBusy && !streamer && playerStats && (
 				<div className={b('stats', { left: !upsideDown, right: upsideDown })}>
 					{playerStats.best !== null && (
 						<div>

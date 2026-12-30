@@ -1,1 +1,19 @@
-L’app ne se ferme plus lors de la connexion avec Google. Dans l’entraîneur, vous pouvez marquer les algorithmes comme « En cours » ou « Appris » pendant que vous pratiquez, et ces marques sont les mêmes sur tous vos appareils. Le Mode Streamer fonctionne aussi en paysage sur téléphone. Les mélanges pour cubes connectés ne sont plus coupés sur téléphone.
+Salut ! On a repensé le Trainer de A à Z. Et s'entraîner au smart cube, c'est maintenant ouvert à tout le monde.
+
+SANS FIN : ENTRAÎNE-TOI SANS PAUSE
+On a créé un nouveau mode pour t'aider à aller plus vite sur les algorithmes que tu connais déjà. Tu résous un cas, le suivant arrive aussitôt. Pas de mélange entre les deux, et ça continue jusqu'à ce que tu appuies sur « Terminer ». Ensuite, on te montre les cas qui t'ont pris le plus de temps, comme ça tu sais quoi travailler. On a aussi ajouté le mode « De l'OLL à la PLL » : dès que tu finis l'OLL, la PLL arrive sur le même cube, comme dans une vraie résolution.
+
+ATTACK : BATS TON PROPRE RECORD
+Tu enchaînes toutes les PLL ou toutes les OLL, en un seul temps. On garde ton temps, et la fois d'après tu cours contre ton propre record.
+
+APPRENDRE UN ALGORITHME EST PLUS FACILE
+Connecte ton smart cube, fais le mélange affiché à l'écran, et le cas que tu veux travailler est prêt entre tes mains. Peu importe les couleurs avec lesquelles tu tiens le cube, on adapte celui de l'écran au tien. Si tu te trompes de mouvement, on t'écrit comment corriger. Tu peux aussi utiliser un algorithme que tu connais déjà : s'il résout le cas, on le compte comme juste. Dans les réglages, tu choisis ce que tu vois à l'écran pendant l'entraînement : le cube 3D, une image 2D du cas ou rien du tout. Tu peux aussi masquer les vignettes des cas en haut.
+
+LES SETS D'ALGORITHMES ONT ÉTÉ REVUS
+Quand tu prépares un set, c'est plus simple de choisir les cas et de les mettre dans l'ordre. Et sur la carte du set, tu vois combien de cas tu as déjà appris. Tu peux maintenant choisir la couleur de la face du haut sur la page du set aussi.
+
+FAIS UNE VIDÉO DE TA RÉSOLUTION
+Sur téléphone, la carte d'une résolution faite au smart cube a maintenant un bouton vidéo. Tu appuies, et on prépare la vidéo de ta résolution, sans avoir besoin de la caméra. Si tu veux apparaître dedans, tu peux te filmer pendant que tu résous. Les membres Basic peuvent avoir la vidéo des résolutions faites depuis l'ouverture de l'appli. Les membres Pro, celle de toutes les résolutions dont les mouvements sont enregistrés. Dans les vidéos Pro, on affiche aussi les étapes, le TPS et les mouvements.
+
+GARDE TES RÉSOLUTIONS PRÉFÉRÉES
+Tu as fait une résolution que tu ne veux pas oublier ? Enregistre-la, et affiche-la sur ton profil si tu en as envie. Tu peux y mettre jusqu'à 3 résolutions.

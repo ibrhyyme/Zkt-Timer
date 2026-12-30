@@ -1,1 +1,19 @@
-De app sluit niet meer af als je inlogt met Google. In de trainer kun je algoritmes tijdens het oefenen markeren als Aan het leren of Geleerd, en de markeringen zijn op al je apparaten hetzelfde. De Streamermodus werkt op de telefoon nu ook liggend. Scrambles voor smart cubes worden op de telefoon niet meer afgekapt.
+Hoi! We hebben de hele Trainer opnieuw ontworpen. En oefenen met een smart cube kan nu iedereen.
+
+EINDELOOS: OEFENEN ZONDER PAUZE
+We hebben een nieuwe modus gemaakt waarmee je sneller wordt in de algoritmes die je al kent. Je lost een case op en de volgende komt meteen. Tussendoor hoef je niet te scramblen, en het gaat door tot je op "Stoppen" drukt. Daarna laten we zien bij welke cases je het traagst was, dus dan weet je waar je op moet oefenen. Ook nieuw is de modus "Van OLL naar PLL": zodra je OLL af is, komt de PLL op dezelfde kubus, net als in een echte solve.
+
+ATTACK: VERBETER JE EIGEN RECORD
+Je lost alle PLL's of alle OLL's achter elkaar op, in één tijd. Wij bewaren je tijd, en de volgende keer race je tegen je eigen record.
+
+EEN NIEUW ALGORITME LEREN IS NU MAKKELIJKER
+Verbind je smart cube, doe de scramble op het scherm en je hebt de case die je wilt oefenen in je hand. Het maakt niet uit met welke kleuren je de kubus vasthoudt, wij passen de kubus op het scherm aan die van jou aan. Draai je verkeerd, dan schrijven we hoe je het herstelt. Je mag ook een algoritme gebruiken dat je zelf al kent: lost het de case op, dan rekenen we het goed. Wat je tijdens het oefenen op het scherm ziet, kies je in de instellingen: de 3D-kubus, een 2D-plaatje van de case of geen van beide. De vakjes van de cases bovenaan kun je ook verbergen.
+
+ALGORITMESETS VERNIEUWD
+Bij het maken van een set kun je cases nu makkelijker kiezen en op volgorde zetten. En op de kaart van de set zie je hoeveel cases je al hebt geleerd. De kleur van de bovenste laag kies je nu ook op de pagina van de set.
+
+MAAK EEN VIDEO VAN JE SOLVE
+Op je telefoon staat er nu een videoknop op de kaart van een solve met je smart cube. Druk erop en wij maken de video van je solve, je hebt er geen camera voor nodig. Wil je er zelf ook in, dan kun je jezelf filmen terwijl je oplost. Met Basic krijg je video's van de solves die je hebt gedaan sinds je de app opende. Met Pro van al je solves waarvan de zetten zijn opgeslagen. In Pro-video's laten we ook de fases, TPS en zetten zien.
+
+BEWAAR DE SOLVES WAAR JE BLIJ MEE BENT
+Een solve gedaan die je niet wilt vergeten? Sla hem op en zet hem als je wilt op je profiel. Er passen maximaal 3 solves op.

@@ -1,1 +1,19 @@
-La app ya no se cierra al iniciar sesión con Google. En el entrenador puedes marcar los algoritmos como Aprendiendo o Aprendido mientras practicas, y las marcas son las mismas en todos tus dispositivos. El Modo Streamer ahora también funciona en horizontal en el móvil. Las mezclas para cubos inteligentes ya no se cortan en el móvil.
+¡Hola! Rediseñamos el Entrenador de arriba abajo. Y ahora practicar con cubo inteligente está abierto para todos.
+
+SIN FIN: PRACTICA SIN PARAR
+Hicimos un modo nuevo para que ganes velocidad con los algoritmos que ya te sabes. Resuelves un caso y enseguida llega el siguiente. No hay que mezclar entre uno y otro, y sigue hasta que pulses "Terminar". Al final te mostramos los casos en los que más tardaste, así ves qué te conviene practicar. También agregamos el modo "De OLL a PLL": en cuanto terminas el OLL, el PLL aparece en el mismo cubo, igual que en una resolución de verdad.
+
+ATTACK: BATE TU PROPIO RÉCORD
+Resuelves todos los PLL o todos los OLL uno tras otro, en un solo tiempo. Guardamos ese tiempo, y la próxima vez compites contra tu propio récord.
+
+APRENDER UN ALGORITMO NUEVO ES MÁS FÁCIL
+Conecta tu cubo inteligente, haz la mezcla de la pantalla y ya tienes en la mano el caso que vas a practicar. Da igual con qué colores sostengas el cubo, nosotros ajustamos el de la pantalla al tuyo. Si te equivocas en un giro, te escribimos cómo corregirlo. También puedes usar un algoritmo que ya conozcas: si resuelve el caso, lo damos por bueno. En los ajustes eliges qué ver en la pantalla mientras practicas: el cubo 3D, una imagen 2D del caso o ninguno de los dos. También puedes ocultar los recuadros de los casos de arriba.
+
+RENOVAMOS LOS SETS DE ALGORITMOS
+Al preparar un set, ahora es más fácil elegir los casos y ordenarlos. Y en la tarjeta del set ves cuántos casos ya aprendiste. Ahora también puedes elegir el color de la capa superior en la página del set.
+
+CONVIERTE TU RESOLUCIÓN EN VIDEO
+En el teléfono, la tarjeta de una resolución hecha con cubo inteligente ahora tiene un botón de video. Lo pulsas y preparamos el video de tu resolución, sin que tengas que abrir la cámara. Si quieres salir tú también, puedes grabarte con la cámara mientras resuelves. Con Basic puedes tener el video de las resoluciones que hiciste desde que abriste la app. Con Pro, el de todas las que tengan los movimientos guardados. En los videos de Pro también mostramos las fases, el TPS y los movimientos.
+
+GUARDA LAS RESOLUCIONES QUE MÁS TE GUSTEN
+¿Hiciste una resolución que no quieres olvidar? Guárdala y, si quieres, muéstrala en tu perfil. Puedes poner hasta 3.

@@ -1,1 +1,19 @@
-L’app non si chiude più quando accedi con Google. Nel trainer puoi segnare gli algoritmi come In corso o Imparato mentre ti alleni, e i segni restano uguali su tutti i tuoi dispositivi. La Modalità Streamer ora funziona anche in orizzontale sul telefono. Gli scramble per gli smart cube non vengono più tagliati sul telefono.
+Ciao! Abbiamo ripensato il Trainer da cima a fondo. E adesso allenarsi con lo smart cube è aperto a tutti.
+
+SENZA FINE: ALLENATI SENZA PAUSE
+Abbiamo creato una nuova modalità per farti andare più veloce con gli algoritmi che conosci già. Risolvi un caso e arriva subito il prossimo. In mezzo non c'è nessuno scramble, e si va avanti finché non premi "Termina". Alla fine ti mostriamo i casi che ti hanno preso più tempo, così vedi su cosa lavorare. Abbiamo aggiunto anche la modalità "Da OLL a PLL": appena finisci l'OLL, la PLL arriva sullo stesso cubo, proprio come in una risoluzione vera.
+
+ATTACK: BATTI IL TUO RECORD
+Risolvi tutte le PLL o tutte le OLL una dietro l'altra, in un unico tempo. Il tempo lo salviamo noi, e la volta dopo gareggi contro il tuo stesso record.
+
+IMPARARE UN ALGORITMO ADESSO È PIÙ FACILE
+Collega il tuo smart cube, fai lo scramble che vedi sullo schermo e il caso da allenare è già pronto tra le tue mani. Non importa con quali colori tieni il cubo, adattiamo quello sullo schermo al tuo. Se sbagli una mossa, ti scriviamo come rimediare. Puoi usare anche un algoritmo che conosci già: se risolve il caso, lo contiamo come giusto. Nelle impostazioni scegli cosa vedere sullo schermo mentre ti alleni: il cubo 3D, un'immagine 2D del caso o nessuno dei due. Puoi nascondere anche i riquadri dei casi in alto.
+
+ABBIAMO RINNOVATO I SET DI ALGORITMI
+Quando prepari un set, scegliere i casi e metterli in ordine è più semplice. E sulla scheda del set vedi quanti casi hai già imparato. Adesso puoi scegliere il colore dello strato superiore anche dalla pagina del set.
+
+TRASFORMA LA TUA RISOLUZIONE IN UN VIDEO
+Sul telefono, la scheda di una risoluzione fatta con lo smart cube ora ha un pulsante video. Lo premi e prepariamo il video della tua risoluzione, senza bisogno della fotocamera. Se vuoi esserci anche tu, puoi riprenderti mentre risolvi. Con Basic puoi avere il video delle risoluzioni fatte da quando hai aperto l'app. Con Pro, quello di tutte le risoluzioni con le mosse salvate. Nei video Pro mostriamo anche le fasi, il TPS e le mosse.
+
+CONSERVA LE RISOLUZIONI CHE AMI
+Hai fatto una risoluzione che non vuoi dimenticare? Salvala e, se ti va, mostrala sul tuo profilo. Puoi metterne fino a 3.

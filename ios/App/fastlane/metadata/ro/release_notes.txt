@@ -1,1 +1,19 @@
-Aplicația nu se mai închide când te conectezi cu Google. În antrenor poți marca algoritmii ca „În curs” sau „Învățat” în timp ce exersezi, iar marcajele sunt aceleași pe toate dispozitivele tale. Modul Streamer funcționează acum și pe orizontală pe telefon. Amestecările pentru cuburile inteligente nu mai sunt tăiate pe telefon.
+Salut! Am regândit Trainerul de la cap la coadă. Iar antrenamentul cu smart cube e acum deschis pentru toată lumea.
+
+FĂRĂ SFÂRȘIT: EXERSEAZĂ FĂRĂ PAUZĂ
+Am făcut un mod nou, ca să prinzi viteză la algoritmii pe care îi știi deja. Rezolvi un caz și vine imediat următorul. Nu amesteci nimic între ele și totul continuă până apeși „Termină”. La final îți arătăm cazurile la care ai stat cel mai mult, așa că vezi direct ce ai de lucrat. Am adăugat și modul „De la OLL la PLL”: cum termini OLL-ul, PLL-ul apare pe același cub, exact ca într-o rezolvare adevărată.
+
+ATTACK: BATE-ȚI PROPRIUL RECORD
+Rezolvi toate PLL-urile sau toate OLL-urile unul după altul, într-un singur timp. Îți păstrăm timpul, iar data viitoare te întreci cu propriul record.
+
+E MAI UȘOR SĂ ÎNVEȚI UN ALGORITM NOU
+Conectează smart cube-ul, fă scramble-ul de pe ecran și cazul pe care vrei să-l exersezi e gata în mâna ta. Nu contează cu ce culori ții cubul, îl potrivim pe cel de pe ecran după al tău. Dacă greșești o mutare, îți scriem cum s-o repari. Poți folosi și un algoritm pe care îl știi deja: dacă rezolvă cazul, îl considerăm corect. Din setări alegi ce vezi pe ecran cât exersezi: cub 3D, imagine 2D a cazului sau niciuna. Poți ascunde și casetele cazurilor de sus.
+
+AM ÎMBUNĂTĂȚIT SETURILE DE ALGORITMI
+Când pregătești un set, alegi și ordonezi cazurile mai ușor. Iar pe cardul setului vezi câte cazuri ai învățat deja. Acum poți alege culoarea stratului de sus și din pagina setului.
+
+FĂ UN VIDEO DIN REZOLVAREA TA
+Pe telefon, cardul unei rezolvări cu smart cube are acum un buton video. Îl apeși și îți pregătim noi video-ul rezolvării, fără să pornești camera. Dacă vrei să apari și tu, te poți filma în timp ce rezolvi. Cu Basic poți avea video din rezolvările făcute de când ai deschis aplicația. Cu Pro, din toate rezolvările care au mutările salvate. În video-urile Pro arătăm și etapele, TPS-ul și mutările.
+
+PĂSTREAZĂ REZOLVĂRILE CARE ÎȚI PLAC
+Ai făcut o rezolvare pe care nu vrei s-o uiți? Salveaz-o și, dacă vrei, arat-o pe profilul tău. Încap acolo cel mult 3 rezolvări.

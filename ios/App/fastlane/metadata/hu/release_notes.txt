@@ -1,1 +1,19 @@
-Az alkalmazás már nem záródik be, amikor Google-fiókkal jelentkezel be. Az edzőben gyakorlás közben is megjelölheted az algoritmusokat Tanulás alatt vagy Megtanulva jelzéssel, és a jelölések minden eszközödön megegyeznek. A Streamer mód telefonon már fekvő helyzetben is működik. Az okoskockák keverései telefonon már nem vágódnak le.
+Szia! Az egész Gyakorlót újraterveztük, elejétől a végéig. Okoskockával gyakorolni pedig mostantól bárki tud.
+
+VÉGTELEN: GYAKOROLJ MEGÁLLÁS NÉLKÜL
+Csináltunk egy új módot, hogy felgyorsulj azokkal az algoritmusokkal, amelyeket már tudsz. Kiraksz egy esetet, és máris jön a következő. Közben nem kell keverni, és addig megy, amíg meg nem nyomod a „Befejezés” gombot. A végén megmutatjuk, melyik esetek mentek a leglassabban, így látod, mit érdemes gyakorolnod. Került bele „OLL-ből PLL-be” mód is: amint kész az OLL, ugyanazon a kockán jön a PLL, pont mint egy igazi kirakásban.
+
+ATTACK: DÖNTSD MEG A SAJÁT REKORDODAT
+Az összes PLL-t vagy az összes OLL-t egymás után rakod ki, egyetlen idővel. Az idődet elmentjük, legközelebb pedig a saját rekordod ellen versenyzel.
+
+KÖNNYEBB LETT ÚJ ALGORITMUST TANULNI
+Csatlakoztasd az okoskockádat, csináld meg a képernyőn látható keverést, és a kezedben ott a gyakorolni való eset. Mindegy, milyen színekkel tartod a kockát, a képernyőn lévőt a tiédhez igazítjuk. Ha elrontasz egy forgatást, leírjuk, hogyan javítsd ki. Használhatsz olyan algoritmust is, amit már ismersz: ha megoldja az esetet, elfogadjuk. A beállításokban választod ki, mit látsz a képernyőn gyakorlás közben: 3D kocka, 2D kép az esetről vagy egyik sem. A felül lévő esetek négyzeteit is elrejtheted.
+
+MEGÚJULTAK AZ ALGORITMUSKÉSZLETEK
+Készlet összeállításakor egyszerűbb lett kiválasztani és sorba rakni az eseteket. A készlet kártyáján pedig azt is látod, hány esetet tanultál már meg. A felső réteg színét mostantól a készlet oldalán is kiválaszthatod.
+
+CSINÁLJ VIDEÓT A KIRAKÁSODBÓL
+Telefonon az okoskockás kirakás kártyáján mostantól van egy videó gomb. Megnyomod, és mi elkészítjük a kirakásod videóját, kamerát sem kell bekapcsolnod. Ha te is szerepelnél rajta, kirakás közben felveheted magad. Basic tagként azokról a kirakásokról kaphatsz videót, amelyeket az alkalmazás megnyitása óta csináltál. Pro tagként az összesről, amelynek a lépései el vannak mentve. A Pro videókon a fázisokat, a TPS-t és a lépéseket is mutatjuk.
+
+ŐRIZD MEG A KEDVENC KIRAKÁSAIDAT
+Volt egy kirakásod, amit nem akarsz elfelejteni? Mentsd el, és ha szeretnéd, mutasd meg a profilodon. Legfeljebb 3 kirakás fér el ott.

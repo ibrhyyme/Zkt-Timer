@@ -1,1 +1,19 @@
-Aplikacja nie zamyka się już przy logowaniu przez Google. W trenerze możesz podczas ćwiczeń oznaczać algorytmy jako „W trakcie” lub „Nauczone”, a oznaczenia są takie same na wszystkich urządzeniach. Tryb streamera działa teraz na telefonie także w poziomie. Scramble dla inteligentnych kostek nie są już ucinane na telefonie.
+Cześć! Zaprojektowaliśmy Trainer od nowa, od góry do dołu. A ćwiczyć ze smart cube może teraz każdy.
+
+BEZ KOŃCA: ĆWICZ BEZ PRZERWY
+Zrobiliśmy nowy tryb, który pomoże ci przyspieszyć w algorytmach, które już znasz. Układasz przypadek i od razu wskakuje następny. Pomiędzy nimi nie trzeba nic mieszać, a całość trwa, dopóki nie naciśniesz „Zakończ”. Na koniec pokazujemy przypadki, które szły ci najwolniej, więc od razu widzisz, nad czym popracować. Dodaliśmy też tryb „Od OLL do PLL”: gdy tylko skończysz OLL, na tej samej kostce pojawia się PLL, zupełnie jak w prawdziwym ułożeniu.
+
+ATTACK: POBIJ WŁASNY REKORD
+Układasz wszystkie PLL albo wszystkie OLL jeden po drugim, na jeden czas. Zapisujemy ten czas, więc następnym razem ścigasz się z własnym rekordem.
+
+NAUKA NOWEGO ALGORYTMU JEST TERAZ ŁATWIEJSZA
+Połącz smart cube, wykonaj scramble z ekranu i masz w ręce gotowy przypadek do ćwiczenia. Nieważne, jakimi kolorami trzymasz kostkę, tę na ekranie dopasujemy do twojej. Jeśli pomylisz ruch, napiszemy, jak to naprawić. Możesz też użyć algorytmu, który już znasz: jeśli rozwiązuje przypadek, zaliczamy go. W ustawieniach wybierasz, co widzisz na ekranie podczas ćwiczeń: kostka 3D, obrazek 2D przypadku albo nic. Kafelki przypadków u góry też możesz ukryć.
+
+ODŚWIEŻYLIŚMY ZESTAWY ALGORYTMÓW
+Gdy przygotowujesz zestaw, łatwiej teraz wybrać przypadki i ustawić ich kolejność. A na karcie zestawu widzisz, ile przypadków już umiesz. Kolor górnej warstwy możesz teraz wybrać także na stronie zestawu.
+
+ZRÓB WIDEO ZE SWOJEGO UŁOŻENIA
+Na telefonie karta ułożenia ze smart cube ma teraz przycisk wideo. Naciskasz, a my przygotowujemy wideo z twojego ułożenia, bez włączania kamery. Jeśli chcesz się na nim pokazać, możesz nagrywać się kamerą podczas układania. W Basic dostaniesz wideo z ułożeń zrobionych od otwarcia aplikacji. W Pro ze wszystkich, które mają zapisane ruchy. W filmach Pro pokazujemy też etapy, TPS i ruchy.
+
+ZACHOWAJ UŁOŻENIA, KTÓRE LUBISZ
+Masz ułożenie, którego nie chcesz zapomnieć? Zapisz je i, jeśli chcesz, pokaż w swoim profilu. Zmieszczą się tam najwyżej 3 ułożenia.

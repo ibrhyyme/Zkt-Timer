@@ -1,1 +1,19 @@
-Aplikasi tidak lagi tertutup apabila anda log masuk dengan Google. Dalam trainer, anda boleh menanda algoritma sebagai Sedang belajar atau Dah hafal semasa berlatih, dan tandanya sama pada semua peranti anda. Mod Streamer kini boleh digunakan secara melintang pada telefon. Scramble untuk kiub pintar tidak lagi terpotong pada telefon.
+Hai! Kami reka semula Trainer dari awal hingga akhir. Latihan dengan smart cube juga kini terbuka kepada semua orang.
+
+TANPA HENTI: BERLATIH TANPA REHAT
+Kami buat mod baharu supaya anda makin laju dengan formula yang anda dah tahu. Anda selesaikan satu kes, kes seterusnya terus muncul. Tak perlu scramble di antaranya, dan ia berterusan sehingga anda menekan "Tamatkan". Selepas itu kami tunjukkan kes yang paling lambat anda selesaikan, jadi anda nampak apa yang perlu dilatih. Kami juga tambah mod "Dari OLL ke PLL": sebaik sahaja OLL siap, PLL muncul pada kiub yang sama, sama seperti solve sebenar.
+
+ATTACK: PECAHKAN REKOD ANDA SENDIRI
+Anda selesaikan semua PLL atau semua OLL satu demi satu, dalam satu masa. Kami simpan masa anda, jadi lain kali anda berlumba dengan rekod sendiri.
+
+BELAJAR FORMULA BAHARU KINI LEBIH MUDAH
+Sambungkan smart cube, buat scramble yang ada di skrin, dan kes yang anda nak latih dah siap di tangan anda. Tak kisah warna mana yang anda pegang di atas dan di depan, kami padankan kiub di skrin dengan kiub anda. Kalau tersalah pusing, kami tuliskan cara membetulkannya. Anda juga boleh guna formula yang anda dah tahu: kalau kes itu selesai, kami kira betul. Apa yang anda nampak di skrin semasa berlatih boleh dipilih dalam tetapan: kiub 3D, gambar 2D kes itu, atau tiada langsung. Kotak kes di bahagian atas pun boleh disembunyikan.
+
+SET FORMULA JUGA KAMI PERBAHARUI
+Semasa menyediakan set, memilih dan menyusun kes kini lebih senang. Pada kad set, anda juga nampak berapa kes yang anda dah hafal. Sekarang warna lapisan atas pun boleh dipilih di halaman set.
+
+JADIKAN SOLVE ANDA VIDEO
+Pada telefon, kad solve dengan smart cube kini ada butang video. Tekan sahaja dan kami sediakan video solve anda, tak perlu buka kamera. Kalau anda nak muncul sekali, anda boleh rakam diri dengan kamera semasa solve. Ahli Basic boleh dapatkan video solve yang dibuat sejak aplikasi dibuka. Ahli Pro pula, semua solve yang gerakannya disimpan. Dalam video Pro, kami juga paparkan peringkat, TPS dan gerakan.
+
+SIMPAN SOLVE YANG ANDA SUKA
+Ada solve yang anda tak nak lupakan? Simpan, dan paparkan pada profil anda kalau mahu. Anda boleh letak sehingga 3 solve di situ.

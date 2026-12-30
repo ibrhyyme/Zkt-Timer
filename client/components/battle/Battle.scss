@@ -1563,6 +1563,137 @@ $bottom-corner-clearance: 210px;
 	}
 
 	// =====================
+	// STREAMER MODE (battle_streamer.ts)
+	// =====================
+	// Always side by side. The score or the time takes the half, mirrored so that a front camera
+	// turns it back; the scramble is one small line on top and everything else stays readable for
+	// the two players.
+	&--streamer,
+	&--streamer #{$self}__overlay {
+		top: 0;
+	}
+
+	&--streamer {
+		// Solid, like every other state that is on: a light primary on the grey glass was unreadable
+		// in some themes. !important because dark-glass stamps it.
+		#{$self}__toolbar-btn--active {
+			color: rgb(var(--theme-primary-opposite));
+			background: rgb(var(--primary-color)) !important;
+		}
+
+		#{$self}__timer {
+			justify-content: flex-start;
+			padding: $edge 0 60px;
+		}
+
+		#{$self}__player-name {
+			order: -2;
+		}
+
+		#{$self}__scramble {
+			order: -1;
+			font-size: #{'clamp(13px, min(1.2vw, 2.2vh), 18px)'};
+			margin-top: 0;
+			// The correction is a taller block: the digits stay put when it comes and goes.
+			min-height: 40px;
+		}
+
+		#{$self}__cube-undo,
+		#{$self}__cube-alert {
+			padding: 4px 12px;
+			font-size: #{'clamp(15px, min(1.5vw, 2.6vh), 22px)'};
+		}
+
+		// Repeated classes: beats the smaller digits a Megaminx scramble asks for.
+		#{$self}__timer#{$self}__timer #{$self}__time#{$self}__time {
+			margin: auto 0;
+			// Half the window without its margins, or what the scramble and the buttons leave.
+			font-size: #{'min(calc((50vw - 44px) / var(--zt-giant-em)), 60vh)'};
+			line-height: 1;
+			white-space: nowrap;
+			transform: scaleX(-1);
+			transition: none;
+
+			// A score has no decimals: the empty point's pull-in would slide it off centre.
+			.#{$namespace}-live-time__point:empty {
+				margin: 0;
+			}
+		}
+
+		#{$self}__penalties {
+			top: auto;
+			right: auto;
+			bottom: $edge;
+			left: $edge;
+		}
+
+		#{$self}__key {
+			position: absolute;
+			top: $edge;
+			left: $edge;
+			margin: 0;
+
+			// A tablet stands side by side here too, but has no keys
+			@media (pointer: coarse) {
+				display: none;
+			}
+		}
+
+		// One player solves alone (useStreamerSolo.ts): their digits cover the screen, and stay for a
+		// moment once stopped. Only the digits leave the half. Both halves keep their boxes, so a tap
+		// still belongs to the player whose side it lands on and the cubes stay connected; the names
+		// and scrambles stay on top.
+		#{$self}__timer--solo {
+			position: static;
+		}
+
+		#{$self}__timer#{$self}__timer--solo #{$self}__time#{$self}__time {
+			position: absolute;
+			z-index: 1;
+			// Middle of what the names and the scrambles leave
+			top: calc(50% + 50px);
+			left: 0;
+			right: 0;
+			margin: -0.5em 0 0;
+			text-align: center;
+			font-size: #{'min(calc((100vw - 64px) / var(--zt-giant-em)), calc((100vh - 140px) * 1.2))'};
+			animation: zt-battle-solo-grow $motion-grow $ease-out-snap;
+		}
+
+		#{$self}__timer--side-left {
+			--zt-solo-shift: -25vw;
+		}
+
+		#{$self}__timer--side-right {
+			--zt-solo-shift: 25vw;
+		}
+
+		// Back in its half: the same move, the other way.
+		#{$self}__timer--returning #{$self}__time {
+			animation: zt-battle-solo-return $motion-grow $ease-out-snap;
+		}
+
+		// No backdrop-filter also because it would hold the solver's digits inside the half.
+		#{$self}__timer--solo,
+		#{$self}__timer--covered {
+			background: transparent;
+			border-color: transparent;
+			box-shadow: none;
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+
+		#{$self}__timer--solo > :not(#{$self}__player-name, #{$self}__scramble, #{$self}__time),
+		#{$self}__timer--covered > :not(#{$self}__player-name, #{$self}__scramble) {
+			visibility: hidden;
+		}
+	}
+
+	&--solo #{$self}__toolbar {
+		visibility: hidden;
+	}
+
+	// =====================
 	// MOTION
 	// =====================
 	// Reduced motion means no MOVEMENT, not no feedback: the state fills, the penalty colours and
@@ -1583,6 +1714,7 @@ $bottom-corner-clearance: 210px;
 			transition: none;
 		}
 
+		&--streamer #{$self}__timer#{$self}__timer #{$self}__time#{$self}__time,
 		#{$self}__cube-panel,
 		#{$self}__cube-dropdown,
 		#{$self}__round-detail-card,
@@ -1618,6 +1750,20 @@ $bottom-corner-clearance: 210px;
 	to {
 		opacity: 1;
 		transform: translateX(-50%) translateY(0) scale(1);
+	}
+}
+
+// Between a half and the whole screen. A half's digits are about half as big and a quarter of the
+// screen off its middle; both ends keep the mirror.
+@keyframes zt-battle-solo-grow {
+	from {
+		transform: translateX(var(--zt-solo-shift)) scale(-0.5, 0.5);
+	}
+}
+
+@keyframes zt-battle-solo-return {
+	from {
+		transform: translateX(calc(-1 * var(--zt-solo-shift))) scale(-2, 2);
 	}
 }
 
