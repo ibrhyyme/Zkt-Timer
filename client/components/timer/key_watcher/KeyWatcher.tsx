@@ -68,7 +68,7 @@ import {
 	shouldDeferKeyRelease,
 	SPACE_KEY_CODE,
 } from '../helpers/key_release';
-import { claimSpaceForTimer, releaseFocusedButton, spaceOwnedByControl } from '../helpers/space_target';
+import { claimSpaceForTimer, readingBelowTimer, releaseFocusedButton, spaceOwnedByControl } from '../helpers/space_target';
 
 const timerClass = block('timer');
 
@@ -110,6 +110,7 @@ export default function KeyWatcher(props: Props) {
 		inInspection,
 		spaceTimerStarted,
 		startEnabled,
+		infoBelow,
 	} = context;
 
 	const HOTKEY_HANDLERS = {
@@ -274,6 +275,14 @@ export default function KeyWatcher(props: Props) {
 		// Checked after touchDrivesTimer so header, stats and drawer taps are never touched.
 		if (magnetTouchIgnored()) {
 			e.preventDefault();
+			return;
+		}
+
+		// The page stands at the text under the timer and the finger landed on what still shows of
+		// the timer: it is on its way back up. Bring the timer back instead of priming it, or the
+		// swipe down that was meant to scroll starts a solve on release.
+		if (!getTimerStore('timeStartedAt') && readingBelowTimer(infoBelow)) {
+			window.scrollTo({ top: 0 });
 			return;
 		}
 
@@ -684,7 +693,7 @@ export default function KeyWatcher(props: Props) {
 		if (ganTimerOn) {
 			const target = e.target as HTMLElement;
 			const typing = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable;
-			if (!touch && e.keyCode === SPACE_KEY_CODE && !typing && !solveOpen && startEnabled && !timerDisabled && !disabled && !spaceOwnedByControl(e) && hardwareSpaceAllowed()) {
+			if (!touch && e.keyCode === SPACE_KEY_CODE && !typing && !solveOpen && startEnabled && !timerDisabled && !disabled && !spaceOwnedByControl(e) && !readingBelowTimer(infoBelow) && hardwareSpaceAllowed()) {
 				e.preventDefault();
 				// The connect button keeps focus after the click; its keyup would disconnect.
 				releaseFocusedButton(e);
@@ -766,6 +775,7 @@ export default function KeyWatcher(props: Props) {
 		// owns the press. Priming as well made one press choose "Klavye" in the timer type
 		// picker and start a solve.
 		if (!touch && spaceOwnedByControl(e)) return;
+		if (!touch && readingBelowTimer(infoBelow)) return;
 
 		e.preventDefault();
 		// The press is the timer's: a button left focused by a mouse click (+2, DNF) must

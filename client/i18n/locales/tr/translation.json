@@ -5137,6 +5137,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "Küp zamanlayıcı nasıl çalışır",
+    "strip": "Nasıl çalışır",
+    "intro": [
+      "ZKT Timer, speedcubing için online bir zeka küpü zamanlayıcısı. Boşluk tuşunu basılı tut, timer yeşile dönünce bırak, süre başlar. Durdurmak için herhangi bir tuşa bas. Telefonda ekranın ortasına basıp bırakırsın. Hesap açmadan başlayabilirsin, o zaman çözümlerin yalnız bu cihazda kalır. Hesap açarsan csTimer'daki çözümlerini de içe aktarabilirsin.",
+      "Her çözüm yeni bir karıştırmayla gelir. Hamleleri küpünde yap, sonucu resimle karşılaştır. Karıştırmayı kopyalamak için altındaki düğmeyi kullan, telefonda üstüne basılı tut. Oklarla öncekilere dönersin. Üstteki menüden bulmacayı değiştirirsin: 2x2'den 7x7'ye kadar küpler, Pyraminx, Megaminx, Skewb, Square-1 ve Clock."
+    ],
+    "sections": [
+      {
+        "title": "15 saniyelik inceleme",
+        "body": [
+          "Yarışma kurallarıyla çalışmak istersen ayarlardan inspection'ı aç. Her çözümden önce küpe bakmak için 15 saniyen olur. Daha geç başlarsan sürene 2 saniye eklenir, 17 saniyeyi geçersen çözüm DNF olur."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12 ve daha uzun ortalamalar",
+        "body": [
+          "Ao5, son beş çözümünün en iyisi ve en kötüsü çıkarılarak alınan ortalamasıdır. Ao12 aynısını on iki çözümle yapar. İkisi de her çözümden sonra yenilenir, istatistik sayfasında ao1000'e kadar ortalama var. Küpü bir katmanı yarım kalmış bitirirsen ya da elinden düşürürsen +2 ve DNF düğmeleriyle sonucu düzeltirsin."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Koyu",
     "group_light": "Açık",
@@ -5736,6 +5758,7 @@
       "name": "Ek donanım yok",
       "title": "Küpü bırak, süre dursun",
       "body": "Telefonu masaya yatır ve çöz. Küpü bıraktığında telefon darbeyi hisseder ve süreyi durdurur. Magnet Timer ise telefonun pusula sensörüyle, küpü kaldırdığın anda süreyi başlatır.",
+      "requires": "İkisi de Pro üyelik ve iOS ya da Android uygulaması ister",
       "fact_1": "Bırakınca Durdur iOS ve Android uygulamalarında çalışır",
       "fact_2": "Hassasiyeti masana göre ayarlayabilirsin",
       "fact_3": "Magnet Timer mıknatıslı küplerle çalışır",

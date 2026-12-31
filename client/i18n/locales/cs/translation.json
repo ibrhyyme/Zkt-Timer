@@ -5229,6 +5229,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "Jak funguje časovač na kostku",
+    "strip": "Jak to funguje",
+    "intro": [
+      "ZKT Timer je online časovač na Rubikovu kostku a speedcubing. Podrž mezerník, pusť ho, jakmile časovač zezelená, a čas běží. Zastavíš ho libovolnou klávesou. Na telefonu stiskni a pusť střed obrazovky. Začít můžeš bez účtu, tvé časy pak zůstanou jen na tomto zařízení. S účtem si můžeš importovat i složení z csTimeru.",
+      "Ke každému složení dostaneš nový scramble. Proveď jeho tahy na své kostce a porovnej výsledek s obrázkem. Scramble zkopíruješ tlačítkem pod ním, na telefonu ho stačí podržet. Šipkami se vrátíš k dřívějšímu. V horní nabídce změníš hlavolam: 2x2 až 7x7, Pyraminx, Megaminx, Skewb, Square-1 a Clock."
+    ],
+    "sections": [
+      {
+        "title": "15 sekund inspekce",
+        "body": [
+          "Chceš-li trénovat podle soutěžních pravidel, zapni v nastavení inspekci. Před každým složením pak máš 15 sekund na prohlédnutí kostky. Když začneš později, k času se přičtou 2 sekundy. Po 17 sekundách je složení DNF."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12 a delší průměry",
+        "body": [
+          "Ao5 je průměr posledních pěti složení bez nejrychlejšího a nejpomalejšího. Ao12 dělá totéž s dvanácti. Oba se přepočítají po každém složení a stránka statistik jde až do ao1000. Když skončíš s nedotočenou vrstvou nebo ti kostka spadne, oprav výsledek tlačítky +2 a DNF."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Tmavý",
     "group_light": "Světlý",
@@ -5830,6 +5852,7 @@
       "name": "Žádný další hardware",
       "title": "Polož kostku a časomíra se zastaví",
       "body": "Polož telefon na stůl a skládej. Jakmile kostku odložíš, telefon zaznamená náraz a zastaví čas. Magnet Timer zase využívá kompas v telefonu a spustí měření přesně ve chvíli, kdy kostku zvedneš.",
+      "requires": "Obojí vyžaduje Pro a aplikaci pro iOS nebo Android",
       "fact_1": "Drop to Stop funguje v aplikacích pro iOS i Android",
       "fact_2": "Citlivost si můžeš nastavit podle svého stolu",
       "fact_3": "Magnet Timer funguje s magnetickými kostkami",

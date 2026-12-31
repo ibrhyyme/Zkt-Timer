@@ -5193,6 +5193,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "Como funciona o timer de cubo mágico",
+    "strip": "Como funciona",
+    "intro": [
+      "O ZKT Timer é um cronômetro online de cubo mágico para speedcubing. Segure a barra de espaço, solte quando o timer ficar verde e o tempo começa. Aperte qualquer tecla para parar. No celular, você pressiona e solta o meio da tela. Dá para começar sem conta; nesse caso, seus tempos ficam só neste aparelho. Com uma conta, você também pode importar seus tempos do csTimer.",
+      "Cada resolução vem com um embaralhamento novo. Faça os movimentos no seu cubo e compare o resultado com a imagem. Para copiar o embaralhamento, use o botão de copiar logo abaixo ou, no celular, segure o dedo sobre ele. As setas levam de volta a um anterior. O menu de cima troca o puzzle: 2x2 a 7x7, Pyraminx, Megaminx, Skewb, Square-1 e Clock."
+    ],
+    "sections": [
+      {
+        "title": "15 segundos de inspeção",
+        "body": [
+          "Para treinar com as regras de competição, ative a inspeção nas configurações. Você passa a ter 15 segundos para olhar o cubo antes de cada resolução. Se começar depois disso, 2 segundos são somados ao seu tempo. Depois de 17 segundos, a resolução vira DNF."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12 e médias mais longas",
+        "body": [
+          "Ao5 é a média das suas últimas cinco resoluções sem a mais rápida e a mais lenta. Ao12 faz o mesmo com doze. As duas são atualizadas depois de cada resolução, e a página de estatísticas vai até ao1000. Se você terminar com uma camada meio girada ou derrubar o cubo, corrija o resultado com os botões +2 e DNF."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Escuro",
     "group_light": "Claro",
@@ -5794,6 +5816,7 @@
       "name": "Sem acessórios extras",
       "title": "Basta soltar o cubo para parar o tempo",
       "body": "Deixe seu celular sobre a mesa e faça a resolução. Ao pousar o cubo, o celular sente o impacto e para o cronômetro. O Magnet Timer usa o sensor de bússola do aparelho para iniciar o tempo assim que você levanta o cubo.",
+      "requires": "Os dois precisam do Pro e do aplicativo para iOS ou Android",
       "fact_1": "Drop to Stop funciona nos apps para iOS e Android",
       "fact_2": "Sensibilidade ajustável para qualquer mesa",
       "fact_3": "Magnet Timer funciona com cubos magnéticos",

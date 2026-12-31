@@ -1,14 +1,33 @@
 import React, {useMemo} from 'react';
+import {useTranslation} from 'react-i18next';
 import Timer from './Timer';
+import {useGeneral} from '../../util/hooks/useGeneral';
+import {useMe} from '../../util/hooks/useMe';
 import {useSettings} from '../../util/hooks/useSettings';
 import {useActiveSessionId} from '../../util/hooks/useActiveSessionId';
 import {useSolveDb} from '../../util/hooks/useSolveDb';
 import {buildBucketFilter} from '../../db/solves/query';
+import {isNative} from '../../util/platform';
+import {hasHomeInfo} from './home_info/home_info_language';
 
 export default function DefaultTimer() {
 	const cubeType = useSettings('cube_type');
 	const scrambleSubset = useSettings('scramble_subset');
 	const sessionId = useActiveSessionId();
+	const me = useMe();
+	const {i18n} = useTranslation();
+	const mobileMode = useGeneral('mobile_mode');
+	const manualEntry = useSettings('manual_entry');
+
+	// The text about the app under the timer: a visitor on the web, never an account or the app.
+	// Not where a phone keyboard comes up over typed times, which slides a page that can scroll,
+	// nor in a browser older than `svh`, which places the text under the phone timer (HomeInfo.scss).
+	const infoBelow =
+		hasHomeInfo(i18n.language) &&
+		!me &&
+		!isNative() &&
+		!(mobileMode && manualEntry) &&
+		CSS.supports('height', '100svh');
 
 	useSolveDb();
 
@@ -27,5 +46,5 @@ export default function DefaultTimer() {
 		return filter;
 	}, [sessionId, cubeType, scrambleSubset]);
 
-	return <Timer solvesFilter={timerSolveData} />;
+	return <Timer solvesFilter={timerSolveData} infoBelow={infoBelow} />;
 }

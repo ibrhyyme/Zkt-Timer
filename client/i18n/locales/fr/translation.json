@@ -5193,6 +5193,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "Comment fonctionne le chrono Rubik's Cube",
+    "strip": "Comment ça marche",
+    "intro": [
+      "ZKT Timer est un chrono Rubik's Cube en ligne pour le speedcubing. Maintiens la barre d'espace, relâche quand le chrono passe au vert, et le temps démarre. Appuie sur n'importe quelle touche pour l'arrêter. Sur mobile, appuie puis relâche au milieu de l'écran. Tu peux commencer sans compte ; tes temps restent alors uniquement sur cet appareil. Avec un compte, tu peux aussi importer tes temps depuis csTimer.",
+      "Chaque résolution commence par un nouveau mélange. Fais ses mouvements sur ton cube et compare le résultat à l'image. Pour copier le mélange, utilise le bouton de copie juste en dessous ou, sur mobile, garde le doigt appuyé dessus. Les flèches te ramènent à un mélange précédent. Le menu du haut change de puzzle : du 2x2 au 7x7, Pyraminx, Megaminx, Skewb, Square-1 et Clock."
+    ],
+    "sections": [
+      {
+        "title": "15 secondes d'inspection",
+        "body": [
+          "Pour t'entraîner avec les règles de compétition, active l'inspection dans les réglages. Tu as alors 15 secondes pour regarder le cube avant chaque résolution. Si tu démarres plus tard, 2 secondes sont ajoutées à ton temps. Après 17 secondes, la résolution est DNF."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12 et moyennes plus longues",
+        "body": [
+          "Ao5 est la moyenne de tes cinq dernières résolutions sans la plus rapide ni la plus lente. Ao12 fait pareil avec douze. Les deux sont mises à jour après chaque résolution, et la page de statistiques va jusqu'à ao1000. Si tu finis avec une couche à moitié tournée ou que tu fais tomber le cube, corrige le résultat avec les boutons +2 et DNF."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Sombre",
     "group_light": "Clair",
@@ -5794,6 +5816,7 @@
       "name": "Sans matériel en plus",
       "title": "Pose le cube et le chrono s'arrête",
       "body": "Pose ton téléphone à plat sur la table et résous. Quand tu reposes le cube, le téléphone capte l'impact et stoppe le temps. Magnet Timer utilise la boussole du téléphone pour lancer le chrono dès que tu soulèves le cube.",
+      "requires": "Les deux demandent Pro et l'appli iOS ou Android",
       "fact_1": "Drop to Stop fonctionne sur les applications iOS et Android",
       "fact_2": "Sensibilité ajustable selon ta table",
       "fact_3": "Magnet Timer fonctionne avec les cubes magnétiques",

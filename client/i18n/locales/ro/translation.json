@@ -5193,6 +5193,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "Cum funcționează timerul pentru cub",
+    "strip": "Cum funcționează",
+    "intro": [
+      "ZKT Timer este un timer online pentru cubul Rubik și speedcubing. Ține apăsată tasta Space, elibereaz-o când timerul devine verde și timpul pornește. Apasă orice tastă ca să-l oprești. Pe telefon, apeși și eliberezi mijlocul ecranului. Poți începe fără cont; atunci timpii tăi rămân doar pe acest dispozitiv. Cu un cont poți importa și timpii din csTimer.",
+      "Fiecare rezolvare are un scramble nou. Fă mutările pe cubul tău și compară rezultatul cu imaginea. Ca să copiezi scramble-ul, folosește butonul de copiere de sub el sau, pe telefon, ține apăsat pe scramble. Săgețile te duc înapoi la unul anterior. Din meniul de sus schimbi puzzle-ul: 2x2-7x7, Pyraminx, Megaminx, Skewb, Square-1 și Clock."
+    ],
+    "sections": [
+      {
+        "title": "15 secunde de inspecție",
+        "body": [
+          "Ca să exersezi după regulile de concurs, activează inspecția în setări. Ai atunci 15 secunde să te uiți la cub înainte de fiecare rezolvare. Dacă începi mai târziu, se adaugă 2 secunde la timp. După 17 secunde rezolvarea este DNF."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12 și medii mai lungi",
+        "body": [
+          "Ao5 este media ultimelor cinci rezolvări, fără cea mai rapidă și cea mai lentă. Ao12 face același lucru cu douăsprezece. Ambele se actualizează după fiecare rezolvare, iar pagina de statistici merge până la ao1000. Dacă termini cu un strat rotit pe jumătate sau scapi cubul, corectează rezultatul cu butoanele +2 și DNF."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Întunecat",
     "group_light": "Luminos",
@@ -5794,6 +5816,7 @@
       "name": "Fără accesorii în plus",
       "title": "Pune cubul jos și timpul se oprește",
       "body": "Așază telefonul pe masă și rezolvă. Când lași cubul jos, telefonul simte impactul și oprește timpul. Magnet Timer folosește busola telefonului pentru a porni timerul imediat ce ridici cubul.",
+      "requires": "Ambele au nevoie de Pro și de aplicația pentru iOS sau Android",
       "fact_1": "Drop to Stop funcționează în aplicațiile iOS și Android",
       "fact_2": "Sensibilitate reglabilă în funcție de masa ta",
       "fact_3": "Magnet Timer funcționează cu cuburi magnetice",

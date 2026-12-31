@@ -5121,6 +5121,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "Cara kerja timer rubik",
+    "strip": "Cara kerjanya",
+    "intro": [
+      "ZKT Timer adalah timer rubik online untuk speedcubing. Tahan spasi, lepaskan saat timer berubah hijau, dan waktu mulai berjalan. Tekan tombol apa saja untuk berhenti. Di HP, tekan lalu lepaskan bagian tengah layar. Kamu bisa mulai tanpa akun; catatan solve kamu hanya tersimpan di perangkat ini. Dengan akun, kamu juga bisa mengimpor solve dari csTimer.",
+      "Setiap solve punya scramble baru. Lakukan langkahnya di cube kamu dan cocokkan hasilnya dengan gambar. Untuk menyalin scramble, pakai tombol salin di bawahnya, atau tahan scramble di HP. Tanda panah membawamu kembali ke scramble sebelumnya. Menu di atas dipakai untuk mengganti puzzle: 2x2 sampai 7x7, Pyraminx, Megaminx, Skewb, Square-1, dan Clock."
+    ],
+    "sections": [
+      {
+        "title": "Inspeksi 15 detik",
+        "body": [
+          "Untuk latihan dengan aturan kompetisi, aktifkan inspeksi di pengaturan. Kamu punya 15 detik untuk melihat cube sebelum setiap solve. Mulai lebih lambat dari itu, waktumu ditambah 2 detik. Setelah 17 detik solve menjadi DNF."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12, dan rata-rata yang lebih panjang",
+        "body": [
+          "Ao5 adalah rata-rata lima solve terakhir tanpa yang tercepat dan yang paling lambat. Ao12 sama, tapi dengan dua belas solve. Keduanya diperbarui setelah setiap solve, dan halaman statistik punya rata-rata sampai ao1000. Kalau kamu berhenti saat satu lapisan masih terputar setengah atau cube terjatuh, perbaiki hasilnya dengan tombol +2 dan DNF."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Gelap",
     "group_light": "Terang",
@@ -5722,6 +5744,7 @@
       "name": "Tanpa alat tambahan",
       "title": "Letakkan kubus dan waktu berhenti",
       "body": "Letakkan HP di meja dan mulai solve. Saat kubus diletakkan, HP mendeteksi getaran lalu menghentikan waktu. Magnet Timer memakai sensor kompas HP untuk memulai timer begitu kubus diangkat.",
+      "requires": "Keduanya butuh Pro dan aplikasi iOS atau Android",
       "fact_1": "Drop to Stop berfungsi di aplikasi iOS dan Android",
       "fact_2": "Sensitivitas bisa diatur sesuai meja kamu",
       "fact_3": "Magnet Timer mendukung kubus magnetik",

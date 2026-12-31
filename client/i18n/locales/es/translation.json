@@ -5157,6 +5157,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "Cómo funciona el cronómetro de cubo",
+    "strip": "Cómo funciona",
+    "intro": [
+      "ZKT Timer es un cronómetro online para cubo Rubik y speedcubing. Mantén pulsada la barra espaciadora, suéltala cuando el cronómetro se ponga verde y el tiempo empieza. Para pararlo, pulsa cualquier tecla. En el móvil pulsas y sueltas en el centro de la pantalla. Puedes empezar sin cuenta; en ese caso tus tiempos se quedan solo en este dispositivo. Con una cuenta también puedes importar tus tiempos de csTimer.",
+      "Cada resolución trae un scramble nuevo. Haz los movimientos en tu cubo y compara el resultado con la imagen. Para copiar el scramble usa el botón que hay debajo o, en el móvil, mantenlo pulsado. Con las flechas vuelves a uno anterior. En el menú de arriba cambias de puzzle: de 2x2 a 7x7, Pyraminx, Megaminx, Skewb, Square-1 y Clock."
+    ],
+    "sections": [
+      {
+        "title": "15 segundos de inspección",
+        "body": [
+          "Si quieres practicar con las reglas de competición, activa la inspección en los ajustes. Tendrás 15 segundos para mirar el cubo antes de cada resolución. Si empiezas más tarde se suman 2 segundos a tu tiempo, y a partir de 17 segundos la resolución es DNF."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12 y medias más largas",
+        "body": [
+          "Ao5 es la media de tus cinco últimas resoluciones sin contar la mejor ni la peor. Ao12 hace lo mismo con doce. Las dos se actualizan después de cada resolución, y la página de estadísticas llega hasta ao1000. Si terminas con una capa a medio girar o se te cae el cubo, corrige el resultado con los botones +2 y DNF."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Oscuros",
     "group_light": "Claros",
@@ -5758,6 +5780,7 @@
       "name": "Sin hardware extra",
       "title": "Suelta el cubo y el tiempo se detiene",
       "body": "Deja el móvil sobre la mesa y resuelve. Cuando sueltas el cubo, el teléfono siente el golpe y detiene el tiempo. Magnet Timer usa la brújula del teléfono para iniciar el cronómetro en cuanto levantas el cubo.",
+      "requires": "Los dos necesitan Pro y la app de iOS o Android",
       "fact_1": "Soltar para Detener funciona en las apps de iOS y Android",
       "fact_2": "Sensibilidad ajustable según tu mesa",
       "fact_3": "Magnet Timer funciona con cubos magnéticos",

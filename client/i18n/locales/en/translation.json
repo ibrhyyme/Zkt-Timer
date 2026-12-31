@@ -5157,6 +5157,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "How the cube timer works",
+    "strip": "How it works",
+    "intro": [
+      "ZKT Timer is an online Rubik's cube timer for speedcubing. Hold the space bar, let go when the timer turns green, and the time starts. Press any key to stop it. On a phone you press and release the middle of the screen. You can start without an account; your solves then stay on this device only. With an account you can also import your solves from csTimer.",
+      "Every solve comes with a new scramble. Do its moves on your cube and check the result against the picture. Use the copy button below the scramble, or hold the scramble on a phone, to copy it. The arrows take you back to an earlier one. The menu at the top changes the puzzle: 2x2 to 7x7, Pyraminx, Megaminx, Skewb, Square-1 and Clock."
+    ],
+    "sections": [
+      {
+        "title": "15-second inspection",
+        "body": [
+          "To practice with competition rules, turn on inspection in the settings. You then get 15 seconds to look at the cube before each solve. Start later than that and 2 seconds are added to your time. After 17 seconds the solve is a DNF."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12 and longer averages",
+        "body": [
+          "Ao5 is the average of your last five solves without the fastest and the slowest one. Ao12 does the same with twelve. Both are updated after every solve, and the statistics page goes up to ao1000. If you finish with a layer half turned or drop the cube, the +2 and DNF buttons correct the result."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Dark",
     "group_light": "Light",
@@ -5758,6 +5780,7 @@
       "name": "No extra hardware",
       "title": "Put the cube down and the time stops",
       "body": "Lay your phone flat on the table and solve. When you put the cube down, the phone feels the impact and stops the time. Magnet Timer uses the phone's compass sensor to start the timer the moment you pick the cube up.",
+      "requires": "Both need Pro and the iOS or Android app",
       "fact_1": "Drop to Stop works in the iOS and Android apps",
       "fact_2": "Sensitivity you can set to suit your table",
       "fact_3": "Magnet Timer works with magnetic cubes",

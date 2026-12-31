@@ -25,6 +25,7 @@ import WelcomeCard from './welcome_card/WelcomeCard';
 import LanguageSwitchCard from './language_switch_card/LanguageSwitchCard';
 import OtherDevicesCard from './other_devices_card/OtherDevicesCard';
 import FirstRunLabels from './first_run/FirstRunLabels';
+import HomeInfo from './home_info/HomeInfo';
 import { isPresetBackgroundId } from './timer_background/presets/preset_shaders';
 import { resolveTimerBackground } from '../../../shared/timer_background';
 import { smartCubePuzzleFor } from './helpers/util';
@@ -58,6 +59,10 @@ import { CameraViewSlot } from './time_display/camera/view_slot';
 
 const b = block('timer');
 
+// How long the page stays still after a solve when there is text under the timer: the hands that
+// hit the keys or the screen to stop it are still there, and an arrow key among them would scroll.
+const SCROLL_UNLOCK_DELAY_MS = 500;
+
 // Everything except the fields that change on every smart cube move or inspection tick
 // (see FAST_TIMER_FIELDS). Those are read with useTimerStore / getTimerStore instead.
 export interface ITimerContext extends TimerProps, StableTimerStore { }
@@ -66,7 +71,7 @@ export const TimerContext = createContext<ITimerContext>(null);
 
 export default function Timer(props: TimerProps) {
 	const { t } = useTranslation();
-	useStableViewportHeight();
+	useStableViewportHeight(!!props.infoBelow);
 	const dispatch = useDispatch();
 	const _mobileMode = useGeneral('mobile_mode');
 	const mobileMode = props.forceMobileLayout ?? _mobileMode;
@@ -137,7 +142,6 @@ export default function Timer(props: TimerProps) {
 
 	// Initiating timer stuff
 	useEffect(() => {
-		toggleHtmlOverflow('hidden');
 		initTimer(dispatch, context);
 		keepScreenAwake();
 
@@ -213,6 +217,24 @@ export default function Timer(props: TimerProps) {
 	// plain timer exactly as an unsupported smart cube bucket already does.
 	const virtualActive =
 		timerType === 'virtual' && virtualCubeSupports(cubeType, scrambleSubset) && !manualEntry;
+
+	// Arming the virtual cube counts as started. Once Space applies the scramble the attempt has
+	// effectively begun, and the solver should be looking at the cube and nothing else: the same
+	// chrome-free screen the running timer already produces.
+	const started = !!context.timeStartedAt || (virtualActive && !!context.virtualArmed);
+	const infoHidden = started || !!context.inInspection;
+
+	// The timer page does not scroll. With text under it (infoBelow) it does while nothing runs.
+	const modalOpen = !!useGeneral('modals')?.length;
+	const scrollLocked = !props.infoBelow || infoHidden || modalOpen;
+	useEffect(() => {
+		if (scrollLocked) {
+			toggleHtmlOverflow('hidden');
+			return undefined;
+		}
+		const unlock = setTimeout(() => toggleHtmlOverflow(''), SCROLL_UNLOCK_DELAY_MS);
+		return () => clearTimeout(unlock);
+	}, [scrollLocked]);
 
 	let smartCubeVisual: ReactNode = null;
 	if (smartActive) {
@@ -445,11 +467,7 @@ export default function Timer(props: TimerProps) {
 			<h1 className="sr-only">{t('seo.timer_title')}</h1>
 			<div
 				className={b({
-					// Arming the virtual cube counts as started. Once Space applies the
-					// scramble the attempt has effectively begun, and the solver should
-					// be looking at the cube and nothing else — same chrome-free screen
-					// the running timer already produces.
-					started: !!context.timeStartedAt || (virtualActive && !!context.virtualArmed),
+					started,
 					mobile: mobileMode && !props.inModal,
 					reversed,
 					streamerMode: isStreamer,
@@ -458,6 +476,7 @@ export default function Timer(props: TimerProps) {
 					// 'left' layout mirrors the header selectors to the right (above the timer column)
 					layoutLeft: timerLayout === 'left' && !mobileMode && !props.inModal,
 					scaled: timerScale !== 1,
+					withInfo: props.infoBelow,
 				})}
 				style={timerScale !== 1 ? ({ '--zt-timer-scale': timerScale } as React.CSSProperties) : undefined}
 			>
@@ -560,6 +579,7 @@ export default function Timer(props: TimerProps) {
 				</TimerScaleContext.Provider>
 				{background}
 			</div>
+			{props.infoBelow && <HomeInfo strip={mobileMode} hidden={infoHidden} />}
 		</>
 	);
 }

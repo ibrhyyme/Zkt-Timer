@@ -5121,6 +5121,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "Cara timer kiub ini berfungsi",
+    "strip": "Cara ia berfungsi",
+    "intro": [
+      "ZKT Timer ialah timer Rubik dalam talian untuk speedcubing. Tekan lama space bar, lepaskan apabila timer bertukar hijau, dan masa akan bermula. Tekan mana-mana kekunci untuk berhenti. Pada telefon, tekan dan lepaskan bahagian tengah skrin. Anda boleh bermula tanpa akaun; solve anda hanya disimpan pada peranti ini. Dengan akaun, anda juga boleh mengimport solve anda dari csTimer.",
+      "Setiap solve datang dengan scramble baharu. Buat langkahnya pada kiub anda dan bandingkan hasilnya dengan gambar. Untuk menyalin scramble, gunakan butang salin di bawahnya, atau tekan lama scramble pada telefon. Anak panah membawa anda kembali ke scramble sebelumnya. Menu di atas menukar puzzle: 2x2 hingga 7x7, Pyraminx, Megaminx, Skewb, Square-1 dan Clock."
+    ],
+    "sections": [
+      {
+        "title": "Pemeriksaan 15 saat",
+        "body": [
+          "Untuk berlatih mengikut peraturan pertandingan, hidupkan pemeriksaan (inspection) dalam tetapan. Anda mendapat 15 saat untuk melihat kiub sebelum setiap solve. Jika anda mula lebih lewat, 2 saat ditambah pada masa anda. Selepas 17 saat, solve itu menjadi DNF."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12 dan purata yang lebih panjang",
+        "body": [
+          "Ao5 ialah purata lima solve terakhir anda tanpa yang terpantas dan yang paling perlahan. Ao12 pula menggunakan dua belas solve dengan cara yang sama. Kedua-duanya dikemas kini selepas setiap solve, dan halaman statistik ada purata sehingga ao1000. Jika anda berhenti dengan satu lapisan separuh berpusing atau terjatuhkan kiub, betulkan keputusannya dengan butang +2 dan DNF."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Gelap",
     "group_light": "Cerah",
@@ -5722,6 +5744,7 @@
       "name": "Tanpa alat tambahan",
       "title": "Letak kiub dan masa berhenti",
       "body": "Letakkan telefon rata di atas meja dan selesaikan kiub. Bila anda letak kiub ke bawah, telefon mengesan impak lalu menghentikan masa. Magnet Timer menggunakan sensor kompas telefon untuk memulakan timer saat anda mengangkat kiub.",
+      "requires": "Kedua-duanya memerlukan Pro dan aplikasi iOS atau Android",
       "fact_1": "Drop to Stop berfungsi dalam aplikasi iOS dan Android",
       "fact_2": "Sensitiviti yang boleh dilaraskan mengikut meja anda",
       "fact_3": "Magnet Timer berfungsi dengan kiub bermagnet",

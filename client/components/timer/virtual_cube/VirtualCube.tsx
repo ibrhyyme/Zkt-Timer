@@ -25,6 +25,7 @@ import { endTimer, startInspection, startTimer } from '../helpers/events';
 import { clearInspectionTimers, START_TIMEOUT, stopTimer } from '../helpers/timers';
 import { saveSolve } from '../helpers/save';
 import { setTimerParams } from '../helpers/params';
+import { readingBelowTimer } from '../helpers/space_target';
 import { classifyTouchTarget } from '../helpers/touch_target';
 import { ITimerContext, TimerContext } from '../Timer';
 import VirtualCubeView, { VirtualCubeViewHandle } from './VirtualCubeView';
@@ -321,7 +322,7 @@ export default function VirtualCube({ stacked = false }: Props = {}) {
 		}
 
 		if (!armed() && !running()) {
-			if (keyCode === KEY_SPACE) {
+			if (keyCode === KEY_SPACE && !readingBelowTimer(ctx.infoBelow)) {
 				e.preventDefault();
 				scrambleIt();
 				setTimerParams({ virtualArmed: true });
@@ -423,6 +424,13 @@ export default function VirtualCube({ stacked = false }: Props = {}) {
 			disarm();
 			setTimerParams({ inInspection: false });
 			restoreScramble();
+			return;
+		}
+
+		// The page stands at the text under the timer: the tap asks for the timer back, as in
+		// KeyWatcher's touchStart, not for a solve.
+		if (readingBelowTimer(ctx.infoBelow)) {
+			window.scrollTo({ top: 0 });
 			return;
 		}
 

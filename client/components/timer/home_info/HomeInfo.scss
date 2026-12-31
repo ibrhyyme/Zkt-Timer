@@ -1,0 +1,124 @@
+@import '../../../styles/config';
+
+// The strip's own height, the home indicator of an installed web app included.
+$strip-h: calc(36px + #{sa(bottom)});
+
+.#{$namespace}-home-info {
+	position: relative;
+	// Over everything the timer draws (its header control is 100), under the page header (1000).
+	z-index: 110;
+	background: rgb(var(--background-color));
+	color: rgb(var(--text-color));
+	border-top: 1px solid $zt-card-border;
+
+	&[hidden] {
+		display: none;
+	}
+
+	// The phone timer is a fixed layer the size of the screen: the text starts where that layer
+	// ends and slides over it. The room above it is a margin, not a box, so a finger there
+	// reaches the timer. `svh` is the screen with the browser's bars showing, which they always
+	// are at the top of the page, and it holds still while they fold away under a scroll.
+	&--strip {
+		margin-top: calc(100svh - #{$strip-h});
+	}
+
+	// The first pixel of the page, behind the header: out of sight means the page is scrolled.
+	&__page-top {
+		position: absolute;
+		top: calc(-1 * var(--nav-h));
+		left: 0;
+		width: 1px;
+		height: 1px;
+		pointer-events: none;
+	}
+
+	&__strip {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: $zt-space-2;
+		box-sizing: border-box;
+		width: 100%;
+		// The section's top line is part of the strip.
+		height: calc(#{$strip-h} - 1px);
+		margin: 0;
+		padding: 0 0 #{sa(bottom)};
+		border: 0;
+		background: none;
+		color: $zt-text-muted;
+		font-size: 0.8125rem;
+		font-weight: 600;
+
+		@include zt-focus-ring;
+	}
+
+	&__text {
+		box-sizing: border-box;
+		max-width: calc(68ch + 2 * #{$zt-space-5});
+		margin: 0 auto;
+		padding: var(--nav-h) $zt-space-5 calc(#{$zt-space-8} + #{sa(bottom)});
+
+		.#{$namespace}-home-info--strip & {
+			padding-top: $zt-space-6;
+		}
+	}
+
+	&__title {
+		margin: 0 0 $zt-space-4;
+		font-size: 1.5rem;
+		font-weight: 700;
+		line-height: 1.3;
+		color: rgb(var(--text-color));
+	}
+}
+
+// The phone timer gives the strip its room at the foot. Its root keeps the full screen, so the
+// background behind it, and a touch that stops a solve, still reach the bottom edge. The room
+// comes out of the averages' bottom padding (8px) and the module row (28px of its 166,
+// Dashboard.scss), so the scramble, the digits and the buttons stand where they do without it:
+// 28px higher, the buttons ran under the side menu tabs on a 640px tall screen.
+.#{$namespace}-timer--withInfo.#{$namespace}-timer--mobile {
+	--stable-vh: calc(100svh - #{$strip-h});
+	height: 100svh;
+	justify-content: flex-start;
+
+	.#{$namespace}-stats-bar--mobile {
+		padding-bottom: $zt-space-1;
+	}
+
+	.#{$namespace}-timer-dashboard--mobile {
+		flex-basis: 138px;
+	}
+
+	// A swipe up over the scramble, the buttons or a module goes on to the page. Chrome 144 and
+	// later hold it back at any scroll box that says otherwise, one with nothing to scroll too.
+	.#{$namespace}-timer__mobile-layout,
+	.#{$namespace}-history__list {
+		overscroll-behavior-y: auto;
+	}
+
+	// On an iPhone a box that does have something to scroll would drag and bounce under the finger
+	// again (Timer.scss). That is the smallest screens, and the virtual cube.
+	@supports (-webkit-touch-callout: none) {
+		.#{$namespace}-timer__mobile-layout:has(.#{$namespace}-timer__main-time--virtual) {
+			overscroll-behavior-y: none;
+		}
+
+		@media (max-height: 500px) {
+			.#{$namespace}-timer__mobile-layout {
+				overscroll-behavior-y: none;
+			}
+		}
+	}
+}
+
+// The page stays put under a side menu and under the large scramble or its picture, as it does
+// under a modal (Timer.tsx).
+html:has(.#{$namespace}-home-info):has(
+		.#{$namespace}-edge-drawer__drawer--open,
+		.#{$namespace}-mobile-timer-scramble__expanded,
+		.#{$namespace}-scramble-visual__expanded-overlay
+	) {
+	overflow: hidden;
+}

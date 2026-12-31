@@ -4,10 +4,14 @@ jest.mock('../../../../util/trainer/useTrainerCategorySeo', () => {
 	const {readTrainerCategorySeo} = jest.requireActual('../../../../util/trainer/category_seo');
 	return {useTrainerCategorySeo: (path: string) => readTrainerCategorySeo(mockSeededCategory, path)};
 });
+let mockMe: unknown = null;
+jest.mock('../../../../util/hooks/useMe', () => ({useMe: () => mockMe}));
 
 import React from 'react';
 import ReactDOM from 'react-dom/server';
 import {I18nextProvider} from 'react-i18next';
+import {StaticRouter} from 'react-router-dom';
+import {SUPPORTED_LANGUAGES} from '../../../../../shared/i18n_language';
 import {createI18nInstance} from '../../../../../server/i18n_server';
 import PageSummary from '../PageSummary';
 
@@ -15,7 +19,9 @@ import PageSummary from '../PageSummary';
 function render(path: string, lang: string): string {
 	return ReactDOM.renderToStaticMarkup(
 		<I18nextProvider i18n={createI18nInstance(lang)}>
-			<PageSummary path={path} />
+			<StaticRouter location={lang === 'en' ? path : `${path}?lang=${lang}`}>
+				<PageSummary path={path} />
+			</StaticRouter>
 		</I18nextProvider>
 	);
 }
@@ -86,6 +92,57 @@ describe('PageSummary', () => {
 		const title = (createI18nInstance('en').t('rooms.intro_sections', {returnObjects: true}) as any)[0].title;
 		expect(render('/rooms', 'en')).toContain(title);
 		expect(render('/rooms/abc', 'en')).not.toContain(title);
+	});
+
+	describe('on the timer', () => {
+		const esc = (text: string) => text.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;');
+
+		afterEach(() => {
+			mockMe = null;
+		});
+
+		it('prints the heading of the page and the text a visitor finds under the timer', () => {
+			const html = render('/', 'tr');
+			const t = createI18nInstance('tr').t;
+			expect(html.match(/<h1/g)).toHaveLength(1);
+			expect(html).toContain(`>${esc(t('seo.timer_title'))}</h1>`);
+			expect(html.match(/<h2/g)).toHaveLength(1);
+			expect(html).toContain(`>${esc(t('home_info.heading'))}</h2>`);
+			for (const paragraph of t('home_info.intro', {returnObjects: true}) as any[]) {
+				expect(html).toContain(esc(paragraph));
+			}
+			for (const section of t('home_info.sections', {returnObjects: true}) as any[]) {
+				expect(html).toContain(`>${esc(section.title)}</h3>`);
+			}
+			expect(html).toContain('href="/scramble?lang=tr"');
+			expect(html).toContain('href="/help?lang=tr#smart-cube"');
+		});
+
+		it.each([...SUPPORTED_LANGUAGES])('fills every line of the text in %s', (lang) => {
+			const text = render('/', lang).replace(/<[^>]+>/g, '\n');
+			expect(text).not.toMatch(/\{\{|\b(home_info|welcome_\w+|seo|scramble_page|help)\.[a-z_]/);
+		});
+
+		it('leaves the text out for a signed-in visitor, whose timer has none', () => {
+			mockMe = {id: 'u1'};
+			const html = render('/', 'en');
+			expect(html.match(/<h1/g)).toHaveLength(1);
+			expect(html).not.toContain(esc(createI18nInstance('en').t('home_info.heading')));
+		});
+
+		it('keeps the page title as the heading and has no text in Vietnamese', () => {
+			const html = render('/', 'vi');
+			const t = createI18nInstance('vi').t;
+			expect(html).toContain(`>${esc(t('seo.home_title'))}</h1>`);
+			expect(html).not.toContain('zt-home-info');
+			expect(html).not.toContain('<h2');
+			expect(html).not.toContain('/scramble');
+
+			const english = render('/', 'en');
+			const en = createI18nInstance('en').t;
+			expect(english).toContain(`>${esc(en('seo.timer_title'))}</h1>`);
+			expect(english).toContain(`>${esc(en('home_info.heading'))}</h2>`);
+		});
 	});
 
 	it('renders nothing on noindex pages', () => {

@@ -5229,6 +5229,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "Jak działa timer do kostki",
+    "strip": "Jak to działa",
+    "intro": [
+      "ZKT Timer to internetowy timer do kostki Rubika i speedcubingu. Przytrzymaj spację, puść, gdy timer zmieni kolor na zielony, a czas ruszy. Naciśnij dowolny klawisz, aby zatrzymać. Na telefonie naciśnij i puść środek ekranu. Możesz zacząć bez konta, wtedy twoje czasy zostają tylko na tym urządzeniu. Z kontem możesz też zaimportować swoje czasy z csTimera.",
+      "Każde ułożenie ma nowy scramble. Wykonaj jego ruchy na swojej kostce i porównaj wynik z obrazkiem. Aby skopiować scramble, użyj przycisku kopiowania pod nim, a na telefonie przytrzymaj sam scramble. Strzałki cofają do wcześniejszego. W menu na górze zmienisz układankę: od 2x2 do 7x7, Pyraminx, Megaminx, Skewb, Square-1 i Clock."
+    ],
+    "sections": [
+      {
+        "title": "15 sekund inspekcji",
+        "body": [
+          "Aby ćwiczyć według zasad zawodów, włącz inspekcję w ustawieniach. Przed każdym ułożeniem masz wtedy 15 sekund na obejrzenie kostki. Jeśli zaczniesz później, do czasu dolicza się 2 sekundy. Po 17 sekundach ułożenie to DNF."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12 i dłuższe średnie",
+        "body": [
+          "Ao5 to średnia z ostatnich pięciu ułożeń bez najszybszego i najwolniejszego. Ao12 działa tak samo dla dwunastu. Obie odświeżają się po każdym ułożeniu, a strona statystyk sięga do ao1000. Jeśli skończysz z niedokręconą warstwą albo upuścisz kostkę, popraw wynik przyciskami +2 i DNF."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Ciemny",
     "group_light": "Jasny",
@@ -5830,6 +5852,7 @@
       "name": "Bez dodatkowego sprzętu",
       "title": "Odkładasz kostkę, a czas się zatrzymuje",
       "body": "Połóż telefon płasko na stole i układaj. Gdy odłożysz kostkę, telefon wyczuje wstrząs i zatrzyma czas. Magnet Timer używa kompasu w telefonie, by uruchomić timer w chwili podniesienia kostki.",
+      "requires": "Oba wymagają Pro i aplikacji na iOS lub Android",
       "fact_1": "Drop to Stop działa w aplikacjach na iOS i Androida",
       "fact_2": "Czułość, którą dopasujesz do swojego stołu",
       "fact_3": "Magnet Timer działa z kostkami magnetycznymi",

@@ -5157,6 +5157,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "Zo werkt de kubustimer",
+    "strip": "Zo werkt het",
+    "intro": [
+      "ZKT Timer is een online timer voor de Rubik's kubus en speedcubing. Houd de spatiebalk ingedrukt, laat los zodra de timer groen wordt en de tijd begint te lopen. Druk op een willekeurige toets om te stoppen. Op je telefoon druk je op het midden van het scherm en laat je los. Je kunt zonder account beginnen; je solves blijven dan alleen op dit apparaat. Met een account kun je ook je solves uit csTimer importeren.",
+      "Elke solve krijgt een nieuwe scramble. Voer de zetten uit op je kubus en vergelijk het resultaat met de afbeelding. Kopiëren doe je met de kopieerknop onder de scramble, of door de scramble op je telefoon ingedrukt te houden. Met de pijlen ga je terug naar een eerdere. In het menu bovenaan wissel je van puzzel: 2x2 tot 7x7, Pyraminx, Megaminx, Skewb, Square-1 en Clock."
+    ],
+    "sections": [
+      {
+        "title": "15 seconden inspectie",
+        "body": [
+          "Wil je oefenen met wedstrijdregels, zet dan inspectie aan in de instellingen. Je krijgt dan voor elke solve 15 seconden om de kubus te bekijken. Begin je later, dan komen er 2 seconden bij je tijd. Na 17 seconden is de solve een DNF."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12 en langere gemiddelden",
+        "body": [
+          "Ao5 is het gemiddelde van je laatste vijf solves zonder de snelste en de langzaamste. Ao12 doet hetzelfde met twaalf. Beide worden na elke solve bijgewerkt, en de statistiekenpagina gaat tot ao1000. Eindig je met een half gedraaide laag of laat je de kubus vallen, dan verbeter je het resultaat met de knoppen +2 en DNF."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Donker",
     "group_light": "Licht",
@@ -5758,6 +5780,7 @@
       "name": "Geen extra hardware",
       "title": "Zet de kubus neer en de tijd stopt",
       "body": "Leg je telefoon plat op tafel en begin met solven. Zet je de kubus neer, dan voelt de telefoon de schok en stopt de tijd meteen. Magnet Timer gebruikt het kompas van de telefoon om de timer te starten zodra je de kubus oppakt.",
+      "requires": "Voor beide heb je Pro en de app voor iOS of Android nodig",
       "fact_1": "Drop to Stop werkt in de iOS- en Android-apps",
       "fact_2": "Gevoeligheid instelbaar voor elk type tafel",
       "fact_3": "Magnet Timer werkt met magnetische kubussen",

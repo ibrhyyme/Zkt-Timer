@@ -5157,6 +5157,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "Hogyan működik a kocka időmérő",
+    "strip": "Így működik",
+    "intro": [
+      "A ZKT Timer online Rubik-kocka időmérő speedcubinghoz. Tartsd nyomva a szóközt, engedd el, amikor az időmérő zöldre vált, és az idő elindul. Megállítani bármelyik billentyűvel tudod. Telefonon a képernyő közepét nyomd meg, majd engedd el. Fiók nélkül is kezdhetsz, ekkor az időid csak ezen az eszközön maradnak meg. Fiókkal a csTimerben mért időidet is importálhatod.",
+      "Minden kirakáshoz új keverés jár. Végezd el a lépéseit a kockádon, és hasonlítsd össze az eredményt a képpel. A keverést az alatta lévő másolás gombbal másolhatod ki, telefonon pedig úgy, hogy hosszan nyomod. A nyilakkal egy korábbihoz térhetsz vissza. A felső menüben válthatsz kirakót: 2x2-től 7x7-ig, Pyraminx, Megaminx, Skewb, Square-1 és Clock."
+    ],
+    "sections": [
+      {
+        "title": "15 másodperc megtekintés",
+        "body": [
+          "Ha versenyszabályok szerint gyakorolnál, kapcsold be a megtekintést a beállításokban. Ekkor minden kirakás előtt 15 másodperced van megnézni a kockát. Ha később indulsz, 2 másodperc adódik az idődhöz. 17 másodperc után a kirakás DNF."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12 és hosszabb átlagok",
+        "body": [
+          "Az Ao5 az utolsó öt kirakásod átlaga a leggyorsabb és a leglassabb nélkül. Az Ao12 ugyanezt teszi tizenkettővel. Mindkettő minden kirakás után frissül, a statisztika oldal pedig ao1000-ig megy. Ha félig elforgatott réteggel végzel, vagy leejted a kockát, a +2 és a DNF gombbal javíthatod az eredményt."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Sötét",
     "group_light": "Világos",
@@ -5758,6 +5780,7 @@
       "name": "Külön eszközök nélkül",
       "title": "Tedd le a kockát, és az idő megáll",
       "body": "Fektesd a telefonod az asztalra, és kezdj el rakni. Amikor leteszed a kockát, a telefon érzékeli a koppanást, és leállítja az időt. A Magnet Timer pedig a telefon iránytűszenzorával indítja a timert abban a pillanatban, amint felemeled a kockát.",
+      "requires": "Mindkettőhöz Pro és az iOS- vagy Android-alkalmazás kell",
       "fact_1": "A Drop to Stop működik az iOS és Android appokban",
       "fact_2": "Az érzékenységet az asztalodhoz igazíthatod",
       "fact_3": "A Magnet Timer mágneses kockákkal működik",

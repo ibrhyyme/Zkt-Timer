@@ -5157,6 +5157,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "So funktioniert der Zauberwürfel-Timer",
+    "strip": "So funktioniert's",
+    "intro": [
+      "ZKT Timer ist ein Online-Timer für Zauberwürfel und Speedcubing. Halte die Leertaste gedrückt, lass los, sobald der Timer grün wird, und die Zeit läuft. Zum Stoppen drückst du eine beliebige Taste. Am Handy drückst du auf die Mitte des Bildschirms und lässt los. Du kannst ohne Konto anfangen, dann bleiben deine Solves nur auf diesem Gerät. Mit einem Konto kannst du auch deine Solves aus csTimer importieren.",
+      "Zu jedem Solve gibt es einen neuen Scramble. Mach seine Züge auf deinem Cube und vergleiche das Ergebnis mit dem Bild. Zum Kopieren nimmst du den Knopf unter dem Scramble, am Handy hältst du den Scramble gedrückt. Mit den Pfeilen kommst du zu einem früheren zurück. Im Menü oben wechselst du das Puzzle: 2x2 bis 7x7, Pyraminx, Megaminx, Skewb, Square-1 und Clock."
+    ],
+    "sections": [
+      {
+        "title": "15 Sekunden Inspektion",
+        "body": [
+          "Um nach Wettbewerbsregeln zu üben, schalte in den Einstellungen die Inspektion ein. Dann hast du vor jedem Solve 15 Sekunden, um dir den Cube anzusehen. Startest du später, kommen 2 Sekunden auf deine Zeit. Nach 17 Sekunden ist der Solve ein DNF."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12 und längere Durchschnitte",
+        "body": [
+          "Ao5 ist der Durchschnitt deiner letzten fünf Solves ohne den schnellsten und den langsamsten. Ao12 macht dasselbe mit zwölf. Beide werden nach jedem Solve aktualisiert, und die Statistikseite reicht bis ao1000. Wenn eine Ebene am Ende halb gedreht ist oder dir der Cube herunterfällt, korrigierst du das Ergebnis mit den Knöpfen +2 und DNF."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Dunkel",
     "group_light": "Hell",
@@ -5758,6 +5780,7 @@
       "name": "Ohne Extra-Hardware",
       "title": "Cube ablegen und die Zeit stoppt",
       "body": "Lege dein Smartphone flach auf den Tisch und löse. Sobald du den Cube ablegst, spürt das Smartphone den Aufprall und stoppt die Zeit. Der Magnet-Timer nutzt den Kompasssensor deines Handys, um die Zeit zu starten, sobald du den Cube anhebst.",
+      "requires": "Beide brauchen Pro und die App für iOS oder Android",
       "fact_1": "Drop to Stop funktioniert in den iOS- und Android-Apps",
       "fact_2": "Empfindlichkeit passend für deinen Tisch einstellbar",
       "fact_3": "Magnet-Timer funktioniert mit magnetischen Cubes",

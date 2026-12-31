@@ -42,6 +42,12 @@
 
 	&:focus-within {
 		z-index: 10000;
+
+		// With text under the timer the page scrolls: over that text (110), under the page
+		// header (1000).
+		.#{$namespace}-timer--withInfo & {
+			z-index: 500;
+		}
 	}
 
 	// Real control clusters stay interactive (left cluster + mobile right cluster).

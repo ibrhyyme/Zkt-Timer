@@ -5157,6 +5157,28 @@
       }
     ]
   },
+  "home_info": {
+    "heading": "Paano gumagana ang cube timer",
+    "strip": "Paano ito gumagana",
+    "intro": [
+      "Ang ZKT Timer ay online na Rubik's cube timer para sa speedcubing. Pindutin nang matagal ang space bar, bitawan kapag naging berde ang timer, at magsisimula ang oras. Pindutin ang kahit anong key para ihinto. Sa phone, pindutin at bitawan ang gitna ng screen. Puwede kang magsimula nang walang account; sa device na ito lang mananatili ang mga solve mo. Kapag may account ka, puwede mo ring i-import ang mga solve mo mula sa csTimer.",
+      "May bagong scramble sa bawat solve. Gawin ang moves nito sa cube mo at ikumpara ang resulta sa larawan. Para kopyahin ang scramble, gamitin ang copy button sa ibaba nito, o pindutin ito nang matagal sa phone. Ibabalik ka ng mga arrow sa nakaraang scramble. Sa menu sa itaas pinapalitan ang puzzle: 2x2 hanggang 7x7, Pyraminx, Megaminx, Skewb, Square-1, at Clock."
+    ],
+    "sections": [
+      {
+        "title": "15-second inspection",
+        "body": [
+          "Para mag-practice gamit ang competition rules, i-on ang inspection sa settings. Magkakaroon ka ng 15 seconds para tingnan ang cube bago ang bawat solve. Kapag mas huli ka roon nagsimula, madadagdagan ng 2 seconds ang time mo. Paglampas ng 17 seconds, DNF na ang solve."
+        ]
+      },
+      {
+        "title": "Ao5, Ao12, at mas mahahabang average",
+        "body": [
+          "Ang Ao5 ay average ng huling limang solves mo, hindi kasama ang pinakamabilis at pinakamabagal. Ganoon din ang Ao12 pero sa labindalawang solves. Nag-a-update ang dalawa pagkatapos ng bawat solve, at hanggang ao1000 ang nasa statistics page. Kung natapos kang may layer na kalahati lang ang ikot o nahulog ang cube, itama ang resulta gamit ang +2 at DNF buttons."
+        ]
+      }
+    ]
+  },
   "theme_options": {
     "group_dark": "Dark",
     "group_light": "Light",
@@ -5758,6 +5780,7 @@
       "name": "Walang extra hardware",
       "title": "Ibaba ang cube at hihinto ang oras",
       "body": "Ilapag ang phone sa mesa at mag-solve. Pagbaba mo ng cube, mararamdaman ng phone ang impact at hihinto ang oras. Ginagamit ng Magnet Timer ang compass sensor ng phone para simulan ang timer pagkaangat mo pa lang ng cube.",
+      "requires": "Kailangan ng dalawa ang Pro at ang iOS o Android app",
       "fact_1": "Gumagana ang Drop to Stop sa iOS at Android apps",
       "fact_2": "Sensitivity na pwedeng i-adjust para sa mesa mo",
       "fact_3": "Gumagana ang Magnet Timer sa magnetic cubes",

@@ -37,6 +37,11 @@ export function shortcutsBlocked(): boolean {
 	return solveKeys.size > 0 || timerUsesKeyboard();
 }
 
+/** Whether this key went down during a solve or an inspection and is still held. */
+export function heldSinceSolve(code: string): boolean {
+	return solveKeys.has(code);
+}
+
 // Set up on load, before any component mounts: react-hotkeys keeps the condition it finds when a
 // GlobalHotKeys mounts, and this listener has to see a key before the one that ends the solve.
 if (typeof window !== 'undefined') {

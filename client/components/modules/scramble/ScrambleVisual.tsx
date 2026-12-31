@@ -21,6 +21,7 @@ const FtoRenderer = React.lazy(() => import('./FtoRenderer'));
 const NxnRenderer = React.lazy(() => import('./NxnRenderer'));
 // 3D for 2x2 to 7x7: our cube engine (see ScrambleCube's header). Other puzzles keep cubing.js.
 import ScrambleCube from './ScrambleCube';
+import { timerPageOffset } from '../../timer/helpers/space_target';
 import type { PuzzleSize } from '../../timer/smart_cube/cube_view/render/cube_model';
 
 const b = block('scramble-visual');
@@ -120,9 +121,11 @@ function ScrambleVisual(props: Props) {
 
 	const handleTouchStart = (e: React.TouchEvent) => {
 		touchStartX.current = e.touches[0].clientX;
+		const pageOffset = timerPageOffset();
 		// Start long press timer
 		longPressTimer.current = setTimeout(() => {
-			if (mobileMode) setIsExpanded(true);
+			// A finger that scrolled the page is not a long press.
+			if (mobileMode && timerPageOffset() === pageOffset) setIsExpanded(true);
 		}, 500);
 	};
 
@@ -255,6 +258,8 @@ function ScrambleVisual(props: Props) {
 				onTouchStart={handleTouchStart}
 				onTouchMove={handleTouchMove}
 				onTouchEnd={handleTouchEnd}
+				// The browser took the touch over to scroll the page: no picture on top of that.
+				onTouchCancel={handleTouchEnd}
 			>
 				<div style={innerStyle}>
 					<Suspense fallback={<div className={b('loading')}>{t('common.loading')}</div>}>

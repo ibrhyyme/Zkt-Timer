@@ -12,6 +12,7 @@ import block from '../../styles/bem';
 import './MobileTimerScramble.scss';
 import { useScrambleForBucket } from './helpers/scramble_navigation';
 import { setTimerParams } from './helpers/params';
+import { timerPageOffset } from './helpers/space_target';
 import { hapticImpact } from '../../util/native-plugins';
 import { useBackdropClose } from '../../util/hooks/useBackdropClose';
 import ScrambleLines from '../common/scramble_lines/ScrambleLines';
@@ -44,6 +45,7 @@ export default function MobileTimerScramble() {
     const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const longPressFired = useRef(false);
     const touchStartPos = useRef<{ x: number; y: number } | null>(null);
+    const touchStartOffset = useRef(0);
 
     const timerScrambleSize = useSettings('timer_scramble_size');
 
@@ -142,6 +144,7 @@ export default function MobileTimerScramble() {
         if (!scramble) return;
         longPressFired.current = false;
         touchStartPos.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        touchStartOffset.current = timerPageOffset();
 
         longPressTimer.current = setTimeout(() => {
             longPressFired.current = true;
@@ -164,7 +167,8 @@ export default function MobileTimerScramble() {
             clearTimeout(longPressTimer.current);
             longPressTimer.current = null;
         }
-        if (!longPressFired.current && touchStartPos.current) {
+        // A finger that scrolled the page is not a tap.
+        if (!longPressFired.current && touchStartPos.current && timerPageOffset() === touchStartOffset.current) {
             openExpanded();
         }
         touchStartPos.current = null;

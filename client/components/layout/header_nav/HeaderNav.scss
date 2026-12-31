@@ -355,3 +355,9 @@ body.timer-immersive-bg .#{$namespace}-header-nav__bar {
 		rgba(var(--background-color), 0) 100%
 	);
 }
+
+// With text under the timer the page scrolls (HomeInfo.tsx) and the modules pass behind the bar.
+body.timer-immersive-bg.timer-scrolled .#{$namespace}-header-nav__bar {
+	background-color: rgb(var(--background-color));
+	transition: background-color 0.15s;
+}

@@ -52,6 +52,8 @@ export interface TimerProps {
 	onSolve?: ((solve: Solve) => void) | undefined;
 
 	matchMode?: boolean;
+	/** Text about the app under the timer (home_info/HomeInfo.tsx): the page scrolls while nothing runs. */
+	infoBelow?: boolean;
 
 	solvesFilter: Partial<Solve>;
 	solvesSaveOverride?: Partial<Solve>;

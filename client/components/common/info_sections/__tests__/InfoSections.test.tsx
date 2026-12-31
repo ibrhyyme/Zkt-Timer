@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/server';
+import {StaticRouter} from 'react-router-dom';
 import InfoSections from '../InfoSections';
 
 const html = (sections: unknown) => ReactDOM.renderToStaticMarkup(<InfoSections sections={sections} />);
@@ -26,6 +27,24 @@ describe('InfoSections', () => {
 		const out = html([{title: 'Only a title'}, {title: 'With text', body: ['Text.']}]);
 		expect(out).not.toMatch(/<ul|<table/);
 		expect(out.match(/<h2/g)).toHaveLength(2);
+	});
+
+	it('prints a section without a title, h3 titles and the links after the text', () => {
+		const out = ReactDOM.renderToStaticMarkup(
+			<StaticRouter>
+				<InfoSections
+					heading="h3"
+					sections={[
+						{body: ['Opening.'], links: [{to: '/help?lang=tr#smart-cube', label: 'Help'}]},
+						{title: 'Titled', body: ['Text.']},
+					]}
+				/>
+			</StaticRouter>
+		);
+		expect(out).not.toContain('<h2');
+		expect(out.match(/<h3/g)).toHaveLength(1);
+		expect(out).toContain('<a href="/help?lang=tr#smart-cube">Help</a>');
+		expect(out.indexOf('Opening.')).toBeLessThan(out.indexOf('Help'));
 	});
 
 	it('draws nothing for a missing translation', () => {

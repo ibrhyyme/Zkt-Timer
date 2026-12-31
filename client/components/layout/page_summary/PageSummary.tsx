@@ -10,6 +10,11 @@ import {categoryHeading, categoryText} from '../../../util/trainer/category_page
 import {subsetLabel} from '../../../util/trainer/subset_label';
 import {categoryToSlug} from '../../../util/trainer/url/category_slug';
 import InfoSections from '../../common/info_sections/InfoSections';
+import HomeInfoText from '../../timer/home_info/HomeInfoText';
+import {hasHomeInfo} from '../../timer/home_info/home_info_language';
+import {useMe} from '../../../util/hooks/useMe';
+import {isNative} from '../../../util/platform';
+import {isTimerPath} from '../../../util/timer_path';
 import block from '../../../styles/bem';
 
 // Styles live in LoadingCover.scss: this body only exists under that cover.
@@ -70,7 +75,8 @@ function CategorySummary({category, page, lang}: TrainerCategorySeo & {lang: Sup
  * empty body on /timer, /trainer, /competitions and the rest. This prints the page's
  * own title and description, the same strings as its <title> and meta description
  * (resolvePageSeo), plus the site's main sections as real links. A trainer category page,
- * /rooms and /scramble add the text a visitor reads there.
+ * /rooms, /scramble and the timer add the text a visitor reads there; the timer's heading is the
+ * one its page has (Timer.tsx).
  *
  * It sits under the opaque LoadingCover and unmounts the moment the app is ready, so
  * people never see it. Server and first client render get the same path, language and
@@ -81,6 +87,7 @@ export default function PageSummary({path}: Props) {
 	const {t, i18n} = useTranslation();
 	const launched = useBattleLaunch()?.launched ?? null;
 	const trainerCategory = useTrainerCategorySeo(path);
+	const me = useMe();
 
 	if (isNoIndexPath(path, launched)) return null;
 
@@ -94,12 +101,15 @@ export default function PageSummary({path}: Props) {
 		{name: t('seo.nav_pro_name'), path: '/pro'},
 		{name: t('help.title'), path: '/help'},
 	];
+	const timerWithInfo = isTimerPath(path) && hasHomeInfo(i18n.language);
 
 	let pageHeading = title;
 	if (trainerCategory) {
 		pageHeading = categoryHeading(trainerCategory.category, trainerCategory.caseCount, t);
 	} else if (path === '/scramble') {
 		pageHeading = t('scramble_page.heading');
+	} else if (timerWithInfo) {
+		pageHeading = t('seo.timer_title');
 	}
 
 	return (
@@ -116,6 +126,7 @@ export default function PageSummary({path}: Props) {
 					<InfoSections sections={t('scramble_page.sections', {returnObjects: true})} />
 				</>
 			)}
+			{timerWithInfo && !me && !isNative() && <HomeInfoText />}
 			<nav>
 				<ul className={b('links')}>
 					{links.map((link) => (
