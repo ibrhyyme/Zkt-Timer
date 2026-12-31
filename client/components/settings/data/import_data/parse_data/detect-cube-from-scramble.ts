@@ -1,65 +1,72 @@
-// Detects cube_type and subset by examining scramble content.
-// The csTimer / Twisty Timer parser bases on session-level scrType, but in a csTimer
-// season a user can solve with different cubes. This helper examines the **actual**
-// scramble for each solve to extract the cube.
-//
-// Priority: specific to general (sq1/minx/big cubes first, then 3x3/2x2 default).
-// If not detected, returns null — caller can fall back to session-level.
+// Reads the cube a scramble was written for out of its notation. A csTimer session can hold
+// solves of different cubes, so every solve is looked at on its own; the session's cube only
+// decides what the notation leaves open. Null means the notation says nothing, and the
+// caller falls back to the session.
 
 export interface DetectedBucket {
 	cube_type: string;
 	scramble_subset: string;
 }
 
-export function detectCubeFromScramble(scramble: string | null | undefined): DetectedBucket | null {
-	if (!scramble) return null;
-	const s = String(scramble).trim();
-	if (!s) return null;
+// Old notation (r, 3r, 2R) reads the same on every big cube; csTimer's lengths tell them apart.
+// Its edge trainers have no fixed length, and never turn an inner F layer.
+const OLD_BIG_CUBE_LENGTHS: Record<number, string> = { 40: '444', 60: '555', 80: '666', 100: '777' };
 
-	// Square-1: contains / or parentheses/commas
-	if (/[/(),]/.test(s)) return { cube_type: 'wca', scramble_subset: 'sq1' };
+/** Session event of the 3x3 last layer trainers, whose scrambles can be as short as a 2x2 one. */
+export const LAST_LAYER = 'll';
 
-	// Megaminx: ++ or -- double signs
-	if (/(\+\+|--)/.test(s)) return { cube_type: 'wca', scramble_subset: 'minx' };
+const WIDE = /^3?[RUFLDB]w[2']?$/;
 
-	// Clock: UR0+ DL3- ALL2+ style pin notation
-	if (/\b(ALL|UR|DR|UL|DL)[0-9]+[+-]/.test(s)) {
-		return { cube_type: 'wca', scramble_subset: 'clock' };
+function detectEvent(s: string, sessionEvent?: string | null): string | null {
+	// Clock pins come first: some Clock notations have parentheses too.
+	if (/\b(ALL|UR|DR|UL|DL)[0-9]+[+-]/.test(s)) return 'clock';
+	if (/(\+\+|--)/.test(s)) return 'minx';
+	if (/[/(),]/.test(s) && !/[a-z]/i.test(s)) return 'sq1';
+
+	const moves = s.split(/\s+/);
+
+	// A blindfolded scramble ends with up to two wide turns that only reorient the cube.
+	const body = [...moves];
+	while (body.length && moves.length - body.length < 2 && WIDE.test(body[body.length - 1])) body.pop();
+	const every = (move: RegExp) => body.length > 0 && body.every((m) => move.test(m));
+
+	if (body.some((m) => /^3[RUFLDB]w/.test(m))) return moves.length > 90 ? '777' : '666';
+	if (body.some((m) => WIDE.test(m))) return moves.length > 50 ? '555' : '444';
+
+	if (every(/^[ULRBulrb]'?$/) && /[ulrb]/.test(s)) return 'pyram';
+	if (every(/^[23]?[RUFLDBrufldb][2']?$/) && /[rufldb]|[23][RUFLDB]/.test(s)) {
+		return /f|[23]F/.test(s) ? OLD_BIG_CUBE_LENGTHS[moves.length] ?? null : null;
 	}
+	if (!every(/^[RUFLDBMESxyz][2']?$/)) return null;
 
-	// 6x6/7x7: 3-wide moves
-	if (/3(Rw|Uw|Lw|Dw|Fw|Bw)/.test(s)) {
-		const moveCount = s.split(/\s+/).filter(Boolean).length;
-		return { cube_type: 'wca', scramble_subset: moveCount > 70 ? '777' : '666' };
+	// Skewb never has a double turn or an F, 2x2 has only R, U and F, both stay under 12 moves.
+	const skewbTurns = every(/^[ULRB]'?$/);
+	const twoByTwoTurns = every(/^[RUF][2']?$/);
+	if (skewbTurns && (sessionEvent === 'skewb' || sessionEvent === 'pyram')) return sessionEvent;
+	if (twoByTwoTurns && sessionEvent === '222') return '222';
+	if (sessionEvent === LAST_LAYER) return '333';
+	if (skewbTurns && twoByTwoTurns) return null;
+	if (skewbTurns && moves.length < 12) return 'skewb';
+	if (twoByTwoTurns && moves.length < 12) return '222';
+
+	return '333';
+}
+
+// The one cube of a file that does not name it: what most of its first scrambles say. A single
+// one can mislead, a short PLL scramble reads like a 2x2 one.
+export function detectEventOfFile(scrambles: string[]): string | null {
+	const votes: Record<string, number> = {};
+	for (const scramble of scrambles.slice(0, 50)) {
+		const event = detectCubeFromScramble(scramble)?.scramble_subset;
+		if (event) votes[event] = (votes[event] || 0) + 1;
 	}
+	return Object.entries(votes).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+}
 
-	// 4x4/5x5: 2-wide moves
-	if (/(Rw|Uw|Lw|Dw|Fw|Bw)/.test(s)) {
-		const moveCount = s.split(/\s+/).filter(Boolean).length;
-		return { cube_type: 'wca', scramble_subset: moveCount > 50 ? '555' : '444' };
-	}
-
-	// Pyraminx: lowercase tweaker (u r b l) — together with uppercase letters
-	if (/(^|\s)[ulrb]'?(\s|$)/.test(s)) {
-		return { cube_type: 'wca', scramble_subset: 'pyram' };
-	}
-
-	const moves = s.split(/\s+/).filter(Boolean);
-
-	// Skewb: short scramble (usually 7-9 moves), only ULRBF x y z letters
-	if (moves.length < 12 && /^[ULRBFxyz'2\s]+$/.test(s)) {
-		// Skewb usually has no F but has xyz; 3x3 can have single letters.
-		// If it contains xyz and very short, probably skewb.
-		if (/[xyz]/.test(s) || moves.length <= 9) {
-			return { cube_type: 'wca', scramble_subset: 'skewb' };
-		}
-	}
-
-	// 2x2: short, only R U F (no D, L, B; no wide moves)
-	if (moves.length <= 12 && /^[RUF'2\s]+$/.test(s)) {
-		return { cube_type: 'wca', scramble_subset: '222' };
-	}
-
-	// 3x3 default
-	return { cube_type: 'wca', scramble_subset: '333' };
+export function detectCubeFromScramble(
+	scramble: string | null | undefined,
+	sessionEvent?: string | null
+): DetectedBucket | null {
+	const event = detectEvent(String(scramble ?? '').trim(), sessionEvent);
+	return event ? { cube_type: 'wca', scramble_subset: event } : null;
 }

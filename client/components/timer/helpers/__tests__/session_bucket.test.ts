@@ -32,11 +32,11 @@ jest.mock('../../../../db/solves/query', () => ({
 jest.mock('../../../../util/cubes/util', () => ({
 	getCubeTypeInfoById: (id: string) => (['wca', '333', '333cfop'].includes(id) ? { id } : null),
 }));
-jest.mock('../scramble', () => ({ generateTimerScramble: jest.fn(() => Promise.resolve('R U')) }));
+jest.mock('../scramble', () => ({ requestScramble: jest.fn() }));
 jest.mock('../params', () => ({ setTimerParam: jest.fn(), setTimerParams: jest.fn() }));
 
 import { setSettings } from '../../../../db/settings/update';
-import { generateTimerScramble } from '../scramble';
+import { requestScramble } from '../scramble';
 import { setTimerParam } from '../params';
 import { applyTimerBucket, followSessionBucket, markBucketSession } from '../session_bucket';
 
@@ -67,7 +67,7 @@ describe('followSessionBucket', () => {
 		expect(mockSettings.scramble_subset).toBe('333');
 		expect(setSettings).toHaveBeenCalledTimes(1);
 		expect(setSettings).toHaveBeenCalledWith({ scramble_subset: '333' });
-		expect(generateTimerScramble).toHaveBeenCalledWith('wca', '333', null);
+		expect(requestScramble).toHaveBeenCalledWith('wca', '333', null);
 		expect(setTimerParam).toHaveBeenCalledWith('scrambleSubset', '333');
 	});
 
@@ -141,7 +141,7 @@ describe('applyTimerBucket', () => {
 	it('writes nothing when the bucket is already selected', () => {
 		expect(applyTimerBucket('wca', '333')).toBe(false);
 		expect(setSettings).not.toHaveBeenCalled();
-		expect(generateTimerScramble).not.toHaveBeenCalled();
+		expect(requestScramble).not.toHaveBeenCalled();
 	});
 
 	it('writes cube type and subset in one go', () => {

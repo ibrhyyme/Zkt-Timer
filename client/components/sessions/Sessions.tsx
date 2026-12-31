@@ -6,6 +6,7 @@ import './Sessions.scss';
 import { Plus } from 'phosphor-react';
 import CubePicker from '../common/cube_picker/CubePicker';
 import SubsetPicker from '../timer/header_control/SubsetPicker';
+import BucketPicker from '../timer/header_control/BucketPicker';
 import TimeChart from '../modules/time_chart/TimeChart';
 import History from '../modules/history/History';
 import Input from '../common/inputs/input/Input';
@@ -21,7 +22,6 @@ import Session from './session/Session';
 import { fetchSessionById, fetchSessions, getCubeBucketsFromSession } from '../../db/sessions/query';
 import { fetchLastBucketForSession } from '../../db/solves/query';
 import { getUniqueCubeTypes, getSubsetsForBuckets } from '../../util/cubes/util';
-import { CubeType } from '../../util/cubes/cube_types';
 import { toStoredSubset } from '../../../shared/solve';
 import { reorderSessions, updateSessionDb, deleteSessionDb, mergeSessionsDb, bulkDeleteSessionsDb } from '../../db/sessions/update';
 import { useGeneral } from '../../util/hooks/useGeneral';
@@ -189,17 +189,16 @@ export default function Sessions() {
 		showSession(id);
 	}
 
-	function handleCubeTypeChange(ct: CubeType) {
-		setCubeType(ct.id);
+	function handleCubeTypeChange(cubeTypeId: string, subset?: string | null) {
+		setCubeType(cubeTypeId);
+		if (subset !== undefined) {
+			setScrambleSubset(subset);
+			return;
+		}
 		// For new cube_type: auto-select first bucket subset in session
 		const buckets = session ? getCubeBucketsFromSession(session) : [];
-		const subs = getSubsetsForBuckets(ct.id, buckets);
+		const subs = getSubsetsForBuckets(cubeTypeId, buckets);
 		setScrambleSubset(subs[0]?.id ?? null);
-	}
-
-	function handleSubsetChange(subset: string | null) {
-		// SubsetPicker sends empty string subset as null
-		setScrambleSubset(subset);
 	}
 
 	function startEditingName() {
@@ -612,17 +611,30 @@ export default function Sessions() {
 				<div className={b('stats-header')}>
 					<div className={b('stats-picker')}>
 						<label className={b('stats-label')}>{t('sessions.statistics')}</label>
-						<CubePicker
-							value={currentCube}
-							cubeTypes={uniqueSessionCubeTypes}
-							onChange={handleCubeTypeChange}
-							dropdownProps={{ openLeft: true }}
-						/>
-						<SubsetPicker
-							subsets={subsetsForCurrentCube}
-							selectedSubset={effectiveSubset}
-							onChange={handleSubsetChange}
-						/>
+						{mobileMode ? (
+							<>
+								<CubePicker
+									value={currentCube}
+									cubeTypes={uniqueSessionCubeTypes}
+									onChange={(ct) => handleCubeTypeChange(ct.id)}
+									dropdownProps={{ openLeft: true }}
+								/>
+								<SubsetPicker
+									subsets={subsetsForCurrentCube}
+									selectedSubset={effectiveSubset}
+									// With its cube: a null subset alone would fall back to the default bucket's
+									onChange={(subset) => handleCubeTypeChange(currentCube, subset)}
+								/>
+							</>
+						) : (
+							<BucketPicker
+								cubeType={currentCube}
+								subset={effectiveSubset}
+								cubeTypes={uniqueSessionCubeTypes}
+								subsetsOf={(type) => getSubsetsForBuckets(type, sessionBuckets)}
+								onChange={handleCubeTypeChange}
+							/>
+						)}
 					</div>
 				</div>
 			</Module>

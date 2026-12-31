@@ -236,31 +236,19 @@ export default function History(props: Props) {
 		[]
 	);
 
-	function getLastSolve() {
-		return fetchLastSolve(filterOptions);
-	}
-
-	// allow hotkey actions only when explicitly enabled and no any modal windows active
-	function isHotKeysEnabled() {
+	// react-hotkeys keeps the handlers it was mounted with, so they look up this render's list and
+	// open windows here. They used to work on the first render's: after a change of cube, Alt+Z
+	// deleted the last solve of the cube before, which was not on screen.
+	const hotKeySolveRef = useRef<() => Solve | null>(null);
+	hotKeySolveRef.current = () => {
 		// Warm-up solves are not in the database, so "the last solve" would be an older, real one.
-		return hotKeysEnabled && (!modals || modals.length == 0) && !isWarmupActive();
-	}
-
-	function okLastSolve() {
-		if (isHotKeysEnabled()) setOkSolveDb(getLastSolve());
-	}
-
-	function dnfLastSolve() {
-		if (isHotKeysEnabled()) toggleDnfSolveDb(getLastSolve());
-	}
-
-	function plusTwoLastSolve() {
-		if (isHotKeysEnabled()) togglePlusTwoSolveDb(getLastSolve());
-	}
-
-	function deleteLastSolve() {
-		if (isHotKeysEnabled()) deleteSolveDb(getLastSolve());
-	}
+		const enabled = hotKeysEnabled && !modals?.length && !isWarmupActive();
+		return enabled ? fetchLastSolve(filterOptions) : null;
+	};
+	const onLastSolve = (action: (solve: Solve) => unknown) => () => {
+		const solve = hotKeySolveRef.current();
+		if (solve) action(solve);
+	};
 
 	if (!solves.length) {
 		return (
@@ -271,10 +259,10 @@ export default function History(props: Props) {
 	}
 
 	const HOTKEY_HANDLERS = {
-		TOGGLE_OK: okLastSolve,
-		TOGGLE_DNF: dnfLastSolve,
-		DELETE_LAST_TIME: deleteLastSolve,
-		TOGGLE_PLUS_TWO: plusTwoLastSolve,
+		TOGGLE_OK: onLastSolve(setOkSolveDb),
+		TOGGLE_DNF: onLastSolve(toggleDnfSolveDb),
+		DELETE_LAST_TIME: onLastSolve(deleteSolveDb),
+		TOGGLE_PLUS_TWO: onLastSolve(togglePlusTwoSolveDb),
 	};
 
 	// A cstimer style grid. Every row is a grid of its own (react-list only mounts the

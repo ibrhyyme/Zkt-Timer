@@ -2417,8 +2417,6 @@
     "cube_types_delete_button": "キューブの種類を削除",
     "confirm_delete_solve": "最後のソルブ削除前に確認",
     "confirm_delete_solve_desc": "ソルブを削除する前に確認ダイアログを表示",
-    "confirm_delete_season": "セッション削除前に確認",
-    "confirm_delete_season_desc": "選択したセッションの全ソルブを削除する前に確認ダイアログを表示",
     "pb_confetti": "PB更新時の紙吹雪",
     "pb_confetti_desc": "自己ベストを更新したときに紙吹雪を表示",
     "shortcut_hint": "ショートカットのヒント",

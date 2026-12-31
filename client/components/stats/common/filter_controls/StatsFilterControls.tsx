@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { CaretRight, CaretDown } from 'phosphor-react';
 import './StatsFilterControls.scss';
 import block from '../../../../styles/bem';
@@ -29,6 +29,8 @@ interface Props {
 	allMode: boolean;
 	allLabel: string;
 	onAllClick: () => void;
+	/** Cube and scramble type in one panel (computer). It takes the place of the two chips below. */
+	bucketPicker?: ReactNode;
 	cubeChip: FilterChip | null;
 	subsetChip: FilterChip | null;
 	physicalCubeChip?: PhysicalCubeChip | null;
@@ -86,7 +88,7 @@ function Separator() {
 }
 
 export default function StatsFilterControls(props: Props) {
-	const { allMode, allLabel, onAllClick, cubeChip, subsetChip, physicalCubeChip, sessionChip, lastNChip } = props;
+	const { allMode, allLabel, onAllClick, bucketPicker, cubeChip, subsetChip, physicalCubeChip, sessionChip, lastNChip } = props;
 
 	return (
 		<div className={b()}>
@@ -97,6 +99,12 @@ export default function StatsFilterControls(props: Props) {
 			>
 				<span className={b('chip-label')}>{allLabel}</span>
 			</button>
+			{bucketPicker && (
+				<>
+					<Separator />
+					{bucketPicker}
+				</>
+			)}
 			{cubeChip?.visible && (
 				<>
 					<Separator />

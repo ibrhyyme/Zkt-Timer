@@ -50,6 +50,20 @@
 			.#{$namespace}-stats-filter-controls__chip-caret {
 				transform: rotate(180deg);
 			}
+
+			.#{$namespace}-fancy-dropdown__trigger-caret {
+				transform: rotate(180deg);
+			}
+		}
+
+		// The cube panel's own caret, as small and quiet as the other chips'
+		.#{$namespace}-fancy-dropdown__trigger-caret {
+			opacity: 0.7;
+
+			svg {
+				width: 0.7rem;
+				height: 0.7rem;
+			}
 		}
 	}
 

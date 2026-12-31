@@ -74,8 +74,9 @@ export default function QiyiTimer() {
 				}
 			}
 		};
-		window.addEventListener('keydown', onKeyDown);
-		return () => window.removeEventListener('keydown', onKeyDown);
+		// Capture: during an inspection react-hotkeys takes Escape before it gets back to the window.
+		window.addEventListener('keydown', onKeyDown, true);
+		return () => window.removeEventListener('keydown', onKeyDown, true);
 	}, []);
 
 	useEffect(() => {
@@ -167,6 +168,8 @@ export default function QiyiTimer() {
 				break;
 			case QiyiTimerState.DISCONNECT:
 				setHardwareTimerHoldsTime(false);
+				// Lost with the hands on the pads: "hands off" will never come.
+				setTimerParams({canStart: false, spaceTimerStarted: 0});
 				setConnected(false);
 				conn = null;
 				break;

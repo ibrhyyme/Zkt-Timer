@@ -29,7 +29,7 @@ interface Props {
 // WCA (official events) is the primary entry, kept alone at the top. The rest are
 // non-WCA practice buckets, split into 3x3 (methods) and other puzzles.
 // Header may be a literal ("3x3") or an i18n key ("cube_picker.*"), translated below.
-const CUBE_TYPE_GROUPS: { header: string; types: string[] }[] = [
+export const CUBE_TYPE_GROUPS: { header: string; types: string[] }[] = [
 	{ header: '', types: ['wca'] },
 	{ header: '3x3', types: ['333', '333cfop', '333roux', '333mehta'] },
 	{

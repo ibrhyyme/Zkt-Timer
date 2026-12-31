@@ -2,7 +2,7 @@ import { AllSettings, getSetting } from '../../../db/settings/query';
 import { setSettings } from '../../../db/settings/update';
 import { buildBucketFilter, fetchLastBucketForSession, fetchLastSolve } from '../../../db/solves/query';
 import { getCubeTypeInfoById } from '../../../util/cubes/util';
-import { generateTimerScramble } from './scramble';
+import { requestScramble } from './scramble';
 import { setTimerParam, setTimerParams } from './params';
 
 /**
@@ -46,11 +46,7 @@ export function applyTimerBucket(cubeType: string, subset: string | null): boole
 	if (getCubeTypeInfoById(cubeType)) {
 		setTimerParam('scrambleSubset', subset);
 		setTimerParams({ scramble: '', originalScramble: '', smartTurnOffset: 0 });
-		generateTimerScramble(cubeType, subset, getSetting('scramble_top_color')).then((newScramble) => {
-			setTimerParams({ scramble: newScramble, originalScramble: newScramble, smartTurnOffset: 0 });
-		}).catch((e) => {
-			console.error('[scramble] applyTimerBucket failed:', e);
-		});
+		void requestScramble(cubeType, subset, getSetting('scramble_top_color'));
 	}
 
 	return true;

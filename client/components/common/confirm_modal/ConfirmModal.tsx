@@ -40,7 +40,8 @@ export default function ConfirmModal(props: ConfirmModalProps) {
 	}
 
 	async function onSubmit(e) {
-		if (e.keyCode === 13 && hideInput) {
+		// Not for an Enter held down since before the question came up.
+		if (e.keyCode === 13 && !e.repeat && hideInput) {
 			await onClick(e);
 		}
 	}

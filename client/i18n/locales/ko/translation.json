@@ -2417,8 +2417,6 @@
     "cube_types_delete_button": "큐브 종류 삭제",
     "confirm_delete_solve": "마지막 기록 삭제 시 확인",
     "confirm_delete_solve_desc": "솔빙 기록을 삭제하기 전에 확인 창을 띄워요",
-    "confirm_delete_season": "세션 삭제 시 확인",
-    "confirm_delete_season_desc": "선택한 세션의 모든 솔빙을 삭제하기 전에 확인 창을 띄워요",
     "pb_confetti": "PB 달성 꽃가루",
     "pb_confetti_desc": "개인 최고 기록(PB)을 달성했을 때 꽃가루 효과를 보여줘요",
     "shortcut_hint": "지름길 힌트",

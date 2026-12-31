@@ -2442,8 +2442,6 @@
     "cube_types_delete_button": "Cube-Typ löschen",
     "confirm_delete_solve": "Letzten Solve vor Löschen bestätigen",
     "confirm_delete_solve_desc": "Bestätigungsdialog vor dem Löschen eines Solves anzeigen",
-    "confirm_delete_season": "Session vor Löschen bestätigen",
-    "confirm_delete_season_desc": "Bestätigungsdialog vor dem Löschen aller Solves in der gewählten Session anzeigen",
     "pb_confetti": "Konfetti bei PB",
     "pb_confetti_desc": "Konfetti anzeigen, wenn du deine Bestzeit schlägst",
     "shortcut_hint": "Shortcut-Hinweis",

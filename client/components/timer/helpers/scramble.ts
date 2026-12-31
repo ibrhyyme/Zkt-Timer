@@ -312,6 +312,9 @@ export function consumePreGeneratedScramble(cubeType: string, subset?: string, t
 	return null;
 }
 
+// Counts what was last asked of the timer's scramble, see requestScramble.
+let latestScrambleRequest = 0;
+
 /**
  * Commit a new scramble and drop whatever the smart cube had recorded against
  * the old one.
@@ -325,6 +328,7 @@ export function consumePreGeneratedScramble(cubeType: string, subset?: string, t
  * Harmless outside smart mode: the fields are already empty there.
  */
 export function commitScramble(scramble: string) {
+	latestScrambleRequest++;
 	setTimerParams({
 		scramble,
 		originalScramble: scramble,
@@ -333,6 +337,21 @@ export function commitScramble(scramble: string) {
 		smartPickUpTime: 0,
 		lastSmartMoveTime: 0,
 	});
+}
+
+/**
+ * Makes a scramble for the bucket and commits it, unless the timer was given another scramble,
+ * or asked for one, in the meantime. A Square-1 state takes longer than a Clock scramble: picked
+ * one after the other, the first used to land last and stay under the second one's name.
+ */
+export async function requestScramble(cubeType: string, subset: string | null | undefined, topColor: unknown): Promise<void> {
+	const request = ++latestScrambleRequest;
+	try {
+		const scramble = await generateTimerScramble(cubeType, subset, topColor);
+		if (request === latestScrambleRequest) commitScramble(scramble);
+	} catch (e) {
+		console.error('[scramble] request failed:', e);
+	}
 }
 
 export function resetScramble(context: ITimerContext) {
@@ -348,7 +367,5 @@ export function resetScramble(context: ITimerContext) {
 
 	if (scrambleLocked) return;
 
-	generateTimerScramble(cubeType, scrambleSubset, scrambleTopColor).then((newScramble) => {
-		commitScramble(newScramble);
-	}).catch((e) => { console.error('[scramble] resetScramble failed:', e); });
+	void requestScramble(cubeType, scrambleSubset, scrambleTopColor);
 }

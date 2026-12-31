@@ -31,7 +31,7 @@ const NONE_VALUE = '__default__';
 // like this and are peeled off before the subset handler ever sees them.
 const COLOR_PREFIX = '__color__';
 
-const COLOR_OPTIONS: { face: TopColorFace; labelKey: string; color: string }[] = [
+export const COLOR_OPTIONS: { face: TopColorFace; labelKey: string; color: string }[] = [
 	{ face: 'U', labelKey: 'face_u', color: '#ffffff' },
 	{ face: 'D', labelKey: 'face_d', color: '#ffd500' },
 	{ face: 'R', labelKey: 'face_r', color: '#c41e3a' },

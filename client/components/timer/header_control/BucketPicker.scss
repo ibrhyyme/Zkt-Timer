@@ -1,0 +1,205 @@
+@import '../../../styles/config';
+
+// Cube and scramble type in one panel (İbrahim, 2026-12-27). The size is fixed: it must not
+// jump when the cube on the left changes.
+.#{$namespace}-bucket-picker {
+	&__trigger {
+		max-width: 320px;
+	}
+
+	&__trigger-cube {
+		flex-shrink: 0;
+		color: $zt-text-muted;
+
+		&--alone {
+			color: inherit;
+		}
+	}
+
+	&__panel {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+		width: #{'min(620px, calc(100vw - 24px))'};
+		height: #{'min(476px, var(--radix-popover-content-available-height, 476px))'};
+		@include zt-menu-panel;
+		padding: 0;
+		overflow: hidden;
+		z-index: 10001;
+	}
+
+	&__search {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		height: 46px;
+		padding: 0 $zt-space-3;
+		border-bottom: 1px solid $zt-menu-separator;
+		color: $zt-text-muted;
+
+		&:focus-within {
+			border-bottom-color: rgb(var(--primary-color));
+		}
+
+		input {
+			all: unset;
+			flex: 1;
+			min-width: 0;
+			height: 100%;
+			color: rgb(var(--text-color));
+			font-family: inherit;
+			// 16px keeps iPad Safari from zooming into the field
+			font-size: 16px;
+
+			&::placeholder {
+				color: $zt-text-muted;
+			}
+		}
+	}
+
+	&__columns {
+		display: grid;
+		grid-template-columns: 196px minmax(0, 1fr);
+		min-height: 0;
+	}
+
+	&__cubes,
+	&__subsets,
+	&__results {
+		min-height: 0;
+		padding: $zt-space-1 0;
+		@include zt-menu-scroll;
+	}
+
+	&__cubes {
+		border-right: 1px solid $zt-menu-separator;
+	}
+
+	&__subsets {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	&__group-label {
+		@include zt-menu-group-label;
+	}
+
+	&__separator {
+		@include zt-menu-separator;
+	}
+
+	&__badge {
+		@include zt-menu-tag;
+	}
+
+	&__row {
+		@include zt-menu-row;
+
+		&:hover,
+		&:focus-visible,
+		&--first {
+			@include zt-menu-row-hover;
+		}
+
+		&--cube {
+			min-height: 32px;
+		}
+
+		// The cube whose scramble types are on the right. Only the selected scramble type wears the
+		// accent fill: that one is what the page uses.
+		&--current {
+			&,
+			&:hover,
+			&:focus-visible {
+				background: $zt-control-bg-active;
+				box-shadow: inset 3px 0 0 rgb(var(--primary-color));
+				font-weight: 700;
+			}
+		}
+
+		&--selected {
+			&,
+			&:hover,
+			&:focus-visible {
+				@include zt-menu-row-selected;
+			}
+		}
+
+		// The chosen rows keep their fill under the keyboard, so the ring marks where it is.
+		// !important here and on the colours: reset.scss takes the outline off everything focused.
+		&:focus-visible {
+			outline: 2px solid currentColor !important;
+			outline-offset: -4px;
+		}
+
+		> svg {
+			flex-shrink: 0;
+		}
+	}
+
+	&__row-label {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-weight: inherit;
+	}
+
+	&__row-cube {
+		color: $zt-text-muted;
+		font-size: 0.8125rem;
+	}
+
+	&__icon {
+		display: inline-flex;
+		flex-shrink: 0;
+		justify-content: center;
+		width: 18px;
+		font-size: 16px;
+	}
+
+	&__empty {
+		padding: $zt-space-3;
+		color: $zt-text-muted;
+		font-size: $zt-menu-font;
+	}
+
+	&__colors {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+		margin-top: auto;
+		padding: $zt-space-3;
+		border-top: 1px solid $zt-menu-separator;
+	}
+
+	&__colors-label {
+		margin-right: auto;
+		color: $zt-text-muted;
+		font-size: 0.875rem;
+	}
+
+	&__color {
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		border: 1px solid $zt-control-border-hover;
+		border-radius: $zt-radius-sm;
+		cursor: pointer;
+
+		&--selected,
+		&--selected:focus {
+			outline: 2px solid rgb(var(--primary-color)) !important;
+			outline-offset: 2px;
+		}
+
+		&:focus-visible {
+			outline: 2px solid rgb(var(--text-color)) !important;
+			outline-offset: 2px;
+		}
+	}
+}

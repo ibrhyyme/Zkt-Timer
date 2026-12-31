@@ -2467,8 +2467,6 @@
     "cube_types_delete_button": "Șterge tipul de cub",
     "confirm_delete_solve": "Confirmare înainte de a șterge ultima rezolvare",
     "confirm_delete_solve_desc": "Arată o fereastră de confirmare înainte de a șterge o rezolvare",
-    "confirm_delete_season": "Confirmare înainte de a șterge sesiunea",
-    "confirm_delete_season_desc": "Arată o fereastră de confirmare înainte de a șterge toate rezolvările din sesiunea selectată",
     "pb_confetti": "Confeti la record personal",
     "pb_confetti_desc": "Arată confeti când îți depășești recordul personal",
     "shortcut_hint": "Indiciu scurtătură",

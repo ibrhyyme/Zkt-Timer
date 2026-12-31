@@ -1,5 +1,6 @@
 import { VARIANT_MAP } from '../parse_data/normalize-bucket';
 import { ScrambleSubset, getSubsetsForCube } from '../../../../../util/cubes/scramble_subsets';
+import { toStoredSubset } from '../../../../../../shared/solve';
 
 // Import only registers WCA events (cube_type='wca' + this subset).
 // Method-based cube_type's (333cfop/roux/mehta/zz, 444yau, other, wca parent) are not shown.
@@ -56,11 +57,28 @@ export function bucketMapKey(cubeType: string, subset: string | null): string {
 	return `${cubeType}/${subset ?? ''}`;
 }
 
-// Subset choices for a session row. For a WCA event the empty choice is the WCA bucket
-// itself, so it is listed first as "WCA" (the 3x3 list has no empty entry at all, so a
-// WCA 3x3 session used to display its first practice subset, "Random Move").
+// What the solves of a session are stored as once a row's cube and subset are picked.
+// A WCA event with no subset is the wca/<event> bucket. A picked subset is a practice
+// variant stored under the cube itself (333/333o, 444/RrUu): written as wca/333o it would
+// land in a bucket that does not exist.
+export function storedImportBucket(cubeType: string, subset: string | null): { cube_type: string; scramble_subset: string | null } {
+	const isWca = !subset && WCA_IMPORT_EVENTS.includes(cubeType);
+	return isWca
+		? { cube_type: 'wca', scramble_subset: cubeType }
+		: { cube_type: cubeType, scramble_subset: toStoredSubset(subset) };
+}
+
+// A choice in the cube panel, as the (cube, subset) pair the two menus would have written. A
+// subset of the row's own cube belongs to its bucket cube: "OLL" of a PLL session is 333cfop,
+// though the row shows 3x3. A cube alone, and the "WCA" entry of any list, is the WCA bucket.
+export function pickedImportBucket(row: SessionBucket, cubeType: string, subset?: string | null): { cubeType: string; subset: string | null } {
+	if (!subset) return { cubeType, subset: null };
+	return { cubeType: cubeType === row.cubeType ? row.bucketCube : cubeType, subset };
+}
+
+// Subset choices for a session row. The empty choice is the WCA bucket itself, so it is listed
+// first as "WCA": without it a WCA 3x3 session displayed its first practice subset, "Random
+// Move", and a PLL session could not be turned into WCA 3x3.
 export function getImportSubsets(bucketCube: string): ScrambleSubset[] {
-	const subsets = getSubsetsForCube(bucketCube);
-	if (!WCA_IMPORT_EVENTS.includes(bucketCube)) return subsets;
-	return [{ id: '', label: 'WCA' }, ...subsets.filter((s) => s.id !== '')];
+	return [{ id: '', label: 'WCA' }, ...getSubsetsForCube(bucketCube).filter((s) => s.id !== '')];
 }

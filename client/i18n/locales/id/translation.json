@@ -2417,8 +2417,6 @@
     "cube_types_delete_button": "Hapus tipe rubik",
     "confirm_delete_solve": "Konfirmasi hapus solve terakhir",
     "confirm_delete_solve_desc": "Tampilkan dialog konfirmasi sebelum menghapus solve",
-    "confirm_delete_season": "Konfirmasi hapus sesi",
-    "confirm_delete_season_desc": "Tampilkan dialog konfirmasi sebelum menghapus semua solve di sesi terpilih",
     "pb_confetti": "Konfeti PB",
     "pb_confetti_desc": "Tampilkan konfeti saat kamu memecahkan rekor pribadi",
     "shortcut_hint": "Petunjuk cara cepat",

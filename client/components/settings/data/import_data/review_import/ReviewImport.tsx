@@ -13,6 +13,8 @@ import ImportSection from '../import_section/ImportSection';
 import { clearOfflineData } from '../../../../layout/offline';
 import CubePicker from '../../../../common/cube_picker/CubePicker';
 import SubsetPicker from '../../../../timer/header_control/SubsetPicker';
+import BucketPicker from '../../../../timer/header_control/BucketPicker';
+import { useGeneral } from '../../../../../util/hooks/useGeneral';
 import Input from '../../../../common/inputs/input/Input';
 import InputLegend from '../../../../common/inputs/input/input_legend/InputLegend';
 import { getCubeTypeBucketLabel } from '../../../../../util/cubes/util';
@@ -23,7 +25,14 @@ import { getCustomCubeTypes } from '../../../../../util/cubes/util';
 import { getCubeState, useCubes } from '../../../../../lib/cubes/store';
 import { createCubeOnline, refreshCubes, setCubeArchivedOnline } from '../../../../../lib/cubes/sync';
 import { linkSolvesToCubes, planCubeImport } from '../parse_data/zkttimer_cubes';
-import { WCA_IMPORT_EVENTS, bucketMapKey, deriveBucket, getImportSubsets } from './session_bucket';
+import {
+	WCA_IMPORT_EVENTS,
+	bucketMapKey,
+	deriveBucket,
+	getImportSubsets,
+	pickedImportBucket,
+	storedImportBucket,
+} from './session_bucket';
 import Checkbox from '../../../../common/checkbox/Checkbox';
 import { getSetting } from '../../../../../db/settings/query';
 import { setSettings } from '../../../../../db/settings/update';
@@ -35,6 +44,7 @@ const b = block('review-import');
 export default function ReviewImport() {
 	const { t } = useTranslation();
 	const context = useContext(ImportDataContext);
+	const mobileMode = useGeneral('mobile_mode');
 
 	// The exact list the last run uploaded, which is `data.solves` minus whatever
 	// the account already had. Retry slices by chunk index, so it must slice the
@@ -436,10 +446,7 @@ export default function ReviewImport() {
 	}
 
 	function updateSessionBucket(sessionId: string, cubeType: string, subset: string | null) {
-		// A WCA event with no subset is the wca/<event> bucket. A picked subset is a practice
-		// variant stored under the cube itself (333/333o, 444/RrUu): written as wca/333o it would
-		// land in a bucket that does not exist.
-		const isWca = !subset && WCA_IMPORT_EVENTS.includes(cubeType);
+		const stored = storedImportBucket(cubeType, subset);
 		const newSessionMap = {
 			...data.sessionIdCubeTypeMap,
 			[sessionId]: bucketMapKey(cubeType, toStoredSubset(subset)),
@@ -448,8 +455,8 @@ export default function ReviewImport() {
 		const solves = [...data.solves];
 		for (const solve of solves) {
 			if (solve.session_id !== sessionId) continue;
-			solve.cube_type = isWca ? 'wca' : cubeType;
-			solve.scramble_subset = isWca ? cubeType : toStoredSubset(subset);
+			solve.cube_type = stored.cube_type;
+			solve.scramble_subset = stored.scramble_subset;
 		}
 
 		context.setImportableData({
@@ -463,29 +470,46 @@ export default function ReviewImport() {
 	if (data.sessionIdCubeTypeMap) {
 		sessionMapper = data.sessions.map((session) => {
 			const rawId = data.sessionIdCubeTypeMap[session.id];
-			const { cubeType, bucketCube, subset } = deriveBucket(rawId);
+			const bucket = deriveBucket(rawId);
+			const { cubeType, bucketCube, subset } = bucket;
 			const subsets = getImportSubsets(bucketCube);
 			const sessionBuckets = getSessionBuckets(session.id);
 			const isMixed = sessionBuckets.size > 1;
 			// Show subset picker only if there are meaningful options (apart from default).
 			// If 1 item (only random_state), hide it — keeps UI clean.
 			const showSubsetPicker = subsets.length > 1;
+			const pickBucket = (type: string, s?: string | null) => {
+				const picked = pickedImportBucket(bucket, type, s);
+				updateSessionBucket(session.id, picked.cubeType, picked.subset);
+			};
 			return (
 				<div className={b('session')} key={session.id}>
 					<div>
 						<Input value={session.name} onChange={(e) => updateSessionName(session.id, e.target.value)} />
 					</div>
 					<div className={b('bucket')}>
-						<CubePicker
-							cubeTypes={WCA_IMPORT_EVENTS}
-							onChange={(ct) => updateSessionBucket(session.id, ct.id, null)}
-							value={cubeType}
-						/>
-						{showSubsetPicker && (
-							<SubsetPicker
-								subsets={subsets}
-								selectedSubset={subset}
-								onChange={(s) => updateSessionBucket(session.id, bucketCube, s)}
+						{mobileMode ? (
+							<>
+								<CubePicker
+									cubeTypes={WCA_IMPORT_EVENTS}
+									onChange={(ct) => pickBucket(ct.id)}
+									value={cubeType}
+								/>
+								{showSubsetPicker && (
+									<SubsetPicker
+										subsets={subsets}
+										selectedSubset={subset}
+										onChange={(s) => pickBucket(cubeType, s)}
+									/>
+								)}
+							</>
+						) : (
+							<BucketPicker
+								cubeType={cubeType}
+								subset={subset}
+								cubeTypes={WCA_IMPORT_EVENTS}
+								subsetsOf={(type) => getImportSubsets(type === cubeType ? bucketCube : type)}
+								onChange={pickBucket}
 							/>
 						)}
 						{isMixed && (

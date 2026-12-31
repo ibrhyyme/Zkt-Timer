@@ -16,11 +16,12 @@ import { getSetting } from '../../../db/settings/query';
 import { useMe } from '../../../util/hooks/useMe';
 import AccountDropdown from '../../layout/nav/account_dropdown/AccountDropdown';
 import SubsetPicker from './SubsetPicker';
+import BucketPicker from './BucketPicker';
 import TimerTypePicker from './TimerTypePicker';
 import SettingsDropdown from '../../quick-controls/SettingsDropdown';
 import WarmupToggle from './WarmupToggle';
 import { getSubsetsForCube } from '../../../util/cubes/scramble_subsets';
-import { generateTimerScramble } from '../helpers/scramble';
+import { requestScramble } from '../helpers/scramble';
 import { getCubeTypeInfoById } from '../../../util/cubes/util';
 import { setTimerParam, setTimerParams } from '../helpers/params';
 import { setScrambleTopColor } from '../../../db/settings/update';
@@ -59,31 +60,22 @@ const HeaderControlBody = React.memo(function HeaderControlBody(props: HeaderCon
 
 	const scrambleTopColorSetting = useSettings('scramble_top_color');
 
-	async function generateAndSet(cubeTypeId: string, subset: string | null | undefined, topColor: unknown) {
-		try {
-			const transformed = await generateTimerScramble(cubeTypeId, subset, topColor);
-			setTimerParams({ scramble: transformed, originalScramble: transformed, smartTurnOffset: 0 });
-		} catch (e) {
-			console.error('[scramble] generateAndSet failed:', e);
-		}
-	}
-
-	function changeCubeType(cubeTypeId: string) {
+	function changeCubeType(cubeTypeId: string, subset?: string | null) {
 		setCubeType(cubeTypeId);
 
 		const ct = getCubeTypeInfoById(cubeTypeId);
 		if (!ct) return;
 
-		// Select the first non-header subset of the new cube type as default
+		// Without a subset of its own, the first non-header subset of the new cube type
 		const subsets = getSubsetsForCube(cubeTypeId);
 		const defaultSubset = subsets.find(s => !s.isHeader);
-		const newSubset = defaultSubset ? defaultSubset.id : null;
+		const newSubset = subset !== undefined ? subset : defaultSubset ? defaultSubset.id : null;
 
 		setSetting('scramble_subset', newSubset);
 		setTimerParam('scrambleSubset', newSubset);
 
 		setTimerParams({ scramble: '', originalScramble: '', smartTurnOffset: 0 });
-		generateAndSet(cubeTypeId, newSubset, scrambleTopColorSetting);
+		void requestScramble(cubeTypeId, newSubset, scrambleTopColorSetting);
 	}
 
 	function handleSubsetChange(subset: string | null) {
@@ -93,7 +85,7 @@ const HeaderControlBody = React.memo(function HeaderControlBody(props: HeaderCon
 		const ct = getCubeTypeInfoById(cubeType);
 		if (ct) {
 			setTimerParams({ scramble: '', originalScramble: '', smartTurnOffset: 0 });
-			generateAndSet(cubeType, subset, scrambleTopColorSetting);
+			void requestScramble(cubeType, subset, scrambleTopColorSetting);
 		}
 	}
 
@@ -104,7 +96,7 @@ const HeaderControlBody = React.memo(function HeaderControlBody(props: HeaderCon
 		const curSubset = getSetting('scramble_subset') as string | null | undefined;
 		if (ct) {
 			setTimerParams({ scramble: '', originalScramble: '', smartTurnOffset: 0 });
-			generateAndSet(cubeType, curSubset, color);
+			void requestScramble(cubeType, curSubset, color);
 		}
 	}
 
@@ -134,7 +126,7 @@ const HeaderControlBody = React.memo(function HeaderControlBody(props: HeaderCon
 	// was already tight and pushed the pill past the edge on a narrow phone. It now
 	// lives inside the subset menu, where it belongs anyway — it is a property of the
 	// selected subset, not a peer of it.
-	const cubePicker = !headerOptions.hideCubeType && (
+	const cubePicker = !headerOptions.hideCubeType && (mobileMode ? (
 		<div className={`${b('cube-group')} flex items-center gap-2`}>
 			<CubePicker
 				dropdownProps={{ openLeft: true, noMargin: true }}
@@ -151,7 +143,15 @@ const HeaderControlBody = React.memo(function HeaderControlBody(props: HeaderCon
 				onTopColorChange={showCrossColorPicker ? handleColorChange : undefined}
 			/>
 		</div>
-	);
+	) : (
+		<BucketPicker
+			cubeType={cubeType}
+			subset={currentScrambleSubset}
+			onChange={changeCubeType}
+			topColor={currentTopColor ?? 'U'}
+			onTopColorChange={showCrossColorPicker ? handleColorChange : undefined}
+		/>
+	));
 
 	// Timer type dropdown: on desktop in header TimerTypePicker (left group, before gear).
 	// On mobile hidden — modal's Timer tab is used (TimerTypePicker.scss media query).

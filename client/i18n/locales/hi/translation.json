@@ -2442,8 +2442,6 @@
     "cube_types_delete_button": "क्यूब प्रकार हटाएं",
     "confirm_delete_solve": "आखिरी सॉल्व हटाने से पहले कन्फर्म करें",
     "confirm_delete_solve_desc": "सॉल्व हटाने से पहले कन्फ़र्मेशन डायलॉग दिखाएं",
-    "confirm_delete_season": "सेशन हटाने से पहले कन्फर्म करें",
-    "confirm_delete_season_desc": "चुने गए सेशन के सभी सॉल्व हटाने से पहले कन्फ़र्मेशन डायलॉग दिखाएं",
     "pb_confetti": "पर्सनल बेस्ट कंफ़ेटी",
     "pb_confetti_desc": "जब आप अपना पर्सनल बेस्ट तोड़ें तो कंफ़ेटी दिखाएं",
     "shortcut_hint": "शॉर्टकट हिंट",

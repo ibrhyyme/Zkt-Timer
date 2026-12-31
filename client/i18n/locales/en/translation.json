@@ -2442,8 +2442,6 @@
     "cube_types_delete_button": "Delete cube type",
     "confirm_delete_solve": "Confirm before deleting last solve",
     "confirm_delete_solve_desc": "Show a confirmation dialog before deleting a solve",
-    "confirm_delete_season": "Confirm before deleting session",
-    "confirm_delete_season_desc": "Show a confirmation dialog before deleting all solves in the selected session",
     "pb_confetti": "Personal best confetti",
     "pb_confetti_desc": "Show confetti when you beat your personal best",
     "shortcut_hint": "Shortcut hint",

@@ -10,10 +10,10 @@ import {
 	stopTimer,
 } from '../helpers/timers';
 import { getCubeTypeInfoById } from '../../../util/cubes/util';
-import { configureHotkeys } from '../helpers/hotkeys';
+import { shortcutsBlocked } from '../helpers/hotkeys';
 import { TimerContext } from '../Timer';
 import { smartCubeSelected } from '../helpers/util';
-import { virtualCubeOwnsKeyboard, virtualCubeSelected } from '../helpers/virtual_cube';
+import { virtualCubeSelected } from '../helpers/virtual_cube';
 import { setTimerParam, setTimerParams } from '../helpers/params';
 import block from '../../../styles/bem';
 import { endTimer, resetTimerParams, startTimer, startInspection } from '../helpers/events';
@@ -169,7 +169,6 @@ export default function KeyWatcher(props: Props) {
 	useWindowListener('touchend', touchEnd, [], PASSIVE_FALSE);
 
 	useEffect(() => {
-		configureHotkeys();
 		setTimerParam('startEnabled', true);
 	}, []);
 
@@ -991,18 +990,11 @@ export default function KeyWatcher(props: Props) {
 	function handleGlobalShortcuts(e) {
 		if (modals.length > 0) return;
 
-		// While the virtual cube is armed these are moves, not shortcuts: `d` is L,
-		// `2` is E, and Backspace would delete the previous solve. They all fire on
-		// `timeStartedAt === null`, which is the whole armed window.
-		if (virtualCubeOwnsKeyboard()) return;
+		// This press may be the one that just stopped the timer (keydownSpace runs first).
+		if (shortcutsBlocked()) return;
 
 		const target = e.target;
 		if (target.nodeName === 'INPUT' || target.nodeName === 'TEXTAREA' || target.isContentEditable) return;
-
-		// Block shortcuts only during active timer/inspection (not when smart cube is idle)
-		if (timeStartedAt || inInspection || spaceTimerStarted) {
-			return;
-		}
 
 		// Warm-up solves are not in the database, so "the last solve" would be an older, real one.
 		if (isWarmupActive()) {

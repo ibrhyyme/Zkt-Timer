@@ -9,6 +9,7 @@ import HeroBand from './common/hero_band/HeroBand';
 import CubeStatHero from './cube_stats/cube_hero/CubeStatHero';
 import CubeStats from './cube_stats/CubeStats';
 import StatsFilterControls, {FilterChip, PhysicalCubeChip} from './common/filter_controls/StatsFilterControls';
+import BucketPicker from '../timer/header_control/BucketPicker';
 import {fetchAllCubeTypesSolved, FilterSolvesOptions, fetchSolves} from '../../db/solves/query';
 import {fetchSessions} from '../../db/sessions/query';
 import {getCubeTypeInfoById, getUniqueCubeTypes, getSubsetsForBuckets} from '../../util/cubes/util';
@@ -31,6 +32,7 @@ import {cubeFitsPuzzle} from '../solves/cube_filter/cube_filter_options';
 import {canReadSync} from '../../lib/sync-gate';
 
 const b = block('stats');
+const filterChip = block('stats-filter-controls');
 
 const CUBE_TYPE_QUERY_PARAM = 'cubeType';
 const SCRAMBLE_SUBSET_QUERY_PARAM = 'subset';
@@ -391,8 +393,21 @@ export default function Stats() {
 			allMode={all}
 			allLabel={t('stats.all')}
 			onAllClick={() => navigateToBucket(null, null)}
-			cubeChip={cubeChip}
-			subsetChip={subsetChip}
+			bucketPicker={
+				!mobileMode && cubeChip ? (
+					<BucketPicker
+						cubeType={all ? null : tabCubeType}
+						subset={tabSubset}
+						cubeTypes={uniqueCubeTypes}
+						subsetsOf={(type) => getSubsetsForBuckets(type, cubeTypes)}
+						onChange={navigateToBucket}
+						emptyLabel={t('stats.select_cube')}
+						triggerClassName={filterChip('chip', {active: !all})}
+					/>
+				) : null
+			}
+			cubeChip={mobileMode ? cubeChip : null}
+			subsetChip={mobileMode ? subsetChip : null}
 			physicalCubeChip={physicalCubeChip}
 			sessionChip={sessionChip}
 			lastNChip={lastNChip}

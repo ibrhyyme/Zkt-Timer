@@ -165,6 +165,7 @@ describe('design language: shared primitives stay flat', () => {
 describe('design language: every menu has one source', () => {
 	const MENUS = [
 		'components/timer/header_control/FancyDropdown.scss',
+		'components/timer/header_control/BucketPicker.scss',
 		'components/common/inputs/dropdown/Dropdown.scss',
 		'components/common/dropdown/OldDropdown.scss',
 		'components/layout/nav/account_dropdown/AccountDropdown.scss',

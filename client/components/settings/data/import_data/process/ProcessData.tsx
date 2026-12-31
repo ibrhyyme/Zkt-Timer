@@ -37,14 +37,15 @@ export default function ProcessData() {
 		const reader = new FileReader();
 		reader.addEventListener('loadend', (event) => {
 			const txt = String(event.target.result);
-			parseData(txt);
+			parseData(txt, file);
 		});
 		reader.readAsText(file);
 	}
 
-	function parseData(txt: string) {
+	function parseData(txt: string, file: File) {
 		try {
-			const importData = timerImportData.getImportableData(txt, context);
+			// The file is passed along: this render's context still holds the one dropped before it.
+			const importData = timerImportData.getImportableData(txt, { ...context, file });
 			context.setImportableData(importData);
 		} catch (e) {
 			// Parser sentinel'leri — i18n'e map ediliyor, yoksa dilden bagimsiz hardcoded mesaj kullaniciya gosterilirdi.

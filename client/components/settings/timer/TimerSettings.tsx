@@ -56,7 +56,6 @@ export default function TimerSettings() {
 
 	// Confirmations
 	const confirmDeleteSolve = useSettings('confirm_delete_solve');
-	const confirmDeleteSeason = useSettings('confirm_delete_season');
 
 	// Multi-phase
 	const multiPhaseCount = useSettings('multi_phase_count');
@@ -266,12 +265,6 @@ export default function TimerSettings() {
 					description={t('timer_settings.confirm_delete_solve_desc')}
 					isActive={confirmDeleteSolve}
 					onClick={() => toggleSetting('confirm_delete_solve')}
-				/>
-				<TimerSettingsToggle
-					label={t('timer_settings.confirm_delete_season')}
-					description={t('timer_settings.confirm_delete_season_desc')}
-					isActive={confirmDeleteSeason}
-					onClick={() => toggleSetting('confirm_delete_season')}
 				/>
 			</TimerSettingsGroup>
 		</div>

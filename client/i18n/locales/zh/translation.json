@@ -2417,8 +2417,6 @@
     "cube_types_delete_button": "删除魔方类型",
     "confirm_delete_solve": "删除上次还原前确认",
     "confirm_delete_solve_desc": "在删除还原前显示确认对话框",
-    "confirm_delete_season": "删除阶段前确认",
-    "confirm_delete_season_desc": "在删除所选阶段的所有还原前显示确认对话框",
     "pb_confetti": "个人最好成绩礼花",
     "pb_confetti_desc": "打破个人最好成绩时显示礼花",
     "shortcut_hint": "捷径提示",

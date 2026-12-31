@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import './Solves.scss';
 import CubePicker from '../common/cube_picker/CubePicker';
 import SubsetPicker from '../timer/header_control/SubsetPicker';
+import BucketPicker from '../timer/header_control/BucketPicker';
 import Empty from '../common/empty/Empty';
 import { SortAscending, SortDescending, Share, Funnel, ListChecks, Trash, X, CheckSquare, BookmarkSimple, Timer } from 'phosphor-react';
 import SolveListRow from './solve_row/SolveListRow';
@@ -12,7 +13,6 @@ import { fetchAllCubeTypesSolved, fetchSolveCount, fetchSolves, FilterSolvesOpti
 import { getUniqueCubeTypes, getSubsetsForBuckets } from '../../util/cubes/util';
 import { useSolveDb } from '../../util/hooks/useSolveDb';
 import jsonStr from 'json-stable-stringify';
-import { CubeType } from '../../util/cubes/cube_types';
 import { toStoredSubset } from '../../../shared/solve';
 import Button, { CommonType } from '../common/button/Button';
 import Dropdown from '../common/inputs/dropdown/Dropdown';
@@ -22,6 +22,7 @@ import { openModal } from '../../actions/general';
 import HistoryModal from '../modules/history/history_modal/HistoryModal';
 import { useDispatch } from 'react-redux';
 import { useMe } from '../../util/hooks/useMe';
+import { useGeneral } from '../../util/hooks/useGeneral';
 import PageTitle from '../common/page_title/PageTitle';
 import { LokiFetchOptions } from '../../db/lokijs';
 import { Solve } from '../../../server/schemas/Solve.schema';
@@ -49,6 +50,7 @@ export default function SolvesList() {
 	const { t, i18n } = useTranslation();
 	const dispatch = useDispatch();
 	const me = useMe();
+	const mobileMode = useGeneral('mobile_mode');
 
 	const [cubeType, setCubeType] = useState<string>(ALL_CUBES_MARKER);
 	const [scrambleSubset, setScrambleSubset] = useState<string | null>(null);
@@ -255,14 +257,14 @@ export default function SolvesList() {
 		}
 	}
 
-	function changeCubeType(ct: CubeType) {
+	function changeCubeType(cubeTypeId: string, subset?: string | null) {
 		setPage(0);
-		setCubeType(ct.id);
-		// Auto-select first bucket subset for new cube_type
-		const subs = getSubsetsForBuckets(ct.id, allBuckets);
-		const nextSubset = subs[0]?.id ?? null;
+		setCubeType(cubeTypeId);
+		// Without a subset of its own, the first bucket subset of the new cube_type
+		const subs = getSubsetsForBuckets(cubeTypeId, allBuckets);
+		const nextSubset = subset !== undefined ? subset : subs[0]?.id ?? null;
 		setScrambleSubset(nextSubset);
-		dropCubeIfMismatched(ct.id, nextSubset);
+		dropCubeIfMismatched(cubeTypeId, nextSubset);
 	}
 
 	function changeSubset(subset: string | null) {
@@ -450,19 +452,32 @@ export default function SolvesList() {
 									transparent={!isAllCubes}
 									noMargin
 								/>
-								<CubePicker
-									dropdownProps={{
-										openLeft: true,
-									}}
-									value={isAllCubes ? '' : cubeType}
-									cubeTypes={uniqueCubeTypes}
-									onChange={changeCubeType}
-								/>
-								{!isAllCubes && (
-									<SubsetPicker
-										subsets={subsetsForCurrentCube}
-										selectedSubset={scrambleSubset}
-										onChange={changeSubset}
+								{mobileMode ? (
+									<>
+										<CubePicker
+											dropdownProps={{
+												openLeft: true,
+											}}
+											value={isAllCubes ? '' : cubeType}
+											cubeTypes={uniqueCubeTypes}
+											onChange={(ct) => changeCubeType(ct.id)}
+										/>
+										{!isAllCubes && (
+											<SubsetPicker
+												subsets={subsetsForCurrentCube}
+												selectedSubset={scrambleSubset}
+												onChange={changeSubset}
+											/>
+										)}
+									</>
+								) : (
+									<BucketPicker
+										cubeType={isAllCubes ? null : cubeType}
+										subset={scrambleSubset}
+										cubeTypes={uniqueCubeTypes}
+										subsetsOf={(type) => getSubsetsForBuckets(type, allBuckets)}
+										onChange={changeCubeType}
+										emptyLabel={t('stats.select_cube')}
 									/>
 								)}
 								{cubeFilter.visible && (

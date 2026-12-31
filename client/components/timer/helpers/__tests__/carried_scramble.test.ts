@@ -36,7 +36,7 @@ jest.mock('../params', () => ({
 jest.mock('../scramble', () => ({
 	commitScramble: (scramble: string) => Object.assign(mockStore, { scramble, originalScramble: scramble }),
 	resetScramble: jest.fn(),
-	generateTimerScramble: jest.fn(() => Promise.resolve('fresh')),
+	requestScramble: jest.fn(),
 }));
 
 import { setSettings } from '../../../../db/settings/update';

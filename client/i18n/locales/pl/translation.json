@@ -2492,8 +2492,6 @@
     "cube_types_delete_button": "Usuń rodzaj kostki",
     "confirm_delete_solve": "Potwierdź usunięcie ostatniego ułożenia",
     "confirm_delete_solve_desc": "Pytaj o potwierdzenie przed usunięciem ułożenia",
-    "confirm_delete_season": "Potwierdź usunięcie sesji",
-    "confirm_delete_season_desc": "Pytaj o potwierdzenie przed usunięciem wszystkich ułożeń w wybranej sesji",
     "pb_confetti": "Konfetti po PB",
     "pb_confetti_desc": "Pokazuj konfetti, gdy pobijesz swój rekord życiowy",
     "shortcut_hint": "Podpowiedź o ułatwieniu",

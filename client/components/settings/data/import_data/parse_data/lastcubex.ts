@@ -2,7 +2,7 @@ import { v4 as uuid } from 'uuid';
 import { IImportDataContext, ImportableData } from '../ImportData';
 import { SessionInput, SolveInput } from '../../../../../@types/generated/graphql';
 import { normalizeBucketForImport } from './normalize-bucket';
-import { detectCubeTypeFromScramble } from './detect-cube-type';
+import { detectEventOfFile } from './detect-cube-from-scramble';
 
 // Last Cube X full backup (lastcubex_backup_<ms>.csv). One file holds every session:
 //   Puzzle;Session;Time(millis);Date(millis);Scramble;Penalty;Remark;Reconstruction
@@ -98,14 +98,7 @@ export function parseSemicolonCsv(txt: string): string[][] {
 
 function flatTypeFor(puzzle: string, sessionName: string, scrambles: string[]): string | null {
 	const key = puzzle.toLowerCase().replace(/[^a-z0-9]/g, '');
-	let flat = PUZZLE_MAP[key] ?? null;
-
-	if (!flat) {
-		for (const s of scrambles.slice(0, 5)) {
-			flat = detectCubeTypeFromScramble(s);
-			if (flat) break;
-		}
-	}
+	const flat = PUZZLE_MAP[key] ?? detectEventOfFile(scrambles);
 
 	if (flat === '333' && (OH_NAME.test(sessionName) || OH_NAME.test(puzzle))) return '333oh';
 	return flat;

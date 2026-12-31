@@ -2,7 +2,7 @@ import {IImportDataContext, ImportableData} from '../ImportData';
 import {v4 as uuid} from 'uuid';
 import {SessionInput, SolveInput} from '../../../../../@types/generated/graphql';
 import {normalizeBucketForImport} from './normalize-bucket';
-import {detectCubeFromScramble} from './detect-cube-from-scramble';
+import {detectCubeFromScramble, LAST_LAYER} from './detect-cube-from-scramble';
 
 // csTimer scrType -> Zkt-Timer flat WCA event ID.
 // All WCA variants (oh/bld/fm/mirror/cll/eg/method-trainers) fall back to parent event.
@@ -332,8 +332,9 @@ function getAllSolves(data: Record<string, CsTimerSolve[]>, sessionData: CsTimer
 		const sessionKey = `session${session.key}`;
 		const csSolves: CsTimerSolve[] = data[sessionKey] || [];
 
+		const sessionEvent = getSessionEvent(csSolves, session);
 		for (const solve of csSolves) {
-			const input = getSolveInputFromCsTimerSolve(solve, session);
+			const input = getSolveInputFromCsTimerSolve(solve, session, sessionEvent);
 			solves.push(input);
 		}
 	}
@@ -341,7 +342,31 @@ function getAllSolves(data: Record<string, CsTimerSolve[]>, sessionData: CsTimer
 	return solves;
 }
 
-function getSolveInputFromCsTimerSolve(csSolve: CsTimerSolve, session: CsTimerSession): SolveInput {
+// The event that decides scrambles whose notation fits more than one cube.
+function getSessionEvent(csSolves: CsTimerSolve[], session: CsTimerSession): string | null {
+	const isLastLayer = session.cubeType === '333cfop';
+	if (!isLastLayer && session.scrambleSubset !== 'pyram') {
+		return session.cubeType === 'wca' ? session.scrambleSubset : session.cubeType.slice(0, 3);
+	}
+
+	// One Pyraminx scramble in 81 has no tip turns and reads like a Skewb one, and one last
+	// layer scramble in 200 reads like a 2x2 or Skewb one. More of them than that means the
+	// session holds real solves of the other cube; a single one never does, however short the
+	// session is.
+	const own = isLastLayer ? ['333'] : ['pyram'];
+	const lookalikes = isLastLayer ? ['222', 'skewb'] : ['skewb'];
+	const count = (cubes: string[]) =>
+		csSolves.filter((solve) => cubes.includes(detectCubeFromScramble(solve[1])?.scramble_subset)).length;
+	const others = count(lookalikes);
+	if (others > 1 && others > count(own) / 10) return null;
+	return isLastLayer ? LAST_LAYER : 'pyram';
+}
+
+function getSolveInputFromCsTimerSolve(
+	csSolve: CsTimerSolve,
+	session: CsTimerSession,
+	sessionEvent: string | null
+): SolveInput {
 	// Handle solve time
 	const solveTime = csSolve[0];
 	const penalty = solveTime[0];
@@ -374,7 +399,7 @@ function getSolveInputFromCsTimerSolve(csSolve: CsTimerSolve, session: CsTimerSe
 	// FIRST look at scramble content — detect real cube. Fall back to
 	// session-level scrType if detection fails. Critical for csTimer mixed sessions
 	// (user may have solved both 2x2 and 3x3 in same session).
-	const detected = detectCubeFromScramble(scramble);
+	const detected = detectCubeFromScramble(scramble, sessionEvent);
 	const cube_type = detected?.cube_type ?? session.cubeType;
 	const scramble_subset = detected?.scramble_subset ?? session.scrambleSubset ?? null;
 

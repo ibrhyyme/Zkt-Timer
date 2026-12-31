@@ -2442,8 +2442,6 @@
     "cube_types_delete_button": "I-delete ang cube type",
     "confirm_delete_solve": "Mag-confirm bago i-delete ang huling solve",
     "confirm_delete_solve_desc": "Magpakita ng confirmation dialog bago magbura ng solve",
-    "confirm_delete_season": "Mag-confirm bago i-delete ang session",
-    "confirm_delete_season_desc": "Magpakita ng confirmation dialog bago burahin ang lahat ng solve sa napiling session",
     "pb_confetti": "Personal best confetti",
     "pb_confetti_desc": "Magpakita ng confetti kapag na-beat mo ang iyong personal best",
     "shortcut_hint": "Shortcut hint",

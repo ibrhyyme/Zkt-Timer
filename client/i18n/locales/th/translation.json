@@ -2417,8 +2417,6 @@
     "cube_types_delete_button": "ลบประเภทรูกบิค",
     "confirm_delete_solve": "ยืนยันก่อนลบเวลาล่าสุด",
     "confirm_delete_solve_desc": "แสดงหน้าต่างยืนยันก่อนลบสถิติเวลา",
-    "confirm_delete_season": "ยืนยันก่อนลบเซสชัน",
-    "confirm_delete_season_desc": "แสดงหน้าต่างยืนยันก่อนลบสถิติเวลาทั้งหมดในเซสชันที่เลือก",
     "pb_confetti": "พลุกระดาษฉลอง PB",
     "pb_confetti_desc": "แสดงพลุกระดาษเมื่อทำลายสถิติ PB",
     "shortcut_hint": "คำใบ้ทางลัด",

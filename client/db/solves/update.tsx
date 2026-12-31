@@ -394,12 +394,15 @@ export function updateSolveTime(solve: Solve) {
 	}
 }
 
+/**
+ * Always asks first, whatever `confirm_delete_season` says: one shortcut (Ctrl+Backspace) empties
+ * the session for every cube in it, also the ones not on screen, and nothing brings it back.
+ */
 export async function deleteAllSolvesInSessionDb(sessionId: string, confirmed: boolean = false) {
-	const store = getStore();
-	const confirmDelete = getSetting('confirm_delete_season');
+	if (!confirmed) {
+		if (!getSolveDb().findOne({ session_id: sessionId })) return;
 
-	if (confirmDelete && !confirmed) {
-		store.dispatch(
+		getStore().dispatch(
 			openModal(
 				<ConfirmModal
 					buttonText={i18n.t('common.delete_all')}

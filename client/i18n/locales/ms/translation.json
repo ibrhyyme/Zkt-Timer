@@ -2417,8 +2417,6 @@
     "cube_types_delete_button": "Padam jenis kiub",
     "confirm_delete_solve": "Sahkan sebelum padam solve terakhir",
     "confirm_delete_solve_desc": "Tunjukkan dialog pengesahan sebelum memadamkan solve",
-    "confirm_delete_season": "Sahkan sebelum padam sesi",
-    "confirm_delete_season_desc": "Tunjukkan dialog pengesahan sebelum memadamkan semua solve dalam sesi yang dipilih",
     "pb_confetti": "Konfeti rekod peribadi",
     "pb_confetti_desc": "Tunjukkan konfeti apabila anda memecahkan PB",
     "shortcut_hint": "Petua shortcut",

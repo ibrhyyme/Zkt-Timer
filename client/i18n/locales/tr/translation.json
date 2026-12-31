@@ -2428,8 +2428,6 @@
     "cube_types_delete_button": "Küp türünü sil",
     "confirm_delete_solve": "Son çözümü silmek için onay gereksin",
     "confirm_delete_solve_desc": "Bir çözümü silmeden önce onay kutusu göster",
-    "confirm_delete_season": "Sezonu silmek için onay gereksin",
-    "confirm_delete_season_desc": "Seçili sezondaki tüm çözümleri silmeden önce onay kutusu göster",
     "pb_confetti": "Kişisel rekor konfetisi",
     "pb_confetti_desc": "Kişisel rekor kırdığında konfeti göster",
     "shortcut_hint": "Kısa yol bildirimi",

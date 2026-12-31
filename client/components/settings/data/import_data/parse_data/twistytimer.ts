@@ -2,7 +2,8 @@ import { v4 as uuid } from 'uuid';
 import { IImportDataContext, ImportableData } from '../ImportData';
 import { SolveInput } from '../../../../../@types/generated/graphql';
 import { normalizeBucketForImport } from './normalize-bucket';
-import { detectCubeTypeFromScramble } from './detect-cube-type';
+import { detectEventOfFile } from './detect-cube-from-scramble';
+import { getCubeTypeBucketLabel } from '../../../../../util/cubes/util';
 
 const TWISTY_TIMER_CUBETYPE_MAP: Record<string, string> = {
 	'222': '222',
@@ -18,8 +19,8 @@ const TWISTY_TIMER_CUBETYPE_MAP: Record<string, string> = {
 	sq1: 'sq1',
 };
 
-// Filename pattern: Solves_{puzzleType}_{puzzleName}_{date}_{time}.txt
-const FILENAME_REGEX = /^Solves_(\w+)_(.+?)_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}\.txt$/;
+// Filename pattern: Solves_{puzzleType}_{category}_{date}_{time}.txt
+const FILENAME_REGEX = /^Solves_(\w+?)_(.+?)_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}\.txt$/;
 
 /**
  * Parse Twisty Timer time string to seconds.
@@ -60,17 +61,17 @@ function parseLine(line: string): string[] {
 	return fields;
 }
 
-function getCubeTypeFromFilename(filename: string): { cubeType: string; puzzleName: string } | null {
+function getCubeTypeFromFilename(filename: string): { cubeType: string; category: string } | null {
 	const match = filename.match(FILENAME_REGEX);
 	if (!match) return null;
 
 	const ttCode = match[1].toLowerCase();
-	const puzzleName = match[2];
+	const category = match[2];
 	const cubeType = TWISTY_TIMER_CUBETYPE_MAP[ttCode];
 
 	if (!cubeType) return null;
 
-	return { cubeType, puzzleName };
+	return { cubeType, category };
 }
 
 export function parseTwistyTimerData(txt: string, context: IImportDataContext): ImportableData {
@@ -119,10 +120,10 @@ export function parseTwistyTimerData(txt: string, context: IImportDataContext): 
 	// 2) Cube type detection priority:
 	//    a) User specified in context -> absolute priority
 	//    b) Filename pattern (Solves_222_2x2_..._.txt) -> reliable
-	//    c) Auto-detect from first solve's scramble
+	//    c) Auto-detect from the scrambles
 	//    d) All fail -> '333' default (user can override with CubePicker)
 	let cubeType: string | null = null;
-	let puzzleName = '3x3';
+	let category = '';
 
 	if (context.cubeType) {
 		cubeType = context.cubeType;
@@ -130,19 +131,12 @@ export function parseTwistyTimerData(txt: string, context: IImportDataContext): 
 		const fileInfo = getCubeTypeFromFilename(context.file.name);
 		if (fileInfo) {
 			cubeType = fileInfo.cubeType;
-			puzzleName = fileInfo.puzzleName;
+			category = fileInfo.category;
 		}
 	}
 
 	if (!cubeType) {
-		// Check first few lines for detection — single line may be invalid
-		for (let i = 0; i < Math.min(rows.length, 5); i++) {
-			const detected = detectCubeTypeFromScramble(rows[i].scramble);
-			if (detected) {
-				cubeType = detected;
-				break;
-			}
-		}
+		cubeType = detectEventOfFile(rows.map((r) => r.scramble));
 	}
 
 	const finalCubeType = cubeType || '333';
@@ -160,7 +154,9 @@ export function parseTwistyTimerData(txt: string, context: IImportDataContext): 
 	}
 
 	const sessionId = uuid();
-	const sessionName = `Twisty Timer - ${puzzleName}`;
+	const cubeName = getCubeTypeBucketLabel(normalized.cube_type, normalized.scramble_subset);
+	// "Normal" is the category every puzzle starts with in Twisty Timer.
+	const sessionName = `Twisty Timer - ${cubeName}${category && category !== 'Normal' ? ` ${category}` : ''}`;
 
 	const solves: SolveInput[] = rows.map(r => ({
 		time: r.isDnf ? -1 : r.rawTime,

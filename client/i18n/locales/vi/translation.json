@@ -2417,8 +2417,6 @@
     "cube_types_delete_button": "Xóa loại khối Rubik",
     "confirm_delete_solve": "Xác nhận trước khi xóa lượt giải cuối",
     "confirm_delete_solve_desc": "Hiện hộp thoại xác nhận trước khi xóa một lượt giải",
-    "confirm_delete_season": "Xác nhận trước khi xóa phiên",
-    "confirm_delete_season_desc": "Hiện hộp thoại xác nhận trước khi xóa toàn bộ lượt giải trong phiên đã chọn",
     "pb_confetti": "Pháo giấy chúc mừng PB",
     "pb_confetti_desc": "Bắn pháo giấy khi bạn phá kỷ lục cá nhân (PB)",
     "shortcut_hint": "Gợi ý mẹo giải ngắn",

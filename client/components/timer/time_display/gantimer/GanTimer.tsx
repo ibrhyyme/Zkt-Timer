@@ -89,6 +89,8 @@ export default function GanTimer() {
 				break;
 			case GanTimerState.DISCONNECT:
 				setHardwareTimerHoldsTime(false);
+				// Lost with the hands on the pads: "hands off" will never come.
+				setTimerParams({canStart: false, spaceTimerStarted: 0});
 				setConnected(false);
 				subs?.unsubscribe();
 				subs = null;

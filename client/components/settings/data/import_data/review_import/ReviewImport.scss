@@ -1,5 +1,23 @@
 @import '../../../../../styles/config';
 
+// Name, cube, actions. The columns may shrink: with fixed minimums the remove button was pushed
+// out of the row, and off the screen on a phone. There the cube takes a line of its own.
+@mixin session-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+	gap: 14px;
+
+	@include bp-down($bp-md) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 8px;
+
+		> :nth-child(2) {
+			grid-row: 2;
+			grid-column: 1 / -1;
+		}
+	}
+}
+
 .#{$namespace}-review-import {
 	display: flex;
 	flex-direction: column;
@@ -57,17 +75,15 @@
 	}
 
 	&__session-header {
-		display: grid;
-		grid-template-columns: minmax(160px, 1fr) minmax(260px, 1.4fr) auto;
-		gap: 14px;
+		@include session-columns;
+
 		padding: 0 4px 6px;
 		border-bottom: 1px solid rgba(var(--text-color), 0.08);
 	}
 
 	&__session {
-		display: grid;
-		grid-template-columns: minmax(160px, 1fr) minmax(260px, 1.4fr) auto;
-		gap: 14px;
+		@include session-columns;
+
 		align-items: center;
 		padding: 10px 4px;
 

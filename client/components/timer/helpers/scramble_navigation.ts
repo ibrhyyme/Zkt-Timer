@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect } from 'react';
 import type { ITimerContext } from '../Timer';
-import { commitScramble, generateTimerScramble, resetScramble } from './scramble';
+import { commitScramble, requestScramble, resetScramble } from './scramble';
 import { setTimerParam, setTimerParams } from './params';
-import { virtualCubeOwnsKeyboard } from './virtual_cube';
+import { shortcutsBlocked } from './hotkeys';
 import { appendScramble, canGoPrevious, EMPTY_SCRAMBLE_HISTORY, hasNextInHistory, ScrambleHistory } from './scramble_history';
 import { useTimerStore } from '../../../util/hooks/useTimerStore';
 import { getTimerStore } from '../../../util/store/getTimer';
@@ -60,7 +60,7 @@ export function useScrambleForBucket(context: ITimerContext) {
  * locked scramble, or a smart cube that has already turned part of it.
  */
 export function useScrambleHistory(context: ITimerContext, locked: boolean) {
-	const { scramble, cubeType, scrambleSubset, scrambleTopColor, timeStartedAt } = context;
+	const { scramble, cubeType, scrambleSubset, scrambleTopColor } = context;
 	const smartTurnOffset = context.smartTurnOffset || 0;
 	const history = useTimerStore('scrambleHistory') || EMPTY_SCRAMBLE_HISTORY.history;
 	const index = useTimerStore('scrambleHistoryIndex') ?? EMPTY_SCRAMBLE_HISTORY.index;
@@ -95,7 +95,6 @@ export function useScrambleHistory(context: ITimerContext, locked: boolean) {
 		}
 	}, [locked]);
 
-	const nextScrambleRef = useRef(0);
 	const goNext = useCallback(() => {
 		if (locked) return;
 
@@ -106,23 +105,15 @@ export function useScrambleHistory(context: ITimerContext, locked: boolean) {
 		}
 
 		if (!getCubeTypeInfoById(cubeType)) return;
-		const callId = ++nextScrambleRef.current;
 		commitScramble('');
-		generateTimerScramble(cubeType, scrambleSubset, scrambleTopColor).then((newScramble) => {
-			if (callId === nextScrambleRef.current && newScramble) {
-				commitScramble(newScramble);
-			}
-		}).catch((e) => { console.error('[scramble] next failed:', e); });
+		void requestScramble(cubeType, scrambleSubset, scrambleTopColor);
 	}, [locked, cubeType, scrambleSubset, scrambleTopColor]);
 
 	useEffect(() => {
 		const handleKeyDown = (e: KeyboardEvent) => {
 			const target = e.target as HTMLElement;
 			if (target.closest('input, textarea')) return;
-			if (timeStartedAt) return;
-			// Arrows orbit the virtual cube's camera while it is armed, so changing
-			// the scramble underneath the solver would be the wrong reading of them.
-			if (virtualCubeOwnsKeyboard()) return;
+			if (shortcutsBlocked()) return;
 
 			if (e.key === 'ArrowLeft') {
 				e.preventDefault();
@@ -135,7 +126,7 @@ export function useScrambleHistory(context: ITimerContext, locked: boolean) {
 
 		window.addEventListener('keydown', handleKeyDown);
 		return () => window.removeEventListener('keydown', handleKeyDown);
-	}, [goPrevious, goNext, timeStartedAt]);
+	}, [goPrevious, goNext]);
 
 	return {
 		goPrevious,

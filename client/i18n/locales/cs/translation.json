@@ -2492,8 +2492,6 @@
     "cube_types_delete_button": "Smazat typ kostky",
     "confirm_delete_solve": "Potvrzovat smazání posledního složení",
     "confirm_delete_solve_desc": "Zobrazit potvrzovací dialog před smazáním složení",
-    "confirm_delete_season": "Potvrzovat smazání session",
-    "confirm_delete_season_desc": "Zobrazit potvrzovací dialog před smazáním všech složení ve vybrané session",
     "pb_confetti": "Konfety při PB",
     "pb_confetti_desc": "Vystřelit konfety, když překonáš svůj osobní rekord",
     "shortcut_hint": "Nápověda pro zkratku",
