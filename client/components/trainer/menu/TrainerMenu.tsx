@@ -22,6 +22,7 @@ import LearnSection from './LearnSection';
 import SetsSection from './SetsSection';
 import EndlessSection from './EndlessSection';
 import AttackSection from './AttackSection';
+import PageAd from '../../layout/guest_ad/PageAd';
 import TrainerGuideButton from './TrainerGuide';
 import {CrossSection, EyeSection} from './PracticeSections';
 import './TrainerMenu.scss';
@@ -72,6 +73,7 @@ export default function TrainerMenu() {
 						<WeekPart data={data} />
 					</div>
 				) : null}
+				<PageAd />
 			</div>
 		</div>
 	);

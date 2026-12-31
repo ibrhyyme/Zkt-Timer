@@ -16,6 +16,9 @@ interface Options {
 	signY?: number;
 }
 
+/** Class on <body> while an edge is held. */
+const RESIZING_CLASS = 'zt-tiles-resizing';
+
 interface Session {
 	startX: number;
 	startY: number;
@@ -110,12 +113,14 @@ export function useEdgeResize(options: Options) {
 			document.addEventListener('pointerup', handleUp);
 			document.addEventListener('pointercancel', handleCancel);
 			window.addEventListener('blur', handleCancel);
+			document.body.classList.add(RESIZING_CLASS);
 
 			detachRef.current = () => {
 				document.removeEventListener('pointermove', handleMove);
 				document.removeEventListener('pointerup', handleUp);
 				document.removeEventListener('pointercancel', handleCancel);
 				window.removeEventListener('blur', handleCancel);
+				document.body.classList.remove(RESIZING_CLASS);
 				detachRef.current = () => undefined;
 			};
 		},

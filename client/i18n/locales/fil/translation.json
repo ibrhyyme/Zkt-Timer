@@ -1916,6 +1916,10 @@
     "social_login_enabled_desc": "Apple at Google buttons sa login at signup screen, at pag-link sa Linked Accounts. Kapag naka-off, mga admin lang ang makakakita. Sa app, lalabas lang ito sa mga bagong build na may plugin.",
     "solve_video_enabled": "Solve video",
     "solve_video_enabled_desc": "Ang video na nire-record ng phone habang nagso-solve gamit ang smart cube. Kapag naka-off, mga admin lang ang makakakita ng camera button.",
+    "guest_ads_enabled": "Ads para sa bisita",
+    "guest_ads_enabled_desc": "Nagpapakita ng isang ad sa website sa mga bisitang walang account. Wala sa Türkiye, Europe, at sa Vietnamese na page.",
+    "guest_ads_preview": "Ipakita ang pwesto ng ads",
+    "guest_ads_preview_desc": "Naglalagay ng sample box sa pwesto ng bawat ad sa screen na ito. Nawawala kapag pinatay o ni-reload ang page.",
     "solve_video_stats_summary": "Na-share: {{shared}} · Na-save sa gallery: {{saved}}",
     "panel_hint": "Magkakabisa ang mga pagbabago sa lahat sa loob ng 60 segundo. Mananatiling bukas para sa mga admin ang mga page na i-off mo.",
     "loading": "Naglo-load...",
@@ -4593,7 +4597,7 @@
       {
         "id": "pricing",
         "q": "Kailangan ko bang magbayad para gamitin ang ZKT Timer?",
-        "a": "Puwede kang mag-sign up at gamitin ang core features nang walang bayad: ang timer, WCA scrambles, statistics, online race rooms, leaderboards, at algorithm trainer. Binubuksan naman ng Pro membership ang advanced statistics, unli sessions, PDF export, premium themes, at priority support. Walang kahit anong ads."
+        "a": "Puwede kang mag-sign up at gamitin ang core features nang walang bayad: ang timer, WCA scrambles, statistics, online race rooms, leaderboards, at algorithm trainer. Binubuksan naman ng Pro membership ang advanced statistics, unli sessions, PDF export, premium themes, at priority support. Walang nakikitang ads ang mga member at gumagamit ng app. Sa website, may ads sa ilang bansa para sa mga bisitang walang account."
       },
       {
         "id": "mobile-apps",
@@ -5159,6 +5163,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>Mag-sign up</1> para mas maganda at walang ads"
+  },
   "home_info": {
     "heading": "Paano gumagana ang cube timer",
     "strip": "Paano ito gumagana",
@@ -5641,8 +5648,9 @@
     "section_5_item_7": "YouTube (Google) kapag nagpatugtog ka ng musika sa isang room: dumadaan ang search mo sa aming server; kapag pumili ka ng kanta, direktang naglo-load ang player mula sa youtube-nocookie.com at nakakarating sa YouTube ang iyong IP address at impormasyon ng device,",
     "section_5_item_8": "OpenStreetMap Nominatim kapag naghanap ka ng lokasyon sa mga competition: dumadaan ang search mo sa aming server at hindi ipinapasa ang iyong IP address,",
     "section_5_item_9": "KLIPY kapag naghanap ka ng GIF sa mga mensahe o room chat, o tumingin ng GIF na ipinadala ng iba: direktang ipinapadala mula sa device mo papuntang KLIPY ang search text at wika ng app, naglo-load ang mga GIF mula sa mga server ng KLIPY at nakakarating sa KLIPY ang iyong IP address; walang account information na ipinapasa, at tanging ang identifier lang ng GIF ang sine-save sa mga mensahe,",
+    "section_5_item_10": "Google (AdSense) kapag ginagamit mo ang website nang walang account, sa mga bansang may ipinapakitang ads: direktang naglo-load ang ad mula sa Google, at nakararating sa Google ang IP address mo, ang impormasyon ng device at browser mo, at ang address ng page na binuksan mo; hindi personalized ang mga ad at hindi ipinapasa ang mga solve mo,",
     "section_5_footer": "alinsunod sa KVKK Artikulo 8 at 9.",
-    "section_5_international": "Dahil may mga server o headquarters sa ibang bansa (European Union at USA) ang ilan sa mga provider na ito, maaaring mailipat ang data mo sa ibang bansa alinsunod sa mga kondisyon ng KVKK Art. 9 (adequacy decision, naaangkop na safeguards tulad ng standard contracts, o paminsan-minsang paglipat). Bukod dito, walang data na inililipat sa sinumang third party, ibinebenta, o ibinabahagi para sa advertising; walang anumang advertising o tracking code ang website at ang app. Ang tanging exception dito ay ang room music: kapag pumili ka ng kanta, sariling code ng YouTube ang tatakbo at sariling privacy rules ng YouTube ang masusunod.",
+    "section_5_international": "Dahil may mga server o headquarters sa ibang bansa (European Union at USA) ang ilan sa mga provider na ito, maaaring mailipat ang data mo sa ibang bansa alinsunod sa mga kondisyon ng KVKK Art. 9 (adequacy decision, naaangkop na safeguards tulad ng standard contracts, o paminsan-minsang paglipat). Bukod dito, walang data na inililipat sa sinumang third party at hindi ibinebenta ang data mo. Walang ipinapakitang ads sa mga member at gumagamit ng app; walang tracking code ang website at ang app. May dalawang exception dito: kapag ginagamit mo ang website nang walang account, tumatakbo ang ad code ng Google sa mga bansang may ipinapakitang ads; kapag pumili ka ng kanta sa isang kwarto, tumatakbo ang code ng YouTube. Sa mga pagkakataong ito, ang sariling privacy rules ng Google at YouTube ang masusunod.",
     "public_title": "6. Pampublikong Impormasyon",
     "public_text": "Dahil sa mga community feature ng platform, makikita ng ibang user at bisita ang mga sumusunod:",
     "public_item_1": "Ang iyong username, profile photo, cover image, bio, social media links at, kung naka-link, ang iyong WCA ID;",
@@ -5671,14 +5679,15 @@
     "section_6_item_8": "Humingi ng bayad-pinsala para sa mga pinsalang dulot ng labag sa batas na pagproseso ng personal na data.",
     "section_6_contact": "Para magamit ang mga karapatang ito, ipadala ang iyong hiling mula sa email address na nakarehistro sa account mo sa <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Sasagutin ang hiling mo nang libre sa loob ng hindi lalampas sa 30 araw. Kung tinanggihan ang hiling mo, kung sa tingin mo ay kulang ang sagot, o kung hindi ito nasagot sa tamang oras, maaari kang maghain ng reklamo sa Turkish Personal Data Protection Board (KVKK Board).",
     "cookie_title": "Patakaran sa Cookie",
-    "cookie_intro": "Ginagamit lamang ng ZKT Timer ang mga cookie at device storage na kailangan ng serbisyo para gumana. Walang ginagamit na advertising o tracking cookie. Ang tanging exception: kapag pumili ka ng kanta sa isang kwarto, maaaring gumamit ng sariling cookie o storage ang bubuksang YouTube player.",
+    "cookie_intro": "Ginagamit ng ZKT Timer ang sarili nitong mga cookie at device storage para lang gumana ang serbisyo, hindi para sa advertising o tracking. Maaaring gamitin ang cookie o storage ng ibang kumpanya sa dalawang pagkakataon: sa Google ads na ipinapakita sa website sa mga bisitang walang account, at sa YouTube player na bumubukas kapag pumili ka ng kanta sa isang kwarto.",
     "cookie_section_1_title": "1. Ano ang mga Cookie?",
     "cookie_section_1_text": "Ang mga cookie ay maliliit na text file na iniimbak sa iyong device o network server sa pamamagitan ng browser mula sa mga binibisita mong website.",
     "cookie_section_2_title": "2. Mga Uri ng Cookie na Ginagamit",
     "cookie_section_2_item_1": "<strong>Mahahalagang Cookie:</strong> Kailangan para gumana nang maayos ang website (hal. login, seguridad). Hindi mo magagamit ang mga feature ng site kapag wala ang mga cookie na ito.",
-    "cookie_section_2_item_2": "<strong>Pagsukat:</strong> Itinatala ang statistics sa pagbisita gamit ang tool sa pagsukat na walang ginagamit na cookie at hindi kumikilala ng kahit sino. Walang analytics o advertising cookie na ginagamit.",
+    "cookie_section_2_item_2": "<strong>Pagsukat:</strong> Itinatala ang statistics sa pagbisita gamit ang tool sa pagsukat na walang ginagamit na cookie at hindi kumikilala ng kahit sino. Walang analytics cookie na ginagamit.",
     "cookie_section_2_item_3": "<strong>Functionality Cookie:</strong> Ginagamit para tandaan ang mga kagustuhan sa wika o user settings.",
     "cookie_section_2_item_4": "<strong>Device Storage:</strong> Para makapag-cubing kahit offline, itinatago ang iyong mga solve, session, at settings sa storage ng browser o ng app sa device mo, at sini-sync sa account mo.",
+    "cookie_section_2_item_5": "<strong>Advertising Cookies:</strong> Maaaring maglagay nito ang Google kapag ginagamit mo ang website nang walang account, sa mga bansang may ipinapakitang ads. Ginagamit ang mga ito para limitahan kung ilang beses lumalabas ang parehong ad at para gumawa ng pinagsama-samang report. Hindi personalized ang mga ad. Hindi nilalagyan ng mga cookie na ito ang mga member at gumagamit ng app. <a href=\"https://policies.google.com/technologies/partner-sites\">Paano ginagamit ng Google ang impormasyong ito</a>",
     "cookie_section_3_title": "3. Pamamahala sa mga Cookie",
     "cookie_section_3_text": "Maaari mong tanggihan o burahin ang mga cookie sa pamamagitan ng pagbago sa settings ng browser mo. Gayunpaman, maaaring hindi gumana nang maayos ang ilang feature ng aming site (hal. pananatiling naka-login) kapag na-disable ang cookies.",
     "cookie_contact": "Para sa karagdagang impormasyon o mga katanungan, mag-email sa <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>.",

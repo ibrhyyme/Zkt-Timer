@@ -1916,6 +1916,10 @@
     "social_login_enabled_desc": "Knoppen voor Apple en Google op het inlog- en registratiescherm, en koppelen in Gekoppelde accounts. Als dit uit staat, zien alleen admins ze. In de app zijn ze alleen zichtbaar in nieuwe versies met de plugin.",
     "solve_video_enabled": "Solvevideo",
     "solve_video_enabled_desc": "De video die de telefoon opneemt tijdens een solve met een smart cube. Als dit uit staat, zien alleen admins de cameraknop.",
+    "guest_ads_enabled": "Advertenties voor gasten",
+    "guest_ads_enabled_desc": "Toont bezoekers zonder account één advertentie op de website. Niet in Turkije, Europa en op de Vietnamese pagina.",
+    "guest_ads_preview": "Advertentieplekken tonen",
+    "guest_ads_preview_desc": "Zet op dit scherm een voorbeeldvak op de plek van elke advertentie. Verdwijnt als je het uitzet of de pagina herlaadt.",
     "solve_video_stats_summary": "Gedeeld: {{shared}} · Opgeslagen in galerij: {{saved}}",
     "panel_hint": "Wijzigingen zijn binnen 60 seconden voor iedereen actief. Pagina's die je uitschakelt blijven zichtbaar voor admins.",
     "loading": "Laden...",
@@ -4593,7 +4597,7 @@
       {
         "id": "prijzen",
         "q": "Moet ik betalen om ZKT Timer te gebruiken?",
-        "a": "Je kunt je aanmelden en de basisfuncties gebruiken: de timer, WCA-scrambles, statistieken, online racekamers, ranglijsten en de algoritmetrainer. Een Pro-lidmaatschap ontgrendelt geavanceerde statistieken, onbeperkte sessies, PDF-export, premium-thema's en voorrang bij support. Er zijn geen advertenties."
+        "a": "Je kunt je aanmelden en de basisfuncties gebruiken: de timer, WCA-scrambles, statistieken, online racekamers, ranglijsten en de algoritmetrainer. Een Pro-lidmaatschap ontgrendelt geavanceerde statistieken, onbeperkte sessies, PDF-export, premium-thema's en voorrang bij support. Leden en app-gebruikers zien geen advertenties. Op de website zien bezoekers zonder account in sommige landen advertenties."
       },
       {
         "id": "mobiele-apps",
@@ -5159,6 +5163,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>Meld je aan</1> voor een betere ervaring zonder reclame"
+  },
   "home_info": {
     "heading": "Zo werkt de kubustimer",
     "strip": "Zo werkt het",
@@ -5641,8 +5648,9 @@
     "section_5_item_7": "YouTube (Google) wanneer je muziek afspeelt in een kamer: je zoekopdracht loopt via onze server; zodra je een nummer kiest, laadt de speler rechtstreeks via youtube-nocookie.com en ontvangt YouTube je IP-adres en apparaatgegevens,",
     "section_5_item_8": "OpenStreetMap Nominatim wanneer je naar een locatie zoekt bij wedstrijden: je zoekopdracht loopt via onze server en je IP-adres wordt niet doorgegeven,",
     "section_5_item_9": "KLIPY wanneer je zoekt naar een GIF in berichten of kamerchat, of een verzonden GIF bekijkt: je zoekopdracht en app-taal gaan direct vanaf je apparaat naar KLIPY, GIF's worden geladen vanaf de servers van KLIPY en KLIPY ontvangt je IP-adres; er worden geen accountgegevens doorgegeven en bij berichten wordt alleen het ID van de GIF bewaard,",
+    "section_5_item_10": "Google (AdSense) wanneer je de website zonder account gebruikt, in landen waar advertenties worden getoond: de advertentie wordt rechtstreeks van Google geladen, en je IP-adres, je apparaat- en browsergegevens en het adres van de geopende pagina komen bij Google terecht; de advertenties zijn niet gepersonaliseerd en je solves worden niet doorgegeven,",
     "section_5_footer": "in overeenstemming met de artikelen 8 en 9 van de KVKK.",
-    "section_5_international": "Omdat sommige van deze providers servers of hoofdkantoren in het buitenland hebben (de Europese Unie en de VS), kunnen je gegevens worden doorgegeven naar het buitenland volgens de voorwaarden van KVKK Art. 9 (een adequaatheidsbesluit, passende waarborgen zoals standaardcontracten of incidentele doorgiften). Afgezien hiervan worden er geen gegevens aan derden doorgegeven, verkocht of gedeeld voor advertenties; de website en de app bevatten geen advertentie- of trackingcode. De enige uitzondering hierop is kamermuziek: wanneer je een nummer kiest, draait de eigen code van YouTube en gelden de privacyregels van YouTube.",
+    "section_5_international": "Omdat sommige van deze providers servers of hoofdkantoren in het buitenland hebben (de Europese Unie en de VS), kunnen je gegevens worden doorgegeven naar het buitenland volgens de voorwaarden van KVKK Art. 9 (een adequaatheidsbesluit, passende waarborgen zoals standaardcontracten of incidentele doorgiften). Afgezien hiervan worden er geen gegevens aan derden doorgegeven en worden je gegevens niet verkocht. Leden en app-gebruikers krijgen geen advertenties te zien; de website en de app bevatten geen trackingcode. Hierop zijn twee uitzonderingen: wanneer je de website zonder account gebruikt, draait in landen waar advertenties worden getoond de advertentiecode van Google; wanneer je in een kamer een nummer kiest, draait de code van YouTube. In die gevallen gelden de privacyregels van Google en YouTube.",
     "public_title": "6. Openbare informatie",
     "public_text": "Vanwege de communityfuncties van het platform kunnen de volgende gegevens worden gezien door andere gebruikers en bezoekers:",
     "public_item_1": "Je gebruikersnaam, profielfoto, omslagafbeelding, bio, links naar sociale media en, indien gekoppeld, je WCA-ID;",
@@ -5671,14 +5679,15 @@
     "section_6_item_8": "Schadevergoeding te eisen voor schade die voortvloeit uit de onrechtmatige verwerking van persoonsgegevens.",
     "section_6_contact": "Om deze rechten uit te oefenen, stuur je je verzoek vanaf het e-mailadres dat aan je account is gekoppeld naar <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Je verzoek wordt uiterlijk binnen 30 dagen kosteloos beantwoord. Als je verzoek wordt afgewezen, je het antwoord onvoldoende vindt of er niet op tijd wordt geantwoord, kun je een klacht indienen bij de Turkse Autoriteit Persoonsgegevens (KVKK Board).",
     "cookie_title": "Cookiebeleid",
-    "cookie_intro": "ZKT Timer gebruikt alleen de cookies en apparaatopslag die nodig zijn om de dienst te laten werken. Er worden geen advertentie- of trackingcookies gebruikt. De enige uitzondering: wanneer je een nummer in een kamer kiest, kan de YouTube-speler die opent eigen cookies of opslag gebruiken.",
+    "cookie_intro": "ZKT Timer gebruikt eigen cookies en apparaatopslag alleen om de dienst te laten werken, niet voor advertenties of tracking. Cookies of opslag van een ander bedrijf kunnen in twee gevallen worden gebruikt: in de Google-advertenties die bezoekers zonder account op de website zien, en in de YouTube-speler die opent wanneer je een nummer in een kamer kiest.",
     "cookie_section_1_title": "1. Wat zijn cookies?",
     "cookie_section_1_text": "Cookies zijn kleine tekstbestanden die via je browser door de websites die je bezoekt op je apparaat of netwerkserver worden opgeslagen.",
     "cookie_section_2_title": "2. Soorten gebruikte cookies",
     "cookie_section_2_item_1": "<strong>Noodzakelijke cookies:</strong> Vereist voor de goede werking van de website (bijv. inloggen, beveiliging). Zonder deze cookies kun je de functies van de site niet gebruiken.",
-    "cookie_section_2_item_2": "<strong>Metingen:</strong> Bezoekersstatistieken worden bijgehouden met een meettool die geen cookies gebruikt en niemand identificeert. Er worden geen analyse- of advertentiecookies gebruikt.",
+    "cookie_section_2_item_2": "<strong>Metingen:</strong> Bezoekersstatistieken worden bijgehouden met een meettool die geen cookies gebruikt en niemand identificeert. Er worden geen analysecookies gebruikt.",
     "cookie_section_2_item_3": "<strong>Functionele cookies:</strong> Gebruikt om taalvoorkeuren of gebruikersinstellingen te onthouden.",
     "cookie_section_2_item_4": "<strong>Apparaatopslag:</strong> Om offline te kunnen werken, worden je solves, sessies en instellingen bewaard in de opslag van je browser of de app op je apparaat en gesynchroniseerd met je account.",
+    "cookie_section_2_item_5": "<strong>Advertentiecookies:</strong> Google kan deze plaatsen wanneer je de website zonder account gebruikt, in landen waar advertenties worden getoond. Ze beperken hoe vaak dezelfde advertentie verschijnt en worden gebruikt voor samengevoegde rapporten. De advertenties zijn niet gepersonaliseerd. Bij leden en in de app worden deze cookies niet geplaatst. <a href=\"https://policies.google.com/technologies/partner-sites\">Hoe Google deze informatie gebruikt</a>",
     "cookie_section_3_title": "3. Cookies beheren",
     "cookie_section_3_text": "Je kunt cookies weigeren of verwijderen door je browserinstellingen te wijzigen. Het uitschakelen van cookies kan er echter voor zorgen dat sommige functies van onze site (bijv. ingelogd blijven) niet goed werken.",
     "cookie_contact": "Voor meer informatie of vragen kun je een e-mail sturen naar <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>.",

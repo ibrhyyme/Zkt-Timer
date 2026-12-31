@@ -1937,6 +1937,10 @@
     "social_login_enabled_desc": "Boutons Apple et Google sur l'écran de connexion/inscription, et liaison dans Comptes associés. Lorsque désactivé, seuls les admins les voient. Dans l'app, ils n'apparaissent que sur les nouvelles versions intégrant le plugin.",
     "solve_video_enabled": "Vidéo de résolution",
     "solve_video_enabled_desc": "La vidéo que le téléphone enregistre pendant une résolution au smart cube. Lorsque désactivé, seuls les admins voient le bouton caméra.",
+    "guest_ads_enabled": "Publicité pour les visiteurs",
+    "guest_ads_enabled_desc": "Affiche une annonce sur le site aux visiteurs sans compte. Pas en Turquie, ni en Europe, ni sur la page en vietnamien.",
+    "guest_ads_preview": "Montrer les emplacements",
+    "guest_ads_preview_desc": "Place sur cet écran un cadre d'exemple à l'endroit de chaque annonce. Disparaît quand tu le désactives ou recharges la page.",
     "solve_video_stats_summary": "Partagées : {{shared}} · Enregistrées dans la galerie : {{saved}}",
     "panel_hint": "Les modifications sont appliquées pour tout le monde sous 60 secondes. Les pages désactivées restent accessibles aux admins.",
     "loading": "Chargement...",
@@ -4629,7 +4633,7 @@
       {
         "id": "pricing",
         "q": "Faut-il payer pour utiliser ZKT Timer ?",
-        "a": "Tu peux t'inscrire et profiter de l'expérience principale sans rien payer : chronomètre, mélanges WCA, statistiques, salons de course en ligne, classements et entraîneur d'algorithmes. L'abonnement Pro débloque des statistiques avancées, des sessions illimitées, l'export PDF, des thèmes exclusifs et un support prioritaire. Sans aucune publicité."
+        "a": "Tu peux t'inscrire et profiter de l'expérience principale sans rien payer : chronomètre, mélanges WCA, statistiques, salons de course en ligne, classements et entraîneur d'algorithmes. L'abonnement Pro débloque des statistiques avancées, des sessions illimitées, l'export PDF, des thèmes exclusifs et un support prioritaire. Les membres et les utilisateurs de l'app ne voient pas de publicité. Sur le site, les visiteurs sans compte en voient dans certains pays."
       },
       {
         "id": "mobile-apps",
@@ -5195,6 +5199,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>Inscris-toi</1> pour une meilleure expérience sans pub"
+  },
   "home_info": {
     "heading": "Comment fonctionne le chrono Rubik's Cube",
     "strip": "Comment ça marche",
@@ -5677,8 +5684,9 @@
     "section_5_item_7": "YouTube (Google) quand tu écoutes de la musique dans un salon : ta recherche transite par notre serveur ; lorsque tu sélectionnes un titre, le lecteur se charge directement depuis youtube-nocookie.com, et ton adresse IP ainsi que les données de ton appareil sont transmises à YouTube,",
     "section_5_item_8": "OpenStreetMap Nominatim lorsque tu recherches un lieu pour les compétitions : ta recherche transite par notre serveur et ton adresse IP n'est pas transmise,",
     "section_5_item_9": "KLIPY lorsque tu cherches un GIF dans la messagerie ou le chat d'un salon, ou lorsque tu affiches un GIF reçu : le texte recherché et la langue de l'application sont envoyés directement depuis ton appareil à KLIPY, les GIF sont chargés depuis les serveurs de KLIPY et ton adresse IP lui est transmise ; aucune information de compte n'est partagée, et les messages n'enregistrent que l'identifiant du GIF,",
+    "section_5_item_10": "Google (AdSense) quand tu utilises le site sans compte, dans les pays où des annonces sont affichées : l'annonce est chargée directement depuis Google, et ton adresse IP, les informations sur ton appareil et ton navigateur ainsi que l'adresse de la page ouverte parviennent à Google ; les annonces ne sont pas personnalisées et tes résolutions ne sont pas transmises,",
     "section_5_footer": "conformément aux articles 8 et 9 de la KVKK.",
-    "section_5_international": "Certains de ces prestataires ayant leurs serveurs ou leur siège à l'étranger (Union européenne et États-Unis), tes données peuvent être transférées à l'étranger conformément aux conditions de l'art. 9 de la KVKK (décision d'adéquation, garanties appropriées comme des clauses contractuelles types ou transferts occasionnels). En dehors de cela, aucune donnée n'est transmise à un tiers, vendue ou partagée à des fins publicitaires ; le site et l'application ne contiennent aucun code publicitaire ou de suivi. La seule exception concerne la musique dans les rooms : quand tu choisis un morceau, le code propre à YouTube s'exécute et la politique de confidentialité de YouTube s'applique.",
+    "section_5_international": "Certains de ces prestataires ayant leurs serveurs ou leur siège à l'étranger (Union européenne et États-Unis), tes données peuvent être transférées à l'étranger conformément aux conditions de l'art. 9 de la KVKK (décision d'adéquation, garanties appropriées comme des clauses contractuelles types ou transferts occasionnels). En dehors de cela, aucune donnée n'est transmise à un tiers et tes données ne sont pas vendues. Aucune publicité n'est affichée aux membres ni aux utilisateurs de l'app ; le site et l'app ne contiennent aucun code de suivi. Il y a deux exceptions : quand tu utilises le site sans compte, le code publicitaire de Google s'exécute dans les pays où des annonces sont affichées ; quand tu choisis un morceau dans une room, le code de YouTube s'exécute. Dans ces cas, les règles de confidentialité de Google et de YouTube s'appliquent.",
     "public_title": "6. Informations publiques",
     "public_text": "En raison des fonctionnalités communautaires de la plateforme, les éléments suivants sont visibles par les autres utilisateurs et visiteurs :",
     "public_item_1": "Ton pseudo, photo de profil, bannière, bio, liens vers tes réseaux sociaux et, s'il est associé, ton WCA ID ;",
@@ -5707,14 +5715,15 @@
     "section_6_item_8": "Demander réparation du préjudice subi en cas de traitement illicite de tes données personnelles.",
     "section_6_contact": "Pour exercer ces droits, envoie ta demande depuis l'adresse e-mail associée à ton compte à <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Une réponse te sera apportée gratuitement dans un délai maximal de 30 jours. Si ta demande est refusée, que la réponse te semble insuffisante ou qu'elle n'est pas traitée dans les délais, tu peux déposer une réclamation auprès de l'autorité turque de protection des données (KVKK).",
     "cookie_title": "Politique relative aux cookies",
-    "cookie_intro": "ZKT Timer utilise uniquement les cookies et le stockage local strictement nécessaires au fonctionnement du service. Aucun cookie publicitaire ou de suivi n'est utilisé. Seule exception : quand tu lances un morceau dans une room, le lecteur YouTube qui s'ouvre peut utiliser ses propres cookies ou données de stockage.",
+    "cookie_intro": "ZKT Timer utilise ses propres cookies et le stockage de l'appareil uniquement pour faire fonctionner le service, jamais à des fins de publicité ou de suivi. Les cookies ou le stockage d'une autre entreprise peuvent être utilisés dans deux cas : dans les annonces Google affichées sur le site aux visiteurs sans compte, et dans le lecteur YouTube qui s'ouvre quand tu choisis un morceau dans une room.",
     "cookie_section_1_title": "1. Qu'est-ce qu'un cookie ?",
     "cookie_section_1_text": "Les cookies sont de petits fichiers texte enregistrés sur ton appareil ou ton serveur réseau par ton navigateur lorsque tu visites des sites web.",
     "cookie_section_2_title": "2. Types de cookies utilisés",
     "cookie_section_2_item_1": "<strong>Cookies essentiels :</strong> Nécessaires au bon fonctionnement du site (ex. connexion, sécurité). Tu ne peux pas utiliser les fonctionnalités du site sans ces cookies.",
-    "cookie_section_2_item_2": "<strong>Mesure d'audience :</strong> Les statistiques de visite sont établies avec un outil qui n'utilise aucun cookie et n'identifie personne. Aucun cookie d'analyse ou publicitaire n'est employé.",
+    "cookie_section_2_item_2": "<strong>Mesure d'audience :</strong> Les statistiques de visite sont établies avec un outil qui n'utilise aucun cookie et n'identifie personne. Aucun cookie d'analyse n'est employé.",
     "cookie_section_2_item_3": "<strong>Cookies de personnalisation :</strong> Utilisés pour mémoriser tes préférences de langue ou tes paramètres.",
     "cookie_section_2_item_4": "<strong>Stockage local :</strong> Pour fonctionner hors ligne, tes résolutions, sessions et réglages sont gardés dans la mémoire locale de ton navigateur ou de l'application sur ton appareil, puis synchronisés avec ton compte.",
+    "cookie_section_2_item_5": "<strong>Cookies publicitaires :</strong> Google peut les déposer quand tu utilises le site sans compte, dans les pays où des annonces sont affichées. Ils servent à limiter le nombre d'affichages d'une même annonce et à établir des rapports agrégés. Les annonces ne sont pas personnalisées. Ces cookies ne sont pas déposés chez les membres ni dans l'app. <a href=\"https://policies.google.com/technologies/partner-sites\">Comment Google utilise ces informations</a>",
     "cookie_section_3_title": "3. Gestion des cookies",
     "cookie_section_3_text": "Tu peux refuser ou supprimer les cookies en modifiant les paramètres de ton navigateur. Désactiver les cookies peut cependant empêcher certaines fonctionnalités de notre site de marcher correctement (comme rester connecté).",
     "cookie_contact": "Pour toute question ou information complémentaire, écris à <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>.",

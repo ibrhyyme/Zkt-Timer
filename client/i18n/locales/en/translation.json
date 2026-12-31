@@ -1916,6 +1916,10 @@
     "social_login_enabled_desc": "Apple and Google buttons on the login and signup screen, and linking in Linked Accounts. While off, only admins see them. In the app they show only on new builds that ship the plugin.",
     "solve_video_enabled": "Solve video",
     "solve_video_enabled_desc": "The video the phone records during a smart cube solve. While off, only admins see the camera button.",
+    "guest_ads_enabled": "Guest ads",
+    "guest_ads_enabled_desc": "Shows one ad on the website to visitors without an account. Not in Türkiye, Europe or on the Vietnamese page.",
+    "guest_ads_preview": "Show ad places",
+    "guest_ads_preview_desc": "Puts a sample box in each ad's place on this screen. Gone when you switch it off or reload the page.",
     "solve_video_stats_summary": "Shared: {{shared}} · Saved to gallery: {{saved}}",
     "panel_hint": "Changes reach everyone within 60 seconds. Pages you switch off stay open for admins.",
     "loading": "Loading...",
@@ -4593,7 +4597,7 @@
       {
         "id": "pricing",
         "q": "Do I need to pay to use ZKT Timer?",
-        "a": "You can sign up and use the core experience at no cost: the timer, WCA scrambles, statistics, online race rooms, leaderboards, and the algorithm trainer. Pro membership unlocks advanced statistics, unlimited sessions, PDF export, premium themes, and priority support. There are no ads."
+        "a": "You can sign up and use the core experience at no cost: the timer, WCA scrambles, statistics, online race rooms, leaderboards, and the algorithm trainer. Pro membership unlocks advanced statistics, unlimited sessions, PDF export, premium themes, and priority support. Members and app users see no ads. On the website, visitors without an account see ads in some countries."
       },
       {
         "id": "mobile-apps",
@@ -5159,6 +5163,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>Sign up</1> for a better experience without ads"
+  },
   "home_info": {
     "heading": "How the cube timer works",
     "strip": "How it works",
@@ -5641,8 +5648,9 @@
     "section_5_item_7": "YouTube (Google) when you play music in a room: your search goes through our server; when you pick a song, the player loads directly from youtube-nocookie.com and your IP address and device information reach YouTube,",
     "section_5_item_8": "OpenStreetMap Nominatim when you search for a location in competitions: your search goes through our server and your IP address is not passed on,",
     "section_5_item_9": "KLIPY when you search for a GIF in messages or room chat, or view a GIF someone sent: your search text and app language go from your device straight to KLIPY, GIFs load from KLIPY's servers and your IP address reaches KLIPY; no account information is passed on, and messages store only the GIF's identifier,",
+    "section_5_item_10": "Google (AdSense) when you use the website without an account, in countries where ads are shown: the ad loads directly from Google, and your IP address, your device and browser information and the address of the page you opened reach Google; the ads are not personalized and your solves are not passed on,",
     "section_5_footer": "in compliance with KVKK Articles 8 and 9.",
-    "section_5_international": "Because some of these providers have servers or headquarters abroad (the European Union and the USA), your data may be transferred abroad in accordance with the conditions of KVKK Art. 9 (an adequacy decision, appropriate safeguards such as standard contracts, or occasional transfers). Apart from these, no data is transferred to any third party, sold or shared for advertising; the website and the app contain no advertising or tracking code. The only exception to this statement is room music: when you pick a song, YouTube's own code runs and YouTube's own privacy rules apply.",
+    "section_5_international": "Because some of these providers have servers or headquarters abroad (the European Union and the USA), your data may be transferred abroad in accordance with the conditions of KVKK Art. 9 (an adequacy decision, appropriate safeguards such as standard contracts, or occasional transfers). Apart from these, no data is transferred to any third party and your data is not sold. Members and app users are shown no ads, and the website and the app contain no tracking code. There are two exceptions to this statement: when you use the website without an account, Google's ad code runs in countries where ads are shown; when you pick a song in a room, YouTube's code runs. In these cases Google's and YouTube's own privacy rules apply.",
     "public_title": "6. Public Information",
     "public_text": "Because of the platform's community features, the following can be seen by other users and visitors:",
     "public_item_1": "Your username, profile photo, cover image, bio, social media links and, if linked, your WCA ID;",
@@ -5671,14 +5679,15 @@
     "section_6_item_8": "To claim compensation for damages arising from unlawful processing of personal data.",
     "section_6_contact": "To exercise these rights, send your request from the email address registered to your account to <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Your request is answered free of charge within 30 days at the latest. If your request is refused, you find the answer insufficient or it is not answered in time, you may file a complaint with the Turkish Personal Data Protection Board (KVKK Board).",
     "cookie_title": "Cookie Policy",
-    "cookie_intro": "ZKT Timer uses only the cookies and device storage the service needs to work. No advertising or tracking cookies are used. The one exception: when you pick a song in a room, the YouTube player that opens may use its own cookies or storage.",
+    "cookie_intro": "ZKT Timer uses its own cookies and device storage only to make the service work, not for advertising or tracking. Another company's cookies or storage may be used in two cases: in the Google ads shown on the website to visitors without an account, and in the YouTube player that opens when you pick a song in a room.",
     "cookie_section_1_title": "1. What Are Cookies?",
     "cookie_section_1_text": "Cookies are small text files stored on your device or network server through your browser by the websites you visit.",
     "cookie_section_2_title": "2. Types of Cookies Used",
     "cookie_section_2_item_1": "<strong>Essential Cookies:</strong> Required for the proper functioning of the website (e.g., login, security). You cannot use site features without these cookies.",
-    "cookie_section_2_item_2": "<strong>Measurement:</strong> Visit statistics are kept with a measurement tool that uses no cookies and identifies no one. No analytics or advertising cookies are used.",
+    "cookie_section_2_item_2": "<strong>Measurement:</strong> Visit statistics are kept with a measurement tool that uses no cookies and identifies no one. No analytics cookies are used.",
     "cookie_section_2_item_3": "<strong>Functionality Cookies:</strong> Used to remember language preferences or user settings.",
     "cookie_section_2_item_4": "<strong>Device Storage:</strong> To work offline, your solves, sessions and settings are kept in your browser's or the app's storage on your device and synced with your account.",
+    "cookie_section_2_item_5": "<strong>Advertising Cookies:</strong> Google may set these when you use the website without an account, in countries where ads are shown. They are used to limit how often the same ad appears and to prepare aggregate reports. The ads are not personalized. Members and the app do not get these cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses this information</a>",
     "cookie_section_3_title": "3. Managing Cookies",
     "cookie_section_3_text": "You can reject or delete cookies by changing your browser settings. However, disabling cookies may cause some features of our site (e.g., staying logged in) to not function properly.",
     "cookie_contact": "For more information or questions, you may send an email to <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>.",

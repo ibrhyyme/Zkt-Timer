@@ -1958,6 +1958,10 @@
     "social_login_enabled_desc": "Przyciski Apple i Google na ekranie logowania i rejestracji oraz opcja w Połączonych kontach. Gdy wyłączone, widzą je tylko administratorzy. W aplikacji pojawią się wyłącznie w nowych wersjach z dodaną wtyczką.",
     "solve_video_enabled": "Wideo z ułożenia",
     "solve_video_enabled_desc": "Wideo, które telefon nagrywa podczas ułożenia smart cube'em. Gdy wyłączone, przycisk kamery widzą tylko administratorzy.",
+    "guest_ads_enabled": "Reklamy dla gości",
+    "guest_ads_enabled_desc": "Wyświetla jedną reklamę na stronie osobom bez konta. Nie w Turcji, Europie ani na stronie po wietnamsku.",
+    "guest_ads_preview": "Pokaż miejsca reklam",
+    "guest_ads_preview_desc": "Wstawia na tym ekranie przykładową ramkę w miejsce każdej reklamy. Znika po wyłączeniu lub odświeżeniu strony.",
     "solve_video_stats_summary": "Udostępnione: {{shared}} · Zapisane w galerii: {{saved}}",
     "panel_hint": "Zmiany zaczną obowiązywać u wszystkich w ciągu 60 sekund. Wyłączone strony pozostają dostępne dla administratorów.",
     "loading": "Ładowanie...",
@@ -4665,7 +4669,7 @@
       {
         "id": "pricing",
         "q": "Czy muszę płacić za korzystanie z ZKT Timer?",
-        "a": "Możesz założyć konto i korzystać z podstawowych funkcji bez opłat: z timera, scramble'i WCA, statystyk, pokojów rywalizacji online, rankingów oraz trenera algorytmów. Członkostwo Pro odblokowuje zaawansowane statystyki, nielimitowane sesje, eksport do PDF, motywy premium i priorytetowe wsparcie. Nie ma żadnych reklam."
+        "a": "Możesz założyć konto i korzystać z podstawowych funkcji bez opłat: z timera, scramble'i WCA, statystyk, pokojów rywalizacji online, rankingów oraz trenera algorytmów. Członkostwo Pro odblokowuje zaawansowane statystyki, nielimitowane sesje, eksport do PDF, motywy premium i priorytetowe wsparcie. Zarejestrowani użytkownicy i osoby korzystające z aplikacji nie widzą reklam. Na stronie osoby bez konta widzą reklamy w niektórych krajach."
       },
       {
         "id": "mobile-apps",
@@ -5231,6 +5235,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>Załóż konto</1> i korzystaj wygodniej, bez reklam"
+  },
   "home_info": {
     "heading": "Jak działa timer do kostki",
     "strip": "Jak to działa",
@@ -5713,8 +5720,9 @@
     "section_5_item_7": "YouTube (Google), gdy odtwarzasz muzykę w pokoju: Twoje wyszukiwanie przechodzi przez nasz serwer; po wybraniu utworu odtwarzacz ładuje się bezpośrednio z domeny youtube-nocookie.com, a Twój adres IP i informacje o urządzeniu trafiają do YouTube,",
     "section_5_item_8": "OpenStreetMap Nominatim, gdy wyszukujesz lokalizację zawodów: Twoje zapytanie przechodzi przez nasz serwer, a Twój adres IP nie jest przekazywany dalej,",
     "section_5_item_9": "KLIPY, gdy wyszukujesz GIF w wiadomościach lub na czacie pokoju bądź wyświetlasz wysłany przez kogoś GIF: wyszukiwana fraza i język aplikacji trafiają z Twojego urządzenia bezpośrednio do KLIPY, pliki GIF są ładowane z serwerów KLIPY, a Twój adres IP trafia do KLIPY; żadne informacje o koncie nie są przekazywane, a wiadomości przechowują wyłącznie identyfikator GIF-a,",
+    "section_5_item_10": "Google (AdSense), gdy korzystasz ze strony bez konta, w krajach, w których wyświetlane są reklamy: reklama ładuje się bezpośrednio z Google, a Twój adres IP, informacje o urządzeniu i przeglądarce oraz adres otwartej strony trafiają do Google; reklamy nie są spersonalizowane, a Twoje ułożenia nie są przekazywane,",
     "section_5_footer": "zgodnie z art. 8 i 9 KVKK.",
-    "section_5_international": "Ponieważ niektórzy z tych dostawców mają serwery lub siedziby za granicą (w Unii Europejskiej i USA), Twoje dane mogą być przekazywane za granicę zgodnie z art. 9 KVKK (decyzja o odpowiednim poziomie ochrony, odpowiednie zabezpieczenia, takie jak standardowe klauzule umowne, lub transfery okazjonalne). Poza tym żadne dane nie są przekazywane stronom trzecim, sprzedawane ani udostępniane w celach reklamowych; strona i aplikacja nie zawierają kodu reklamowego ani śledzącego. Jedynym wyjątkiem jest muzyka w pokojach: gdy wybierzesz utwór, uruchamiany jest kod YouTube i obowiązują zasady prywatności YouTube.",
+    "section_5_international": "Ponieważ niektórzy z tych dostawców mają serwery lub siedziby za granicą (w Unii Europejskiej i USA), Twoje dane mogą być przekazywane za granicę zgodnie z art. 9 KVKK (decyzja o odpowiednim poziomie ochrony, odpowiednie zabezpieczenia, takie jak standardowe klauzule umowne, lub transfery okazjonalne). Poza tym żadne dane nie są przekazywane stronom trzecim, a Twoje dane nie są sprzedawane. Zarejestrowanym użytkownikom i osobom korzystającym z aplikacji nie wyświetlamy reklam; strona i aplikacja nie zawierają kodu śledzącego. Są dwa wyjątki: gdy korzystasz ze strony bez konta, w krajach, w których wyświetlane są reklamy, działa kod reklamowy Google; gdy wybierzesz utwór w pokoju, działa kod YouTube. W tych przypadkach obowiązują zasady prywatności Google i YouTube.",
     "public_title": "6. Informacje publiczne",
     "public_text": "Ze względu na społecznościowy charakter platformy inni użytkownicy i odwiedzający widzą:",
     "public_item_1": "Twoją nazwę użytkownika, zdjęcie profilowe, tło, bio, linki do mediów społecznościowych oraz, jeśli jest połączone, WCA ID;",
@@ -5743,14 +5751,15 @@
     "section_6_item_8": "Prawo do odszkodowania za szkody powstałe w wyniku niezgodnego z prawem przetwarzania danych.",
     "section_6_contact": "Aby skorzystać z tych praw, wyślij wniosek z adresu e-mail powiązanego z kontem na adres <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Odpowiedź otrzymasz bezpłatnie w ciągu maksymalnie 30 dni. W przypadku odmowy, uznania odpowiedzi za niewystarczającą lub braku odpowiedzi w terminie, możesz złożyć skargę do Tureckiego Urzędu Ochrony Danych Osobowych (KVKK).",
     "cookie_title": "Polityka plików cookie",
-    "cookie_intro": "ZKT Timer korzysta wyłącznie z plików cookie i pamięci urządzenia niezbędnych do działania usługi. Nie używamy marketingowych ani śledzących plików cookie. Jedyny wyjątek: gdy wybierzesz utwór w pokoju, odtwarzacz YouTube może korzystać z własnych ciasteczek lub pamięci.",
+    "cookie_intro": "ZKT Timer używa własnych plików cookie i pamięci urządzenia wyłącznie do działania usługi, a nie do reklam czy śledzenia. Pliki cookie lub pamięć innej firmy mogą być używane w dwóch przypadkach: w reklamach Google wyświetlanych na stronie osobom bez konta oraz w odtwarzaczu YouTube, który otwiera się, gdy wybierzesz utwór w pokoju.",
     "cookie_section_1_title": "1. Czym są pliki cookie?",
     "cookie_section_1_text": "Pliki cookie to małe pliki tekstowe zapisywane na Twoim urządzeniu lub serwerze sieciowym przez przeglądarkę podczas odwiedzania stron internetowych.",
     "cookie_section_2_title": "2. Rodzaje używanych plików cookie",
     "cookie_section_2_item_1": "<strong>Niezbędne pliki cookie:</strong> Wymagane do prawidłowego działania strony (np. logowanie, bezpieczeństwo). Bez nich funkcje strony nie będą działać.",
-    "cookie_section_2_item_2": "<strong>Pomiary:</strong> Statystyki odwiedzin są zbierane za pomocą narzędzia, które nie używa cookies i nie identyfikuje użytkowników. Nie stosujemy analitycznych ani reklamowych plików cookie.",
+    "cookie_section_2_item_2": "<strong>Pomiary:</strong> Statystyki odwiedzin są zbierane za pomocą narzędzia, które nie używa cookies i nie identyfikuje użytkowników. Nie stosujemy analitycznych plików cookie.",
     "cookie_section_2_item_3": "<strong>Funkcjonalne pliki cookie:</strong> Służą do zapamiętywania preferencji językowych lub ustawień użytkownika.",
     "cookie_section_2_item_4": "<strong>Pamięć urządzenia:</strong> Aby aplikacja działała offline, Twoje ułożenia, sesje i ustawienia są zapisywane w pamięci przeglądarki lub aplikacji na urządzeniu i synchronizowane z kontem.",
+    "cookie_section_2_item_5": "<strong>Reklamowe pliki cookie:</strong> Google może je zapisywać, gdy korzystasz ze strony bez konta, w krajach, w których wyświetlane są reklamy. Służą do ograniczania liczby wyświetleń tej samej reklamy i do przygotowywania zbiorczych raportów. Reklamy nie są spersonalizowane. Te pliki cookie nie są zapisywane u zarejestrowanych użytkowników ani w aplikacji. <a href=\"https://policies.google.com/technologies/partner-sites\">Jak Google wykorzystuje te informacje</a>",
     "cookie_section_3_title": "3. Zarządzanie plikami cookie",
     "cookie_section_3_text": "Możesz odrzucić lub usunąć pliki cookie w ustawieniach przeglądarki. Wyłączenie ich może jednak sprawić, że niektóre funkcje strony (np. utrzymanie logowania) nie będą działać poprawnie.",
     "cookie_contact": "W razie pytań lub chęci uzyskania dodatkowych informacji napisz na adres <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>.",

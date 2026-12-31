@@ -1902,6 +1902,10 @@
     "social_login_enabled_desc": "Giriş ve kayıt ekranında Apple ve Google düğmeleri, Bağlı Hesaplar'da bağlama. Kapalıyken yalnız adminler görür. Uygulamada yalnız eklentiyi taşıyan yeni sürümlerde çıkar.",
     "solve_video_enabled": "Çözüm videosu",
     "solve_video_enabled_desc": "Smart küple çözerken telefonun kaydettiği video. Kapalıyken kamera düğmesini yalnız adminler görür.",
+    "guest_ads_enabled": "Misafir reklamı",
+    "guest_ads_enabled_desc": "Web'de üye olmayan ziyaretçiye tek reklam gösterir. Türkiye, Avrupa ve Vietnamca sayfada çıkmaz.",
+    "guest_ads_preview": "Reklam yerlerini göster",
+    "guest_ads_preview_desc": "Reklamın çıkacağı yerlere bu ekranda örnek kutu koyar. Kapatınca ya da sayfayı yenileyince kalkar.",
     "solve_video_stats_summary": "Paylaşılan: {{shared}} · Galeriye kaydedilen: {{saved}}",
     "panel_hint": "Değişiklik en geç 60 saniyede herkese ulaşır. Kapattığın sayfalar adminleri etkilemez.",
     "loading": "Yükleniyor...",
@@ -4573,7 +4577,7 @@
       {
         "id": "pricing",
         "q": "ZKT Timer'ı kullanmak için ödeme yapmam gerekiyor mu?",
-        "a": "Kayıt olup temel deneyimi kullanmaya hemen başlayabilirsiniz: timer, WCA scramble'ları, istatistikler, online yarış odaları, liderlik tabloları ve algoritma antrenörü. Pro üyelik; gelişmiş istatistikler, sınırsız oturum, PDF dışa aktarma, premium temalar ve öncelikli destek açar. Reklam yoktur."
+        "a": "Kayıt olup temel deneyimi kullanmaya hemen başlayabilirsiniz: timer, WCA scramble'ları, istatistikler, online yarış odaları, liderlik tabloları ve algoritma antrenörü. Pro üyelik; gelişmiş istatistikler, sınırsız oturum, PDF dışa aktarma, premium temalar ve öncelikli destek açar. Üyeler ve uygulamayı kullananlar reklam görmez. Web sitesinde üye olmayan ziyaretçilere bazı ülkelerde reklam gösterilir."
       },
       {
         "id": "mobile-apps",
@@ -5139,6 +5143,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "Reklamsız ve daha iyi bir deneyim için <1>üye ol</1>"
+  },
   "home_info": {
     "heading": "Küp zamanlayıcı nasıl çalışır",
     "strip": "Nasıl çalışır",
@@ -5620,8 +5627,9 @@
     "section_5_item_7": "Odada müzik çaldığınızda YouTube (Google): aramanız sunucumuz üzerinden iletilir; şarkı seçtiğinizde oynatıcı youtube-nocookie.com adresinden doğrudan yüklenir ve IP adresiniz ile cihaz bilgileriniz YouTube'a ulaşır,",
     "section_5_item_8": "Yarışmalarda konum aradığınızda OpenStreetMap Nominatim: aramanız sunucumuz üzerinden iletilir, IP adresiniz iletilmez,",
     "section_5_item_9": "Mesajlarda veya oda sohbetinde GIF aradığınızda ya da gönderilen bir GIF'i görüntülediğinizde KLIPY: arama metniniz ve uygulama diliniz cihazınızdan doğrudan KLIPY'ye gider, GIF'ler KLIPY sunucularından yüklenir ve IP adresiniz KLIPY'ye ulaşır; hesap bilgileriniz iletilmez, mesajlarda yalnızca GIF'in kimliği saklanır,",
+    "section_5_item_10": "Web sitesini üye olmadan kullandığınızda, reklam gösterilen ülkelerde Google (AdSense): reklam doğrudan Google'dan yüklenir ve IP adresiniz, cihaz ve tarayıcı bilgileriniz ile açtığınız sayfanın adresi Google'a ulaşır; reklamlar kişiye özel değildir, çözümleriniz iletilmez,",
     "section_5_footer": "ile KVKK m.8 ve m.9'a uygun olarak paylaşılabilir.",
-    "section_5_international": "Bu hizmet sağlayıcıların bir kısmının sunucuları veya merkezleri yurt dışında (Avrupa Birliği ve ABD) bulunduğundan, verileriniz KVKK m.9'da öngörülen şartlara (yeterlilik kararı, standart sözleşme gibi uygun güvenceler veya arızi aktarım halleri) uygun olarak yurt dışına aktarılabilir. Bunların dışında hiçbir üçüncü tarafa veri aktarılmaz, satılmaz veya reklam amacıyla paylaşılmaz; sitede ve uygulamada reklam veya izleme kodu bulunmaz. Bu ifadenin tek istisnası oda müziğidir: şarkı seçtiğinizde YouTube'un kendi kodu çalışır ve YouTube'un kendi gizlilik kuralları geçerli olur.",
+    "section_5_international": "Bu hizmet sağlayıcıların bir kısmının sunucuları veya merkezleri yurt dışında (Avrupa Birliği ve ABD) bulunduğundan, verileriniz KVKK m.9'da öngörülen şartlara (yeterlilik kararı, standart sözleşme gibi uygun güvenceler veya arızi aktarım halleri) uygun olarak yurt dışına aktarılabilir. Bunların dışında hiçbir üçüncü tarafa veri aktarılmaz ve verileriniz satılmaz. Üyelere ve uygulama kullanıcılarına reklam gösterilmez; sitede ve uygulamada izleme kodu bulunmaz. Bu ifadenin iki istisnası vardır: web sitesini üye olmadan kullandığınızda, reklam gösterilen ülkelerde Google'ın reklam kodu; odada şarkı seçtiğinizde YouTube'un kodu çalışır. Bu durumlarda Google'ın ve YouTube'un kendi gizlilik kuralları geçerli olur.",
     "public_title": "6. Herkese Açık Bilgiler",
     "public_text": "Platform'un topluluk özellikleri gereği aşağıdakiler diğer kullanıcılar ve ziyaretçiler tarafından görülebilir:",
     "public_item_1": "Kullanıcı adınız, profil fotoğrafınız, kapak görseliniz, biyografiniz, sosyal medya bağlantılarınız ve bağladıysanız WCA ID'niz;",
@@ -5650,14 +5658,15 @@
     "section_6_item_8": "Kişisel verilerin kanuna aykırı olarak işlenmesi sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme.",
     "section_6_contact": "Bu haklarınızı kullanmak için talebinizi hesabınıza kayıtlı e-posta adresinden <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a> adresine gönderebilirsiniz. Talebiniz en geç 30 gün içinde ücretsiz olarak yanıtlanır. Talebiniz reddedilirse, yanıtı yetersiz bulursanız veya süresinde yanıt verilmezse Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.",
     "cookie_title": "Çerez Politikası (Cookie Policy)",
-    "cookie_intro": "ZKT Timer yalnızca hizmetin çalışması için gerekli çerezleri ve cihaz depolamasını kullanır. Reklam veya izleme çerezi kullanılmaz. Tek istisna: odada şarkı seçtiğinizde açılan YouTube oynatıcısı kendi çerezlerini veya depolamasını kullanabilir.",
+    "cookie_intro": "ZKT Timer kendi çerezlerini ve cihaz depolamasını yalnızca hizmetin çalışması için kullanır, reklam veya izleme için kullanmaz. Başka bir şirketin çerezleri veya depolaması iki durumda kullanılabilir: web sitesinde üye olmayan ziyaretçilere gösterilen Google reklamlarında ve odada şarkı seçtiğinizde açılan YouTube oynatıcısında.",
     "cookie_section_1_title": "1. Çerez Nedir?",
     "cookie_section_1_text": "Çerezler, ziyaret ettiğiniz web siteleri tarafından tarayıcınız aracılığıyla cihazınıza veya ağ sunucusuna depolanan küçük metin dosyalarıdır.",
     "cookie_section_2_title": "2. Kullanılan Çerez Türleri",
     "cookie_section_2_item_1": "<strong>Zorunlu Çerezler:</strong> Web sitesinin düzgün çalışması için gereklidir (örneğin; oturum açma, güvenlik). Bu çerezler olmadan site özelliklerini kullanamazsınız.",
-    "cookie_section_2_item_2": "<strong>Ölçüm:</strong> Ziyaret istatistikleri, çerez kullanmayan ve kimseyi tanımlamayan bir ölçüm aracıyla tutulur. Analiz veya reklam çerezi kullanılmaz.",
+    "cookie_section_2_item_2": "<strong>Ölçüm:</strong> Ziyaret istatistikleri, çerez kullanmayan ve kimseyi tanımlamayan bir ölçüm aracıyla tutulur. Analiz çerezi kullanılmaz.",
     "cookie_section_2_item_3": "<strong>İşlevsellik Çerezleri:</strong> Dil tercihleri veya kullanıcı ayarlarını hatırlamak için kullanılır.",
     "cookie_section_2_item_4": "<strong>Cihaz Depolaması:</strong> Çevrim dışı çalışabilmek için çözümleriniz, seanslarınız ve ayarlarınız cihazınızdaki tarayıcı veya uygulama depolamasında tutulur ve hesabınızla eşitlenir.",
+    "cookie_section_2_item_5": "<strong>Reklam Çerezleri:</strong> Web sitesini üye olmadan kullandığınızda, reklam gösterilen ülkelerde Google tarafından yerleştirilebilir. Aynı reklamın kaç kez gösterildiğini sınırlamak ve toplu rapor hazırlamak için kullanılır. Reklamlar kişiye özel değildir. Üyelere ve uygulama kullanıcılarına bu çerezler yerleştirilmez. <a href=\"https://policies.google.com/technologies/partner-sites\">Google bu bilgileri nasıl kullanır?</a>",
     "cookie_section_3_title": "3. Çerezlerin Yönetimi",
     "cookie_section_3_text": "Tarayıcı ayarlarınızı değiştirerek çerezleri reddedebilir veya silebilirsiniz. Ancak, çerezleri devre dışı bırakmanız durumunda sitemizin bazı özellikleri (örn. oturum açık kalma) düzgün çalışmayabilir.",
     "cookie_contact": "Daha fazla bilgi veya sorularınız için <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a> adresine e-posta gönderebilirsiniz.",

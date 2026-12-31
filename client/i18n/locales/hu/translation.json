@@ -1916,6 +1916,10 @@
     "social_login_enabled_desc": "Apple és Google gombok a bejelentkezési és regisztrációs oldalon, valamint összekapcsolás a Kapcsolt fiókokban. Ha ki van kapcsolva, csak adminok látják. Az appban csak a beépülő modult tartalmazó új verziókban jelennek meg.",
     "solve_video_enabled": "Kirakásvideó",
     "solve_video_enabled_desc": "A videó, amit a telefon okoskockás kirakás közben rögzít. Ha ki van kapcsolva, a kameragombot csak adminok látják.",
+    "guest_ads_enabled": "Reklám vendégeknek",
+    "guest_ads_enabled_desc": "Egy hirdetést mutat a weboldalon a fiók nélküli látogatóknak. Törökországban, Európában és a vietnámi oldalon nem jelenik meg.",
+    "guest_ads_preview": "Hirdetési helyek mutatása",
+    "guest_ads_preview_desc": "Ezen a képernyőn mintakeretet tesz minden hirdetés helyére. Kikapcsoláskor vagy az oldal újratöltésekor eltűnik.",
     "solve_video_stats_summary": "Megosztva: {{shared}} · Galériába mentve: {{saved}}",
     "panel_hint": "A módosítások 60 másodpercen belül mindenkihez eljutnak. A kikapcsolt oldalak elérhetők maradnak az adminoknak.",
     "loading": "Betöltés...",
@@ -4593,7 +4597,7 @@
       {
         "id": "pricing",
         "q": "Fizetnem kell a ZKT Timer használatáért?",
-        "a": "Regisztrálhatsz és fizetés nélkül használhatod az alapvető funkciókat: az időmérőt, a WCA keveréseket, a statisztikákat, az online versenyszobákat, a ranglistákat és az algoritmus gyakorlót. A Pro tagság haladó statisztikákat, korlátlan munkamenetet, PDF-exportálást, prémium témákat és elsőbbségi ügyfélszolgálatot nyit meg. Nincsenek reklámok."
+        "a": "Regisztrálhatsz és fizetés nélkül használhatod az alapvető funkciókat: az időmérőt, a WCA keveréseket, a statisztikákat, az online versenyszobákat, a ranglistákat és az algoritmus gyakorlót. A Pro tagság haladó statisztikákat, korlátlan munkamenetet, PDF-exportálást, prémium témákat és elsőbbségi ügyfélszolgálatot nyit meg. A tagok és az app felhasználói nem látnak reklámot. A weboldalon a fiók nélküli látogatók egyes országokban látnak hirdetéseket."
       },
       {
         "id": "mobile-apps",
@@ -5159,6 +5163,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>Regisztrálj</1> a jobb, reklámmentes élményért"
+  },
   "home_info": {
     "heading": "Hogyan működik a kocka időmérő",
     "strip": "Így működik",
@@ -5641,8 +5648,9 @@
     "section_5_item_7": "YouTube (Google), ha zenét játszol le egy szobában: a keresésed a szerverünkön fut át; amikor kiválasztasz egy dalt, a lejátszó közvetlenül a youtube-nocookie.com-ról töltődik be, és az IP-címed, valamint az eszközadataid eljutnak a YouTube-hoz,",
     "section_5_item_8": "OpenStreetMap Nominatim, ha helyszínre keresel a versenyeknél: a keresésed a szerverünkön megy keresztül, és az IP-címed nem kerül továbbításra,",
     "section_5_item_9": "KLIPY, ha GIF-re keresel az üzenetekben vagy a szobacsevegésben, vagy megnézel egy más által küldött GIF-et: a keresési szöveg és az alkalmazás nyelve közvetlenül az eszközödről jut el a KLIPY-hez, a GIF-ek a KLIPY szervereiről töltődnek be, és az IP-címed eljut a KLIPY-hez; fiókadatok nem kerülnek átadásra, és az üzenetek csak a GIF azonosítóját tárolják,",
+    "section_5_item_10": "Google (AdSense), amikor fiók nélkül használod a weboldalt, azokban az országokban, ahol hirdetések jelennek meg: a hirdetés közvetlenül a Google-től töltődik be, és az IP-címed, az eszközöd és a böngésződ adatai, valamint a megnyitott oldal címe eljut a Google-höz; a hirdetések nem személyre szabottak, a kirakásaidat nem továbbítjuk,",
     "section_5_footer": "a KVKK 8. és 9. cikkének megfelelően.",
-    "section_5_international": "Mivel egyes szolgáltatók szerverei vagy központjai külföldön találhatók (Európai Unió és USA), adataid a KVKK 9. cikkének feltételeivel összhangban (megfelelőségi határozat, megfelelő garanciák, például standardszerződések, vagy eseti adattovábbítás) külföldre kerülhetnek. Ezen kívül semmilyen adatot nem továbbítunk harmadik félnek, nem adunk el és nem osztunk meg reklámcélból; a weboldal és az app nem tartalmaz hirdetési vagy követőkódot. Az egyetlen kivétel a szobák zenéje: amikor dalt választasz, a YouTube saját kódja fut, és a YouTube saját adatvédelmi szabályzata érvényes.",
+    "section_5_international": "Mivel egyes szolgáltatók szerverei vagy központjai külföldön találhatók (Európai Unió és USA), adataid a KVKK 9. cikkének feltételeivel összhangban (megfelelőségi határozat, megfelelő garanciák, például standardszerződések, vagy eseti adattovábbítás) külföldre kerülhetnek. Ezen kívül semmilyen adatot nem továbbítunk harmadik félnek, és az adataidat nem adjuk el. A tagoknak és az app felhasználóinak nem jelenítünk meg hirdetést; a weboldal és az app nem tartalmaz követőkódot. Ez alól két kivétel van: amikor fiók nélkül használod a weboldalt, azokban az országokban, ahol hirdetések jelennek meg, a Google hirdetési kódja fut; amikor dalt választasz egy szobában, a YouTube kódja fut. Ezekben az esetekben a Google és a YouTube saját adatvédelmi szabályai érvényesek.",
     "public_title": "6. Nyilvános információk",
     "public_text": "A platform közösségi funkciói miatt a következők láthatók más felhasználók és látogatók számára:",
     "public_item_1": "Felhasználóneved, profilképed, borítóképed, bemutatkozásod, közösségi linkjeid és – ha összekapcsoltad – a WCA ID-d;",
@@ -5671,14 +5679,15 @@
     "section_6_item_8": "Kártérítést követelni a személyes adatok jogellenes kezeléséből eredő károkért.",
     "section_6_contact": "Ezen jogok gyakorlásához küldd el kérésedet a fiókodhoz regisztrált e-mail-címről a következő címre: <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Kérésedre legkésőbb 30 napon belül díjmentesen válaszolunk. Ha kérésedet elutasítják, a választ nem találod kielégítőnek, vagy nem kapsz időben választ, panaszt tehetsz a Török Adatvédelmi Hatóságnál (KVKK Testület).",
     "cookie_title": "Sütiszabályzat",
-    "cookie_intro": "A ZKT Timer kizárólag a szolgáltatás működéséhez szükséges sütiket és eszköztárhelyet használja. Nem használunk hirdetési vagy nyomkövető sütiket. Az egyetlen kivétel: amikor dalt választasz egy szobában, a megnyíló YouTube-lejátszó saját sütiket vagy tárolót használhat.",
+    "cookie_intro": "A ZKT Timer a saját sütijeit és az eszköztárhelyet kizárólag a szolgáltatás működéséhez használja, nem hirdetésre vagy nyomkövetésre. Más cég sütijei vagy tárolója két esetben kerülhet használatba: a weboldalon a fiók nélküli látogatóknak megjelenő Google-hirdetésekben, és abban a YouTube-lejátszóban, amely akkor nyílik meg, amikor dalt választasz egy szobában.",
     "cookie_section_1_title": "1. Mik azok a sütik?",
     "cookie_section_1_text": "A sütik kis méretű szöveges fájlok, amelyeket a meglátogatott webhelyek a böngésződön keresztül tárolnak az eszközödön vagy a hálózati szerveren.",
     "cookie_section_2_title": "2. A használt sütik típusai",
     "cookie_section_2_item_1": "<strong>Elengedhetetlen sütik:</strong> Szükségesek a weboldal megfelelő működéséhez (pl. bejelentkezés, biztonság). E sütik nélkül az oldal funkciói nem használhatók.",
-    "cookie_section_2_item_2": "<strong>Mérés:</strong> A látogatottsági statisztikákat olyan mérőeszközzel rögzítjük, amely nem használ sütiket, és senkit sem azonosít. Nem használunk analitikai vagy hirdetési sütiket.",
+    "cookie_section_2_item_2": "<strong>Mérés:</strong> A látogatottsági statisztikákat olyan mérőeszközzel rögzítjük, amely nem használ sütiket, és senkit sem azonosít. Nem használunk analitikai sütiket.",
     "cookie_section_2_item_3": "<strong>Működési sütik:</strong> A nyelvi beállítások vagy felhasználói preferenciák megjegyzésére szolgálnak.",
     "cookie_section_2_item_4": "<strong>Eszköztárhely:</strong> Az offline működés érdekében a kirakásaid, munkameneteid és beállításaid a böngésződ vagy az app helyi tárolójában maradnak az eszközödön, és szinkronizálódnak a fiókoddal.",
+    "cookie_section_2_item_5": "<strong>Hirdetési sütik:</strong> A Google helyezheti el őket, amikor fiók nélkül használod a weboldalt, azokban az országokban, ahol hirdetések jelennek meg. Arra szolgálnak, hogy korlátozzák, hányszor jelenik meg ugyanaz a hirdetés, és hogy összesített jelentések készüljenek. A hirdetések nem személyre szabottak. A tagoknál és az app felhasználóinál nem kerülnek elhelyezésre. <a href=\"https://policies.google.com/technologies/partner-sites\">Hogyan használja fel a Google ezeket az információkat</a>",
     "cookie_section_3_title": "3. A sütik kezelése",
     "cookie_section_3_text": "A böngésződ beállításaiban letilthatod vagy törölheted a sütiket. A sütik letiltása azonban az oldal egyes funkcióinak (pl. bejelentkezve maradás) hibás működését okozhatja.",
     "cookie_contact": "További információért vagy kérdés esetén írj bátran ide: <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>.",

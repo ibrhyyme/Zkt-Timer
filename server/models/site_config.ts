@@ -42,6 +42,8 @@ export interface SiteConfigData {
 	social_login_enabled?: boolean;
 	/** Missing on a config cached before the column existed; read as false. */
 	solve_video_enabled?: boolean;
+	/** Missing on a config cached before the column existed; read as false. */
+	guest_ads_enabled?: boolean;
 	/** Internal: the admin the welcome message is sent as. Never exposed through GraphQL. */
 	welcome_sender_id?: string | null;
 	feature_overrides: Record<string, {mode: string; users: FeatureOverrideUserData[]}>;
@@ -68,6 +70,7 @@ const DEFAULT_CONFIG: Omit<SiteConfigData, 'id' | 'updated_at' | 'featureOverrid
 	welcome_message_enabled: false,
 	social_login_enabled: false,
 	solve_video_enabled: false,
+	guest_ads_enabled: false,
 	feature_overrides: {},
 };
 
@@ -93,6 +96,7 @@ export async function getSiteConfig(): Promise<SiteConfigData> {
 			welcome_message_enabled: false,
 			social_login_enabled: false,
 			solve_video_enabled: false,
+			guest_ads_enabled: false,
 			feature_overrides: {},
 			featureOverrides: [],
 			updated_at: new Date(),

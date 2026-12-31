@@ -1,6 +1,10 @@
 @import '../../styles/config';
 @import 'TimerLayout';
 
+// The phone layout's room for the header control, and on a screen up to 745px tall.
+$mobile-layout-top: calc(56px + #{sa(top)});
+$mobile-layout-top-short: calc(45px + #{sa(top)});
+
 .zt-timer--focused.zt-timer--started {
 	.zt-timer__time__scramble {
 		display: none;
@@ -711,10 +715,10 @@ body.timer-immersive-bg {
 		flex-direction: column;
 		width: 100%;
 		flex: 1; // Fill remaining space
-		padding-top: calc(56px + #{sa(top)});
+		padding-top: $mobile-layout-top;
 
 		@media (max-height: 745px) {
-			padding-top: calc(45px + #{sa(top)}); // Closer to header
+			padding-top: $mobile-layout-top-short; // Closer to header
 			gap: 0.2rem; // Reduce gap between items
 		}
 
@@ -746,6 +750,22 @@ body.timer-immersive-bg {
 				flex: 0 0 auto;
 				min-height: 60px;
 			}
+		}
+	}
+
+	// With a visitor's ad in place of the modules (guest_ad/PhoneAd.tsx) the averages stand
+	// between the action row and the ad. One column for all of them, so the averages stay the
+	// same element, and everything over them has the height it had.
+	&__mobile-container--ad {
+		gap: 0.5rem;
+		padding-top: $mobile-layout-top;
+
+		@media (max-height: 745px) {
+			padding-top: $mobile-layout-top-short;
+		}
+
+		> #{$self}__mobile-layout {
+			display: contents;
 		}
 	}
 

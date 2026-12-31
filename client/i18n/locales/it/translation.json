@@ -1937,6 +1937,10 @@
     "social_login_enabled_desc": "Pulsanti Apple e Google nelle schermate di login e registrazione, e collegamento in Account collegati. Quando è disattivato, li vedono solo gli admin. Nell'app compaiono solo nelle nuove versioni che includono il plugin.",
     "solve_video_enabled": "Video della risoluzione",
     "solve_video_enabled_desc": "Il video che il telefono registra durante una risoluzione con lo smart cube. Quando è disattivato, solo gli admin vedono il pulsante della fotocamera.",
+    "guest_ads_enabled": "Pubblicità per i visitatori",
+    "guest_ads_enabled_desc": "Mostra un annuncio sul sito ai visitatori senza account. Non in Turchia, in Europa e nella pagina in vietnamita.",
+    "guest_ads_preview": "Mostra gli spazi pubblicitari",
+    "guest_ads_preview_desc": "Mette su questo schermo un riquadro di esempio al posto di ogni annuncio. Sparisce se lo disattivi o ricarichi la pagina.",
     "solve_video_stats_summary": "Condivisi: {{shared}} · Salvati in galleria: {{saved}}",
     "panel_hint": "Le modifiche saranno visibili a tutti entro 60 secondi. Le pagine disattivate restano accessibili agli admin.",
     "loading": "Caricamento...",
@@ -4629,7 +4633,7 @@
       {
         "id": "prezzi",
         "q": "Bisogna pagare per usare ZKT Timer?",
-        "a": "Puoi registrarti e usare l'esperienza base a costo zero: timer, scramble WCA, statistiche, stanze di gara online, classifiche e l'algorithm trainer. L'abbonamento Pro sblocca statistiche avanzate, sessioni illimitate, esportazione in PDF, temi premium e assistenza prioritaria. Non ci sono annunci pubblicitari."
+        "a": "Puoi registrarti e usare l'esperienza base a costo zero: timer, scramble WCA, statistiche, stanze di gara online, classifiche e l'algorithm trainer. L'abbonamento Pro sblocca statistiche avanzate, sessioni illimitate, esportazione in PDF, temi premium e assistenza prioritaria. Gli iscritti e chi usa l'app non vedono pubblicità. Sul sito, i visitatori senza account vedono annunci in alcuni paesi."
       },
       {
         "id": "app-mobile",
@@ -5195,6 +5199,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>Registrati</1>: esperienza migliore, senza pubblicità"
+  },
   "home_info": {
     "heading": "Come funziona il timer per il cubo",
     "strip": "Come funziona",
@@ -5677,8 +5684,9 @@
     "section_5_item_7": "YouTube (Google) quando riproduci musica in una stanza: la tua ricerca passa attraverso il nostro server; quando selezioni un brano, il player viene caricato direttamente da youtube-nocookie.com e il tuo indirizzo IP insieme ai dati del dispositivo arrivano a YouTube,",
     "section_5_item_8": "OpenStreetMap Nominatim quando cerchi una località per le gare: la ricerca passa attraverso il nostro server e il tuo indirizzo IP non viene trasmesso,",
     "section_5_item_9": "KLIPY quando cerchi una GIF nei messaggi o nella chat di una stanza, oppure quando visualizzi una GIF inviata da altri: il testo cercato e la lingua dell'app passano direttamente dal tuo dispositivo a KLIPY, le GIF vengono caricate dai server di KLIPY e il tuo indirizzo IP viene ricevuto da KLIPY; non viene trasmesso alcun dato dell'account e nei messaggi viene salvato solo l'identificativo della GIF,",
+    "section_5_item_10": "Google (AdSense) quando usi il sito senza un account, nei paesi in cui vengono mostrati annunci: l'annuncio viene caricato direttamente da Google, e il tuo indirizzo IP, le informazioni su dispositivo e browser e l'indirizzo della pagina aperta arrivano a Google; gli annunci non sono personalizzati e le tue risoluzioni non vengono trasmesse,",
     "section_5_footer": "in conformità con gli articoli 8 e 9 della KVKK.",
-    "section_5_international": "Poiché alcuni di questi fornitori hanno server o sedi all'estero (Unione Europea e USA), i tuoi dati potrebbero essere trasferiti all'estero in conformità con le condizioni dell'Art. 9 KVKK (decisione di adeguatezza, garanzie adeguate come contratti standard o trasferimenti occasionali). Oltre a ciò, nessun dato viene trasferito a terzi, venduto o condiviso per scopi pubblicitari; il sito e l'app non contengono codici pubblicitari o di tracciamento. L'unica eccezione a questa dichiarazione è la musica nelle stanze: quando scegli un brano, viene eseguito il codice di YouTube e si applicano le regole sulla privacy di YouTube.",
+    "section_5_international": "Poiché alcuni di questi fornitori hanno server o sedi all'estero (Unione Europea e USA), i tuoi dati potrebbero essere trasferiti all'estero in conformità con le condizioni dell'Art. 9 KVKK (decisione di adeguatezza, garanzie adeguate come contratti standard o trasferimenti occasionali). Oltre a ciò, nessun dato viene trasferito a terzi e i tuoi dati non vengono venduti. Agli iscritti e a chi usa l'app non viene mostrata pubblicità; il sito e l'app non contengono codice di tracciamento. Ci sono due eccezioni: quando usi il sito senza un account, nei paesi in cui vengono mostrati annunci viene eseguito il codice pubblicitario di Google; quando scegli una canzone in una stanza, viene eseguito il codice di YouTube. In questi casi si applicano le regole sulla privacy di Google e di YouTube.",
     "public_title": "6. Informazioni pubbliche",
     "public_text": "A causa delle funzioni della community della piattaforma, gli altri utenti e i visitatori possono vedere quanto segue:",
     "public_item_1": "Il tuo nome utente, la foto profilo, l'immagine di copertina, la bio, i link ai social e, se collegato, il tuo WCA ID;",
@@ -5707,14 +5715,15 @@
     "section_6_item_8": "Richiedere il risarcimento dei danni derivanti dal trattamento illecito dei dati personali.",
     "section_6_contact": "Per esercitare questi diritti, invia la tua richiesta dall'indirizzo email registrato sul tuo account a <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Riceverai risposta alla tua richiesta gratuitamente al massimo entro 30 giorni. Se la tua richiesta viene rifiutata, se ritieni la risposta insufficiente o se non ricevi risposta in tempo, puoi presentare un reclamo al Garante per la protezione dei dati personali turco (KVKK Board).",
     "cookie_title": "Informativa sui cookie",
-    "cookie_intro": "ZKT Timer utilizza solo i cookie e lo spazio di archiviazione sul dispositivo necessari al funzionamento del servizio. Non vengono usati cookie pubblicitari o di tracciamento. L'unica eccezione: quando scegli una canzone in una stanza, il player di YouTube che si apre potrebbe utilizzare i propri cookie o archiviazione.",
+    "cookie_intro": "ZKT Timer usa i propri cookie e lo spazio di archiviazione del dispositivo solo per far funzionare il servizio, non per pubblicità o tracciamento. I cookie o lo spazio di archiviazione di un'altra azienda possono essere usati in due casi: negli annunci Google mostrati sul sito ai visitatori senza account e nel player di YouTube che si apre quando scegli una canzone in una stanza.",
     "cookie_section_1_title": "1. Cosa sono i cookie?",
     "cookie_section_1_text": "I cookie sono piccoli file di testo memorizzati sul tuo dispositivo o server di rete tramite il tuo browser dai siti web che visiti.",
     "cookie_section_2_title": "2. Tipi di cookie utilizzati",
     "cookie_section_2_item_1": "<strong>Cookie essenziali:</strong> necessari per il corretto funzionamento del sito web (es. accesso, sicurezza). Senza questi cookie non puoi utilizzare le funzioni del sito.",
-    "cookie_section_2_item_2": "<strong>Misurazione:</strong> le statistiche sulle visite vengono gestite con uno strumento di misurazione che non usa cookie e non identifica nessuno. Non viene utilizzato alcun cookie analitico o pubblicitario.",
+    "cookie_section_2_item_2": "<strong>Misurazione:</strong> le statistiche sulle visite vengono gestite con uno strumento di misurazione che non usa cookie e non identifica nessuno. Non viene utilizzato alcun cookie analitico.",
     "cookie_section_2_item_3": "<strong>Cookie di funzionalità:</strong> utilizzati per ricordare le preferenze sulla lingua o le impostazioni dell'utente.",
     "cookie_section_2_item_4": "<strong>Memoria del dispositivo:</strong> per funzionare offline, le tue risoluzioni, le sessioni e le impostazioni vengono salvate nella memoria del browser o dell'app sul tuo dispositivo e sincronizzate con il tuo account.",
+    "cookie_section_2_item_5": "<strong>Cookie pubblicitari:</strong> Google può impostarli quando usi il sito senza un account, nei paesi in cui vengono mostrati annunci. Servono a limitare quante volte appare lo stesso annuncio e a preparare report aggregati. Gli annunci non sono personalizzati. Questi cookie non vengono impostati per gli iscritti né nell'app. <a href=\"https://policies.google.com/technologies/partner-sites\">Come Google usa queste informazioni</a>",
     "cookie_section_3_title": "3. Gestione dei cookie",
     "cookie_section_3_text": "Puoi rifiutare o eliminare i cookie modificando le impostazioni del tuo browser. Tuttavia, la disattivazione dei cookie potrebbe impedire il corretto funzionamento di alcune funzioni del nostro sito (es. rimanere connesso).",
     "cookie_contact": "Per maggiori informazioni o domande, puoi inviare un'email a <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>.",

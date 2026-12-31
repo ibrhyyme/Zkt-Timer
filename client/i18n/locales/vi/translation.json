@@ -1895,6 +1895,10 @@
     "social_login_enabled_desc": "Nút Apple và Google trên màn hình đăng nhập và đăng ký, cùng tính năng liên kết trong Tài khoản liên kết. Khi tắt, chỉ admin mới thấy. Trên app chỉ hiển thị ở các bản dựng mới có tích hợp plugin.",
     "solve_video_enabled": "Video lượt giải",
     "solve_video_enabled_desc": "Video điện thoại quay khi bạn giải bằng Rubik thông minh. Khi tắt, chỉ admin mới thấy nút camera.",
+    "guest_ads_enabled": "Quảng cáo cho khách",
+    "guest_ads_enabled_desc": "Hiển thị một quảng cáo trên trang web cho khách chưa có tài khoản. Không hiển thị ở Thổ Nhĩ Kỳ, châu Âu và trang tiếng Việt.",
+    "guest_ads_preview": "Hiện vị trí quảng cáo",
+    "guest_ads_preview_desc": "Đặt khung mẫu vào chỗ của từng quảng cáo trên màn hình này. Biến mất khi bạn tắt hoặc tải lại trang.",
     "solve_video_stats_summary": "Đã chia sẻ: {{shared}} · Đã lưu vào thư viện: {{saved}}",
     "panel_hint": "Thay đổi sẽ áp dụng cho mọi người trong vòng 60 giây. Các trang bạn tắt vẫn mở cho admin.",
     "loading": "Đang tải...",
@@ -4557,7 +4561,7 @@
       {
         "id": "pricing",
         "q": "Dùng ZKT Timer có mất phí không?",
-        "a": "Bạn có thể đăng ký và trải nghiệm trọn vẹn các tính năng cốt lõi hoàn toàn miễn phí: timer, scramble chuẩn WCA, thống kê, phòng đấu trực tuyến, bảng xếp hạng và trình luyện tập công thức. Gói Pro sẽ mở khóa thêm thống kê chuyên sâu, không giới hạn phiên giải, xuất PDF, giao diện Premium và hỗ trợ ưu tiên. Ứng dụng hoàn toàn không có quảng cáo."
+        "a": "Bạn có thể đăng ký và trải nghiệm trọn vẹn các tính năng cốt lõi hoàn toàn miễn phí: timer, scramble chuẩn WCA, thống kê, phòng đấu trực tuyến, bảng xếp hạng và trình luyện tập công thức. Gói Pro sẽ mở khóa thêm thống kê chuyên sâu, không giới hạn phiên giải, xuất PDF, giao diện Premium và hỗ trợ ưu tiên. Thành viên và người dùng ứng dụng không thấy quảng cáo. Trên trang web, khách chưa có tài khoản sẽ thấy quảng cáo ở một số quốc gia."
       },
       {
         "id": "mobile-apps",
@@ -5583,8 +5587,9 @@
     "section_5_item_7": "YouTube (Google) khi bạn phát nhạc trong phòng: tìm kiếm của bạn đi qua máy chủ của chúng tôi; khi bạn chọn một bài hát, trình phát sẽ tải trực tiếp từ youtube-nocookie.com, đồng thời địa chỉ IP và thông tin thiết bị của bạn sẽ gửi đến YouTube,",
     "section_5_item_8": "OpenStreetMap Nominatim khi bạn tìm kiếm địa điểm trong giải đấu: tìm kiếm của bạn đi qua máy chủ của chúng tôi và địa chỉ IP của bạn sẽ không bị chia sẻ,",
     "section_5_item_9": "KLIPY khi bạn tìm kiếm GIF trong tin nhắn hoặc chat phòng, hoặc xem GIF do người khác gửi: nội dung tìm kiếm và ngôn ngữ ứng dụng được gửi thẳng từ thiết bị của bạn đến KLIPY, ảnh GIF được tải từ máy chủ của KLIPY và KLIPY sẽ nhận địa chỉ IP của bạn; không có thông tin tài khoản nào được chia sẻ và tin nhắn chỉ lưu mã định danh của GIF,",
+    "section_5_item_10": "Google (AdSense) khi bạn dùng trang web mà không có tài khoản, tại các quốc gia có hiển thị quảng cáo: quảng cáo được tải trực tiếp từ Google, và địa chỉ IP, thông tin thiết bị và trình duyệt cùng địa chỉ trang bạn mở sẽ được gửi đến Google; quảng cáo không được cá nhân hóa và các lượt giải của bạn không được chuyển đi,",
     "section_5_footer": "tuân thủ theo Điều 8 và 9 của KVKK.",
-    "section_5_international": "Do một số nhà cung cấp dịch vụ có máy chủ hoặc trụ sở ở nước ngoài (Liên minh Châu Âu và Hoa Kỳ), dữ liệu của bạn có thể được chuyển ra nước ngoài theo đúng các điều kiện của Điều 9 KVKK (quyết định mức độ bảo vệ thỏa đáng, các biện pháp bảo đảm thích hợp như hợp đồng tiêu chuẩn, hoặc chuyển giao không thường xuyên). Ngoài các trường hợp này, không có dữ liệu nào được chuyển giao cho bên thứ ba, bán hoặc chia sẻ cho mục đích quảng cáo; trang web và ứng dụng hoàn toàn không chứa mã quảng cáo hay theo dõi. Ngoại lệ duy nhất là tính năng phát nhạc trong phòng: khi bạn chọn một bài hát, mã riêng của YouTube sẽ chạy và các quy tắc quyền riêng tư của YouTube sẽ được áp dụng.",
+    "section_5_international": "Do một số nhà cung cấp dịch vụ có máy chủ hoặc trụ sở ở nước ngoài (Liên minh Châu Âu và Hoa Kỳ), dữ liệu của bạn có thể được chuyển ra nước ngoài theo đúng các điều kiện của Điều 9 KVKK (quyết định mức độ bảo vệ thỏa đáng, các biện pháp bảo đảm thích hợp như hợp đồng tiêu chuẩn, hoặc chuyển giao không thường xuyên). Ngoài các trường hợp này, không có dữ liệu nào được chuyển giao cho bên thứ ba và dữ liệu của bạn không bị bán. Thành viên và người dùng ứng dụng không bị hiển thị quảng cáo; trang web và ứng dụng không chứa mã theo dõi. Có hai ngoại lệ: khi bạn dùng trang web mà không có tài khoản, mã quảng cáo của Google sẽ chạy tại các quốc gia có hiển thị quảng cáo; khi bạn chọn một bài hát trong phòng, mã của YouTube sẽ chạy. Trong các trường hợp này, quy tắc quyền riêng tư của Google và YouTube sẽ được áp dụng.",
     "public_title": "6. Thông tin công khai",
     "public_text": "Do các tính năng cộng đồng của nền tảng, những thông tin sau đây có thể được người dùng khác và khách truy cập nhìn thấy:",
     "public_item_1": "Tên người dùng, ảnh đại diện, ảnh bìa, tiểu sử, liên kết mạng xã hội và WCA ID (nếu đã liên kết);",
@@ -5613,14 +5618,15 @@
     "section_6_item_8": "Yêu cầu bồi thường thiệt hại phát sinh từ việc xử lý dữ liệu cá nhân trái pháp luật.",
     "section_6_contact": "Để thực hiện các quyền này, hãy gửi yêu cầu từ địa chỉ email đã đăng ký tài khoản của bạn tới <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Yêu cầu của bạn sẽ được phản hồi miễn phí muộn nhất trong vòng 30 ngày. Nếu yêu cầu bị từ chối, bạn thấy câu trả lời chưa thỏa đáng hoặc không được trả lời kịp thời, bạn có thể gửi khiếu nại lên Hội đồng Bảo vệ Dữ liệu Cá nhân Thổ Nhĩ Kỳ (Hội đồng KVKK).",
     "cookie_title": "Chính sách Cookie",
-    "cookie_intro": "ZKT Timer chỉ sử dụng cookie và bộ nhớ thiết bị cần thiết để dịch vụ hoạt động. Không có cookie quảng cáo hay theo dõi nào được sử dụng. Ngoại lệ duy nhất: khi bạn chọn một bài hát trong phòng, trình phát YouTube mở ra có thể sử dụng cookie hoặc bộ nhớ riêng của họ.",
+    "cookie_intro": "ZKT Timer chỉ dùng cookie và bộ nhớ thiết bị của mình để dịch vụ hoạt động, không dùng cho quảng cáo hay theo dõi. Cookie hoặc bộ nhớ của công ty khác có thể được dùng trong hai trường hợp: trong quảng cáo Google hiển thị trên trang web cho khách chưa có tài khoản, và trong trình phát YouTube mở ra khi bạn chọn một bài hát trong phòng.",
     "cookie_section_1_title": "1. Cookie là gì?",
     "cookie_section_1_text": "Cookie là các tệp văn bản nhỏ được lưu trên thiết bị hoặc máy chủ mạng của bạn thông qua trình duyệt bởi các trang web bạn truy cập.",
     "cookie_section_2_title": "2. Các loại cookie được sử dụng",
     "cookie_section_2_item_1": "<strong>Cookie thiết yếu:</strong> Cần thiết cho hoạt động bình thường của trang web (ví dụ: đăng nhập, bảo mật). Bạn không thể sử dụng các tính năng của trang web nếu thiếu các cookie này.",
-    "cookie_section_2_item_2": "<strong>Đo lường:</strong> Thống kê lượt truy cập được theo dõi bằng công cụ đo lường không dùng cookie và không định danh bất kỳ ai. Không dùng cookie phân tích hoặc quảng cáo.",
+    "cookie_section_2_item_2": "<strong>Đo lường:</strong> Thống kê lượt truy cập được theo dõi bằng công cụ đo lường không dùng cookie và không định danh bất kỳ ai. Không dùng cookie phân tích.",
     "cookie_section_2_item_3": "<strong>Cookie chức năng:</strong> Dùng để ghi nhớ tùy chọn ngôn ngữ hoặc cài đặt người dùng của bạn.",
     "cookie_section_2_item_4": "<strong>Bộ nhớ thiết bị:</strong> Để hoạt động ngoại tuyến, các lượt giải, phiên và cài đặt của bạn được lưu trong bộ nhớ trình duyệt hoặc bộ nhớ ứng dụng trên thiết bị và đồng bộ hóa với tài khoản của bạn.",
+    "cookie_section_2_item_5": "<strong>Cookie quảng cáo:</strong> Google có thể đặt các cookie này khi bạn dùng trang web mà không có tài khoản, tại các quốc gia có hiển thị quảng cáo. Chúng được dùng để giới hạn số lần hiển thị cùng một quảng cáo và lập báo cáo tổng hợp. Quảng cáo không được cá nhân hóa. Thành viên và người dùng ứng dụng không bị đặt các cookie này. <a href=\"https://policies.google.com/technologies/partner-sites\">Google sử dụng thông tin này như thế nào</a>",
     "cookie_section_3_title": "3. Quản lý cookie",
     "cookie_section_3_text": "Bạn có thể từ chối hoặc xóa cookie bằng cách thay đổi cài đặt trình duyệt. Tuy nhiên, việc tắt cookie có thể khiến một số tính năng trên trang (ví dụ: duy trì đăng nhập) không hoạt động bình thường.",
     "cookie_contact": "Để biết thêm thông tin hoặc có thắc mắc, bạn có thể gửi email tới <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>.",
@@ -7104,6 +7110,9 @@
   },
   "save_file": {
     "open_failed": "Tệp đã được lưu nhưng không có ứng dụng nào trên thiết bị này mở được."
+  },
+  "guest_ad": {
+    "signup": "<1>Đăng ký</1> để trải nghiệm tốt hơn, không quảng cáo"
   },
   "help": {
     "title": "Trợ giúp",

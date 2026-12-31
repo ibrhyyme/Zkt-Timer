@@ -24,6 +24,7 @@ import {categoryToSlug} from '../../../../util/trainer/url/category_slug';
 import {buildAlgorithmsPath, keepLanguageParam} from '../../../../util/trainer/url/trainer_url';
 import InfoSections from '../../../common/info_sections/InfoSections';
 import '../../../common/info_sections/InfoSections.scss';
+import PageAd from '../../../layout/guest_ad/PageAd';
 import {useTrainerContext} from '../../TrainerContext';
 import {getSavedAlgorithms, useAlgorithmData} from '../../hooks/useAlgorithmData';
 import {studySwitchPlacement} from '../../hub/hub_rules';
@@ -227,6 +228,7 @@ export default function AlgorithmSelector() {
 							</nav>
 						) : null}
 					</div>
+					<PageAd />
 				</div>
 			</div>
 			<StudyBar

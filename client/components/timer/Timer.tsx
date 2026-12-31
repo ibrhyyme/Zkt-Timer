@@ -26,6 +26,8 @@ import LanguageSwitchCard from './language_switch_card/LanguageSwitchCard';
 import OtherDevicesCard from './other_devices_card/OtherDevicesCard';
 import FirstRunLabels from './first_run/FirstRunLabels';
 import HomeInfo from './home_info/HomeInfo';
+import PhoneAd from './guest_ad/PhoneAd';
+import DesktopAd from './guest_ad/DesktopAd';
 import { isPresetBackgroundId } from './timer_background/presets/preset_shaders';
 import { resolveTimerBackground } from '../../../shared/timer_background';
 import { smartCubePuzzleFor } from './helpers/util';
@@ -224,6 +226,10 @@ export default function Timer(props: TimerProps) {
 	const started = !!context.timeStartedAt || (virtualActive && !!context.virtualArmed);
 	const infoHidden = started || !!context.inInspection;
 
+	// The phone's ad has taken the place of the module boxes (guest_ad/PhoneAd.tsx).
+	const [adShown, setAdShown] = useState(false);
+	const guestAd = !!props.guestAd && !isStreamer && !reversed;
+
 	// The timer page does not scroll. With text under it (infoBelow) it does while nothing runs.
 	const modalOpen = !!useGeneral('modals')?.length;
 	const scrollLocked = !props.infoBelow || infoHidden || modalOpen;
@@ -324,7 +330,7 @@ export default function Timer(props: TimerProps) {
 
 	// New vertical layout for mobile
 	const mobileTimeBar = (
-		<div className={b('mobile-container')}>
+		<div className={b('mobile-container', { ad: adShown })}>
 			{/* Scrollable content area */}
 			<div className={b('mobile-layout', { manual: manualEntry })}>
 				{/* The page strip (app / signed-out). Wrapper skips it here: this fixed layer
@@ -396,8 +402,12 @@ export default function Timer(props: TimerProps) {
 				{/* +2 / DNF / lock / previous / next */}
 				<TimerControls />
 
-				{/* Middle panel - Last solves and Scramble visual */}
-				<Dashboard />
+				{/* Middle panel - Last solves and Scramble visual. A visitor's ad takes its place,
+				    under the averages; nothing over them moves. */}
+				{!adShown && <Dashboard />}
+				{guestAd && (
+					<PhoneAd shown={adShown} busy={infoHidden} running={started} onShown={setAdShown} />
+				)}
 			</div>
 
 			{/* Fixed bottom stats bar */}
@@ -579,6 +589,7 @@ export default function Timer(props: TimerProps) {
 				</TimerScaleContext.Provider>
 				{background}
 			</div>
+			{guestAd && !mobileMode && <DesktopAd stageRef={wrapperRef} busy={infoHidden} />}
 			{props.infoBelow && <HomeInfo strip={mobileMode} hidden={infoHidden} />}
 		</>
 	);

@@ -24,6 +24,7 @@ import { setStore } from './store';
 import { initApollo } from './api';
 import { installGlobalErrorHandlers, reportClientError } from '../util/crash/report';
 import CrashBoundary from './common/crash_boundary/CrashBoundary';
+import SignInApart from './layout/guest_ad/SignInApart';
 
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -63,7 +64,9 @@ const tree = (
 			<Provider store={store as any}>
 				<Router>
 					<DataProvider>
-						<Switch>{routes.map((route) => mapSingleRoute(route))}</Switch>
+						<SignInApart>
+							<Switch>{routes.map((route) => mapSingleRoute(route))}</Switch>
+						</SignInApart>
 					</DataProvider>
 				</Router>
 			</Provider>

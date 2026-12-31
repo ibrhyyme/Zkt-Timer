@@ -13,10 +13,13 @@ export interface HtmlPagePayload {
 	lang: string;
 	path: string;
 	hasLoadingCover: boolean;
+	/** Set on a page that may show the ad (util/security_headers.ts): every script tag needs it. */
+	nonce?: string;
 }
 
 export default (payload: HtmlPagePayload) => {
-	const { html, cleanState, helmet, distBase, resourceBase, cssFileName, jsFileName, lang, path, hasLoadingCover } = payload;
+	const { html, cleanState, helmet, distBase, resourceBase, cssFileName, jsFileName, lang, path, hasLoadingCover, nonce } = payload;
+	const nonceAttr = nonce ? ` nonce="${nonce}"` : '';
 
 	// Cache-busting: Browsers download new files at each deployment
 	const version = process.env.RELEASE_NAME || Date.now().toString();
@@ -30,7 +33,7 @@ export default (payload: HtmlPagePayload) => {
 
 	// The loading cover's cube starts with the HTML, not after the bundle has downloaded.
 	const bootCube = hasLoadingCover
-		? `<script>(${startBootCube.toString()})(document.querySelector('.zt-boot-cube'))</script>`
+		? `<script${nonceAttr}>(${startBootCube.toString()})(document.querySelector('.zt-boot-cube'))</script>`
 		: '';
 
 	// data-lang, data-path and data-release say what this HTML was rendered for; the client hydrates
@@ -46,7 +49,7 @@ export default (payload: HtmlPagePayload) => {
 				<meta charset="UTF-8" />
 				<meta name="google" content="notranslate">
 				<meta http-equiv="X-UA-Compatible" content="ie=edge" />
-				<script>try{var _t=JSON.parse(localStorage.getItem('zkt_theme')),_p=location.pathname.split('/')[1];if(_t&&['login','signup','wca-signup','zkt-signup','social-signup','welcome','links'].indexOf(_p)<0){var _h=document.documentElement,_s=_h.style;if(_t.bg)_s.setProperty('--background-color',_t.bg);if(_t.mod)_s.setProperty('--module-color',_t.mod);if(_t.btn)_s.setProperty('--button-color',_t.btn);if(_t.txt)_s.setProperty('--text-color',_t.txt);if(_t.pri)_s.setProperty('--primary-color',_t.pri);if(_t.sec)_s.setProperty('--secondary-color',_t.sec);_h.classList.add(_t.light?'theme-light':'theme-dark');}}catch(e){}</script>
+				<script${nonceAttr}>try{var _t=JSON.parse(localStorage.getItem('zkt_theme')),_p=location.pathname.split('/')[1];if(_t&&['login','signup','wca-signup','zkt-signup','social-signup','welcome','links'].indexOf(_p)<0){var _h=document.documentElement,_s=_h.style;if(_t.bg)_s.setProperty('--background-color',_t.bg);if(_t.mod)_s.setProperty('--module-color',_t.mod);if(_t.btn)_s.setProperty('--button-color',_t.btn);if(_t.txt)_s.setProperty('--text-color',_t.txt);if(_t.pri)_s.setProperty('--primary-color',_t.pri);if(_t.sec)_s.setProperty('--secondary-color',_t.sec);_h.classList.add(_t.light?'theme-light':'theme-dark');}}catch(e){}</script>
 				<link rel="stylesheet" href="${distBase}/${cssFileName}?v=${version}">
 				${localePreload}
 				<link rel="stylesheet" href="/public/cubing-icons/cubing-icons.css">
@@ -75,7 +78,7 @@ export default (payload: HtmlPagePayload) => {
 				<link rel="apple-touch-icon" sizes="167x167" href="${resourceBase}/images/apple-touch-icon.png?v=${version}">
 				<!-- iOS Launch Screen (Splash screen-like effect) -->
 				<link rel="apple-touch-startup-image" href="${resourceBase}/images/apple-touch-icon.png?v=${version}">
-				<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+				<script${nonceAttr} src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 				${helmet.title.toString()}
 				${helmet.meta.toString()}
 				${helmet.link.toString()}
@@ -86,13 +89,13 @@ export default (payload: HtmlPagePayload) => {
 				<div id="app" data-lang="${lang}" data-path="${encodeURIComponent(path)}" data-release="${process.env.RELEASE_NAME || '1.0'}">${html}</div>
 				${bootCube}
 			</body>
-			<script type="text/javascript">
+			<script${nonceAttr} type="text/javascript">
 				window.__STORE__ = ${cleanState};
 				window.__REVENUECAT_IOS_KEY__ = ${JSON.stringify(process.env.REVENUECAT_IOS_KEY || '')};
 				window.__REVENUECAT_ANDROID_KEY__ = ${JSON.stringify(process.env.REVENUECAT_ANDROID_KEY || '')};
 				window.__ASSET_VERSION__ = ${JSON.stringify(version)};
 			</script>
-			<script src="${distBase}/${jsFileName}?v=${version}"></script>
+			<script${nonceAttr} src="${distBase}/${jsFileName}?v=${version}"></script>
 		</html>
 	`;
 };

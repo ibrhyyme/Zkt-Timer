@@ -1895,6 +1895,10 @@
     "social_login_enabled_desc": "Tombol Apple dan Google di layar masuk dan daftar, serta penautan di Akun Terhubung. Saat nonaktif, hanya admin yang melihatnya. Di aplikasi hanya muncul pada versi baru dengan plugin tersebut.",
     "solve_video_enabled": "Video solve",
     "solve_video_enabled_desc": "Video yang direkam ponsel saat solve dengan smart cube. Saat nonaktif, hanya admin yang melihat tombol kamera.",
+    "guest_ads_enabled": "Iklan untuk tamu",
+    "guest_ads_enabled_desc": "Menampilkan satu iklan di situs web kepada pengunjung tanpa akun. Tidak tampil di Turki, Eropa, dan halaman bahasa Vietnam.",
+    "guest_ads_preview": "Tampilkan tempat iklan",
+    "guest_ads_preview_desc": "Menaruh kotak contoh di tempat setiap iklan pada layar ini. Hilang saat dimatikan atau halaman dimuat ulang.",
     "solve_video_stats_summary": "Dibagikan: {{shared}} · Disimpan ke galeri: {{saved}}",
     "panel_hint": "Perubahan diterapkan ke semua orang dalam 60 detik. Halaman yang dinonaktifkan tetap bisa dibuka oleh admin.",
     "loading": "Memuat...",
@@ -4557,7 +4561,7 @@
       {
         "id": "pricing",
         "q": "Apakah saya harus membayar untuk memakai ZKT Timer?",
-        "a": "Kamu bisa mendaftar dan menikmati fitur utama tanpa biaya: timer, scramble WCA, statistik, room balapan online, papan peringkat, dan algorithm trainer. Langganan Pro membuka statistik mendalam, sesi tanpa batas, ekspor PDF, tema premium, dan dukungan prioritas. Tanpa iklan sama sekali."
+        "a": "Kamu bisa mendaftar dan menikmati fitur utama tanpa biaya: timer, scramble WCA, statistik, room balapan online, papan peringkat, dan algorithm trainer. Langganan Pro membuka statistik mendalam, sesi tanpa batas, ekspor PDF, tema premium, dan dukungan prioritas. Anggota dan pengguna aplikasi tidak melihat iklan. Di situs web, pengunjung tanpa akun melihat iklan di beberapa negara."
       },
       {
         "id": "mobile-apps",
@@ -5123,6 +5127,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>Daftar</1> untuk pengalaman lebih baik tanpa iklan"
+  },
   "home_info": {
     "heading": "Cara kerja timer rubik",
     "strip": "Cara kerjanya",
@@ -5605,8 +5612,9 @@
     "section_5_item_7": "YouTube (Google) saat kamu memutar musik di room: pencarianmu melewati server kami; saat kamu memilih lagu, pemutar dimuat langsung dari youtube-nocookie.com dan alamat IP serta informasi perangkatmu sampai ke YouTube,",
     "section_5_item_8": "OpenStreetMap Nominatim saat kamu mencari lokasi di kompetisi: pencarianmu melewati server kami dan alamat IP kamu tidak diteruskan,",
     "section_5_item_9": "KLIPY saat kamu mencari GIF di perpesanan atau obrolan room, atau melihat GIF yang dikirim seseorang: teks pencarian dan bahasa aplikasi dikirim langsung dari perangkatmu ke KLIPY, GIF dimuat dari server KLIPY, dan alamat IP kamu sampai ke KLIPY; tidak ada informasi akun yang diteruskan, dan pesan hanya menyimpan pengidentifikasi GIF,",
+    "section_5_item_10": "Google (AdSense) saat kamu memakai situs web tanpa akun, di negara tempat iklan ditampilkan: iklan dimuat langsung dari Google, dan alamat IP, informasi perangkat dan browser, serta alamat halaman yang kamu buka sampai ke Google; iklannya tidak dipersonalisasi dan data solve kamu tidak diteruskan,",
     "section_5_footer": "sesuai dengan Pasal 8 dan 9 KVKK.",
-    "section_5_international": "Karena beberapa penyedia ini memiliki server atau kantor pusat di luar negeri (Uni Eropa dan AS), data kamu dapat ditransfer ke luar negeri sesuai dengan ketentuan KVKK Pasal 9 (keputusan kecukupan, perlindungan yang sesuai seperti kontrak standar, atau transfer berkala). Selain ini, tidak ada data yang ditransfer ke pihak ketiga mana pun, dijual, atau dibagikan untuk iklan; situs web dan aplikasi tidak mengandung iklan atau kode pelacak. Satu-satunya pengecualian adalah musik ruangan: saat kamu memilih lagu, kode YouTube sendiri akan berjalan dan aturan privasi YouTube berlaku.",
+    "section_5_international": "Karena beberapa penyedia ini memiliki server atau kantor pusat di luar negeri (Uni Eropa dan AS), data kamu dapat ditransfer ke luar negeri sesuai dengan ketentuan KVKK Pasal 9 (keputusan kecukupan, perlindungan yang sesuai seperti kontrak standar, atau transfer berkala). Selain ini, tidak ada data yang ditransfer ke pihak ketiga mana pun dan data kamu tidak dijual. Anggota dan pengguna aplikasi tidak ditampilkan iklan; situs web dan aplikasi tidak mengandung kode pelacak. Ada dua pengecualian: saat kamu memakai situs web tanpa akun, kode iklan Google berjalan di negara tempat iklan ditampilkan; saat kamu memilih lagu di ruangan, kode YouTube berjalan. Dalam hal ini aturan privasi Google dan YouTube berlaku.",
     "public_title": "6. Informasi Publik",
     "public_text": "Karena fitur komunitas platform ini, hal-hal berikut dapat dilihat oleh pengguna lain dan pengunjung:",
     "public_item_1": "Nama pengguna, foto profil, gambar sampul, bio, tautan media sosial kamu, dan jika ditautkan, WCA ID kamu;",
@@ -5635,14 +5643,15 @@
     "section_6_item_8": "Menuntut ganti rugi atas kerugian yang timbul akibat pemrosesan data pribadi yang melanggar hukum.",
     "section_6_contact": "Untuk menggunakan hak-hak ini, kirimkan permintaanmu dari alamat email yang terdaftar di akunmu ke <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Permintaanmu akan dijawab secara gratis paling lambat dalam 30 hari. Jika permintaanmu ditolak, kamu merasa jawabannya kurang memuaskan, atau tidak dijawab tepat waktu, kamu dapat mengajukan keluhan ke Dewan Perlindungan Data Pribadi Turki (Dewan KVKK).",
     "cookie_title": "Kebijakan Cookie",
-    "cookie_intro": "ZKT Timer hanya menggunakan cookie dan penyimpanan perangkat yang diperlukan agar layanan dapat berfungsi. Tidak ada cookie iklan atau pelacak yang digunakan. Satu pengecualian: saat kamu memilih lagu di ruangan, pemutar YouTube yang terbuka mungkin menggunakan cookie atau penyimpanannya sendiri.",
+    "cookie_intro": "ZKT Timer memakai cookie dan penyimpanan perangkatnya sendiri hanya agar layanan berfungsi, bukan untuk iklan atau pelacakan. Cookie atau penyimpanan milik perusahaan lain dapat digunakan dalam dua hal: pada iklan Google yang ditampilkan di situs web kepada pengunjung tanpa akun, dan pada pemutar YouTube yang terbuka saat kamu memilih lagu di ruangan.",
     "cookie_section_1_title": "1. Apa Itu Cookie?",
     "cookie_section_1_text": "Cookie adalah file teks kecil yang disimpan di perangkat atau server jaringanmu melalui browsermu oleh situs web yang kamu kunjungi.",
     "cookie_section_2_title": "2. Jenis Cookie yang Digunakan",
     "cookie_section_2_item_1": "<strong>Cookie Penting:</strong> Diperlukan agar situs web berfungsi dengan baik (misalnya, login, keamanan). Kamu tidak dapat menggunakan fitur situs tanpa cookie ini.",
-    "cookie_section_2_item_2": "<strong>Pengukuran:</strong> Statistik kunjungan disimpan dengan alat pengukuran yang tidak menggunakan cookie dan tidak mengidentifikasi siapa pun. Tidak ada cookie analitik atau iklan yang digunakan.",
+    "cookie_section_2_item_2": "<strong>Pengukuran:</strong> Statistik kunjungan disimpan dengan alat pengukuran yang tidak menggunakan cookie dan tidak mengidentifikasi siapa pun. Tidak ada cookie analitik yang digunakan.",
     "cookie_section_2_item_3": "<strong>Cookie Fungsionalitas:</strong> Digunakan untuk mengingat preferensi bahasa atau pengaturan pengguna.",
     "cookie_section_2_item_4": "<strong>Penyimpanan Perangkat:</strong> Agar dapat berfungsi offline, solve, sesi, dan pengaturanmu disimpan di penyimpanan browser atau aplikasi pada perangkatmu dan disinkronkan dengan akunmu.",
+    "cookie_section_2_item_5": "<strong>Cookie Iklan:</strong> Google dapat menyimpannya saat kamu memakai situs web tanpa akun, di negara tempat iklan ditampilkan. Cookie ini dipakai untuk membatasi seberapa sering iklan yang sama muncul dan untuk menyusun laporan gabungan. Iklannya tidak dipersonalisasi. Anggota dan pengguna aplikasi tidak mendapat cookie ini. <a href=\"https://policies.google.com/technologies/partner-sites\">Cara Google menggunakan informasi ini</a>",
     "cookie_section_3_title": "3. Mengelola Cookie",
     "cookie_section_3_text": "Kamu dapat menolak atau menghapus cookie dengan mengubah pengaturan browser. Namun, menonaktifkan cookie dapat membuat beberapa fitur situs kami (misalnya, tetap login) tidak berfungsi dengan baik.",
     "cookie_contact": "Untuk informasi lebih lanjut atau pertanyaan, kamu dapat mengirim email ke <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>.",

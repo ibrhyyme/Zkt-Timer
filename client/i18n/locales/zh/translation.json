@@ -1895,6 +1895,10 @@
     "social_login_enabled_desc": "登录和注册页面的 Apple 和 Google 按钮，以及“已关联账号”中的关联。关闭时只有管理员可见。在应用中只出现在带插件的新版本里。",
     "solve_video_enabled": "复原视频",
     "solve_video_enabled_desc": "用智能魔方复原时手机录制的视频。关闭时只有管理员能看到相机按钮。",
+    "guest_ads_enabled": "访客广告",
+    "guest_ads_enabled_desc": "在网站上向未注册的访客展示一个广告。土耳其、欧洲和越南语页面不展示。",
+    "guest_ads_preview": "显示广告位置",
+    "guest_ads_preview_desc": "在此屏幕的广告位置放置示例框。关闭或刷新页面后消失。",
     "solve_video_stats_summary": "已分享：{{shared}} · 已保存到相册：{{saved}}",
     "panel_hint": "更改最多 60 秒内对所有人生效。关闭的页面对管理员仍然开放。",
     "loading": "加载中...",
@@ -4558,7 +4562,7 @@
       {
         "id": "pricing",
         "q": "使用 ZKT Timer 需要付费吗？",
-        "a": "您可以注册并立即开始使用核心体验：计时器、WCA 打乱、统计、在线竞速房间、排行榜和公式训练器。Pro 会员可解锁高级统计、无限会话、PDF 导出、高级主题和优先支持。没有广告。"
+        "a": "您可以注册并立即开始使用核心体验：计时器、WCA 打乱、统计、在线竞速房间、排行榜和公式训练器。Pro 会员可解锁高级统计、无限会话、PDF 导出、高级主题和优先支持。会员和应用用户不会看到广告。在网站上，部分国家/地区的未注册访客会看到广告。"
       },
       {
         "id": "mobile-apps",
@@ -5124,6 +5128,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>注册</1>即可享受无广告的更好体验"
+  },
   "home_info": {
     "heading": "魔方计时器怎么用",
     "strip": "怎么用",
@@ -5606,8 +5613,9 @@
     "section_5_item_7": "您在房间中播放音乐时的 YouTube（Google）：您的搜索通过我们的服务器转发；选择歌曲后，播放器直接从 youtube-nocookie.com 加载，您的IP地址和设备信息会到达 YouTube，",
     "section_5_item_8": "您在比赛中搜索地点时的 OpenStreetMap Nominatim：您的搜索通过我们的服务器转发，不会传递您的IP地址，",
     "section_5_item_9": "您在私信或房间聊天中搜索 GIF，或查看他人发送的 GIF 时的 KLIPY：您的搜索内容和应用语言会从您的设备直接发送给 KLIPY，GIF 从 KLIPY 的服务器加载，您的 IP 地址会被 KLIPY 获知；不会传递任何账户信息，消息中只保存 GIF 的标识符，",
+    "section_5_item_10": "Google（AdSense）：您在未注册的情况下使用网站时，在展示广告的国家/地区，广告直接从 Google 加载，您的IP地址、设备和浏览器信息以及您打开的页面地址会到达 Google；广告并非个性化广告，您的还原成绩不会被传输，",
     "section_5_footer": "符合KVKK第8条和第9条的规定。",
-    "section_5_international": "由于其中部分服务提供商的服务器或总部位于境外（欧盟和美国），您的数据可能依照KVKK第9条规定的条件（充分性认定、标准合同等适当保障措施或偶发传输）被传输至境外。除上述情形外，数据不会传输给任何第三方，不会出售，也不会用于广告；网站和应用中不含任何广告或追踪代码。此说明的唯一例外是房间音乐：您选择歌曲后，YouTube 自身的代码会运行，并适用 YouTube 自身的隐私规则。",
+    "section_5_international": "由于其中部分服务提供商的服务器或总部位于境外（欧盟和美国），您的数据可能依照KVKK第9条规定的条件（充分性认定、标准合同等适当保障措施或偶发传输）被传输至境外。除上述情形外，数据不会传输给任何第三方，您的数据也不会被出售。会员和应用用户不会看到广告；网站和应用中不含追踪代码。此说明有两个例外：您在未注册的情况下使用网站时，在展示广告的国家/地区会运行 Google 的广告代码；您在房间中选择歌曲时会运行 YouTube 的代码。在这些情况下，适用 Google 和 YouTube 自身的隐私规则。",
     "public_title": "6. 公开信息",
     "public_text": "基于平台的社区功能，以下信息可被其他用户和访客看到：",
     "public_item_1": "您的用户名、头像、封面图片、个人简介、社交媒体链接，以及（如已关联）您的WCA ID；",
@@ -5636,14 +5644,15 @@
     "section_6_item_8": "要求赔偿因非法处理个人数据而造成的损害。",
     "section_6_contact": "如需行使上述权利，请使用您账户注册的电子邮件地址将请求发送至 <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>。我们将在最迟30天内免费答复。如您的请求被拒绝、您认为答复不充分或未在期限内得到答复，您可以向土耳其个人数据保护委员会（KVKK委员会）投诉。",
     "cookie_title": "Cookie政策",
-    "cookie_intro": "ZKT Timer 仅使用服务运行所必需的Cookie和设备存储，不使用任何广告或追踪Cookie。唯一的例外：您在房间中选择歌曲后，打开的 YouTube 播放器可能会使用其自身的Cookie或存储。",
+    "cookie_intro": "ZKT Timer 仅为使服务正常运行而使用自身的Cookie和设备存储，不用于广告或追踪。其他公司的Cookie或存储可能在两种情况下使用：网站向未注册访客展示的 Google 广告，以及您在房间中选择歌曲后打开的 YouTube 播放器。",
     "cookie_section_1_title": "1. 什么是Cookie？",
     "cookie_section_1_text": "Cookie是您访问的网站通过您的浏览器存储在您的设备或网络服务器上的小型文本文件。",
     "cookie_section_2_title": "2. 使用的Cookie类型",
     "cookie_section_2_item_1": "<strong>必需Cookie：</strong>网站正常运行所必需的（例如，登录、安全）。没有这些Cookie，您将无法使用网站功能。",
-    "cookie_section_2_item_2": "<strong>统计：</strong>访问统计通过一种不使用Cookie、不识别任何个人的统计工具进行。不使用分析或广告Cookie。",
+    "cookie_section_2_item_2": "<strong>统计：</strong>访问统计通过一种不使用Cookie、不识别任何个人的统计工具进行。不使用分析Cookie。",
     "cookie_section_2_item_3": "<strong>功能性Cookie：</strong>用于记住语言偏好或用户设置。",
     "cookie_section_2_item_4": "<strong>设备存储：</strong>为支持离线使用，您的还原记录、会话和设置保存在您设备上的浏览器或应用存储中，并与您的账户同步。",
+    "cookie_section_2_item_5": "<strong>广告Cookie：</strong>您在未注册的情况下使用网站时，在展示广告的国家/地区，Google 可能会设置此类Cookie。它们用于限制同一广告的展示次数以及生成汇总报告。广告并非个性化广告。会员和应用用户不会被设置这些Cookie。<a href=\"https://policies.google.com/technologies/partner-sites\">Google 如何使用这些信息</a>",
     "cookie_section_3_title": "3. 管理Cookie",
     "cookie_section_3_text": "您可以通过更改浏览器设置来拒绝或删除Cookie。但是，禁用Cookie可能会导致我们网站的某些功能（例如，保持登录状态）无法正常运行。",
     "cookie_contact": "如需更多信息或有疑问，请发送电子邮件至<a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>。",

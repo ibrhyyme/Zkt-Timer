@@ -91,6 +91,7 @@ export default function Privacy() {
 				<li>{t('privacy.section_5_item_7')}</li>
 				<li>{t('privacy.section_5_item_8')}</li>
 				<li>{t('privacy.section_5_item_9')}</li>
+				<li>{t('privacy.section_5_item_10')}</li>
 			</ul>
 			<p>{t('privacy.section_5_footer')}</p>
 			<p>{t('privacy.section_5_international')}</p>
@@ -160,6 +161,7 @@ export default function Privacy() {
 				<li dangerouslySetInnerHTML={{__html: t('privacy.cookie_section_2_item_2')}} />
 				<li dangerouslySetInnerHTML={{__html: t('privacy.cookie_section_2_item_3')}} />
 				<li dangerouslySetInnerHTML={{__html: t('privacy.cookie_section_2_item_4')}} />
+				<li dangerouslySetInnerHTML={{__html: t('privacy.cookie_section_2_item_5')}} />
 			</ul>
 
 			<h2>{t('privacy.cookie_section_3_title')}</h2>

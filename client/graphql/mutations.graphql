@@ -63,6 +63,7 @@ mutation updateSiteConfig($input: UpdateSiteConfigInput!) {
 		welcome_message_enabled
 		social_login_enabled
 		solve_video_enabled
+		guest_ads_enabled
 		featureOverrides {
 			feature
 			mode

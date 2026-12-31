@@ -54,6 +54,8 @@ export interface TimerProps {
 	matchMode?: boolean;
 	/** Text about the app under the timer (home_info/HomeInfo.tsx): the page scrolls while nothing runs. */
 	infoBelow?: boolean;
+	/** The main timer: a signed-out visitor may see the ad here (guest_ad/). */
+	guestAd?: boolean;
 
 	solvesFilter: Partial<Solve>;
 	solvesSaveOverride?: Partial<Solve>;

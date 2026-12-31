@@ -38,6 +38,7 @@ import {menuPath} from '../../../shared/seo_language';
 import Header from '../layout/header/Header';
 import PageTitle from '../common/page_title/PageTitle';
 import HeaderNav from '../layout/header_nav/HeaderNav';
+import PageAd from '../layout/guest_ad/PageAd';
 import HelpNav from './HelpNav';
 import {DesktopLayoutDiagram, MobileNotchDiagram} from './diagrams/LayoutDiagrams';
 import {useScrollSpy} from '../../util/hooks/useScrollSpy';
@@ -451,6 +452,7 @@ export default function Help() {
 							<Section key={def.id} def={def} faq={faq} query={trimmedQuery} cameraAllowed={cameraAllowed} />
 						))
 					)}
+					<PageAd />
 				</div>
 			</div>
 			</div>

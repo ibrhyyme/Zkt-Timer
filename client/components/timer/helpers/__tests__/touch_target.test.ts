@@ -121,6 +121,12 @@ describe('classifyTouchTarget', () => {
 		expect(classifyTouchTarget(chain(...strip)).blocked).toBe(true);
 	});
 
+	it('the ad under the phone timer never drives the timer, nor does the space around it', () => {
+		const ad = ['zt-timer', 'zt-timer__mobile-layout', 'zt-guest-ad zt-guest-ad--phone', 'zt-guest-ad__inner'];
+		expect(classifyTouchTarget(chain(...ad)).blocked).toBe(true);
+		expect(classifyTouchTarget(chain(...ad, 'zt-guest-ad__box')).blocked).toBe(true);
+	});
+
 	it('blocks a link anywhere in the timer, so its click survives', () => {
 		const info = classifyTouchTarget(chain(...desktopMain, 'a:', 'span:'));
 

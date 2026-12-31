@@ -1,4 +1,5 @@
 import React, { ReactNode } from 'react';
+import { randomBytes } from 'crypto';
 import { thunk } from 'redux-thunk';
 import ReactDOM from 'react-dom/server';
 import promise from 'redux-promise-middleware';
@@ -26,6 +27,8 @@ import { LANGUAGE_QUERY_PARAM, languageFromQuery } from '../shared/seo_language'
 import { LANGUAGE_SWITCH_KEY, NO_LANGUAGE_SWITCH, pickLanguageSwitch } from '../shared/language_switch';
 import { seedBattleLaunch } from './services/battle_launch_ssr';
 import { seedSiteConfig } from './services/site_config_ssr';
+import { guestAdsAllowed } from './services/guest_ads';
+import { setAdPageHeaders } from './util/security_headers';
 import { seedTrainerCategory } from './services/trainer_category_ssr';
 import { TRAINER_CATEGORY_ROUTE } from '../client/util/trainer/category_seo';
 
@@ -44,7 +47,7 @@ function safeStringify(object) {
 		.replace(/\u2029/g, '\\u2029');
 }
 
-function renderFullPage(html, helmet, preloadedState, path: string, lang: string = 'en', hasLoadingCover: boolean) {
+function renderFullPage(html, helmet, preloadedState, path: string, lang: string = 'en', hasLoadingCover: boolean, nonce?: string) {
 	let cleanState = JSON.stringify(preloadedState).replace(/</g, '\\u003c');
 	cleanState = safeStringify(cleanState);
 
@@ -61,6 +64,7 @@ function renderFullPage(html, helmet, preloadedState, path: string, lang: string
 		lang,
 		path,
 		hasLoadingCover,
+		nonce,
 	};
 
 	return htmlTemplate(payload);
@@ -99,7 +103,7 @@ function SsrMetaTags({meta, path}: {meta: SsrMeta; path: string}) {
 	);
 }
 
-function createComponents(req, store, route?: PageContext) {
+function createComponents(req, store, route?: PageContext, nonce?: string) {
 	// Detect language from cookie for SSR
 	const lng = matchSupportedLanguage(req.cookies?.zkt_language) || FALLBACK_LANGUAGE;
 	const i18nInstance = createI18nInstance(lng);
@@ -153,9 +157,18 @@ function createComponents(req, store, route?: PageContext) {
 	// The page shell is minified, React's markup goes in untouched (see minify_page.ts).
 	const hasLoadingCover = markup.includes('zt-boot-cube');
 	return minifyPage(
-		(appMarkup) => renderFullPage(appMarkup, helmet, preloaded, req.url.split('?')[0], lng, hasLoadingCover),
+		(appMarkup) => renderFullPage(appMarkup, helmet, preloaded, req.url.split('?')[0], lng, hasLoadingCover, nonce),
 		markup
 	);
+}
+
+/**
+ * Pages whose headers let the ad in. The policy comes with the first page and stays while the
+ * visitor moves around the app, so it covers the whole app shell, ad or not. The pages outside it
+ * (sign-in, sign-in returns, legal texts) keep the usual policy; /help is outside and has an ad.
+ */
+function pageMayShowAd(route: PageContext): boolean {
+	return !route.standalone || route.path === '/help';
 }
 
 function appUseRouteForPage(routePath, route: PageContext) {
@@ -273,7 +286,8 @@ function appUseRouteForPage(routePath, route: PageContext) {
 		}
 
 		// Initiates the whole store
-		const html = createComponents(req, store, route);
+		const nonce = pageMayShowAd(route) && (await guestAdsAllowed(req)) ? randomBytes(16).toString('base64') : undefined;
+		const html = createComponents(req, store, route, nonce);
 
 		if (!code) {
 			code = 500;
@@ -290,6 +304,7 @@ function appUseRouteForPage(routePath, route: PageContext) {
 					? 'private, no-store'
 					: 'public, s-maxage=300, max-age=60, stale-while-revalidate=30'
 			);
+			if (nonce) setAdPageHeaders(res, nonce);
 			res.status(code).send(html);
 		}
 	});

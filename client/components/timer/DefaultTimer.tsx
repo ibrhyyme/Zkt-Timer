@@ -46,5 +46,5 @@ export default function DefaultTimer() {
 		return filter;
 	}, [sessionId, cubeType, scrambleSubset]);
 
-	return <Timer solvesFilter={timerSolveData} infoBelow={infoBelow} />;
+	return <Timer solvesFilter={timerSolveData} infoBelow={infoBelow} guestAd />;
 }

@@ -1895,6 +1895,10 @@
     "social_login_enabled_desc": "Butang Apple dan Google pada skrin log masuk dan pendaftaran, serta pemautan dalam Akaun Terpaut. Semasa ditutup, hanya admin nampak butang ini. Dalam aplikasi, butang hanya muncul pada versi binaan baharu yang menyertakan pemalam ini.",
     "solve_video_enabled": "Video solve",
     "solve_video_enabled_desc": "Video yang dirakam telefon semasa solve dengan smart cube. Semasa ditutup, hanya admin nampak butang kamera.",
+    "guest_ads_enabled": "Iklan untuk tetamu",
+    "guest_ads_enabled_desc": "Memaparkan satu iklan di laman web kepada pelawat tanpa akaun. Tidak dipaparkan di Türkiye, Eropah dan halaman bahasa Vietnam.",
+    "guest_ads_preview": "Tunjukkan tempat iklan",
+    "guest_ads_preview_desc": "Meletakkan kotak contoh di tempat setiap iklan pada skrin ini. Hilang apabila dimatikan atau halaman dimuat semula.",
     "solve_video_stats_summary": "Dikongsi: {{shared}} · Disimpan ke galeri: {{saved}}",
     "panel_hint": "Perubahan akan sampai kepada semua pengguna dalam 60 saat. Halaman yang anda matikan tetap terbuka untuk admin.",
     "loading": "Memuatkan...",
@@ -4557,7 +4561,7 @@
       {
         "id": "pricing",
         "q": "Adakah saya perlu membayar untuk menggunakan ZKT Timer?",
-        "a": "Anda boleh mendaftar dan menggunakan fungsi utama secara percuma: timer, scramble WCA, statistik, bilik perlumbaan online, papan pendahulu dan algorithm trainer. Langganan Pro membuka statistik lanjutan, sesi tanpa had, eksport PDF, tema premium dan sokongan keutamaan. Tiada iklan sama sekali."
+        "a": "Anda boleh mendaftar dan menggunakan fungsi utama secara percuma: timer, scramble WCA, statistik, bilik perlumbaan online, papan pendahulu dan algorithm trainer. Langganan Pro membuka statistik lanjutan, sesi tanpa had, eksport PDF, tema premium dan sokongan keutamaan. Ahli dan pengguna aplikasi tidak melihat iklan. Di laman web, pelawat tanpa akaun melihat iklan di sesetengah negara."
       },
       {
         "id": "mobile-apps",
@@ -5123,6 +5127,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>Daftar</1> untuk pengalaman lebih baik tanpa iklan"
+  },
   "home_info": {
     "heading": "Cara timer kiub ini berfungsi",
     "strip": "Cara ia berfungsi",
@@ -5605,8 +5612,9 @@
     "section_5_item_7": "YouTube (Google) apabila anda memainkan muzik di dalam bilik: carian anda melalui pelayan kami; apabila anda memilih lagu, pemain dimuatkan terus daripada youtube-nocookie.com dan alamat IP serta maklumat peranti anda sampai ke YouTube,",
     "section_5_item_8": "OpenStreetMap Nominatim apabila anda mencari lokasi dalam pertandingan: carian anda melalui pelayan kami dan alamat IP anda tidak diteruskan,",
     "section_5_item_9": "KLIPY apabila anda mencari GIF dalam mesej atau sembang bilik, atau melihat GIF yang dihantar oleh seseorang: teks carian dan bahasa aplikasi dihantar terus dari peranti anda ke KLIPY, GIF dimuatkan dari pelayan KLIPY dan alamat IP anda sampai ke KLIPY; tiada maklumat akaun yang diteruskan, dan mesej hanya menyimpan pengenal GIF,",
+    "section_5_item_10": "Google (AdSense) apabila anda menggunakan laman web tanpa akaun, di negara yang memaparkan iklan: iklan dimuatkan terus daripada Google, dan alamat IP anda, maklumat peranti dan pelayar serta alamat halaman yang anda buka sampai kepada Google; iklan tidak diperibadikan dan solve anda tidak dihantar,",
     "section_5_footer": "selaras dengan Perkara 8 dan 9 KVKK.",
-    "section_5_international": "Oleh kerana sesetengah penyedia ini mempunyai pelayan atau ibu pejabat di luar negara (Kesatuan Eropah dan AS), data anda mungkin dipindahkan ke luar negara mengikut syarat KVKK Perkara 9 (keputusan kecukupan, perlindungan bersesuaian seperti kontrak standard, atau pemindahan sekali-sekala). Selain daripada ini, tiada data dipindahkan kepada pihak ketiga, dijual atau dikongsi untuk pengiklanan; laman web dan aplikasi tidak mengandungi sebarang kod iklan atau penjejakan. Satu-satunya pengecualian adalah muzik bilik: apabila anda memilih lagu, kod YouTube sendiri dijalankan dan dasar privasi YouTube sendiri diguna pakai.",
+    "section_5_international": "Oleh kerana sesetengah penyedia ini mempunyai pelayan atau ibu pejabat di luar negara (Kesatuan Eropah dan AS), data anda mungkin dipindahkan ke luar negara mengikut syarat KVKK Perkara 9 (keputusan kecukupan, perlindungan bersesuaian seperti kontrak standard, atau pemindahan sekali-sekala). Selain daripada ini, tiada data dipindahkan kepada pihak ketiga dan data anda tidak dijual. Ahli dan pengguna aplikasi tidak dipaparkan iklan; laman web dan aplikasi tidak mengandungi kod penjejakan. Terdapat dua pengecualian: apabila anda menggunakan laman web tanpa akaun, kod iklan Google dijalankan di negara yang memaparkan iklan; apabila anda memilih lagu di dalam bilik, kod YouTube dijalankan. Dalam keadaan ini, dasar privasi Google dan YouTube sendiri diguna pakai.",
     "public_title": "6. Maklumat Awam",
     "public_text": "Disebabkan ciri komuniti platform ini, perkara berikut boleh dilihat oleh pengguna dan pelawat lain:",
     "public_item_1": "Nama pengguna, gambar profil, imej kulit, bio, pautan media sosial dan WCA ID anda (jika dipautkan);",
@@ -5635,14 +5643,15 @@
     "section_6_item_8": "Menuntut pampasan bagi sebarang kerugian akibat pemprosesan data peribadi secara tidak sah.",
     "section_6_contact": "Untuk menggunakan hak ini, hantar permintaan anda daripada alamat e-mel yang didaftarkan pada akaun anda ke <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Permintaan anda akan dijawab secara percuma dalam tempoh selewat-lewatnya 30 hari. Jika permintaan anda ditolak, anda merasakan jawapan tersebut tidak mencukupi atau ia tidak dijawab dalam tempoh yang ditetapkan, anda boleh memfailkan aduan kepada Lembaga Perlindungan Data Peribadi Turki (Lembaga KVKK).",
     "cookie_title": "Dasar Kuki",
-    "cookie_intro": "ZKT Timer hanya menggunakan kuki dan storan peranti yang diperlukan oleh perkhidmatan untuk berfungsi. Tiada kuki pengiklanan atau penjejakan digunakan. Satu pengecualian: apabila anda memilih lagu di dalam bilik, pemain YouTube yang dibuka mungkin menggunakan kuki atau storannya sendiri.",
+    "cookie_intro": "ZKT Timer menggunakan kuki dan storan perantinya sendiri hanya supaya perkhidmatan berfungsi, bukan untuk pengiklanan atau penjejakan. Kuki atau storan syarikat lain mungkin digunakan dalam dua keadaan: dalam iklan Google yang dipaparkan di laman web kepada pelawat tanpa akaun, dan dalam pemain YouTube yang dibuka apabila anda memilih lagu di dalam bilik.",
     "cookie_section_1_title": "1. Apakah Itu Kuki?",
     "cookie_section_1_text": "Kuki ialah fail teks kecil yang disimpan pada peranti atau pelayan rangkaian anda melalui pelayar web oleh laman web yang anda lawati.",
     "cookie_section_2_title": "2. Jenis Kuki yang Digunakan",
     "cookie_section_2_item_1": "<strong>Kuki Penting:</strong> Diperlukan untuk laman web berfungsi dengan betul (cth., log masuk, keselamatan). Anda tidak boleh menggunakan ciri laman web tanpa kuki ini.",
-    "cookie_section_2_item_2": "<strong>Pengukuran:</strong> Statistik lawatan direkodkan dengan alat pengukuran tanpa kuki dan tidak mengenal pasti sesiapa. Tiada kuki analitis atau pengiklanan digunakan.",
+    "cookie_section_2_item_2": "<strong>Pengukuran:</strong> Statistik lawatan direkodkan dengan alat pengukuran tanpa kuki dan tidak mengenal pasti sesiapa. Tiada kuki analitis digunakan.",
     "cookie_section_2_item_3": "<strong>Kuki Kefungsian:</strong> Digunakan untuk mengingati pilihan bahasa atau tetapan pengguna.",
     "cookie_section_2_item_4": "<strong>Storan Peranti:</strong> Untuk berfungsi di luar talian, solve, sesi dan tetapan anda disimpan dalam storan pelayar atau aplikasi pada peranti anda dan diselaraskan dengan akaun anda.",
+    "cookie_section_2_item_5": "<strong>Kuki Pengiklanan:</strong> Google mungkin menetapkannya apabila anda menggunakan laman web tanpa akaun, di negara yang memaparkan iklan. Kuki ini digunakan untuk mengehadkan kekerapan iklan yang sama dipaparkan dan menyediakan laporan agregat. Iklan tidak diperibadikan. Kuki ini tidak ditetapkan untuk ahli dan pengguna aplikasi. <a href=\"https://policies.google.com/technologies/partner-sites\">Cara Google menggunakan maklumat ini</a>",
     "cookie_section_3_title": "3. Mengurus Kuki",
     "cookie_section_3_text": "Anda boleh menolak atau memadam kuki dengan menukar tetapan pelayar anda. Namun, mematikan kuki mungkin menyebabkan sesetengah ciri laman kami (cth., kekal log masuk) tidak berfungsi dengan baik.",
     "cookie_contact": "Untuk maklumat lanjut atau sebarang pertanyaan, anda boleh menghantar e-mel ke <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>.",

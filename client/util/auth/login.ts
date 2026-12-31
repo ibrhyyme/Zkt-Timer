@@ -6,6 +6,10 @@ const STORED_REDIRECT_KEY = 'zkt_login_redirect';
 // Pages of the sign-in itself: coming back to one leaves a signed-in member at a form.
 const SIGN_IN_PATH = /^\/(login|signup|forgot|verify-email|(wca|zkt|social)-signup|oauth|force-log-out)(\/|\?|#|$)/;
 
+export function isSignInPath(path: string): boolean {
+	return SIGN_IN_PATH.test(path);
+}
+
 function getRawURI() {
 	if (typeof window === 'undefined') {
 		return '';
@@ -79,14 +83,14 @@ export function getRedirectLink() {
 
 /** `path` with the page to come back to; unchanged when that is the timer or a sign-in page. */
 export function withRedirect(path: string, target: string): string {
-	if (target === timerPath() || SIGN_IN_PATH.test(target)) return path;
+	if (target === timerPath() || isSignInPath(target)) return path;
 	return `${path}${path.includes('?') ? '&' : '?'}${REDIRECT_PARAM_NAME}=${encodeURIComponent(target)}`;
 }
 
 /** Login for a session that ended on this page. A sign-in page passes on the page it was opened for. */
 export function loginLinkFromHere(): string {
 	const here = window.location.pathname + window.location.search;
-	return withRedirect(LOGIN_PATH, SIGN_IN_PATH.test(here) ? getRedirectLink() : here);
+	return withRedirect(LOGIN_PATH, isSignInPath(here) ? getRedirectLink() : here);
 }
 
 /**
@@ -98,7 +102,7 @@ export function loginLinkFromHere(): string {
 export function storeLoginRedirect(target?: string): void {
 	const path = sameOriginPath(target || getRedirectLink());
 	try {
-		if (path && path !== timerPath() && !SIGN_IN_PATH.test(path)) {
+		if (path && path !== timerPath() && !isSignInPath(path)) {
 			sessionStorage.setItem(STORED_REDIRECT_KEY, path);
 		} else {
 			sessionStorage.removeItem(STORED_REDIRECT_KEY);

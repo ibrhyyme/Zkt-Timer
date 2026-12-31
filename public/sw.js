@@ -129,6 +129,11 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  // Reklam ulkeye gore degisir: cevap cihazda saklanmaz.
+  if (url.pathname === '/api/guest-ads') {
+    return;
+  }
+
   // Takvim dosyalari (.ics) ve Google Takvim yonlendirmesi: SW intercept etmesin.
   // Bunlar navigate modunda istenir, yani HTML dalina duserdi: response cache'e
   // yazilir ve indirme/redirect davranisi SW'nin elinden gecerdi.

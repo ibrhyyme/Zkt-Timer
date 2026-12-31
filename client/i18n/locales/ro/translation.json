@@ -1937,6 +1937,10 @@
     "social_login_enabled_desc": "Butoane Apple și Google pe ecranul de autentificare și înregistrare, plus opțiunea de conectare în Conturi conectate. Când opțiunea este oprită, doar administratorii le văd. În aplicație apar doar pe versiunile noi care includ modulul.",
     "solve_video_enabled": "Video-ul rezolvării",
     "solve_video_enabled_desc": "Video-ul pe care telefonul îl înregistrează în timpul unei rezolvări cu smart cube. Când e oprit, doar administratorii văd butonul camerei.",
+    "guest_ads_enabled": "Reclame pentru vizitatori",
+    "guest_ads_enabled_desc": "Afișează pe site o reclamă vizitatorilor fără cont. Nu apare în Turcia, în Europa și pe pagina în vietnameză.",
+    "guest_ads_preview": "Arată locurile reclamelor",
+    "guest_ads_preview_desc": "Pune pe acest ecran o casetă de exemplu în locul fiecărei reclame. Dispare când o oprești sau reîncarci pagina.",
     "solve_video_stats_summary": "Distribuite: {{shared}} · Salvate în galerie: {{saved}}",
     "panel_hint": "Modificările ajung la toată lumea în cel mult 60 de secunde. Paginile oprite rămân accesibile pentru administratori.",
     "loading": "Se încarcă...",
@@ -4629,7 +4633,7 @@
       {
         "id": "pricing",
         "q": "Trebuie să plătesc pentru a folosi ZKT Timer?",
-        "a": "Te poți înregistra și poți folosi funcțiile de bază fără costuri: cronometrul, amestecările WCA, statisticile, camerele de curse online, clasamentele și trainerul de algoritmi. Abonamentul Pro deblochează statistici avansate, sesiuni nelimitate, export PDF, teme premium și asistență prioritară. Nu există reclame."
+        "a": "Te poți înregistra și poți folosi funcțiile de bază fără costuri: cronometrul, amestecările WCA, statisticile, camerele de curse online, clasamentele și trainerul de algoritmi. Abonamentul Pro deblochează statistici avansate, sesiuni nelimitate, export PDF, teme premium și asistență prioritară. Membrii și cei care folosesc aplicația nu văd reclame. Pe site, vizitatorii fără cont văd reclame în unele țări."
       },
       {
         "id": "mobile-apps",
@@ -5195,6 +5199,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>Creează cont</1>: experiență mai bună, fără reclame"
+  },
   "home_info": {
     "heading": "Cum funcționează timerul pentru cub",
     "strip": "Cum funcționează",
@@ -5677,8 +5684,9 @@
     "section_5_item_7": "YouTube (Google) atunci când redai muzică într-o cameră: căutarea ta trece prin serverul nostru; când alegi o melodie, playerul se încarcă direct de pe youtube-nocookie.com, iar adresa ta IP și informațiile despre dispozitiv ajung la YouTube,",
     "section_5_item_8": "OpenStreetMap Nominatim atunci când cauți o locație la competiții: căutarea trece prin serverul nostru, iar adresa ta IP nu este transmisă mai departe,",
     "section_5_item_9": "KLIPY atunci când cauți un GIF în mesaje sau în chatul unei camere, ori vizualizezi un GIF trimis de cineva: textul căutat și limba aplicației merg de pe dispozitiv direct către KLIPY, GIF-urile se încarcă de pe serverele KLIPY, iar adresa ta IP ajunge la KLIPY; nu se transmit date despre cont, iar mesajele stochează doar identificatorul GIF-ului,",
+    "section_5_item_10": "Google (AdSense) când folosești site-ul fără cont, în țările în care se afișează reclame: reclama se încarcă direct de la Google, iar adresa ta IP, informațiile despre dispozitiv și browser și adresa paginii deschise ajung la Google; reclamele nu sunt personalizate, iar rezolvările tale nu sunt transmise,",
     "section_5_footer": "în conformitate cu Articolele 8 și 9 din KVKK.",
-    "section_5_international": "Deoarece unii dintre acești furnizori au servere sau sediul în străinătate (Uniunea Europeană și SUA), datele tale pot fi transferate în străinătate în conformitate cu condițiile Art. 9 din KVKK (o decizie privind caracterul adecvat, garanții adecvate precum contracte standard sau transferuri ocazionale). În afară de acestea, nicio dată nu este transferată vreunui terț, vândută sau partajată în scopuri publicitare; site-ul și aplicația nu conțin cod publicitar sau de urmărire. Singura excepție este muzica din camere: când alegi o melodie, rulează codul YouTube și se aplică regulile de confidențialitate ale YouTube.",
+    "section_5_international": "Deoarece unii dintre acești furnizori au servere sau sediul în străinătate (Uniunea Europeană și SUA), datele tale pot fi transferate în străinătate în conformitate cu condițiile Art. 9 din KVKK (o decizie privind caracterul adecvat, garanții adecvate precum contracte standard sau transferuri ocazionale). În afară de acestea, nicio dată nu este transferată vreunui terț, iar datele tale nu sunt vândute. Membrilor și utilizatorilor aplicației nu li se afișează reclame; site-ul și aplicația nu conțin cod de urmărire. Există două excepții: când folosești site-ul fără cont, în țările în care se afișează reclame rulează codul publicitar Google; când alegi o melodie într-o cameră, rulează codul YouTube. În aceste cazuri se aplică regulile de confidențialitate ale Google și YouTube.",
     "public_title": "6. Informații publice",
     "public_text": "Datorită funcțiilor comunitare ale platformei, următoarele pot fi văzute de alți utilizatori și vizitatori:",
     "public_item_1": "Numele tău de utilizator, poza de profil, imaginea de copertă, bio, linkurile spre rețelele sociale și, dacă este conectat, WCA ID-ul tău;",
@@ -5707,14 +5715,15 @@
     "section_6_item_8": "De a solicita despăgubiri pentru daunele apărute din prelucrarea nelegală a datelor cu caracter personal.",
     "section_6_contact": "Pentru a exercita aceste drepturi, trimite cererea ta de pe adresa de email înregistrată în cont la <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Cererea ta primește răspuns gratuit în cel mult 30 de zile. Dacă cererea ta este refuzată, consideri răspunsul insuficient sau nu primești răspuns la timp, poți depune o plângere la Autoritatea pentru Protecția Datelor cu Caracter Personal din Turcia (Consiliul KVKK).",
     "cookie_title": "Politica de cookie-uri",
-    "cookie_intro": "ZKT Timer folosește doar cookie-urile și stocarea pe dispozitiv de care serviciul are nevoie pentru a funcționa. Nu se folosesc cookie-uri publicitare sau de urmărire. Singura excepție: când alegi o melodie într-o cameră, playerul YouTube care se deschide poate folosi propriile cookie-uri sau stocare.",
+    "cookie_intro": "ZKT Timer își folosește propriile cookie-uri și stocarea pe dispozitiv doar pentru ca serviciul să funcționeze, nu pentru publicitate sau urmărire. Cookie-urile sau stocarea altei companii pot fi folosite în două cazuri: în reclamele Google afișate pe site vizitatorilor fără cont și în playerul YouTube care se deschide când alegi o melodie într-o cameră.",
     "cookie_section_1_title": "1. Ce sunt cookie-urile?",
     "cookie_section_1_text": "Cookie-urile sunt fișiere text mici stocate pe dispozitivul tău sau pe serverul de rețea prin browser de către site-urile web pe care le vizitezi.",
     "cookie_section_2_title": "2. Tipuri de cookie-uri utilizate",
     "cookie_section_2_item_1": "<strong>Cookie-uri esențiale:</strong> Necesare pentru buna funcționare a site-ului web (de exemplu, autentificare, securitate). Nu poți folosi funcțiile site-ului fără aceste cookie-uri.",
-    "cookie_section_2_item_2": "<strong>Măsurare:</strong> Statisticile de vizitare sunt păstrate cu un instrument de măsurare care nu folosește cookie-uri și nu identifică pe nimeni. Nu se folosesc cookie-uri de analiză sau publicitate.",
+    "cookie_section_2_item_2": "<strong>Măsurare:</strong> Statisticile de vizitare sunt păstrate cu un instrument de măsurare care nu folosește cookie-uri și nu identifică pe nimeni. Nu se folosesc cookie-uri de analiză.",
     "cookie_section_2_item_3": "<strong>Cookie-uri de funcționalitate:</strong> Folosite pentru a reține preferințele de limbă sau setările utilizatorului.",
     "cookie_section_2_item_4": "<strong>Stocare pe dispozitiv:</strong> Pentru a funcționa offline, rezolvările, sesiunile și setările tale sunt păstrate în stocarea browserului sau a aplicației pe dispozitivul tău și sincronizate cu contul tău.",
+    "cookie_section_2_item_5": "<strong>Cookie-uri publicitare:</strong> Google le poate plasa când folosești site-ul fără cont, în țările în care se afișează reclame. Sunt folosite pentru a limita de câte ori apare aceeași reclamă și pentru a întocmi rapoarte agregate. Reclamele nu sunt personalizate. Membrii și utilizatorii aplicației nu primesc aceste cookie-uri. <a href=\"https://policies.google.com/technologies/partner-sites\">Cum folosește Google aceste informații</a>",
     "cookie_section_3_title": "3. Gestionarea cookie-urilor",
     "cookie_section_3_text": "Poți refuza sau șterge cookie-urile modificând setările browserului. Totuși, dezactivarea cookie-urilor poate face ca unele funcții ale site-ului nostru (de exemplu, păstrarea autentificării) să nu funcționeze corect.",
     "cookie_contact": "Pentru mai multe informații sau întrebări, poți trimite un email la <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>.",

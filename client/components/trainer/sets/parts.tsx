@@ -9,6 +9,7 @@ import {useTranslation} from 'react-i18next';
 import {GlobeHemisphereWest, LinkSimple, LockSimple, CheckCircle, MagnifyingGlass, X} from 'phosphor-react';
 import block from '../../../styles/bem';
 import {getStorageURL} from '../../../util/storage';
+import PageAd from '../../layout/guest_ad/PageAd';
 import TrainerToolbar from '../toolbar/TrainerToolbar';
 import type {AlgSetOwnerData} from '../../../lib/alg_sets/types';
 import type {AlgSetVisibility} from '../../../../shared/trainer/alg_sets';
@@ -81,7 +82,10 @@ export function SetFrame({extra, setName, scrollRef, footer, children}: SetFrame
 		<div className={frame()}>
 			<TrainerToolbar extra={extra} openSetName={setName} />
 			<div ref={scrollRef} className={frame('scroll')}>
-				<div className={frame('page')}>{children}</div>
+				<div className={frame('page')}>
+					{children}
+					<PageAd />
+				</div>
 			</div>
 			{footer}
 		</div>

@@ -32,6 +32,7 @@ import * as models from './api/_index';
 import bodyParser from 'body-parser';
 import { customAuthChecker } from './middlewares/auth';
 import { requireCsrfHeader } from './middlewares/csrf';
+import { CSP_DIRECTIVES } from './util/security_headers';
 import { checkRateLimit } from './services/rate_limit';
 import { GraphQLUpload } from './util/graphql_upload';
 import { ErrorCode, ErrorMessage } from './constants/errors';
@@ -144,52 +145,7 @@ app.use(cors({
 // CSP: Layered defense against XSS. SSR inline script (window.__STORE__) requires 'unsafe-inline'.
 app.use(helmet({
 	contentSecurityPolicy: {
-		directives: {
-			defaultSrc: ["'self'"],
-			scriptSrc: [
-				"'self'",
-				"'unsafe-inline'", // SSR window.__STORE__ + Apollo inline scripts
-				"'unsafe-eval'",   // Apollo Client dev tools, esbuild dynamic
-				"https://challenges.cloudflare.com",
-				"https://static.cloudflareinsights.com", // Cloudflare Web Analytics (auto-injected)
-				// No Google Ads / Analytics hosts: the AW-354788011 tag inherited from the
-				// CubeDesk fork sent every visit to CubeDesk's Google Ads account and was
-				// removed. Do not allow these hosts again for a tag that is not ours.
-				"https://www.youtube.com",                // Room music player: IFrame API loader and its www-widgetapi.js
-			],
-			// Inline event handlers (onclick, onload) — present in legacy code patterns.
-			// Long-term: refactor to addEventListener. For now, allow via 'unsafe-inline'.
-			scriptSrcAttr: ["'unsafe-inline'"],
-			styleSrc: ["'self'", "'unsafe-inline'"],
-			fontSrc: ["'self'", "data:"], // every font is self-hosted (styles/fonts*.scss)
-			imgSrc: ["'self'", "data:", "blob:", "https:"],
-			connectSrc: [
-				"'self'",
-				"https://www.worldcubeassociation.org",
-				"https://api.revenuecat.com",
-				"https://static.cloudflareinsights.com", // Cloudflare Insights beacon
-				"https://firebaseinstallations.googleapis.com", // FCM web push - installation token
-				"https://fcmregistrations.googleapis.com",      // FCM web push - registration
-				"https://fcm.googleapis.com",                   // FCM legacy endpoint
-				// GIF search (KLIPY). Their terms require the call to come from the user's
-				// own device, so it cannot go through our server like /api/yt-thumb does.
-				// The media itself loads under imgSrc's https:.
-				"https://api.klipy.com",
-				"wss:",
-				"ws:",
-			],
-			frameSrc: [
-				"'self'",
-				"https://challenges.cloudflare.com",
-				"https://www.openstreetmap.org",          // ZKT competition venue map embed
-				"https://www.youtube-nocookie.com",       // Room music player: the YT.Player iframe itself
-			],
-			// https: for a video an admin links into an announcement, the way imgSrc lets a linked picture in.
-			mediaSrc: ["'self'", "blob:", "https:"],
-			objectSrc: ["'none'"],
-			workerSrc: ["'self'", "blob:"],
-			upgradeInsecureRequests: [],
-		},
+		directives: CSP_DIRECTIVES,
 	},
 	// Capacitor WebView compatibility: disable COEP (allow cross-origin assets)
 	crossOriginEmbedderPolicy: false,
@@ -264,7 +220,7 @@ app.get(['/favicon.ico', '/apple-touch-icon.png', '/apple-touch-icon-precomposed
 	res.sendFile('apple-touch-icon.png', {root: `${__dirname}/../public/images`});
 });
 
-// Proves site ownership to AdSense without loading any ad code on the pages.
+// The seller line AdSense checks before it serves ads (services/guest_ads.ts).
 app.get('/ads.txt', (_req, res) => {
 	res.setHeader('Cache-Control', 'public, max-age=86400');
 	res.type('text/plain').send('google.com, pub-9450540707401620, DIRECT, f08c47fec0942fa0\n');
@@ -559,6 +515,9 @@ app.post('/api/visit', visitHandler);
 // and the video someone sent them privately never reach Google. See the handler.
 import { youtubeThumbnailHandler } from './api/youtube_thumbnail';
 app.get('/api/yt-thumb/:id', youtubeThumbnailHandler);
+
+import { guestAdsHandler } from './api/guest_ads';
+app.get('/api/guest-ads', guestAdsHandler);
 
 import { geocodeHandler } from './api/geocode';
 app.get('/api/geocode', geocodeHandler);

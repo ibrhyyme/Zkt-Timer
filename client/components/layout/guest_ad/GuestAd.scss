@@ -1,0 +1,198 @@
+@import '../../../styles/config';
+
+// The ad a signed-out visitor sees on the web, and the line above it that offers an account.
+// ROW_HEIGHT in ad_units.ts is everything here but the ad itself: 2px, 24px, 8px.
+
+.#{$namespace}-guest-ad {
+	$self: &;
+
+	// Loading, or without room: over what is there, unseen and out of the way.
+	position: absolute;
+	z-index: 1;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	opacity: 0;
+	pointer-events: none;
+
+	&--shown {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	// Just come into sight. The block itself still takes the touch, or the timer would.
+	&--guarded &__inner {
+		pointer-events: none;
+	}
+
+	// During a solve it keeps its room and is not drawn. Not by visibility: the ad's own markup
+	// sets that back to visible. A touch goes to the timer, also where `inert` is unknown.
+	&--hidden {
+		opacity: 0;
+
+		&,
+		* {
+			pointer-events: none !important;
+		}
+	}
+
+	&__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		box-sizing: border-box;
+		width: 100%;
+	}
+
+	// The whole line leads to the sign-up page. Its own space under it, so it does not read as a
+	// part of the ad.
+	&__signup {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		max-width: 100%;
+		height: 24px;
+		margin: 2px 0 $zt-space-2;
+		color: rgb(var(--text-color));
+		font-size: 0.8125rem;
+		font-weight: 500;
+		line-height: 1.2;
+		white-space: nowrap;
+		text-decoration: none;
+
+		@include zt-focus-ring;
+	}
+
+	&__link {
+		color: rgb(var(--link-color));
+		// Lighter on a dark page and darker on a light one: the plain blue is hard to read at this size.
+		color: color-mix(in srgb, rgb(var(--link-color)) 60%, rgb(var(--text-color)));
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	&__no-ads {
+		position: relative;
+		flex: 0 0 auto;
+		box-sizing: border-box;
+		padding: 0 5px;
+		border: 1.5px solid currentColor;
+		border-radius: $zt-radius-sm;
+		font-size: 0.6875rem;
+		font-weight: 800;
+		line-height: 17px;
+
+		&::after {
+			content: '';
+			position: absolute;
+			left: -2px;
+			right: -2px;
+			top: 50%;
+			height: 2px;
+			margin-top: -1px;
+			background: rgb(var(--error-color));
+			transform: rotate(-33deg);
+		}
+	}
+
+	&__box {
+		flex: 0 0 auto;
+		overflow: hidden;
+	}
+
+	// An admin's preview.
+	&__sample {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 100%;
+		box-sizing: border-box;
+		border: 1px dashed $zt-control-border-hover;
+		background: $zt-control-bg;
+		color: rgb(var(--text-color));
+		font-family: $zt-font-mono;
+		font-size: 0.8125rem;
+	}
+}
+
+// Out of the page's flow until there is an ad.
+.#{$namespace}-guest-ad-anchor {
+	position: relative;
+	// Over the timer, whose wrapper is 10, and under the text below it (110).
+	z-index: 11;
+}
+
+.#{$namespace}-guest-ad--desktop {
+	right: auto;
+
+	.#{$namespace}-guest-ad__signup {
+		font-size: 0.875rem;
+	}
+}
+
+// A module is being moved or resized: the page hears nothing of a pointer over the ad's frame.
+body.zt-tiles-moving,
+body.zt-tiles-resizing {
+	.#{$namespace}-guest-ad,
+	.#{$namespace}-guest-ad * {
+		pointer-events: none !important;
+	}
+}
+
+body.zt-tiles-moving .#{$namespace}-guest-ad {
+	opacity: 0;
+}
+
+.#{$namespace}-guest-ad--page.#{$namespace}-guest-ad--shown {
+	position: static;
+	padding: $zt-space-6 0 $zt-space-4;
+}
+
+// The phone timer (timer/guest_ad/PhoneAd.tsx).
+.#{$namespace}-guest-ad--phone {
+	// The home indicator's room at the foot, which the averages have while they are the last row.
+	// With text under the timer its strip has it (HomeInfo.scss).
+	--foot: calc(max(0.75rem, #{sa(bottom)}) - #{$zt-space-1});
+	--boxes: 166px;
+
+	.#{$namespace}-timer--withInfo & {
+		--foot: 0px;
+		--boxes: 138px;
+	}
+
+	.#{$namespace}-guest-ad__inner {
+		padding-bottom: var(--foot);
+		background: rgb(var(--background-color));
+	}
+
+	// Takes the module boxes' height and gives it up on a short screen the same way
+	// (Dashboard.scss), so the digits, the scramble and the buttons stay where they were.
+	&.#{$namespace}-guest-ad--shown {
+		position: relative;
+		// Under the averages, which come after it in the markup (Timer.scss).
+		order: 1;
+		display: flex;
+		// What is left over stays under the ad, away from what is tapped there.
+		align-items: flex-start;
+		flex: 0 1000 calc(var(--boxes) + var(--foot));
+		min-height: 84px;
+		margin-bottom: $zt-space-1;
+		// The boxes and the averages have no gap between them (the layout's own is 0.5rem).
+		margin-top: -0.5rem;
+	}
+}
+
+.#{$namespace}-timer__mobile-layout:has(> .#{$namespace}-guest-ad) {
+	position: relative;
+}
+
+// The averages over the ad. Their 4px at the foot are under the ad now (HomeInfo.scss sets them
+// with the text below).
+.#{$namespace}-timer.#{$namespace}-timer--mobile .#{$namespace}-timer__mobile-container--ad > .#{$namespace}-stats-bar--mobile {
+	flex-shrink: 0;
+	margin-top: 0;
+	padding-bottom: 0;
+	border-top-color: transparent;
+	background: none;
+}

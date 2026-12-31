@@ -107,6 +107,10 @@ export class SiteConfig {
 	@Field({nullable: true})
 	solve_video_enabled?: boolean;
 
+	/** The ad for signed-out visitors on the web, off by default. Nullable: an older cached config lacks it. */
+	@Field({nullable: true})
+	guest_ads_enabled?: boolean;
+
 	@Field(() => [FeatureOverrideEntry])
 	featureOverrides: FeatureOverrideEntry[];
 
@@ -531,6 +535,9 @@ export class UpdateSiteConfigInput {
 
 	@Field({nullable: true})
 	solve_video_enabled?: boolean;
+
+	@Field({nullable: true})
+	guest_ads_enabled?: boolean;
 
 	@Field(() => [FeatureOverrideEntryInput], {nullable: true})
 	featureOverrides?: FeatureOverrideEntryInput[];

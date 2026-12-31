@@ -8,6 +8,7 @@ import AlgorithmSelector from './panels/algorithm_selector/AlgorithmSelector';
 import TrainingArea from './panels/training_area/TrainingArea';
 import TrainerToolbar from './toolbar/TrainerToolbar';
 import TrainerMenu from './menu/TrainerMenu';
+import PageAd from '../layout/guest_ad/PageAd';
 import CategoryList from './menu/CategoryList';
 import AccountRequired from '../common/account_required/AccountRequired';
 import {useTranslation} from 'react-i18next';
@@ -123,6 +124,7 @@ function TrainerContent() {
 			) : (
 				<div className={b('selection-layout')}>
 					<CategoryList />
+					<PageAd />
 				</div>
 			)}
 		</div>

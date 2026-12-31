@@ -11,6 +11,7 @@ import ChatBubbles from '../../messages/chat_bubbles/ChatBubbles';
 import {useLocation} from 'react-router-dom';
 import AnonTransferPrompt from '../anon/AnonTransferPrompt';
 import BannerSlot from '../app_banner/BannerSlot';
+import PageAd from '../guest_ad/PageAd';
 import {isTimerPath} from '../../../util/timer_path';
 
 const b = block('body');
@@ -69,6 +70,8 @@ export default function Wrapper(props: Props) {
 					    signed-in session finds solves left behind in the anonymous database. */}
 					{!timerHostsBanner && <BannerSlot />}
 					{props.children}
+					{/* The trainer's pages scroll inside their own frame and have it there. */}
+					{!pathname.startsWith('/trainer') && <PageAd />}
 				</div>
 			</div>
 			{/* Lives at the layout level so a message can reach you on any screen,

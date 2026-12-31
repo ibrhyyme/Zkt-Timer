@@ -7,6 +7,7 @@ import {getDateFromNow} from '../../../util/dates';
 import {UpdateSiteConfigDocument, SiteConfigDocument, AdminWelcomeStatsDocument, AdminSolveVideoCountsDocument} from '../../../@types/generated/graphql';
 import {setSiteConfigCache, SiteConfigData} from '../../../util/hooks/useSiteConfig';
 import Switch from '../../common/switch/Switch';
+import {setAdPreview, useAdPreview} from '../../layout/guest_ad/ad_preview';
 import FeatureAccessControl from './FeatureAccessControl';
 import block from '../../../styles/bem';
 import './SiteConfigPanel.scss';
@@ -45,6 +46,23 @@ function SolveVideoStats() {
 	);
 }
 
+/** The ad's places with sample boxes in them, on the admin's own screen. */
+function GuestAdPreview() {
+	const {t} = useTranslation();
+	const on = useAdPreview();
+	const label = t('site_config.guest_ads_preview');
+
+	return (
+		<div className={b('row')}>
+			<div className={b('row-text')}>
+				<div className={b('row-label')}>{label}</div>
+				<div className={b('row-desc')}>{t('site_config.guest_ads_preview_desc')}</div>
+			</div>
+			<Switch on={on} ariaLabel={label} onChange={() => setAdPreview(!on)} />
+		</div>
+	);
+}
+
 type FeatureKey =
 	| 'maintenance_mode'
 	| 'trainer_enabled'
@@ -62,7 +80,8 @@ type FeatureKey =
 	| 'online_battle_enabled'
 	| 'welcome_message_enabled'
 	| 'social_login_enabled'
-	| 'solve_video_enabled';
+	| 'solve_video_enabled'
+	| 'guest_ads_enabled';
 
 /** Pages and features that can be switched off for everyone but admins. Label and
  *  description are `site_config.<key>` and `site_config.<key>_desc`. */
@@ -79,6 +98,7 @@ const PAGE_TOGGLES: FeatureKey[] = [
 	'pro_enabled',
 	'social_login_enabled',
 	'solve_video_enabled',
+	'guest_ads_enabled',
 ];
 
 /** Background jobs and field studies: on/off only, no access list. The two backfill
@@ -192,11 +212,14 @@ export default function SiteConfigPanel() {
 							{renderRow(key, value)}
 							{/* Not a page, so it has no access list; its answers sit here instead.
 							    Sign-in buttons face visitors with no account, so no access list either.
-							    The solve video goes from admins straight to everyone: its totals instead. */}
+							    The solve video goes from admins straight to everyone: its totals instead.
+							    The ad is for visitors with no account: a preview for the admin instead. */}
 							{key === 'welcome_message_enabled' ? (
 								<WelcomeStats />
 							) : key === 'solve_video_enabled' ? (
 								<SolveVideoStats />
+							) : key === 'guest_ads_enabled' ? (
+								<GuestAdPreview />
 							) : key === 'social_login_enabled' ? null : (
 								<FeatureAccessControl
 									feature={key}

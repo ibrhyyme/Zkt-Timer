@@ -1916,6 +1916,10 @@
     "social_login_enabled_desc": "Apple- und Google-Buttons beim Login und bei der Registrierung sowie Verknüpfung unter Verknüpfte Konten. Wenn aus, sehen das nur Admins. In der App nur auf neuen Builds mit dem Plugin sichtbar.",
     "solve_video_enabled": "Solve-Video",
     "solve_video_enabled_desc": "Das Video, das das Handy bei einem Smart-Cube-Solve aufnimmt. Wenn aus, sehen nur Admins den Kamera-Button.",
+    "guest_ads_enabled": "Werbung für Gäste",
+    "guest_ads_enabled_desc": "Zeigt Besuchern ohne Konto eine Anzeige auf der Website. Nicht in der Türkei, in Europa und auf der vietnamesischen Seite.",
+    "guest_ads_preview": "Werbeplätze anzeigen",
+    "guest_ads_preview_desc": "Setzt auf diesem Bildschirm ein Beispielfeld an jeden Werbeplatz. Verschwindet beim Ausschalten oder Neuladen der Seite.",
     "solve_video_stats_summary": "Geteilt: {{shared}} · In Galerie gespeichert: {{saved}}",
     "panel_hint": "Änderungen erreichen alle innerhalb von 60 Sekunden. Deaktivierte Seiten bleiben für Admins sichtbar.",
     "loading": "Wird geladen...",
@@ -4593,7 +4597,7 @@
       {
         "id": "pricing",
         "q": "Ist ZKT Timer kostenpflichtig?",
-        "a": "Du kannst dich registrieren und alle Kernfunktionen kostenlos nutzen: den Timer, WCA-Scrambles, Statistiken, Online-Räume, Bestenlisten und den Algorithmus-Trainer. ZKT Timer Pro schaltet erweiterte Statistiken, unbegrenzte Sessions, PDF-Exporte, Premium-Themes und Priority-Support frei. Es gibt keine Werbung."
+        "a": "Du kannst dich registrieren und alle Kernfunktionen kostenlos nutzen: den Timer, WCA-Scrambles, Statistiken, Online-Räume, Bestenlisten und den Algorithmus-Trainer. ZKT Timer Pro schaltet erweiterte Statistiken, unbegrenzte Sessions, PDF-Exporte, Premium-Themes und Priority-Support frei. Mitglieder und App-Nutzer sehen keine Werbung. Auf der Website sehen Besucher ohne Konto in einigen Ländern Werbung."
       },
       {
         "id": "mobile-apps",
@@ -5159,6 +5163,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>Registriere dich</1> für mehr Komfort ohne Werbung"
+  },
   "home_info": {
     "heading": "So funktioniert der Zauberwürfel-Timer",
     "strip": "So funktioniert's",
@@ -5641,8 +5648,9 @@
     "section_5_item_7": "YouTube (Google), wenn du Musik in einem Raum abspielst: Deine Suche läuft über unseren Server; wählst du einen Titel aus, lädt der Player direkt von youtube-nocookie.com und deine IP-Adresse sowie Geräteinformationen werden an YouTube übermittelt,",
     "section_5_item_8": "OpenStreetMap Nominatim, wenn du bei Wettbewerben nach einem Ort suchst: Deine Suche läuft über unseren Server und deine IP-Adresse wird nicht weitergegeben,",
     "section_5_item_9": "KLIPY, wenn du in Nachrichten oder im Raum-Chat nach einem GIF suchst oder ein gesendetes GIF ansiehst: Dein Suchbegriff und die App-Sprache werden direkt von deinem Gerät an KLIPY übertragen, GIFs laden von den KLIPY-Servern und deine IP-Adresse wird an KLIPY übermittelt; es werden keine Kontodaten weitergegeben und in Nachrichten wird lediglich die GIF-ID gespeichert,",
+    "section_5_item_10": "Google (AdSense), wenn du die Website ohne Konto nutzt, in Ländern, in denen Werbung angezeigt wird: Die Anzeige wird direkt von Google geladen, und deine IP-Adresse, deine Geräte- und Browserinformationen sowie die Adresse der geöffneten Seite gelangen an Google; die Anzeigen sind nicht personalisiert, deine Solves werden nicht übermittelt,",
     "section_5_footer": "gemäß den Artikeln 8 und 9 des KVKK.",
-    "section_5_international": "Da einige dieser Anbieter Server oder ihren Hauptsitz im Ausland haben (Europäische Union und USA), können deine Daten gemäß den Bedingungen von Art. 9 KVKK (Angemessenheitsbeschluss, geeignete Garantien wie Standardverträge oder gelegentliche Übermittlungen) ins Ausland übertragen werden. Abgesehen davon werden keine Daten an Dritte übermittelt, verkauft oder für Werbung geteilt; die Website und die App enthalten weder Werbe- noch Tracking-Code. Die einzige Ausnahme hiervon ist die Raum-Musik: Wenn du einen Song auswählst, wird der Code von YouTube ausgeführt und es gelten die Datenschutzbestimmungen von YouTube.",
+    "section_5_international": "Da einige dieser Anbieter Server oder ihren Hauptsitz im Ausland haben (Europäische Union und USA), können deine Daten gemäß den Bedingungen von Art. 9 KVKK (Angemessenheitsbeschluss, geeignete Garantien wie Standardverträge oder gelegentliche Übermittlungen) ins Ausland übertragen werden. Abgesehen davon werden keine Daten an Dritte übermittelt, und deine Daten werden nicht verkauft. Mitgliedern und App-Nutzern wird keine Werbung angezeigt; die Website und die App enthalten keinen Tracking-Code. Davon gibt es zwei Ausnahmen: Wenn du die Website ohne Konto nutzt, wird in Ländern, in denen Werbung angezeigt wird, der Werbecode von Google ausgeführt; wenn du in einem Raum einen Song auswählst, wird der Code von YouTube ausgeführt. In diesen Fällen gelten die Datenschutzbestimmungen von Google und YouTube.",
     "public_title": "6. Öffentliche Informationen",
     "public_text": "Aufgrund der Community-Funktionen der Plattform können andere Nutzer und Besucher Folgendes sehen:",
     "public_item_1": "Deinen Nutzernamen, dein Profilbild, Titelbild, deine Biografie, Social-Media-Links und, falls verknüpft, deine WCA-ID;",
@@ -5671,14 +5679,15 @@
     "section_6_item_8": "Schadensersatz zu verlangen, falls dir durch eine unrechtmäßige Datenverarbeitung ein Schaden entstanden ist.",
     "section_6_contact": "Um diese Rechte auszuüben, sende deine Anfrage von der in deinem Konto hinterlegten E-Mail-Adresse an <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Deine Anfrage wird spätestens innerhalb von 30 Tagen unentgeltlich beantwortet. Wenn deine Anfrage abgelehnt wird, du die Antwort als unzureichend empfindest oder sie nicht rechtzeitig beantwortet wird, kannst du eine Beschwerde bei der türkischen Datenschutzbehörde (KVKK Board) einreichen.",
     "cookie_title": "Cookie-Richtlinie",
-    "cookie_intro": "ZKT Timer verwendet nur die Cookies und den Gerätespeicher, die für den Dienst zwingend erforderlich sind. Es werden keine Werbe- oder Tracking-Cookies verwendet. Die einzige Ausnahme: Wenn du in einem Raum einen Song auswählst, kann der geöffnete YouTube-Player eigene Cookies oder Speicherdaten verwenden.",
+    "cookie_intro": "ZKT Timer verwendet eigene Cookies und den Gerätespeicher nur, damit der Dienst funktioniert, nicht für Werbung oder Tracking. Cookies oder Speicher eines anderen Unternehmens können in zwei Fällen verwendet werden: bei den Google-Anzeigen, die Besucher ohne Konto auf der Website sehen, und im YouTube-Player, der sich öffnet, wenn du in einem Raum einen Song auswählst.",
     "cookie_section_1_title": "1. Was sind Cookies?",
     "cookie_section_1_text": "Cookies sind kleine Textdateien, die von besuchten Websites über deinen Browser auf deinem Gerät oder Netzwerkserver gespeichert werden.",
     "cookie_section_2_title": "2. Verwendete Cookie-Arten",
     "cookie_section_2_item_1": "<strong>Notwendige Cookies:</strong> Erforderlich für die einwandfreie Funktion der Website (z. B. Login, Sicherheit). Ohne diese Cookies kannst du die Funktionen der Website nicht nutzen.",
-    "cookie_section_2_item_2": "<strong>Messung:</strong> Besuchsstatistiken werden mit einem Analysetool erfasst, das keine Cookies verwendet und niemanden identifiziert. Es werden keine Analyse- oder Werbe-Cookies verwendet.",
+    "cookie_section_2_item_2": "<strong>Messung:</strong> Besuchsstatistiken werden mit einem Analysetool erfasst, das keine Cookies verwendet und niemanden identifiziert. Es werden keine Analyse-Cookies verwendet.",
     "cookie_section_2_item_3": "<strong>Funktionale Cookies:</strong> Werden verwendet, um Spracheinstellungen oder Nutzereinstellungen zu speichern.",
     "cookie_section_2_item_4": "<strong>Gerätespeicher:</strong> Für die Offline-Nutzung werden deine Solves, Sessions und Einstellungen im Speicher deines Browsers oder der App auf deinem Gerät gesichert und mit deinem Konto synchronisiert.",
+    "cookie_section_2_item_5": "<strong>Werbe-Cookies:</strong> Google kann sie setzen, wenn du die Website ohne Konto nutzt, und zwar in Ländern, in denen Werbung angezeigt wird. Sie begrenzen, wie oft dieselbe Anzeige erscheint, und dienen zusammengefassten Berichten. Die Anzeigen sind nicht personalisiert. Bei Mitgliedern und in der App werden diese Cookies nicht gesetzt. <a href=\"https://policies.google.com/technologies/partner-sites\">Wie Google diese Informationen verwendet</a>",
     "cookie_section_3_title": "3. Cookies verwalten",
     "cookie_section_3_text": "Du kannst Cookies über deine Browsereinstellungen ablehnen oder löschen. Wenn du Cookies deaktivierst, funktionieren einige Funktionen unserer Website (z. B. eingeloggt bleiben) möglicherweise nicht richtig.",
     "cookie_contact": "Für weitere Informationen oder Fragen kannst du eine E-Mail an <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a> senden.",

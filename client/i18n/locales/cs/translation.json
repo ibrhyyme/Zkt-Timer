@@ -1958,6 +1958,10 @@
     "social_login_enabled_desc": "Tlačítka Apple a Google na přihlašovací a registrační obrazovce a možnost propojení v Propojených účtech. Pokud je vypnuto, vidí je pouze administrátoři. V aplikaci se zobrazují pouze v nových sestaveních obsahujících daný plugin.",
     "solve_video_enabled": "Video složení",
     "solve_video_enabled_desc": "Video, které telefon nahrává při skládání smart kostky. Když je vypnuto, tlačítko kamery vidí jen administrátoři.",
+    "guest_ads_enabled": "Reklamy pro hosty",
+    "guest_ads_enabled_desc": "Na webu zobrazí návštěvníkům bez účtu jednu reklamu. Ne v Turecku, v Evropě a na vietnamské stránce.",
+    "guest_ads_preview": "Ukázat místa reklam",
+    "guest_ads_preview_desc": "Na této obrazovce vloží na místo každé reklamy ukázkový rámeček. Zmizí po vypnutí nebo obnovení stránky.",
     "solve_video_stats_summary": "Sdíleno: {{shared}} · Uloženo do galerie: {{saved}}",
     "panel_hint": "Změny se projeví u všech uživatelů do 60 sekund. Vypnuté stránky zůstávají pro administrátory přístupné.",
     "loading": "Načítání...",
@@ -4665,7 +4669,7 @@
       {
         "id": "pricing",
         "q": "Musím za používání ZKT Timer platit?",
-        "a": "Základní funkce můžeš po registraci využívat zdarma: časovač, WCA scrambly, statistiky, online závodní místnosti, žebříčky i trenažér algoritmů. Členství Pro odemyká pokročilé statistiky, neomezené sessions, export do PDF, prémiové motivy a prioritní podporu. V aplikaci nejsou žádné reklamy."
+        "a": "Základní funkce můžeš po registraci využívat zdarma: časovač, WCA scrambly, statistiky, online závodní místnosti, žebříčky i trenažér algoritmů. Členství Pro odemyká pokročilé statistiky, neomezené sessions, export do PDF, prémiové motivy a prioritní podporu. Členové a uživatelé aplikace reklamy nevidí. Na webu se návštěvníkům bez účtu v některých zemích reklamy zobrazují."
       },
       {
         "id": "mobile-apps",
@@ -5231,6 +5235,9 @@
       }
     ]
   },
+  "guest_ad": {
+    "signup": "<1>Zaregistruj se</1> a měj lepší zážitek bez reklam"
+  },
   "home_info": {
     "heading": "Jak funguje časovač na kostku",
     "strip": "Jak to funguje",
@@ -5713,8 +5720,9 @@
     "section_5_item_7": "YouTube (Google) při přehrávání hudby v místnosti: vyhledávání prochází přes náš server; po výběru skladby se přehrávač načte přímo z youtube-nocookie.com a YouTube získá tvou IP adresu a informace o zařízení,",
     "section_5_item_8": "OpenStreetMap Nominatim při vyhledávání místa konání soutěží: vyhledávání prochází přes náš server a tvá IP adresa se dál nepředává,",
     "section_5_item_9": "KLIPY při vyhledávání GIFů ve zprávách či chatu místnosti, nebo při zobrazení GIFu od někoho jiného: hledaný text a jazyk aplikace putují z tvého zařízení přímo ke službě KLIPY, GIFy se načítají ze serverů KLIPY a služba získává tvou IP adresu; žádné informace o účtu se nepředávají a ve zprávách se ukládá pouze identifikátor GIFu,",
+    "section_5_item_10": "Google (AdSense), když používáš web bez účtu, v zemích, kde se zobrazují reklamy: reklama se načítá přímo od Googlu a k němu se dostane tvá IP adresa, informace o zařízení a prohlížeči a adresa otevřené stránky; reklamy nejsou personalizované a tvá složení se nepředávají,",
     "section_5_footer": "v souladu s články 8 a 9 KVKK.",
-    "section_5_international": "Vzhledem k tomu, že někteří z těchto poskytovatelů mají servery nebo sídlo v zahraničí (Evropská unie a USA), mohou být tvé údaje předávány do zahraničí v souladu s podmínkami čl. 9 zákona KVKK (rozhodnutí o odpovídající ochraně, vhodné záruky jako standardní smluvní doložky nebo příležitostné převody). Mimo to nejsou žádné údaje předávány třetím stranám, prodávány ani sdíleny pro reklamní účely; web i aplikace neobsahují žádné reklamní ani sledovací kódy. Jedinou výjimkou je hudba v místnostech: když vybereš skladbu, spustí se vlastní kód YouTube a platí vlastní zásady ochrany soukromí YouTube.",
+    "section_5_international": "Vzhledem k tomu, že někteří z těchto poskytovatelů mají servery nebo sídlo v zahraničí (Evropská unie a USA), mohou být tvé údaje předávány do zahraničí v souladu s podmínkami čl. 9 zákona KVKK (rozhodnutí o odpovídající ochraně, vhodné záruky jako standardní smluvní doložky nebo příležitostné převody). Mimo to nejsou žádné údaje předávány třetím stranám a tvé údaje se neprodávají. Členům a uživatelům aplikace se reklamy nezobrazují; web i aplikace neobsahují žádný sledovací kód. Platí dvě výjimky: když používáš web bez účtu, v zemích, kde se zobrazují reklamy, se spustí reklamní kód Googlu; když si v místnosti vybereš skladbu, spustí se kód YouTube. V těchto případech platí vlastní zásady ochrany soukromí Googlu a YouTube.",
     "public_title": "6. Veřejné informace",
     "public_text": "Díky komunitním funkcím platformy mohou ostatní uživatelé a návštěvníci vidět následující údaje:",
     "public_item_1": "Tvé uživatelské jméno, profilovou fotku, úvodní fotku, bio, odkazy na sociální sítě a propojené WCA ID;",
@@ -5743,14 +5751,15 @@
     "section_6_item_8": "Požadovat náhradu škody vzniklé v důsledku protiprávního zpracování osobních údajů.",
     "section_6_contact": "Chceš-li tato práva uplatnit, pošli žádost z e-mailové adresy registrované k tvému účtu na <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>. Tvá žádost bude bezplatně vyřízena nejpozději do 30 dnů. Pokud bude tvá žádost zamítnuta, budeš považovat odpověď za nedostatečnou nebo nebude vyřízena včas, můžeš podat stížnost u Tureckého úřadu pro ochranu osobních údajů (KVKK Board).",
     "cookie_title": "Zásady používání cookies",
-    "cookie_intro": "ZKT Timer používá pouze cookies a úložiště zařízení nezbytné pro fungování služby. Nepoužíváme žádné reklamní ani sledovací cookies. Jediná výjimka: když si v místnosti vybereš skladbu, otevřený přehrávač YouTube může použít vlastní cookies nebo úložiště.",
+    "cookie_intro": "ZKT Timer používá vlastní cookies a úložiště zařízení pouze k tomu, aby služba fungovala, nikoli k reklamě nebo sledování. Cookies nebo úložiště jiné společnosti se mohou použít ve dvou případech: v reklamách Google, které se na webu zobrazují návštěvníkům bez účtu, a v přehrávači YouTube, který se otevře, když si v místnosti vybereš skladbu.",
     "cookie_section_1_title": "1. Co jsou cookies?",
     "cookie_section_1_text": "Cookies jsou malé textové soubory ukládané do tvého zařízení nebo na síťový server prostřednictvím prohlížeče při návštěvě webových stránek.",
     "cookie_section_2_title": "2. Typy používaných cookies",
     "cookie_section_2_item_1": "<strong>Nezbytné cookies:</strong> Nutné pro správné fungování webu (např. přihlášení, zabezpečení). Bez těchto cookies funkce webu nelze používat.",
-    "cookie_section_2_item_2": "<strong>Měření:</strong> Statistiky návštěvnosti jsou vedeny pomocí nástroje, který nepoužívá cookies a nikoho neidentifikuje. Nepoužíváme žádné analytické ani reklamní cookies.",
+    "cookie_section_2_item_2": "<strong>Měření:</strong> Statistiky návštěvnosti jsou vedeny pomocí nástroje, který nepoužívá cookies a nikoho neidentifikuje. Nepoužíváme žádné analytické cookies.",
     "cookie_section_2_item_3": "<strong>Funkční cookies:</strong> Používají se k zapamatování jazykových předvoleb nebo uživatelských nastavení.",
     "cookie_section_2_item_4": "<strong>Úložiště zařízení:</strong> Aby aplikace fungovala offline, tvá složení, session a nastavení se ukládají v úložišti prohlížeče nebo aplikace přímo ve tvém zařízení a synchronizují se s tvým účtem.",
+    "cookie_section_2_item_5": "<strong>Reklamní cookies:</strong> Google je může uložit, když používáš web bez účtu, v zemích, kde se zobrazují reklamy. Slouží k omezení počtu zobrazení stejné reklamy a k přípravě souhrnných přehledů. Reklamy nejsou personalizované. Členům a uživatelům aplikace se tyto cookies neukládají. <a href=\"https://policies.google.com/technologies/partner-sites\">Jak Google tyto informace používá</a>",
     "cookie_section_3_title": "3. Správa cookies",
     "cookie_section_3_text": "Cookies můžeš odmítnout nebo smazat v nastavení prohlížeče. Vypnutí cookies však může způsobit, že některé funkce našeho webu (např. trvalé přihlášení) nebudou fungovat správně.",
     "cookie_contact": "Pro další informace nebo v případě dotazů nám můžeš napsat na <a href=\"mailto:ibrhyyme@icloud.com\">ibrhyyme@icloud.com</a>.",

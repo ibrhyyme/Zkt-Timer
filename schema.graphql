@@ -913,6 +913,7 @@ type SiteConfig {
   welcome_message_enabled: Boolean
   social_login_enabled: Boolean
   solve_video_enabled: Boolean
+  guest_ads_enabled: Boolean
   featureOverrides: [FeatureOverrideEntry]
   updated_at: DateTime
 }
@@ -3120,6 +3121,7 @@ input UpdateSiteConfigInput {
   welcome_message_enabled: Boolean
   social_login_enabled: Boolean
   solve_video_enabled: Boolean
+  guest_ads_enabled: Boolean
   featureOverrides: [FeatureOverrideEntryInput!]
 }
 
