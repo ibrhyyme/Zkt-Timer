@@ -2,7 +2,7 @@
 import { timeWidthEm } from '../common/live_time/time_shape';
 
 /** How long both times stay on screen once the round is over, before the halves go back to the score. */
-export const STREAMER_HOLD_MS = 10000;
+export const STREAMER_HOLD_MS = 4000;
 
 export type HalfStatus = 'RESTING' | 'PRIMING' | 'TIMING' | 'DONE';
 
