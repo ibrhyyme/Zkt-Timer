@@ -4,7 +4,10 @@ import {setSsrValue} from '../../client/actions/ssr';
 import {
 	CategoryCaseGroup,
 	findTrainerCategorySeo,
+	isTrainerCatalogPath,
+	TRAINER_CATALOG_SSR_KEY,
 	TRAINER_CATEGORY_SSR_KEY,
+	trainerCategoryNames,
 	trainerCategorySlugFromPath,
 } from '../../client/util/trainer/category_seo';
 import {hasCategoryText, relatedCategories} from '../../client/util/trainer/category_page';
@@ -32,8 +35,9 @@ function publicCaseGroups(category: string): CategoryCaseGroup[] {
 /**
  * Seeds a trainer category page's name and case count into the SSR store, so its title,
  * description and h1 name the category (client/util/trainer/category_seo.ts). Read from the
- * library the server serves, which is what a visitor's category page shows. Other paths are
- * left alone; an unknown slug writes null and the page keeps the catalog's copy.
+ * library the server serves, which is what a visitor's category page shows. The category list
+ * page gets the names of the categories, and nothing else of the library. Other paths are left
+ * alone; an unknown slug writes null and the page keeps the catalog's copy.
  *
  * Returns false only when the full library was read and has no such category, so the router can
  * answer 404. An unreadable library says nothing about the address, and neither does the public
@@ -42,8 +46,13 @@ function publicCaseGroups(category: string): CategoryCaseGroup[] {
  */
 export function seedTrainerCategory(store: Store<any>, path: string): boolean {
 	const slug = trainerCategorySlugFromPath(path);
-	if (!slug) return true;
+	const catalog = isTrainerCatalogPath(path);
+	if (!slug && !catalog) return true;
 	try {
+		if (catalog) {
+			store.dispatch(setSsrValue(TRAINER_CATALOG_SSR_KEY, trainerCategoryNames(getTrainerLibrary().mains)));
+			return true;
+		}
 		const {mains, private: isFull} = getTrainerLibrary();
 		const seo = findTrainerCategorySeo(mains, slug);
 		if (seo && hasCategoryText(seo.category)) {

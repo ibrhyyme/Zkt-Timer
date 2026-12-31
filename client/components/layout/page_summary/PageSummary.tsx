@@ -4,7 +4,7 @@ import {useBattleLaunch} from '../../battle/useBattleLaunch';
 import {getSiteNavItems, isNoIndexPath, resolvePageSeo} from '../header/Header';
 import {FALLBACK_LANGUAGE, SupportedLanguage, matchSupportedLanguage} from '../../../../shared/i18n_language';
 import {localizedPath} from '../../../../shared/seo_language';
-import {useTrainerCategorySeo} from '../../../util/trainer/useTrainerCategorySeo';
+import {useTrainerCatalog, useTrainerCategorySeo} from '../../../util/trainer/useTrainerCategorySeo';
 import type {TrainerCategorySeo} from '../../../util/trainer/category_seo';
 import {categoryHeading, categoryText} from '../../../util/trainer/category_page';
 import {subsetLabel} from '../../../util/trainer/subset_label';
@@ -23,6 +23,19 @@ const b = block('page-summary');
 
 interface Props {
 	path: string;
+}
+
+/** Links to the pages of these trainer categories. */
+function CategoryLinks({names, lang}: {names: string[]; lang: SupportedLanguage}) {
+	return (
+		<ul>
+			{names.map((name) => (
+				<li key={name}>
+					<a href={localizedPath(`/trainer/algorithms/${categoryToSlug(name)}`, lang)}>{name}</a>
+				</li>
+			))}
+		</ul>
+	);
 }
 
 /** A category page's text, every case with its algorithm, and the related categories. */
@@ -54,13 +67,7 @@ function CategorySummary({category, page, lang}: TrainerCategorySeo & {lang: Sup
 			{page.related.length > 0 && (
 				<section>
 					<h2>{t('trainer.cat_page.related')}</h2>
-					<ul>
-						{page.related.map((name) => (
-							<li key={name}>
-								<a href={localizedPath(`/trainer/algorithms/${categoryToSlug(name)}`, lang)}>{name}</a>
-							</li>
-						))}
-					</ul>
+					<CategoryLinks names={page.related} lang={lang} />
 				</section>
 			)}
 		</>
@@ -74,7 +81,8 @@ function CategorySummary({category, page, lang}: TrainerCategorySeo & {lang: Sup
  * DB), so a crawler that runs no JavaScript (GPTBot, ClaudeBot, PerplexityBot) got an
  * empty body on /timer, /trainer, /competitions and the rest. This prints the page's
  * own title and description, the same strings as its <title> and meta description
- * (resolvePageSeo), plus the site's main sections as real links. A trainer category page,
+ * (resolvePageSeo), plus the site's main sections as real links. The trainer's category list
+ * links every category (a visitor sees one puzzle's at a time). A trainer category page,
  * /rooms, /scramble and the timer add the text a visitor reads there; the timer's heading is the
  * one its page has (Timer.tsx).
  *
@@ -87,6 +95,7 @@ export default function PageSummary({path}: Props) {
 	const {t, i18n} = useTranslation();
 	const launched = useBattleLaunch()?.launched ?? null;
 	const trainerCategory = useTrainerCategorySeo(path);
+	const trainerCatalog = useTrainerCatalog(path);
 	const me = useMe();
 
 	if (isNoIndexPath(path, launched)) return null;
@@ -119,6 +128,7 @@ export default function PageSummary({path}: Props) {
 			</h1>
 			{description && <p className={b('description')}>{description}</p>}
 			{trainerCategory && <CategorySummary {...trainerCategory} lang={lang} />}
+			{trainerCatalog.length > 0 && <CategoryLinks names={trainerCatalog} lang={lang} />}
 			{path === '/rooms' && <InfoSections sections={t('rooms.intro_sections', {returnObjects: true})} />}
 			{path === '/scramble' && (
 				<>

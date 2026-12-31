@@ -2,8 +2,10 @@ import {createI18nInstance} from '../../../../server/i18n_server';
 import {
 	findTrainerCategorySeo,
 	firstSentence,
+	readTrainerCatalog,
 	readTrainerCategorySeo,
 	trainerCategoryCopy,
+	trainerCategoryNames,
 	trainerCategorySlugFromPath,
 	trainerCategorySlugs,
 } from '../category_seo';
@@ -32,6 +34,15 @@ describe('trainer category page SEO', () => {
 
 	it('lists only categories that have cases', () => {
 		expect(trainerCategorySlugs(LIBRARY)).toEqual(['oll', '2x2-eg1']);
+		expect(trainerCategoryNames(LIBRARY)).toEqual(['OLL', '2x2 EG1']);
+	});
+
+	it('gives the seeded category names to the catalog page only', () => {
+		expect(readTrainerCatalog(['OLL', 'PLL'], '/trainer/algorithms')).toEqual(['OLL', 'PLL']);
+		expect(readTrainerCatalog(['OLL', 'PLL'], '/trainer/algorithms/')).toEqual(['OLL', 'PLL']);
+		expect(readTrainerCatalog(['OLL', 'PLL'], '/trainer/algorithms/oll')).toEqual([]);
+		expect(readTrainerCatalog(['OLL', 'PLL'], '/trainer')).toEqual([]);
+		expect(readTrainerCatalog(undefined, '/trainer/algorithms')).toEqual([]);
 	});
 
 	it('ignores a seeded category that belongs to another page', () => {

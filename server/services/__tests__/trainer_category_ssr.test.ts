@@ -70,6 +70,17 @@ describe('seedTrainerCategory', () => {
 		}
 	});
 
+	it('gives the catalog page the names of the categories with cases, nothing else of the library', () => {
+		const secret = {category: '1LLL', subsets: [{subset: 'SECRET', algorithms: [{name: 'x', algorithm: 'PRIVATE', alternativeCount: 0}]}]};
+		mockLibrary.mockReturnValue({...publicLibrary, mains: [secret, {category: 'Empty', subsets: []}, {category: '2x2 CLL', subsets: secret.subsets}]});
+		expect(seed('/trainer/algorithms')).toEqual({known: true, seo: ['1LLL', '2x2 CLL']});
+		expect(seed('/trainer').seo).toBeUndefined();
+		mockLibrary.mockImplementation(() => {
+			throw new Error('unreadable');
+		});
+		expect(seed('/trainer/algorithms')).toEqual({known: true, seo: undefined});
+	});
+
 	it('tells an unknown category from an unreadable library and from other pages', () => {
 		expect(seed('/trainer/algorithms/nope').known).toBe(false);
 		expect(seed('/trainer/algorithms/OLL/').known).toBe(true);

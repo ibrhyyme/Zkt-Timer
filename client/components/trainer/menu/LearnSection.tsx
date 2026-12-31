@@ -8,13 +8,13 @@
  * it follows the category the user came back from, else the one last opened on this device.
  */
 import React, {useEffect, useRef, useState} from 'react';
-import {Link} from 'react-router-dom';
+import {Link, useLocation} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {CaretDown} from 'phosphor-react';
 import block from '../../../styles/bem';
 import {useIsMobile} from '../../../util/hooks/useIsMobile';
 import {menuStudyMode} from '../../../util/trainer/study_mode';
-import {buildAlgorithmsPath} from '../../../util/trainer/url/trainer_url';
+import {buildAlgorithmsPath, keepLanguageParam} from '../../../util/trainer/url/trainer_url';
 import {categoryToSlug} from '../../../util/trainer/url/category_slug';
 import {
 	catalogPuzzles,
@@ -52,6 +52,7 @@ interface Props {
 export default function LearnSection({data, titled = false}: Props) {
 	const {t} = useTranslation();
 	const {state} = useTrainerContext();
+	const {search} = useLocation();
 	const phone = useIsMobile();
 
 	const mode = menuStudyMode(state);
@@ -108,7 +109,7 @@ export default function LearnSection({data, titled = false}: Props) {
 			<Link
 				key={category}
 				className={b('category')}
-				to={buildAlgorithmsPath(null, {cat: categoryToSlug(category), mode})}
+				to={keepLanguageParam(buildAlgorithmsPath(null, {cat: categoryToSlug(category), mode}), search)}
 				aria-label={longName ? `${name}, ${longName}, ${progress}` : `${name}, ${progress}`}
 			>
 				<CaseThumb info={{category, algorithm: cover}} className={b('category-pic')} />

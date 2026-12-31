@@ -1,10 +1,11 @@
 /** StarterCard: the menu's top card for someone without a solve on this device: three first categories. */
 import React from 'react';
+import {useLocation} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import block from '../../../styles/bem';
 import Button from '../../common/button/Button';
 import {menuStudyMode} from '../../../util/trainer/study_mode';
-import {buildAlgorithmsPath} from '../../../util/trainer/url/trainer_url';
+import {buildAlgorithmsPath, keepLanguageParam} from '../../../util/trainer/url/trainer_url';
 import {categoryToSlug} from '../../../util/trainer/url/category_slug';
 import {useTrainerContext} from '../TrainerContext';
 import CaseThumb from './CaseThumb';
@@ -22,6 +23,7 @@ const STARTERS = [
 export default function StarterCard({data}: {data: MenuData | null}) {
 	const {t} = useTranslation();
 	const {state} = useTrainerContext();
+	const {search} = useLocation();
 	const mode = menuStudyMode(state);
 
 	return (
@@ -42,7 +44,7 @@ export default function StarterCard({data}: {data: MenuData | null}) {
 									<Button
 										primary={i === 0}
 										text={t('trainer.menu.open_category', {name: category})}
-										to={buildAlgorithmsPath(null, {cat: categoryToSlug(category), mode})}
+										to={keepLanguageParam(buildAlgorithmsPath(null, {cat: categoryToSlug(category), mode}), search)}
 									/>
 								</div>
 							</div>

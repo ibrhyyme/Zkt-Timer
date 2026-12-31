@@ -16,6 +16,9 @@ export const TRAINER_CATEGORY_ROUTE = '/trainer/algorithms/:category';
 
 export const TRAINER_CATEGORY_SSR_KEY = 'trainer_category';
 
+/** Category names for the category list page (/trainer/algorithms), which PageSummary links. */
+export const TRAINER_CATALOG_SSR_KEY = 'trainer_catalog';
+
 export interface TrainerCategorySeo {
 	slug: string;
 	category: string;
@@ -43,6 +46,11 @@ export function trainerCategorySlugFromPath(path: string): string | null {
 	return match ? match[1].toLowerCase() : null;
 }
 
+/** The category list page itself, not a category under it. */
+export function isTrainerCatalogPath(path: string): boolean {
+	return /^\/trainer\/algorithms\/?$/i.test(path || '');
+}
+
 function caseCountOf(category: LibraryCategoryLike): number {
 	return (category.subsets || []).reduce((sum, subset) => sum + (subset?.algorithms?.length || 0), 0);
 }
@@ -57,9 +65,19 @@ export function findTrainerCategorySeo(library: readonly LibraryCategoryLike[], 
 	return null;
 }
 
-/** Slugs of the categories that show cases to a visitor, in library order (the sitemap's list). */
+/** Names of the categories that show cases to a visitor, in library order. */
+export function trainerCategoryNames(library: readonly LibraryCategoryLike[]): string[] {
+	return library.filter((category) => caseCountOf(category) > 0).map((category) => category.category);
+}
+
+/** Slugs of the same categories (the sitemap's list). */
 export function trainerCategorySlugs(library: readonly LibraryCategoryLike[]): string[] {
-	return library.filter((category) => caseCountOf(category) > 0).map((category) => categoryToSlug(category.category));
+	return trainerCategoryNames(library).map(categoryToSlug);
+}
+
+/** The seeded category names on the category list page; empty on any other page or without a seed. */
+export function readTrainerCatalog(seeded: unknown, path: string): string[] {
+	return isTrainerCatalogPath(path) && Array.isArray(seeded) ? seeded : [];
 }
 
 /** The seeded category when it belongs to `path`; a value left from another page is ignored. */

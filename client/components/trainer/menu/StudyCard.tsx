@@ -5,7 +5,7 @@
  * The parts keep their size while the numbers are read (menu_data.ts), so nothing below moves.
  */
 import React, {useState} from 'react';
-import {useHistory} from 'react-router-dom';
+import {useHistory, useLocation} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {Check, Play} from 'phosphor-react';
 import block from '../../../styles/bem';
@@ -22,7 +22,7 @@ import {caseTitle} from '../../../util/trainer/case_rows';
 import {cardOf} from '../../../util/trainer/study_summary';
 import type {LibraryCase} from '../../../util/trainer/study_summary';
 import {categoryDisplayName} from '../../../util/trainer/catalog';
-import {buildAlgorithmsPath, buildSetPath} from '../../../util/trainer/url/trainer_url';
+import {buildAlgorithmsPath, buildSetPath, keepLanguageParam} from '../../../util/trainer/url/trainer_url';
 import {categoryToSlug} from '../../../util/trainer/url/category_slug';
 import {loadSetForStudy} from '../../../lib/alg_sets/types';
 import {useTrainerContext} from '../TrainerContext';
@@ -148,6 +148,7 @@ function LastStudyPart({study, data}: {study: LastStudy; data: MenuData}) {
 function LastCategoryPart({data}: {data: MenuData}) {
 	const {t, i18n} = useTranslation();
 	const {state} = useTrainerContext();
+	const {search} = useLocation();
 	const [category, last] = Object.entries(data.summary.categories).reduce<[string, number]>(
 		(found, [name, {lastStudied}]) => (lastStudied !== null && lastStudied > found[1] ? [name, lastStudied] : found),
 		['', 0]
@@ -170,7 +171,10 @@ function LastCategoryPart({data}: {data: MenuData}) {
 				<Button
 					primary
 					text={t('trainer.menu.open_category', {name})}
-					to={buildAlgorithmsPath(null, {cat: categoryToSlug(category), mode: menuStudyMode(state)})}
+					to={keepLanguageParam(
+						buildAlgorithmsPath(null, {cat: categoryToSlug(category), mode: menuStudyMode(state)}),
+						search
+					)}
 				/>
 			</div>
 		</>

@@ -1,8 +1,12 @@
 jest.mock('../../../battle/useBattleLaunch', () => ({useBattleLaunch: () => null}));
 let mockSeededCategory: unknown = null;
+let mockSeededCatalog: unknown = null;
 jest.mock('../../../../util/trainer/useTrainerCategorySeo', () => {
-	const {readTrainerCategorySeo} = jest.requireActual('../../../../util/trainer/category_seo');
-	return {useTrainerCategorySeo: (path: string) => readTrainerCategorySeo(mockSeededCategory, path)};
+	const {readTrainerCatalog, readTrainerCategorySeo} = jest.requireActual('../../../../util/trainer/category_seo');
+	return {
+		useTrainerCategorySeo: (path: string) => readTrainerCategorySeo(mockSeededCategory, path),
+		useTrainerCatalog: (path: string) => readTrainerCatalog(mockSeededCatalog, path),
+	};
 });
 let mockMe: unknown = null;
 jest.mock('../../../../util/hooks/useMe', () => ({useMe: () => mockMe}));
@@ -74,6 +78,23 @@ describe('PageSummary', () => {
 		expect(html).toContain(t('trainer.cat_page.how_to').replace(/'/g, '&#x27;'));
 		expect(html).toContain((t('trainer.cat_page.text.pll.sections', {returnObjects: true}) as any)[0].title);
 		expect(html).toContain('href="/trainer/algorithms/2-look-pll?lang=tr"');
+	});
+
+	it('links every category from the catalog, in the page language, and from no other page', () => {
+		mockSeededCatalog = ['OLL', '2x2 EG1'];
+		const german = render('/trainer/algorithms', 'de');
+		const english = render('/trainer/algorithms', 'en');
+		const hub = render('/trainer', 'de');
+		mockSeededCatalog = null;
+		expect(german).toContain('<li><a href="/trainer/algorithms/oll?lang=de">OLL</a></li>');
+		expect(german).toContain('<li><a href="/trainer/algorithms/2x2-eg1?lang=de">2x2 EG1</a></li>');
+		expect(english).toContain('<li><a href="/trainer/algorithms/oll">OLL</a></li>');
+		expect(hub).not.toContain('/trainer/algorithms/oll');
+		// Without a seed (library unreadable) the page keeps its heading and the menu links.
+		const bare = render('/trainer/algorithms', 'de');
+		expect(bare).toContain('<h1');
+		expect(bare).toContain('href="/help?lang=de"');
+		expect(bare.match(/<ul/g)).toHaveLength(1);
 	});
 
 	it('prints the scramble page heading, introduction and sections', () => {
