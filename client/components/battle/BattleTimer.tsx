@@ -1,6 +1,8 @@
 import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { getTimeString } from '../../util/time';
-import { useBattle, BattleSolve, BattleRound, displayPlayerName } from './BattleContext';
+import { useBattle, BattleSolve, BattleRound } from './BattleContext';
+import { displayPlayerName } from './player_names';
+import PlayerNameInput from './PlayerNameInput';
 import { useBattleCubes } from './smart/BattleCubesProvider';
 import { SmartEngineEvent } from '../../util/smart_cube';
 import type { MatchStatus } from '../../util/smart_cube/solve_engine';
@@ -861,10 +863,15 @@ export default function BattleTimer({
 				</kbd>
 			)}
 
-			{/* Player name */}
+			{/* Player name, typed right there side by side. Facing, the name sits where a finger
+			    starts the solve and half the names are upside down: there the menu has the fields. */}
 			{settings.showPlayerNames && (
-				<div className={b('player-name')}>
-					{displayPlayerName(player === 1 ? settings.player1Name : settings.player2Name, t)}
+				<div className={b('player-name', { editable: sideLayout })}>
+					{sideLayout ? (
+						<PlayerNameInput player={player} className={b('player-name-input')} />
+					) : (
+						displayPlayerName(player === 1 ? settings.player1Name : settings.player2Name, t)
+					)}
 				</div>
 			)}
 

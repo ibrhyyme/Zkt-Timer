@@ -1,7 +1,8 @@
 import React from 'react';
 import ScrambleLines from '../common/scramble_lines/ScrambleLines';
 import { useTranslation } from 'react-i18next';
-import { useBattle, displayPlayerName } from './BattleContext';
+import { useBattle } from './BattleContext';
+import { displayPlayerName } from './player_names';
 import { getTimeString } from '../../util/time';
 import { X, ShareNetwork } from 'phosphor-react';
 import block from '../../styles/bem';

@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useReducer } from 'react';
 import { getNewScramble } from '../timer/helpers/scramble';
 import { requestInAppReview } from '../../util/native-plugins';
+import { loadPlayerNames, savePlayerNames } from './player_names';
 
 export interface BattleSolve {
 	time: number;
@@ -25,21 +26,9 @@ export interface BattleSettings {
 	showScore: boolean;
 	showWinStreak: boolean;
 	cubeType: string;
-	/** A custom name, or one of DEFAULT_PLAYER_NAME_KEYS (shown through displayPlayerName). */
+	/** A custom name, or one of DEFAULT_PLAYER_NAME_KEYS (player_names.ts). */
 	player1Name: string;
 	player2Name: string;
-}
-
-/**
- * Default player names are stored as i18n keys rather than text, so they follow the UI
- * language and still travel with the player when SWITCH_SIDES swaps the two names.
- */
-export const DEFAULT_PLAYER_NAME_KEYS = { 1: 'battle.player_1', 2: 'battle.player_2' } as const;
-
-const DEFAULT_NAME_KEY_SET = new Set<string>(Object.values(DEFAULT_PLAYER_NAME_KEYS));
-
-export function displayPlayerName(name: string, t: (key: string) => string): string {
-	return DEFAULT_NAME_KEY_SET.has(name) ? t(name) : name;
 }
 
 export interface BattleState {
@@ -327,8 +316,7 @@ function createInitialState(cubeType: string = '333', scramble?: string): Battle
 			showScore: true,
 			showWinStreak: true,
 			cubeType,
-			player1Name: DEFAULT_PLAYER_NAME_KEYS[1],
-			player2Name: DEFAULT_PLAYER_NAME_KEYS[2],
+			...loadPlayerNames(),
 		},
 		winStreak: { player: null, count: 0 },
 		menuOpen: false,
@@ -350,7 +338,10 @@ interface BattleContextValue {
 const BattleCtx = createContext<BattleContextValue | null>(null);
 
 export function BattleProvider({ children }: { children: React.ReactNode }) {
-	const [state, dispatch] = useReducer(battleReducer, createInitialState());
+	const [state, dispatch] = useReducer(battleReducer, undefined, () => createInitialState());
+	const { player1Name, player2Name } = state.settings;
+
+	useEffect(() => savePlayerNames({ player1Name, player2Name }), [player1Name, player2Name]);
 
 	// 3+ consecutive wins — high satisfaction point, trigger native review prompt.
 	// requestInAppReview does session-level dedup; won't show if triggered again.

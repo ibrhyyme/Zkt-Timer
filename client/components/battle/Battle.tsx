@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BattleProvider, useBattle, BattleSolve, displayPlayerName } from './BattleContext';
+import { BattleProvider, useBattle, BattleSolve } from './BattleContext';
+import { displayPlayerName } from './player_names';
 import { BattleCubesProvider } from './smart/BattleCubesProvider';
 import BattleTimer from './BattleTimer';
 import BattleMenu from './BattleMenu';

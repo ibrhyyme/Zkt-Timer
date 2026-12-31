@@ -167,7 +167,7 @@ $bottom-corner-clearance: 210px;
 	// One ladder: time, then scramble, then status, then badges and stats. Size and weight carry
 	// the hierarchy; nothing is faded to sit lower, because a faded control reads as disabled.
 	&__player-name {
-		font-size: 0.72rem;
+		font-size: 0.9rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
@@ -175,6 +175,46 @@ $bottom-corner-clearance: 210px;
 		margin-bottom: 6px;
 		pointer-events: none;
 		touch-action: none;
+	}
+
+	// Side by side the name is typed in place: it reads as the label it is until pointed at.
+	// Not while that player solves, so a click anywhere on the half still stops the timer, nor
+	// under a time that covers the screen.
+	&__timer:not(&__timer--timing, &__timer--priming, &__timer--solo, &__timer--covered)
+		&__player-name--editable {
+		pointer-events: auto;
+	}
+
+	&__player-name-input {
+		max-width: 100%;
+		padding: 4px 8px;
+		border: 1px solid transparent;
+		border-radius: $zt-radius-md;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-transform: inherit;
+		text-align: center;
+		cursor: text;
+
+		&::placeholder {
+			color: inherit;
+			opacity: 1;
+		}
+
+		&:hover {
+			border-color: currentColor;
+		}
+
+		&:focus {
+			outline: none;
+			border-color: currentColor;
+
+			&::placeholder {
+				opacity: 0.5;
+			}
+		}
 	}
 
 	// The player's keyboard key in the side by side layout (3.0-i), drawn as a key cap so it
@@ -240,6 +280,7 @@ $bottom-corner-clearance: 210px;
 			font-size: clamp(0.95rem, 4vw, 1.2rem);
 			font-weight: 600;
 			letter-spacing: 0;
+			text-align: center;
 			color: rgb(var(--on-surface));
 		}
 	}
@@ -853,6 +894,30 @@ $bottom-corner-clearance: 210px;
 		}
 	}
 
+	&__menu-names {
+		display: flex;
+		gap: 10px;
+		margin-bottom: 18px;
+	}
+
+	&__menu-name {
+		flex: 1;
+		min-width: 0;
+		padding: 11px 12px;
+		border: 0;
+		border-radius: $zt-radius-md;
+		background: $zt-control-bg;
+		color: rgb(var(--text-color));
+		font-family: inherit;
+		font-size: 16px;
+
+		&::placeholder {
+			color: $zt-text-muted;
+		}
+
+		@include zt-focus-ring;
+	}
+
 	&__toggles {
 		display: flex;
 		flex-direction: column;
@@ -1100,7 +1165,7 @@ $bottom-corner-clearance: 210px;
 		}
 
 		#{$self}__player-name {
-			font-size: 15px;
+			font-size: 20px;
 			margin-bottom: 10px;
 		}
 
@@ -1381,7 +1446,7 @@ $bottom-corner-clearance: 210px;
 
 		// Wide enough for the tablet sizes above, far too short for them: the phone's own.
 		#{$self}__player-name {
-			font-size: 0.72rem;
+			font-size: 0.9rem;
 			margin-bottom: 6px;
 		}
 
@@ -1588,6 +1653,7 @@ $bottom-corner-clearance: 210px;
 
 		#{$self}__player-name {
 			order: -2;
+			font-size: #{'clamp(18px, min(1.7vw, 3vh), 30px)'};
 		}
 
 		#{$self}__scramble {

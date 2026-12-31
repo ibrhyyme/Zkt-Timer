@@ -5,6 +5,7 @@ import { useBattleCubes } from './smart/BattleCubesProvider';
 import { X, ArrowsDownUp, ArrowClockwise, Trash, ArrowCounterClockwise } from 'phosphor-react';
 import block from '../../styles/bem';
 import Switch from '../common/switch/Switch';
+import PlayerNameInput from './PlayerNameInput';
 
 const b = block('battle');
 
@@ -27,6 +28,11 @@ export default function BattleMenu() {
 				<button className={b('overlay-close')} onClick={() => dispatch({ type: 'TOGGLE_MENU' })}>
 					<X size={24} />
 				</button>
+			</div>
+
+			<div className={b('menu-names')}>
+				<PlayerNameInput player={1} className={b('menu-name')} />
+				<PlayerNameInput player={2} className={b('menu-name')} />
 			</div>
 
 			{/* Actions */}
