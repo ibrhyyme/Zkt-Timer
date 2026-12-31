@@ -264,6 +264,12 @@ app.get(['/favicon.ico', '/apple-touch-icon.png', '/apple-touch-icon-precomposed
 	res.sendFile('apple-touch-icon.png', {root: `${__dirname}/../public/images`});
 });
 
+// Proves site ownership to AdSense without loading any ad code on the pages.
+app.get('/ads.txt', (_req, res) => {
+	res.setHeader('Cache-Control', 'public, max-age=86400');
+	res.type('text/plain').send('google.com, pub-9450540707401620, DIRECT, f08c47fec0942fa0\n');
+});
+
 app.get('/app-ads.txt', (_req, res) => {
 	res.setHeader('Cache-Control', 'public, max-age=86400');
 	res.type('text/plain').send('');
