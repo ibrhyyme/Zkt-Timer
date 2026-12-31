@@ -32,6 +32,7 @@ import { useNormalizeTimerType } from './helpers/timer_type_support';
 import { virtualCubeSupports } from '../../util/virtual_cube/size';
 import { useVirtualCubeSize } from '../../util/virtual_cube/useVirtualCubeSize';
 import { useTimeRowFit } from './helpers/useTimeRowFit';
+import { TimerScaleContext, useTimerScaleControl } from './helpers/useTimerScale';
 import VirtualCube from './virtual_cube/VirtualCube';
 import { listenForPbEvents } from './helpers/pb';
 import { useShortcutHint } from './helpers/shortcut_hint';
@@ -231,7 +232,13 @@ export default function Timer(props: TimerProps) {
 	}, [streamerSide.turned]);
 
 	const virtualFocus = virtualActive && (!!context.virtualArmed || !!context.timeStartedAt);
-	const virtualCubeSize = useVirtualCubeSize(mobileMode, virtualFocus);
+	// Drawn smaller on a small screen, larger on a big one (helpers/timer_scale.ts). Streamer
+	// Mode has its own full-screen layout, a timer in a modal the modal's.
+	const timerScale = useTimerScaleControl(
+		!mobileMode && !props.inModal && !isStreamer,
+		!!context.timeStartedAt || virtualFocus
+	);
+	const virtualCubeSize = useVirtualCubeSize(mobileMode, timerScale, virtualFocus);
 
 	// Desktop: how the digits and the cube or connect control beside them fit the centre
 	// column. Held still during a solve, and while the virtual cube is armed (it leaves the
@@ -240,7 +247,8 @@ export default function Timer(props: TimerProps) {
 	const timeRowFit = useTimeRowFit(
 		timeRowRef,
 		!!context.timeStartedAt || virtualFocus,
-		`${timerType}|${smartActive}|${virtualActive}|${mobileMode}|${loading}`
+		`${timerType}|${smartActive}|${virtualActive}|${mobileMode}|${loading}`,
+		timerScale
 	);
 
 	// Kamera Timer: the middle of the screen splits in two, the camera picture in a module-style
@@ -449,8 +457,11 @@ export default function Timer(props: TimerProps) {
 					streamerTurned: streamerSide.turned,
 					// 'left' layout mirrors the header selectors to the right (above the timer column)
 					layoutLeft: timerLayout === 'left' && !mobileMode && !props.inModal,
+					scaled: timerScale !== 1,
 				})}
+				style={timerScale !== 1 ? ({ '--zt-timer-scale': timerScale } as React.CSSProperties) : undefined}
 			>
+				<TimerScaleContext.Provider value={timerScale}>
 				<CameraViewSlot.Provider value={cameraPanel ? cameraSlot : null}>
 				<TimerContext.Provider value={context}>
 					<KeyWatcher>
@@ -546,6 +557,7 @@ export default function Timer(props: TimerProps) {
 						</KeyWatcher>
 				</TimerContext.Provider>
 				</CameraViewSlot.Provider>
+				</TimerScaleContext.Provider>
 				{background}
 			</div>
 		</>

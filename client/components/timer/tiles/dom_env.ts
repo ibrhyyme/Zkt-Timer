@@ -1,5 +1,6 @@
 import type { FloatFrame } from './layout';
 import type { DragTargetEnv } from './drag_target';
+import { timerRect, timerViewport } from '../helpers/timer_scale';
 
 // Browser measurements for the tile layer. Kept apart from layout.ts and drag_target.ts
 // so those stay testable in node.
@@ -8,26 +9,26 @@ import type { DragTargetEnv } from './drag_target';
 const TOP_BAR_SELECTOR = '.zt-header-nav__bar';
 
 /**
- * Bottom edge of the fixed top bar, in viewport pixels. 0 when there is none on screen
+ * Bottom edge of the fixed top bar, in the timer's pixels. 0 when there is none on screen
  * (streamer mode hides it, and pages without the app shell do not have it).
  */
-export function measureTopInset(): number {
+export function measureTopInset(scale: number): number {
 	if (typeof document === 'undefined') return 0;
 
 	const bar = document.querySelector<HTMLElement>(TOP_BAR_SELECTOR);
 	if (!bar) return 0;
 
-	const rect = bar.getBoundingClientRect();
+	const rect = timerRect(bar, scale);
 	if (rect.height <= 0) return 0;
 
 	return Math.max(0, Math.round(rect.bottom));
 }
 
-export function measureFloatFrame(): FloatFrame {
+export function measureFloatFrame(scale: number): FloatFrame {
 	if (typeof window === 'undefined') {
 		return { width: 0, height: 0, topInset: 0 };
 	}
-	return { width: window.innerWidth, height: window.innerHeight, topInset: measureTopInset() };
+	return { ...timerViewport(scale), topInset: measureTopInset(scale) };
 }
 
 function scrollsOnAxis(overflow: string, content: number, box: number): boolean {

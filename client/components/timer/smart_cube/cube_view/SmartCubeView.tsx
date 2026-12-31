@@ -7,6 +7,7 @@ import { getSmartCubeManager } from '../../../../util/smart_cube/connection_mana
 import { GyroHome } from '../../../../util/smart_cube/gyro_home';
 import type { SmartCubePuzzle } from '../../../../../shared/smart_cube/puzzle';
 import { useCubePalette } from '../../../../util/cube_colors/useCubePalette';
+import { useTimerScale } from '../../helpers/useTimerScale';
 import { HOME_TILT_DEG, HOME_TURN_DEG } from './view_defaults';
 import { CubeRenderer } from './render/cube_renderer';
 
@@ -105,6 +106,9 @@ const SmartCubeView = forwardRef<SmartCubeViewHandle, Props>(function SmartCubeV
 	onStreamClearedRef.current = onStreamCleared;
 	const sizeRef = useRef(size);
 	sizeRef.current = size;
+	const scale = useTimerScale();
+	const scaleRef = useRef(scale);
+	scaleRef.current = scale;
 	const hiddenRef = useRef(hidden);
 	hiddenRef.current = hidden;
 
@@ -129,7 +133,7 @@ const SmartCubeView = forwardRef<SmartCubeViewHandle, Props>(function SmartCubeV
 			return undefined;
 		}
 		container.appendChild(cube.canvas);
-		cube.resize(sizeRef.current);
+		cube.resize(sizeRef.current, scaleRef.current);
 		cube.setActive(!hiddenRef.current && isAppVisible());
 		rendererRef.current = cube;
 
@@ -148,8 +152,8 @@ const SmartCubeView = forwardRef<SmartCubeViewHandle, Props>(function SmartCubeV
 	}, [paletteKey]);
 
 	useEffect(() => {
-		rendererRef.current?.resize(size);
-	}, [size]);
+		rendererRef.current?.resize(size, scale);
+	}, [size, scale]);
 
 	useEffect(() => {
 		rendererRef.current?.setActive(!hidden && isAppVisible());

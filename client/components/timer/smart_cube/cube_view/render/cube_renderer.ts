@@ -339,8 +339,8 @@ export class CubeRenderer {
 		return true;
 	}
 
-	resize(cssSize: number) {
-		this.stage.resize(cssSize);
+	resize(cssSize: number, displayScale = 1) {
+		this.stage.resize(cssSize, displayScale);
 		// The canvas is empty now: the next frame is drawn, however soon it comes.
 		this.lastDraw = 0;
 		this.dirty = true;

@@ -19,6 +19,7 @@ import { isRotation, move2str } from '../../../util/virtual_cube/notation';
 import { parseVirtualScramble } from '../../../util/virtual_cube/parse_scramble';
 import { getVirtualCubeSize, isBldSubset } from '../../../util/virtual_cube/size';
 import { useVirtualCubeSize } from '../../../util/virtual_cube/useVirtualCubeSize';
+import { useTimerScale } from '../helpers/useTimerScale';
 import type { MoveStep, VrcMove } from '../../../util/virtual_cube/types';
 import { endTimer, startInspection, startTimer } from '../helpers/events';
 import { clearInspectionTimers, START_TIMEOUT, stopTimer } from '../helpers/timers';
@@ -91,7 +92,7 @@ export default function VirtualCube({ stacked = false }: Props = {}) {
 
 	// Armed or solving: the chrome is hidden and the cube owns the screen.
 	const focusMode = !!context.virtualArmed || !!context.timeStartedAt;
-	const effectiveSize = useVirtualCubeSize(mobileMode, focusMode, stacked);
+	const effectiveSize = useVirtualCubeSize(mobileMode, useTimerScale(), focusMode, stacked);
 
 	// Turning the cube before the scramble is applied means rearranging a solved
 	// cube for no reason, and Space throws it away again a moment later. The

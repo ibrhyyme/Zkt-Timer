@@ -21,6 +21,7 @@ import { useSmartCubeStore } from '../../../../util/hooks/useSmartCubeStore';
 import { toggleDnfSolveDb, togglePlusTwoSolveDb } from '../../../../db/solves/operations';
 import { useLatestSolve } from '../../../../util/hooks/useLatestSolve';
 import { useWarmup, warmupLocksSolve } from '../../../../lib/warmup/store';
+import { useTimerScale } from '../../helpers/useTimerScale';
 import useIsomorphicLayoutEffect from '../../../../util/hooks/useIsomorphicLayoutEffect';
 import {
 	countMoves,
@@ -41,6 +42,7 @@ export default function TimerScramble() {
 
 	const scrambleInput = useRef(null);
 	const mobileMode = useGeneral('mobile_mode');
+	const timerScale = useTimerScale();
 	const cubeType = context.cubeType;
 	const isMegaminx = cubeType === 'minx';
 	let timerScrambleSize = useSettings('timer_scramble_size');
@@ -136,6 +138,9 @@ export default function TimerScramble() {
 
 	const userSizeRef = useRef(timerScrambleSize);
 	userSizeRef.current = timerScrambleSize;
+	// The scale the field was last measured under, held while it is being typed into.
+	const fieldScaleRef = useRef(timerScale);
+	if (!editScramble) fieldScaleRef.current = timerScale;
 	const scrambleTextRef = useRef('');
 	scrambleTextRef.current = context.scramble || '';
 	// The most moves seen for this puzzle, so a shorter scramble does not get a bigger size
@@ -312,8 +317,9 @@ export default function TimerScramble() {
 			<TextareaAutosize
 				// The field sizes its height when its text changes, not when the font does, so
 				// a fitted size (see fitScramble) left it at the old height. Remounting on the
-				// size measures it again. The size is held while editing, so focus is not lost.
-				key={scrambleSize}
+				// size measures it again. The timer's scale counts too: the one measured under
+				// another scale was 2px off. Both are held while editing, so focus is not lost.
+				key={`${scrambleSize}|${fieldScaleRef.current}`}
 				onChange={handleScrambleChange}
 				value={scramble}
 				disabled={!editScramble}

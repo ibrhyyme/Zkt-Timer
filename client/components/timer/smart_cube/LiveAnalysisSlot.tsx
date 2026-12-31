@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import block from '../../../styles/bem';
+import { timerRect } from '../helpers/timer_scale';
+import { useTimerScale } from '../helpers/useTimerScale';
 import './LiveAnalysisSlot.scss';
 
 const b = block('live-analysis-slot');
@@ -57,6 +59,7 @@ const SCROLLS_CLASS = 'zt-live-analysis-slot--scrolls';
  */
 export default function LiveAnalysisSlot() {
 	const { t } = useTranslation();
+	const timerScale = useTimerScale();
 	const rootRef = useRef<HTMLDivElement>(null);
 	const targetRef = useRef<HTMLDivElement>(null);
 	const noteRef = useRef<HTMLDivElement>(null);
@@ -97,7 +100,7 @@ export default function LiveAnalysisSlot() {
 			// type never grew.
 			ladder.style.flex = '0 0 auto';
 			ladder.style.width = 'max-content';
-			const naturalWidth = ladder.getBoundingClientRect().width;
+			const naturalWidth = timerRect(ladder, timerScale).width;
 			ladder.style.width = '';
 			ladder.style.flex = '';
 			root.classList.remove(MEASURE_CLASS);
@@ -119,7 +122,7 @@ export default function LiveAnalysisSlot() {
 			];
 			const besideTheLadder = getComputedStyle(target).gridTemplateColumns.trim().split(/\s+/).length > 1;
 			const statsWidth = besideTheLadder
-				? Math.max(0, ...sideColumn.map((el) => (el ? el.getBoundingClientRect().width : 0)))
+				? Math.max(0, ...sideColumn.map((el) => (el ? timerRect(el, timerScale).width : 0)))
 				: 0;
 			const gap = besideTheLadder ? SIDE_GAP_PX : 0;
 
@@ -154,7 +157,7 @@ export default function LiveAnalysisSlot() {
 		root.classList.toggle(SCROLLS_CLASS, scrolls);
 		if (scrolls || !noteRef.current?.textContent) return;
 		for (let px = size - 1; px >= MIN_FONT_PX && root.scrollHeight > availableHeight; px--) setSize(px);
-	}, []);
+	}, [timerScale]);
 
 	useEffect(() => {
 		const root = rootRef.current;

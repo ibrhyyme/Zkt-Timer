@@ -8,6 +8,8 @@
  */
 
 import React, { useEffect, useRef } from 'react';
+import { canvasPixelRatio } from '../../timer/helpers/timer_scale';
+import { useTimerScale } from '../../timer/helpers/useTimerScale';
 import { useCubePalette } from '../../../util/cube_colors/useCubePalette';
 import { moveArr } from '../../../util/cubes/scramble_clock';
 
@@ -209,6 +211,7 @@ interface Props {
 const ClockRenderer: React.FC<Props> = ({ scramble, className }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const palette = useCubePalette();
+	const timerScale = useTimerScale();
 
 	useEffect(() => {
 		const canvas = canvasRef.current;
@@ -221,7 +224,7 @@ const ClockRenderer: React.FC<Props> = ({ scramble, className }) => {
 		const w = 125 * scale;
 		const h = 60 * scale;
 
-		const dpr = window.devicePixelRatio || 1;
+		const dpr = canvasPixelRatio(timerScale);
 		canvas.width = w * dpr;
 		canvas.height = h * dpr;
 		// CSS boyutu ve aspect-ratio SCSS'de (width:100% + aspect-ratio:125/60) handle ediliyor
@@ -240,7 +243,7 @@ const ClockRenderer: React.FC<Props> = ({ scramble, className }) => {
 		drawClockState(ctx, state, scale, {
 			frame, faceFront, faceBack, hand, pinUp, outline: palette.outline,
 		});
-	}, [scramble, palette]);
+	}, [scramble, palette, timerScale]);
 
 	return (
 		<canvas

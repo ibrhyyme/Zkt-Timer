@@ -101,7 +101,9 @@ export class ViewDrag {
 	/** True when the view turned, so the caller draws. */
 	move(e: DragPointer): boolean {
 		if (e.pointerId !== this.pointer) return false;
-		const side = (e.currentTarget as Element | null)?.clientWidth || 1;
+		// As wide as it is on the screen, which is what the pointer moves in: clientWidth leaves
+		// out the timer's own zoom (timer/helpers/timer_scale.ts).
+		const side = (e.currentTarget as Element | null)?.getBoundingClientRect().width || 1;
 		const dYaw = ((e.clientX - this.x) / side) * DRAG_DEG_PER_SIDE;
 		const dPitch = ((e.clientY - this.y) / side) * DRAG_DEG_PER_SIDE * DRAG_VERTICAL_SCALE;
 		const dt = Math.max(1, e.timeStamp - this.at);

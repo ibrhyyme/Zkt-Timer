@@ -65,10 +65,11 @@ export function computeVirtualCubeSize(
 }
 
 /**
+ * @param scale what the timer around the cube is drawn at (timer/helpers/timer_scale.ts).
  * @param focus true while the cube is armed or a solve is running.
  * @param stacked true while the desktop row puts the cube under the digits.
  */
-export function useVirtualCubeSize(mobile: boolean, focus = false, stacked = false): number {
+export function useVirtualCubeSize(mobile: boolean, scale: number, focus = false, stacked = false): number {
 	const userSize = useSettings('virtual_cube_size');
 
 	const [viewport, setViewport] = useState(() => ({
@@ -84,8 +85,8 @@ export function useVirtualCubeSize(mobile: boolean, focus = false, stacked = fal
 
 	return computeVirtualCubeSize(
 		userSize ?? (getSetting('virtual_cube_size') as number),
-		viewport.w,
-		viewport.h,
+		viewport.w / scale,
+		viewport.h / scale,
 		mobile,
 		focus,
 		stacked

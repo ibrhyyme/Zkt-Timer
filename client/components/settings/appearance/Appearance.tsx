@@ -2,6 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Button from '../../common/button/Button';
 import { useTiles } from '../../timer/tiles/useTiles';
+import { DEFAULT_TIMER_SIZE, TIMER_SIZE_CHOICES } from '../../timer/helpers/timer_scale';
+import { canScaleTimer, useTimerWindow } from '../../timer/helpers/useTimerScale';
 import TimerBackground, { useTimerBackgroundMobileSame } from './timer_background/TimerBackground';
 import PresetBackgroundPicker from './preset_background/PresetBackgroundPicker';
 import { isPresetBackgroundId } from '../../timer/timer_background/presets/preset_shaders';
@@ -27,7 +29,7 @@ import {
 const THEME_SEARCH_TEXT = Object.values(APP_THEME_PRESETS).map((preset) => preset.name);
 
 export default function Appearance() {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 	const { resetLayout } = useTiles();
 	const highlightPbs = useSettings('highlight_pbs');
 	const streamerMode = useSettings('streamer_mode');
@@ -36,6 +38,9 @@ export default function Appearance() {
 	const [backgroundMobileSame, toggleBackgroundMobileSame] = useTimerBackgroundMobileSame();
 	const backgroundPreset = useSettings('timer_bg_preset');
 	const backgroundMotion = useSettings('timer_bg_motion');
+	const timerSizes = useSettings('timer_size_by_screen');
+	const thisScreen = useTimerWindow(true)?.screen ?? '';
+	const percent = new Intl.NumberFormat(i18n.language, { style: 'percent' });
 
 	function updateSetting(name: keyof AllSettings, value: any) {
 		setSetting(name, value);
@@ -115,6 +120,22 @@ export default function Appearance() {
 				{/* No left/centre/right control any more. A module carries its own place, so
 				    a single global alignment would only fight what the user arranged. What
 				    is left is the way back to the starting arrangement. */}
+				<TimerSettingsSelect
+					label={t('appearance.timer_size')}
+					description={t('appearance.timer_size_desc', { full: percent.format(1) })}
+					hidden={!!mobileMode || !canScaleTimer()}
+					value={String(timerSizes[thisScreen] ?? DEFAULT_TIMER_SIZE)}
+					options={[
+						{ label: t('appearance.timer_size_auto'), value: 'auto' },
+						...TIMER_SIZE_CHOICES.map((size) => ({ label: percent.format(size / 100), value: String(size) })),
+					]}
+					onChange={(value) =>
+						setSetting('timer_size_by_screen', {
+							...timerSizes,
+							[thisScreen]: value === 'auto' ? value : Number(value),
+						})
+					}
+				/>
 				<TimerSettingsAction
 					label={t('timer_tiles.reset_layout')}
 					description={`${t('timer_tiles.layout_hint')} ${t('timer_tiles.reset_layout_desc')}`}

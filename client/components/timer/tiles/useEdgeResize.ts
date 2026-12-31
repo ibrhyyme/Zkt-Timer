@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useRef } from 'react';
+import { timerPoint } from '../helpers/timer_scale';
+import { useTimerScale } from '../helpers/useTimerScale';
 
 interface Options {
 	/** Size when the drag started. Read at pointerdown, never mid-drag. */
@@ -32,6 +34,9 @@ interface Session {
  */
 export function useEdgeResize(options: Options) {
 	const session = useRef<Session | null>(null);
+	const scale = useTimerScale();
+	const scaleRef = useRef(scale);
+	scaleRef.current = scale;
 	const latest = useRef(options);
 	latest.current = options;
 
@@ -49,9 +54,10 @@ export function useEdgeResize(options: Options) {
 		}
 
 		const { signX = 0, signY = 0 } = latest.current;
+		const point = timerPoint(event, scaleRef.current);
 		const size = {
-			width: current.width + (event.clientX - current.startX) * signX,
-			height: current.height + (event.clientY - current.startY) * signY,
+			width: current.width + (point.x - current.startX) * signX,
+			height: current.height + (point.y - current.startY) * signY,
 		};
 
 		current.current = size;
@@ -88,9 +94,10 @@ export function useEdgeResize(options: Options) {
 			if (!event.isPrimary || event.button !== 0) return;
 
 			const start = latest.current.getStart();
+			const point = timerPoint(event, scaleRef.current);
 			session.current = {
-				startX: event.clientX,
-				startY: event.clientY,
+				startX: point.x,
+				startY: point.y,
 				width: start.width,
 				height: start.height,
 				current: start,

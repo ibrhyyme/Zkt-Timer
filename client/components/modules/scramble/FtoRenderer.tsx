@@ -9,6 +9,8 @@
  */
 
 import React, { useEffect, useRef } from 'react';
+import { canvasPixelRatio } from '../../timer/helpers/timer_scale';
+import { useTimerScale } from '../../timer/helpers/useTimerScale';
 import { useCubePalette } from '../../../util/cube_colors/useCubePalette';
 import {
 	getFamousPuzzle, makePuzzle, makePuzzleParser, renderNet, PolyhedronPuzzle
@@ -112,6 +114,7 @@ interface Props {
 const FtoRenderer: React.FC<Props> = ({ scramble, renderType = 'fto', className }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const palette = useCubePalette();
+	const timerScale = useTimerScale();
 
 	useEffect(() => {
 		const canvas = canvasRef.current;
@@ -139,7 +142,7 @@ const FtoRenderer: React.FC<Props> = ({ scramble, renderType = 'fto', className 
 		const w = sizes[0] * scale;
 		const h = sizes[1] * scale;
 
-		const dpr = window.devicePixelRatio || 1;
+		const dpr = canvasPixelRatio(timerScale);
 		canvas.width = w * dpr;
 		canvas.height = h * dpr;
 		canvas.style.maxWidth = `${w}px`;
@@ -172,7 +175,7 @@ const FtoRenderer: React.FC<Props> = ({ scramble, renderType = 'fto', className 
 			ctx.fillStyle = '#fff';
 			ctx.fillText(String(face[2]).toUpperCase(), x, y);
 		}
-	}, [scramble, renderType, palette]);
+	}, [scramble, renderType, palette, timerScale]);
 
 	return (
 		<canvas

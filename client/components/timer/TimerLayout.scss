@@ -23,6 +23,20 @@
 		}
 	}
 
+	// Drawn smaller or larger than the page (helpers/timer_scale.ts). `zoom` multiplies every
+	// length in here, viewport units and `--nav-h` included, while the window and the top bar
+	// stay as they are: both are divided back. At 100% the class is not there at all.
+	&#{$self}--scaled {
+		--zt-page-nav-h: var(--nav-h);
+		zoom: var(--zt-timer-scale);
+		height: calc((100dvh - var(--nav-h) - var(--anon-banner-h, 0px)) / var(--zt-timer-scale));
+		min-height: 0;
+
+		> * {
+			--nav-h: calc(var(--zt-page-nav-h) / var(--zt-timer-scale));
+		}
+	}
+
 	// Timer + daily-goal bar move together as one column so the row layouts stay a
 	// clean 2-column flex (timer-side | footer) and the full-width daily-goal bar
 	// never wedges between the columns.

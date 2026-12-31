@@ -6,6 +6,8 @@ import { VirtualCubeScene } from '../../../util/virtual_cube/scene';
 import type { MoveListener, VrcMove } from '../../../util/virtual_cube/types';
 import block from '../../../styles/bem';
 import VirtualCubeTouchGrid from './VirtualCubeTouchGrid';
+import { canvasPixelRatio } from '../helpers/timer_scale';
+import { useTimerScale } from '../helpers/useTimerScale';
 
 /**
  * The virtual cube's renderer. Owns the canvas and the scene; decides nothing.
@@ -66,6 +68,7 @@ const VirtualCubeView = forwardRef<VirtualCubeViewHandle, Props>(function Virtua
 ) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const sceneRef = useRef<VirtualCubeScene | null>(null);
+	const scale = useTimerScale();
 
 	// Read through refs so the scene never closes over a stale prop. The animation
 	// loop and the key handler both outlive any given render.
@@ -93,7 +96,7 @@ const VirtualCubeView = forwardRef<VirtualCubeViewHandle, Props>(function Virtua
 		scene.addMoveListener((move, step, ts) => onMoveRef.current?.(move, step, ts));
 		sceneRef.current = scene;
 
-		scene.resize(size, window.devicePixelRatio || 1);
+		scene.resize(size, canvasPixelRatio(scale));
 
 		return () => {
 			scene.dispose();
@@ -117,8 +120,8 @@ const VirtualCubeView = forwardRef<VirtualCubeViewHandle, Props>(function Virtua
 	}, [keyboardLayout]);
 
 	useEffect(() => {
-		sceneRef.current?.resize(size, window.devicePixelRatio || 1);
-	}, [size]);
+		sceneRef.current?.resize(size, canvasPixelRatio(scale));
+	}, [size, scale]);
 
 	// Huge cubes can grey their unreachable interior. Only above 7x7, which is
 	// where the reference applies it.

@@ -342,6 +342,8 @@ export class Stage {
 	private blob: THREE.Mesh | null = null;
 	private envTarget: THREE.WebGLRenderTarget;
 	private cssSize = 1;
+	/** How much larger the page draws the canvas than its CSS size, see resize. */
+	private displayScale = 1;
 	/** 0 until the first quality is applied. */
 	private pixelRatio = 0;
 	/** Radius of a sphere the cube never leaves, whatever its orientation. */
@@ -465,29 +467,50 @@ export class Stage {
 	}
 
 	get maxPixelRatio(): number {
-		return Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, this.config.maxPixelRatio);
+		const screen = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
+		return Math.min(screen * this.displayScale, this.config.maxPixelRatio);
 	}
 
 	get currentPixelRatio(): number {
 		return this.pixelRatio;
 	}
 
+	/**
+	 * How far frame timing may lower the resolution. A view drawn larger starts from a ratio the
+	 * steps do not divide evenly: from 1.1 one step ended at 0.85, softer than the cube ever was.
+	 */
+	get minPixelRatio(): number {
+		return this.displayScale > 1 ? Math.min(1, this.maxPixelRatio) : 0.75;
+	}
+
 	setPixelRatio(ratio: number) {
-		const next = Math.max(0.75, Math.min(ratio, this.maxPixelRatio));
+		const next = Math.max(this.minPixelRatio, Math.min(ratio, this.maxPixelRatio));
 		if (Math.abs(next - this.pixelRatio) < 0.001) return;
 		this.pixelRatio = next;
 		this.renderer.setPixelRatio(next);
 		this.renderer.setSize(this.cssSize, this.cssSize, false);
 	}
 
-	resize(cssSize: number) {
+	/**
+	 * `displayScale`: the timer around the canvas is drawn this much larger (CSS zoom), so it
+	 * takes that many more pixels to stay sharp. A smaller timer keeps the pixels it had.
+	 */
+	resize(cssSize: number, displayScale = 1) {
 		this.cssSize = Math.max(1, Math.round(cssSize));
+		const nextScale = Math.max(1, displayScale);
+		if (nextScale !== this.displayScale) {
+			// Frame timing may have lowered the resolution already: only a view at its best moves along.
+			const atBest = this.pixelRatio >= this.maxPixelRatio - 0.001;
+			this.displayScale = nextScale;
+			this.pixelRatio = atBest ? this.maxPixelRatio : Math.min(this.pixelRatio, this.maxPixelRatio);
+		}
 		this.renderer.setPixelRatio(this.pixelRatio);
 		this.renderer.setSize(this.cssSize, this.cssSize, false);
 	}
 
 	/** Exactly this many pixels a side, whatever the screen: for a picture, not a view. */
 	setPixels(pixels: number) {
+		this.displayScale = 1;
 		this.pixelRatio = 1;
 		this.resize(pixels);
 	}

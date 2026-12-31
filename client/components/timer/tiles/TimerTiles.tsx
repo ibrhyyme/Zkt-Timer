@@ -26,6 +26,8 @@ import {
 	zoneTileFloor,
 } from './layout';
 import { measureFloatFrame, measureTopInset } from './dom_env';
+import { timerRect, timerViewport } from '../helpers/timer_scale';
+import { useTimerScale } from '../helpers/useTimerScale';
 import './TimerTiles.scss';
 
 const b = block('timer-tiles');
@@ -54,15 +56,16 @@ export default function TimerTiles({ stageRef, children }: Props) {
 	const { t } = useTranslation();
 	const context = useContext(TimerContext);
 	const tiles = useTiles();
+	const scale = useTimerScale();
 
 	// The area floating tiles are drawn inside: the window below the site's top bar.
 	// Re-read on resize so a tile stored for a bigger window, or stored under the bar
 	// before that was prevented, is drawn where it can be reached again.
-	const [floatFrame, setFloatFrame] = useState<FloatFrame>(measureFloatFrame);
+	const [floatFrame, setFloatFrame] = useState<FloatFrame>(() => measureFloatFrame(scale));
 	useEffect(() => {
 		const update = () =>
 			setFloatFrame((previous) => {
-				const next = measureFloatFrame();
+				const next = measureFloatFrame(scale);
 				return previous.width === next.width &&
 					previous.height === next.height &&
 					previous.topInset === next.topInset
@@ -72,7 +75,7 @@ export default function TimerTiles({ stageRef, children }: Props) {
 		update();
 		window.addEventListener('resize', update);
 		return () => window.removeEventListener('resize', update);
-	}, []);
+	}, [scale]);
 
 	// No rearranging during a solve. The tiles are faded out and pointer-inert then, and
 	// a drag begun just before the timer started would otherwise survive into it.
@@ -86,6 +89,7 @@ export default function TimerTiles({ stageRef, children }: Props) {
 
 	const { drag, ghostRef, startDrag } = useTileDrag({
 		enabled: draggable,
+		scale,
 		stageRef,
 		railWidth: tiles.railWidth,
 		dockHeight: tiles.dockHeight,
@@ -176,8 +180,8 @@ export default function TimerTiles({ stageRef, children }: Props) {
 				id,
 				clampFloatBox(
 					{ x: drawn.x, y: drawn.y, w: width, h: height },
-					{ width: window.innerWidth, height: window.innerHeight },
-					measureTopInset()
+					timerViewport(scale),
+					measureTopInset(scale)
 				)
 			);
 		},
@@ -248,7 +252,7 @@ export default function TimerTiles({ stageRef, children }: Props) {
 		if (!firstElement || !secondElement) return;
 		const horizontal = dock === 'bottom';
 		const length = (element: HTMLElement) => {
-			const rect = element.getBoundingClientRect();
+			const rect = timerRect(element, scale);
 			return horizontal ? rect.width : rect.height;
 		};
 		splitRef.current = {

@@ -13,6 +13,8 @@
  */
 
 import React, { useEffect, useRef } from 'react';
+import { canvasPixelRatio } from '../../timer/helpers/timer_scale';
+import { useTimerScale } from '../../timer/helpers/useTimerScale';
 import { drawNxnNet, nxnNetSize } from '../../../util/cubes/nxn_net';
 import { useCubePalette } from '../../../util/cube_colors/useCubePalette';
 
@@ -29,6 +31,7 @@ const BASE_FACELET = 22;
 const NxnRenderer: React.FC<Props> = ({ size, scramble, className }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const palette = useCubePalette();
+	const timerScale = useTimerScale();
 
 	useEffect(() => {
 		const canvas = canvasRef.current;
@@ -41,7 +44,7 @@ const NxnRenderer: React.FC<Props> = ({ size, scramble, className }) => {
 		const facelet = (BASE_FACELET * 3) / size;
 		const [w, h] = nxnNetSize(size, facelet);
 
-		const dpr = window.devicePixelRatio || 1;
+		const dpr = canvasPixelRatio(timerScale);
 		canvas.width = w * dpr;
 		canvas.height = h * dpr;
 		canvas.style.maxWidth = `${w}px`;
@@ -52,7 +55,7 @@ const NxnRenderer: React.FC<Props> = ({ size, scramble, className }) => {
 		ctx.clearRect(0, 0, w, h);
 
 		drawNxnNet(ctx, size, scramble, facelet, palette.nxn, palette.outline);
-	}, [size, scramble, palette]);
+	}, [size, scramble, palette, timerScale]);
 
 	return (
 		<canvas

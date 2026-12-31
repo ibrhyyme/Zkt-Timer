@@ -10,6 +10,7 @@ import {
 	TimeRowFit,
 	timeRowFit,
 } from './time_row_fit';
+import { timerRect, timerViewport } from './timer_scale';
 
 const timeDisplay = block('time-display');
 const smartCube = block('smart-cube');
@@ -20,10 +21,6 @@ function px(value: string): number {
 	return Number.isFinite(n) ? n : 0;
 }
 
-function width(el: Element | null): number {
-	return el ? el.getBoundingClientRect().width : 0;
-}
-
 /**
  * Measures the desktop time row (Timer.tsx `__main-time`) and says how it fits its
  * column, see time_row_fit.ts.
@@ -32,8 +29,15 @@ function width(el: Element | null): number {
  * the connect button turning into the battery row), never on a new digit: the digits
  * are counted at a fixed reference length, so a solve passing ten seconds does not
  * move the cube. Frozen while a solve runs (`frozen`).
+ *
+ * @param scale what the timer is drawn at (timer_scale.ts).
  */
-export function useTimeRowFit(rowRef: RefObject<HTMLElement>, frozen: boolean, layoutKey: string): TimeRowFit {
+export function useTimeRowFit(
+	rowRef: RefObject<HTMLElement>,
+	frozen: boolean,
+	layoutKey: string,
+	scale: number
+): TimeRowFit {
 	const [fit, setFit] = useState<TimeRowFit>(TIME_ROW_FITS);
 	const fitRef = useRef(fit);
 	fitRef.current = fit;
@@ -48,6 +52,7 @@ export function useTimeRowFit(rowRef: RefObject<HTMLElement>, frozen: boolean, l
 		const digitsEl = display && display.querySelector<HTMLElement>(`h1.${timeDisplay()}`);
 		if (!display || !digitsEl) return;
 
+		const width = (el: Element | null) => (el ? timerRect(el, scale).width : 0);
 		const digits = Math.max(width(digitsEl), referenceDigitsWidth(px(getComputedStyle(digitsEl).fontSize)));
 
 		const gap = px(getComputedStyle(row).columnGap);
@@ -74,8 +79,9 @@ export function useTimeRowFit(rowRef: RefObject<HTMLElement>, frozen: boolean, l
 		} else if (virtual) {
 			// Its size in a row, worked out rather than read: stacked, the cube is drawn
 			// smaller (computeVirtualCubeSize), and reading that back would undo the stack.
-			companion = virtual.getBoundingClientRect().width > 0
-				? computeVirtualCubeSize(getSetting('virtual_cube_size') as number, window.innerWidth, window.innerHeight, false, false)
+			const viewport = timerViewport(scale);
+			companion = width(virtual) > 0
+				? computeVirtualCubeSize(getSetting('virtual_cube_size') as number, viewport.width, viewport.height, false, false)
 				: 0;
 		}
 
@@ -83,7 +89,7 @@ export function useTimeRowFit(rowRef: RefObject<HTMLElement>, frozen: boolean, l
 		if (next.stacked !== fitRef.current.stacked || next.folded !== fitRef.current.folded) {
 			setFit(next);
 		}
-	}, [rowRef]);
+	}, [rowRef, scale]);
 
 	useEffect(() => {
 		measure();

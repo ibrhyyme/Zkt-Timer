@@ -5,6 +5,7 @@ import { APP_THEME_PRESETS } from '../../util/themes/theme_consts';
 import { MultiPhaseMethod } from '../../../shared/util/solve/multiphase';
 import { TILE_LIMITS } from '../../components/timer/tiles/layout';
 import type { TileMap } from '../../components/timer/tiles/layout';
+import type { TimerSize } from '../../components/timer/helpers/timer_scale';
 import { effectiveTimerType } from '../../components/timer/helpers/timer_type_catalog';
 import type { WiredBrand } from '../../components/timer/helpers/timer_type_catalog';
 import { getDeviceProfile } from '../../util/device-profile';
@@ -44,6 +45,8 @@ export interface AllSettings {
 	custom_cube_types: CustomCubeType[];
 	locked_scramble: string;
 	locked_scramble_bucket: string | null; // Cube type and subset it was locked in (scramble_lock.ts)
+	/** Desktop timer size per screen, by screenKey ('1920x1080'). No entry: DEFAULT_TIMER_SIZE (timer/helpers/timer_scale.ts). */
+	timer_size_by_screen: Record<string, TimerSize>;
 	smart_cube_size: number;
 	stackmat_auto_inspection: number; // 0 = off, >0 = delay time (seconds)
 	stackmat_auto_inspection_warning_shown: boolean; // Was warning modal shown?
@@ -286,6 +289,7 @@ const defaultSettings: AllSettings = {
 	session_id: null,
 	locked_scramble: null,
 	locked_scramble_bucket: null,
+	timer_size_by_screen: {},
 	custom_cube_types: [],
 
 	haptic_feedback: true,
@@ -541,10 +545,11 @@ export const GLOBAL_SETTING_KEYS = new Set<keyof AllSettings>([
 	'trainer_options',
 ]);
 
-// Device-local transient state — never synced to the server.
+// Device-local state — never synced to the server (transient, or about this computer's screens).
 export const LOCAL_ONLY_SETTING_KEYS = new Set<keyof AllSettings>([
 	'locked_scramble',
 	'locked_scramble_bucket',
+	'timer_size_by_screen',
 ]);
 
 export function isGlobalSetting(key: keyof AllSettings): boolean {

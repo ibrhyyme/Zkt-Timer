@@ -7,6 +7,8 @@
  */
 
 import React, { useEffect, useRef } from 'react';
+import { canvasPixelRatio } from '../../timer/helpers/timer_scale';
+import { useTimerScale } from '../../timer/helpers/useTimerScale';
 import { useCubePalette } from '../../../util/cube_colors/useCubePalette';
 import { SQ1_FACES } from '../../../util/cube_colors/palette';
 import { Sq1State, sq1StateFromScramble, sq1PieceFaces } from '../../../util/sq1/sq1_state';
@@ -224,6 +226,7 @@ interface Props {
 const Sq1Renderer: React.FC<Props> = ({ scramble, className, baseWidth: baseWidthProp, state, traceLabels }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const palette = useCubePalette();
+	const timerScale = useTimerScale();
 
 	useEffect(() => {
 		const canvas = canvasRef.current;
@@ -238,7 +241,7 @@ const Sq1Renderer: React.FC<Props> = ({ scramble, className, baseWidth: baseWidt
 		const h = 2 * SQB * baseWidth + baseWidth; // +extra for middle bar
 
 		// Retina/HiDPI
-		const dpr = window.devicePixelRatio || 1;
+		const dpr = canvasPixelRatio(timerScale);
 		canvas.width = w * dpr;
 		canvas.height = h * dpr;
 		// Preserve aspect ratio when fitting to container (1.74:1 aspect)
@@ -262,7 +265,7 @@ const Sq1Renderer: React.FC<Props> = ({ scramble, className, baseWidth: baseWidt
 			const sliceColor = primary ? `rgb(${primary})` : palette.outline;
 			drawTraceOverlay(ctx, sc, baseWidth, traceLabels, sliceColor, palette.outline, readableOn(palette.outline));
 		}
-	}, [scramble, baseWidthProp, palette, state, traceLabels]);
+	}, [scramble, baseWidthProp, palette, state, traceLabels, timerScale]);
 
 	return (
 		<canvas

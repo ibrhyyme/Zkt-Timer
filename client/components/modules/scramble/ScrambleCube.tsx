@@ -5,6 +5,8 @@ import type { PuzzleSize } from '../../timer/smart_cube/cube_view/render/cube_mo
 import { drawCubePicture } from '../../timer/smart_cube/cube_view/render/cube_pictures';
 import { HOME_TILT_DEG } from '../../timer/smart_cube/cube_view/view_defaults';
 import { ViewDrag, followDrag } from '../../timer/smart_cube/cube_view/view_drag';
+import { canvasPixelRatio } from '../../timer/helpers/timer_scale';
+import { useTimerScale } from '../../timer/helpers/useTimerScale';
 import { NO_SWIPE_ATTRIBUTE } from '../../timer/helpers/module_carousel';
 import { NO_DRAG_ATTRIBUTE } from '../../timer/tiles/drag_target';
 import { useCubePalette } from '../../../util/cube_colors/useCubePalette';
@@ -62,6 +64,10 @@ function LiveCube({ size, scramble, className }: Omit<Props, 'still'>) {
 	const faceColorsRef = useRef(palette.nxn);
 	faceColorsRef.current = palette.nxn;
 	const paletteKey = palette.nxn.join(',');
+	const timerScale = useTimerScale();
+	const timerScaleRef = useRef(timerScale);
+	timerScaleRef.current = timerScale;
+	const fitRef = useRef<() => void>(() => {});
 	const scrambleRef = useRef(scramble);
 	scrambleRef.current = scramble;
 
@@ -94,9 +100,10 @@ function LiveCube({ size, scramble, className }: Omit<Props, 'still'>) {
 			const side = Math.max(1, Math.floor(Math.min(box.clientWidth, box.clientHeight)));
 			host.style.width = `${side}px`;
 			host.style.height = `${side}px`;
-			cube.resize(side);
+			cube.resize(side, timerScaleRef.current);
 		};
 		fit();
+		fitRef.current = fit;
 		const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
 		if (observer) observer.observe(box);
 		else window.addEventListener('resize', fit);
@@ -111,6 +118,7 @@ function LiveCube({ size, scramble, className }: Omit<Props, 'still'>) {
 		return () => {
 			view.stop();
 			showDragRef.current = () => {};
+			fitRef.current = () => {};
 			if (observer) observer.disconnect();
 			else window.removeEventListener('resize', fit);
 			unsubVisibility();
@@ -118,6 +126,11 @@ function LiveCube({ size, scramble, className }: Omit<Props, 'still'>) {
 			if (cubeRef.current === cube) cubeRef.current = null;
 		};
 	}, [size]);
+
+	// Another scale keeps the renderer too: only its pixels change.
+	useEffect(() => {
+		fitRef.current();
+	}, [timerScale]);
 
 	// A new scramble keeps the renderer (and the view the viewer turned to).
 	useEffect(() => {
@@ -156,6 +169,7 @@ function LiveCube({ size, scramble, className }: Omit<Props, 'still'>) {
 function StillCube({ size, scramble, className }: Omit<Props, 'still'>) {
 	const boxRef = useRef<HTMLDivElement>(null);
 	const [url, setUrl] = useState<string | null>(null);
+	const timerScale = useTimerScale();
 	const palette = useCubePalette();
 	const paletteKey = palette.nxn.join(',');
 	const faceColorsRef = useRef(palette.nxn);
@@ -166,7 +180,7 @@ function StillCube({ size, scramble, className }: Omit<Props, 'still'>) {
 		if (!box) return undefined;
 		// Sharp at the box's size on this screen, within reason.
 		const side = Math.min(box.clientWidth, box.clientHeight) || 120;
-		const pixels = Math.max(64, Math.min(480, Math.round(side * (window.devicePixelRatio || 1))));
+		const pixels = Math.max(64, Math.min(480, Math.round(side * canvasPixelRatio(timerScale))));
 		const key = `${size}|${pixels}|${paletteKey}|${scramble}`;
 		const known = pictures.get(key);
 		if (known) {
@@ -182,7 +196,7 @@ function StillCube({ size, scramble, className }: Omit<Props, 'still'>) {
 		return () => {
 			alive = false;
 		};
-	}, [size, scramble, paletteKey]);
+	}, [size, scramble, paletteKey, timerScale]);
 
 	return (
 		<div className={className} ref={boxRef}>
