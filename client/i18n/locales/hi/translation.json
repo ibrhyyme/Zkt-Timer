@@ -3178,6 +3178,7 @@
     "protected_room": "पासवर्ड वाला रूम",
     "password_required": "यह रूम सुरक्षित है। जुड़ने के लिए पासवर्ड डालें।",
     "password_placeholder": "पासवर्ड...",
+    "wrong_password": "पासवर्ड गलत है। फिर से कोशिश करें।",
     "participants": "पार्टिसिपेंट्स",
     "statistics": "स्टैट्स",
     "loading_stats": "लोड हो रहा है...",

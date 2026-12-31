@@ -14,14 +14,17 @@ const CLIENT = path.resolve(__dirname, '../..');
 const BASELINE = {
 	// 26: the login/signup scene (zkt_auth) lost its orbs, halo, glass card, gradient button and glows (2026-11-26).
 	// 24: the trainer's study screen lost its two glass panels (2026-12-27).
-	scssBackdropBlur: 24,
+	// 17: the room, Offline Battle and the profile went onto the shared values (2026-12-30).
+	scssBackdropBlur: 17,
 	// 157: the competitions pages lost their loading-bar, search and skeleton gradients (2026-11-11).
 	// 138: the same auth scene pass (2026-11-26). 139: one back on purpose, the black contact
 	// shadow under the auth cube (owner-approved the same day; a shadow, not a halo).
 	// 138: the messages list lost its gradient row divider (2026-12-08).
 	// 139: the glowing pen tip on the launch logo, dark theme only (owner-approved 2026-12-27).
-	scssGradient: 139,
-	tsxBackdropBlur: 8,
+	// 134: the room, Offline Battle and the profile went onto the shared values (2026-12-30).
+	scssGradient: 134,
+	// 0: the room, Offline Battle and the profile went onto the shared values (2026-12-30).
+	tsxBackdropBlur: 0,
 	tsxBgGradient: 2,
 	tsxInlineEffect: 6,
 	// Added 2026-11-04, counted after the Timer, Sessions, Solves and Stats pass.
@@ -37,24 +40,30 @@ const BASELINE = {
 	// 401: the messages page went onto the corner tokens (2026-12-08).
 	// 387: the admin panel rework (nav rail, site settings, users, user page) went onto tokens (2026-12-13).
 	// 385: the trainer menu replaced the landing cards (2026-12-27); shadows and --button-color below too.
-	scssHandRadius: 384,
+	// 330: the room, Offline Battle and the profile went onto the shared values (2026-12-30).
+	scssHandRadius: 330,
 	// 116: the WCA loading bar's glow went (2026-11-11).
 	// 103: the auth scene's glows went (2026-11-26).
 	// 102: the messages page's thread menu took zt-menu-panel (2026-12-08).
-	scssDropShadow: 96,
+	// 83: the room, Offline Battle and the profile went onto the shared values (2026-12-30).
+	scssDropShadow: 83,
 	// 65: the admin user page lost its fixed Tailwind colours (2026-12-13).
-	tsxFixedTailwindColor: 65,
+	// 34: the room, Offline Battle and the profile went onto the shared values (2026-12-30).
+	tsxFixedTailwindColor: 34,
 	// 116: the competition list row's hover lost --button-color (2026-11-09).
 	// 103: the competitions section's rows and the calendar button left --button-color (2026-11-11).
 	// 90: the messages page's surfaces left --button-color (2026-12-08).
 	// 88: the admin user page's surfaces left --button-color (2026-12-13).
 	// 76: the trainer's category page became a table (2026-12-27).
 	// 66: and its study screen took the control surface (2026-12-27).
-	scssButtonColor: 66,
-	tsxButtonColor: 25,
+	// 60: the room, Offline Battle and the profile went onto the shared values (2026-12-30).
+	scssButtonColor: 60,
+	// 10: the room, Offline Battle and the profile went onto the shared values (2026-12-30).
+	tsxButtonColor: 10,
 	// 65: the admin panel rework (2026-12-13).
 	// 56: the announcement window and its admin form (2026-12-30).
-	tsxRoundedXl: 56,
+	// 45: the room, Offline Battle and the profile went onto the shared values (2026-12-30).
+	tsxRoundedXl: 45,
 };
 
 function stripComments(src: string): string {

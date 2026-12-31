@@ -196,7 +196,7 @@ export default function ZktResults({data}: Props) {
 												</span>
 											)}
 										</td>
-										<td className={b('solves-cell')}>
+										<td className={b('solves-cell', {chances: !!row.chances?.length})}>
 											{row.chances && row.chances.length > 0 ? (
 												row.chances.map((c) => (
 													<div key={c.chance} className={b('chance', {counting: c.counting})}>

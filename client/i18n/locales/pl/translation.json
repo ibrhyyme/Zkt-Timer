@@ -3236,6 +3236,7 @@
     "protected_room": "Pokój chroniony",
     "password_required": "Ten pokój jest chroniony. Podaj hasło, aby dołączyć.",
     "password_placeholder": "Hasło...",
+    "wrong_password": "Złe hasło. Spróbuj ponownie.",
     "participants": "UCZESTNICY",
     "statistics": "Statystyki",
     "loading_stats": "Wczytywanie...",

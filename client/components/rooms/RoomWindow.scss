@@ -1,0 +1,299 @@
+@import './room_colors';
+
+// The room's own windows (edit room, fix a solve, a round's scramble, manage users, the
+// admin's stats view). Portalled to the body with their own backdrop, so they take the
+// shared modal frame's values here instead of living inside common/modal/Modal.
+.#{$namespace}-room-window {
+	@include room-colors;
+
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: calc(#{$zt-space-4} + #{sa(top)}) $zt-space-4 calc(#{$zt-space-4} + #{sa(bottom)});
+	background: $zt-overlay;
+
+	// The site header stays above the backdrop on a computer; a tall window ends under it.
+	@include bp-up($bp-md) {
+		padding-top: calc(var(--nav-h) + #{$zt-space-4} + #{sa(top)});
+	}
+
+	&__frame {
+		@include zt-float;
+
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: 28rem;
+		max-height: 100%;
+		overflow: hidden;
+		color: rgb(var(--text-color));
+
+		&--wide {
+			max-width: 42rem;
+			max-height: min(80vh, 100%);
+		}
+
+		&--full {
+			max-width: 72rem;
+		}
+	}
+
+	&__header,
+	&__footer {
+		display: flex;
+		align-items: center;
+		flex-shrink: 0;
+		padding: $zt-space-4 $zt-space-5;
+	}
+
+	&__header {
+		justify-content: space-between;
+		min-height: 60px;
+		border-bottom: 1px solid $zt-divider;
+
+		h3 {
+			font-size: 1.125rem;
+			font-weight: 700;
+		}
+
+		// The 40px hit area of the X stays inside the header's padding.
+		button {
+			margin: -10px -10px -10px 0;
+		}
+	}
+
+	&__footer {
+		justify-content: flex-end;
+		gap: $zt-space-3;
+		border-top: 1px solid $zt-divider;
+		background: $zt-card-bg;
+
+		&--split {
+			justify-content: space-between;
+		}
+	}
+
+	&__label {
+		@include zt-eyebrow;
+
+		display: block;
+	}
+
+	&__input {
+		width: 100%;
+		box-sizing: border-box;
+		padding: 0.75rem 1rem;
+		border: 1px solid $zt-control-border;
+		border-radius: $zt-radius-md;
+		font-family: inherit;
+		color: rgb(var(--text-color));
+		background: $zt-card-bg;
+		outline: none;
+		transition: border-color $zt-transition;
+
+		&:focus,
+		&[data-state='open'] {
+			border-color: rgb(var(--primary-color));
+		}
+
+		&::placeholder {
+			color: $zt-text-muted;
+			opacity: 1;
+		}
+
+		&--icon {
+			padding-left: 40px;
+		}
+
+		&--time {
+			font-family: $zt-font-mono;
+			font-size: 1.5rem;
+			text-align: center;
+		}
+
+		&--bad,
+		&--bad:focus {
+			border-color: var(--room-bad);
+		}
+	}
+
+	&__code {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		padding: $zt-space-3;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-md;
+		font-family: $zt-font-mono;
+		font-size: 0.875rem;
+		line-height: 1.6;
+		white-space: pre-wrap;
+		overflow-wrap: break-word;
+		background: $zt-card-bg;
+	}
+
+	&__error {
+		color: var(--room-bad);
+	}
+
+	&__rule {
+		padding-top: $zt-space-4;
+		border-top: 1px solid $zt-divider;
+	}
+
+	// Allowed timers: accent frame, a light accent tint and the tick; the label keeps the
+	// text colour.
+	&__option {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: $zt-space-2 $zt-space-3;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-md;
+		background: $zt-card-bg;
+		cursor: pointer;
+		transition: border-color $zt-transition;
+
+		&:hover {
+			border-color: $zt-control-border-hover;
+		}
+
+		&--on,
+		&--on:hover {
+			border-color: rgb(var(--primary-color));
+			background: rgba(var(--primary-color), 0.08);
+		}
+	}
+
+	&__tick {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 20px;
+		height: 20px;
+		border-radius: $zt-radius-sm;
+		background: $zt-control-bg;
+
+		&--on {
+			color: rgb(var(--theme-primary-opposite));
+			background: rgb(var(--primary-color));
+		}
+	}
+
+	&__penalty {
+		@include zt-control;
+
+		flex: 1;
+		height: $zt-control-h-lg;
+		font-weight: 700;
+		cursor: pointer;
+
+		&--plus-two,
+		&--plus-two:hover:not(:disabled) {
+			color: $status-fill-text-dark;
+			background: rgb(var(--warning-color));
+		}
+
+		&--dnf,
+		&--dnf:hover:not(:disabled) {
+			color: $status-fill-text-light;
+			background: rgb(var(--error-color));
+		}
+	}
+
+	&__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: $zt-space-3;
+		padding: $zt-space-3;
+		border: 1px solid $zt-card-border;
+		border-radius: $zt-radius-md;
+		background: $zt-card-bg;
+	}
+
+	&__avatar {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: $zt-control-bg;
+	}
+
+	&__role {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		padding: 2px 6px;
+		border-radius: $zt-radius-sm;
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		background: $zt-control-bg;
+
+		&--owner svg {
+			color: rgb(var(--warning-color));
+		}
+	}
+
+	// A row's actions: words, coloured by what they do.
+	&__act {
+		padding: 4px $zt-space-2;
+		border-radius: $zt-radius-sm;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: rgb(var(--text-color));
+		transition: background $zt-transition;
+
+		&:hover {
+			background: $zt-control-bg;
+		}
+
+		&--accent {
+			color: var(--room-accent);
+		}
+
+		&--warn {
+			color: var(--room-warn);
+		}
+
+		&--bad {
+			color: var(--room-bad);
+		}
+
+		&--good {
+			color: var(--room-good);
+		}
+	}
+
+	&__empty {
+		padding: $zt-space-6;
+		border: 1px dashed $zt-control-border;
+		border-radius: $zt-radius-md;
+		font-size: 0.875rem;
+		text-align: center;
+	}
+}
+
+// Panels that float over the room without a backdrop: a join request, the music player.
+.#{$namespace}-room-float {
+	@include zt-float;
+
+	// The player is glued to the bottom edge on a phone.
+	&--dock {
+		@include bp-down($bp-md) {
+			border-width: 1px 0 0;
+			border-radius: 0;
+		}
+	}
+}

@@ -26,9 +26,9 @@ export default function JoinRequestBanner({requests, onRespond}: Props) {
 				<div
 					key={request.user_id}
 					role="alert"
-					className="flex items-center gap-3 rounded-xl border border-text/[0.15] bg-module px-4 py-3 shadow-2xl"
+					className="zt-room-float flex items-center gap-3 px-4 py-3"
 				>
-					<UserPlus size={22} weight="bold" className="shrink-0 text-blue-400" />
+					<UserPlus size={22} weight="bold" className="shrink-0 text-primary" />
 					<div className="min-w-0 flex-1">
 						<div className="truncate text-sm font-bold text-text">
 							{t('rooms.join_request_banner', {username: request.username})}

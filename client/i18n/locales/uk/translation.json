@@ -3236,6 +3236,7 @@
     "protected_room": "Захищена кімната",
     "password_required": "Ця кімната захищена. Введи пароль, щоб увійти.",
     "password_placeholder": "Пароль...",
+    "wrong_password": "Неправильний пароль. Спробуй ще раз.",
     "participants": "УЧАСНИКИ",
     "statistics": "Статистика",
     "loading_stats": "Завантаження...",

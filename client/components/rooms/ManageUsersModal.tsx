@@ -13,9 +13,15 @@ import {
     getFriendlyRoomRole,
     canModerateRole,
     canAssignRoles,
+    canManageRoom,
 } from '../../../shared/friendly_room/roles';
 import { socketClient } from '../../util/socket/socketio';
+import Button from '../common/button/Button';
 import { useBackdropClose } from '../../util/hooks/useBackdropClose';
+import './RoomWindow.scss';
+import block from '../../styles/bem';
+
+const b = block('room-window');
 
 interface BannedUser {
     user_id: string;
@@ -78,13 +84,20 @@ export default function ManageUsersModal({
         socket.on(FriendlyRoomServerEvent.BANNED_USERS_LIST, handleBannedList);
         socket.on(FriendlyRoomServerEvent.USER_UNBANNED, handleUserUnbanned);
 
-        socket.emit(FriendlyRoomClientEvent.GET_BANNED_USERS, roomId);
-
         return () => {
             socket.off(FriendlyRoomServerEvent.BANNED_USERS_LIST, handleBannedList);
             socket.off(FriendlyRoomServerEvent.USER_UNBANNED, handleUserUnbanned);
         };
     }, [isOpen, roomId]);
+
+    // Ask on opening and again whenever someone comes or goes: a ban reaches the client only
+    // as a participant leaving. Without the role the server answers with an error.
+    const participantIds = participants.map((p) => p.user_id).join();
+    const canSeeBans = isSiteAdmin || canManageRoom(viewerRole);
+    useEffect(() => {
+        if (!isOpen || !roomId || !canSeeBans) return;
+        getSocket().emit(FriendlyRoomClientEvent.GET_BANNED_USERS, roomId);
+    }, [isOpen, roomId, canSeeBans, participantIds]);
 
     if (!isOpen) return null;
 
@@ -104,12 +117,12 @@ export default function ManageUsersModal({
     const canTransfer = (isSiteAdmin || canAssignRoles(viewerRole)) && !!onTransferOwnership;
 
     return createPortal(
-        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" {...backdropClose}>
-            <div className="w-full max-w-2xl bg-background border border-text/[0.1] rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]" onClick={e => e.stopPropagation()}>
+        <div className={b()} {...backdropClose}>
+            <div className={b('frame', { wide: true })} onClick={e => e.stopPropagation()}>
 
                 {/* Header */}
-                <div className="shrink-0 flex items-center px-6 py-4 border-b border-text/[0.05] bg-module">
-                    <h3 className="text-lg font-bold text-text">{t('rooms.manage_users')}</h3>
+                <div className={b('header')}>
+                    <h3>{t('rooms.manage_users')}</h3>
                 </div>
 
                 {/* Content */}
@@ -117,7 +130,7 @@ export default function ManageUsersModal({
 
                     {/* In Room Section */}
                     <div>
-                        <h4 className="text-sm font-bold text-text uppercase tracking-wider mb-4">{t('rooms.in_room')}</h4>
+                        <h4 className={`${b('label')} mb-4`}>{t('rooms.in_room')}</h4>
                         <div className="space-y-2">
                             {participants.map(p => {
                                 const targetRole = getFriendlyRoomRole(ownerId, p.user_id, p.is_moderator);
@@ -127,26 +140,26 @@ export default function ManageUsersModal({
                                 const canChangeRole = canAssign && !isSelf && targetRole !== FriendlyRoomRole.OWNER;
 
                                 return (
-                                    <div key={p.id} className="flex flex-wrap items-center justify-between gap-3 p-3 bg-module border border-text/[0.1] rounded-lg hover:border-text/[0.2] transition-colors">
+                                    <div key={p.id} className={b('row')}>
                                         <div className="flex items-center gap-3 min-w-0">
-                                            <div className="w-10 h-10 shrink-0 rounded-full bg-button flex items-center justify-center text-text">
+                                            <div className={b('avatar')}>
                                                 <User weight="bold" size={20} />
                                             </div>
                                             <div className="flex flex-wrap items-center gap-2 min-w-0">
                                                 <span className="font-medium text-text truncate">{p.username}</span>
                                                 {isSelf && (
-                                                    <span className="text-[10px] font-bold uppercase tracking-wider text-text bg-text/[0.1] px-1.5 py-0.5 rounded-sm">
+                                                    <span className={b('role')}>
                                                         {t('rooms.you')}
                                                     </span>
                                                 )}
                                                 {targetRole === FriendlyRoomRole.OWNER && (
-                                                    <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-text bg-orange-400/15 px-1.5 py-0.5 rounded-sm">
+                                                    <span className={b('role', { owner: true })}>
                                                         <Crown size={11} weight="fill" />
                                                         {t('rooms.role_owner')}
                                                     </span>
                                                 )}
                                                 {targetRole === FriendlyRoomRole.MODERATOR && (
-                                                    <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-text bg-sky-400/15 px-1.5 py-0.5 rounded-sm">
+                                                    <span className={b('role')}>
                                                         <ShieldCheck size={11} weight="fill" />
                                                         {t('rooms.role_moderator')}
                                                     </span>
@@ -158,7 +171,7 @@ export default function ManageUsersModal({
                                             {canChangeRole && (
                                                 <button
                                                     onClick={() => onSetModerator(p.user_id, targetRole !== FriendlyRoomRole.MODERATOR)}
-                                                    className="text-xs font-bold text-sky-400 hover:text-text uppercase tracking-wider px-2 py-1 hover:bg-sky-500/10 rounded transition-colors"
+                                                    className={b('act', { accent: true })}
                                                 >
                                                     {targetRole === FriendlyRoomRole.MODERATOR
                                                         ? t('rooms.remove_moderator')
@@ -168,7 +181,7 @@ export default function ManageUsersModal({
                                             {canTransfer && (!isSelf || isSiteAdmin) && targetRole !== FriendlyRoomRole.OWNER && (
                                                 <button
                                                     onClick={() => handleTransfer(p.user_id, p.username)}
-                                                    className="text-xs font-bold text-orange-400 hover:text-text uppercase tracking-wider px-2 py-1 hover:bg-orange-500/10 rounded transition-colors"
+                                                    className={b('act', { warn: true })}
                                                 >
                                                     {t('rooms.transfer_ownership')}
                                                 </button>
@@ -178,13 +191,13 @@ export default function ManageUsersModal({
                                                     <div className="h-4 w-px bg-text/[0.15]" />
                                                     <button
                                                         onClick={() => onKick(p.user_id)}
-                                                        className="text-xs font-bold text-red-500 hover:text-text uppercase tracking-wider px-2 py-1 hover:bg-red-500/10 rounded transition-colors"
+                                                        className={b('act', { bad: true })}
                                                     >
                                                         {t('rooms.kick')}
                                                     </button>
                                                     <button
                                                         onClick={() => onBan(p.user_id)}
-                                                        className="text-xs font-bold text-text hover:text-text uppercase tracking-wider px-2 py-1 hover:bg-text/[0.1] rounded transition-colors"
+                                                        className={b('act')}
                                                     >
                                                         {t('rooms.ban')}
                                                     </button>
@@ -199,24 +212,22 @@ export default function ManageUsersModal({
 
                     {/* Banned Section */}
                     <div>
-                        <h4 className="text-sm font-bold text-text uppercase tracking-wider mb-4">{t('rooms.banned')}</h4>
+                        <h4 className={`${b('label')} mb-4`}>{t('rooms.banned')}</h4>
                         {bannedUsers.length === 0 ? (
-                            <div className="p-8 text-center border border-dashed border-text/[0.15] rounded-lg">
-                                <span className="text-text text-sm">{t('rooms.no_banned')}</span>
-                            </div>
+                            <div className={b('empty')}>{t('rooms.no_banned')}</div>
                         ) : (
                             <div className="space-y-2">
-                                {bannedUsers.map(b => (
-                                    <div key={b.user_id} className="flex items-center justify-between p-3 bg-module border border-text/[0.1] rounded-lg hover:border-text/[0.2] transition-colors">
+                                {bannedUsers.map((banned) => (
+                                    <div key={banned.user_id} className={b('row')}>
                                         <div className="flex items-center gap-3">
-                                            <div className="w-10 h-10 rounded-full bg-button flex items-center justify-center text-text">
+                                            <div className={b('avatar')}>
                                                 <User weight="bold" size={20} />
                                             </div>
-                                            <span className="font-medium text-text">{b.username}</span>
+                                            <span className="font-medium text-text">{banned.username}</span>
                                         </div>
                                         <button
-                                            onClick={() => handleUnban(b.user_id)}
-                                            className="text-xs font-bold text-emerald-400 hover:text-text uppercase tracking-wider px-3 py-1.5 hover:bg-emerald-500/10 rounded transition-colors"
+                                            onClick={() => handleUnban(banned.user_id)}
+                                            className={b('act', { good: true })}
                                         >
                                             {t('rooms.unban')}
                                         </button>
@@ -229,10 +240,10 @@ export default function ManageUsersModal({
                 </div>
 
                 {/* Footer */}
-                <div className="shrink-0 flex items-center justify-end px-6 py-4 border-t border-text/[0.05] bg-module">
-                    <button onClick={onClose} className="text-sm font-bold text-text hover:text-text transition-colors uppercase tracking-wider">
+                <div className={b('footer')}>
+                    <Button gray onClick={onClose}>
                         {t('rooms.done')}
-                    </button>
+                    </Button>
                 </div>
             </div>
         </div>,

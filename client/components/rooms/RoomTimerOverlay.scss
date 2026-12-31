@@ -1,6 +1,12 @@
-@import '../../styles/tokens';
+@import './room_colors';
 
+// A gap in the overlay's own ground, then the accent.
+$focus-ring: 0 0 0 2px rgb(var(--background-color)), 0 0 0 4px rgb(var(--primary-color));
+
+// The overlay's result colours: the same readable green, red and orange as the room table.
 .room-timer-overlay {
+    @include room-colors;
+
     position: fixed;
     top: 0;
     left: 0;
@@ -36,19 +42,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(var(--text-color), 0.1);
-        border: 1px solid rgba(var(--text-color), 0.2);
-        border-radius: 12px;
-        color: rgba(var(--text-color), 0.7);
+        @include zt-control;
         cursor: pointer;
-        transition: all 0.2s;
         z-index: 10;
-
-        &:hover {
-            background: rgba(var(--text-color), 0.15);
-            color: rgb(var(--text-color));
-            border-color: rgba(var(--text-color), 0.3);
-        }
     }
 
     &__content {
@@ -70,7 +66,7 @@
     &__time {
         font-size: 10rem;
         font-weight: 400;
-        font-family: 'Roboto Mono', 'Courier New', monospace;
+        font-family: $zt-font-mono;
         font-variant-numeric: tabular-nums;
         user-select: none;
         letter-spacing: -0.02em;
@@ -88,15 +84,15 @@
         }
 
         &--red {
-            color: #ef5350;
+            color: var(--room-bad);
         }
 
         &--orange {
-            color: #ff9800;
+            color: var(--room-warn);
         }
 
         &--green {
-            color: #66bb6a;
+            color: var(--room-good);
         }
 
         @include bp-down($bp-md) {
@@ -166,33 +162,32 @@
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.03em;
-        border: 2px solid rgba(var(--text-color), 0.25);
-        border-radius: 8px;
-        background: transparent;
-        color: rgba(var(--text-color), 0.7);
+        border: 2px solid transparent;
+        border-radius: $zt-radius-md;
+        background: $zt-control-bg;
+        color: rgb(var(--text-color));
         cursor: pointer;
-        transition: all 0.15s;
+        transition: background $zt-transition, border-color $zt-transition;
 
         &:disabled {
-            opacity: 0.4;
+            color: $zt-text-muted;
             cursor: not-allowed;
         }
 
-        &--focused {
-            border-color: rgb(var(--primary-color));
-            box-shadow: 0 0 8px rgba(var(--primary-color), 0.4);
-        }
-
         &--plus-two.room-timer-overlay__penalty-btn--active {
-            background: #ff9800;
-            border-color: #ff9800;
-            color: white;
+            background: rgb(var(--warning-color));
+            color: $status-fill-text-dark;
         }
 
         &--dnf.room-timer-overlay__penalty-btn--active {
-            background: #ef5350;
-            border-color: #ef5350;
-            color: white;
+            background: rgb(var(--error-color));
+            color: $status-fill-text-light;
+        }
+
+        // The keyboard's place, held off the fill so it shows on a pressed button too. A shadow,
+        // because reset.scss removes the outline from the button the mouse pressed last.
+        &--focused {
+            box-shadow: $focus-ring;
         }
     }
 
@@ -218,36 +213,36 @@
         text-transform: uppercase;
         letter-spacing: 0.03em;
         border: none;
-        border-radius: 10px;
+        border-radius: $zt-radius-md;
         cursor: pointer;
-        transition: all 0.15s;
+        transition: background $zt-transition;
 
         &--save {
             flex: 2;
             max-width: 240px;
-            background: #66bb6a;
-            color: white;
+            background: rgb(var(--success-color));
+            color: $status-fill-text-dark;
 
             &:active {
-                background: #57a05a;
+                background: rgba(var(--success-color), 0.8);
             }
         }
 
         &--cancel {
             flex: 1;
             max-width: 120px;
-            background: rgba(239, 83, 80, 0.15);
-            border: 1px solid rgba(239, 83, 80, 0.25);
-            color: rgba(239, 83, 80, 0.7);
+            background: rgba(var(--error-color), 0.16);
+            border: 1px solid rgba(var(--error-color), 0.4);
+            color: rgb(var(--text-color));
             font-size: 0.8rem;
 
             &:active {
-                background: rgba(239, 83, 80, 0.25);
+                background: rgba(var(--error-color), 0.28);
             }
         }
 
         &--focused {
-            box-shadow: 0 0 10px rgba(var(--primary-color), 0.5);
+            box-shadow: $focus-ring;
         }
 
         @include bp-down($bp-xs) {
@@ -276,42 +271,29 @@
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.03em;
-        border: 2px solid rgba(var(--text-color), 0.4);
-        border-radius: 8px;
-        background: transparent;
+        border: 1px solid transparent;
+        border-radius: $zt-radius-md;
+        background: $zt-control-bg;
         color: rgb(var(--text-color));
         cursor: pointer;
-        transition: all 0.15s;
+        transition: background $zt-transition;
 
         &:hover:not(:disabled) {
-            background: rgba(var(--text-color), 0.1);
-            border-color: rgba(var(--text-color), 0.6);
+            background: $zt-control-bg-hover;
         }
 
         &:disabled {
-            opacity: 0.5;
+            color: $zt-text-muted;
             cursor: not-allowed;
         }
 
-        &--focused {
-            border-color: rgb(var(--primary-color));
-            box-shadow: 0 0 8px rgba(var(--primary-color), 0.4);
-        }
-
         &--secondary {
-            border-color: rgba(var(--text-color), 0.25);
-            color: rgba(var(--text-color), 0.8);
-
-            &:hover:not(:disabled) {
-                border-color: rgba(var(--text-color), 0.5);
-                color: rgb(var(--text-color));
-            }
+            color: $zt-text-muted;
         }
 
         &--primary {
             background: rgb(var(--primary-color));
-            border-color: rgb(var(--primary-color));
-            color: white;
+            color: rgb(var(--theme-primary-opposite));
 
             &:hover:not(:disabled) {
                 background: rgba(var(--primary-color), 0.8);
@@ -332,8 +314,12 @@
         }
     }
 
+    &__warning {
+        color: var(--room-bad);
+    }
+
     &__hint {
-        color: rgba(var(--text-color), 0.5);
+        color: $zt-text-muted;
         font-size: 0.85rem;
         margin: 0.5rem 0 0 0;
         text-align: center;
@@ -356,7 +342,7 @@
     &__manual-label {
         font-size: 1.5rem;
         font-weight: 500;
-        color: rgba(var(--text-color), 0.8);
+        color: rgb(var(--text-color));
         margin: 0;
     }
 
@@ -365,28 +351,28 @@
         max-width: 400px;
         padding: 1.25rem 1.5rem;
         font-size: 3rem;
-        font-family: 'Roboto Mono', 'Courier New', monospace;
+        font-family: $zt-font-mono;
         font-weight: 400;
         text-align: center;
         color: rgb(var(--text-color));
-        background: rgba(var(--text-color), 0.05);
-        border: 2px solid rgba(var(--text-color), 0.15);
-        border-radius: 12px;
+        background: $zt-card-bg;
+        border: 1px solid $zt-control-border;
+        border-radius: $zt-radius-md;
         outline: none;
-        transition: all 0.2s;
+        transition: border-color $zt-transition;
 
         &::placeholder {
-            color: rgba(var(--text-color), 0.3);
+            color: $zt-text-muted;
+            opacity: 1;
         }
 
         &:focus {
             border-color: rgb(var(--primary-color));
-            background: rgba(var(--primary-color), 0.05);
         }
 
-        &--error {
-            border-color: #ef5350 !important;
-            background: rgba(239, 83, 80, 0.08);
+        &--error,
+        &--error:focus {
+            border-color: var(--room-bad);
         }
 
         @include bp-down($bp-md) {
@@ -397,7 +383,7 @@
 
     &__manual-hint {
         font-size: 0.9rem;
-        color: rgba(var(--text-color), 0.4);
+        color: $zt-text-muted;
         margin: 0;
         text-align: center;
     }
@@ -425,26 +411,26 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(var(--text-color), 0.05);
-        border-radius: 24px;
-        color: rgba(var(--text-color), 0.6);
+        background: $zt-card-bg;
+        border-radius: $zt-radius-lg;
+        color: rgb(var(--text-color));
         margin-bottom: 0.5rem;
     }
 
     &__device-status {
         font-size: 1rem;
-        color: rgba(var(--text-color), 0.5);
+        color: $zt-text-muted;
         margin: 0;
         display: flex;
         align-items: center;
         gap: 0.5rem;
 
         &--connected {
-            color: #66bb6a;
+            color: var(--room-good);
         }
 
         &--error {
-            color: #ef5350;
+            color: var(--room-bad);
         }
     }
 
@@ -460,20 +446,20 @@
     // Status-specific styles
     &--inspecting {
         .room-timer-overlay__time {
-            color: #ef5350;
+            color: var(--room-bad);
         }
     }
 
     &--inspecting_waiting {
         .room-timer-overlay__time {
-            color: #ef5350;
+            color: var(--room-bad);
         }
     }
 
     &--priming,
     &--inspecting_priming {
         .room-timer-overlay__time {
-            color: #66bb6a !important;
+            color: var(--room-good) !important;
         }
     }
 

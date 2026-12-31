@@ -3236,6 +3236,7 @@
     "protected_room": "Chráněná místnost",
     "password_required": "Tato místnost je chráněná. Pro připojení zadej heslo.",
     "password_placeholder": "Heslo...",
+    "wrong_password": "Špatné heslo. Zkus to znovu.",
     "participants": "ÚČASTNÍCI",
     "statistics": "Statistiky",
     "loading_stats": "Načítání...",

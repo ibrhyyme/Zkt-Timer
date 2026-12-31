@@ -1,0 +1,121 @@
+@import './room_colors';
+
+// A full-page notice in place of the room: password, already in another room, session
+// taken over by another device.
+.#{$namespace}-room-notice {
+	@include room-colors;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 400px;
+
+	&__card {
+		@include zt-float;
+
+		width: 100%;
+		max-width: 440px;
+		padding: 2.5rem;
+		text-align: center;
+
+		@include bp-down($bp-xs) {
+			padding: $zt-space-5;
+		}
+	}
+
+	&__icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 64px;
+		height: 64px;
+		margin: 0 auto $zt-space-5;
+		border-radius: 50%;
+		color: rgb(var(--text-color));
+		background: rgba(var(--primary-color), 0.16);
+
+		&--warning {
+			background: rgba(var(--warning-color), 0.16);
+		}
+	}
+
+	h2 {
+		margin: 0 0 $zt-space-3;
+		font-size: 1.5rem;
+		font-weight: 700;
+		letter-spacing: -0.025em;
+		color: rgb(var(--text-color));
+	}
+
+	p {
+		margin: 0 0 $zt-space-6;
+		font-size: 1rem;
+		line-height: 1.5;
+		color: rgb(var(--text-color));
+	}
+
+	&__field {
+		position: relative;
+		margin-bottom: $zt-space-6;
+
+		svg {
+			position: absolute;
+			top: 50%;
+			left: $zt-space-4;
+			transform: translateY(-50%);
+			color: $zt-text-muted;
+			pointer-events: none;
+		}
+	}
+
+	&__input {
+		width: 100%;
+		box-sizing: border-box;
+		height: $zt-control-h-lg;
+		padding: 0 $zt-space-4 0 48px;
+		border: 1px solid $zt-control-border;
+		border-radius: $zt-radius-md;
+		font-size: 1.125rem;
+		color: rgb(var(--text-color));
+		background: $zt-card-bg;
+		font-family: inherit;
+		outline: none;
+		transition: border-color $zt-transition;
+
+		&:focus {
+			border-color: rgb(var(--primary-color));
+		}
+
+		&::placeholder {
+			color: $zt-text-muted;
+			opacity: 1;
+		}
+	}
+
+	&__input--wrong,
+	&__input--wrong:focus {
+		border-color: var(--room-bad);
+	}
+
+	// Sits in the gap under the field, so the card keeps its size when it appears.
+	&__error {
+		position: absolute;
+		top: 100%;
+		right: 0;
+		left: 0;
+		margin-top: $zt-space-1;
+		font-size: 0.875rem;
+		line-height: 1.25;
+		color: var(--room-bad);
+	}
+
+	&__actions {
+		display: flex;
+		gap: $zt-space-3;
+
+		> * {
+			flex: 1;
+		}
+	}
+}

@@ -1,7 +1,322 @@
-@import '../../styles/config';
+@import './room_colors';
 
-// Most of this page lives in Tailwind in FriendlyRoom.tsx. Its two menus (the host's and the
-// smart cube's) take their shape from the shared source.
+// The page's layout lives in Tailwind in FriendlyRoom.tsx; its surfaces, buttons and lines
+// are here, on the shared tokens.
+.#{$namespace}-room {
+	@include room-colors;
+
+	&__bar {
+		background: rgb(var(--module-color));
+		border-bottom: $room-line;
+	}
+
+	// Room name and its edit pencil. A running room leaves the owner's phone little space:
+	// the pencil drops to a second, clipped line as a whole when the name would get less than
+	// a few letters (Edit Room is in the menu too).
+	&__title {
+		display: flex;
+		align-items: center;
+		gap: $zt-space-2;
+		min-width: 0;
+		overflow: hidden;
+
+		h1 {
+			line-height: 1;
+		}
+
+		@include bp-down($bp-md) {
+			flex-wrap: wrap;
+			align-content: flex-start;
+			gap: 0 $zt-space-1;
+			height: 26px;
+
+			h1 {
+				flex: 1 1 56px;
+				min-width: 0;
+				max-width: max-content;
+				line-height: 26px;
+			}
+		}
+	}
+
+	&__line-bottom {
+		border-bottom: $room-line;
+	}
+
+	&__line-top {
+		border-top: $room-line;
+	}
+
+	&__line-right {
+		border-right: $room-line;
+	}
+
+	&__icon,
+	&__connect {
+		@include zt-control;
+
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		height: $zt-control-h-sm;
+		cursor: pointer;
+
+		// Connected, or the music playing: green stays, it says so.
+		&--on,
+		&--on:hover:not(:disabled) {
+			background: rgba(var(--success-color), 0.22);
+			border-color: rgba(var(--success-color), 0.5);
+		}
+	}
+
+	&__icon {
+		width: $zt-control-h-sm;
+		padding: 0;
+	}
+
+	&__connect {
+		gap: 6px;
+		padding: 0 $zt-space-3;
+		font-size: 0.75rem;
+		font-weight: 700;
+
+		&:disabled {
+			cursor: wait;
+		}
+	}
+
+	&__event {
+		flex-shrink: 0;
+		padding: 0.25rem 0.625rem;
+		border-radius: $zt-radius-sm;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		color: rgb(var(--text-color));
+		background: $zt-control-bg;
+
+		@include bp-down($bp-md) {
+			padding: 0.25rem 6px;
+		}
+
+		&--link {
+			cursor: pointer;
+
+			&:hover {
+				background: $zt-control-bg-hover;
+			}
+		}
+	}
+
+	&__mode {
+		flex-shrink: 0;
+		padding: 0.25rem 6px;
+		border-radius: $zt-radius-sm;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 700;
+		color: $status-fill-text-dark;
+		background: rgb(var(--success-color));
+
+		&--spectator {
+			color: $status-fill-text-light;
+			background: rgb(var(--error-color));
+		}
+
+		@include bp-up($bp-md) {
+			padding: 0.25rem 0.75rem;
+		}
+	}
+
+	&__action {
+		height: $zt-control-h-sm;
+		padding: 0 14px;
+		border-radius: $zt-radius-md;
+		font-size: 0.75rem;
+		font-weight: 700;
+		white-space: nowrap;
+		color: rgb(var(--theme-primary-opposite));
+		background: rgb(var(--primary-color));
+		transition: background $zt-transition;
+
+		&:hover {
+			background: rgba(var(--primary-color), 0.88);
+		}
+
+		&--exit {
+			color: $status-fill-text-light;
+			background: rgb(var(--error-color));
+
+			&:hover {
+				background: rgba(var(--error-color), 0.88);
+			}
+		}
+
+		@include zt-focus-ring;
+
+		@include bp-down($bp-md) {
+			padding: 0 6px;
+			font-size: 10px;
+		}
+	}
+
+	&__tab {
+		position: relative;
+		flex: 1;
+		padding: 0.75rem 0;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 500;
+		color: rgb(var(--text-color));
+
+		&--active {
+			font-weight: 700;
+
+			&::after {
+				content: '';
+				position: absolute;
+				right: 0;
+				bottom: 0;
+				left: 0;
+				height: 2px;
+				background: rgb(var(--primary-color));
+			}
+		}
+
+		span {
+			font-weight: inherit;
+		}
+	}
+
+	&__unread {
+		color: rgb(var(--theme-primary-opposite));
+		background: rgb(var(--primary-color));
+	}
+
+	&__good {
+		color: var(--room-good);
+	}
+
+	&__bad {
+		color: var(--room-bad);
+	}
+
+	&__warn {
+		color: var(--room-warn);
+	}
+
+	// Typed time entry, and the inspection countdown that takes its place.
+	&__entry {
+		border: 2px solid $zt-control-border-hover;
+		border-radius: $zt-radius-md;
+		color: rgb(var(--text-color));
+		background: $zt-card-bg;
+
+		&:focus {
+			border-color: rgb(var(--primary-color));
+		}
+
+		&:disabled {
+			border-style: dashed;
+			background: transparent;
+		}
+
+		&::placeholder {
+			color: $zt-text-muted;
+			opacity: 1;
+		}
+
+		&--bad,
+		&--bad:focus {
+			border-color: var(--room-bad);
+		}
+
+		&--inspecting {
+			border-color: var(--room-bad);
+			color: var(--room-bad);
+		}
+
+		&--late {
+			border-color: var(--room-warn);
+			color: var(--room-warn);
+		}
+	}
+
+	&__entry-send {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 56px;
+		border-radius: $zt-radius-md;
+		color: rgb(var(--theme-primary-opposite));
+		background: rgb(var(--primary-color));
+
+		&:disabled {
+			color: $zt-text-muted;
+			background: $zt-control-bg;
+		}
+	}
+
+	&__check {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		border: 2px solid $zt-control-border-hover;
+		border-radius: $zt-radius-sm;
+
+		&--plus-two {
+			color: $status-fill-text-dark;
+			border-color: rgb(var(--warning-color));
+			background: rgb(var(--warning-color));
+		}
+
+		&--dnf {
+			color: $status-fill-text-light;
+			border-color: rgb(var(--error-color));
+			background: rgb(var(--error-color));
+		}
+	}
+
+	// The waiting room: the players and the chat, each on a card, and Start between them.
+	&__card {
+		@include zt-card(0);
+
+		display: flex;
+		flex-direction: column;
+		position: relative;
+		overflow: hidden;
+	}
+
+	&__start {
+		position: relative;
+		overflow: hidden;
+		border-radius: $zt-radius-md;
+		font-weight: 700;
+		color: rgb(var(--theme-primary-opposite));
+		background: rgb(var(--primary-color));
+		transition: background $zt-transition;
+
+		&:hover {
+			background: rgba(var(--primary-color), 0.88);
+		}
+
+		@include zt-focus-ring;
+	}
+
+	&__spinner {
+		width: 48px;
+		height: 48px;
+		border: 2px solid rgba(var(--text-color), 0.2);
+		border-top-color: rgb(var(--primary-color));
+		border-radius: 50%;
+	}
+}
+
+// Its two menus (the host's and the smart cube's) take their shape from the shared source.
 .#{$namespace}-room-menu {
 	@include zt-menu-panel;
 

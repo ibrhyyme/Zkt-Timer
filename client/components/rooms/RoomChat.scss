@@ -1,6 +1,74 @@
-@import '../../styles/config';
+@import './room_colors';
 
-// The rest of the chat lives in Tailwind in RoomChat.tsx.
+// The chat's layout lives in Tailwind in RoomChat.tsx.
+.#{$namespace}-room-chat {
+	@include room-colors;
+
+	&__header {
+		border-bottom: $room-line;
+	}
+
+	&__footer {
+		border-top: $room-line;
+	}
+
+	&__author {
+		color: rgb(var(--text-color));
+
+		&--mine {
+			color: var(--room-accent);
+		}
+	}
+
+	// The square corner points at the author's side.
+	&__bubble {
+		border-radius: $zt-radius-md $zt-radius-md $zt-radius-md 0;
+		color: rgb(var(--text-color));
+		background: $zt-control-bg;
+
+		&--mine {
+			border-radius: $zt-radius-md $zt-radius-md 0;
+			color: rgb(var(--theme-primary-opposite));
+			background: rgb(var(--primary-color));
+		}
+	}
+
+	&__input {
+		border: 1px solid $zt-control-border;
+		border-radius: $zt-radius-md;
+		color: rgb(var(--text-color));
+		background: $zt-card-bg;
+		font-family: inherit;
+		outline: none;
+		transition: border-color $zt-transition;
+
+		&:focus {
+			border-color: rgb(var(--primary-color));
+		}
+
+		&::placeholder {
+			color: $zt-text-muted;
+			opacity: 1;
+		}
+	}
+
+	&__send {
+		border-radius: $zt-radius-md;
+		color: rgb(var(--theme-primary-opposite));
+		background: rgb(var(--primary-color));
+		transition: background $zt-transition;
+
+		&:hover:not(:disabled) {
+			background: rgba(var(--primary-color), 0.88);
+		}
+
+		&:disabled {
+			color: $zt-text-muted;
+			background: $zt-control-bg;
+			cursor: not-allowed;
+		}
+	}
+}
 
 // A line the room writes itself (Klima Kavgasi). The climate is a Pro feature, so its
 // lines wear the Pro gold.

@@ -1,5 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import block from '../../styles/bem';
+
+const b = block('room');
 
 export interface NotificationItem {
     id: string;
@@ -24,24 +27,23 @@ export default function NotificationLog({ notifications }: NotificationLogProps)
     }, [notifications]);
 
     return (
-        <div className="flex flex-col h-full w-full bg-background border-l border-text/[0.1] overflow-hidden">
-            <div className="p-2 border-b border-text/[0.1] bg-module">
+        <div className="flex flex-col h-full w-full bg-background overflow-hidden">
+            <div className={`${b('line-bottom')} p-2 bg-module`}>
                 <h3 className="text-xs font-bold text-text uppercase tracking-wider">{t('rooms.log_title')}</h3>
             </div>
 
-            <div data-climate-text className="flex-1 overflow-y-auto p-2 space-y-1.5 scrollbar-thin scrollbar-thumb-gray-800 scrollbar-track-transparent">
+            <div data-climate-text className="flex-1 overflow-y-auto p-2 space-y-1.5 ">
                 {notifications.length === 0 ? (
                     <div className="text-[10px] text-text italic text-center mt-4">{t('rooms.log_empty')}</div>
                 ) : (
                     notifications.map((notif) => (
                         <div key={notif.id} className="flex gap-2 items-start text-[11px] leading-tight animate-fade-in">
-                            <span className="text-text font-mono shrink-0">
+                            <span className="text-text/[0.72] font-mono shrink-0">
                                 {new Date(notif.timestamp).toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' })}
                             </span>
-                            <span className={`break-words ${notif.type === 'JOIN' ? 'text-green-400' :
-                                    notif.type === 'LEAVE' ? 'text-red-400' :
-                                        notif.type === 'INFO' ? 'text-blue-400' :
-                                            'text-text'
+                            <span className={`break-words ${notif.type === 'JOIN' ? b('good') :
+                                    notif.type === 'LEAVE' ? b('bad') :
+                                        'text-text'
                                 }`}>
                                 {notif.message}
                             </span>

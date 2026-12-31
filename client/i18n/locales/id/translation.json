@@ -3149,6 +3149,7 @@
     "protected_room": "Ruangan Terkunci",
     "password_required": "Ruangan ini dilindungi kata sandi. Masukkan kata sandi untuk bergabung.",
     "password_placeholder": "Kata sandi...",
+    "wrong_password": "Kata sandi salah. Coba lagi.",
     "participants": "PESERTA",
     "statistics": "Statistik",
     "loading_stats": "Memuat...",

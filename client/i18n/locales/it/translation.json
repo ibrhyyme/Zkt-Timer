@@ -3207,6 +3207,7 @@
     "protected_room": "Stanza protetta",
     "password_required": "Questa stanza è protetta. Inserisci la password per entrare.",
     "password_placeholder": "Password...",
+    "wrong_password": "Password errata. Riprova.",
     "participants": "PARTECIPANTI",
     "statistics": "Statistiche",
     "loading_stats": "Caricamento...",

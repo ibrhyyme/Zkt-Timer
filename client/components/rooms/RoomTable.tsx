@@ -5,6 +5,10 @@ import { getTimeString } from '../../util/time';
 import { WifiSlash, PencilSimple, Crown, DeviceMobileSpeaker } from 'phosphor-react';
 import ScrambleViewModal from './ScrambleViewModal';
 import './climate/RoomClimateMarks.scss';
+import './RoomTable.scss';
+import block from '../../styles/bem';
+
+const b = block('room-table');
 
 /** Klima Kavgası marks on the name row: the remote holder, Pro crowns, cold or hot names. */
 export interface RoomTableClimate {
@@ -201,54 +205,32 @@ function RoomTableInner({ participants, scrambleIndex, userStatuses = {}, curren
 
     return (
         <div className="flex flex-col h-full w-full relative group">
-
-
-            {/* Custom styled scrollbar for Webkit */}
-            <style>{`
-                .room-table-custom-scroll::-webkit-scrollbar {
-                    height: 6px;
-                    width: 6px;
-                }
-                .room-table-custom-scroll::-webkit-scrollbar-track {
-                    background: #1a1a1a;
-                }
-                .room-table-custom-scroll::-webkit-scrollbar-thumb {
-                    background: #333;
-                    border-radius: 3px;
-                }
-                .room-table-custom-scroll::-webkit-scrollbar-thumb:hover {
-                    background: #444;
-                }
-            `}</style>
-
             {/* Main Table Container */}
             <div
                 ref={tableRef}
-
-                className="flex-1 w-full overflow-auto bg-button text-text font-sans border border-text/[0.1] text-sm min-h-0 room-table-custom-scroll"
-                style={{ touchAction: 'pan-x pan-y', overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch' }}
+                className={b()}
             >
                 <div ref={contentRef} className="flex flex-col min-w-full w-max" data-climate-text>
 
                     {/* Header (Sticky) */}
                     <div
-                        className="sticky top-0 z-20 flex w-full bg-button border-b border-text/[0.1] text-xs font-bold uppercase tracking-wider text-text shadow-[0_4px_10px_-2px_rgba(0,0,0,0.3)] cursor-grab active:cursor-grabbing select-none"
+                        className={b('head')}
                         onMouseDown={handleHeaderMouseDown}
                         onMouseLeave={handleHeaderMouseLeave}
                         onMouseUp={handleHeaderMouseUp}
                         onMouseMove={handleHeaderMouseMove}
                     >
-                        <div className="w-12 shrink-0 sticky left-0 z-30 flex items-center justify-center py-3 bg-button border-r border-text/[0.1] shadow-sm">
+                        <div className={`${b('pin')} py-3`}>
                             #
                         </div>
                         {participants.map(p => {
                             const isMe = p.user_id === currentUserId;
                             return (
-                                <div key={p.id} className={`flex-1 min-w-[100px] flex items-center justify-center gap-1 py-3 px-2 border-r border-text/[0.1] last:border-0 truncate ${isMe ? 'text-primary font-semibold bg-text/[0.03]' : 'text-text font-medium'} ${p.is_spectator ? 'opacity-70' : ''}`}>
+                                <div key={p.id} className={`${b('cell', { mine: isMe })} py-3 px-2 truncate ${p.is_spectator ? 'text-text/[0.72]' : ''}`}>
                                     {climate?.proIds.includes(p.user_id) && (
                                         <Crown weight="fill" className="zt-room-climate-mark__crown" aria-label="Pro" />
                                     )}
-                                    <span data-climate-name={p.user_id} className={`truncate${climate?.mood === 'cold' && !p.is_spectator ? ' zt-room-climate-mark__shiver' : ''}`}>
+                                    <span data-climate-name={p.user_id} className={`truncate${isMe ? ` ${b('me')}` : ''}${climate?.mood === 'cold' && !p.is_spectator ? ' zt-room-climate-mark__shiver' : ''}`}>
                                         {p.username}
                                     </span>
                                     {climate?.mood && !p.is_spectator && (
@@ -261,12 +243,12 @@ function RoomTableInner({ participants, scrambleIndex, userStatuses = {}, curren
                                         </span>
                                     )}
                                     {p.is_moderator && p.user_id !== hostId && (
-                                        <span className="text-[9px] font-bold uppercase tracking-wider text-text bg-sky-400/15 px-1.5 py-0.5 rounded-sm shrink-0">
+                                        <span className={b('role')}>
                                             {t('rooms.role_moderator_short')}
                                         </span>
                                     )}
                                     {p.is_spectator && (
-                                        <span className="text-[9px] font-bold uppercase tracking-wider text-text bg-amber-400/10 px-1.5 py-0.5 rounded-sm shrink-0">
+                                        <span className={b('role', { spectator: true })}>
                                             {t('rooms.spectator')}
                                         </span>
                                     )}
@@ -276,28 +258,27 @@ function RoomTableInner({ participants, scrambleIndex, userStatuses = {}, curren
                     </div>
 
                     {/* Stats Summary Rows */}
-                    <div className="flex w-full bg-button border-b border-text/[0.1] font-mono text-text">
-
-                        <div className="w-12 shrink-0 sticky left-0 z-10 flex items-center justify-center py-2 bg-button border-r border-text/[0.1] text-[10px] font-sans text-text uppercase">
+                    <div className={b('summary')}>
+                        <div className={`${b('pin')} py-2 text-[10px] font-sans uppercase`}>
                             avg
                         </div>
                         {participants.map(p => {
                             const stat = stats.find(s => s.id === p.user_id);
                             const isBest = bestMean !== null && stat?.mean === bestMean;
                             return (
-                                <div key={p.id} className={`flex-1 min-w-[100px] flex items-center justify-center py-2 border-r border-text/[0.1] last:border-0 ${isBest ? 'text-emerald-600 font-bold' : ''}`}>
+                                <div key={p.id} className={`${b('cell')} py-2 ${isBest ? b('best') : ''}`}>
                                     {stat?.meanStr}
                                 </div>
                             );
                         })}
                     </div>
-                    <div className="flex w-full bg-button border-b border-text/[0.1] font-mono text-text mb-[1px]">
-                        <div className="w-12 shrink-0 sticky left-0 z-10 flex items-center justify-center py-2 bg-button border-r border-text/[0.1] text-[10px] font-sans text-text uppercase">
+                    <div className={b('summary', { last: true })}>
+                        <div className={`${b('pin')} py-2 text-[10px] font-sans uppercase`}>
                             win
                         </div>
                         {participants.map(p => {
                             return (
-                                <div key={p.id} className="flex-1 min-w-[100px] flex items-center justify-center py-2 border-r border-text/[0.1] last:border-0 text-emerald-600">
+                                <div key={p.id} className={`${b('cell')} py-2 ${b('good')}`}>
                                     {stats.find(s => s.id === p.user_id)?.wins}
                                 </div>
                             );
@@ -313,13 +294,13 @@ function RoomTableInner({ participants, scrambleIndex, userStatuses = {}, curren
                             return (
                                 <div
                                     key={round}
-                                    className={`flex w-full border-b border-text/[0.1] ${isCurrentRound ? 'bg-blue-500/10' : isEven ? 'bg-button' : 'bg-module'}`}
+                                    className={b('row', { current: isCurrentRound, even: !isCurrentRound && isEven })}
                                 >
                                     <button
                                         type="button"
                                         onClick={() => setSelectedRound(round)}
                                         title={t('rooms.scrambleModal.view')}
-                                        className={`w-12 shrink-0 sticky left-0 z-10 flex items-center justify-center py-1.5 font-mono border-r border-text/[0.1] cursor-pointer hover:bg-text/[0.05] transition-colors ${isCurrentRound ? 'text-blue-400 font-bold bg-module' : isEven ? 'bg-button text-text' : 'bg-module text-text'}`}
+                                        className={`${b('pin')} ${b('round')}`}
                                     >
                                         {round}
                                     </button>
@@ -341,12 +322,12 @@ function RoomTableInner({ participants, scrambleIndex, userStatuses = {}, curren
                                                     const expireTime = parts.length > 1 ? parseInt(parts[1]) : 0;
 
                                                     cellContent = (
-                                                        <div className="flex items-center gap-1.5 text-text animate-pulse bg-rose-500/10 px-2 py-0.5 rounded-sm">
+                                                        <div className={`${b('status', { offline: true })} animate-pulse`}>
                                                             <WifiSlash size={12} weight="bold" />
-                                                            <span className="text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+                                                            <span className="flex items-center gap-1 font-bold">
                                                                 {t('room_table.disconnected')}
                                                                 {expireTime > 0 && (
-                                                                    <span className="opacity-90 font-mono">
+                                                                    <span className="font-mono">
                                                                         (<DisconnectTimer expireTime={expireTime} />)
                                                                     </span>
                                                                 )}
@@ -356,10 +337,7 @@ function RoomTableInner({ participants, scrambleIndex, userStatuses = {}, curren
                                                 } else {
                                                     const statusText = getStatusText(userStatus);
                                                     cellContent = (
-                                                        <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm ${userStatus === 'TIMING' ? 'text-text bg-emerald-400/10' :
-                                                            userStatus.includes('INSPECTING') ? 'text-text bg-amber-400/10' :
-                                                                'text-text'
-                                                            }`}>
+                                                        <span className={b('status', { timing: userStatus === 'TIMING', inspecting: userStatus.includes('INSPECTING') })}>
                                                             {statusText}
                                                         </span>
                                                     );
@@ -371,13 +349,13 @@ function RoomTableInner({ participants, scrambleIndex, userStatuses = {}, curren
                                             const solveTime = solve.plus_two ? solve.time + 2 : solve.time;
 
                                             cellContent = (
-                                                <span data-climate-cell={`${p.user_id}:${round}`} className={`inline-flex items-center gap-1 font-mono tracking-tight ${solve.dnf ? 'text-rose-400' :
-                                                    isBest ? 'text-emerald-400 font-bold' :
-                                                        'text-text'
+                                                <span data-climate-cell={`${p.user_id}:${round}`} className={`inline-flex items-center gap-1 font-mono tracking-tight ${solve.dnf ? b('dnf') :
+                                                    isBest ? b('best') :
+                                                        ''
                                                     }`}>
                                                     {solve.dnf ? 'DNF' : getTimeString(solveTime) + (solve.plus_two ? '+' : '')}
                                                     {solve.edited && (
-                                                        <PencilSimple size={11} weight="bold" className="shrink-0 opacity-60" />
+                                                        <PencilSimple size={11} weight="bold" className="shrink-0 text-text/[0.72]" />
                                                     )}
                                                 </span>
                                             );
@@ -398,11 +376,11 @@ function RoomTableInner({ participants, scrambleIndex, userStatuses = {}, curren
                                                             : undefined
                                                 }
                                                 title={isEditable ? t('rooms.edit_solve.edit_hint') : isClickable ? t('rooms.scrambleModal.view') : undefined}
-                                                className={`flex-1 min-w-[100px] flex items-center justify-center gap-1 py-1.5 border-r border-text/[0.1] last:border-0 ${isClickable ? 'cursor-pointer hover:bg-text/[0.05] transition-colors' : ''} ${isEditable ? 'bg-text/[0.04]' : ''}`}
+                                                className={`${b('cell', { link: isClickable, mine: isEditable })} py-1.5`}
                                             >
                                                 {cellContent}
                                                 {isEditable && (
-                                                    <PencilSimple size={13} weight="bold" className="shrink-0 text-primary" />
+                                                    <PencilSimple size={13} weight="bold" className={b('edit')} />
                                                 )}
                                             </div>
                                         );
@@ -411,7 +389,7 @@ function RoomTableInner({ participants, scrambleIndex, userStatuses = {}, curren
                             );
                         })}
 
-                        <div className="h-8 w-full bg-button"></div>
+                        <div className={b('tail')} />
                     </div>
                 </div>
             </div>

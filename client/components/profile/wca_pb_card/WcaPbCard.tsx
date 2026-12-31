@@ -51,7 +51,7 @@ export default function WcaPbCard(props: Props) {
 			{/* Sol: WCA Event İkonu */}
 			<div className={b('visual')}>
 				<EventIcon eventId={record.wca_event} size={52} />
-				<span className={b('event-label')} style={{display: 'block', marginTop: '6px', fontSize: '0.72rem', fontWeight: 600, opacity: 0.65, textAlign: 'center'}}>
+				<span className={b('event-label')}>
 					{getEventName(record.wca_event)}
 				</span>
 			</div>

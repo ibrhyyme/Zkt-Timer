@@ -3178,6 +3178,7 @@
     "protected_room": "Protektadong Room",
     "password_required": "Protektado ang room na ito. Ilagay ang password para sumali.",
     "password_placeholder": "Password...",
+    "wrong_password": "Mali ang password. Subukan ulit.",
     "participants": "MGA KASALI",
     "statistics": "Statistics",
     "loading_stats": "Naglo-load...",

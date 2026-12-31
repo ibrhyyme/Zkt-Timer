@@ -3207,6 +3207,7 @@
     "protected_room": "Salon privé",
     "password_required": "Ce salon est protégé. Entre le mot de passe pour le rejoindre.",
     "password_placeholder": "Mot de passe...",
+    "wrong_password": "Mot de passe incorrect. Réessaie.",
     "participants": "PARTICIPANTS",
     "statistics": "Statistiques",
     "loading_stats": "Chargement...",

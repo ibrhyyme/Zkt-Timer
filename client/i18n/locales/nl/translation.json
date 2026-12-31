@@ -3178,6 +3178,7 @@
     "protected_room": "Beveiligde kamer",
     "password_required": "Deze kamer is beveiligd. Voer het wachtwoord in om mee te doen.",
     "password_placeholder": "Wachtwoord...",
+    "wrong_password": "Verkeerd wachtwoord. Probeer het opnieuw.",
     "participants": "DEELNEMERS",
     "statistics": "Statistieken",
     "loading_stats": "Laden...",

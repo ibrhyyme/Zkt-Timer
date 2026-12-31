@@ -39,7 +39,7 @@ export default function RoomStatsPanel({solves, decimalPoints}: Props) {
 
 	const fmt = (value: number | null) => (value === null ? '-' : getTimeString(value, decimalPoints));
 
-	const headerCell = 'text-blue-400 font-bold text-center text-[10px] uppercase tracking-wider whitespace-nowrap';
+	const headerCell = 'text-text/[0.72] font-bold text-center text-[10px] uppercase tracking-wider whitespace-nowrap';
 	const valueCell = 'text-text font-mono text-center whitespace-nowrap';
 	// Pinned so the row names stay readable while the numbers scroll under them.
 	const labelCell = 'sticky left-0 z-10 bg-module text-text font-medium text-left pr-2';

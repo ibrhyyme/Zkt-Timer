@@ -11,8 +11,10 @@ import { ALLOWED_CUBE_TYPES } from '../../../shared/friendly_room/consts';
 import { getCubeTypeInfoById } from '../../util/cubes/util';
 import { maxPlayerChoices } from './max_players';
 import { useBackdropClose } from '../../util/hooks/useBackdropClose';
+import './RoomWindow.scss';
+import block from '../../styles/bem';
 
-
+const b = block('room-window');
 
 interface EditRoomModalProps {
     isOpen: boolean;
@@ -85,24 +87,24 @@ export default function EditRoomModal({ isOpen, onClose, currentName, isPrivate,
     if (!isOpen) return null;
 
     return createPortal(
-        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" {...backdropClose}>
-            <div className="w-full max-w-md bg-background border border-text/[0.1] rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" onClick={e => e.stopPropagation()}>
+        <div className={b()} {...backdropClose}>
+            <div className={b('frame')} onClick={e => e.stopPropagation()}>
 
                 {/* Header */}
-                <div className="flex items-center px-6 py-4 border-b border-text/[0.05] bg-module shrink-0">
-                    <h3 className="text-lg font-bold text-text">{t('rooms.edit_room')}</h3>
+                <div className={b('header')}>
+                    <h3>{t('rooms.edit_room')}</h3>
                 </div>
 
                 {/* Content */}
                 <div className="p-6 space-y-6 overflow-y-auto">
                     {/* Room Name */}
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-text uppercase tracking-wider block">{t('rooms.room_name')}</label>
+                        <label className={b('label')}>{t('rooms.room_name')}</label>
                         <input
                             type="text"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            className="w-full bg-module border border-text/[0.1] rounded-lg px-4 py-3 text-text focus:outline-none focus:border-blue-500 transition-colors"
+                            className={b('input')}
                             placeholder={t('rooms.room_name_placeholder')}
                         />
                     </div>
@@ -111,7 +113,7 @@ export default function EditRoomModal({ isOpen, onClose, currentName, isPrivate,
 
                     {/* Cube Type Selector */}
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-text uppercase tracking-wider block">{t('rooms.cube_type')}</label>
+                        <label className={b('label')}>{t('rooms.cube_type')}</label>
                         <FancyDropdown
                             value={selectedCubeType}
                             onValueChange={setSelectedCubeType}
@@ -122,14 +124,14 @@ export default function EditRoomModal({ isOpen, onClose, currentName, isPrivate,
                             triggerLabel={getCubeTypeInfoById(selectedCubeType)?.name || selectedCubeType.toUpperCase()}
                             ariaLabel={t('rooms.cube_type')}
                             noTriggerStyles
-                            className="w-full bg-module border border-text/[0.1] rounded-lg px-4 py-3 text-text flex items-center justify-between gap-2 focus:outline-none focus:border-blue-500 transition-colors"
+                            className={`${b('input')} flex items-center justify-between gap-2`}
                         />
                     </div>
 
                     {/* Capacity */}
                     {currentMaxPlayers !== undefined && (
                         <div className="space-y-2">
-                            <label className="text-xs font-bold text-text uppercase tracking-wider block">{t('create_room.max_players')}</label>
+                            <label className={b('label')}>{t('create_room.max_players')}</label>
                             <FancyDropdown
                                 value={String(maxPlayers)}
                                 onValueChange={(v) => setMaxPlayers(parseInt(v, 10))}
@@ -137,21 +139,16 @@ export default function EditRoomModal({ isOpen, onClose, currentName, isPrivate,
                                 triggerLabel={`${maxPlayers} ${t('create_room.players_suffix')}`}
                                 ariaLabel={t('create_room.max_players')}
                                 noTriggerStyles
-                                className="w-full bg-module border border-text/[0.1] rounded-lg px-4 py-3 text-text flex items-center justify-between gap-2 focus:outline-none focus:border-blue-500 transition-colors"
+                                className={`${b('input')} flex items-center justify-between gap-2`}
                             />
                         </div>
                     )}
 
                     {/* Private Toggle */}
-                    <div className="flex items-center gap-3">
-                        <button
-                            onClick={() => setPrivateRoom(!privateRoom)}
-                            className={`relative w-12 h-6 rounded-full transition-colors ${privateRoom ? 'bg-blue-600' : 'bg-gray-700'}`}
-                        >
-                            <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-transform ${privateRoom ? 'left-7' : 'left-1'}`} />
-                        </button>
+                    <label className="flex items-center gap-3 cursor-pointer">
+                        <Switch on={privateRoom} onChange={setPrivateRoom} />
                         <span className="text-sm font-medium text-text">{t('rooms.private_room_q')}</span>
-                    </div>
+                    </label>
 
                     {/* GIFs in this room's chat: off also hides those already sent. */}
                     {gifsEnabled !== undefined && (
@@ -164,14 +161,14 @@ export default function EditRoomModal({ isOpen, onClose, currentName, isPrivate,
                     {/* Password Input */}
                     {privateRoom && (
                         <div className="space-y-2 animate-fadeIn">
-                            <label className="text-xs font-bold text-text uppercase tracking-wider block">{t('rooms.new_password')}</label>
+                            <label className={b('label')}>{t('rooms.new_password')}</label>
                             <div className="relative">
-                                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-text" size={16} />
+                                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-text/[0.72]" size={16} />
                                 <input
                                     type="password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    className="w-full bg-module border border-text/[0.1] rounded-lg pl-10 pr-4 py-3 text-text focus:outline-none focus:border-blue-500 transition-colors"
+                                    className={b('input', { icon: true })}
                                     placeholder={t('rooms.new_password_placeholder')}
                                 />
                             </div>
@@ -179,24 +176,20 @@ export default function EditRoomModal({ isOpen, onClose, currentName, isPrivate,
                     )}
 
                     {/* Allowed Timer Types */}
-                    <div className="space-y-3 pt-2 border-t border-gray-800">
-                        <label className="text-xs font-bold text-text uppercase tracking-wider block">{t('rooms.allowed_timer_types')}</label>
+                    <div className={`${b('rule')} space-y-3`}>
+                        <label className={b('label')}>{t('rooms.allowed_timer_types')}</label>
                         <div className="grid grid-cols-1 gap-2">
                             {allTypes.map(type => (
                                 <div
                                     key={type}
                                     onClick={() => toggleType(type)}
-                                    className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-all ${allowedTypes.includes(type)
-                                        ? 'bg-blue-500/10 border-blue-500/50'
-                                        : 'bg-module border-text/[0.1] hover:border-text/[0.2]'
-                                        }`}
+                                    className={b('option', { on: allowedTypes.includes(type) })}
                                 >
-                                    <span className={`text-sm font-medium flex items-center gap-2 ${allowedTypes.includes(type) ? 'text-blue-200' : 'text-text'}`}>
+                                    <span className="text-sm font-medium flex items-center gap-2">
                                         {getTypeName(type)}
                                         {proTypes.includes(type) && <ProTag />}
                                     </span>
-                                    <div className={`w-5 h-5 rounded flex items-center justify-center transition-colors ${allowedTypes.includes(type) ? 'bg-blue-500 text-white' : 'bg-gray-800'
-                                        }`}>
+                                    <div className={b('tick', { on: allowedTypes.includes(type) })}>
                                         {allowedTypes.includes(type) && <Check size={12} weight="bold" />}
                                     </div>
                                 </div>
@@ -206,10 +199,10 @@ export default function EditRoomModal({ isOpen, onClose, currentName, isPrivate,
                 </div>
 
                 {/* Footer */}
-                <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-text/[0.05] bg-module shrink-0">
-                    <button onClick={onClose} className="px-4 py-2 text-sm font-medium text-text hover:text-text transition-colors">
+                <div className={b('footer')}>
+                    <Button gray onClick={onClose}>
                         {t('rooms.cancel')}
-                    </button>
+                    </Button>
                     <Button onClick={() => {
                         if (selectedCubeType !== cubeType) {
                             if (!window.confirm(t('rooms.cube_change_warning'))) {
@@ -226,7 +219,7 @@ export default function EditRoomModal({ isOpen, onClose, currentName, isPrivate,
                             gifsEnabled !== undefined && gifs !== (gifsEnabled !== false) ? gifs : undefined
                         );
                         onClose();
-                    }} primary className="px-6 py-2">
+                    }} primary>
                         {t('rooms.save')}
                     </Button>
                 </div>

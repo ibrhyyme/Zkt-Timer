@@ -255,9 +255,9 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 					: 'opacity-0 translate-y-4 pointer-events-none'
 			} bottom-0 left-0 w-full md:bottom-4 md:right-4 md:left-auto md:w-80`}
 		>
-			<div className="bg-module border border-text/[0.1] md:rounded-lg shadow-xl overflow-hidden">
+			<div className="zt-room-float zt-room-float--dock overflow-hidden">
 				{/* Header */}
-				<div className="flex items-center justify-between px-3 py-2 border-b border-text/[0.05] bg-background">
+				<div className="flex items-center justify-between px-3 py-2 border-solid border-b border-text/[0.09]">
 					<span className="text-sm font-semibold text-text">{t('rooms.music_player')}</span>
 					<button
 						onClick={onClose}
@@ -281,13 +281,13 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 								onChange={(e) => setSearchQuery(e.target.value)}
 								onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
 								placeholder={t('rooms.music_search_placeholder')}
-								className="w-full bg-background border border-text/[0.1] rounded-md pl-8 pr-3 py-1.5 text-sm text-text placeholder-text/30 focus:outline-none focus:border-blue-500/50"
+								className="w-full bg-text/[0.035] border border-solid border-text/[0.14] rounded pl-8 pr-3 py-1.5 text-sm text-text placeholder-text/[0.72] focus:outline-none focus:border-primary"
 							/>
 						</div>
 						<button
 							onClick={handleSearch}
 							disabled={searchQuery.trim().length < 2 || loading}
-							className="px-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-button disabled:text-text text-white text-xs font-medium rounded-md transition-colors shrink-0"
+							className="px-2.5 bg-primary hover:bg-primary/[0.88] disabled:bg-text/[0.08] disabled:text-text/[0.72] text-tmo-primary text-xs font-medium rounded transition-colors shrink-0"
 						>
 							<MagnifyingGlass size={14} weight="bold" />
 						</button>
@@ -296,13 +296,13 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 
 				{/* Results list */}
 				{(searchResults.length > 0 || loading || hasSearched) && (
-					<div className="max-h-[200px] overflow-y-auto border-t border-text/[0.08]">
+					<div className="max-h-[200px] overflow-y-auto border-solid border-t border-text/[0.09]">
 						{loading ? (
 							<div className="px-3 py-4 text-center text-text text-xs">
 								{t('rooms.music_searching') || 'Searching...'}
 							</div>
 						) : error ? (
-							<div className="px-3 py-4 text-center text-red-400 text-xs">
+							<div className="px-3 py-4 text-center text-error text-xs">
 								{error.message}
 							</div>
 						) : searchResults.length > 0 ? (
@@ -315,7 +315,7 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 									<img
 										src={serverPath(youtubeThumbnail(video.videoId))}
 										alt=""
-										className="w-10 h-10 rounded object-cover shrink-0 bg-button"
+										className="w-10 h-10 rounded object-cover shrink-0 bg-text/[0.08]"
 									/>
 									<div className="min-w-0 flex-1">
 										<div className="text-xs text-text truncate" title={decodeHtmlEntities(video.title)}>{decodeHtmlEntities(video.title)}</div>
@@ -333,7 +333,7 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 
 				{/* Now Playing */}
 				{currentVideo && (
-					<div className="px-3 py-2.5 border-t border-text/[0.08]">
+					<div className="px-3 py-2.5 border-solid border-t border-text/[0.09]">
 						<div className="text-[10px] text-text mb-1">{t('rooms.music_now_playing')}</div>
 						<div className="text-xs text-text truncate mb-2" title={decodeHtmlEntities(currentVideo.title)}>{decodeHtmlEntities(currentVideo.title)}</div>
 
@@ -347,7 +347,7 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 									max={Math.floor(duration)}
 									value={Math.floor(currentTime)}
 									onChange={(e) => handleSeek(Number(e.target.value))}
-									className="flex-1 h-1 accent-blue-500 cursor-pointer"
+									className="flex-1 h-1 accent-primary cursor-pointer"
 								/>
 								<span className="text-[10px] text-text w-8 shrink-0">{formatTime(duration)}</span>
 							</div>
@@ -357,27 +357,27 @@ export default function RoomMusicPlayer({ isOpen, onClose }: RoomMusicPlayerProp
 						<div className="flex items-center justify-center gap-1.5">
 							<button
 								onClick={handlePrev}
-								className={`p-1.5 rounded-full transition-colors ${hasPrev ? 'bg-text/10 hover:bg-text/20 text-text' : 'bg-text/5 text-text cursor-default'}`}
+								className={`p-1.5 rounded transition-colors ${hasPrev ? 'bg-text/[0.08] hover:bg-text/[0.12] text-text' : 'bg-text/[0.035] text-text/[0.72] cursor-default'}`}
 								disabled={!hasPrev}
 							>
 								<SkipBack size={14} weight="fill" />
 							</button>
 							<button
 								onClick={handlePlayPause}
-								className="p-2 rounded-full bg-text/15 hover:bg-text/25 transition-colors text-text"
+								className="p-2 rounded bg-text/[0.12] hover:bg-text/[0.16] transition-colors text-text"
 							>
 								{isPlaying ? <Pause size={16} weight="fill" /> : <Play size={16} weight="fill" />}
 							</button>
 							<button
 								onClick={handleNext}
-								className={`p-1.5 rounded-full transition-colors ${hasNext ? 'bg-text/10 hover:bg-text/20 text-text' : 'bg-text/5 text-text cursor-default'}`}
+								className={`p-1.5 rounded transition-colors ${hasNext ? 'bg-text/[0.08] hover:bg-text/[0.12] text-text' : 'bg-text/[0.035] text-text/[0.72] cursor-default'}`}
 								disabled={!hasNext}
 							>
 								<SkipForward size={14} weight="fill" />
 							</button>
 							<button
 								onClick={handleStop}
-								className="p-1.5 rounded-full bg-text/10 hover:bg-text/20 transition-colors text-red-400 ml-1"
+								className="p-1.5 rounded bg-text/[0.08] hover:bg-text/[0.12] transition-colors text-error ml-1"
 							>
 								<Stop size={14} weight="fill" />
 							</button>

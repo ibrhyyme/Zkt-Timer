@@ -6,9 +6,8 @@
 	padding: 20px;
 	box-sizing: border-box;
 	background-color: rgb(var(--module-color));
-	border-radius: 10px;
+	border-radius: $zt-radius-lg;
 	text-align: left;
-	box-shadow: 0 3px 15px rgba(black, 0.25);
 	flex-direction: row;
 	align-items: center;
 	gap: 20px;
@@ -24,15 +23,16 @@
 
 		.cubing-icon {
 			color: rgb(var(--text-color));
-			opacity: 0.9;
 			display: block;
 		}
 	}
 
 	&__event-label {
-		font-size: 0.75rem;
+		display: block;
+		margin-top: 6px;
+		font-size: 0.72rem;
 		font-weight: 600;
-		color: rgba(var(--text-color), 0.7);
+		color: $zt-text-muted;
 		text-align: center;
 		letter-spacing: 0.2px;
 		line-height: 1.2;
@@ -49,15 +49,14 @@
 		padding: 0 15px;
 
 		&:not(:last-child) {
-			border-right: 1px solid rgb(var(--border-color));
+			border-right: 1px solid $zt-divider;
 		}
 	}
 
 	&__record-type {
 		font-size: 0.9rem;
 		font-weight: 600;
-		color: rgb(var(--text-color));
-		opacity: 0.7;
+		color: $zt-text-muted;
 		margin-bottom: 8px;
 		text-transform: uppercase;
 		letter-spacing: 0.5px;
@@ -78,10 +77,9 @@
 	}
 
 	&__no-record {
-		color: rgb(var(--text-color));
+		color: $zt-text-muted;
 		font-size: 2.2rem;
 		font-weight: bold;
-		opacity: 0.3;
 	}
 
 	&__ranks {
@@ -93,11 +91,9 @@
 
 	&__rank {
 		font-size: 0.75rem;
-		color: rgb(var(--text-color));
-		opacity: 0.5;
+		color: $zt-text-muted;
 
 		&--world {
-			opacity: 0.7;
 			font-weight: 600;
 		}
 	}
@@ -134,7 +130,6 @@
 		}
 
 		&__event-label {
-			font-size: 0.6rem;
 			max-width: 60px;
 		}
 

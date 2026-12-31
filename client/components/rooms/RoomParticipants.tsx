@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { FriendlyRoomParticipantData } from '../../../shared/friendly_room';
 import { Crown, Check, Timer, ShieldCheck } from 'phosphor-react';
 import { getTimeString } from '../../util/time';
+import block from '../../styles/bem';
+
+const b = block('room');
 
 interface RoomParticipantsProps {
     participants: FriendlyRoomParticipantData[];
@@ -21,8 +24,8 @@ export default function RoomParticipants({ participants, currentScrambleIndex, h
     });
 
     return (
-        <div className="flex flex-col w-full h-full bg-background">
-            <div className="shrink-0 p-3 border-b border-text/[0.1] bg-background text-xs font-bold uppercase tracking-wider text-text">
+        <div className="flex flex-col w-full h-full">
+            <div className={`${b('line-bottom')} shrink-0 p-3 text-xs font-bold uppercase tracking-wider text-text`}>
                 {t('rooms.participants')} ({participants.length})
             </div>
             <div className="flex-1 overflow-y-auto p-2 space-y-2 scroll-smooth">
@@ -36,17 +39,14 @@ export default function RoomParticipants({ participants, currentScrambleIndex, h
                     return (
                         <div
                             key={participant.id}
-                            className={`flex items-center justify-between p-3 rounded-lg border transition-all ${hasSolvedCurrent
-                                    ? 'bg-background border-text/[0.1] opacity-60'
-                                    : 'bg-module border-text/[0.05] hover:border-text/[0.1]'
-                                }`}
+                            className="flex items-center justify-between p-3 rounded bg-text/[0.08]"
                         >
                             <div className="flex items-center gap-2">
                                 {isHost && (
                                     <Crown size={16} weight="fill" className="text-orange-500" />
                                 )}
                                 {!isHost && participant.is_moderator && (
-                                    <ShieldCheck size={16} weight="fill" className="text-sky-400" />
+                                    <ShieldCheck size={16} weight="fill" className="text-info" />
                                 )}
                                 <span className={`font-medium ${isHost ? 'text-text' : 'text-text'}`}>
                                     {participant.username}
@@ -55,7 +55,7 @@ export default function RoomParticipants({ participants, currentScrambleIndex, h
                             <div className="flex items-center gap-2">
                                 {hasSolvedCurrent ? (
                                     <>
-                                        <Check size={14} weight="bold" className="text-green-500" />
+                                        <Check size={14} weight="bold" className={b('good')} />
                                         <span className="font-mono text-sm text-text">
                                             {currentSolve.dnf
                                                 ? 'DNF'

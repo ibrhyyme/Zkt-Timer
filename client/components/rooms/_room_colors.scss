@@ -1,0 +1,29 @@
+@import '../../styles/config';
+
+// The room's own shades of the semantic colours. Its text sits on striped rows and tinted
+// blocks, where the plain red and green fell to 2:1 on Norman, Save the Bees and every
+// light theme. Mixed toward white (black on a light theme) they stay red and green and can be
+// read. Not toward the text colour: The PhD Student writes yellow on pink. In every preset
+// they are at least as clear as the room's old fixed shades, except its best time.
+@mixin room-colors {
+	--room-good: rgb(var(--success-color));
+	--room-bad: rgb(var(--error-color));
+	--room-warn: rgb(var(--warning-color));
+	--room-accent: rgb(var(--primary-color));
+
+	@supports (color: color-mix(in srgb, red, blue)) {
+		--room-good: color-mix(in srgb, rgb(var(--success-color)) 50%, white);
+		--room-bad: color-mix(in srgb, rgb(var(--error-color)) 50%, white);
+		--room-accent: color-mix(in srgb, rgb(var(--primary-color)) 60%, rgb(var(--text-color)));
+
+		.theme-light & {
+			--room-good: color-mix(in srgb, rgb(var(--success-color)) 45%, black);
+			--room-bad: color-mix(in srgb, rgb(var(--error-color)) 60%, black);
+			--room-warn: color-mix(in srgb, rgb(var(--warning-color)) 70%, rgb(var(--text-color)));
+		}
+	}
+}
+
+// Lines between the room's areas. A step stronger than $zt-divider: they are the only thing
+// that separates the table, the chat and the log.
+$room-line: 1px solid rgba(var(--text-color), 0.16);

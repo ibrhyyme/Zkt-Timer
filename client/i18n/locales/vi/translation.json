@@ -3149,6 +3149,7 @@
     "protected_room": "Phòng được bảo vệ",
     "password_required": "Phòng này có mật khẩu. Vui lòng nhập mật mã để vào.",
     "password_placeholder": "Mật khẩu...",
+    "wrong_password": "Sai mật khẩu. Thử lại nhé.",
     "participants": "NGƯỜI THAM GIA",
     "statistics": "Thống kê",
     "loading_stats": "Đang tải...",

@@ -3207,6 +3207,7 @@
     "protected_room": "Cameră protejată",
     "password_required": "Această cameră este protejată. Introdu parola pentru a intra.",
     "password_placeholder": "Parolă...",
+    "wrong_password": "Parolă greșită. Încearcă din nou.",
     "participants": "PARTICIPANȚI",
     "statistics": "Statistici",
     "loading_stats": "Se încarcă...",

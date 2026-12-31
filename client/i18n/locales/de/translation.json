@@ -3178,6 +3178,7 @@
     "protected_room": "Geschützter Raum",
     "password_required": "Dieser Raum ist geschützt. Bitte gib das Passwort ein, um beizutreten.",
     "password_placeholder": "Passwort...",
+    "wrong_password": "Falsches Passwort. Versuch es noch einmal.",
     "participants": "TEILNEHMER",
     "statistics": "Statistiken",
     "loading_stats": "Wird geladen...",

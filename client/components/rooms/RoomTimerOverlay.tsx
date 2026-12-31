@@ -1309,7 +1309,7 @@ export default function RoomTimerOverlay({
                     {displayTime}
                 </div>
                 {warning && (
-                    <div className="room-timer-overlay__warning animate-pulse text-red-500 font-bold text-center mb-4 text-xl">
+                    <div className="room-timer-overlay__warning animate-pulse font-bold text-center mb-4 text-xl">
                         {warning}
                     </div>
                 )}

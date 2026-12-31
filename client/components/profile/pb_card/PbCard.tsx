@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import './PbCard.scss';
 import { getTimeString } from '../../../util/time';
+import { formatShortDate } from '../../../util/locale_format';
 import Scramble from '../../modules/scramble/ScrambleVisual';
 import SolveInfo from '../../solve_info/SolveInfo';
 import { getBucketShortLabel, getCubeTypeInfoById } from '../../../util/cubes/util';
@@ -55,7 +56,7 @@ export default function PbCard(props: Props) {
 	const scramble = firstSolve.scramble;
 
 	const dispatch = useDispatch();
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 	const me = useMe();
 	const [deleted, setDeleted] = useState(false);
 
@@ -144,7 +145,7 @@ export default function PbCard(props: Props) {
 			{actions}
 			<div className={b('time')}>
 				<span>{getTimeString(time, 2)}</span>
-				<span>{new Date(createdAt).toDateString()}</span>
+				<span>{formatShortDate(createdAt, i18n.language)}</span>
 			</div>
 			<div className={b('scramble')}>
 				<div className={b('scramble-visual')}>

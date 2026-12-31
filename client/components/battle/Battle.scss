@@ -3,20 +3,11 @@
 $self: '.zt-battle';
 
 // -- Local scale ------------------------------------------
-// The project keeps only breakpoint and motion tokens globally; spacing, radius and shadow are
-// defined per file (ProPage does the same). One place to change instead of free numbers spread
-// across the sheet.
-$radius-half: 18px; // a timer half
-$radius-panel: 13px; // panel, dropdown, card
-$radius-ctrl: 9px; // button, badge, chip
-$radius-pill: 999px;
-
+// Corners, surfaces and the one shadow are the shared tokens; only the half's own spacing
+// lives here.
 $edge: 14px; // distance from a timer half's edge
 $gap-tight: 6px;
 $gap: 10px;
-
-$shadow-ctrl: 0 1px 3px rgba(0, 0, 0, 0.18);
-$shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
 
 // A state that is ON fills solid, so it reads as pressed rather than as a hint. The colour it
 // fills with decides the text on top, which for the two theme colours is the computed
@@ -45,6 +36,15 @@ $bottom-corner-clearance: 210px;
 	-webkit-user-select: none;
 	user-select: none;
 	-webkit-tap-highlight-color: transparent;
+
+	// The winner's colour as text on the page. The plain green is too pale on a light theme.
+	--winner-text: rgb(var(--secondary-color));
+
+	.theme-light & {
+		@supports (color: color-mix(in srgb, red, blue)) {
+			--winner-text: color-mix(in srgb, rgb(var(--secondary-color)) 50%, rgb(var(--text-color)));
+		}
+	}
 
 	// =====================
 	// TIMER HALVES
@@ -83,15 +83,10 @@ $bottom-corner-clearance: 210px;
 		// the cube layer at all would keep a band of nothing under every half. Padding the same
 		// amount top and bottom leaves the column centred either way.
 		padding: 46px 0;
-		border-radius: $radius-half;
+		border-radius: $zt-radius-lg;
 		color: rgb(var(--on-surface));
-		background: rgba(var(--button-color), 0.32);
-		border: 1px solid rgba(var(--text-color), 0.07);
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-		// Written out rather than @include dark-glass: that mixin stamps !important on all five
-		// properties, which is why every state modifier below used to need !important too.
+		background: $zt-card-bg;
+		border: 1px solid $zt-card-border;
 		transition: background $motion-shrink $ease-standard, border-color $motion-shrink $ease-standard;
 
 		&--rotated {
@@ -99,35 +94,23 @@ $bottom-corner-clearance: 210px;
 		}
 
 		// Ready. The fill is functional, not decoration: the player across the table reads the
-		// state without looking at any text. Two stops rather than one flat colour so the time on
-		// top keeps its contrast.
+		// state without looking at any text.
 		&--priming {
 			--on-surface: var(--theme-secondary-opposite);
-			background: linear-gradient(
-				180deg,
-				rgba(var(--secondary-color), 0.94),
-				rgba(var(--secondary-color), 0.78)
-			);
-			border-color: rgba(var(--secondary-color), 0.9);
+			background: rgb(var(--secondary-color));
+			border-color: rgb(var(--secondary-color));
 		}
 
 		// Solving: everything recedes, the time is alone on the page.
 		&--timing {
 			background: transparent;
 			border-color: transparent;
-			box-shadow: none;
-			backdrop-filter: none;
-			-webkit-backdrop-filter: none;
 		}
 
 		&--done {
 			--on-surface: var(--theme-primary-opposite);
-			background: linear-gradient(
-				180deg,
-				rgba(var(--primary-color), 0.94),
-				rgba(var(--primary-color), 0.78)
-			);
-			border-color: rgba(var(--primary-color), 0.9);
+			background: rgb(var(--primary-color));
+			border-color: rgb(var(--primary-color));
 		}
 
 		// Safe area, keyed off the player rather than the DOM position. These used to be
@@ -187,6 +170,8 @@ $bottom-corner-clearance: 210px;
 
 	&__player-name-input {
 		max-width: 100%;
+		// As wide as the capitals need; the size attribute (older browsers) cuts a long name.
+		field-sizing: content;
 		padding: 4px 8px;
 		border: 1px solid transparent;
 		border-radius: $zt-radius-md;
@@ -227,20 +212,20 @@ $bottom-corner-clearance: 210px;
 		height: 2.2em;
 		padding: 0 0.5em;
 		margin-bottom: 10px;
-		font-family: 'Roboto Mono', monospace;
+		font-family: $zt-font-mono;
 		font-size: 1.1rem;
 		font-weight: 700;
 		line-height: 1;
 		color: rgb(var(--on-surface));
 		border: 2px solid rgba(var(--on-surface), 0.55);
 		border-bottom-width: 4px;
-		border-radius: $radius-ctrl;
+		border-radius: $zt-radius-md;
 		pointer-events: none;
 		touch-action: none;
 	}
 
 	&__time {
-		font-family: 'Roboto Mono', monospace;
+		font-family: $zt-font-mono;
 		font-weight: 500;
 		// Use font-feature-settings instead of font-variant for tabular-nums:
 		// font-variant-numeric can trigger locl feature on iOS Turkish locale,
@@ -314,7 +299,7 @@ $bottom-corner-clearance: 210px;
 		&--lines {
 			container-type: inline-size;
 			width: 88%;
-			font-family: 'Roboto Mono', monospace;
+			font-family: $zt-font-mono;
 			line-height: 1.3;
 		}
 
@@ -359,15 +344,15 @@ $bottom-corner-clearance: 210px;
 		align-items: center;
 		height: 30px;
 		padding: 0 11px;
-		border-radius: $radius-ctrl;
-		font-family: 'Roboto Mono', monospace;
+		border-radius: $zt-radius-md;
+		font-family: $zt-font-mono;
 		font-feature-settings: 'tnum' 1, 'locl' 0;
 		font-size: 1rem;
 		font-weight: 700;
 		letter-spacing: 0.02em;
 		color: rgb(var(--on-surface));
-		background: rgba(var(--on-surface), 0.1);
-		border: 1px solid rgba(var(--on-surface), 0.16);
+		background: rgba(var(--on-surface), 0.12);
+		border: 1px solid transparent;
 		transition: border-color $motion-shrink $ease-standard, background $motion-shrink $ease-standard;
 		pointer-events: none;
 		touch-action: none;
@@ -384,6 +369,11 @@ $bottom-corner-clearance: 210px;
 			border-color: rgb(var(--secondary-color));
 			background: rgb(var(--secondary-color));
 			color: rgb(var(--theme-secondary-opposite));
+
+			// A green badge on the green "ready" fill keeps an edge of its own.
+			#{$self}__timer--priming & {
+				border-color: rgba(var(--on-surface), 0.55);
+			}
 		}
 
 		&--losing {
@@ -399,7 +389,7 @@ $bottom-corner-clearance: 210px;
 		min-width: 0;
 		height: 30px;
 		padding: 0 11px;
-		border-radius: $radius-pill;
+		border-radius: $zt-radius-sm;
 		font-size: 0.7rem;
 		font-weight: 700;
 		letter-spacing: 0.04em;
@@ -413,6 +403,10 @@ $bottom-corner-clearance: 210px;
 		border: 1px solid rgb(var(--secondary-color));
 		pointer-events: none;
 		touch-action: none;
+
+		#{$self}__timer--priming & {
+			border-color: rgba(var(--on-surface), 0.55);
+		}
 	}
 
 	&__penalties {
@@ -426,14 +420,13 @@ $bottom-corner-clearance: 210px;
 	&__penalty-btn {
 		height: 30px;
 		padding: 0 14px;
-		border-radius: $radius-ctrl;
-		border: 1px solid rgba(var(--on-surface), 0.2);
-		background: rgba(var(--on-surface), 0.1);
+		border-radius: $zt-radius-md;
+		border: 1px solid transparent;
+		background: rgba(var(--on-surface), 0.12);
 		color: rgb(var(--on-surface));
 		font-size: 0.8rem;
 		font-weight: 700;
 		letter-spacing: 0.02em;
-		box-shadow: $shadow-ctrl;
 		-webkit-tap-highlight-color: transparent;
 		transition: background 0.12s $ease-standard, border-color 0.12s $ease-standard;
 
@@ -460,7 +453,7 @@ $bottom-corner-clearance: 210px;
 	&__stats {
 		position: absolute;
 		bottom: $edge;
-		font-family: 'Roboto Mono', monospace;
+		font-family: $zt-font-mono;
 		font-feature-settings: 'tnum' 1, 'locl' 0;
 		font-size: 0.7rem;
 		font-weight: 600;
@@ -530,20 +523,19 @@ $bottom-corner-clearance: 210px;
 		max-width: #{'max(128px, calc(100% - ' + $bottom-corner-clearance + '))'};
 		height: 32px;
 		padding: 0 12px;
-		border-radius: $radius-pill;
-		border: 1px solid rgba(var(--on-surface), 0.2);
-		background: rgba(var(--on-surface), 0.1);
+		border-radius: $zt-radius-sm;
+		border: 1px solid transparent;
+		background: rgba(var(--on-surface), 0.12);
 		color: rgb(var(--on-surface));
 		font-size: 0.74rem;
 		font-weight: 600;
 		letter-spacing: 0.01em;
-		box-shadow: $shadow-ctrl;
 		-webkit-tap-highlight-color: transparent;
 		transition: border-color 0.15s $ease-standard, background 0.15s $ease-standard;
 
 		&--connected {
 			border-color: rgba(var(--on-surface), 0.38);
-			background: rgba(var(--on-surface), 0.15);
+			background: rgba(var(--on-surface), 0.16);
 		}
 
 		&--busy {
@@ -561,7 +553,7 @@ $bottom-corner-clearance: 210px;
 
 	&__cube-btn-battery {
 		flex-shrink: 0;
-		font-family: 'Roboto Mono', monospace;
+		font-family: $zt-font-mono;
 		font-feature-settings: 'tnum' 1, 'locl' 0;
 		font-size: 0.68rem;
 		font-weight: 700;
@@ -586,11 +578,9 @@ $bottom-corner-clearance: 210px;
 		gap: $gap-tight;
 		min-width: 182px;
 		padding: 10px;
-		border-radius: $radius-panel;
-		border: 1px solid rgba(var(--text-color), 0.12);
-		background: rgb(var(--background-color));
+		@include zt-float;
+		border-radius: $zt-radius-md;
 		color: rgb(var(--text-color));
-		box-shadow: $shadow-panel;
 		animation: zt-battle-panel-in 0.2s $ease-out-snap both;
 	}
 
@@ -608,9 +598,9 @@ $bottom-corner-clearance: 210px;
 	&__cube-panel-btn {
 		height: 36px;
 		padding: 0 12px;
-		border-radius: $radius-ctrl;
-		border: 1px solid rgba(var(--text-color), 0.14);
-		background: rgba(var(--button-color), 0.75);
+		border-radius: $zt-radius-md;
+		border: 1px solid transparent;
+		background: $zt-control-bg;
 		color: rgb(var(--text-color));
 		font-size: 0.8rem;
 		font-weight: 600;
@@ -632,8 +622,8 @@ $bottom-corner-clearance: 210px;
 	&__cube-undo {
 		display: inline-block;
 		padding: 8px 16px;
-		border-radius: $radius-ctrl;
-		font-family: 'Roboto Mono', monospace;
+		border-radius: $zt-radius-md;
+		font-family: $zt-font-mono;
 		font-size: clamp(1.3rem, 6vw, 1.85rem);
 		font-weight: 700;
 		letter-spacing: 0.08em;
@@ -652,7 +642,7 @@ $bottom-corner-clearance: 210px;
 	&__cube-alert {
 		display: inline-block;
 		padding: 9px 14px;
-		border-radius: $radius-ctrl;
+		border-radius: $zt-radius-md;
 		font-size: clamp(0.85rem, 3.6vw, 0.98rem);
 		font-weight: 600;
 		line-height: 1.45;
@@ -666,7 +656,6 @@ $bottom-corner-clearance: 210px;
 	// =====================
 	// CENTER TOOLBAR
 	// =====================
-	// Carries no state colour, so the shared glass mixin is the right tool here.
 	&__toolbar {
 		flex-shrink: 0;
 		// The anchor for the cube-type dropdown. It belongs here and not on the button: the
@@ -700,19 +689,11 @@ $bottom-corner-clearance: 210px;
 	&__toolbar-btn {
 		width: 40px;
 		height: 40px;
-		border-radius: $radius-panel;
-		border: none;
+		@include zt-control;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		color: rgb(var(--text-color));
-		@include dark-glass(0.3, 6px, 0.08);
 		-webkit-tap-highlight-color: transparent;
-		transition: transform 0.12s $ease-standard;
-
-		&:active {
-			transform: scale(0.94);
-		}
 
 		&--cube-type {
 			width: auto;
@@ -755,7 +736,7 @@ $bottom-corner-clearance: 210px;
 		font-size: 0.68rem;
 		font-weight: 700;
 		letter-spacing: 0.03em;
-		color: rgb(var(--secondary-color));
+		color: var(--winner-text);
 	}
 
 	// =====================
@@ -782,32 +763,12 @@ $bottom-corner-clearance: 210px;
 		align-items: center;
 		padding-bottom: 14px;
 		margin-bottom: 20px;
-		border-bottom: 1px solid rgba(var(--text-color), 0.1);
+		border-bottom: 1px solid $zt-divider;
 
 		h2 {
 			font-size: 1.3rem;
 			font-weight: 700;
 			letter-spacing: -0.01em;
-		}
-	}
-
-	&__overlay-close,
-	&__overlay-action {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-shrink: 0;
-		width: 36px;
-		height: 36px;
-		border-radius: $radius-ctrl;
-		border: 1px solid rgba(var(--text-color), 0.1);
-		background: rgba(var(--button-color), 0.5);
-		color: rgb(var(--text-color));
-		-webkit-tap-highlight-color: transparent;
-		transition: background 0.12s $ease-standard;
-
-		&:active {
-			background: rgba(var(--text-color), 0.12);
 		}
 	}
 
@@ -831,12 +792,12 @@ $bottom-corner-clearance: 210px;
 
 	&__cube-chip {
 		padding: 8px 14px;
-		border-radius: $radius-ctrl;
+		border-radius: $zt-radius-md;
 		font-size: 0.8rem;
 		font-weight: 600;
 		color: rgb(var(--text-color));
-		border: 1px solid rgba(var(--text-color), 0.1);
-		background: rgba(var(--button-color), 0.55);
+		border: 1px solid transparent;
+		background: $zt-control-bg;
 		-webkit-tap-highlight-color: transparent;
 		transition: border-color 0.12s $ease-standard, background 0.12s $ease-standard;
 
@@ -858,11 +819,9 @@ $bottom-corner-clearance: 210px;
 
 	&__menu-action {
 		padding: 14px 16px;
-		border-radius: $radius-panel;
-		border: 1px solid rgba(var(--text-color), 0.08);
-		// Plain CSS rather than dark-glass: the mixin writes background with !important, which is
-		// why the pressed state below used to change nothing at all.
-		background: rgba(var(--button-color), 0.55);
+		border-radius: $zt-radius-md;
+		border: 1px solid transparent;
+		background: $zt-control-bg;
 		color: rgb(var(--text-color));
 		font-size: 0.9rem;
 		font-weight: 600;
@@ -871,11 +830,10 @@ $bottom-corner-clearance: 210px;
 		align-items: center;
 		gap: 12px;
 		-webkit-tap-highlight-color: transparent;
-		transition: transform 0.1s $ease-standard, background 0.1s $ease-standard;
+		transition: background $zt-transition;
 
 		&:active {
-			transform: scale(0.98);
-			background: rgba(var(--primary-color), 0.18);
+			background: $zt-control-bg-active;
 		}
 
 		// Same reason as the panel's disconnect button: the red label measured 3.86:1. The red
@@ -904,18 +862,23 @@ $bottom-corner-clearance: 210px;
 		flex: 1;
 		min-width: 0;
 		padding: 11px 12px;
-		border: 0;
+		// A field, not one more button above the actions
+		border: 1px solid $zt-control-border;
 		border-radius: $zt-radius-md;
-		background: $zt-control-bg;
+		background: $zt-card-bg;
 		color: rgb(var(--text-color));
 		font-family: inherit;
 		font-size: 16px;
+		transition: border-color $zt-transition;
+
+		&:focus {
+			border-color: rgb(var(--primary-color));
+		}
 
 		&::placeholder {
 			color: $zt-text-muted;
+			opacity: 1;
 		}
-
-		@include zt-focus-ring;
 	}
 
 	&__toggles {
@@ -930,7 +893,7 @@ $bottom-corner-clearance: 210px;
 		gap: 12px;
 		padding: 13px 2px;
 		cursor: pointer;
-		border-bottom: 1px solid rgba(var(--text-color), 0.06);
+		border-bottom: 1px solid $zt-divider;
 		-webkit-tap-highlight-color: transparent;
 
 		&:last-child {
@@ -949,7 +912,7 @@ $bottom-corner-clearance: 210px;
 	&__history-header-row {
 		display: flex;
 		padding: 0 4px 10px;
-		border-bottom: 1px solid rgba(var(--text-color), 0.12);
+		border-bottom: 1px solid $zt-control-border;
 		font-size: 0.68rem;
 		font-weight: 700;
 		text-transform: uppercase;
@@ -960,10 +923,10 @@ $bottom-corner-clearance: 210px;
 	&__history-row {
 		display: flex;
 		padding: 13px 4px;
-		border-bottom: 1px solid rgba(var(--text-color), 0.05);
+		border-bottom: 1px solid $zt-divider;
 		font-size: 0.88rem;
 		align-items: center;
-		font-family: 'Roboto Mono', monospace;
+		font-family: $zt-font-mono;
 		font-feature-settings: 'tnum' 1, 'locl' 0;
 		cursor: pointer;
 		-webkit-tap-highlight-color: transparent;
@@ -996,7 +959,7 @@ $bottom-corner-clearance: 210px;
 
 	// Added ON TOP of a time cell, so it cannot bring a box of its own: weight and colour only.
 	&__history-winner-text {
-		color: rgb(var(--secondary-color));
+		color: var(--winner-text);
 		font-weight: 700;
 	}
 
@@ -1007,9 +970,7 @@ $bottom-corner-clearance: 210px;
 		position: fixed;
 		inset: 0;
 		z-index: 10000;
-		background: rgba(0, 0, 0, 0.72);
-		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
+		background: $zt-overlay;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -1019,11 +980,8 @@ $bottom-corner-clearance: 210px;
 	&__round-detail-card {
 		width: 90%;
 		max-width: 340px;
-		border-radius: $radius-half;
+		@include zt-float;
 		padding: 20px;
-		background: rgb(var(--background-color));
-		border: 1px solid rgba(var(--text-color), 0.1);
-		box-shadow: $shadow-panel;
 		// Its own keyframe: the panel one carries translateX(-50%), which would slide this card
 		// off-centre for the length of the animation.
 		animation: zt-battle-card-in 0.22s $ease-out-snap both;
@@ -1058,7 +1016,7 @@ $bottom-corner-clearance: 210px;
 	&__round-detail-scramble-text {
 		// What ScrambleLines caps its size by.
 		container-type: inline-size;
-		font-family: 'Roboto Mono', monospace;
+		font-family: $zt-font-mono;
 		font-size: 0.9rem;
 		line-height: 1.6;
 		word-break: break-word;
@@ -1078,9 +1036,9 @@ $bottom-corner-clearance: 210px;
 		flex: 1;
 		min-width: 0;
 		padding: 13px 10px;
-		border-radius: $radius-panel;
-		background: rgba(var(--button-color), 0.6);
-		border: 1px solid rgba(var(--text-color), 0.08);
+		border-radius: $zt-radius-md;
+		background: $zt-card-bg;
+		border: 1px solid $zt-card-border;
 		color: rgb(var(--on-card));
 		text-align: center;
 
@@ -1093,7 +1051,7 @@ $bottom-corner-clearance: 210px;
 		// Marked by absence rather than in red: the round is already decided by the winner
 		// highlight, and painting the other side as an error reads as a mistake, not a loss.
 		&--loser {
-			border-color: rgba(var(--text-color), 0.08);
+			border-color: $zt-card-border;
 		}
 	}
 
@@ -1107,7 +1065,7 @@ $bottom-corner-clearance: 210px;
 	}
 
 	&__round-detail-player-time {
-		font-family: 'Roboto Mono', monospace;
+		font-family: $zt-font-mono;
 		font-feature-settings: 'tnum' 1, 'locl' 0;
 		font-size: 1.25rem;
 		font-weight: 700;
@@ -1118,7 +1076,7 @@ $bottom-corner-clearance: 210px;
 		text-align: center;
 		font-size: 0.9rem;
 		font-weight: 700;
-		color: rgb(var(--secondary-color));
+		color: var(--winner-text);
 	}
 
 	// =====================
@@ -1145,7 +1103,6 @@ $bottom-corner-clearance: 210px;
 			// Same reserve as the phone, scaled: the badge strip on top, the cube button row
 			// underneath. Symmetric so the column stays centred whether or not a cube is linked.
 			padding: 72px 0;
-			border-radius: 26px;
 		}
 
 		#{$self}__time {
@@ -1194,7 +1151,6 @@ $bottom-corner-clearance: 210px;
 			height: 44px;
 			padding: 0 16px;
 			font-size: 21px;
-			border-radius: 12px;
 		}
 
 		#{$self}__streak-badge {
@@ -1213,7 +1169,6 @@ $bottom-corner-clearance: 210px;
 			height: 44px;
 			padding: 0 22px;
 			font-size: 17px;
-			border-radius: 12px;
 		}
 
 		#{$self}__cube-btn {
@@ -1276,7 +1231,6 @@ $bottom-corner-clearance: 210px;
 		#{$self}__toolbar-btn {
 			width: 52px;
 			height: 52px;
-			border-radius: 16px;
 
 			&--cube-type {
 				width: auto;
@@ -1457,7 +1411,7 @@ $bottom-corner-clearance: 210px;
 		#{$self}__score-badge,
 		#{$self}__penalty-btn {
 			height: 30px;
-			border-radius: $radius-ctrl;
+			border-radius: $zt-radius-md;
 		}
 
 		#{$self}__score-badge {
@@ -1639,11 +1593,12 @@ $bottom-corner-clearance: 210px;
 	}
 
 	&--streamer {
-		// Solid, like every other state that is on: a light primary on the grey glass was unreadable
-		// in some themes. !important because dark-glass stamps it.
-		#{$self}__toolbar-btn--active {
+		// Solid, like every other state that is on: a light primary on the grey control was
+		// unreadable in some themes. Hover and press keep it.
+		#{$self}__toolbar-btn--active,
+		#{$self}__toolbar-btn--active:hover:not(:disabled) {
 			color: rgb(var(--theme-primary-opposite));
-			background: rgb(var(--primary-color)) !important;
+			background: rgb(var(--primary-color));
 		}
 
 		#{$self}__timer {
@@ -1739,14 +1694,13 @@ $bottom-corner-clearance: 210px;
 			animation: zt-battle-solo-return $motion-grow $ease-out-snap;
 		}
 
-		// No backdrop-filter also because it would hold the solver's digits inside the half.
+		// The text sits on the page here, so a covered half that is ready does not keep the colour
+		// that reads on its green.
 		#{$self}__timer--solo,
 		#{$self}__timer--covered {
+			--on-surface: var(--text-color);
 			background: transparent;
 			border-color: transparent;
-			box-shadow: none;
-			backdrop-filter: none;
-			-webkit-backdrop-filter: none;
 		}
 
 		#{$self}__timer--solo > :not(#{$self}__player-name, #{$self}__scramble, #{$self}__time),
@@ -1774,8 +1728,6 @@ $bottom-corner-clearance: 210px;
 		#{$self}__menu-action,
 		#{$self}__toolbar-btn,
 		#{$self}__history-row,
-		#{$self}__overlay-close,
-		#{$self}__overlay-action,
 		#{$self}__cube-panel-btn {
 			transition: none;
 		}
@@ -1786,11 +1738,6 @@ $bottom-corner-clearance: 210px;
 		#{$self}__round-detail-card,
 		#{$self}__cube-btn--busy {
 			animation: none;
-		}
-
-		#{$self}__toolbar-btn:active,
-		#{$self}__menu-action:active {
-			transform: none;
 		}
 	}
 }

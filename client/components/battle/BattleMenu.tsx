@@ -2,9 +2,10 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useBattle } from './BattleContext';
 import { useBattleCubes } from './smart/BattleCubesProvider';
-import { X, ArrowsDownUp, ArrowClockwise, Trash, ArrowCounterClockwise } from 'phosphor-react';
+import { ArrowsDownUp, ArrowClockwise, Trash, ArrowCounterClockwise } from 'phosphor-react';
 import block from '../../styles/bem';
 import Switch from '../common/switch/Switch';
+import { CloseButton } from '../common/icon_button/IconButton';
 import PlayerNameInput from './PlayerNameInput';
 
 const b = block('battle');
@@ -25,9 +26,7 @@ export default function BattleMenu() {
 		<div className={b('overlay')}>
 			<div className={b('overlay-header')}>
 				<h2>{t('battle.menu')}</h2>
-				<button className={b('overlay-close')} onClick={() => dispatch({ type: 'TOGGLE_MENU' })}>
-					<X size={24} />
-				</button>
+				<CloseButton onClick={() => dispatch({ type: 'TOGGLE_MENU' })} />
 			</div>
 
 			<div className={b('menu-names')}>

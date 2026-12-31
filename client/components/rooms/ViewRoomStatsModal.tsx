@@ -6,7 +6,11 @@ import { FriendlyRoomClientEvent, FriendlyRoomServerEvent } from '../../../share
 import RoomTable from './RoomTable';
 import { FriendlyRoomParticipantData } from '../../../shared/friendly_room';
 import { useBackdropClose } from '../../util/hooks/useBackdropClose';
-import { X } from 'phosphor-react';
+import { CloseButton } from '../common/icon_button/IconButton';
+import './RoomWindow.scss';
+import block from '../../styles/bem';
+
+const b = block('room-window');
 
 interface ViewRoomStatsModalProps {
     isOpen: boolean;
@@ -64,15 +68,13 @@ export default function ViewRoomStatsModal({ isOpen, onClose, roomId, roomName }
     if (!isOpen) return null;
 
     return createPortal(
-        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" {...backdropClose}>
-            <div className="w-full max-w-6xl bg-background border border-text/[0.1] rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" onClick={e => e.stopPropagation()}>
+        <div className={b()} {...backdropClose}>
+            <div className={b('frame', { full: true })} onClick={e => e.stopPropagation()}>
 
                 {/* Header */}
-                <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-text/[0.05] bg-module">
-                    <h3 className="text-lg font-bold text-text">{roomName} - {t('rooms.statistics')}</h3>
-                    <button onClick={onClose} className="text-text hover:text-text transition-colors">
-                        <X size={20} />
-                    </button>
+                <div className={b('header')}>
+                    <h3>{roomName} - {t('rooms.statistics')}</h3>
+                    <CloseButton onClick={onClose} />
                 </div>
 
                 {/* Content */}
@@ -84,7 +86,7 @@ export default function ViewRoomStatsModal({ isOpen, onClose, roomId, roomName }
                     )}
 
                     {error && (
-                        <div className="flex-1 flex items-center justify-center text-red-400 text-sm">
+                        <div className={`${b('error')} flex-1 flex items-center justify-center text-sm`}>
                             {error}
                         </div>
                     )}

@@ -3163,6 +3163,7 @@
     "protected_room": "Şifreli Oda",
     "password_required": "Bu oda şifreli. Katılmak için şifreyi yaz.",
     "password_placeholder": "Şifre...",
+    "wrong_password": "Şifre yanlış. Tekrar dene.",
     "participants": "KATILIMCILAR",
     "statistics": "İstatistikler",
     "loading_stats": "Yükleniyor...",

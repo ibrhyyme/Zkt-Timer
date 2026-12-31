@@ -3178,6 +3178,7 @@
     "protected_room": "Védett szoba",
     "password_required": "Ez a szoba jelszóval védett. Add meg a jelszót a belépéshez.",
     "password_placeholder": "Jelszó...",
+    "wrong_password": "Hibás jelszó. Próbáld újra.",
     "participants": "RÉSZTVEVŐK",
     "statistics": "Statisztika",
     "loading_stats": "Betöltés...",

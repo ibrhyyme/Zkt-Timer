@@ -15,6 +15,9 @@ import GifMedia from '../common/gif/GifMedia';
 import { GifItem, gifWaitMinutes, isGifSearchAvailable } from '../../lib/klipy';
 import { GIF_PROVIDER_KLIPY } from '../../../shared/gif';
 import './RoomChat.scss';
+import block from '../../styles/bem';
+
+const b = block('room-chat');
 
 /** A line the room writes itself (Klima Kavgası), shown between the messages by time. */
 export interface RoomChatSystemLine {
@@ -62,7 +65,7 @@ export default function RoomChat({
     // say how long is left instead of failing silently on every tap.
     const [gifBlockedUntil, setGifBlockedUntil] = useState(0);
     const [, setTick] = useState(0);
-    const messagesEndRef = useRef<HTMLDivElement>(null);
+    const listRef = useRef<HTMLDivElement>(null);
     const me = useMe();
 
     useEffect(() => setGifAvailable(isGifSearchAvailable()), []);
@@ -129,7 +132,8 @@ export default function RoomChat({
     }, [messages, systemLines]);
 
     useEffect(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+        // Only the list scrolls: scrollIntoView also moved the phone's waiting page off its title.
+        listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
     }, [entries.length]);
 
     function handleSend() {
@@ -156,8 +160,8 @@ export default function RoomChat({
     }
 
     return (
-        <div className="flex flex-col h-full w-full bg-background text-text overflow-hidden relative">
-            <div className="shrink-0 flex items-center justify-between gap-2 p-3 border-b border-text/[0.1] bg-background text-xs font-bold uppercase tracking-wider text-text">
+        <div className={`${b()} flex flex-col h-full w-full text-text overflow-hidden relative`}>
+            <div className={`${b('header')} shrink-0 flex items-center justify-between gap-2 p-3 text-xs font-bold uppercase tracking-wider text-text`}>
                 <span>{t('rooms.chat_title')}</span>
                 {/* Where a manager sees the spam, so that is where it is switched off:
                     no detour through the room settings while the chat is being buried. */}
@@ -169,7 +173,7 @@ export default function RoomChat({
                 )}
             </div>
 
-            <div data-climate-text className="flex-1 overflow-y-auto w-full p-2 space-y-2 scroll-smooth">
+            <div ref={listRef} data-climate-text className="flex-1 overflow-y-auto w-full p-2 space-y-2 scroll-smooth">
                 {entries.length === 0 ? (
                     <div className="flex h-full items-center justify-center text-text text-sm italic">
                         {t('rooms.chat_empty')}
@@ -189,7 +193,7 @@ export default function RoomChat({
                                 key={msg.id}
                                 className={`flex flex-col max-w-[85%] ${msg.user_id === me?.id ? 'ml-auto items-end' : 'mr-auto items-start'}`}
                             >
-                                <span className={`text-[10px] mb-0.5 px-1 ${msg.user_id === me?.id ? 'text-blue-400' : 'text-text'}`}>
+                                <span className={`text-[10px] mb-0.5 px-1 ${b('author', { mine: msg.user_id === me?.id })}`}>
                                     {msg.username}
                                 </span>
                                 {msg.gif_id && !gifsEnabled ? (
@@ -200,10 +204,7 @@ export default function RoomChat({
                                     // No bubble behind a GIF: the picture is the message.
                                     <GifMedia provider={msg.gif_provider} gifId={msg.gif_id} maxWidth={200} />
                                 ) : (
-                                    <div className={`px-3 py-2 rounded-lg text-sm break-words ${msg.user_id === me?.id
-                                            ? 'bg-blue-600 text-white rounded-br-none'
-                                            : 'bg-button text-text rounded-bl-none'
-                                        }`}>
+                                    <div className={`${b('bubble', { mine: msg.user_id === me?.id })} max-w-full px-3 py-2 text-sm [overflow-wrap:anywhere]`}>
                                         {msg.message}
                                     </div>
                                 )}
@@ -211,10 +212,9 @@ export default function RoomChat({
                         );
                     })
                 )}
-                <div ref={messagesEndRef} />
             </div>
 
-            <div className="shrink-0 p-2 border-t border-text/[0.1] bg-background relative" data-climate-protect>
+            <div className={`${b('footer')} shrink-0 p-2 relative`} data-climate-protect>
                 {gifOpen && <GifPicker onPick={sendGif} onClose={() => setGifOpen(false)} />}
                 {coolingDown && gifsEnabled && (
                     <p className="mb-2 px-1 text-xs text-text/[0.72]">
@@ -236,7 +236,7 @@ export default function RoomChat({
                     )}
                     <input
                         type="text"
-                        className="flex-1 bg-module border border-text/[0.1] rounded px-3 py-2 text-sm text-text focus:outline-none focus:border-blue-500 transition-colors"
+                        className={`${b('input')} flex-1 min-w-0 px-3 py-2 text-sm`}
                         value={inputValue}
                         onChange={(e) => setInputValue(e.target.value)}
                         onKeyDown={handleKeyDown}
@@ -244,7 +244,7 @@ export default function RoomChat({
                         maxLength={500}
                     />
                     <button
-                        className="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 rounded text-sm font-medium transition-colors"
+                        className={`${b('send')} px-4 py-2 text-sm font-medium`}
                         onClick={handleSend}
                         disabled={!inputValue.trim()}
                     >

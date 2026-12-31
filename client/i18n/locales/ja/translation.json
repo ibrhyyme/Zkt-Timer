@@ -3149,6 +3149,7 @@
     "protected_room": "保護されたルーム",
     "password_required": "このルームは保護されています。参加するにはパスワードを入力してください。",
     "password_placeholder": "パスワード...",
+    "wrong_password": "パスワードが違います。もう一度入力してください。",
     "participants": "参加者",
     "statistics": "統計",
     "loading_stats": "読み込み中...",

@@ -3149,6 +3149,7 @@
     "protected_room": "Bilik Berkunci",
     "password_required": "Bilik ini dilindungi. Sila masukkan kata laluan untuk sertai.",
     "password_placeholder": "Kata laluan...",
+    "wrong_password": "Kata laluan salah. Cuba lagi.",
     "participants": "PESERTA",
     "statistics": "Statistik",
     "loading_stats": "Memuatkan...",

@@ -12,8 +12,7 @@
 	&__empty {
 		text-align: center;
 		padding: 40px;
-		color: rgb(var(--text-color));
-		opacity: 0.5;
+		color: $zt-text-muted;
 	}
 
 	&__header {
@@ -31,8 +30,7 @@
 	}
 
 	&__competition {
-		@include dark-glass(0.4, 12px, 0.08);
-		border-radius: 12px;
+		@include zt-card(0);
 		overflow: hidden;
 		margin-bottom: 12px;
 	}
@@ -42,7 +40,7 @@
 		justify-content: space-between;
 		align-items: center;
 		padding: 14px 18px;
-		border-bottom: 1px solid rgba(var(--text-color), 0.06);
+		border-bottom: 1px solid $zt-divider;
 	}
 
 	&__comp-name {
@@ -53,8 +51,7 @@
 
 	&__comp-date {
 		font-size: 0.8rem;
-		color: rgb(var(--text-color));
-		opacity: 0.5;
+		color: $zt-text-muted;
 	}
 
 	&__table-wrapper {
@@ -73,8 +70,7 @@
 			font-size: 0.7rem;
 			text-transform: uppercase;
 			letter-spacing: 0.5px;
-			color: rgb(var(--text-color));
-			opacity: 0.4;
+			color: $zt-text-muted;
 			font-weight: 600;
 			white-space: nowrap;
 		}
@@ -83,11 +79,11 @@
 			padding: 10px 14px;
 			color: rgb(var(--text-color));
 			white-space: nowrap;
-			border-top: 1px solid rgba(var(--text-color), 0.04);
+			border-top: 1px solid $zt-divider;
 		}
 
 		tbody tr:hover {
-			background: rgba(var(--text-color), 0.03);
+			background: $zt-card-bg;
 		}
 	}
 
@@ -105,21 +101,28 @@
 		font-variant-numeric: tabular-nums;
 	}
 
+	// One line however narrow the screen: the table scrolls sideways, the row does not grow.
 	&__solves-cell {
 		display: flex;
 		gap: 6px;
 		flex-wrap: wrap;
+		min-width: max-content;
 		font-variant-numeric: tabular-nums;
+
+		// One line per chance, the cell as wide as the longest of them.
+		&--chances {
+			flex-direction: column;
+		}
 	}
 
 	&__attempt {
 		&--best {
-			color: #15803d;
+			color: color-mix(in srgb, #15803d 60%, rgb(var(--text-color)));
 			font-weight: 600;
 		}
 
 		&--worst {
-			color: #b91c1c;
+			color: color-mix(in srgb, #b91c1c 60%, rgb(var(--text-color)));
 		}
 	}
 
@@ -127,30 +130,27 @@
 		font-size: 0.65rem;
 		font-weight: 700;
 		padding: 1px 5px;
-		border-radius: 4px;
+		border-radius: $zt-radius-sm;
+		color: rgb(var(--text-color));
 		margin-left: 4px;
 		vertical-align: middle;
 
 		&--nr {
 			background: rgba(#22C55E, 0.15);
-			color: #22C55E;
 		}
 
 		&--cr {
 			background: rgba(#3B82F6, 0.15);
-			color: #3B82F6;
 		}
 
 		&--wr {
 			background: rgba(#FFD700, 0.15);
-			color: #FFD700;
 		}
 
 		// ZKT history only: a personal record, outlined rather than filled so it
 		// does not compete with a federation record tag.
 		&--pr {
 			border: 1px solid rgba(var(--text-color), 0.3);
-			color: rgb(var(--text-color));
 		}
 	}
 
@@ -163,7 +163,6 @@
 
 	// ZKT history: one line per chance of a Çift Şans round.
 	&__chance {
-		flex-basis: 100%;
 		display: flex;
 		gap: 6px;
 		flex-wrap: wrap;

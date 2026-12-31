@@ -84,19 +84,7 @@ export default function ZktPbCard({pb}: Props) {
 		<div className={b()}>
 			<div className={b('visual')}>
 				<EventIcon eventId={pb.event_id} size={52} />
-				<span
-					className={b('event-label')}
-					style={{
-						display: 'block',
-						marginTop: '6px',
-						fontSize: '0.72rem',
-						fontWeight: 600,
-						opacity: 0.65,
-						textAlign: 'center',
-					}}
-				>
-					{getEventName(pb.event_id)}
-				</span>
+				<span className={b('event-label')}>{getEventName(pb.event_id)}</span>
 			</div>
 
 			<div className={b('record-section')}>

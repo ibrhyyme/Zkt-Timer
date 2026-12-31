@@ -3178,6 +3178,7 @@
     "protected_room": "Sala protegida",
     "password_required": "Esta sala está protegida. Por favor ingresa la contraseña para unirte.",
     "password_placeholder": "Contraseña...",
+    "wrong_password": "Contraseña incorrecta. Inténtalo de nuevo.",
     "participants": "PARTICIPANTES",
     "statistics": "Estadísticas",
     "loading_stats": "Cargando...",

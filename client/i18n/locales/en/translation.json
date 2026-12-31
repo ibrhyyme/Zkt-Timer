@@ -3178,6 +3178,7 @@
     "protected_room": "Protected Room",
     "password_required": "This room is protected. Please enter the password to join.",
     "password_placeholder": "Password...",
+    "wrong_password": "Wrong password. Try again.",
     "participants": "PARTICIPANTS",
     "statistics": "Statistics",
     "loading_stats": "Loading...",

@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { useBattle } from './BattleContext';
 import { displayPlayerName } from './player_names';
 import { getTimeString } from '../../util/time';
-import { X, ShareNetwork } from 'phosphor-react';
+import { ShareNetwork } from 'phosphor-react';
+import IconButton, { CloseButton } from '../common/icon_button/IconButton';
 import block from '../../styles/bem';
 import { shareContent } from '../../util/native-plugins';
 import { useBackdropClose } from '../../util/hooks/useBackdropClose';
@@ -53,12 +54,8 @@ export default function BattleHistory() {
 			<div className={b('overlay-header')}>
 				<h2>{t('battle.history')}</h2>
 				<div className={b('overlay-actions')}>
-					<button className={b('overlay-action')} onClick={shareBattleResult} aria-label="Share result">
-						<ShareNetwork size={22} />
-					</button>
-					<button className={b('overlay-close')} onClick={() => dispatch({ type: 'TOGGLE_HISTORY' })}>
-						<X size={24} />
-					</button>
+					<IconButton icon={<ShareNetwork />} label="Share result" onClick={shareBattleResult} />
+					<CloseButton onClick={() => dispatch({ type: 'TOGGLE_HISTORY' })} />
 				</div>
 			</div>
 
@@ -103,12 +100,7 @@ export default function BattleHistory() {
 					<div className={b('round-detail-card')} onClick={(e) => e.stopPropagation()}>
 						<div className={b('round-detail-header')}>
 							<h3>{t('battle.round_detail', { number: selectedRound + 1 })}</h3>
-							<button
-								className={b('overlay-close')}
-								onClick={() => dispatch({ type: 'DESELECT_ROUND' })}
-							>
-								<X size={20} />
-							</button>
+							<CloseButton onClick={() => dispatch({ type: 'DESELECT_ROUND' })} />
 						</div>
 
 						<div className={b('round-detail-scramble')}>

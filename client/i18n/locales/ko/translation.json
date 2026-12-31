@@ -3149,6 +3149,7 @@
     "protected_room": "비밀번호 방",
     "password_required": "비밀번호가 설정된 방이에요. 참여하려면 비밀번호를 입력해 주세요.",
     "password_placeholder": "비밀번호...",
+    "wrong_password": "비밀번호가 틀렸어요. 다시 입력해 주세요.",
     "participants": "참가자",
     "statistics": "통계",
     "loading_stats": "불러오는 중...",

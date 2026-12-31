@@ -83,6 +83,7 @@ import RoomClimateDrama from './climate/RoomClimateDrama';
 import { RoomChatSystemLine } from './RoomChat';
 import { isGifSearchAvailable } from '../../lib/klipy';
 import './FriendlyRoom.scss';
+import block from '../../styles/bem';
 import { soundAllowed } from '../../lib/sounds';
 
 interface ParamsType {
@@ -94,17 +95,7 @@ interface ParamsType {
 // Helper to get socket with any cast
 const getSocket = () => socketClient() as any;
 
-// Bluetooth connect button glassmorphism class — mobile has white text on blue bar, desktop has text-color on dark bar.
-function connectButtonClass(connected: boolean, connecting: boolean): string {
-    const base = 'flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-md transition-all border backdrop-blur-sm';
-    if (connecting) {
-        return `${base} cursor-wait bg-white/10 md:bg-text/[0.08] border-white/20 md:border-text/[0.15] text-white md:text-text`;
-    }
-    if (connected) {
-        return `${base} bg-green-500/25 hover:bg-green-500/35 border-green-400/40 hover:border-green-400/60 text-white md:text-text`;
-    }
-    return `${base} bg-white/15 hover:bg-white/25 md:bg-text/[0.08] md:hover:bg-text/[0.15] border-white/20 hover:border-white/35 md:border-text/[0.15] md:hover:border-text/[0.25] text-white md:text-text`;
-}
+const b = block('room');
 
 // Throttle delay for status updates (ms)
 const STATUS_THROTTLE_MS = 100;
@@ -143,6 +134,7 @@ function FriendlyRoomContent() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [needsPassword, setNeedsPassword] = useState(false);
+    const [wrongPassword, setWrongPassword] = useState(false);
     const [takenOver, setTakenOver] = useState(false);
     const [alreadyInRoom, setAlreadyInRoom] = useState<{ id: string; slug: string | null; name: string } | null>(null);
     // Joining a full room asks its owner first. This is the asking side: waiting for an
@@ -959,6 +951,21 @@ function FriendlyRoomContent() {
         if (roomId) return;
         if (!roomKey) return;
 
+        // The address moved to another room without leaving this page ("go to my room", the
+        // back button): nothing of the previous room may stay on screen.
+        setRoom(null);
+        setLoading(true);
+        setError(null);
+        setNeedsPassword(false);
+        setWrongPassword(false);
+        joinPasswordRef.current = undefined;
+        setTakenOver(false);
+        setAlreadyInRoom(null);
+        setJoinRequestState(null);
+        setJoinRequests([]);
+        setNotifications([]);
+        clearLiveRoundState();
+
         const socket = getSocket();
 
         const onResolved = (payload: { key: string; room_id: string | null; slug: string | null }) => {
@@ -993,10 +1000,11 @@ function FriendlyRoomContent() {
     }, [room?.id, room?.slug]);
 
     // Rewrite an id URL to the canonical slug URL. Legacy rooms have no slug and keep
-    // their id in the address bar.
+    // their id in the address bar. Only this room's own id is rewritten: while the address
+    // already names another room, `resolved` is still the old one and would drag it back.
     useEffect(() => {
         if (!resolved?.slug) return;
-        if (roomKey === resolved.slug) return;
+        if (roomKey !== resolved.id) return;
         history.replace(`/rooms/${resolved.slug}`);
     }, [resolved, roomKey, history]);
 
@@ -1053,9 +1061,12 @@ function FriendlyRoomContent() {
 
         // Listen for room data
         socket.on(FriendlyRoomServerEvent.ROOM_DATA, (roomData: FriendlyRoomData) => {
+            // The socket can still be subscribed to the room this page showed before.
+            if (roomData.id !== roomId) return;
             setRoom(roomData);
             setLoading(false);
             setNeedsPassword(false);
+            setWrongPassword(false);
             setAlreadyInRoom(null);
             setTakenOver(false);
             // Inside the room, however that happened (accepted, or a seat opened while
@@ -1063,6 +1074,7 @@ function FriendlyRoomContent() {
             // not in the room yet, so it is only cleared once they are actually listed.
             if (me && roomData.participants.some((p) => p.user_id === me.id)) {
                 setJoinRequestState(null);
+                setError(null);
             }
 
             // After reconnect, full hydration: reset live statuses, clear manual input/inspection
@@ -1083,6 +1095,11 @@ function FriendlyRoomContent() {
         socket.on(FriendlyRoomServerEvent.ERROR, (errorMsg: string) => {
             if (errorMsg === 'Password required') {
                 setNeedsPassword(true);
+                setLoading(false);
+            } else if (errorMsg === 'Invalid password') {
+                setJoinRequestState(null);
+                setNeedsPassword(true);
+                setWrongPassword(true);
                 setLoading(false);
             } else {
                 setJoinRequestState(null);
@@ -1522,6 +1539,8 @@ function FriendlyRoomContent() {
 
     function handlePasswordSubmit(password: string) {
         joinPasswordRef.current = password;
+        setWrongPassword(false);
+        setError(null);
         const input: JoinFriendlyRoomInput = { room_id: roomId, password };
         getSocket().emit(FriendlyRoomClientEvent.JOIN_ROOM, input);
     }
@@ -1738,10 +1757,10 @@ function FriendlyRoomContent() {
     // request is waiting.
     if (joinRequestState) {
         return (
-            <div className="flex h-[100dvh] w-full flex-col items-center justify-center gap-4 bg-background p-6 text-center text-text">
+            <div className="zt-room flex h-[100dvh] w-full flex-col items-center justify-center gap-4 bg-background p-6 text-center text-text">
                 {joinRequestState === 'pending' ? (
                     <>
-                        <div className="h-12 w-12 animate-spin rounded-full border-2 border-text/20 border-t-blue-500" />
+                        <div className={`${b('spinner')} animate-spin`} />
                         <div className="text-lg font-bold">{t('rooms.join_request_pending_title')}</div>
                         <div className="max-w-sm text-sm font-medium">{t('rooms.join_request_pending_desc')}</div>
                         <Button gray onClick={cancelJoinRequest}>{t('rooms.join_request_cancel')}</Button>
@@ -1767,6 +1786,7 @@ function FriendlyRoomContent() {
         return (
             <div className="flex h-[100dvh] w-full flex-col items-center justify-center bg-background p-4 text-text">
                 <PasswordModal
+                    wrong={wrongPassword}
                     onSubmit={handlePasswordSubmit}
                     onCancel={() => history.push('/rooms')}
                 />
@@ -1805,8 +1825,8 @@ function FriendlyRoomContent() {
 
     if (error || !room) {
         return (
-            <div className="flex h-[100dvh] w-full flex-col items-center justify-center bg-background text-text p-4 text-center">
-                <div className="text-red-400 mb-4 text-lg">
+            <div className="zt-room flex h-[100dvh] w-full flex-col items-center justify-center bg-background text-text p-4 text-center">
+                <div className={`${b('bad')} mb-4 text-lg`}>
                     {error || t('rooms.room_not_found')}
                 </div>
                 <Button onClick={() => history.push('/rooms')}>{t('rooms.back_to_rooms')}</Button>
@@ -1839,7 +1859,7 @@ function FriendlyRoomContent() {
     const mySolves = myParticipant?.solves || [];
 
     return (
-        <div className="fixed inset-0 z-[100] md:fixed md:inset-0 md:top-[var(--nav-h)] md:h-[calc(100vh-var(--nav-h))] flex flex-col bg-background text-text overflow-hidden font-sans pt-[var(--safe-area-inset-top)] pb-[var(--safe-area-inset-bottom)]">
+        <div className="zt-room fixed inset-0 z-[100] md:fixed md:inset-0 md:top-[var(--nav-h)] md:h-[calc(100vh-var(--nav-h))] flex flex-col bg-background text-text overflow-hidden font-sans pt-[var(--safe-area-inset-top)] pb-[var(--safe-area-inset-bottom)]">
             {/* Klima Kavgası effects: the edges never cover the scramble, times or results; the
                 round-end drama moves only copies of them, the real values stay put */}
             {isActive && climateEffectsOn && (
@@ -1850,18 +1870,14 @@ function FriendlyRoomContent() {
             )}
             {/* 1. Header & Scramble (Fixed) */}
             <div className="shrink-0 flex flex-col">
-                {/* Top Bar - Native App Header Style (mobile blue, desktop dark glassmorphism — distinct tone from scramble area + clear border) */}
+                {/* Top bar */}
                 {/* The top bar's bottom is the climate effects' ceiling (icicles hang from it). */}
-                <div data-climate-ceiling className="flex items-center justify-between bg-blue-600 md:bg-text/[0.04] md:backdrop-blur-2xl md:border-b md:border-text/[0.15] px-3 md:px-4 py-2 md:py-3 shadow-lg md:shadow-[0_6px_24px_rgba(0,0,0,0.35)] z-30 relative gap-2">
-                    {/* Hamburger Menu (Host + moderators) — glassmorphism */}
+                <div data-climate-ceiling className={`${b('bar')} flex items-center justify-between px-2 md:px-4 py-2 md:py-3 z-30 relative gap-1 md:gap-2`}>
+                    {/* Hamburger Menu (Host + moderators) */}
                     {canManage ? (
                         <div className="relative z-50 shrink-0" ref={hostMenuRef}>
                             <button
-                                className={`p-1.5 md:p-2 rounded-lg transition-all border ${
-                                    hostMenuOpen
-                                        ? 'bg-white/15 border-white/20 md:bg-text/15 md:border-text/20'
-                                        : 'bg-white/5 border-white/10 hover:bg-white/15 hover:border-white/20 md:bg-text/5 md:border-text/10 md:hover:bg-text/15 md:hover:border-text/20'
-                                } text-white md:text-text`}
+                                className={b('icon')}
                                 onClick={() => setHostMenuOpen(!hostMenuOpen)}
                             >
                                 <List size={20} weight="bold" />
@@ -1915,16 +1931,16 @@ function FriendlyRoomContent() {
                         </div>
                     ) : null}
 
-                    <div className="flex items-center gap-2 md:gap-3 flex-1 min-w-0 overflow-hidden">
-                        <div className="flex items-center gap-2 min-w-0 overflow-hidden">
-                            <h1 className="text-lg md:text-xl font-bold tracking-tight text-white md:text-text m-0 leading-none truncate block">
+                    <div className="flex items-center gap-1 md:gap-3 flex-1 min-w-0 overflow-hidden">
+                        <div className={b('title')}>
+                            <h1 className="text-lg md:text-xl font-bold tracking-tight text-text m-0 truncate block">
                                 {room.name}
                             </h1>
                             {canManage && (
                                 isMobile ? (
                                     <button
                                         onClick={() => setEditModalOpen(true)}
-                                        className="shrink-0 p-1 text-gray-300 hover:text-white transition-colors rounded-md hover:bg-white/10 focus:outline-none"
+                                        className="shrink-0 p-1 text-text/[0.72] hover:text-text transition-colors rounded-md hover:bg-text/[0.08] focus:outline-none"
                                         title={t('rooms.edit_room')}
                                     >
                                         <PencilSimple size={18} weight="bold" />
@@ -1962,7 +1978,7 @@ function FriendlyRoomContent() {
                                 if (isMobile) setEditModalOpen(true);
                                 else setEditPopoverOpen(true);
                             }}
-                            className={`shrink-0 rounded-md px-2.5 py-1 text-[11px] font-bold tracking-wider text-white md:text-primary bg-white/20 md:bg-primary/12 border border-white/10 md:border-primary/25 backdrop-blur-sm transition-all ${canManage ? 'cursor-pointer hover:bg-white/30 md:hover:bg-primary/20' : ''}`}
+                            className={b('event', { link: canManage })}
                             title={canManage ? t('rooms.click_to_change_event') : undefined}
                         >
                             {room.cube_type.toUpperCase()}
@@ -1972,10 +1988,7 @@ function FriendlyRoomContent() {
                         {isActive && myParticipant && (
                             <button
                                 onClick={() => getSocket().emit(FriendlyRoomClientEvent.TOGGLE_SPECTATOR, roomId)}
-                                className={`shrink-0 ml-1 md:ml-2 px-2 md:px-3 py-1 text-xs font-bold rounded-full transition-all shadow-sm ${myParticipant.is_spectator
-                                    ? 'bg-red-500 hover:bg-red-600 text-white'
-                                    : 'bg-green-500 hover:bg-green-600 text-white'
-                                    }`}
+                                className={`${b('mode', { spectator: !!myParticipant.is_spectator })} md:ml-2`}
                             >
                                 <span className="hidden md:inline">{myParticipant.is_spectator ? t('rooms.spectator') : t('rooms.compete')}</span>
                                 <span className="md:hidden">{myParticipant.is_spectator ? t('rooms.spectator') : t('rooms.compete')}</span>
@@ -1995,12 +2008,12 @@ function FriendlyRoomContent() {
                             puzzle={roomPuzzle}
                         />
 
-                        {/* Bluetooth Connect Button for GAN Timer — glassmorphism */}
+                        {/* Bluetooth Connect Button for GAN Timer */}
                         {timerType === 'gantimer' && (
                             <button
                                 onClick={ganTimerConnected ? disconnectGanTimer : handleConnectGanTimer}
                                 disabled={ganTimerConnecting}
-                                className={connectButtonClass(ganTimerConnected, ganTimerConnecting)}
+                                className={b('connect', { on: ganTimerConnected })}
                                 title={ganTimerConnected ? t('rooms.disconnect') : t('rooms.connect_timer')}
                             >
                                 {ganTimerConnected ? (
@@ -2012,12 +2025,12 @@ function FriendlyRoomContent() {
                             </button>
                         )}
 
-                        {/* Bluetooth Connect Button for QiYi Timer — glassmorphism */}
+                        {/* Bluetooth Connect Button for QiYi Timer */}
                         {timerType === 'qiyitimer' && (
                             <button
                                 onClick={qiyiTimerConnected ? disconnectQiyiTimer : handleConnectQiyiTimer}
                                 disabled={qiyiTimerConnecting}
-                                className={connectButtonClass(qiyiTimerConnected, qiyiTimerConnecting)}
+                                className={b('connect', { on: qiyiTimerConnected })}
                                 title={qiyiTimerConnected ? t('rooms.disconnect') : t('rooms.connect_qiyi_timer')}
                             >
                                 {qiyiTimerConnected ? (
@@ -2029,12 +2042,12 @@ function FriendlyRoomContent() {
                             </button>
                         )}
 
-                        {/* Bluetooth Connect Button for Smart Cube — glassmorphism */}
+                        {/* Bluetooth Connect Button for Smart Cube */}
                         {timerType === 'smart' && (
                             <button
                                 onClick={smartCubeConnected ? disconnectSmartCube : handleConnectSmartCube}
                                 disabled={smartCubeConnecting}
-                                className={connectButtonClass(smartCubeConnected, smartCubeConnecting)}
+                                className={b('connect', { on: smartCubeConnected })}
                                 title={smartCubeConnected ? t('rooms.disconnect') : t('rooms.connect_smart_cube')}
                             >
                                 {smartCubeConnected ? (
@@ -2065,11 +2078,7 @@ function FriendlyRoomContent() {
                                     openProOnlyModal(dispatch, t, 'room_music');
                                 }
                             }}
-                            className={`p-1.5 md:p-2 rounded-lg transition-all border ${
-                                musicPlayerOpen
-                                    ? 'bg-green-500/20 border-green-400/40 text-white md:text-text'
-                                    : 'bg-white/10 border-white/15 hover:bg-white/20 hover:border-white/25 md:bg-text/[0.08] md:border-text/[0.12] md:hover:bg-text/[0.15] md:hover:border-text/[0.25] text-white md:text-text hover:text-white md:hover:text-text'
-                            }`}
+                            className={b('icon', { on: musicPlayerOpen })}
                             title={t('rooms.music_player')}
                         >
                             <MusicNote weight="bold" size={18} />
@@ -2078,7 +2087,7 @@ function FriendlyRoomContent() {
                         {canManage && isActive && (
                             <button
                                 onClick={handleNextScramble}
-                                className={`${isMobile ? 'h-8 px-2.5 text-[10px]' : 'px-3.5 py-1.5 text-xs'} bg-blue-500 hover:bg-blue-400 text-white font-bold rounded-md transition-all whitespace-nowrap shadow-[0_4px_14px_rgba(59,130,246,0.4)] hover:shadow-[0_6px_18px_rgba(59,130,246,0.55)] hover:-translate-y-px`}
+                                className={b('action')}
                                 title={t('rooms.next_scramble_tooltip')}
                             >
                                 {isMobile ? t('rooms.scramble') : t('rooms.new_scramble')}
@@ -2087,7 +2096,7 @@ function FriendlyRoomContent() {
 
                         <button
                             onClick={handleLeaveRoom}
-                            className={`${isMobile ? 'h-8 px-2.5 text-[10px]' : 'px-3.5 py-1.5 text-xs'} bg-red-500/85 hover:bg-red-500 text-white font-bold rounded-md transition-all shadow-[0_4px_12px_rgba(239,68,68,0.35)] hover:shadow-[0_6px_18px_rgba(239,68,68,0.5)] hover:-translate-y-px border border-red-400/30`}
+                            className={b('action', { exit: true })}
                         >
                             {t('rooms.exit')}
                         </button>
@@ -2096,20 +2105,15 @@ function FriendlyRoomContent() {
 
                 {/* Mobile Tabs - Only show on lg and below */}
                 {isActive && isMobile && (
-                    <div data-climate-text className="flex border-b border-text/[0.1] bg-background">
+                    <div data-climate-text className={`${b('line-bottom')} flex bg-background`}>
                         <button
-                            className={`flex-1 py-3 text-sm font-medium transition-colors relative ${mobileTab === 'timer' ? 'text-blue-400' : 'text-text hover:text-text'
-                                }`}
+                            className={b('tab', { active: mobileTab === 'timer' })}
                             onClick={() => setMobileTab('timer')}
                         >
                             {t('rooms.timer_tab')}
-                            {mobileTab === 'timer' && (
-                                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]" />
-                            )}
                         </button>
                         <button
-                            className={`flex-1 py-3 text-sm font-medium transition-colors relative ${mobileTab === 'chat' ? 'text-blue-400' : 'text-text hover:text-text'
-                                }`}
+                            className={b('tab', { active: mobileTab === 'chat' })}
                             onClick={() => setMobileTab('chat')}
                         >
                             {/* Anchored to the label, not the full-width button, so the
@@ -2118,30 +2122,27 @@ function FriendlyRoomContent() {
                                 {t('rooms.chat_tab')}
                                 {unreadChat > 0 && (
                                     <span
-                                        className="absolute -top-1.5 -right-2.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-blue-500 px-1 text-[0.62rem] font-bold tabular-nums text-white"
+                                        className={`${b('unread')} absolute -top-1.5 -right-2.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full px-1 text-[0.62rem] font-bold tabular-nums`}
                                         aria-label={t('rooms.unread_messages', { count: unreadChat })}
                                     >
                                         {unreadChat > 99 ? '99+' : unreadChat}
                                     </span>
                                 )}
                             </span>
-                            {mobileTab === 'chat' && (
-                                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]" />
-                            )}
                         </button>
                     </div>
                 )}
 
                 {/* Scramble Area */}
                 {isActive && (
-                    <div data-climate-text className="flex items-center flex-col justify-center bg-module py-4 px-4 border-b border-text/[0.05]">
+                    <div data-climate-text className={`${b('line-bottom')} flex items-center flex-col justify-center bg-module py-4 px-4`}>
                         {/* Scramble Display - colored for smart cube */}
                         <div className="text-center font-mono text-base md:text-3xl leading-relaxed font-medium select-all px-1">
                             {alreadySolvedThisRound ? (
                                 <span className="text-text animate-pulse">{t('rooms.waiting_for_others')}</span>
                             ) : timerType === 'smart' && smartCubeConnected && roomPuzzleMatch.mismatch ? (
                                 // A 2x2 in a 3x3 room or the reverse: connected, but it times nothing here.
-                                <span className="text-orange-400 font-bold text-sm md:text-lg">
+                                <span className={`${b('warn')} font-bold text-sm md:text-lg`}>
                                     {t('rooms.smart_cube_puzzle_mismatch', {
                                         cube: smartPuzzleLabel(roomPuzzleMatch.cube),
                                         session: smartPuzzleLabel(roomPuzzleMatch.session),
@@ -2149,13 +2150,10 @@ function FriendlyRoomContent() {
                                 </span>
                             ) : needsCubeReset && timerType === 'smart' && smartCubeConnected ? (
                                 <div className="flex flex-col items-center gap-3 py-2">
-                                    <span className="text-orange-400 font-bold text-lg md:text-2xl">{t('smart_cube.cube_mismatch_message')}</span>
-                                    <button
-                                        onClick={handleSmartResetCubeState}
-                                        className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-sm font-bold rounded-lg transition-colors"
-                                    >
+                                    <span className={`${b('warn')} font-bold text-lg md:text-2xl`}>{t('smart_cube.cube_mismatch_message')}</span>
+                                    <Button danger onClick={handleSmartResetCubeState}>
                                         {t('smart_cube.reset_cube_state')}
-                                    </button>
+                                    </Button>
                                 </div>
                             ) : timerType === 'smart' && smartCubeConnected ? (
                                 // Smart cube: show colored scramble with correction hints
@@ -2170,15 +2168,15 @@ function FriendlyRoomContent() {
                                     if (smartScrambleCompletedAt) {
                                         return (
                                             <div className="flex flex-col items-center justify-center py-4 animate-pulse">
-                                                <span className="text-green-500 text-4xl md:text-6xl font-black tracking-[0.2em]">{t('rooms.ready')}</span>
-                                                <span className="text-green-500/50 text-xs md:text-sm font-bold tracking-widest mt-1">{t('rooms.start_solving')}</span>
+                                                <span className={`${b('good')} text-4xl md:text-6xl font-black tracking-[0.2em]`}>{t('rooms.ready')}</span>
+                                                <span className="text-text/[0.72] text-xs md:text-sm font-bold tracking-widest mt-1">{t('rooms.start_solving')}</span>
                                             </div>
                                         );
                                     }
 
                                     if (smartOutOfSync || (smartUndoMoves?.length === 1 && smartUndoMoves[0] === 'TOO_MANY')) {
                                         return (
-                                            <span className="text-red-400 font-bold animate-pulse">
+                                            <span className={`${b('bad')} font-bold animate-pulse`}>
                                                 {t('rooms.solve_cube_to_start')}
                                             </span>
                                         );
@@ -2191,7 +2189,7 @@ function FriendlyRoomContent() {
                                         return (
                                             <div>
                                                 {smartUndoMoves.map((move, i) => (
-                                                    <span key={"fix-" + move + "-" + i} className="text-red-400 font-bold">
+                                                    <span key={"fix-" + move + "-" + i} className={`${b('bad')} font-bold`}>
                                                         {move}{' '}
                                                     </span>
                                                 ))}
@@ -2223,10 +2221,7 @@ function FriendlyRoomContent() {
                                 {manualInspecting ? (
                                     // Show inspection timer inline
                                     <div
-                                        className={`w-full px-4 py-3 text-4xl md:text-5xl font-mono text-center rounded-lg bg-module border-2 ${manualInspectionTime < 0 ? 'border-red-500 text-red-500' :
-                                            manualInspectionTime < 3000 ? 'border-orange-500 text-orange-500' :
-                                                'border-red-500 text-red-400'
-                                            }`}
+                                        className={`${b('entry', manualInspectionTime >= 0 && manualInspectionTime < 3000 ? { late: true } : { inspecting: true })} w-full px-4 py-3 text-4xl md:text-5xl font-mono text-center`}
                                     >
                                         {manualInspectionTime < -2000 ? 'DNF' :
                                             manualInspectionTime < 0 ? '+2' :
@@ -2262,10 +2257,7 @@ function FriendlyRoomContent() {
                                                 type="text"
                                                 inputMode="decimal"
                                                 pattern="[0-9]*"
-                                                className={`flex-1 min-w-0 px-4 py-3 text-2xl md:text-3xl font-mono text-center rounded-lg bg-module border-2 ${manualTimeError && manualTimeInput
-                                                    ? 'border-red-500 focus:border-red-400'
-                                                    : 'border-text/[0.2] focus:border-blue-500'
-                                                    } text-text placeholder-text/40 outline-none transition-colors appearance-none`}
+                                                className={`${b('entry', { bad: !!(manualTimeError && manualTimeInput) })} flex-1 min-w-0 px-4 py-3 text-2xl md:text-3xl font-mono text-center outline-none transition-colors appearance-none`}
                                                 placeholder={alreadySolvedThisRound ? t('rooms.saved') : "1234"}
                                                 value={manualTimeInput}
                                                 disabled={alreadySolvedThisRound}
@@ -2335,7 +2327,7 @@ function FriendlyRoomContent() {
                                             <button
                                                 type="submit"
                                                 disabled={!manualTimeInput || alreadySolvedThisRound || manualTimeError}
-                                                className="shrink-0 w-[56px] flex items-center justify-center bg-blue-600 active:bg-blue-700 disabled:bg-gray-800 disabled:text-text text-white rounded-lg transition-colors"
+                                                className={b('entry-send')}
                                             >
                                                 <Check size={28} weight="bold" />
                                             </button>
@@ -2344,27 +2336,27 @@ function FriendlyRoomContent() {
                                         {/* Penalties Checkboxes */}
                                         {!alreadySolvedThisRound && (
                                             <div className="flex items-center gap-6 mt-4 justify-center">
-                                                <label className="flex items-center gap-2 cursor-pointer group text-text hover:text-white transition-colors">
-                                                    <div className={`w-6 h-6 rounded flex items-center justify-center border-2 transition-colors ${penalties.AUF ? 'bg-amber-500 border-amber-500' : 'border-gray-600 group-hover:border-gray-400'}`}>
-                                                        {penalties.AUF && <Check size={16} weight="bold" className="text-white" />}
+                                                <label className="flex items-center gap-2 cursor-pointer text-text">
+                                                    <div className={b('check', { 'plus-two': penalties.AUF })}>
+                                                        {penalties.AUF && <Check size={16} weight="bold" />}
                                                     </div>
-                                                    <span className={`font-bold text-lg select-none ${penalties.AUF ? 'text-white' : ''}`}>AUF</span>
+                                                    <span className="font-bold text-lg select-none">AUF</span>
                                                     <input type="checkbox" className="hidden" checked={penalties.AUF} onChange={() => setPenalties(p => ({ ...p, AUF: !p.AUF }))} />
                                                 </label>
 
-                                                <label className="flex items-center gap-2 cursor-pointer group text-text hover:text-white transition-colors">
-                                                    <div className={`w-6 h-6 rounded flex items-center justify-center border-2 transition-colors ${penalties.DNF ? 'bg-rose-500 border-rose-500' : 'border-gray-600 group-hover:border-gray-400'}`}>
-                                                        {penalties.DNF && <Check size={16} weight="bold" className="text-white" />}
+                                                <label className="flex items-center gap-2 cursor-pointer text-text">
+                                                    <div className={b('check', { 'dnf': penalties.DNF })}>
+                                                        {penalties.DNF && <Check size={16} weight="bold" />}
                                                     </div>
-                                                    <span className={`font-bold text-lg select-none ${penalties.DNF ? 'text-white' : ''}`}>DNF</span>
+                                                    <span className="font-bold text-lg select-none">DNF</span>
                                                     <input type="checkbox" className="hidden" checked={penalties.DNF} onChange={() => setPenalties(p => ({ ...p, DNF: !p.DNF }))} />
                                                 </label>
 
-                                                <label className="flex items-center gap-2 cursor-pointer group text-text hover:text-white transition-colors">
-                                                    <div className={`w-6 h-6 rounded flex items-center justify-center border-2 transition-colors ${penalties.inspection ? 'bg-amber-500 border-amber-500' : 'border-gray-600 group-hover:border-gray-400'}`}>
-                                                        {penalties.inspection && <Check size={16} weight="bold" className="text-white" />}
+                                                <label className="flex items-center gap-2 cursor-pointer text-text">
+                                                    <div className={b('check', { 'plus-two': penalties.inspection })}>
+                                                        {penalties.inspection && <Check size={16} weight="bold" />}
                                                     </div>
-                                                    <span className={`font-bold text-lg select-none ${penalties.inspection ? 'text-white' : ''}`}>{t('rooms.inspection')}</span>
+                                                    <span className="font-bold text-lg select-none">{t('rooms.inspection')}</span>
                                                     <input type="checkbox" className="hidden" checked={penalties.inspection} onChange={() => setPenalties(p => ({ ...p, inspection: !p.inspection }))} />
                                                 </label>
                                             </div>
@@ -2375,7 +2367,7 @@ function FriendlyRoomContent() {
                                             <button
                                                 type="button"
                                                 onClick={() => setEditingSolve(myLastSolve)}
-                                                className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-module border border-text/[0.2] text-text font-bold text-sm hover:border-text/[0.4] transition-colors"
+                                                className="mt-4 inline-flex items-center gap-2 h-10 px-4 rounded bg-text/[0.08] hover:bg-text/[0.12] text-text font-bold text-sm transition-colors"
                                             >
                                                 <PencilSimple size={16} weight="bold" />
                                                 <span>{t('rooms.edit_solve.edit_last')}</span>
@@ -2397,7 +2389,7 @@ function FriendlyRoomContent() {
                         <div className={`
                             flex-col bg-background
                             ${!isMobile
-                                ? 'flex relative w-[60%] border-r border-text/[0.1]'
+                                ? `${b('line-right')} flex relative w-[60%]`
                                 : `absolute inset-0 ${mobileTab === 'timer' ? 'flex z-10' : 'hidden'}`
                             }
                             transition-opacity duration-200
@@ -2429,7 +2421,7 @@ function FriendlyRoomContent() {
 
                             {/* Mobile Timer Touch Area - Fixed at bottom of Timer Tab */}
                             {isMobile && timerType === 'keyboard' && !isManualMode && (
-                                <div data-climate-text className="timer-touch-area shrink-0 h-32 w-full bg-background border-t border-text/[0.1] flex flex-col items-center justify-center select-none touch-none cursor-pointer active:bg-module transition-colors relative z-20"
+                                <div data-climate-text className={`${b('line-top')} timer-touch-area shrink-0 h-32 w-full bg-background flex flex-col items-center justify-center select-none touch-none cursor-pointer active:bg-module transition-colors relative z-20`}
                                      style={{ WebkitTouchCallout: 'none' }}>
                                     <span className="text-6xl font-mono font-medium text-text tracking-tight">
                                         {(() => {
@@ -2439,7 +2431,7 @@ function FriendlyRoomContent() {
                                             // Format time
                                             if (myLastSolve.dnf) return 'DNF';
                                             const time = myLastSolve.plus_two ? myLastSolve.time + 2 : myLastSolve.time;
-                                            return time.toFixed(dpVal);
+                                            return getTimeString(time, dpVal);
                                         })()}
                                     </span>
                                 </div>
@@ -2451,7 +2443,7 @@ function FriendlyRoomContent() {
                         <div className={`
                             flex-col bg-background
                             ${!isMobile
-                                ? 'flex relative w-[30%] border-r border-text/[0.1]'
+                                ? `${b('line-right')} flex relative w-[30%]`
                                 : `absolute inset-0 ${mobileTab === 'chat' ? 'flex z-10' : 'hidden'}`
                             }
                             transition-opacity duration-200
@@ -2485,19 +2477,18 @@ function FriendlyRoomContent() {
                         <div className="flex-1 flex flex-col md:flex-row items-center md:items-start justify-center gap-6 md:gap-8 px-4 md:px-8 max-w-7xl mx-auto w-full pb-8">
 
                             {/* Left: Participants */}
-                            <div className="w-full max-w-md md:max-w-none md:flex-1 h-[300px] md:h-[500px] bg-background rounded-2xl border border-text/[0.1] overflow-hidden flex flex-col shadow-2xl relative group">
+                            <div className={`${b('card')} w-full max-w-md md:max-w-none md:flex-1 h-[300px] md:h-[500px]`}>
                                 <RoomParticipants
                                     participants={room.participants}
                                     currentScrambleIndex={room.scramble_index}
                                     hostId={room.created_by.id}
                                 />
-                                <div className="absolute inset-0 border-2 border-transparent group-hover:border-blue-500/20 rounded-2xl pointer-events-none transition-colors" />
                             </div>
 
                             {/* Center: Action Button (Desktop: Center Column) */}
                             <div className="shrink-0 flex flex-col items-center justify-center gap-4 py-2 md:py-0 md:h-[500px]">
                                 {canManage ? (
-                                    <div className="relative group">
+                                    <div className="relative">
                                         <button
                                             onClick={(e) => {
                                                 const btn = e.currentTarget;
@@ -2511,7 +2502,7 @@ function FriendlyRoomContent() {
                                                     handleStartRoom();
                                                 }
                                             }}
-                                            className="relative overflow-hidden w-48 md:w-56 h-12 md:h-14 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)] transition-all active:scale-95 group"
+                                            className={`${b('start')} w-48 md:w-56 h-12 md:h-14`}
                                         >
                                             <span className="relative z-10 flex items-center justify-center gap-2">
                                                 {t('rooms.start_room')}
@@ -2525,16 +2516,15 @@ function FriendlyRoomContent() {
                                     </div>
                                 ) : (
                                     <div className="flex flex-col items-center gap-2 animate-pulse">
-                                        <div className="w-12 h-12 rounded-full border-2 border-gray-700 border-t-blue-500 animate-spin" />
+                                        <div className={`${b('spinner')} animate-spin`} />
                                         <span className="text-text text-sm font-medium tracking-wider">{t('rooms.waiting_for_host')}</span>
                                     </div>
                                 )}
                             </div>
 
                             {/* Right: Chat */}
-                            <div className="w-full max-w-md md:max-w-none md:flex-1 h-[300px] md:h-[500px] bg-background rounded-2xl border border-text/[0.1] overflow-hidden flex flex-col shadow-2xl relative group">
+                            <div className={`${b('card')} w-full max-w-md md:max-w-none md:flex-1 h-[300px] md:h-[500px]`}>
                                 <RoomChat roomId={roomId} onMessage={handleChatMessage} systemLines={climateLines} gifsEnabled={room.gifs_enabled !== false} canManageGifs={canManage} onSetGifsEnabled={setRoomGifsEnabled} />
-                                <div className="absolute inset-0 border-2 border-transparent group-hover:border-blue-500/20 rounded-2xl pointer-events-none transition-colors" />
                             </div>
 
                         </div>
@@ -2544,7 +2534,7 @@ function FriendlyRoomContent() {
 
             {/* 3. Bottom Panel (Stats & Preview) - Fixed Sticky */}
             {isActive && mobileTab === 'timer' && (
-                <div data-climate-text data-climate-floor className="shrink-0 bg-module border-t border-text/[0.1] p-2 pb-safe z-20 shadow-[0_-4px_20px_rgba(0,0,0,0.3)] w-full">
+                <div data-climate-text data-climate-floor className={`${b('line-top')} shrink-0 bg-module p-2 pb-safe z-20 w-full`}>
                     <div className="flex items-center justify-between w-full px-2 md:px-6">
                         {/* Compact Stats */}
                         <RoomStatsPanel solves={mySolves} decimalPoints={timerDecimalPoints ?? 2} />
@@ -2571,7 +2561,7 @@ function FriendlyRoomContent() {
                                     />
                                     <div className="flex items-center gap-2 -mt-0.5">
                                         {typeof reduxSmartBatteryLevel === 'number' && (
-                                            <span className="text-[10px] font-bold text-green-400">{reduxSmartBatteryLevel}%</span>
+                                            <span className={`${b('good')} text-[10px] font-bold`}>{reduxSmartBatteryLevel}%</span>
                                         )}
                                         <button
                                             type="button"
