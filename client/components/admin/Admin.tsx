@@ -8,11 +8,11 @@ import {
 	ChartLineUp,
 	Users,
 	CrownSimple,
-	CalendarCheck,
 	Flag,
 	Image,
 	ListNumbers,
 	Sword,
+	Trophy,
 	Megaphone,
 	EnvelopeSimple,
 	Ticket,
@@ -56,7 +56,7 @@ const NAV_GROUPS: NavGroup[] = [
 		items: [
 			{id: 'users', link: '/admin/users', labelKey: 'admin_nav.users', Icon: Users},
 			{id: 'pro-users', link: '/admin/pro-users', labelKey: 'admin_nav.pro_users', Icon: CrownSimple},
-			{id: 'regular-solvers', link: '/admin/regular-solvers', labelKey: 'admin_nav.regular_solvers', Icon: CalendarCheck},
+			{id: 'top-solvers', link: '/admin/top-solvers', labelKey: 'admin_nav.top_solvers', Icon: Trophy},
 		],
 	},
 	{

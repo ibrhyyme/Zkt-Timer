@@ -7,14 +7,15 @@ import {ErrorCode} from '../constants/errors';
 import {
 	AdminGrowthReport,
 	AdminProUserRow,
-	AdminRegularSolverRow,
+	AdminWeeklyTopSolverRow,
 	GrowthBucket,
 	GrowthCountry,
 } from '../schemas/AdminReport.schema';
 import {classifyMembership} from '../util/pro_membership';
 import {GraphQLContext} from '../@types/interfaces/server.interface';
 import {recordAdminAction} from '../services/admin_audit';
-import {findRegularSolvers} from '../services/regular_solvers';
+import {findWeeklyTopSolvers} from '../services/weekly_top_solvers';
+import {isDayKey} from '../../shared/util/report_period';
 
 type GrowthMetric = 'signups' | 'solves';
 
@@ -219,15 +220,19 @@ export class AdminReportResolver {
 	}
 
 	/**
-	 * Members who solve every day (services/regular_solvers.ts). Admins are left out, so are
-	 * members taken off the list, and with hidePro anyone holding Pro or Premium.
+	 * The ten members with the most real solves of the Istanbul week holding the day `week`
+	 * (services/weekly_top_solvers.ts). Admins are left out, so are members taken off the
+	 * list or offered the gift before that week closed, and with hidePro anyone holding Pro or
+	 * Premium.
 	 */
 	@Authorized([Role.ADMIN])
-	@Query(() => [AdminRegularSolverRow])
-	async adminRegularSolvers(
+	@Query(() => [AdminWeeklyTopSolverRow])
+	async adminWeeklyTopSolvers(
+		@Arg('week') week: string,
 		@Arg('hidePro', {nullable: true, defaultValue: true}) hidePro?: boolean,
-	): Promise<AdminRegularSolverRow[]> {
-		const rows = await findRegularSolvers(hidePro !== false);
+	): Promise<AdminWeeklyTopSolverRow[]> {
+		if (!isDayKey(week)) throw new GraphQLError(ErrorCode.BAD_INPUT, 'Invalid week');
+		const rows = await findWeeklyTopSolvers(week, hidePro !== false);
 		if (rows.length === 0) return [];
 
 		const users = await getPrisma().userAccount.findMany({
@@ -250,13 +255,14 @@ export class AdminReportResolver {
 			.filter((r) => byId.has(r.user_id))
 			.map((r) => ({
 				user: byId.get(r.user_id) as any,
-				active_days: r.streak_days,
 				solve_count: r.solve_count,
+				skipped_count: r.skipped_count,
+				solve_seconds: r.solve_seconds,
 				last_solve_at: r.last_solve_at,
 			}));
 	}
 
-	/** Takes a member off the regular solvers list for good, or puts them back (the undo). */
+	/** Takes a member off the top solvers list for good, or puts them back (the undo). */
 	@Authorized([Role.ADMIN])
 	@Mutation(() => Boolean)
 	async setRegularSolverHidden(

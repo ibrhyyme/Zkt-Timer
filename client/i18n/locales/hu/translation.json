@@ -3570,25 +3570,27 @@
     "sound_on": "Hang bekapcsolása",
     "sound_off": "Hang kikapcsolása"
   },
-  "admin_regular_solvers": {
-    "hint": "Tagok, akik legalább {{min}} napja minden nap raktak ki kockát (adminok nélkül). Ha valaki ma még nem rakott ki, attól a sorozata nem szakad meg.",
+  "admin_top_solvers": {
+    "week": "Hét",
+    "last_week": "Múlt hét",
+    "this_week": "Ez a hét",
+    "skipped": "{{count}} nem számít",
+    "hint": "A hét hétfő 00:00-tól vasárnap éjfélig tart, isztambuli idő szerint. Az importált kirakások, a DNF-ek, valamint a lehetetlenül gyors vagy túl sűrűn egymás utáni kirakások nem számítanak. Az ajándéküzenet a lezárt hét listájáról küldhető.",
     "hide_pro": "Pro tagok elrejtése",
-    "count": "Tagok: {{count}}",
     "col_user": "Tag",
     "col_country": "Ország",
     "col_tier": "Szint",
-    "col_days": "Aktív napok",
+    "col_time": "Kirakási idő",
     "col_solves": "Kirakások",
     "col_last": "Utolsó kirakás",
     "col_gift": "Ajándék",
-    "send_gift": "Easter egg küldése",
+    "send_gift": "Ajándéküzenet küldése",
     "gift_sent": "Elküldve",
     "gift_sent_toast": "Ajándék üzenet elküldve neki: {{username}}",
     "gift_failed": "Nem sikerült elküldeni az üzenetet",
     "loading": "Betöltés...",
     "failed": "A lista nem tölthető be",
-    "empty": "Egy tag sem rakott ki {{min}} napon át minden nap",
-    "streak": "{{count}} nap egymás után",
+    "empty": "Ezen a héten nincs beszámított kirakás",
     "remove": "Eltávolítás a listáról",
     "removed_toast": "{{username}} lekerült a listáról",
     "undo": "Visszavonás",
@@ -3602,7 +3604,7 @@
     "reports": "Jelentések",
     "users": "Felhasználók",
     "pro_users": "Pro tagok",
-    "regular_solvers": "Rendszeres kirakók",
+    "top_solvers": "Legtöbb kirakás",
     "announcements": "Hirdetmények",
     "email": "Levelezés",
     "algorithms": "Algoritmusok",
@@ -3960,8 +3962,8 @@
     "action_account_delete": "Fiók törlése",
     "action_push_send": "Értesítés küldése",
     "action_pro_gift_offer": "Pro ajándékajánlat",
-    "action_regular_solver_hide": "Eltávolítás a rendszeres kirakók közül",
-    "action_regular_solver_show": "Visszatétel a rendszeres kirakók közé",
+    "action_regular_solver_hide": "Eltávolítás a legtöbb kirakás listájáról",
+    "action_regular_solver_show": "Visszatétel a legtöbb kirakás listájára",
     "action_reports_resolve": "Jelentések lezárása",
     "action_support_ticket_resolve": "Támogatási jegy lezárása",
     "action_site_config_update": "Webhelybeállítás",
@@ -6832,41 +6834,7 @@
   },
   "admin_templates": {
     "button": "Gyorsválaszok",
-    "title": "Gyorsválaszok",
-    "items": {
-      "thanks": {
-        "label": "Köszönet",
-        "text": "Szia {{username}}, remélem minden rendben! Köszönöm, hogy használod az appot. Ha problémába ütköznél, vagy van egy jó ötleted, elérsz itt: Fiókbeállítások > Támogatás."
-      },
-      "feedback": {
-        "label": "Visszajelzés kérése",
-        "text": "Szia {{username}}, hogy tetszik a ZKT Timer? Mi tetszik a legjobban, és min változtatnál?"
-      },
-      "fixed": {
-        "label": "Hiba javítva",
-        "text": "Szia {{username}}, kijavítottam a hibát, amit jeleztél. Újraindítanád az appot egy próbára? Köszönöm, hogy szóltál!"
-      },
-      "new_feature": {
-        "label": "Új funkció",
-        "text": "Szia {{username}}, új funkciókat adtam az apphoz. Nézz rájuk, ha van egy kis időd, szerintem tetszeni fognak!"
-      },
-      "review": {
-        "label": "Értékelés kérése",
-        "text": "Szia {{username}}, ha tetszik az app, egy rövid értékelés az App Store-ban vagy a Google Playen rengeteget segítene. Előre is köszi!"
-      },
-      "record": {
-        "label": "Gratuláció a csúcshoz",
-        "text": "Szia {{username}}, láttam az új rekordodat, gratulálok! Csak így tovább!"
-      },
-      "pro_gift": {
-        "label": "Pro ajándék",
-        "text": "Gratulálok {{username}}, találtál egy Easter egget! Aki az utolsó 30 napból legalább 15 napon rakja a kockát a ZKT Timerben, 3 hónap Pro előfizetést kap ajándékba, és te köztük vagy. Csak válaszolj erre az üzenetre, és jóváírom a fiókodon."
-      },
-      "pro_granted": {
-        "label": "Pro megadva",
-        "text": "Kész is, 3 hónapig tiéd a Pro, egészen eddig: {{date}}. Nagyon örülnék, ha hagynál egy értékelést és csillagokat az appnak. Köszönöm, hogy használod!"
-      }
-    }
+    "title": "Gyorsválaszok"
   },
   "cancel_question": {
     "body": "Szia, İbrahim vagyok, a ZKT Timer fejlesztője. Láttam, hogy lemondtad a Pro előfizetésedet, semmi gond. Azon dolgozunk, hogy jobb legyen az app, ezért sokat segítene, ha tudnánk, miért mondtad le. Ha szívesen megosztod, itt írhatsz nekem."

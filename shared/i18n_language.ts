@@ -74,6 +74,13 @@ export function matchSupportedLanguage(tag: string | null | undefined): Supporte
 	return LANGUAGE_ALIASES[primary] || null;
 }
 
+/** Languages an admin writes to members in (owner, 2026-12-31): Turkish, and English for everyone else. */
+export const ADMIN_MESSAGE_LANGUAGES = ['tr', 'en'] as const;
+
+export function adminMessageLanguage(tag: string | null | undefined): (typeof ADMIN_MESSAGE_LANGUAGES)[number] {
+	return matchSupportedLanguage(tag) === 'tr' ? 'tr' : 'en';
+}
+
 /** First shipped language in a preference-ordered list of tags, or null when none matches. */
 export function pickSupportedLanguage(tags: readonly (string | null | undefined)[]): SupportedLanguage | null {
 	for (const tag of tags || []) {

@@ -3538,25 +3538,27 @@
     "sound_on": "Nyalakan suara",
     "sound_off": "Matikan suara"
   },
-  "admin_regular_solvers": {
-    "hint": "Member yang solve setiap hari selama setidaknya {{min}} hari, tidak termasuk admin. Belum solve hari ini tidak memutus rentetan.",
+  "admin_top_solvers": {
+    "week": "Minggu",
+    "last_week": "Minggu lalu",
+    "this_week": "Minggu ini",
+    "skipped": "{{count}} tidak dihitung",
+    "hint": "Minggu berjalan dari Senin 00:00 sampai Minggu tengah malam, waktu Istanbul. Solve hasil impor, DNF, dan solve yang mustahil cepatnya atau terlalu berdekatan tidak dihitung. Pesan hadiah dikirim dari daftar minggu yang sudah selesai.",
     "hide_pro": "Sembunyikan member Pro",
-    "count": "Member: {{count}}",
     "col_user": "Member",
     "col_country": "Negara",
     "col_tier": "Tier",
-    "col_days": "Hari aktif solve",
+    "col_time": "Waktu solve",
     "col_solves": "Solve",
     "col_last": "Solve terakhir",
     "col_gift": "Hadiah",
-    "send_gift": "Kirim Easter egg",
+    "send_gift": "Kirim pesan hadiah",
     "gift_sent": "Terkirim",
     "gift_sent_toast": "Pesan hadiah terkirim ke {{username}}",
     "gift_failed": "Gagal mengirim pesan",
     "loading": "Memuat...",
     "failed": "Gagal memuat daftar",
-    "empty": "Tidak ada member yang solve setiap hari selama {{min}} hari",
-    "streak": "{{count}} hari berturut-turut",
+    "empty": "Tidak ada solve yang dihitung untuk minggu ini",
     "remove": "Hapus dari daftar",
     "removed_toast": "{{username}} dihapus dari daftar",
     "undo": "Urungkan",
@@ -3570,7 +3572,7 @@
     "reports": "Laporan",
     "users": "Pengguna",
     "pro_users": "Member Pro",
-    "regular_solvers": "Cuber Reguler",
+    "top_solvers": "Solve Terbanyak",
     "announcements": "Pengumuman",
     "email": "Email",
     "algorithms": "Rumus",
@@ -3925,8 +3927,8 @@
     "action_account_delete": "Hapus akun",
     "action_push_send": "Kirim notifikasi",
     "action_pro_gift_offer": "Penawaran hadiah Pro",
-    "action_regular_solver_hide": "Hapus dari cuber reguler",
-    "action_regular_solver_show": "Kembalikan ke cuber reguler",
+    "action_regular_solver_hide": "Hapus dari solve terbanyak",
+    "action_regular_solver_show": "Kembalikan ke solve terbanyak",
     "action_reports_resolve": "Tutup laporan",
     "action_support_ticket_resolve": "Tutup tiket bantuan",
     "action_site_config_update": "Pengaturan situs",
@@ -6794,41 +6796,7 @@
   },
   "admin_templates": {
     "button": "Balasan cepat",
-    "title": "Balasan cepat",
-    "items": {
-      "thanks": {
-        "label": "Terima kasih",
-        "text": "Halo {{username}}, semoga harimu menyenangkan. Terima kasih sudah menggunakan aplikasi saya. Jika ada kendala atau ide menarik, kamu bisa menghubungi saya lewat Pengaturan Akun > Bantuan."
-      },
-      "feedback": {
-        "label": "Minta masukan",
-        "text": "Halo {{username}}, bagaimana pengalamanmu memakai ZKT Timer? Apa yang paling kamu suka, dan apa yang perlu diubah?"
-      },
-      "fixed": {
-        "label": "Masalah teratasi",
-        "text": "Halo {{username}}, kendala yang kamu laporkan sudah saya perbaiki. Coba tutup dan buka kembali aplikasinya, lalu coba lagi ya. Terima kasih sudah memberi tahu saya."
-      },
-      "new_feature": {
-        "label": "Fitur baru",
-        "text": "Halo {{username}}, saya baru saja menambahkan beberapa fitur baru ke aplikasi. Coba cek kalau ada waktu senggang, semoga kamu suka."
-      },
-      "review": {
-        "label": "Minta ulasan",
-        "text": "Halo {{username}}, kalau kamu suka aplikasi ini, ulasan singkat di App Store atau Google Play akan sangat membantu saya. Terima kasih banyak sebelumnya."
-      },
-      "record": {
-        "label": "Selamat atas rekor",
-        "text": "Halo {{username}}, saya lihat kamu mencetak rekor baru, selamat ya! Terus pertahankan."
-      },
-      "pro_gift": {
-        "label": "Hadiah Pro",
-        "text": "Selamat {{username}}, kamu menemukan Easter egg! Setiap pengguna yang melakukan solve minimal 15 hari dalam 30 hari terakhir di ZKT Timer mendapatkan hadiah 3 bulan Pro, dan kamu berhasil mendapatkannya. Balas pesan ini untuk klaim, dan saya akan aktifkan di akunmu."
-      },
-      "pro_granted": {
-        "label": "Pro aktif",
-        "text": "Beres, kamu mendapatkan Pro selama 3 bulan, sampai {{date}}. Saya akan senang sekali jika kamu bersedia memberikan ulasan dan rating bintang untuk aplikasi ini. Terima kasih sudah menggunakan ZKT Timer!"
-      }
-    }
+    "title": "Balasan cepat"
   },
   "cancel_question": {
     "body": "Hai, saya İbrahim, pembuat ZKT Timer. Saya lihat kamu membatalkan langganan Pro, tidak apa-apa. Kami sedang berusaha membuat aplikasinya lebih baik, jadi kami akan sangat terbantu kalau tahu kenapa kamu membatalkannya. Kalau mau berbagi, kamu bisa menulis ke saya di sini."

@@ -3570,25 +3570,27 @@
     "sound_on": "Ton einschalten",
     "sound_off": "Ton ausschalten"
   },
-  "admin_regular_solvers": {
-    "hint": "Mitglieder, die seit mindestens {{min}} Tagen jeden Tag Solves machen, ohne Admins. Wer heute noch nicht gelöst hat, behält seine Serie.",
+  "admin_top_solvers": {
+    "week": "Woche",
+    "last_week": "Letzte Woche",
+    "this_week": "Diese Woche",
+    "skipped": "{{count}} nicht gezählt",
+    "hint": "Die Woche läuft von Montag 00:00 Uhr bis Sonntag Mitternacht, Istanbuler Zeit. Importierte Solves, DNFs und Solves, die unmöglich schnell oder zu dicht hintereinander sind, zählen nicht. Die Geschenknachricht wird aus der Liste der abgeschlossenen Woche gesendet.",
     "hide_pro": "Pro-Mitglieder ausblenden",
-    "count": "Mitglieder: {{count}}",
     "col_user": "Mitglied",
     "col_country": "Land",
     "col_tier": "Stufe",
-    "col_days": "Aktive Tage",
+    "col_time": "Solve-Zeit",
     "col_solves": "Solves",
     "col_last": "Letzter Solve",
     "col_gift": "Geschenk",
-    "send_gift": "Easter Egg senden",
+    "send_gift": "Geschenknachricht senden",
     "gift_sent": "Gesendet",
     "gift_sent_toast": "Geschenknachricht an {{username}} gesendet",
     "gift_failed": "Nachricht konnte nicht gesendet werden",
     "loading": "Laden...",
     "failed": "Liste konnte nicht geladen werden",
-    "empty": "Kein Mitglied hat {{min}} Tage lang jeden Tag gelöst",
-    "streak": "{{count}} Tage in Folge",
+    "empty": "Keine gezählten Solves in dieser Woche",
     "remove": "Von der Liste entfernen",
     "removed_toast": "{{username}} wurde von der Liste entfernt",
     "undo": "Rückgängig",
@@ -3602,7 +3604,7 @@
     "reports": "Meldungen",
     "users": "Benutzer",
     "pro_users": "Pro-Mitglieder",
-    "regular_solvers": "Aktive Cuber",
+    "top_solvers": "Top-Cuber",
     "announcements": "Ankündigungen",
     "email": "Mail",
     "algorithms": "Algorithmen",
@@ -3960,8 +3962,8 @@
     "action_account_delete": "Konto löschen",
     "action_push_send": "Benachrichtigung senden",
     "action_pro_gift_offer": "Pro-Geschenkangebot",
-    "action_regular_solver_hide": "Aus Aktive Cuber entfernt",
-    "action_regular_solver_show": "Wieder in Aktive Cuber aufgenommen",
+    "action_regular_solver_hide": "Aus Top-Cuber entfernt",
+    "action_regular_solver_show": "Wieder in Top-Cuber aufgenommen",
     "action_reports_resolve": "Meldungen schließen",
     "action_support_ticket_resolve": "Support-Ticket schließen",
     "action_site_config_update": "Website-Einstellung",
@@ -6832,41 +6834,7 @@
   },
   "admin_templates": {
     "button": "Schnellantworten",
-    "title": "Schnellantworten",
-    "items": {
-      "thanks": {
-        "label": "Danke",
-        "text": "Hi {{username}}, ich hoffe dir geht's gut! Danke, dass du meine App nutzt. Wenn du Fragen oder Ideen hast, erreichst du mich über Kontoeinstellungen > Support."
-      },
-      "feedback": {
-        "label": "Nach Feedback fragen",
-        "text": "Hi {{username}}, wie gefällt dir ZKT Timer? Was magst du am liebsten und was würdest du noch ändern?"
-      },
-      "fixed": {
-        "label": "Problem behoben",
-        "text": "Hi {{username}}, ich habe das gemeldete Problem behoben. Starte die App bitte kurz neu und probiere es nochmal. Danke fürs Bescheidsagen!"
-      },
-      "new_feature": {
-        "label": "Neues Feature",
-        "text": "Hi {{username}}, es gibt neue Features in der App. Schau gerne mal rein, ich hoffe sie gefallen dir!"
-      },
-      "review": {
-        "label": "Nach Bewertung fragen",
-        "text": "Hi {{username}}, wenn dir die App gefällt, würde mir eine kurze Bewertung im App Store oder bei Google Play riesig helfen. Vielen Dank!"
-      },
-      "record": {
-        "label": "Glückwunsch zum Rekord",
-        "text": "Hi {{username}}, Glückwunsch zu deiner neuen Bestzeit! Weiter so."
-      },
-      "pro_gift": {
-        "label": "Pro verschenken",
-        "text": "Glückwunsch {{username}}, du hast ein Easter Egg gefunden! Wer in den letzten 30 Tagen an mindestens 15 Tagen in ZKT Timer Solves gemacht hat, bekommt 3 Monate Pro geschenkt. Antworte einfach kurz hierauf und ich schalte es dir frei."
-      },
-      "pro_granted": {
-        "label": "Pro aktiviert",
-        "text": "Erledigt! Du hast jetzt 3 Monate Pro bis zum {{date}}. Ich würde mich riesig über eine Sternebewertung im Store freuen. Danke fürs Nutzen der App!"
-      }
-    }
+    "title": "Schnellantworten"
   },
   "cancel_question": {
     "body": "Hi, ich bin İbrahim, der Entwickler von ZKT Timer. Ich habe gesehen, dass du dein Pro-Abo gekündigt hast, das ist völlig in Ordnung. Wir arbeiten daran, die App besser zu machen, deshalb würde es uns sehr helfen zu wissen, warum du gekündigt hast. Wenn du magst, schreib mir einfach hier."

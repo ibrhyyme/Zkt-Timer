@@ -3570,25 +3570,27 @@
     "sound_on": "Buksan ang tunog",
     "sound_off": "Patayin ang tunog"
   },
-  "admin_regular_solvers": {
-    "hint": "Mga member na araw-araw nag-solve nang hindi bababa sa {{min}} araw, hindi kasama ang admins. Hindi napuputol ang streak kung wala pang solve ngayong araw.",
+  "admin_top_solvers": {
+    "week": "Linggo",
+    "last_week": "Nakaraang linggo",
+    "this_week": "Ngayong linggo",
+    "skipped": "{{count}} hindi binilang",
+    "hint": "Ang linggo ay mula Lunes 00:00 hanggang hatinggabi ng Linggo, oras sa Istanbul. Hindi binibilang ang mga in-import na solve, DNF, at mga solve na imposibleng bilis o sobrang dikit-dikit. Ipinapadala ang gift message mula sa listahan ng natapos na linggo.",
     "hide_pro": "Itago ang Pro members",
-    "count": "Mga Member: {{count}}",
     "col_user": "Member",
     "col_country": "Bansa",
     "col_tier": "Tier",
-    "col_days": "Araw ng pag-solve",
+    "col_time": "Oras ng pag-solve",
     "col_solves": "Mga solve",
     "col_last": "Huling solve",
     "col_gift": "Regalo",
-    "send_gift": "Magpadala ng Easter egg",
+    "send_gift": "Magpadala ng gift message",
     "gift_sent": "Naipadala na",
     "gift_sent_toast": "Naipadala ang mensahe ng regalo kay {{username}}",
     "gift_failed": "Hindi maipadala ang mensahe",
     "loading": "Naglo-load...",
     "failed": "Hindi ma-load ang listahan",
-    "empty": "Walang member na araw-araw nag-solve nang {{min}} araw",
-    "streak": "{{count}} araw na sunod-sunod",
+    "empty": "Walang nabilang na solve sa linggong ito",
     "remove": "Alisin sa listahan",
     "removed_toast": "Inalis sa listahan si {{username}}",
     "undo": "I-undo",
@@ -3602,7 +3604,7 @@
     "reports": "Mga Report",
     "users": "Mga User",
     "pro_users": "Pro Members",
-    "regular_solvers": "Mga Regular na Solver",
+    "top_solvers": "Mga Top Solver",
     "announcements": "Mga Announcement",
     "email": "Mail",
     "algorithms": "Mga Algorithm",
@@ -3960,8 +3962,8 @@
     "action_account_delete": "I-delete ang account",
     "action_push_send": "Magpadala ng notification",
     "action_pro_gift_offer": "Alok ng regalong Pro",
-    "action_regular_solver_hide": "Pag-alis sa mga regular na solver",
-    "action_regular_solver_show": "Pagbalik sa mga regular na solver",
+    "action_regular_solver_hide": "Pag-alis sa mga top solver",
+    "action_regular_solver_show": "Pagbalik sa mga top solver",
     "action_reports_resolve": "Isara ang reports",
     "action_support_ticket_resolve": "Isara ang support ticket",
     "action_site_config_update": "Setting ng site",
@@ -6832,41 +6834,7 @@
   },
   "admin_templates": {
     "button": "Quick replies",
-    "title": "Quick replies",
-    "items": {
-      "thanks": {
-        "label": "Salamat",
-        "text": "Hi {{username}}, kumusta ka? Salamat sa paggamit ng app ko. Kung may problema ka o may naiisip na idea, pwede mo akong kontakin mula sa Account Settings > Support."
-      },
-      "feedback": {
-        "label": "Humingi ng feedback",
-        "text": "Hi {{username}}, kumusta ang ZKT Timer para sa iyo? Ano ang pinakanagustuhan mo, at ano ang babaguhin mo?"
-      },
-      "fixed": {
-        "label": "Naayos na ang issue",
-        "text": "Hi {{username}}, naayos ko na ang problema na ini-report mo. Pwede mo bang isara at buksan muli ang app at subukan ulit? Salamat sa pag-abiso."
-      },
-      "new_feature": {
-        "label": "Bagong feature",
-        "text": "Hi {{username}}, nagdagdag ako ng ilang bagong feature sa app. Silipin mo kapag nagka-oras ka, sa tingin ko magugustuhan mo ang mga ito."
-      },
-      "review": {
-        "label": "Humingi ng review",
-        "text": "Hi {{username}}, kung nagugustuhan mo ang app, malaking tulong sa akin ang maikling review sa App Store o Google Play. Maraming salamat nang maaga."
-      },
-      "record": {
-        "label": "Bati sa record",
-        "text": "Hi {{username}}, nakita ko ang bago mong record, congrats! Tuloy mo lang yan."
-      },
-      "pro_gift": {
-        "label": "Mag-regalo ng Pro",
-        "text": "Congrats {{username}}, nakahanap ka ng Easter egg! Ang sinumang nag-solve nang kahit 15 araw sa huling 30 araw sa ZKT Timer ay may regalong 3 buwang Pro, at pasok ka sa listahan. Mag-reply lang sa mensaheng ito para i-claim at idadagdag ko ito sa account mo."
-      },
-      "pro_granted": {
-        "label": "Naibigay na ang Pro",
-        "text": "Ayos na, may Pro ka na sa loob ng 3 buwan, hanggang {{date}}. Matutuwa talaga ako kung makakapag-iwan ka ng review at star rating sa app. Salamat sa paggamit ng app!"
-      }
-    }
+    "title": "Quick replies"
   },
   "cancel_question": {
     "body": "Hi, ako si İbrahim, ang developer ng ZKT Timer. Nakita kong kinansela mo ang Pro subscription mo, okay lang iyon. Sinisikap naming pagandahin pa ang app, kaya malaking tulong sa amin kung malalaman namin kung bakit mo kinansela. Kung gusto mong i-share, pwede mo akong sulatan dito."

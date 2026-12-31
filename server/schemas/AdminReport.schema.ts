@@ -1,4 +1,4 @@
-import {Field, Int, ObjectType} from 'type-graphql';
+import {Field, Float, Int, ObjectType} from 'type-graphql';
 import {UserAccountForAdmin} from './UserAccount.schema';
 
 /** One month ('YYYY-MM') or one day ('YYYY-MM-DD'), Istanbul calendar. */
@@ -79,19 +79,23 @@ export class AdminProUserRow {
 	promo_code?: string;
 }
 
-/** A member who solves every day (owner, 2026-12-29: not one day missed; the people to write to). */
+/** One of the ten members with the most real solves of a week (owner, 2026-12-31: the people to write to). */
 @ObjectType()
-export class AdminRegularSolverRow {
+export class AdminWeeklyTopSolverRow {
 	@Field(() => UserAccountForAdmin)
 	user: UserAccountForAdmin;
 
-	/** Days in a row with a timer solve, on the member's own calendar, up to today or yesterday. */
-	@Field(() => Int)
-	active_days: number;
-
-	/** Timer solves inside that streak. */
+	/** Real solves of the week. */
 	@Field(() => Int)
 	solve_count: number;
+
+	/** The week's solves that did not count: imported, DNF, too fast or too close together. */
+	@Field(() => Int)
+	skipped_count: number;
+
+	/** Seconds spent on the counted solves. */
+	@Field(() => Float)
+	solve_seconds: number;
 
 	@Field(() => Date)
 	last_solve_at: Date;

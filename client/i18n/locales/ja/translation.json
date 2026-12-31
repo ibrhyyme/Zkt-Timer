@@ -3538,25 +3538,27 @@
     "sound_on": "音声をオンにする",
     "sound_off": "音声をオフにする"
   },
-  "admin_regular_solvers": {
-    "hint": "{{min}}日以上、毎日ソルブを続けているメンバー（管理者を除く）。今日まだソルブしていなくても連続記録は途切れません。",
+  "admin_top_solvers": {
+    "week": "週",
+    "last_week": "先週",
+    "this_week": "今週",
+    "skipped": "{{count}}回は対象外",
+    "hint": "週は月曜0:00から日曜の24:00まで（イスタンブール時間）。インポートしたソルブ、DNF、ありえない速さのソルブ、間隔が短すぎるソルブは数えません。ギフトメッセージは終了した週のリストから送ります。",
     "hide_pro": "Proメンバーを非表示",
-    "count": "メンバー: {{count}}",
     "col_user": "メンバー",
     "col_country": "国",
     "col_tier": "プラン",
-    "col_days": "ソルブ日数",
+    "col_time": "ソルブ時間",
     "col_solves": "ソルブ数",
     "col_last": "最後のソルブ",
     "col_gift": "ギフト",
-    "send_gift": "イースターエッグを送信",
+    "send_gift": "ギフトメッセージを送信",
     "gift_sent": "送信済み",
     "gift_sent_toast": "{{username}}にギフトメッセージを送信しました",
     "gift_failed": "メッセージを送信できませんでした",
     "loading": "読み込み中…",
     "failed": "リストを読み込めませんでした",
-    "empty": "{{min}}日間毎日ソルブしたメンバーはいません",
-    "streak": "{{count}}日連続",
+    "empty": "この週に数えられたソルブはありません",
     "remove": "リストから外す",
     "removed_toast": "{{username}}さんをリストから外しました",
     "undo": "元に戻す",
@@ -3570,7 +3572,7 @@
     "reports": "レポート",
     "users": "ユーザー",
     "pro_users": "Proメンバー",
-    "regular_solvers": "アクティブキューバー",
+    "top_solvers": "ソルブ数トップ",
     "announcements": "お知らせ",
     "email": "メール",
     "algorithms": "手順",
@@ -3925,8 +3927,8 @@
     "action_account_delete": "アカウントを削除",
     "action_push_send": "通知を送信",
     "action_pro_gift_offer": "Proギフトオファー",
-    "action_regular_solver_hide": "アクティブキューバーから除外",
-    "action_regular_solver_show": "アクティブキューバーに戻す",
+    "action_regular_solver_hide": "ソルブ数トップから除外",
+    "action_regular_solver_show": "ソルブ数トップに戻す",
     "action_reports_resolve": "通報を完了にする",
     "action_support_ticket_resolve": "サポートチケットを完了にする",
     "action_site_config_update": "サイト設定変更",
@@ -6794,41 +6796,7 @@
   },
   "admin_templates": {
     "button": "定型文",
-    "title": "定型文",
-    "items": {
-      "thanks": {
-        "label": "お礼",
-        "text": "こんにちは、{{username}}さん！アプリをご利用いただきありがとうございます。不具合やご意見があれば、アカウント設定 > サポートからいつでもご連絡ください。"
-      },
-      "feedback": {
-        "label": "感想を聞く",
-        "text": "こんにちは、{{username}}さん！ZKT Timerの使い心地はいかがですか？気に入った点や改善してほしい点があればぜひ教えてください。"
-      },
-      "fixed": {
-        "label": "修正完了",
-        "text": "こんにちは、{{username}}さん！ご報告いただいた問題を修正しました。一度アプリを再起動してお試しいただけますか？お知らせいただきありがとうございました。"
-      },
-      "new_feature": {
-        "label": "新機能のお知らせ",
-        "text": "こんにちは、{{username}}さん！アプリに新機能を追加しました。ぜひチェックしてみてくださいね。"
-      },
-      "review": {
-        "label": "レビューのお願い",
-        "text": "こんにちは、{{username}}さん！もしアプリを気に入っていただけたら、App StoreまたはGoogle Playで短いレビューを書いていただけると励みになります。よろしくお願いします！"
-      },
-      "record": {
-        "label": "記録のお祝い",
-        "text": "こんにちは、{{username}}さん！新記録の達成、おめでとうございます！その調子で頑張ってください。"
-      },
-      "pro_gift": {
-        "label": "Proのプレゼント",
-        "text": "おめでとうございます、{{username}}さん！隠し特典を見つけました！直近30日のうち15日以上ZKT Timerでソルブした全員にPro（3ヶ月分）をプレゼントしています。このメッセージに返信するだけでアカウントに適用されます。"
-      },
-      "pro_granted": {
-        "label": "Pro付与完了",
-        "text": "完了しました！{{date}}までProを3ヶ月間ご利用いただけます。よろしければアプリのレビューや星評価をいただけると嬉しいです。ご利用ありがとうございます！"
-      }
-    }
+    "title": "定型文"
   },
   "cancel_question": {
     "body": "こんにちは、ZKT Timer開発者のİbrahimです。Proの定期購入を解約されたことを知りました。まったく問題ありません。アプリをもっと良くしたいと思って開発を続けているので、解約の理由を教えていただけるととても助かります。よければ、このままここに書いてください。"

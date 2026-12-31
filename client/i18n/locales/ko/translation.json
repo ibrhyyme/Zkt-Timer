@@ -3538,25 +3538,27 @@
     "sound_on": "소리 켜기",
     "sound_off": "소리 끄기"
   },
-  "admin_regular_solvers": {
-    "hint": "최소 {{min}}일 동안 하루도 빠짐없이 솔빙한 회원 (관리자 제외). 오늘 아직 솔빙하지 않았어도 연속 기록은 끊기지 않아요.",
+  "admin_top_solvers": {
+    "week": "주",
+    "last_week": "지난주",
+    "this_week": "이번 주",
+    "skipped": "{{count}}회 제외",
+    "hint": "한 주는 이스탄불 시간으로 월요일 00:00부터 일요일 자정까지예요. 가져온 솔빙, DNF, 불가능할 만큼 빠르거나 간격이 너무 짧은 솔빙은 세지 않아요. 선물 메시지는 끝난 주의 목록에서 보내요.",
     "hide_pro": "Pro 회원 숨기기",
-    "count": "회원 수: {{count}}명",
     "col_user": "회원",
     "col_country": "국가",
     "col_tier": "등급",
-    "col_days": "솔빙 일수",
+    "col_time": "솔빙 시간",
     "col_solves": "솔빙 수",
     "col_last": "최근 솔빙",
     "col_gift": "선물",
-    "send_gift": "이스터 에그 보내기",
+    "send_gift": "선물 메시지 보내기",
     "gift_sent": "전송됨",
     "gift_sent_toast": "{{username}} 님에게 선물 메시지를 보냈어요",
     "gift_failed": "메시지를 보내지 못했어요",
     "loading": "불러오는 중...",
     "failed": "목록을 불러오지 못했어요",
-    "empty": "{{min}}일 동안 매일 솔빙한 회원이 없어요",
-    "streak": "{{count}}일 연속",
+    "empty": "이 주에 집계된 솔빙이 없어요",
     "remove": "목록에서 제거",
     "removed_toast": "{{username}}님을 목록에서 제거했어요",
     "undo": "실행 취소",
@@ -3570,7 +3572,7 @@
     "reports": "신고 목록",
     "users": "사용자",
     "pro_users": "Pro 회원",
-    "regular_solvers": "단골 큐버",
+    "top_solvers": "최다 솔빙",
     "announcements": "공지사항",
     "email": "메일",
     "algorithms": "공식",
@@ -3925,8 +3927,8 @@
     "action_account_delete": "계정 삭제",
     "action_push_send": "알림 전송",
     "action_pro_gift_offer": "Pro 선물 혜택 제공",
-    "action_regular_solver_hide": "단골 큐버에서 제거",
-    "action_regular_solver_show": "단골 큐버로 되돌리기",
+    "action_regular_solver_hide": "최다 솔빙에서 제거",
+    "action_regular_solver_show": "최다 솔빙으로 되돌리기",
     "action_reports_resolve": "신고 처리",
     "action_support_ticket_resolve": "문의 티켓 처리",
     "action_site_config_update": "사이트 설정",
@@ -6794,41 +6796,7 @@
   },
   "admin_templates": {
     "button": "빠른 답장",
-    "title": "빠른 답장",
-    "items": {
-      "thanks": {
-        "label": "감사 인사",
-        "text": "안녕하세요 {{username}} 님, 잘 지내고 계신가요? 앱을 이용해 주셔서 감사해요. 문제나 아이디어가 있다면 계정 설정 > 지원에서 편하게 연락해 주세요."
-      },
-      "feedback": {
-        "label": "피드백 요청",
-        "text": "안녕하세요 {{username}} 님, ZKT Timer는 마음에 드시나요? 가장 마음에 들었던 점이나 바꾸고 싶은 부분이 있으신가요?"
-      },
-      "fixed": {
-        "label": "문제 해결",
-        "text": "안녕하세요 {{username}} 님, 알려주신 문제를 해결했어요. 앱을 완전히 껐다 켠 뒤 다시 확인해 주실 수 있나요? 알려주셔서 감사해요."
-      },
-      "new_feature": {
-        "label": "새 기능 안내",
-        "text": "안녕하세요 {{username}} 님, 앱에 새로운 기능들을 추가했어요. 시간 나실 때 한번 둘러보세요. 마음에 드실 거예요!"
-      },
-      "review": {
-        "label": "리뷰 요청",
-        "text": "안녕하세요 {{username}} 님, 앱이 마음에 드신다면 App Store나 Google Play에 짧은 리뷰를 남겨주시면 큰 힘이 돼요. 미리 감사드려요!"
-      },
-      "record": {
-        "label": "기록 축하",
-        "text": "안녕하세요 {{username}} 님, 새로운 기록 세우신 것 봤어요, 축하드려요! 계속 멋진 솔빙 보여주세요."
-      },
-      "pro_gift": {
-        "label": "Pro 선물",
-        "text": "축하드려요 {{username}} 님, 이스터에그를 발견하셨어요! 최근 30일 중 15일 이상 ZKT Timer에서 솔빙한 모든 분께 Pro 3개월을 선물로 드리는데, 선정되셨어요. 이 메시지에 답장해 주시면 계정에 바로 적용해 드릴게요."
-      },
-      "pro_granted": {
-        "label": "Pro 지급 완료",
-        "text": "완료되었어요. {{date}}까지 3개월간 Pro를 이용하실 수 있어요. 앱에 별점과 리뷰도 남겨주시면 정말 기쁠 것 같아요. 이용해 주셔서 감사해요!"
-      }
-    }
+    "title": "빠른 답장"
   },
   "cancel_question": {
     "body": "안녕하세요, ZKT Timer 개발자 İbrahim이에요. Pro 구독을 취소하신 걸 봤어요, 괜찮아요. 저희는 앱을 더 좋게 만들려고 노력하고 있어서, 취소하신 이유를 알 수 있다면 큰 도움이 될 것 같아요. 괜찮으시면 여기에 편하게 적어 주세요."

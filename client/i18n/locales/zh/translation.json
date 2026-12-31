@@ -3541,25 +3541,27 @@
     "sound_on": "打开声音",
     "sound_off": "关闭声音"
   },
-  "admin_regular_solvers": {
-    "hint": "至少连续 {{min}} 天每天都有复原的成员，不含管理员。今天还没有复原不会中断连续记录。",
+  "admin_top_solvers": {
+    "week": "周",
+    "last_week": "上周",
+    "this_week": "本周",
+    "skipped": "{{count}} 次未计入",
+    "hint": "一周从周一 00:00 到周日午夜（伊斯坦布尔时间）。导入的复原、DNF，以及快得不可能或间隔过短的复原不计入。礼物消息从已结束那一周的名单发送。",
     "hide_pro": "隐藏 Pro 成员",
-    "count": "{{count}} 名成员",
     "col_user": "成员",
     "col_country": "国家",
     "col_tier": "会员",
-    "col_days": "复原天数",
+    "col_time": "复原用时",
     "col_solves": "复原次数",
     "col_last": "最近复原",
     "col_gift": "礼物",
-    "send_gift": "发送彩蛋",
+    "send_gift": "发送礼物消息",
     "gift_sent": "已发送",
     "gift_sent_toast": "已向 {{username}} 发送礼物消息",
     "gift_failed": "消息发送失败",
     "loading": "加载中...",
     "failed": "列表加载失败",
-    "empty": "没有成员连续 {{min}} 天每天复原",
-    "streak": "连续 {{count}} 天",
+    "empty": "这一周没有计入的复原",
     "remove": "从列表中移除",
     "removed_toast": "已将 {{username}} 移出列表",
     "undo": "撤销",
@@ -3573,7 +3575,7 @@
     "reports": "举报",
     "users": "用户",
     "pro_users": "Pro 会员",
-    "regular_solvers": "常练用户",
+    "top_solvers": "复原最多",
     "announcements": "公告",
     "email": "邮件",
     "algorithms": "算法",
@@ -3928,8 +3930,8 @@
     "action_account_delete": "删除账号",
     "action_push_send": "发送推送",
     "action_pro_gift_offer": "Pro 赠送邀请",
-    "action_regular_solver_hide": "移出常练用户",
-    "action_regular_solver_show": "移回常练用户",
+    "action_regular_solver_hide": "移出复原最多名单",
+    "action_regular_solver_show": "移回复原最多名单",
     "action_reports_resolve": "关闭举报",
     "action_support_ticket_resolve": "关闭工单",
     "action_site_config_update": "站点设置",
@@ -6795,41 +6797,7 @@
   },
   "admin_templates": {
     "button": "快捷回复",
-    "title": "快捷回复",
-    "items": {
-      "thanks": {
-        "label": "感谢",
-        "text": "你好 {{username}}，希望你一切都好。谢谢你使用我的应用。如果遇到问题或有建议，可以通过 账户设置 > 支持 联系我。"
-      },
-      "feedback": {
-        "label": "征求意见",
-        "text": "你好 {{username}}，你觉得 ZKT Timer 怎么样？最喜欢哪里，又想改变什么？"
-      },
-      "fixed": {
-        "label": "问题已修复",
-        "text": "你好 {{username}}，你反馈的问题我已经修复了。可以关掉应用重新打开，再试一次吗？谢谢你告诉我。"
-      },
-      "new_feature": {
-        "label": "新功能",
-        "text": "你好 {{username}}，我给应用加了一些新功能。有空去看看，我想你会喜欢的。"
-      },
-      "review": {
-        "label": "请求评价",
-        "text": "你好 {{username}}，如果你喜欢这个应用，在 App Store 或 Google Play 留个简短评价会对我帮助很大。先谢谢你。"
-      },
-      "record": {
-        "label": "祝贺纪录",
-        "text": "你好 {{username}}，看到你的新纪录了，恭喜！继续加油。"
-      },
-      "pro_gift": {
-        "label": "赠送 Pro",
-        "text": "恭喜 {{username}}，你发现了一个彩蛋！最近 30 天里至少有 15 天在 ZKT Timer 复原的用户，都会获得 3 个月的 Pro 作为礼物，你就在名单上。回复这条消息即可领取，我会马上为你的账户开通。"
-      },
-      "pro_granted": {
-        "label": "Pro 已开通",
-        "text": "好了，你已获得 3 个月的 Pro，有效期至 {{date}}。如果你能给这个应用写条评论、打个星，我会非常开心。感谢你使用这个应用！"
-      }
-    }
+    "title": "快捷回复"
   },
   "cancel_question": {
     "body": "你好，我是 İbrahim，ZKT Timer 的开发者。我看到你取消了 Pro 订阅，没关系。我们一直在努力把应用做得更好，所以如果能知道你取消的原因，会对我们很有帮助。愿意的话，可以直接在这里告诉我。"

@@ -357,14 +357,6 @@ export type AdminProUserRow = {
   user?: Maybe<UserAccountForAdmin>;
 };
 
-export type AdminRegularSolverRow = {
-  __typename?: 'AdminRegularSolverRow';
-  active_days?: Maybe<Scalars['Int']['output']>;
-  last_solve_at?: Maybe<Scalars['DateTime']['output']>;
-  solve_count?: Maybe<Scalars['Int']['output']>;
-  user?: Maybe<UserAccountForAdmin>;
-};
-
 export type AdminRetentionCell = {
   __typename?: 'AdminRetentionCell';
   active?: Maybe<Scalars['Int']['output']>;
@@ -505,6 +497,15 @@ export type AdminVisitorStats = {
   solved_1?: Maybe<Scalars['Int']['output']>;
   solved_5?: Maybe<Scalars['Int']['output']>;
   solved_20?: Maybe<Scalars['Int']['output']>;
+};
+
+export type AdminWeeklyTopSolverRow = {
+  __typename?: 'AdminWeeklyTopSolverRow';
+  last_solve_at?: Maybe<Scalars['DateTime']['output']>;
+  skipped_count?: Maybe<Scalars['Int']['output']>;
+  solve_count?: Maybe<Scalars['Int']['output']>;
+  solve_seconds?: Maybe<Scalars['Float']['output']>;
+  user?: Maybe<UserAccountForAdmin>;
 };
 
 export type AlgSet = {
@@ -3230,13 +3231,13 @@ export type Query = {
   adminFlaggedBattleMatches?: Maybe<AdminBattleMatchPage>;
   adminGrowthReport?: Maybe<AdminGrowthReport>;
   adminProUsers?: Maybe<Array<Maybe<AdminProUserRow>>>;
-  adminRegularSolvers?: Maybe<Array<Maybe<AdminRegularSolverRow>>>;
   adminSolveVideoCounts?: Maybe<SolveVideoCounts>;
   adminTopSolvers?: Maybe<AdminTopSolvers>;
   adminTrainerAlternatives?: Maybe<PaginatedTrainerAlternatives>;
   adminUserDailyActivity?: Maybe<UserDailyActivityResult>;
   adminUserDetail?: Maybe<AdminUserDetail>;
   adminUserSearch?: Maybe<PaginatedUserAccountsForAdmin>;
+  adminWeeklyTopSolvers?: Maybe<Array<Maybe<AdminWeeklyTopSolverRow>>>;
   adminWelcomeStats?: Maybe<WelcomeStats>;
   algSet?: Maybe<AlgSet>;
   algorithmOverrides?: Maybe<Array<Maybe<AlgorithmOverride>>>;
@@ -3420,11 +3421,6 @@ export type QueryAdminGrowthReportArgs = {
 };
 
 
-export type QueryAdminRegularSolversArgs = {
-  hidePro?: InputMaybe<Scalars['Boolean']['input']>;
-};
-
-
 export type QueryAdminTopSolversArgs = {
   from?: InputMaybe<Scalars['String']['input']>;
   to?: InputMaybe<Scalars['String']['input']>;
@@ -3452,6 +3448,12 @@ export type QueryAdminUserSearchArgs = {
   filters?: InputMaybe<AdminUserFiltersInput>;
   pageArgs?: InputMaybe<PaginationArgsInput>;
   sort?: InputMaybe<AdminUserSortInput>;
+};
+
+
+export type QueryAdminWeeklyTopSolversArgs = {
+  hidePro?: InputMaybe<Scalars['Boolean']['input']>;
+  week?: InputMaybe<Scalars['String']['input']>;
 };
 
 

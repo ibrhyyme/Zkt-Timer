@@ -3602,25 +3602,27 @@
     "sound_on": "Pornește sunetul",
     "sound_off": "Oprește sunetul"
   },
-  "admin_regular_solvers": {
-    "hint": "Membri care rezolvă în fiecare zi de cel puțin {{min}} zile, fără admini. Dacă nu au rezolvat încă azi, seria nu se întrerupe.",
+  "admin_top_solvers": {
+    "week": "Săptămâna",
+    "last_week": "Săptămâna trecută",
+    "this_week": "Săptămâna aceasta",
+    "skipped": "{{count}} nenumărate",
+    "hint": "Săptămâna ține de luni, ora 00:00, până duminică la miezul nopții, ora Istanbulului. Nu se numără rezolvările importate, DNF-urile și cele imposibil de rapide sau prea apropiate între ele. Mesajul cu cadoul se trimite din lista săptămânii încheiate.",
     "hide_pro": "Ascunde membrii Pro",
-    "count": "Membri: {{count}}",
     "col_user": "Membru",
     "col_country": "Țară",
     "col_tier": "Nivel",
-    "col_days": "Zile active",
+    "col_time": "Timp de rezolvare",
     "col_solves": "Rezolvări",
     "col_last": "Ultima rezolvare",
     "col_gift": "Cadou",
-    "send_gift": "Trimite Easter egg",
+    "send_gift": "Trimite mesajul cu cadoul",
     "gift_sent": "Trimis",
     "gift_sent_toast": "Mesaj-cadou trimis către {{username}}",
     "gift_failed": "Nu s-a putut trimite mesajul",
     "loading": "Se încarcă...",
     "failed": "Nu s-a putut încărca lista",
-    "empty": "Niciun membru nu rezolvă în fiecare zi de {{min}} zile",
-    "streak": "Zile la rând: {{count}}",
+    "empty": "Nicio rezolvare numărată în această săptămână",
     "remove": "Elimină din listă",
     "removed_toast": "{{username}} nu mai apare în listă",
     "undo": "Anulează",
@@ -3634,7 +3636,7 @@
     "reports": "Rapoarte",
     "users": "Utilizatori",
     "pro_users": "Membri Pro",
-    "regular_solvers": "Rezolvitori constanți",
+    "top_solvers": "Cele mai multe rezolvări",
     "announcements": "Anunțuri",
     "email": "Mesagerie",
     "algorithms": "Algoritmi",
@@ -3995,8 +3997,8 @@
     "action_account_delete": "Șterge contul",
     "action_push_send": "Trimite notificare",
     "action_pro_gift_offer": "Ofertă cadou Pro",
-    "action_regular_solver_hide": "Eliminare din rezolvitorii constanți",
-    "action_regular_solver_show": "Readucere la rezolvitorii constanți",
+    "action_regular_solver_hide": "Eliminare din lista cu cele mai multe rezolvări",
+    "action_regular_solver_show": "Readucere în lista cu cele mai multe rezolvări",
     "action_reports_resolve": "Închide rapoarte",
     "action_support_ticket_resolve": "Închide tichetul de asistență",
     "action_site_config_update": "Setare site",
@@ -6870,41 +6872,7 @@
   },
   "admin_templates": {
     "button": "Răspunsuri rapide",
-    "title": "Răspunsuri rapide",
-    "items": {
-      "thanks": {
-        "label": "Mulțumiri",
-        "text": "Salut {{username}}, sper că ești bine! Îți mulțumesc că folosești aplicația mea. Dacă întâmpini vreo problemă sau ai vreo idee, îmi poți scrie din Setări cont > Asistență."
-      },
-      "feedback": {
-        "label": "Cere părerea",
-        "text": "Salut {{username}}, cum ți se pare ZKT Timer? Ce-ți place cel mai mult și ce ai schimba?"
-      },
-      "fixed": {
-        "label": "Problemă rezolvată",
-        "text": "Salut {{username}}, am rezolvat problema raportată. Poți închide și redeschide aplicația ca să încerci din nou? Mersi că mi-ai spus!"
-      },
-      "new_feature": {
-        "label": "Funcție nouă",
-        "text": "Salut {{username}}, am adăugat câteva funcții noi în aplicație. Aruncă o privire când ai timp, sper să-ți placă!"
-      },
-      "review": {
-        "label": "Cere o recenzie",
-        "text": "Salut {{username}}, dacă îți place aplicația, o scurtă recenzie pe App Store sau Google Play m-ar ajuta enorm. Mersi mult!"
-      },
-      "record": {
-        "label": "Felicitări pentru record",
-        "text": "Salut {{username}}, am văzut noul tău record, felicitări! Ține-o tot așa!"
-      },
-      "pro_gift": {
-        "label": "Cadou Pro",
-        "text": "Felicitări {{username}}, ai găsit un Easter egg! Toți cei care fac rezolvări în cel puțin 15 din ultimele 30 de zile în ZKT Timer primesc 3 luni de Pro cadou, iar tu ești pe listă. Răspunde la acest mesaj pentru a-l revendica și ți-l activez în cont."
-      },
-      "pro_granted": {
-        "label": "Pro activat",
-        "text": "Gata, ai Pro timp de 3 luni, până la {{date}}. M-aș bucura tare mult dacă ai lăsa o recenzie și o notă aplicației. Îți mulțumesc că o folosești!"
-      }
-    }
+    "title": "Răspunsuri rapide"
   },
   "cancel_question": {
     "body": "Salut, sunt İbrahim, dezvoltatorul ZKT Timer. Am văzut că ți-ai anulat abonamentul Pro, nicio problemă. Lucrăm ca să facem aplicația mai bună, așa că ne-ar ajuta mult să știm de ce l-ai anulat. Dacă vrei să-mi spui, îmi poți scrie aici."

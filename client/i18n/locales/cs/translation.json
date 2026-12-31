@@ -3634,25 +3634,27 @@
     "sound_on": "Zapnout zvuk",
     "sound_off": "Vypnout zvuk"
   },
-  "admin_regular_solvers": {
-    "hint": "Uživatelé, kteří skládají každý den už alespoň {{min}} dní (bez adminů). Když dnes ještě neskládali, série se nepřeruší.",
+  "admin_top_solvers": {
+    "week": "Týden",
+    "last_week": "Minulý týden",
+    "this_week": "Tento týden",
+    "skipped": "Nezapočítáno: {{count}}",
+    "hint": "Týden běží od pondělí 00:00 do nedělní půlnoci istanbulského času. Nepočítají se importovaná složení, DNF ani složení nemožně rychlá nebo příliš těsně po sobě. Zpráva o dárku se posílá ze seznamu skončeného týdne.",
     "hide_pro": "Skrýt Pro členy",
-    "count": "Členové: {{count}}",
     "col_user": "Člen",
     "col_country": "Země",
     "col_tier": "Úroveň",
-    "col_days": "Dny skládání",
+    "col_time": "Čas skládání",
     "col_solves": "Složení",
     "col_last": "Poslední složení",
     "col_gift": "Dárek",
-    "send_gift": "Poslat Easter egg",
+    "send_gift": "Poslat zprávu o dárku",
     "gift_sent": "Odesláno",
     "gift_sent_toast": "Dárková zpráva odeslána uživateli {{username}}",
     "gift_failed": "Zprávu se nepodařilo odeslat",
     "loading": "Načítání...",
     "failed": "Seznam se nepodařilo načíst",
-    "empty": "Nikdo neskládá každý den už {{min}} dní",
-    "streak": "Dní v řadě: {{count}}",
+    "empty": "V tomto týdnu nejsou žádná započítaná složení",
     "remove": "Odebrat ze seznamu",
     "removed_toast": "{{username}}: odebráno ze seznamu",
     "undo": "Zpět",
@@ -3666,7 +3668,7 @@
     "reports": "Reporty",
     "users": "Uživatelé",
     "pro_users": "Pro členové",
-    "regular_solvers": "Pravidelní kostkaři",
+    "top_solvers": "Nejvíc složení",
     "announcements": "Oznámení",
     "email": "Pošta",
     "algorithms": "Algoritmy",
@@ -4030,8 +4032,8 @@
     "action_account_delete": "Smazat účet",
     "action_push_send": "Odeslat oznámení",
     "action_pro_gift_offer": "Nabídka dárkového Pro",
-    "action_regular_solver_hide": "Odebrání z pravidelných kostkařů",
-    "action_regular_solver_show": "Vrácení mezi pravidelné kostkaře",
+    "action_regular_solver_hide": "Odebrání ze seznamu nejvíc složení",
+    "action_regular_solver_show": "Vrácení na seznam nejvíc složení",
     "action_reports_resolve": "Uzavřít hlášení",
     "action_support_ticket_resolve": "Uzavřít ticket podpory",
     "action_site_config_update": "Nastavení webu",
@@ -6908,41 +6910,7 @@
   },
   "admin_templates": {
     "button": "Rychlé odpovědi",
-    "title": "Rychlé odpovědi",
-    "items": {
-      "thanks": {
-        "label": "Poděkování",
-        "text": "Ahoj {{username}}, jak se máš? Děkuju, že používáš mou aplikaci. Pokud narazíš na problém nebo máš nápad, napiš mi přes Nastavení účtu > Podpora."
-      },
-      "feedback": {
-        "label": "Požádat o zpětnou vazbu",
-        "text": "Ahoj {{username}}, jak se ti líbí ZKT Timer? Co se ti líbí nejvíc a co bys změnil?"
-      },
-      "fixed": {
-        "label": "Chyba opravena",
-        "text": "Ahoj {{username}}, problém, který jsi nahlásil, jsem opravil. Můžeš aplikaci zavřít, znovu otevřít a vyzkoušet to? Díky, že jsi dal vědět."
-      },
-      "new_feature": {
-        "label": "Nová funkce",
-        "text": "Ahoj {{username}}, přidal jsem do aplikace pár nových funkcí. Až budeš mít čas, mrkni na to, myslím, že se ti budou líbit."
-      },
-      "review": {
-        "label": "Požádat o recenzi",
-        "text": "Ahoj {{username}}, pokud se ti aplikace líbí, krátká recenze na App Store nebo Google Play by mi moc pomohla. Předem díky."
-      },
-      "record": {
-        "label": "Gratulace k rekordu",
-        "text": "Ahoj {{username}}, viděl jsem tvůj nový rekord, gratuluju! Jen tak dál."
-      },
-      "pro_gift": {
-        "label": "Darovat Pro",
-        "text": "Gratulace {{username}}, našel jsi Easter egg! Každý, kdo v ZKT Timer skládá alespoň 15 z posledních 30 dnů, získá 3 měsíce Pro jako dárek a ty jsi mezi nimi. Stačí odpovědět na tuto zprávu a já ti ho přidám k účtu."
-      },
-      "pro_granted": {
-        "label": "Pro uděleno",
-        "text": "Hotovo, máš Pro na 3 měsíce, do {{date}}. Budu moc rád, když aplikaci ohodnotíš hvězdičkami a napíšeš recenzi. Díky, že appku používáš!"
-      }
-    }
+    "title": "Rychlé odpovědi"
   },
   "cancel_question": {
     "body": "Ahoj, jsem İbrahim, vývojář ZKT Timer. Vidím, že tvoje předplatné Pro bylo zrušeno, nic se neděje. Snažíme se aplikaci zlepšovat, takže by nám hodně pomohlo vědět, proč ho už nechceš. Pokud se chceš podělit, můžeš mi napsat přímo sem."

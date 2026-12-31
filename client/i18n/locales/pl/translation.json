@@ -3634,25 +3634,27 @@
     "sound_on": "Włącz dźwięk",
     "sound_off": "Wyłącz dźwięk"
   },
-  "admin_regular_solvers": {
-    "hint": "Użytkownicy, którzy układają codziennie od co najmniej {{min}} dni (bez adminów). Brak ułożenia dzisiaj nie przerywa jeszcze serii.",
+  "admin_top_solvers": {
+    "week": "Tydzień",
+    "last_week": "Zeszły tydzień",
+    "this_week": "Ten tydzień",
+    "skipped": "Niezaliczone: {{count}}",
+    "hint": "Tydzień trwa od poniedziałku 00:00 do północy w niedzielę czasu stambulskiego. Nie liczą się ułożenia zaimportowane, DNF oraz niemożliwie szybkie lub zbyt blisko siebie. Wiadomość o prezencie wysyła się z listy zakończonego tygodnia.",
     "hide_pro": "Ukryj użytkowników Pro",
-    "count": "Użytkownicy: {{count}}",
     "col_user": "Użytkownik",
     "col_country": "Kraj",
     "col_tier": "Plan",
-    "col_days": "Dni z ułożeniami",
+    "col_time": "Czas układania",
     "col_solves": "Ułożenia",
     "col_last": "Ostatnie ułożenie",
     "col_gift": "Prezent",
-    "send_gift": "Wyślij niespodziankę",
+    "send_gift": "Wyślij wiadomość o prezencie",
     "gift_sent": "Wysłano",
     "gift_sent_toast": "Wysłano wiadomość z prezentem do {{username}}",
     "gift_failed": "Nie udało się wysłać wiadomości",
     "loading": "Ładowanie...",
     "failed": "Nie udało się załadować listy",
-    "empty": "Nikt nie układa codziennie od {{min}} dni",
-    "streak": "Dni z rzędu: {{count}}",
+    "empty": "Brak zaliczonych ułożeń w tym tygodniu",
     "remove": "Usuń z listy",
     "removed_toast": "Usunięto z listy: {{username}}",
     "undo": "Cofnij",
@@ -3666,7 +3668,7 @@
     "reports": "Zgłoszenia",
     "users": "Użytkownicy",
     "pro_users": "Użytkownicy Pro",
-    "regular_solvers": "Aktywni kostkarze",
+    "top_solvers": "Najwięcej ułożeń",
     "announcements": "Ogłoszenia",
     "email": "Poczta",
     "algorithms": "Algorytmy",
@@ -4030,8 +4032,8 @@
     "action_account_delete": "Usuń konto",
     "action_push_send": "Wyślij powiadomienie",
     "action_pro_gift_offer": "Oferta prezentu Pro",
-    "action_regular_solver_hide": "Usunięcie z aktywnych kostkarzy",
-    "action_regular_solver_show": "Przywrócenie do aktywnych kostkarzy",
+    "action_regular_solver_hide": "Usunięcie z listy najwięcej ułożeń",
+    "action_regular_solver_show": "Przywrócenie na listę najwięcej ułożeń",
     "action_reports_resolve": "Zamknij zgłoszenia",
     "action_support_ticket_resolve": "Zamknij zgłoszenie pomocy",
     "action_site_config_update": "Ustawienie strony",
@@ -6908,41 +6910,7 @@
   },
   "admin_templates": {
     "button": "Szybkie odpowiedzi",
-    "title": "Szybkie odpowiedzi",
-    "items": {
-      "thanks": {
-        "label": "Podziękowanie",
-        "text": "Cześć {{username}}, mam nadzieję, że wszystko u Ciebie dobrze. Dziękuję za korzystanie z mojej aplikacji. Jeśli natrafisz na problem lub masz pomysł, odezwij się przez Ustawienia konta > Pomoc."
-      },
-      "feedback": {
-        "label": "Prośba o opinię",
-        "text": "Cześć {{username}}, jak Ci się podoba ZKT Timer? Co podoba Ci się najbardziej, a co warto zmienić?"
-      },
-      "fixed": {
-        "label": "Problem naprawiony",
-        "text": "Cześć {{username}}, błąd, który zgłaszasz, został naprawiony. Możesz zamknąć i otworzyć aplikację ponownie, a potem sprawdzić? Dzięki za informację."
-      },
-      "new_feature": {
-        "label": "Nowa funkcja",
-        "text": "Cześć {{username}}, w aplikacji pojawiły się nowe funkcje. Sprawdź w wolnej chwili, myślę, że Ci się spodobają."
-      },
-      "review": {
-        "label": "Prośba o ocenę",
-        "text": "Cześć {{username}}, jeśli podoba Ci się aplikacja, krótka opinia w App Store lub Google Play bardzo by mi pomogła. Z góry dziękuję!"
-      },
-      "record": {
-        "label": "Gratulacje rekordu",
-        "text": "Cześć {{username}}, widzę Twój nowy rekord, gratulacje! Oby tak dalej."
-      },
-      "pro_gift": {
-        "label": "Prezent Pro",
-        "text": "Gratulacje {{username}}, udało Ci się znaleźć easter egga! Każdy, kto układał przez co najmniej 15 z ostatnich 30 dni w ZKT Timer, dostaje 3 miesiące Pro w prezencie, a Ty jesteś na tej liście. Odpowiedz po prostu na tę wiadomość, a dodam pakiet do Twojego konta."
-      },
-      "pro_granted": {
-        "label": "Przyznano Pro",
-        "text": "Gotowe, masz Pro na 3 miesiące, do {{date}}. Będzie mi bardzo miło, jeśli zostawisz aplikacji opinię i ocenę. Dzięki za korzystanie z timera!"
-      }
-    }
+    "title": "Szybkie odpowiedzi"
   },
   "cancel_question": {
     "body": "Cześć, jestem İbrahim, twórca ZKT Timer. Widzę, że Twoja subskrypcja Pro została anulowana, nic nie szkodzi. Staramy się ulepszać aplikację, więc bardzo pomogłoby nam poznać powód. Jeśli chcesz się nim podzielić, możesz napisać do mnie tutaj."

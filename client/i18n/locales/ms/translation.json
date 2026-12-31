@@ -3538,25 +3538,27 @@
     "sound_on": "Hidupkan bunyi",
     "sound_off": "Matikan bunyi"
   },
-  "admin_regular_solvers": {
-    "hint": "Ahli yang menyelesaikan kiub setiap hari selama sekurang-kurangnya {{min}} hari, admin dikecualikan. Belum menyelesaikan hari ini tidak memutuskan rentetan.",
+  "admin_top_solvers": {
+    "week": "Minggu",
+    "last_week": "Minggu lepas",
+    "this_week": "Minggu ini",
+    "skipped": "{{count}} tidak dikira",
+    "hint": "Minggu bermula Isnin 00:00 hingga tengah malam Ahad, waktu Istanbul. Solve yang diimport, DNF, dan solve yang mustahil pantasnya atau terlalu rapat tidak dikira. Mesej hadiah dihantar daripada senarai minggu yang sudah tamat.",
     "hide_pro": "Sembunyikan ahli Pro",
-    "count": "Ahli: {{count}}",
     "col_user": "Ahli",
     "col_country": "Negara",
     "col_tier": "Tahap",
-    "col_days": "Hari aktif",
+    "col_time": "Masa solve",
     "col_solves": "Solve",
     "col_last": "Solve terakhir",
     "col_gift": "Hadiah",
-    "send_gift": "Hantar Easter egg",
+    "send_gift": "Hantar mesej hadiah",
     "gift_sent": "Dihantar",
     "gift_sent_toast": "Mesej hadiah dihantar kepada {{username}}",
     "gift_failed": "Gagal menghantar mesej",
     "loading": "Memuatkan...",
     "failed": "Gagal memuatkan senarai",
-    "empty": "Tiada ahli yang menyelesaikan setiap hari selama {{min}} hari",
-    "streak": "{{count}} hari berturut-turut",
+    "empty": "Tiada solve yang dikira untuk minggu ini",
     "remove": "Buang daripada senarai",
     "removed_toast": "{{username}} dibuang daripada senarai",
     "undo": "Buat asal",
@@ -3570,7 +3572,7 @@
     "reports": "Laporan",
     "users": "Pengguna",
     "pro_users": "Ahli Pro",
-    "regular_solvers": "Penyelesai Kerap",
+    "top_solvers": "Solve Terbanyak",
     "announcements": "Pengumuman",
     "email": "Mel",
     "algorithms": "Formula",
@@ -3925,8 +3927,8 @@
     "action_account_delete": "Padam akaun",
     "action_push_send": "Hantar pemberitahuan",
     "action_pro_gift_offer": "Tawaran hadiah Pro",
-    "action_regular_solver_hide": "Buang daripada penyelesai kerap",
-    "action_regular_solver_show": "Kembalikan ke penyelesai kerap",
+    "action_regular_solver_hide": "Buang daripada solve terbanyak",
+    "action_regular_solver_show": "Kembalikan ke solve terbanyak",
     "action_reports_resolve": "Tutup laporan",
     "action_support_ticket_resolve": "Tutup tiket sokongan",
     "action_site_config_update": "Tetapan laman",
@@ -6794,41 +6796,7 @@
   },
   "admin_templates": {
     "button": "Balasan pantas",
-    "title": "Balasan pantas",
-    "items": {
-      "thanks": {
-        "label": "Terima kasih",
-        "text": "Hai {{username}}, semoga sihat selalu. Terima kasih kerana menggunakan aplikasi saya. Jika anda ada sebarang masalah atau idea, anda boleh hubungi saya di Tetapan Akaun > Bantuan."
-      },
-      "feedback": {
-        "label": "Minta maklum balas",
-        "text": "Hai {{username}}, bagaimana pengalaman anda dengan ZKT Timer? Apa yang paling anda suka, dan apa yang perlu diubah?"
-      },
-      "fixed": {
-        "label": "Isu selesai",
-        "text": "Hai {{username}}, saya sudah selesaikan masalah yang anda laporkan. Boleh tutup dan buka semula aplikasi untuk cuba lagi? Terima kasih atas makluman anda."
-      },
-      "new_feature": {
-        "label": "Ciri baharu",
-        "text": "Hai {{username}}, saya ada tambah beberapa ciri baharu ke dalam aplikasi. Cubalah bila ada masa lapang, saya rasa anda pasti suka."
-      },
-      "review": {
-        "label": "Minta ulasan",
-        "text": "Hai {{username}}, jika anda sukakan aplikasi ini, sedikit ulasan di App Store atau Google Play sangat membantu saya. Terima kasih terlebih dahulu."
-      },
-      "record": {
-        "label": "Tahniah rekod baharu",
-        "text": "Hai {{username}}, saya nampak rekod baharu anda, tahniah! Teruskan usaha."
-      },
-      "pro_gift": {
-        "label": "Hadiah Pro",
-        "text": "Tahniah {{username}}, anda jumpa Easter egg! Sesiapa yang buat solve sekurang-kurangnya 15 daripada 30 hari terakhir di ZKT Timer dapat Pro percuma selama 3 bulan, dan anda tersenarai. Balas saja mesej ini untuk tuntut dan saya akan masukkan ke akaun anda."
-      },
-      "pro_granted": {
-        "label": "Pro diberikan",
-        "text": "Selesai, anda dapat Pro selama 3 bulan, hingga {{date}}. Saya amat berbesar hati jika anda tinggalkan ulasan dan rating bintang untuk aplikasi ini. Terima kasih kerana menyokong!"
-      }
-    }
+    "title": "Balasan pantas"
   },
   "cancel_question": {
     "body": "Hai, saya İbrahim, pembangun ZKT Timer. Saya nampak anda sudah membatalkan langganan Pro, tidak mengapa. Kami sedang berusaha menjadikan aplikasi ini lebih baik, jadi kami akan sangat terbantu kalau tahu sebab anda membatalkannya. Kalau sudi berkongsi, anda boleh tulis kepada saya di sini."

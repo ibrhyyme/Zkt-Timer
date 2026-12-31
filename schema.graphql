@@ -2779,10 +2779,11 @@ type AdminProUserRow {
   promo_code: String
 }
 
-type AdminRegularSolverRow {
+type AdminWeeklyTopSolverRow {
   user: UserAccountForAdmin
-  active_days: Int
   solve_count: Int
+  skipped_count: Int
+  solve_seconds: Float
   last_solve_at: DateTime
 }
 
@@ -3470,7 +3471,7 @@ type Query {
   adminFlaggedBattleMatches(page: Int = 0): AdminBattleMatchPage
   adminGrowthReport(includeMonths: Boolean = true, month: Int, year: Int, metric: String): AdminGrowthReport
   adminProUsers: [AdminProUserRow]
-  adminRegularSolvers(hidePro: Boolean = true): [AdminRegularSolverRow]
+  adminWeeklyTopSolvers(hidePro: Boolean = true, week: String): [AdminWeeklyTopSolverRow]
   adminAnalytics: AdminAnalytics
   adminActivityReport(date: String, period: String): AdminActivityReport
   adminTopSolvers(to: String, from: String): AdminTopSolvers

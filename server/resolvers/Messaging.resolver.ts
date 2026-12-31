@@ -14,6 +14,7 @@ import {ErrorCode} from '../constants/errors';
 import {isValidGifRef} from '../../shared/gif';
 import {checkGifSend} from '../services/gif_spam';
 import {createI18nInstance} from '../i18n_server';
+import {adminMessageLanguage} from '../../shared/i18n_language';
 import {
 	MAX_MESSAGE_LENGTH,
 	CONVERSATION_PAGE_SIZE,
@@ -432,9 +433,9 @@ export class MessagingResolver {
 	}
 
 	/**
-	 * One press on the regular solvers list sends the Pro gift offer (owner, 2026-12-09: "I
+	 * One press on the top solvers list sends the Pro gift offer (owner, 2026-12-09: "I
 	 * don't want to go into messages for it"). The text is the quick reply admin_templates
-	 * pro_gift in the member's own language, and it goes out through sendMessage like one
+	 * pro_gift, Turkish or English only (owner, 2026-12-31), and it goes out through sendMessage like one
 	 * the admin typed, so delivery and the request box behave the same. Once per person:
 	 * pro_gift_offered_at is the claim, given back if the send fails.
 	 */
@@ -461,7 +462,7 @@ export class MessagingResolver {
 			throw new GraphQLError(ErrorCode.BAD_INPUT, 'Offer already sent');
 		}
 
-		const i18n = createI18nInstance(user.settings?.locale || 'en');
+		const i18n = createI18nInstance(adminMessageLanguage(user.settings?.locale));
 		const body = i18n.t('admin_templates.items.pro_gift.text', {username: user.username || ''}) as string;
 		let message: Message;
 		try {

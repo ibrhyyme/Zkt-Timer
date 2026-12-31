@@ -3538,25 +3538,27 @@
     "sound_on": "Bật tiếng",
     "sound_off": "Tắt tiếng"
   },
-  "admin_regular_solvers": {
-    "hint": "Thành viên giải mỗi ngày trong ít nhất {{min}} ngày, không tính admin. Hôm nay chưa giải thì chuỗi vẫn chưa bị ngắt.",
+  "admin_top_solvers": {
+    "week": "Tuần",
+    "last_week": "Tuần trước",
+    "this_week": "Tuần này",
+    "skipped": "{{count}} không được tính",
+    "hint": "Tuần tính từ 00:00 thứ Hai đến nửa đêm Chủ nhật, giờ Istanbul. Không tính lượt giải nhập từ nơi khác, DNF, và các lượt nhanh đến mức không thể hoặc quá sát nhau. Tin nhắn tặng quà được gửi từ danh sách của tuần đã kết thúc.",
     "hide_pro": "Ẩn thành viên Pro",
-    "count": "Thành viên: {{count}}",
     "col_user": "Thành viên",
     "col_country": "Quốc gia",
     "col_tier": "Gói",
-    "col_days": "Số ngày giải",
+    "col_time": "Thời gian giải",
     "col_solves": "Lượt giải",
     "col_last": "Lần giải gần nhất",
     "col_gift": "Quà tặng",
-    "send_gift": "Gửi Easter egg",
+    "send_gift": "Gửi tin nhắn tặng quà",
     "gift_sent": "Đã gửi",
     "gift_sent_toast": "Đã gửi tin nhắn quà tặng tới {{username}}",
     "gift_failed": "Không thể gửi tin nhắn",
     "loading": "Đang tải...",
     "failed": "Không thể tải danh sách",
-    "empty": "Không có thành viên nào giải mỗi ngày trong {{min}} ngày",
-    "streak": "{{count}} ngày liên tiếp",
+    "empty": "Không có lượt giải nào được tính trong tuần này",
     "remove": "Xóa khỏi danh sách",
     "removed_toast": "Đã xóa {{username}} khỏi danh sách",
     "undo": "Hoàn tác",
@@ -3570,7 +3572,7 @@
     "reports": "Báo cáo",
     "users": "Người dùng",
     "pro_users": "Thành viên Pro",
-    "regular_solvers": "Cuber tích cực",
+    "top_solvers": "Giải nhiều nhất",
     "announcements": "Thông báo",
     "email": "Hộp thư",
     "algorithms": "Công thức",
@@ -3925,8 +3927,8 @@
     "action_account_delete": "Xóa tài khoản",
     "action_push_send": "Gửi thông báo",
     "action_pro_gift_offer": "Đề xuất tặng Pro",
-    "action_regular_solver_hide": "Xóa khỏi cuber tích cực",
-    "action_regular_solver_show": "Đưa lại vào cuber tích cực",
+    "action_regular_solver_hide": "Xóa khỏi danh sách giải nhiều nhất",
+    "action_regular_solver_show": "Đưa lại vào danh sách giải nhiều nhất",
     "action_reports_resolve": "Đóng báo cáo",
     "action_support_ticket_resolve": "Đóng yêu cầu hỗ trợ",
     "action_site_config_update": "Cài đặt trang web",
@@ -6771,41 +6773,7 @@
   },
   "admin_templates": {
     "button": "Tin nhắn nhanh",
-    "title": "Tin nhắn nhanh",
-    "items": {
-      "thanks": {
-        "label": "Cảm ơn",
-        "text": "Chào {{username}}, chúc bạn một ngày tốt lành. Cảm ơn bạn đã dùng ứng dụng. Nếu gặp sự cố hoặc có góp ý, bạn có thể liên hệ với mình từ Cài đặt tài khoản > Hỗ trợ nhé."
-      },
-      "feedback": {
-        "label": "Hỏi ý kiến đóng góp",
-        "text": "Chào {{username}}, bạn thấy ZKT Timer thế nào? Bạn thích điểm nào nhất và muốn thay đổi điều gì không?"
-      },
-      "fixed": {
-        "label": "Đã sửa lỗi",
-        "text": "Chào {{username}}, mình đã sửa xong lỗi bạn báo rồi. Bạn thử đóng rồi mở lại ứng dụng xem sao nhé? Cảm ơn bạn đã thông báo."
-      },
-      "new_feature": {
-        "label": "Tính năng mới",
-        "text": "Chào {{username}}, mình vừa thêm vài tính năng mới vào app. Khi nào rảnh bạn vào xem thử nhé, chắc chắn bạn sẽ thích đấy."
-      },
-      "review": {
-        "label": "Nhờ đánh giá",
-        "text": "Chào {{username}}, nếu thấy app hữu ích, bạn dành chút thời gian đánh giá trên App Store hoặc Google Play giúp mình nhé. Cảm ơn bạn rất nhiều!"
-      },
-      "record": {
-        "label": "Chúc mừng kỷ lục",
-        "text": "Chào {{username}}, mình vừa thấy kỷ lục mới của bạn, xin chúc mừng nhé! Cố gắng phát huy nha."
-      },
-      "pro_gift": {
-        "label": "Tặng Pro",
-        "text": "Chúc mừng {{username}}, bạn đã tìm thấy một Easter egg! Bất kỳ ai giải Rubik ít nhất 15 trong 30 ngày qua trên ZKT Timer đều được tặng 3 tháng Pro, và bạn đã đạt điều kiện. Chỉ cần trả lời tin nhắn này để nhận, mình sẽ kích hoạt cho tài khoản của bạn ngay."
-      },
-      "pro_granted": {
-        "label": "Đã kích hoạt Pro",
-        "text": "Xong rồi, bạn được dùng Pro 3 tháng, đến ngày {{date}}. Mình sẽ rất vui nếu bạn để lại một đánh giá và chấm sao cho ứng dụng. Cảm ơn bạn đã đồng hành!"
-      }
-    }
+    "title": "Tin nhắn nhanh"
   },
   "cancel_question": {
     "body": "Chào bạn, mình là İbrahim, lập trình viên của ZKT Timer. Mình thấy bạn đã hủy gói Pro, không sao cả. Bọn mình đang cố gắng làm app tốt hơn, nên biết được lý do bạn hủy sẽ giúp bọn mình rất nhiều. Nếu muốn chia sẻ, bạn cứ nhắn cho mình ở đây."

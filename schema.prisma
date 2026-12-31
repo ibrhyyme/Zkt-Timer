@@ -69,7 +69,7 @@ model UserAccount {
   /// The answer to "where did you hear about Zkt-Timer?" under that welcome message, one of
   /// ACQUISITION_SOURCES in shared/welcome.ts. Null until answered; answered once.
   acquisition_source         String?
-  /// When an admin sent the Pro gift offer from the regular solvers list
+  /// When an admin sent the Pro gift offer from the top solvers list
   /// (Messaging.resolver adminSendProGiftOffer). Once per person; doubles as the claim.
   pro_gift_offered_at        DateTime?
   /// When the member was asked why they stopped their Pro subscription
@@ -78,7 +78,7 @@ model UserAccount {
   /// When the member was thanked for buying Pro (services/pro_thanks.ts). Once per person;
   /// doubles as the claim.
   pro_thanked_at             DateTime?
-  /// When an admin took the member off the regular solvers list
+  /// When an admin took the member off the top solvers list
   /// (AdminReport.resolver setRegularSolverHidden). Null while they may be listed.
   regular_solver_hidden_at   DateTime?
   action_log                 ActionLog[]

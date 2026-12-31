@@ -3602,25 +3602,27 @@
     "sound_on": "Attiva l'audio",
     "sound_off": "Disattiva l'audio"
   },
-  "admin_regular_solvers": {
-    "hint": "Membri che risolvono ogni giorno da almeno {{min}} giorni, esclusi gli admin. Non aver ancora risolto oggi non interrompe la serie.",
+  "admin_top_solvers": {
+    "week": "Settimana",
+    "last_week": "Settimana scorsa",
+    "this_week": "Questa settimana",
+    "skipped": "{{count}} non conteggiate",
+    "hint": "La settimana va da lunedì alle 00:00 a domenica a mezzanotte, ora di Istanbul. Non contano le risoluzioni importate, i DNF e quelle impossibilmente veloci o troppo ravvicinate. Il messaggio regalo si invia dalla lista della settimana conclusa.",
     "hide_pro": "Nascondi membri Pro",
-    "count": "Membri: {{count}}",
     "col_user": "Membro",
     "col_country": "Paese",
     "col_tier": "Livello",
-    "col_days": "Giorni attivi",
+    "col_time": "Tempo di risoluzione",
     "col_solves": "Risoluzioni",
     "col_last": "Ultima risoluzione",
     "col_gift": "Regalo",
-    "send_gift": "Invia sorpresa",
+    "send_gift": "Invia messaggio regalo",
     "gift_sent": "Inviato",
     "gift_sent_toast": "Messaggio regalo inviato a {{username}}",
     "gift_failed": "Impossibile inviare il messaggio",
     "loading": "Caricamento...",
     "failed": "Impossibile caricare l'elenco",
-    "empty": "Nessun membro risolve ogni giorno da {{min}} giorni",
-    "streak": "{{count}} giorni di fila",
+    "empty": "Nessuna risoluzione conteggiata in questa settimana",
     "remove": "Rimuovi dall'elenco",
     "removed_toast": "{{username}} non è più nell'elenco",
     "undo": "Annulla",
@@ -3634,7 +3636,7 @@
     "reports": "Segnalazioni",
     "users": "Utenti",
     "pro_users": "Membri Pro",
-    "regular_solvers": "Cuber abituali",
+    "top_solvers": "Top cuber",
     "announcements": "Annunci",
     "email": "Email",
     "algorithms": "Algoritmi",
@@ -3995,8 +3997,8 @@
     "action_account_delete": "Elimina account",
     "action_push_send": "Invia notifica",
     "action_pro_gift_offer": "Offerta regalo Pro",
-    "action_regular_solver_hide": "Rimozione dai cuber abituali",
-    "action_regular_solver_show": "Ritorno tra i cuber abituali",
+    "action_regular_solver_hide": "Rimozione dai top cuber",
+    "action_regular_solver_show": "Ritorno tra i top cuber",
     "action_reports_resolve": "Chiudi segnalazioni",
     "action_support_ticket_resolve": "Chiudi ticket di assistenza",
     "action_site_config_update": "Impostazione del sito",
@@ -6870,41 +6872,7 @@
   },
   "admin_templates": {
     "button": "Risposte rapide",
-    "title": "Risposte rapide",
-    "items": {
-      "thanks": {
-        "label": "Grazie",
-        "text": "Ciao {{username}}, spero tutto bene! Grazie per usare la mia app. Se riscontri problemi o hai un'idea, puoi contattarmi da Impostazioni account > Supporto."
-      },
-      "feedback": {
-        "label": "Chiedi feedback",
-        "text": "Ciao {{username}}, come ti sembra ZKT Timer? Cosa ti piace di più e cosa cambieresti?"
-      },
-      "fixed": {
-        "label": "Problema risolto",
-        "text": "Ciao {{username}}, ho risolto il problema che hai segnalato. Potresti chiudere e riaprire l'app per riprovare? Grazie per la segnalazione!"
-      },
-      "new_feature": {
-        "label": "Nuove funzionalità",
-        "text": "Ciao {{username}}, ho aggiunto delle novità all'app. Dacci un'occhiata appena puoi, spero ti piacciano!"
-      },
-      "review": {
-        "label": "Chiedi una recensione",
-        "text": "Ciao {{username}}, se ti piace l'app, una breve recensione su App Store o Google Play mi aiuterebbe tantissimo. Grazie in anticipo!"
-      },
-      "record": {
-        "label": "Complimenti per il record",
-        "text": "Ciao {{username}}, ho visto il tuo nuovo record, complimenti! Continua così."
-      },
-      "pro_gift": {
-        "label": "Regala Pro",
-        "text": "Complimenti {{username}}, hai trovato un Easter egg! Chi fa risoluzioni su ZKT Timer per almeno 15 degli ultimi 30 giorni riceve 3 mesi di Pro in regalo, e ci sei anche tu! Rispondi a questo messaggio per riscattarlo e lo attiverò sul tuo account."
-      },
-      "pro_granted": {
-        "label": "Pro attivato",
-        "text": "Fatto, hai Pro attivo per 3 mesi, fino al {{date}}. Mi faresti un enorme piacere lasciando una recensione e qualche stella all'app. Grazie per usare ZKT Timer!"
-      }
-    }
+    "title": "Risposte rapide"
   },
   "cancel_question": {
     "body": "Ciao, sono İbrahim, lo sviluppatore di ZKT Timer. Ho visto che hai annullato l'abbonamento Pro, nessun problema. Stiamo lavorando per migliorare l'app, quindi ci aiuterebbe molto sapere perché l'hai annullato. Se ti va di dirmelo, puoi scrivermi qui."

@@ -3570,25 +3570,27 @@
     "sound_on": "Geluid aanzetten",
     "sound_off": "Geluid uitzetten"
   },
-  "admin_regular_solvers": {
-    "hint": "Leden die al minstens {{min}} dagen elke dag solven, exclusief admins. Wie vandaag nog niet heeft gesolved, houdt zijn reeks.",
+  "admin_top_solvers": {
+    "week": "Week",
+    "last_week": "Vorige week",
+    "this_week": "Deze week",
+    "skipped": "{{count}} niet geteld",
+    "hint": "De week loopt van maandag 00:00 tot zondag middernacht, Istanbulse tijd. Geïmporteerde solves, DNF's en solves die onmogelijk snel zijn of te dicht op elkaar zitten, tellen niet mee. Het cadeaubericht verstuur je vanuit de lijst van de afgelopen week.",
     "hide_pro": "Pro-leden verbergen",
-    "count": "Leden: {{count}}",
     "col_user": "Lid",
     "col_country": "Land",
     "col_tier": "Niveau",
-    "col_days": "Actieve dagen",
+    "col_time": "Solvetijd",
     "col_solves": "Solves",
     "col_last": "Laatste solve",
     "col_gift": "Cadeau",
-    "send_gift": "Easter egg sturen",
+    "send_gift": "Cadeaubericht sturen",
     "gift_sent": "Verzonden",
     "gift_sent_toast": "Cadeaubericht verzonden naar {{username}}",
     "gift_failed": "Kon het bericht niet verzenden",
     "loading": "Laden...",
     "failed": "Kon de lijst niet laden",
-    "empty": "Geen lid heeft {{min}} dagen lang elke dag gesolved",
-    "streak": "{{count}} dagen op rij",
+    "empty": "Geen getelde solves in deze week",
     "remove": "Van de lijst halen",
     "removed_toast": "{{username}} is van de lijst gehaald",
     "undo": "Ongedaan maken",
@@ -3602,7 +3604,7 @@
     "reports": "Rapporten",
     "users": "Gebruikers",
     "pro_users": "Pro-leden",
-    "regular_solvers": "Regelmatige solvers",
+    "top_solvers": "Meeste solves",
     "announcements": "Aankondigingen",
     "email": "E-mail",
     "algorithms": "Algoritmes",
@@ -3960,8 +3962,8 @@
     "action_account_delete": "Account verwijderen",
     "action_push_send": "Melding sturen",
     "action_pro_gift_offer": "Pro-cadeau aanbieden",
-    "action_regular_solver_hide": "Van regelmatige solvers gehaald",
-    "action_regular_solver_show": "Teruggezet bij regelmatige solvers",
+    "action_regular_solver_hide": "Van de lijst meeste solves gehaald",
+    "action_regular_solver_show": "Teruggezet op de lijst meeste solves",
     "action_reports_resolve": "Meldingen sluiten",
     "action_support_ticket_resolve": "Supportticket sluiten",
     "action_site_config_update": "Site-instelling",
@@ -6832,41 +6834,7 @@
   },
   "admin_templates": {
     "button": "Snelle reacties",
-    "title": "Snelle reacties",
-    "items": {
-      "thanks": {
-        "label": "Bedankt",
-        "text": "Hoi {{username}}, alles goed? Bedankt voor het gebruiken van mijn app. Loop je ergens tegenaan of heb je een idee, dan kun je me bereiken via Accountinstellingen > Support."
-      },
-      "feedback": {
-        "label": "Om feedback vragen",
-        "text": "Hoi {{username}}, hoe bevalt ZKT Timer? Wat vind je het leukst, en wat zou je veranderen?"
-      },
-      "fixed": {
-        "label": "Probleem opgelost",
-        "text": "Hoi {{username}}, ik heb het gemelde probleem opgelost. Zou je de app even willen sluiten, heropenen en het opnieuw proberen? Bedankt voor het melden."
-      },
-      "new_feature": {
-        "label": "Nieuwe feature",
-        "text": "Hoi {{username}}, ik heb een paar nieuwe functies toegevoegd aan de app. Neem een kijkje als je tijd hebt, volgens mij ga je ze leuk vinden."
-      },
-      "review": {
-        "label": "Om een review vragen",
-        "text": "Hoi {{username}}, bevalt de app je goed? Een korte review in de App Store of Google Play zou me enorm helpen. Alvast bedankt."
-      },
-      "record": {
-        "label": "Gefeliciteerd met record",
-        "text": "Hoi {{username}}, ik zag je nieuwe record, gefeliciteerd! Ga zo door."
-      },
-      "pro_gift": {
-        "label": "Pro cadeau",
-        "text": "Gefeliciteerd {{username}}, je hebt een easter egg gevonden! Iedereen die op minstens 15 van de afgelopen 30 dagen solved in ZKT Timer krijgt 3 maanden Pro cadeau, en jij zit erbij. Reageer even op dit bericht om het te claimen, dan zet ik het op je account."
-      },
-      "pro_granted": {
-        "label": "Pro toegekend",
-        "text": "Geregeld, je hebt 3 maanden Pro tot {{date}}. Ik zou het heel tof vinden als je een review en sterrenbeoordeling achterlaat voor de app. Bedankt voor het gebruiken van de app!"
-      }
-    }
+    "title": "Snelle reacties"
   },
   "cancel_question": {
     "body": "Hoi, ik ben İbrahim, de maker van ZKT Timer. Ik zag dat je je Pro-abonnement hebt opgezegd, dat is prima. We werken eraan om de app beter te maken, dus het zou ons erg helpen om te weten waarom je hebt opgezegd. Als je het wilt delen, kun je me hier schrijven."

@@ -5,16 +5,15 @@ import block from '../../../styles/bem';
 import Button from '../../common/button/Button';
 import {useMe} from '../../../util/hooks/useMe';
 import {isPro} from '../../../lib/pro';
-import {LANGUAGE_INFO, SUPPORTED_LANGUAGES, SupportedLanguage} from '../../../../shared/i18n_language';
+import {ADMIN_MESSAGE_LANGUAGES, adminMessageLanguage} from '../../../../shared/i18n_language';
 import './AdminTemplates.scss';
 
 const b = block('admin-templates');
 
 /** Keys under admin_templates.items in the translation files, in menu order. */
 const TEMPLATE_KEYS = ['thanks', 'feedback', 'fixed', 'new_feature', 'review', 'record', 'pro_gift', 'pro_granted'] as const;
-const LANGUAGES = SUPPORTED_LANGUAGES;
-/** English dates read day-month here (en-GB); the rest use their own locale. */
-const dateLocale = (lang: string) => (lang === 'en' ? 'en-GB' : LANGUAGE_INFO[lang as SupportedLanguage]?.locale || 'en-GB');
+/** English dates read day-month here (en-GB). */
+const dateLocale = (lang: string) => (lang === 'tr' ? 'tr-TR' : 'en-GB');
 /** The owner hands out Pro gifts for 3 months; pro_granted states the end date. */
 const PRO_GIFT_MONTHS = 3;
 
@@ -31,16 +30,13 @@ interface Props {
 
 /**
  * Ready-made messages for an admin writing to a member. Admins only: everyone else gets
- * nothing rendered. The language row lets the admin answer a member in that member's
- * language without switching the whole app.
+ * nothing rendered. The texts exist in Turkish and English only.
  */
 export default function AdminTemplates({username, recipient, onPick, compact}: Props) {
 	const {t, i18n} = useTranslation();
 	const me = useMe();
 	const [open, setOpen] = useState(false);
-	const [lang, setLang] = useState<string>(() =>
-		(LANGUAGES as readonly string[]).includes(i18n.language) ? i18n.language : 'en'
-	);
+	const [lang, setLang] = useState<string>(() => adminMessageLanguage(i18n.language));
 
 	if (!me?.admin) return null;
 
@@ -87,7 +83,7 @@ export default function AdminTemplates({username, recipient, onPick, compact}: P
 						</button>
 					</div>
 					<div className={b('langs')}>
-						{LANGUAGES.map((code) => (
+						{ADMIN_MESSAGE_LANGUAGES.map((code) => (
 							<button
 								key={code}
 								type="button"

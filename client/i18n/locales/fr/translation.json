@@ -3602,25 +3602,27 @@
     "sound_on": "Activer le son",
     "sound_off": "Couper le son"
   },
-  "admin_regular_solvers": {
-    "hint": "Membres qui résolvent chaque jour depuis au moins {{min}} jours, hors admins. Ne pas avoir encore résolu aujourd'hui n'interrompt pas la série.",
+  "admin_top_solvers": {
+    "week": "Semaine",
+    "last_week": "Semaine dernière",
+    "this_week": "Cette semaine",
+    "skipped": "{{count}} non comptées",
+    "hint": "La semaine va du lundi 00:00 au dimanche minuit, heure d'Istanbul. Les résolutions importées, les DNF et celles qui sont trop rapides pour être vraies ou trop rapprochées ne comptent pas. Le message cadeau s'envoie depuis la liste de la semaine terminée.",
     "hide_pro": "Masquer les membres Pro",
-    "count": "Membres : {{count}}",
     "col_user": "Membre",
     "col_country": "Pays",
     "col_tier": "Niveau",
-    "col_days": "Jours actifs",
+    "col_time": "Temps de résolution",
     "col_solves": "Résolutions",
     "col_last": "Dernière résolution",
     "col_gift": "Cadeau",
-    "send_gift": "Envoyer un Easter egg",
+    "send_gift": "Envoyer le message cadeau",
     "gift_sent": "Envoyé",
     "gift_sent_toast": "Cadeau envoyé à {{username}}",
     "gift_failed": "Impossible d'envoyer le message",
     "loading": "Chargement…",
     "failed": "Impossible de charger la liste",
-    "empty": "Aucun membre ne résout chaque jour depuis {{min}} jours",
-    "streak": "{{count}} jours de suite",
+    "empty": "Aucune résolution comptée pour cette semaine",
     "remove": "Retirer de la liste",
     "removed_toast": "{{username}} ne figure plus dans la liste",
     "undo": "Annuler",
@@ -3634,7 +3636,7 @@
     "reports": "Signalements",
     "users": "Utilisateurs",
     "pro_users": "Membres Pro",
-    "regular_solvers": "Cubeurs réguliers",
+    "top_solvers": "Top cubeurs",
     "announcements": "Annonces",
     "email": "E-mails",
     "algorithms": "Algorithmes",
@@ -3995,8 +3997,8 @@
     "action_account_delete": "Supprimer le compte",
     "action_push_send": "Envoyer une notification",
     "action_pro_gift_offer": "Offre cadeau Pro",
-    "action_regular_solver_hide": "Retrait des cubeurs réguliers",
-    "action_regular_solver_show": "Retour dans les cubeurs réguliers",
+    "action_regular_solver_hide": "Retrait des top cubeurs",
+    "action_regular_solver_show": "Retour dans les top cubeurs",
     "action_reports_resolve": "Clôturer les signalements",
     "action_support_ticket_resolve": "Clôturer le ticket d'assistance",
     "action_site_config_update": "Paramètre du site",
@@ -6870,41 +6872,7 @@
   },
   "admin_templates": {
     "button": "Réponses rapides",
-    "title": "Réponses rapides",
-    "items": {
-      "thanks": {
-        "label": "Merci",
-        "text": "Salut {{username}}, j'espère que tu vas bien. Merci d'utiliser mon appli ! Si tu rencontres un problème ou as une idée, contacte-moi via Paramètres du compte > Assistance."
-      },
-      "feedback": {
-        "label": "Demander un avis",
-        "text": "Salut {{username}}, que penses-tu de ZKT Timer ? Qu'as-tu préféré, et que changerais-tu ?"
-      },
-      "fixed": {
-        "label": "Problème résolu",
-        "text": "Salut {{username}}, j'ai corrigé le problème signalé. Peux-tu relancer l'appli et réessayer ? Merci pour ton retour !"
-      },
-      "new_feature": {
-        "label": "Nouvelle fonctionnalité",
-        "text": "Salut {{username}}, j'ai ajouté de nouvelles fonctionnalités à l'appli. Jette un œil dès que possible, je pense que ça va te plaire !"
-      },
-      "review": {
-        "label": "Demander une note",
-        "text": "Salut {{username}}, si l'appli te plaît, un petit avis sur l'App Store ou Google Play m'aiderait beaucoup. Merci d'avance !"
-      },
-      "record": {
-        "label": "Bravo pour le record",
-        "text": "Salut {{username}}, j'ai vu ton nouveau record, félicitations ! Continue comme ça !"
-      },
-      "pro_gift": {
-        "label": "Offrir Pro",
-        "text": "Félicitations {{username}}, tu as trouvé un Easter egg ! Les cubeurs actifs au moins 15 des 30 derniers jours sur ZKT Timer reçoivent 3 mois de Pro offerts, et tu en fais partie. Réponds à ce message pour en profiter et je l'activerai sur ton compte."
-      },
-      "pro_granted": {
-        "label": "Pro activé",
-        "text": "C'est fait, tu as Pro pendant 3 mois, jusqu'au {{date}}. Si tu as un instant pour laisser une note et un avis, ça me ferait super plaisir. Merci d'utiliser l'appli !"
-      }
-    }
+    "title": "Réponses rapides"
   },
   "cancel_question": {
     "body": "Salut, je suis İbrahim, le développeur de ZKT Timer. J'ai vu que tu as annulé ton abonnement Pro, pas de souci. On travaille à améliorer l'appli, alors ça nous aiderait beaucoup de savoir pourquoi tu l'as annulé. Si tu veux m'en parler, tu peux m'écrire ici."

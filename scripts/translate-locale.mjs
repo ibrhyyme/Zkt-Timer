@@ -47,6 +47,8 @@ const MAX_RETRIES = 5;
 
 // Keys whose value stays English in every language (i18n-translation skill).
 const KEEP_ENGLISH = ['welcome_footer.copyright'];
+// The admin's ready-made messages exist in Turkish and English only (owner, 2026-12-31).
+const TR_EN_ONLY = 'admin_templates.items.';
 
 const args = process.argv.slice(2);
 const langArg = args.find((a) => !a.startsWith('--'));
@@ -402,6 +404,7 @@ async function runLanguage(lang, en, enFlat, eol) {
 
 	const todo = buildItems(en, enFlat)
 		.filter((item) => !KEEP_ENGLISH.includes(itemKey(item)))
+		.filter((item) => !itemKey(item).startsWith(TR_EN_ONLY))
 		.filter((item) => item.kind !== 'text' || item.en !== '')
 		.filter((item) => needsWork(item, existing, lang))
 		.map((item, i) => ({...item, id: String(i + 1)}));
