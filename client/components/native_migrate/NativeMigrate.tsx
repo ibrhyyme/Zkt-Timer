@@ -29,21 +29,26 @@ async function exportOldOriginData(): Promise<Record<string, any>> {
 		return {local_storage: localStorageOut};
 	}
 
-	const {initLokiDb, getLokiDb, stripLokiJsMetadata} = await import('../../db/lokijs');
-	initLokiDb();
-	await new Promise<void>((resolve) => getLokiDb().loadDatabase({}, () => resolve()));
+	const {initLokiDb, getLokiDb, stripLokiJsMetadata, ANON_DB_NAME, MAIN_DB_NAME} = await import('../../db/lokijs');
+	let solves: any[] = [];
+	let sessions: any[] = [];
 
-	const solveCollection = getLokiDb().getCollection('solves');
-	const sessionCollection = getLokiDb().getCollection('sessions');
+	// A guest's solves have their own database since 2026-09-03; older ones are in the main one.
+	// An account's session that ended by itself leaves the account's data in the main one, with
+	// these two keys next to it (logout clears all three). That is not a guest's to take along.
+	const mainIsAnAccounts = localStorage.getItem('offlineHash') || localStorage.getItem('wasBasicUser');
+	for (const name of mainIsAnAccounts ? [ANON_DB_NAME] : [ANON_DB_NAME, MAIN_DB_NAME]) {
+		initLokiDb(undefined, name);
+		await new Promise<void>((resolve) => getLokiDb().loadDatabase({}, () => resolve()));
+		solves = solves.concat((getLokiDb().getCollection('solves')?.find() || []).map(stripLokiJsMetadata));
+		sessions = sessions.concat((getLokiDb().getCollection('sessions')?.find() || []).map(stripLokiJsMetadata));
+	}
 
 	// Newest first, capped: keeps the payload within the server body limit even for
 	// heavy anonymous users.
-	const solves = (solveCollection ? solveCollection.chain().simplesort('started_at', true).limit(MAX_SOLVES).data() : []).map(
-		stripLokiJsMetadata
-	);
-	const sessions = (sessionCollection ? sessionCollection.find() : []).map(stripLokiJsMetadata);
+	solves.sort((a, b) => Number(b.started_at) - Number(a.started_at));
 
-	return {solves, sessions, local_storage: localStorageOut};
+	return {solves: solves.slice(0, MAX_SOLVES), sessions, local_storage: localStorageOut};
 }
 
 export default function NativeMigrate() {

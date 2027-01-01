@@ -3,7 +3,7 @@
  * call answers its callback, nothing is thrown. Both refusals were live crashes (2026-12-16).
  */
 import Loki from 'lokijs';
-import SafeLokiAdapter, {StorageRefusedError} from '../loki_adapter';
+import SafeLokiAdapter, {readLegacyDatabase, StorageRefusedError} from '../loki_adapter';
 
 const refusals: Record<string, () => any> = {
 	'open() throws': () => {
@@ -38,6 +38,38 @@ describe.each(Object.entries(refusals))('%s', (_name, open) => {
 		expect(await new Promise((r) => adapter.saveDatabase('t.db', '{}', r))).toBeInstanceOf(StorageRefusedError);
 		expect(await new Promise((r) => adapter.deleteDatabase('t.db', r))).toBeInstanceOf(StorageRefusedError);
 		expect(await new Promise((r) => adapter.getDatabaseList(r))).toEqual([]);
+	});
+});
+
+/** The browser ends the first visit's upgrade transaction itself (Safari 15, crash group 2026-12-31). */
+describe('a first visit whose upgrade transaction is already over', () => {
+	it('answers "nothing saved" and throws nothing', async () => {
+		const thrown: unknown[] = [];
+		(global as any).indexedDB = {
+			open: () => {
+				const request: any = {
+					transaction: {
+						abort() {
+							throw new Error('The transaction is inactive or finished.');
+						},
+					},
+				};
+				setTimeout(() => {
+					try {
+						request.onupgradeneeded();
+					} catch (e) {
+						thrown.push(e);
+					}
+				}, 0);
+				return request;
+			},
+		};
+		const answer = await Promise.race([
+			new Promise((resolve) => readLegacyDatabase('t.db', resolve)),
+			new Promise((resolve) => setTimeout(() => resolve('no answer'), 200)),
+		]);
+		expect(thrown).toEqual([]);
+		expect(answer).toBeNull();
 	});
 });
 

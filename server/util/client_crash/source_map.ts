@@ -57,6 +57,9 @@ export interface ResolvedStack {
 	text: string | null;
 }
 
+// "    at span (<anonymous>)" in a component stack (Chrome, React), "span@" in Safari and Firefox.
+const PAGE_ELEMENT = /^\s*(?:at ([a-z][a-z0-9-]*) \(<anonymous>\)|([a-z][a-z0-9-]*)@)\s*$/;
+
 export function resolveStack(stack: string, release: string | null): ResolvedStack {
 	const frames = parseStack(stack);
 	if (!frames.length || !canResolve(release)) {
@@ -64,6 +67,14 @@ export function resolveStack(stack: string, release: string | null): ResolvedSta
 	}
 	const resolved = frames.map(resolveFrame);
 	if (!resolved.some(Boolean)) return {frames, resolved, text: null};
-	const text = frames.map((f, i) => formatFrame(resolved[i] || f)).join('\n');
+	// Page elements have no position to resolve, yet in a hydration error they are the only
+	// thing that says which element did not match.
+	let next = 0;
+	const text = stack.split('\n').flatMap((line) => {
+		const [frame] = parseStack(line);
+		if (frame) return [formatFrame(resolved[next++] || frame)];
+		const element = line.match(PAGE_ELEMENT);
+		return element ? [`at <${element[1] || element[2]}>`] : [];
+	}).join('\n');
 	return {frames, resolved, text};
 }

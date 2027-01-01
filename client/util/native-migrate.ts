@@ -129,15 +129,18 @@ async function importPayload(payload: NativeMigrationPayload): Promise<boolean> 
 	const solves = payload.solves || [];
 	const sessions = payload.sessions || [];
 	if (solves.length || sessions.length) {
-		const {initLokiDb, getLokiDb} = await import('../db/lokijs');
-		const {initSolvesCollection, appendSolvesToDb} = await import('../db/solves/init');
-		const {initSessionCollection, getSessionDb} = await import('../db/sessions/init');
+		const {appendSolvesToDb, getSolveDb} = await import('../db/solves/init');
+		const {getSessionDb} = await import('../db/sessions/init');
+		const {requestPersist, flushPersist} = await import('../db/persist');
+		const {syncAnonSolveCount} = await import('./anon-mode');
+		const {setCurrentSession} = await import('../db/settings/update');
+		const {canWriteSync} = await import('../lib/sync-gate');
 
-		initLokiDb();
-		await new Promise<void>((resolve) => getLokiDb().loadDatabase({}, () => resolve()));
-		initSolvesCollection();
-		initSessionCollection();
-
+		// Into the database the app has open, which is also the one the next launch reads (a
+		// guest's or the account's). Opening one here put an empty database under the page on
+		// screen: the timer's next render crashed on it, and a guest's solves went to a file
+		// guests never read.
+		const before = getSessionDb().find();
 		for (const session of sessions) {
 			if (session?.id && !getSessionDb().findOne({id: session.id})) {
 				getSessionDb().insert(session);
@@ -145,7 +148,19 @@ async function importPayload(payload: NativeMigrationPayload): Promise<boolean> 
 		}
 		appendSolvesToDb(solves, true);
 
-		await new Promise<void>((resolve) => getLokiDb().saveDatabase(() => resolve()));
+		// A guest's first boot made an empty session and the timer is on it: without this the
+		// moved solves sit in another session and the timer looks empty.
+		const unused = before.filter((session) => !getSolveDb().findOne({session_id: session.id}));
+		const newest = solves.reduce((a, b) => (Number(b.started_at) > Number(a.started_at) ? b : a), solves[0]);
+		if (!canWriteSync() && unused.length && newest && getSessionDb().findOne({id: newest.session_id})) {
+			setCurrentSession(newest.session_id);
+			unused.forEach((session) => getSessionDb().remove(session));
+		}
+
+		syncAnonSolveCount();
+
+		void requestPersist();
+		await flushPersist();
 		imported = true;
 	}
 

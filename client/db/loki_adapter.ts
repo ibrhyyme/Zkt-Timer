@@ -43,7 +43,13 @@ function probeCatalog(): Promise<CatalogProbe> {
 			request.onupgradeneeded = () => {
 				// First visit. Creating the stores is the adapter's job, so leave nothing behind.
 				isNew = true;
-				request.transaction.abort();
+				try {
+					request.transaction.abort();
+				} catch {
+					// Already over: the browser dropped the connection (Safari 15, 2026-12-31). Nothing was
+					// created either way, and the error event may not come.
+					resolve({problem: null, isNew: true});
+				}
 			};
 			request.onsuccess = () => {
 				request.result.close();
